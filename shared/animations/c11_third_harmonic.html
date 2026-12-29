@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Third harmonic injection</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// all voltages in units of V_DC/2, against the midpoint o of the dc link. ?view=sine | sum | limit | phases | index
+const T = 2 * Math.PI, D = Math.PI / 180, view = (/view=(\w+)/.exec(location.search) || [0, 'index'])[1], ph3 = view === 'phases', clip = (v) => Math.max(-1, Math.min(1, v)), M0 = 115.5; let hand = false;
+const idx = (v, lo = 80, hi = 120) => ['Modulation index, 100 % = V<sub>DC</sub>/2', lo, hi, .5, v, ' %'], CT = { sine: { m: idx(M0) }, sum: { k: ['Third harmonic, 100 % = 1/6', 0, 100, 1, 100, ' %'] }, limit: { m: idx(M0, 90, 125) }, phases: { k: ['Third harmonic, 100 % = 1/6', 0, 100, 1, 100, ' %'] }, index: { ref: { label: 'Reference', options: { th: 'with third harmonic', sp: 'sine only' }, value: 'th' }, m: idx(0, 0, M0) } }[view];
+Anim({ w: ph3 ? 820 : 1220, h: ph3 ? 620 : view === 'index' ? 510 : 430, controls: CT,
+  draw(g, t, p) {
+    const { C, ctx: x } = g, input = document.querySelector('input');
+    if (view === 'index' && input) { if (!this.on) { this.on = 1; input.addEventListener('input', () => { hand = true; }); } if (!hand) { p.m = Math.min(M0, Math.round(((t + 5.5) % 12) / 8 * M0 * 2) / 2); if (+input.value !== p.m) { input.value = p.m; document.querySelector('.sl b').textContent = p.m + ' %'; } } }
+    const m = (p.m ?? M0) / 100, k = view === 'sine' || p.ref === 'sp' ? 0 : (p.k ?? 100) / 600, f1 = (u) => m * Math.sin(u), f3 = (u) => m * k * Math.sin(3 * u), f = (u) => f1(u) + f3(u), u = (t * .7) % (ph3 ? T : 1.5 * T);
+    if (ph3) return this.phases(g, m, k, u);
+    const top = 28, H = g.H - 52, X = 390, W = 780, E = 1.5 * T, a = g.axes(X, top, W, H, [0, E], [-1.3, 1.3], 'ωt', ''), y1 = a.Y(1), y0 = a.Y(0), yn = a.Y(-1), v = f(u), vo = clip(v), over = Math.abs(v) > 1.002, on = (1 + vo) / 2, up = Math.abs((t * 1.4) % 1 - .5) * 2 <= (on > .99 ? 1 : on < .01 ? -1 : on);
+    // dc link and leg U; its rails are the limits of the diagram
+    g.line([[70, y1], [250, y1]], C.ink, 3); g.line([[70, yn], [250, yn]], C.ink, 3); g.line([[250, y1], [X + W, y1]], C.ink, 1.8, [9, 6]); g.line([[250, yn], [X + W, yn]], C.ink, 1.8, [9, 6]); C11.el(g, 'C', 70, y1, 70, y0); C11.el(g, 'C', 70, y0, 70, yn); C11.valve(g, 215, y1, y0, up); C11.valve(g, 215, y0, yn, !up); g.line([[215, y0], [320, y0]], C.ink, 2.4); C11.dots(g, [70, y1], [70, yn], [70, y0], [215, y1], [215, yn], [215, y0]); g.circle(323, y0, 5, '#fff', C.ink, 2.2);
+    g.text('V_{DC}/2', 48, (y1 + y0) / 2, { size: 20, align: 'right', color: C.blue }); g.text('V_{DC}/2', 48, (y0 + yn) / 2, { size: 20, align: 'right', color: C.blue }); g.text('o', 50, y0, { math: true, size: 22, align: 'right' }); g.text('U', 323, y0 - 22, { math: true, size: 23, align: 'center' }); g.text('leg U', 160, top - 8, { size: 20, bold: true, align: 'center' });
+    for (const [q, y] of [[on, (y1 + y0) / 2], [1 - on, (y0 + yn) / 2]]) g.text('on ' + (100 * q).toFixed(0) + ' %', 194, y, { size: 19, align: 'right', color: over && q > .5 ? C.red : C.green, bold: true }); g.text('+V_{DC}/2', X + 8, y1 - 16, { size: 18 }); g.text('−V_{DC}/2', X + 8, yn + 17, { size: 18 });
+    // where the reference leaves the rails
+    const bad = Math.max(...Array.from({ length: 181 }, (_, i) => f(i * D))) > 1.002; if (bad) for (let q = 0; q < 3; q++) { const s = q % 2 ? -1 : 1, z = []; for (let i = 0; i <= 90; i++) { const w = (q + i / 90) * Math.PI, e = f(w); z.push(a.at(w, Math.abs(e) > 1 ? e : s)); } x.globalAlpha = .28; g.poly([a.at(q * Math.PI, s), ...z, a.at((q + 1) * Math.PI, s)], C.red); x.globalAlpha = 1; }
+    if (view === 'sine') { a.plot(f, C.grey, 2.6); a.plot((w) => clip(f(w)), C.blue, 4); g.text('wanted', a.X(90 * D) + 78, a.Y(1.15), { size: 20, color: C.grey, bold: true }); g.text('possible', a.X(180 * D) + 14, a.Y(.3), { size: 20, color: C.blue, bold: true }); }
+    else {
+      if (k) a.plot(f3, C.purple, 2.6); if (k) { x.setLineDash([9, 7]); const q = []; for (let i = 0; i <= 400; i++) q.push(a.at(E * i / 400, f1(E * i / 400))); g.line(q, C.ink, 2.4, [9, 7]); } a.plot(f, over || bad ? C.red : C.blue, 4.2);
+      if (k && m > .4) { const lab = (s, c, w, yy) => g.text(s, a.X(w * D), a.Y(yy), { size: 20, bold: true, color: c }); lab('fundamental', C.ink, 112, 1.2); lab('third harmonic', C.purple, 372, -.36); lab(view === 'limit' ? 'sum' : 'sum, voltage of the leg', bad ? C.red : C.blue, view === 'limit' ? 30 : 206, view === 'limit' ? .42 : .6); }
+    }
+    if (view === 'limit') { for (const w of [60, 120]) { g.line([a.at(w * D, 0), a.at(w * D, f1(w * D))], C.green, 2, [6, 5]); g.circle(...a.at(w * D, 0), 6, C.purple, '#fff', 2); g.circle(...a.at(w * D, f(w * D)), 8, C.green, '#fff', 2); } { const w = 270 * D, z = f1(w); g.line([a.at(200 * D, -z), a.at(340 * D, -z)], C.light, 1.6); g.arrow(...a.at(w, 0), ...a.at(w, z), C.ink, 2); g.arrow(...a.at(w, 0), ...a.at(w, -z), C.ink, 2); g.text(m === M0 / 100 ? '⅔√3 V_{DC}' : m.toFixed(3) + ' V_{DC}', a.X(w) + 12, a.Y(.62), { size: 20, bold: true }); } g.text('π/3', a.X(60 * D), a.Y(-.42), { math: true, size: 23, align: 'center', color: C.green, bold: true }); g.text('2π/3', a.X(120 * D), a.Y(-.42), { math: true, size: 23, align: 'center', color: C.green, bold: true }); }
+    if (view !== 'limit') a.cursor(u); if (view !== 'limit') { if (view !== 'sine' && k) { a.dot(u, f1(u), C.ink); a.dot(u, f3(u), C.purple); } a.dot(u, view === 'sine' ? vo : v, C.blue); }
+    this.m = m; this.k = k; this.bad = bad;
+  },
+  // three legs, star point, windings; on the right the potentials at this moment
+  phases(g, m, k, u) {
+    const { C, ctx: x } = g, col = [C.a, C.b, C.c], leg = (j, w) => m * (Math.sin(w - j * T / 3) + k * Math.sin(3 * w)), n = (w) => m * k * Math.sin(3 * w), X = 62, W = 480, A = g.axes(X, 42, W, 210, [0, T], [-1.3, 1.3], '', ''), B = g.axes(X, 306, W, 70, [0, T], [-.36, .36], '', ''), F = g.axes(X, 430, W, 170, [0, T], [-1.3, 1.3], 'ωt', '');
+    g.text('Leg voltages against the midpoint o', X, 14, { size: 20, bold: true }); g.text('Star point N: average of the three legs', X, 282, { size: 20, bold: true }); g.text('Winding voltage = leg − star point', X, 408, { size: 20, bold: true });
+    for (const s of [1, -1]) { g.line([A.at(0, s), [805, A.Y(s)]], C.ink, 1.8, [9, 6]); g.line([F.at(0, s), F.at(T, s)], C.light, 1.4, [6, 5]); } g.text('+V_{DC}/2', 800, A.Y(1) - 15, { size: 17, align: 'right' }); g.text('−V_{DC}/2', 800, A.Y(-1) + 17, { size: 17, align: 'right' });
+    if (k < .1 && m > 1) { x.globalAlpha = .25; [0, 1, 2].forEach((j) => { for (const s of [1, -1]) { const z = []; for (let i = 0; i <= 200; i++) { const v = leg(j, T * i / 200) * s; z.push(A.at(T * i / 200, s * Math.max(1, v))); } g.poly([A.at(0, s), ...z, A.at(T, s)], C.red); } }); x.globalAlpha = 1; }
+    [0, 1, 2].forEach((j) => { A.plot((w) => leg(j, w), col[j], 3.2); F.plot((w) => leg(j, w) - n(w), col[j], 3.2); }); B.plot(n, C.ink, 3.2); for (const q of [A, B, F]) q.cursor(u); B.dot(u, n(u), C.ink); [0, 1, 2].forEach((j) => { A.dot(u, leg(j, u), col[j]); F.dot(u, leg(j, u) - n(u), col[j]); });
+    // potentials: height = voltage, the windings are the coloured links to N
+    const xs = [610, 685, 760], yn = A.Y(n(u)), y = [0, 1, 2].map((j) => A.Y(leg(j, u))); g.text('at this moment', 685, 14, { size: 19, align: 'center', bold: true }); [0, 1, 2].forEach((j) => { if (Math.abs(y[j] - yn) > 60) C11.el(g, 'L', xs[j], y[j], xs[j], yn, { c: col[j] }); else g.line([[xs[j], y[j]], [xs[j], yn]], col[j], 4); g.circle(xs[j], y[j], 7, col[j], '#fff', 2); g.text('UVW'[j], xs[j] + 15, y[j] + (Math.abs(y[j] - yn) < 24 ? -18 : y[j] < yn ? 18 : -18), { size: 20, bold: true, color: col[j] }); }); g.line([[xs[0], yn], [xs[2], yn]], C.ink, 4); g.text('N', 584, yn, { size: 22, bold: true, align: 'center' });
+    [0, 1, 2].forEach((j) => { const v = leg(j, u) - n(u); g.text('UVW'[j] + ' to N', 600, 455 + 38 * j, { size: 20, bold: true, color: col[j] }); g.text(C11.num(v * 270, 0) + ' V', 790, 455 + 38 * j, { size: 20, bold: true, align: 'right' }); }); g.text('V_{DC} = 540 V, sum = 0', 695, 575, { size: 18, align: 'center', color: C.grey }); this.k = k; this.m = m; this.bad = k * 6 < .99 && Math.max(...Array.from({ length: 181 }, (_, i) => leg(0, i * D))) > 1.002;
+  },
+  info(p) { const m = this.m, pc = (100 * m).toFixed(m < 1 || m % 1 === 0 ? 0 : 1), V = (270 * Math.min(m, 2 / Math.sqrt(3)) / Math.SQRT2).toFixed(0);
+    if (view === 'sine') return m > 1 ? `Wanted peak ${pc} % of V<sub>DC</sub>/2. The leg cannot leave the rails: the upper switch is already on for <b>100 %</b> of the time.` : 'The sine stays between the rails. <b>100 %</b>, a peak of V<sub>DC</sub>/2, is the limit.';
+    if (view === 'sum') return this.bad ? 'With less third harmonic the top is higher and <b style="color:#cf0a2c">leaves the rails</b>.' : 'The fundamental is <b>15 % higher</b> than V<sub>DC</sub>/2, but the sum stays inside the rails.';
+    if (view === 'limit') return `At π/3 the third harmonic is zero, only the fundamental is left: V̂<sub>1</sub> sin 60° = ${(m).toFixed(3)} · 0.866 = <b>${(m * .8660254).toFixed(2)}</b> · V<sub>DC</sub>/2. ` + (this.bad ? 'Too high.' : m > 1.15 ? 'This is the largest possible V̂<sub>1</sub>.' : 'There is still room.');
+    if (ph3) return this.bad ? 'Less third harmonic: the windings still see a sine, but the legs must <b style="color:#cf0a2c">leave the rails</b>.' : 'N moves with the third harmonic, the windings see <b>pure sine waves</b>.';
+    return `Fundamental <b>${V} V rms</b> per phase from 540 V dc. ` + (this.bad ? '<b style="color:#cf0a2c">The sine leaves the rails.</b>' : m > 1.002 ? 'Only possible <b>with the third harmonic</b>.' : m > .99 ? 'Limit of the pure sine.' : 'Both references fit between the rails.'); },
+});
+</script>
+</body>
+</html>

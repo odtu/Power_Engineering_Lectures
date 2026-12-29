@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Space vector and carrier: three control voltages against one triangle</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// ?view=turn: the vector turns, the control voltages move. ?view=period: one carrier period in slow motion with its states.
+// Digits W V U as in the lecture; sine references, V_DC/2 = 1 = peak of the triangle. A leg is high while its control voltage is above the triangle
+const D = Math.PI / 180, period = /view=period/.test(location.search), NM = { '000': 'v_0', '001': 'v_1', '010': 'v_2', '011': 'v_3', 100: 'v_4', 101: 'v_5', 110: 'v_6', 111: 'v_7' }, DIR = { '001': 0, '011': 60, '010': 120, 110: 180, 100: 240, 101: 300 };
+const len = ['Length of v<sub>ref</sub>, 100 % = V<sub>DC</sub>/2', 10, 100, .1, 66.7, ' %'], ctl = (a, m) => [0, 120, 240].map((s) => m * Math.cos((a - s) * D));
+function states(c) { const d = c.map((v) => (1 + v) / 2), e = [...new Set([0, 1, ...d.flatMap((v) => [(1 - v) / 2, (1 + v) / 2])])].sort((p, q) => p - q), S = []; for (let i = 0; i + 1 < e.length; i++) if (e[i + 1] - e[i] > 1e-6) S.push([e[i], e[i + 1], [2, 1, 0].map((k) => (Math.abs((e[i] + e[i + 1]) / 2 - .5) < d[k] / 2 ? 1 : 0)).join('')]); return { d, S }; }
+Anim({ w: period ? 820 : 1220, h: period ? 610 : 500,
+  controls: period ? { a: ['Angle of v<sub>ref</sub>', 0, 355, 1, 46, '°'], m: len.map((v, i) => (i ? v : 'Length, 100 % = V<sub>DC</sub>/2')) } : { m: len },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, m = p.m / 100, a = period ? p.a : (18 * t + 46) % 360, c = ctl(a, m), { d, S } = states(c), col = [C.a, C.b, C.c], N = ['U', 'V', 'W'], u = period ? (t * .13) % 1 : 0, vc = (s, act) => (s === act[0] ? C.purple : s === act[1] ? C.orange : C.grey);
+    const vector = (cx, cy, R, small) => { // projections of the vector on the three phase axes
+      const P = (r, w) => [cx + R * r * Math.cos(w * D), cy - R * r * Math.sin(w * D)], V = P(m, a); g.circle(cx, cy, R, '#fafafa', C.light, 1.6);
+      N.forEach((n, k) => { g.line([P(-1, 120 * k), P(1.02, 120 * k)], col[k] + '55', 1.8); g.text(n, ...P(1.16, 120 * k), { size: small ? 20 : 23, bold: true, color: col[k], align: 'center' }); g.line([V, P(c[k], 120 * k)], C.grey, 1.4, [5, 4]); }); N.forEach((n, k) => g.arrow(cx, cy, ...P(c[k], 120 * k), col[k], small ? 5 : 6)); g.arrow(cx, cy, ...V, C.ink, 4); g.text('v_{ref}', ...P(m + (small ? .26 : .13), a), { math: true, size: 22, bold: true, align: 'center' });
+    };
+    const compare = (X, W, y0, H, yp, dy, T) => { // triangle, control voltages, pulses over T carrier periods
+      const f = g.axes(X, y0, W, H, [0, T], [-1.12, 1.12], '', ''), tri = []; for (let k = 0; k <= 2 * T; k++) tri.push(f.at(k / 2, k % 2 ? -1 : 1)); g.line(tri, C.ink, 2.6); g.text('+1', X - 8, f.Y(1), { size: 16, align: 'right' }); g.text('−1', X - 8, f.Y(-1), { size: 16, align: 'right' });
+      c.forEach((v, k) => g.line([f.at(0, v), f.at(T, v)], col[k], 3.2)); const o = [0, 1, 2].sort((i, j) => c[j] - c[i]), ly = o.map((k) => f.Y(c[k])); for (let i = 1; i < 3; i++) ly[i] = Math.max(ly[i], ly[i - 1] + 23); o.forEach((k, i) => g.text('v_{control,' + N[k] + '}', X + W + 10, ly[i], { math: true, size: 20, color: col[k] }));
+      N.forEach((n, k) => { const y = yp + dy * k, q = [[X, y]]; for (let i = 0; i < T; i++) { const l = f.X(i + (1 - d[k]) / 2), r = f.X(i + (1 + d[k]) / 2); g.line([[l, f.Y(c[k])], [l, y]], col[k] + '66', 1.2, [4, 4]); g.line([[r, f.Y(c[k])], [r, y]], col[k] + '66', 1.2, [4, 4]); g.circle(l, f.Y(c[k]), 4, col[k]); g.circle(r, f.Y(c[k]), 4, col[k]); x.globalAlpha = .16; g.poly([[l, y], [l, y - 30], [r, y - 30], [r, y]], col[k]); x.globalAlpha = 1; q.push([l, y], [l, y - 30], [r, y - 30], [r, y]); } q.push([X + W, y]); g.line(q, col[k], 3); g.text(n, X - 14, y - 14, { size: 22, bold: true, color: col[k], align: 'right' }); g.text((100 * d[k]).toFixed(0) + ' %', X + W + 14, y - 14, { size: 20, bold: true, color: col[k] }); }); return f;
+    };
+    if (!period) {
+      g.text('Project v_{ref} on the three phase axes', 20, 20, { size: 22, bold: true }); vector(215, 255, 160, false); g.text('Compare the three values with the triangle', 500, 20, { size: 22, bold: true }); compare(520, 540, 46, 190, 288, 44, 2);
+      const s = g.axes(520, 412, 540, 72, [0, 360], [-1.05, 1.05], '', ''); [0, 1, 2].forEach((k) => s.plot((w) => m * Math.cos((w - 120 * k) * D), col[k], 2.4)); s.cursor(a); c.forEach((v, k) => s.dot(a, v, col[k])); g.text('one turn', 1074, 440, { size: 18 }); g.text('of the vector', 1074, 462, { size: 18 });
+    } else {
+      vector(146, 128, 98, true); const f = compare(330, 365, 14, 200, 262, 46, 1), act = [...new Set(S.map((s) => s[2]))].filter((s) => s !== '000' && s !== '111'), now = S.find((s) => u <= s[1]) || S[0], st = now[2], y = 372; f.cursor(u, C.ink); g.line([[f.X(u), 14], [f.X(u), 426]], C.ink, 2);
+      S.forEach(([l, r, s]) => { const on = s === st, w = f.X(r) - f.X(l); x.globalAlpha = on ? .4 : .14; g.poly([[f.X(l), y], [f.X(r), y], [f.X(r), y + 50], [f.X(l), y + 50]], vc(s, act)); x.globalAlpha = 1; g.line([[f.X(l), y], [f.X(l), y + 50]], '#fff', 2); if (w > 36) g.text(s, (f.X(l) + f.X(r)) / 2, y + 15, { size: 18, align: 'center', bold: on }); else if (w > 11) { x.save(); x.translate((f.X(l) + f.X(r)) / 2, y + 25); x.rotate(-Math.PI / 2); g.text(s, 0, 0, { size: 16, align: 'center', bold: on }); x.restore(); } if (w > 36) g.text(NM[s], (f.X(l) + f.X(r)) / 2, y + 38, { math: true, size: 18, align: 'center', color: vc(s, act) }); });
+      g.text('W V U', 316, y + 25, { size: 19, bold: true, align: 'right' }); g.text(st, 146, 296, { size: 40, bold: true, align: 'center', color: vc(st, act) }); const up = N.filter((n, k) => st[2 - k] === '1'); g.text(up.length === 0 ? 'all legs low' : up.length === 3 ? 'all legs high' : up.join(' and ') + ' high', 146, 332, { size: 20, align: 'center' });
+      const share = (s) => S.filter((z) => z[2] === s).reduce((v, z) => v + z[1] - z[0], 0), rows = ['000', ...act, '111'], Y = 474, W = 700; g.text('Share of the carrier period', 60, 454, { size: 20, bold: true }); let z = 60; rows.forEach((s) => { const w = share(s) * W; if (w < .5) return; x.globalAlpha = s === st ? 1 : .55; g.poly([[z, Y], [z + w, Y], [z + w, Y + 38], [z, Y + 38]], vc(s, act)); x.globalAlpha = 1; g.line([[z, Y], [z, Y + 38]], '#fff', 2); if (w > 62) g.text((100 * share(s)).toFixed(1) + ' %', z + w / 2, Y + 19, { size: 20, bold: true, color: '#fff', align: 'center' }); if (w > 26) g.text(NM[s], z + w / 2, Y + 58, { math: true, size: 22, align: 'center', color: vc(s, act) }); z += w; });
+    }
+    this.o = [0, 1, 2].sort((i, j) => c[j] - c[i]).map((k) => N[k]); this.S = S;
+  },
+  info(p) { if (period) { const q = [...new Set(this.S.slice(0, Math.ceil(this.S.length / 2)).map((s) => s[2]))]; return `Sequence <b>${q.join(' – ')}</b>, then backwards. At each crossing only one leg switches.`; } return `Leg <b>${this.o[0]}</b> has the highest control voltage now and stays high for the longest time, leg <b>${this.o[2]}</b> for the shortest.`; },
+});
+</script>
+</body>
+</html>

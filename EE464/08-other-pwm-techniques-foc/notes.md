@@ -389,14 +389,28 @@ Look at the height of the tip above the direction of $v_1$. The part $v_1$ has n
 **Click 4.** $540/\sqrt3=312$ V, or 220 V rms. The same number appears again with the third harmonic injection.
 
 ## 57. PWM Generation
-The vector can also be produced with a carrier. On the left the reference vector is projected on the three phase axes; this gives three control voltages. On the right they are compared with the triangle. Each crossing switches one leg.
+The vector can also be produced with a carrier.
 
-As the vector turns, the three horizontal lines move up and down like sine waves. During one carrier period they are nearly constant. The highest line belongs to the leg that stays high for the longest time.
+- **Left:** the reference vector is projected on the axes of the three phases. This gives three control voltages. A negative value points against its axis.
+- **Right:** the three control voltages are compared with one triangle. A leg is high while its control voltage is above the triangle, so every crossing switches one leg. The percentages are the shares of the period in which the legs are high.
+- **Below:** as the vector turns, the control voltages follow three sine waves.
+
+The vector turns slowly here and two carrier periods fill the picture. In a real inverter there are many carrier periods in one turn, so the control voltages are nearly constant during each of them.
+
+The highest line belongs to the leg that stays high for the longest time. Reduce the length of the vector: the three lines come closer together, and all legs approach 50 %.
 
 ## 58. PWM Generation
-Follow one carrier period from the left. At the peak of the triangle all legs are low: 000. The line of U is crossed first (001), then V (011), then W (111). In the second half the order is reversed.
+This is one carrier period of the previous slide in slow motion. The vertical line moves through the period. The digits are the states of the legs in the order W V U, as before.
 
-Check the numbers: $\phi=46°$ and $|v_{ref}|=V_{DC}/3$ give $T_1=\frac{1}{\sqrt 3}\sin 14°=14\ \%$ and $T_3=\frac{1}{\sqrt 3}\sin 46°=41.5\ \%$. The zero time is 44.5 %. The figure uses pure sine references, so it is divided unequally, 26.8 % for $v_0$ and 17.7 % for $v_7$. Space vector PWM divides it into equal halves of 22.3 %.
+Start at the peak of the triangle: all legs are low, 000. The line of U is crossed first (001), then V (011), then W (111). In the second half the order is reversed. Only one leg switches at each crossing.
+
+Check the shares for $\phi=46°$ and $|v_{ref}|=V_{DC}/3$, which is 66.7 % of $V_{DC}/2$:
+
+$$T_1=\frac{1}{\sqrt 3}\sin 14°=14\ \%,\qquad T_3=\frac{1}{\sqrt 3}\sin 46°=41.5\ \%$$
+
+The zero time is the rest, 44.5 %. The figure uses pure sine references, so this time is divided unequally: 26.8 % for $v_0$ and 17.7 % for $v_7$. Space vector PWM divides it into equal halves of 22.3 %.
+
+Change the angle: in the next sector $v_1$ is replaced by $v_2$, and the sequence becomes 000, 010, 011, 111.
 
 ## 59. PWM Generation
 The order $000\to001\to011\to111$ changes one digit at each step, so only one leg switches at a time. In the second half of the period the sequence runs backwards: $111\to011\to001\to000$. The next period can start with 000 again without an extra switching.
@@ -468,25 +482,33 @@ It looks like magic, but it is allowed. Each leg is limited to $\pm V_{DC}/2$ ag
 So we may add the same voltage to all three legs without changing anything for the motor. If this common voltage is negative when a leg reference has its positive peak, the peak becomes lower and there is room for a larger sine wave. The third harmonic does this.
 
 ## 68. Third Harmonic Injection (THIPWM)
-The output of leg U with a sine reference. The solid curve just touches the two rails of the DC link: this is the limit $\hat V=V_{DC}/2$. The dashed curve is a larger reference that we would like to have. Its peaks lie outside the rails, and no leg can produce them.
+**Click 1:** the left side shows the dc link and leg U. The output U is measured against the midpoint $o$. The two rails of the dc link are the dashed limits of the diagram.
+
+The grey curve is the voltage we want. Its peak is 15.5 % higher than $V_{DC}/2$. The leg cannot produce the red part. There the upper switch is closed for 100 % of the time, and more is not possible. The blue curve is what remains.
+
+Reduce the modulation index to 100 %: the sine just touches the rails. This is the limit of a sine reference, $\hat V=V_{DC}/2$.
 
 ## 69. Third Harmonic Injection (THIPWM)
-This waveform stays inside the rails, although its fundamental is larger than $V_{DC}/2$. The top is flat with two small humps. It is
+The blue curve is the voltage of leg U. It stays inside the rails, although its fundamental, the dashed curve, is 15.5 % higher than $V_{DC}/2$. The top is flat with two small humps. It is
 
 $$v(t)=\hat V_1\sin\omega t+\hat V_3\sin 3\omega t$$
 
-At the peak of the fundamental, $\omega t=90°$, the third harmonic has its negative peak and pulls the sum down. At $30°$ it lifts the sum up, where there is still room.
+At the peak of the fundamental, $\omega t=90°$, the third harmonic (purple) has its negative peak and pulls the sum down. At $30°$ it lifts the sum up, where there is still room.
+
+Move the slider to 0 %: without the third harmonic the same fundamental leaves the rails.
 
 ## 70. Third Harmonic Injection (THIPWM)
 The best amplitude of the third harmonic is $\frac{1}{6}$ of the fundamental. The sum then has its maxima where
 
 $$\cos\omega t+\frac{3}{6}\cos 3\omega t=0\ \Rightarrow\ \omega t=60°,\,120°$$
 
-At $\omega t=\pi/3$ the third harmonic is zero, $\sin 180°=0$. Only the fundamental remains, and it must equal the limit:
+These are the green points. At $\omega t=\pi/3$ the third harmonic is zero, $\sin 180°=0$. Only the fundamental remains, and it must equal the limit:
 
 $$\hat V_1\sin 60°=\frac{V_{DC}}{2}\ \Rightarrow\ \hat V_1=\frac{V_{DC}}{\sqrt 3}=0.577\,V_{DC}$$
 
-The peak-to-peak value is $\frac{2}{\sqrt 3}V_{DC}=\frac{2}{3}\sqrt 3\,V_{DC}$, as written in the figure. It is 15 % more than the distance of the rails.
+The peak-to-peak value of the fundamental is $\frac{2}{\sqrt 3}V_{DC}=\frac{2}{3}\sqrt 3\,V_{DC}$, as written in the figure. It is 15.5 % more than the distance of the rails.
+
+Move the slider: below 115.5 % the green points lie under the rail. Above it they leave the rails, and the index is too high.
 
 ## 71. Third Harmonic Injection (THIPWM): Why 1/6?
 We look for the third harmonic that makes the peak of the sum as low as possible.
@@ -500,9 +522,17 @@ The lower graph shows the peak for all values of $k$. With $k=0$ the peak is 1. 
 **Click 3.** Now let the peak touch the rail. $\frac{2}{\sqrt3}=1.155$ is the gain of 15.5 % over sinusoidal PWM.
 
 ## 72. Third Harmonic Injection (THIPWM)
-Three times $120°$ is $360°$, so the third harmonics of the three legs are in phase: this is the black curve. It is the same in all legs and cancels in every line voltage.
+Three times $120°$ is $360°$, so the third harmonics of the three legs are in phase.
 
-The solid curves are the phase voltages of the motor, pure sine waves. The dashed curves are the leg voltages against the midpoint of the DC link. The difference between them is the potential of the star point, which oscillates with three times the output frequency. Condition: the star point must not be connected. With a neutral wire a third harmonic current would flow.
+- **Upper diagram:** the voltages of the three legs against the midpoint $o$. They stay inside the rails.
+- **Middle:** the star point N of the motor. With equal windings its potential is the average of the three legs. The fundamentals cancel in this average, only the third harmonic is left.
+- **Lower diagram:** a winding lies between its leg and N. The third harmonic is on both sides and disappears in the difference. The windings see pure sine waves with a peak of $1.155\,V_{DC}/2=312$ V.
+
+The right side shows the potentials of the present moment as heights. The bar N moves up and down with three times the output frequency.
+
+Set the third harmonic to 0 %: the winding voltages do not change, but the legs would have to leave the rails.
+
+Condition: the star point must not be connected. With a neutral wire a third harmonic current would flow.
 
 ## 73. Common-Mode Voltage
 The winding does not see the common voltage, but the machine as a whole does. The third harmonic is only its slow part. The real waveform is a staircase with the switching frequency.
@@ -523,9 +553,13 @@ $$V_{phase,rms}=\frac{\hat V_1}{\sqrt 2}=\frac{V_{DC}}{\sqrt 3\sqrt 2}=\frac{540
 Compared with 191 V this is 15.5 % more. The grid had 231 V, so 95 % of the rated voltage is now available. In the line voltage it is 382 V in place of 331 V.
 
 ## 75. Third Harmonic Injection (THIPWM)
-The animation raises the modulation index from zero. Up to 100 % (a peak of $V_{DC}/2$) a pure sine reference would also fit between the rails. From 100 % to 115 % only the waveform with the third harmonic does.
+The modulation index rises from zero to 115.5 %, where 100 % is a fundamental with the peak $V_{DC}/2$. Touch the slider to set it yourself. The numbers below give the rms value of the phase voltage for $V_{DC}=540$ V.
 
-Watch the top of the curve: the humps touch the rail at 115 %, and the fundamental then has the peak-to-peak value $\frac{2}{3}\sqrt 3\,V_{DC}$. Beyond this point overmodulation begins, also with this method.
+- **Up to 100 %:** a pure sine reference would also fit between the rails. At 100 % the phase voltage is 191 V.
+- **From 100 % to 115.5 %:** only the waveform with the third harmonic fits. Choose "sine only" to see the part that is missing.
+- **At 115.5 %:** the humps touch the rails. The phase voltage is 220 V.
+
+Beyond this point overmodulation begins, also with this method. The percentages at the switches show how long each switch is closed in one switching period, at the moment of the dashed line.
 
 ## 76. How about SVPWM?
 One active vector has the length $\frac{2}{3}V_{DC}$. Two neighbours with 50 % each give the middle of the side of the hexagon:

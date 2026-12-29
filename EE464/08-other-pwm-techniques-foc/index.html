@@ -955,30 +955,40 @@
 
 <section class="slide" data-title="PWM Generation">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>PWM Generation</h2></div></div>
-  <div class="body l-fig">
+  <div class="body l-fig" style="--fs:1.1">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59110ff0ebbd1a1c7143886d/1494290426838/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59110ff0ebbd1a1c7143886d/1494290426838/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_carrier.html?embed&amp;view=turn" title="Space vector projected on the phase axes and compared with the triangle" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The vector can also be produced with a carrier. On the left the reference vector is projected on the three phase axes; this gives three control voltages. On the right they are compared with the triangle. Each crossing switches one leg.</p>
-    <p>As the vector turns, the three horizontal lines move up and down like sine waves. During one carrier period they are nearly constant. The highest line belongs to the leg that stays high for the longest time.</p>
+    <p>The vector can also be produced with a carrier.</p>
+    <ul>
+    <li><strong>Left:</strong> the reference vector is projected on the axes of the three phases. This gives three control voltages. A negative value points against its axis.</li>
+    <li><strong>Right:</strong> the three control voltages are compared with one triangle. A leg is high while its control voltage is above the triangle, so every crossing switches one leg. The percentages are the shares of the period in which the legs are high.</li>
+    <li><strong>Below:</strong> as the vector turns, the control voltages follow three sine waves.</li>
+    </ul>
+    <p>The vector turns slowly here and two carrier periods fill the picture. In a real inverter there are many carrier periods in one turn, so the control voltages are nearly constant during each of them.</p>
+    <p>The highest line belongs to the leg that stays high for the longest time. Reduce the length of the vector: the three lines come closer together, and all legs approach 50 %.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="PWM Generation">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>PWM Generation</h2></div></div>
-  <div class="body l-split" style="--fs:1.2">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t2">Switching Sequence: 000-001-011-111</p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59111028c534a5947d523098/1494290481944/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59111028c534a5947d523098/1494290481944/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_carrier.html?embed&amp;view=period" title="One carrier period with the switching sequence" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>Follow one carrier period from the left. At the peak of the triangle all legs are low: 000. The line of U is crossed first (001), then V (011), then W (111). In the second half the order is reversed.</p>
-    <p>Check the numbers: <span class="tex">\phi=46°</span> and <span class="tex">|v_{ref}|=V_{DC}/3</span> give <span class="tex">T_1=\frac{1}{\sqrt 3}\sin 14°=14\ \%</span> and <span class="tex">T_3=\frac{1}{\sqrt 3}\sin 46°=41.5\ \%</span>. The zero time is 44.5 %. The figure uses pure sine references, so it is divided unequally, 26.8 % for <span class="tex">v_0</span> and 17.7 % for <span class="tex">v_7</span>. Space vector PWM divides it into equal halves of 22.3 %.</p>
+    <p>This is one carrier period of the previous slide in slow motion. The vertical line moves through the period. The digits are the states of the legs in the order W V U, as before.</p>
+    <p>Start at the peak of the triangle: all legs are low, 000. The line of U is crossed first (001), then V (011), then W (111). In the second half the order is reversed. Only one leg switches at each crossing.</p>
+    <p>Check the shares for <span class="tex">\phi=46°</span> and <span class="tex">|v_{ref}|=V_{DC}/3</span>, which is 66.7 % of <span class="tex">V_{DC}/2</span>:</p>
+    <p><span class="tex d">T_1=\frac{1}{\sqrt 3}\sin 14°=14\ \%,\qquad T_3=\frac{1}{\sqrt 3}\sin 46°=41.5\ \%</span></p>
+    <p>The zero time is the rest, 44.5 %. The figure uses pure sine references, so this time is divided unequally: 26.8 % for <span class="tex">v_0</span> and 17.7 % for <span class="tex">v_7</span>. Space vector PWM divides it into equal halves of 22.3 %.</p>
+    <p>Change the angle: in the next sector <span class="tex">v_1</span> is replaced by <span class="tex">v_2</span>, and the sequence becomes 000, 010, 011, 111.</p>
   </aside>
 </section>
 
@@ -1154,53 +1164,57 @@
 
 <section class="slide" data-title="Third Harmonic Injection (THIPWM)">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Third Harmonic Injection (THIPWM)</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:1.0">
     <div class="txt">
       <p class="t2" data-step="1">A sinusoidal reference voltage output:</p>
     </div>
-    <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590687ddff7c50866d9f4f1d/1493600229378/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590687ddff7c50866d9f4f1d/1493600229378/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    <div class="med" data-step="1">
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_third_harmonic.html?embed&amp;view=sine" title="Sine reference and the rails of the dc link" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The output of leg U with a sine reference. The solid curve just touches the two rails of the DC link: this is the limit <span class="tex">\hat V=V_{DC}/2</span>. The dashed curve is a larger reference that we would like to have. Its peaks lie outside the rails, and no leg can produce them.</p>
+    <p><strong>Click 1:</strong> the left side shows the dc link and leg U. The output U is measured against the midpoint <span class="tex">o</span>. The two rails of the dc link are the dashed limits of the diagram.</p>
+    <p>The grey curve is the voltage we want. Its peak is 15.5 % higher than <span class="tex">V_{DC}/2</span>. The leg cannot produce the red part. There the upper switch is closed for 100 % of the time, and more is not possible. The blue curve is what remains.</p>
+    <p>Reduce the modulation index to 100 %: the sine just touches the rails. This is the limit of a sine reference, <span class="tex">\hat V=V_{DC}/2</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Third Harmonic Injection (THIPWM)">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Third Harmonic Injection (THIPWM)</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:1.0">
     <div class="txt">
       <p class="t2">Assume you apply a waveform like that:</p>
       <p class="t2">which composes of the fundamental and a third-harmonic component</p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068b67725e256add1f37f5/1493601135313/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068b67725e256add1f37f5/1493601135313/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_third_harmonic.html?embed&amp;view=sum" title="Reference with a third harmonic" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>This waveform stays inside the rails, although its fundamental is larger than <span class="tex">V_{DC}/2</span>. The top is flat with two small humps. It is</p>
+    <p>The blue curve is the voltage of leg U. It stays inside the rails, although its fundamental, the dashed curve, is 15.5 % higher than <span class="tex">V_{DC}/2</span>. The top is flat with two small humps. It is</p>
     <p><span class="tex d">v(t)=\hat V_1\sin\omega t+\hat V_3\sin 3\omega t</span></p>
-    <p>At the peak of the fundamental, <span class="tex">\omega t=90°</span>, the third harmonic has its negative peak and pulls the sum down. At <span class="tex">30°</span> it lifts the sum up, where there is still room.</p>
+    <p>At the peak of the fundamental, <span class="tex">\omega t=90°</span>, the third harmonic (purple) has its negative peak and pulls the sum down. At <span class="tex">30°</span> it lifts the sum up, where there is still room.</p>
+    <p>Move the slider to 0 %: without the third harmonic the same fundamental leaves the rails.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Third Harmonic Injection (THIPWM)">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Third Harmonic Injection (THIPWM)</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:1.0">
     <div class="txt">
       <p class="t2">Such that <span class="tex">V = \dfrac{V_{DC}}{2}</span> at <span class="tex">\pi/3</span></p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068e15e6f2e142b4adbe4f/1493601820281/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068e15e6f2e142b4adbe4f/1493601820281/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_third_harmonic.html?embed&amp;view=limit" title="Fundamental, third harmonic and their sum" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>The best amplitude of the third harmonic is <span class="tex">\frac{1}{6}</span> of the fundamental. The sum then has its maxima where</p>
     <p><span class="tex d">\cos\omega t+\frac{3}{6}\cos 3\omega t=0\ \Rightarrow\ \omega t=60°,\,120°</span></p>
-    <p>At <span class="tex">\omega t=\pi/3</span> the third harmonic is zero, <span class="tex">\sin 180°=0</span>. Only the fundamental remains, and it must equal the limit:</p>
+    <p>These are the green points. At <span class="tex">\omega t=\pi/3</span> the third harmonic is zero, <span class="tex">\sin 180°=0</span>. Only the fundamental remains, and it must equal the limit:</p>
     <p><span class="tex d">\hat V_1\sin 60°=\frac{V_{DC}}{2}\ \Rightarrow\ \hat V_1=\frac{V_{DC}}{\sqrt 3}=0.577\,V_{DC}</span></p>
-    <p>The peak-to-peak value is <span class="tex">\frac{2}{\sqrt 3}V_{DC}=\frac{2}{3}\sqrt 3\,V_{DC}</span>, as written in the figure. It is 15 % more than the distance of the rails.</p>
+    <p>The peak-to-peak value of the fundamental is <span class="tex">\frac{2}{\sqrt 3}V_{DC}=\frac{2}{3}\sqrt 3\,V_{DC}</span>, as written in the figure. It is 15.5 % more than the distance of the rails.</p>
+    <p>Move the slider: below 115.5 % the green points lie under the rail. Above it they leave the rails, and the index is too high.</p>
   </aside>
 </section>
 
@@ -1229,18 +1243,25 @@
 
 <section class="slide" data-title="Third Harmonic Injection (THIPWM)">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Third Harmonic Injection (THIPWM)</h2></div></div>
-  <div class="body l-split" style="--fs:1.2">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t2">What is the phase voltage?</p>
       <p class="t3">Third harmonic cancels itself (common-mode voltage), the potential of the neutral votlage is oscillating, but the winding doesn't see this change and observe a pure sinusoidal.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590691aed1758ec4d7664141/1493602742473/ThirdHarmonics.png?format=500w" alt="Third Harmonic Injection (THIPWM)" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590691aed1758ec4d7664141/1493602742473/ThirdHarmonics.png?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_third_harmonic.html?embed&amp;view=phases" title="Leg voltages, star point and winding voltages" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>Three times <span class="tex">120°</span> is <span class="tex">360°</span>, so the third harmonics of the three legs are in phase: this is the black curve. It is the same in all legs and cancels in every line voltage.</p>
-    <p>The solid curves are the phase voltages of the motor, pure sine waves. The dashed curves are the leg voltages against the midpoint of the DC link. The difference between them is the potential of the star point, which oscillates with three times the output frequency. Condition: the star point must not be connected. With a neutral wire a third harmonic current would flow.</p>
+    <p>Three times <span class="tex">120°</span> is <span class="tex">360°</span>, so the third harmonics of the three legs are in phase.</p>
+    <ul>
+    <li><strong>Upper diagram:</strong> the voltages of the three legs against the midpoint <span class="tex">o</span>. They stay inside the rails.</li>
+    <li><strong>Middle:</strong> the star point N of the motor. With equal windings its potential is the average of the three legs. The fundamentals cancel in this average, only the third harmonic is left.</li>
+    <li><strong>Lower diagram:</strong> a winding lies between its leg and N. The third harmonic is on both sides and disappears in the difference. The windings see pure sine waves with a peak of <span class="tex">1.155\,V_{DC}/2=312</span> V.</li>
+    </ul>
+    <p>The right side shows the potentials of the present moment as heights. The bar N moves up and down with three times the output frequency.</p>
+    <p>Set the third harmonic to 0 %: the winding voltages do not change, but the legs would have to leave the rails.</p>
+    <p>Condition: the star point must not be connected. With a neutral wire a third harmonic current would flow.</p>
   </aside>
 </section>
 
@@ -1287,14 +1308,19 @@
 
 <section class="slide" data-title="Third Harmonic Injection (THIPWM)">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Third Harmonic Injection (THIPWM)</h2></div></div>
-  <div class="body l-fig">
+  <div class="body l-fig" style="--fs:1.1">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/thipwm.gif" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_third_harmonic.html?embed&amp;view=index" title="Modulation index up to 115 percent" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The animation raises the modulation index from zero. Up to 100 % (a peak of <span class="tex">V_{DC}/2</span>) a pure sine reference would also fit between the rails. From 100 % to 115 % only the waveform with the third harmonic does.</p>
-    <p>Watch the top of the curve: the humps touch the rail at 115 %, and the fundamental then has the peak-to-peak value <span class="tex">\frac{2}{3}\sqrt 3\,V_{DC}</span>. Beyond this point overmodulation begins, also with this method.</p>
+    <p>The modulation index rises from zero to 115.5 %, where 100 % is a fundamental with the peak <span class="tex">V_{DC}/2</span>. Touch the slider to set it yourself. The numbers below give the rms value of the phase voltage for <span class="tex">V_{DC}=540</span> V.</p>
+    <ul>
+    <li><strong>Up to 100 %:</strong> a pure sine reference would also fit between the rails. At 100 % the phase voltage is 191 V.</li>
+    <li><strong>From 100 % to 115.5 %:</strong> only the waveform with the third harmonic fits. Choose &quot;sine only&quot; to see the part that is missing.</li>
+    <li><strong>At 115.5 %:</strong> the humps touch the rails. The phase voltage is 220 V.</li>
+    </ul>
+    <p>Beyond this point overmodulation begins, also with this method. The percentages at the switches show how long each switch is closed in one switching period, at the moment of the dashed line.</p>
   </aside>
 </section>
 
