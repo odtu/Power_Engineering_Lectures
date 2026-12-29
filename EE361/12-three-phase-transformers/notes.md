@@ -166,9 +166,16 @@ The table collects the slides on the four connections. Cover a column and fill i
 The uses are common practice, not strict rules.
 
 ## 26. Explore: Connection Types
-Choose the connection of both sides and step through the construction. Load the preset of the lecture example (Δ-Y, 10 kV/230 V) and of Sen's example (Y-Δ, 1330/230 V) and compare the line ratio with the turns ratio.
+The two windings of one limb see the same flux, so their voltages are in phase and their ratio is $N_1/N_2 = 25$. This is true for every connection. In the picture one colour is one limb, and the windings of one colour are always parallel on both sides.
 
-Then reverse the wiring of the delta. The 30° shift changes its sign, the magnitudes do not. This is why two transformers may only be connected in parallel if their vector groups match.
+The connection decides only what a winding sees. In a delta it sees the line voltage. In a star it sees the voltage from line to neutral, which is $\sqrt3$ smaller and 30° behind $V_{AB}$. Read the row of values from left to right: purple steps change the size and the angle.
+
+- **Y-Y:** the two purple steps cancel, so the ratio is 25 and there is no shift.
+- **Y-Δ:** only the first step remains. The line ratio is $25\sqrt3 = 43.3$, and $V_{ab}$ lags by 30°.
+- **Δ-Y:** only the last step remains. The line ratio is $25/\sqrt3 = 14.4$, and $V_{ab}$ leads by 30°.
+- **Δ-Δ:** no purple step at all, ratio 25 and no shift.
+
+At 50 Hz, 30° is 1.67 ms. The sign belongs to the way the delta is wired here, with winding a between A and B. If the delta is closed the other way round, the sign changes. Transformers may be connected in parallel only if their shifts are equal. The link opens the page of Prof. Keysan, where you can also change the wiring.
 
 ## 27. Why the Shift Matters: Parallel Operation
 For the calculation of one transformer the 30° can be ignored. When two transformers feed the same busbar, it decides between normal service and a fault.

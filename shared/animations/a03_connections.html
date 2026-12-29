@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connection types: where the √3 and the 30° come from</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// Both windings of one limb see the same flux, so they are in phase. The circuits are drawn as phasor diagrams: windings of one limb (one colour) are parallel.
+// Delta: winding a from A to B, dot at A. Line voltage 10 kV, N1 : N2 = 25 : 1.
+const D = Math.PI / 180, S3 = Math.sqrt(3), VL = 10000, NR = 25, V = (v) => (v >= 1000 ? (v / 1000).toFixed(v >= 9999 ? 0 : 2) + ' kV' : v.toFixed(0) + ' V');
+Anim({ w: 1000, h: 590, speed: 1,
+  controls: { c: { label: 'Primary – secondary', options: { yy: 'Y – Y', yd: 'Y – Δ', dy: 'Δ – Y', dd: 'Δ – Δ' }, value: 'dy' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, col = [C.red, C.orange, C.blue], pY = p.c[0] === 'y', sY = p.c[1] === 'y', TEAL = '#00798c';
+    const wp = pY ? 90 : 120, rot = wp - (sY ? 90 : 120), v1 = pY ? VL / S3 : VL, v2 = v1 / NR, vl = sY ? v2 * S3 : v2; // angle of winding a; V_AB stands at 120°
+    const w = 2 * Math.PI * t / 6, at = (cx, cy, r, d) => [cx + r * Math.cos(d * D), cy - r * Math.sin(d * D)];
+    const coil = (a, b, c, wd) => { // from a to b, dot at b
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, q = (s, n) => [a[0] + ux * s + uy * n, a[1] + uy * s - ux * n], h = Math.min(38, L * .33), z = [a];
+      for (let i = 0; i <= 80; i++) z.push(q(L / 2 - h + 2 * h * i / 80, 12 * Math.abs(Math.sin(i / 80 * 5 * Math.PI)))); z.push(b); g.line(z, c, wd); g.circle(...q(L / 2 + h + 7, 10), 4.5, c);
+    };
+    const circuit = (cx, cy, star, turn, names, color, title, sub) => {
+      const R = 84, T = [90, -30, 210].map((d) => at(cx, cy, R, d + turn)), n = [cx, cy];
+      for (const i of [2, 1, 0]) coil(star ? n : T[(i + 1) % 3], T[i], col[i], i ? 2.8 : 4.6);
+      T.forEach((q, i) => { g.circle(...q, 5.5, '#fff', C.ink, 2.2); g.text(names[i], ...at(cx, cy, R + 21, [90, -30, 210][i] + turn), { size: 23, bold: true, align: 'center' }); });
+      if (star) { g.circle(...n, 5, C.ink); }
+      const off = (q) => { const m = 30 + turn; return [q[0] + 38 * Math.cos(m * D), q[1] - 38 * Math.sin(m * D)]; }, u = off(T[1]), v = off(T[0]); // line voltage arrow outside the side A–B
+      g.arrow(u[0] + .1 * (v[0] - u[0]), u[1] + .1 * (v[1] - u[1]), u[0] + .9 * (v[0] - u[0]), u[1] + .9 * (v[1] - u[1]), color, 4); const m = [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2]; g.text('V_{' + names[0] + names[1] + '}', m[0] + 30 * Math.cos((30 + turn) * D), m[1] - 24 * Math.sin((30 + turn) * D), { size: 24, math: true, color, align: 'center' });
+      g.text(title, cx, 14, { size: 21, bold: true, align: 'center', color }); g.text(sub, cx, 40, { size: 17, align: 'center', color: C.grey });
+    };
+    circuit(140, 188, pY, 0, 'ABC', C.ink, 'Primary ' + (pY ? 'Y' : 'Δ'), pY ? 'a winding sees line to neutral' : 'a winding sees line to line');
+    circuit(836, 188, sY, rot, 'abc', TEAL, 'Secondary ' + (sY ? 'Y' : 'Δ'), sY ? 'line = two windings in series' : 'line = one winding');
+
+    // --- core: one limb = one colour = one flux
+    const X = 340, Y = 72, W = 290, H = 204, q = 48, dx = 28, dy = -20, gap = (W - 3 * q) / 2, limb = [0, 1, 2].map((i) => X + i * (q + gap)), a = Y + 38, b = Y + H - 38, face = (z, c) => g.poly(z, c, C.ink, 1.6);
+    g.text('One limb, one flux: same colour, same phase', X + W / 2 + 8, 26, { size: 18, align: 'center', color: C.grey });
+    face([[X, Y], [X + W, Y], [X + W + dx, Y + dy], [X + dx, Y + dy]], '#eef0f3'); face([[X + W, Y], [X + W + dx, Y + dy], [X + W + dx, Y + H + dy], [X + W, Y + H]], '#b4bac4'); face([[X, Y], [X + W, Y], [X + W, Y + H], [X, Y + H]], C.steel);
+    for (const l of limb.slice(0, 2)) { const m = l + q, e = m + gap; face([[m, a], [e, a], [e, b], [m, b]], '#fff'); face([[m, a], [m + dx, a], [m + dx, b + dy], [m, b]], '#b4bac4'); face([[m, b], [m + dx, b + dy], [e, b + dy], [e, b]], '#eef0f3'); }
+    limb.forEach((l, i) => { const f = Math.sin(w - i * 120 * D), m = l + q / 2, k = Math.abs(f); x.globalAlpha = .16 * k; x.fillStyle = col[i]; x.fillRect(l, Y, q, H); x.globalAlpha = .25 + .75 * k; g.arrow(m, Y + H / 2 + 92 * f, m, Y + H / 2 - 92 * f, C.green, 5); x.globalAlpha = 1;
+      g.turns(l, l + q, [0, 1, 2, 3].map((j) => a + 20 + 13 * j), { dx, dy, color: col[i] }); g.turns(l, l + q, [0, 1].map((j) => a + 86 + 13 * j), { dx, dy, color: col[i] }); });
+    g.text('N_1', X - 14, a + 46, { size: 21, math: true, align: 'right' }); g.text('N_2', X - 14, a + 98, { size: 21, math: true, align: 'right' }); g.text('Φ', limb[2] + q / 2 + 34, Y + 17, { size: 20, math: true, color: C.green, align: 'right' });
+
+    // --- the way from line to line
+    const y = 342, box = [[90, 'V_{AB}', VL, C.ink, '#f1f1f3', 'line'], [363, 'V_1', v1, C.red, '#fbeef0', 'winding'], [637, 'V_2', v2, C.red, '#fbeef0', 'winding'], [910, 'V_{ab}', vl, TEAL, '#e6f3f5', 'line']];
+    box.forEach(([m, n, v, c, bg, s]) => { x.fillStyle = bg; x.beginPath(); x.roundRect(m - 88, y - 28, 176, 56, 9); x.fill(); g.text(n + ' =', m - 14, y - 8, { size: 23, math: true, color: c, align: 'right' }); g.text(V(v), m - 6, y - 8, { size: 22, bold: true }); g.text(s, m, y + 16, { size: 16, color: C.grey, align: 'center' }); });
+    [[182, pY ? '÷ √3' : 'same', pY ? '−30°' : '0°', pY], [455, '÷ 25', '0°, same flux', false], [729, sY ? '× √3' : 'same', sY ? '+30°' : '0°', sY]].forEach(([m, o, u, hot]) => { g.arrow(m, y, m + 90, y, hot ? C.purple : C.ink, 2.8); g.text(o, m + 41, y - 18, { size: 21, align: 'center', bold: hot, color: hot ? C.purple : C.ink }); g.text(u, m + 41, y + 19, { size: hot ? 20 : 17, align: 'center', bold: hot, color: hot ? C.purple : C.grey }); });
+
+    // --- waveforms (each one relative to its own peak) and phasors
+    const ax = g.axes(40, 410, 540, 150, [0, 720], [-1.1, 1.1], 'ωt', ''), now = (w / D) % 720, f1 = (d) => Math.cos((d - 90) * D), f2 = (d) => Math.cos((d - 90 + rot) * D);
+    ax.plot(f1, C.ink, 3); ax.plot(f2, TEAL, 3, 0, 720); if (!rot) ax.plot(f1, C.ink, 3, 0, 720, 0), g.line(Array.from({ length: 361 }, (_, i) => ax.at(2 * i, f1(2 * i))), C.ink, 3, [10, 12]); ax.cursor(now); ax.dot(now, f1(now), C.ink); ax.dot(now, f2(now), TEAL);
+    g.text('v_{AB}', 54, 398, { size: 21, math: true }); g.text('v_{ab}', 104, 398, { size: 21, math: true, color: TEAL }); g.text('(scaled to the same height)', 152, 398, { size: 16, color: C.grey });
+    if (rot) { const u = 450, z = u - rot, [m, n] = [Math.min(u, z), Math.max(u, z)]; for (const e of [m, n]) g.line([ax.at(e, 1), ax.at(e, 1.32)], C.purple, 1.6); g.poly([ax.at(m, 1.12), ax.at(n, 1.12), ax.at(n, 1.24), ax.at(m, 1.24)], C.purple); g.text('30° = 1.67 ms', ax.X(n) + 10, ax.Y(1.2), { size: 18, color: C.purple, bold: true }); }
+    const cx = 705, cy = 490, th = w / D; g.circle(cx, cy, 88, null, '#d5d5d5', 1.4); const ph = (d, r, c, wd) => { const e = at(cx, cy, r, d); g.arrow(cx, cy, ...e, c, wd); };
+    if (rot) { x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, 62, -(th) * D, -(th + rot) * D, rot > 0); x.closePath(); x.fillStyle = 'rgba(123,63,160,.28)'; x.fill(); }
+    ph(th, 86, C.ink, 4.5); ph(th + rot, rot ? 86 : 56, TEAL, 4.5); g.text('V_{AB}', ...at(cx, cy, 108, th - (rot >= 0 ? 6 : 0)), { size: 20, math: true, align: 'center' }); g.text('V_{ab}', ...(rot ? at(cx, cy, 108, th + rot + (rot > 0 ? 6 : -6)) : at(cx, cy, 60, th + 28)), { size: 20, math: true, color: TEAL, align: 'center' });
+    g.circle(cx, cy, 5, C.ink);
+    g.text(rot > 0 ? 'V_{ab} leads by 30°' : rot < 0 ? 'V_{ab} lags by 30°' : 'V_{ab} is in phase', 834, 442, { size: 21, bold: true, color: rot ? C.purple : C.ink }); g.text('Line ratio', 834, 482, { size: 18, color: C.grey }); g.text((VL / vl).toFixed(1) + ' : 1', 834, 508, { size: 26, bold: true }); g.text(p.c === 'yd' ? '= √3 · N_1/N_2' : p.c === 'dy' ? '= N_1/N_2 / √3' : '= N_1/N_2', 834, 538, { size: 18 });
+  } });
+</script>
+</body>
+</html>
