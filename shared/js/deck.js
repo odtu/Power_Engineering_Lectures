@@ -203,9 +203,9 @@
     menu._tabs.replaceChildren(...data.map((x) => { const b = h('button', { type: 'button', class: x.id === tab ? 'on' : '' }, x.id); b.addEventListener('click', () => { tab = x.id; rows(); }); return b; }));
     const out = [h('div', { class: 'cn' }, c.name)];
     c.lists.forEach((l, k) => {
-      if (k) out.push(h('h4', null, l.title));
+      if (k || l.title !== 'Lectures') out.push(h('h4', null, l.title));
       l.items.forEach(([week, title, p]) => {
-        const at = places[p], row = h('div', { class: 'rw' + (p === here ? ' cur' : '') }, h('span', { class: 'wk' }, 'Week ' + week), h('a', { href: url(p) }, title));
+        const at = places[p], row = h('div', { class: 'rw' + (p === here ? ' cur' : '') }, h('span', { class: 'wk' }, week ? 'Week ' + week : 'Extra'), h('a', { href: url(p) }, title));
         if (at && at[0] > 1 && p !== here) row.append(h('a', { class: 'at', href: url(p) + '#' + at[0], title: 'Continue where you stopped' }, 'slide ' + at[0] + ' of ' + at[1]));
         else if (p === here) row.append(h('span', { class: 'at', style: 'padding:7px 10px;color:var(--muted)' }, 'open now'));
         out.push(row);

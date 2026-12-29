@@ -28,40 +28,62 @@ All lectures online: <https://odtu.github.io/Power_Engineering_Lectures/>
 
 ### EE361 Electromechanical Energy Conversion-I
 
+#### Chapter I: Introduction to Power Systems
+
 | Week | Lecture | Folder |
 |---|---|---|
 | 1 | [Introduction](https://odtu.github.io/Power_Engineering_Lectures/EE361/01-introduction/) | `EE361/01-introduction` |
 | 2 | [AC Power Calculations](https://odtu.github.io/Power_Engineering_Lectures/EE361/02-ac-power-calculations/) | `EE361/02-ac-power-calculations` |
 | 3 | [3-Phase Systems](https://odtu.github.io/Power_Engineering_Lectures/EE361/03-3-phase-systems/) | `EE361/03-3-phase-systems` |
-| 4 | [Magnetic Circuits](https://odtu.github.io/Power_Engineering_Lectures/EE361/04-magnetic-circuits/) | `EE361/04-magnetic-circuits` |
-| 4 | [Magnetic Circuits 2](https://odtu.github.io/Power_Engineering_Lectures/EE361/05-magnetic-circuits-2/) | `EE361/05-magnetic-circuits-2` |
-| 5 | [Magnetic Losses](https://odtu.github.io/Power_Engineering_Lectures/EE361/06-magnetic-losses/) | `EE361/06-magnetic-losses` |
-| 5 | [AC Excitation, Mutual Inductance](https://odtu.github.io/Power_Engineering_Lectures/EE361/07-ac-excitation-mutual-inductance/) | `EE361/07-ac-excitation-mutual-inductance` |
-| 6 | [Ideal Transformers](https://odtu.github.io/Power_Engineering_Lectures/EE361/08-ideal-transformers/) | `EE361/08-ideal-transformers` |
-| 6 | [Practical Transformers](https://odtu.github.io/Power_Engineering_Lectures/EE361/09-practical-transformers/) | `EE361/09-practical-transformers` |
-| 7 | [No-Load and Short-Circuit Tests](https://odtu.github.io/Power_Engineering_Lectures/EE361/10-no-load-and-short-circuit-tests/) | `EE361/10-no-load-and-short-circuit-tests` |
-| 8 | [Voltage Regulation and Efficiency](https://odtu.github.io/Power_Engineering_Lectures/EE361/11-voltage-regulation-and-efficiency/) | `EE361/11-voltage-regulation-and-efficiency` |
-| 9 | [Three-Phase Transformers](https://odtu.github.io/Power_Engineering_Lectures/EE361/12-three-phase-transformers/) | `EE361/12-three-phase-transformers` |
-| 10 | [Electromechanical Energy Conversion](https://odtu.github.io/Power_Engineering_Lectures/EE361/13-electromechanical-energy-conversion/) | `EE361/13-electromechanical-energy-conversion` |
-| 11 | [Rotational Systems](https://odtu.github.io/Power_Engineering_Lectures/EE361/14-rotational-systems/) | `EE361/14-rotational-systems` |
-| 11 | [Multiply-Excited Systems](https://odtu.github.io/Power_Engineering_Lectures/EE361/15-multiply-excited-systems/) | `EE361/15-multiply-excited-systems` |
-| 12 | [DC Machines](https://odtu.github.io/Power_Engineering_Lectures/EE361/16-dc-machines/) | `EE361/16-dc-machines` |
-| 12 | [Review of DC Machines](https://odtu.github.io/Power_Engineering_Lectures/EE361/17-review-of-dc-machines/) | `EE361/17-review-of-dc-machines` |
-| 12 | [Speed Control of DC Motors](https://odtu.github.io/Power_Engineering_Lectures/EE361/18-speed-control-of-dc-motors/) | `EE361/18-speed-control-of-dc-motors` |
-| 13 | [Introduction to Power Electronics](https://odtu.github.io/Power_Engineering_Lectures/EE361/19-introduction-to-power-electronics/) | `EE361/19-introduction-to-power-electronics` |
-| 13 | [Introduction to Rectifiers](https://odtu.github.io/Power_Engineering_Lectures/EE361/20-introduction-to-rectifiers/) | `EE361/20-introduction-to-rectifiers` |
-| 14 | [Step-Down (Buck) Converters](https://odtu.github.io/Power_Engineering_Lectures/EE361/21-step-down-buck-converters/) | `EE361/21-step-down-buck-converters` |
-| 14 | [Step-Up (Boost) Converters](https://odtu.github.io/Power_Engineering_Lectures/EE361/22-step-up-boost-converters/) | `EE361/22-step-up-boost-converters` |
 
-To be updated:
+#### Chapter II: Magnetic Circuits
 
 | Week | Lecture | Folder |
 |---|---|---|
-| 3 | [Permanent Magnets](https://odtu.github.io/Power_Engineering_Lectures/EE361/23-permanent-magnets/) | `EE361/23-permanent-magnets` |
-| 4 | [Magnetic Energy](https://odtu.github.io/Power_Engineering_Lectures/EE361/24-magnetic-energy/) | `EE361/24-magnetic-energy` |
-| 11 | [Midterm-II Recitation](https://odtu.github.io/Power_Engineering_Lectures/EE361/25-midterm-ii-recitation/) | `EE361/25-midterm-ii-recitation` |
-| 13 | [DC Motors and Generators](https://odtu.github.io/Power_Engineering_Lectures/EE361/26-dc-motors-and-generators/) | `EE361/26-dc-motors-and-generators` |
-| 14 | [DC Machine Problems](https://odtu.github.io/Power_Engineering_Lectures/EE361/27-dc-machine-problems/) | `EE361/27-dc-machine-problems` |
+| 4 | [Magnetic Circuits](https://odtu.github.io/Power_Engineering_Lectures/EE361/04-magnetic-circuits/) | `EE361/04-magnetic-circuits` |
+| 5 | [Magnetic Circuits 2](https://odtu.github.io/Power_Engineering_Lectures/EE361/05-magnetic-circuits-2/) | `EE361/05-magnetic-circuits-2` |
+| 5 | [Magnetic Energy](https://odtu.github.io/Power_Engineering_Lectures/EE361/24-magnetic-energy/) | `EE361/24-magnetic-energy` |
+| 6 | [Magnetic Losses](https://odtu.github.io/Power_Engineering_Lectures/EE361/06-magnetic-losses/) | `EE361/06-magnetic-losses` |
+| 6 | [AC Excitation, Mutual Inductance](https://odtu.github.io/Power_Engineering_Lectures/EE361/07-ac-excitation-mutual-inductance/) | `EE361/07-ac-excitation-mutual-inductance` |
+
+#### Chapter III: Transformers
+
+| Week | Lecture | Folder |
+|---|---|---|
+| 7 | [Ideal Transformers](https://odtu.github.io/Power_Engineering_Lectures/EE361/08-ideal-transformers/) | `EE361/08-ideal-transformers` |
+| 7 | [Practical Transformers](https://odtu.github.io/Power_Engineering_Lectures/EE361/09-practical-transformers/) | `EE361/09-practical-transformers` |
+| 8 | [No-Load and Short-Circuit Tests](https://odtu.github.io/Power_Engineering_Lectures/EE361/10-no-load-and-short-circuit-tests/) | `EE361/10-no-load-and-short-circuit-tests` |
+| 8 | [Voltage Regulation and Efficiency](https://odtu.github.io/Power_Engineering_Lectures/EE361/11-voltage-regulation-and-efficiency/) | `EE361/11-voltage-regulation-and-efficiency` |
+| 9 | [Three-Phase Transformers](https://odtu.github.io/Power_Engineering_Lectures/EE361/12-three-phase-transformers/) | `EE361/12-three-phase-transformers` |
+
+#### Chapter IV: Electromechanical Energy Converters Basics
+
+| Week | Lecture | Folder |
+|---|---|---|
+| 10 | [Electromechanical Energy Conversion](https://odtu.github.io/Power_Engineering_Lectures/EE361/13-electromechanical-energy-conversion/) | `EE361/13-electromechanical-energy-conversion` |
+| 10 | [Rotational Systems](https://odtu.github.io/Power_Engineering_Lectures/EE361/14-rotational-systems/) | `EE361/14-rotational-systems` |
+| 10 | [Multiply-Excited Systems](https://odtu.github.io/Power_Engineering_Lectures/EE361/15-multiply-excited-systems/) | `EE361/15-multiply-excited-systems` |
+| 11 | [DC Machines](https://odtu.github.io/Power_Engineering_Lectures/EE361/16-dc-machines/) | `EE361/16-dc-machines` |
+| 11 | [Review of DC Machines](https://odtu.github.io/Power_Engineering_Lectures/EE361/17-review-of-dc-machines/) | `EE361/17-review-of-dc-machines` |
+| 12 | [DC Motors and Generators](https://odtu.github.io/Power_Engineering_Lectures/EE361/26-dc-motors-and-generators/) | `EE361/26-dc-motors-and-generators` |
+| 12 | [DC Machine Problems](https://odtu.github.io/Power_Engineering_Lectures/EE361/27-dc-machine-problems/) | `EE361/27-dc-machine-problems` |
+| 12 | [Midterm-II Recitation](https://odtu.github.io/Power_Engineering_Lectures/EE361/25-midterm-ii-recitation/) | `EE361/25-midterm-ii-recitation` |
+
+#### Chapter V: Power Electronics
+
+| Week | Lecture | Folder |
+|---|---|---|
+| 13 | [Introduction to Power Electronics](https://odtu.github.io/Power_Engineering_Lectures/EE361/19-introduction-to-power-electronics/) | `EE361/19-introduction-to-power-electronics` |
+| 14 | [Step-Down (Buck) Converters](https://odtu.github.io/Power_Engineering_Lectures/EE361/21-step-down-buck-converters/) | `EE361/21-step-down-buck-converters` |
+| 14 | [Step-Up (Boost) Converters](https://odtu.github.io/Power_Engineering_Lectures/EE361/22-step-up-boost-converters/) | `EE361/22-step-up-boost-converters` |
+| 14 | [Introduction to Rectifiers](https://odtu.github.io/Power_Engineering_Lectures/EE361/20-introduction-to-rectifiers/) | `EE361/20-introduction-to-rectifiers` |
+
+#### Additional material
+
+| Week | Lecture | Folder |
+|---|---|---|
+|  | [Permanent Magnets](https://odtu.github.io/Power_Engineering_Lectures/EE361/23-permanent-magnets/) | `EE361/23-permanent-magnets` |
+|  | [Speed Control of DC Motors](https://odtu.github.io/Power_Engineering_Lectures/EE361/18-speed-control-of-dc-motors/) | `EE361/18-speed-control-of-dc-motors` |
 
 ### EE362 Electromechanical Energy Conversion-II
 

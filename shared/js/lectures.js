@@ -5,7 +5,7 @@ window.LECTURES = [
   "name": "Electromechanical Energy Conversion-I",
   "lists": [
    {
-    "title": "Lectures",
+    "title": "Chapter I: Introduction to Power Systems",
     "items": [
      [
       1,
@@ -21,39 +21,54 @@ window.LECTURES = [
       3,
       "3-Phase Systems",
       "EE361/03-3-phase-systems"
-     ],
+     ]
+    ]
+   },
+   {
+    "title": "Chapter II: Magnetic Circuits",
+    "items": [
      [
       4,
       "Magnetic Circuits",
       "EE361/04-magnetic-circuits"
      ],
      [
-      4,
+      5,
       "Magnetic Circuits 2",
       "EE361/05-magnetic-circuits-2"
      ],
      [
       5,
+      "Magnetic Energy",
+      "EE361/24-magnetic-energy"
+     ],
+     [
+      6,
       "Magnetic Losses",
       "EE361/06-magnetic-losses"
      ],
      [
-      5,
+      6,
       "AC Excitation, Mutual Inductance",
       "EE361/07-ac-excitation-mutual-inductance"
-     ],
+     ]
+    ]
+   },
+   {
+    "title": "Chapter III: Transformers",
+    "items": [
      [
-      6,
+      7,
       "Ideal Transformers",
       "EE361/08-ideal-transformers"
      ],
      [
-      6,
+      7,
       "Practical Transformers",
       "EE361/09-practical-transformers"
      ],
      [
-      7,
+      8,
       "No-Load and Short-Circuit Tests",
       "EE361/10-no-load-and-short-circuit-tests"
      ],
@@ -66,46 +81,61 @@ window.LECTURES = [
       9,
       "Three-Phase Transformers",
       "EE361/12-three-phase-transformers"
-     ],
+     ]
+    ]
+   },
+   {
+    "title": "Chapter IV: Electromechanical Energy Converters Basics",
+    "items": [
      [
       10,
       "Electromechanical Energy Conversion",
       "EE361/13-electromechanical-energy-conversion"
      ],
      [
-      11,
+      10,
       "Rotational Systems",
       "EE361/14-rotational-systems"
      ],
      [
-      11,
+      10,
       "Multiply-Excited Systems",
       "EE361/15-multiply-excited-systems"
      ],
      [
-      12,
+      11,
       "DC Machines",
       "EE361/16-dc-machines"
      ],
      [
-      12,
+      11,
       "Review of DC Machines",
       "EE361/17-review-of-dc-machines"
      ],
      [
       12,
-      "Speed Control of DC Motors",
-      "EE361/18-speed-control-of-dc-motors"
+      "DC Motors and Generators",
+      "EE361/26-dc-motors-and-generators"
      ],
+     [
+      12,
+      "DC Machine Problems",
+      "EE361/27-dc-machine-problems"
+     ],
+     [
+      12,
+      "Midterm-II Recitation",
+      "EE361/25-midterm-ii-recitation"
+     ]
+    ]
+   },
+   {
+    "title": "Chapter V: Power Electronics",
+    "items": [
      [
       13,
       "Introduction to Power Electronics",
       "EE361/19-introduction-to-power-electronics"
-     ],
-     [
-      13,
-      "Introduction to Rectifiers",
-      "EE361/20-introduction-to-rectifiers"
      ],
      [
       14,
@@ -116,36 +146,26 @@ window.LECTURES = [
       14,
       "Step-Up (Boost) Converters",
       "EE361/22-step-up-boost-converters"
+     ],
+     [
+      14,
+      "Introduction to Rectifiers",
+      "EE361/20-introduction-to-rectifiers"
      ]
     ]
    },
    {
-    "title": "To be updated",
+    "title": "Additional material",
     "items": [
      [
-      3,
+      null,
       "Permanent Magnets",
       "EE361/23-permanent-magnets"
      ],
      [
-      4,
-      "Magnetic Energy",
-      "EE361/24-magnetic-energy"
-     ],
-     [
-      11,
-      "Midterm-II Recitation",
-      "EE361/25-midterm-ii-recitation"
-     ],
-     [
-      13,
-      "DC Motors and Generators",
-      "EE361/26-dc-motors-and-generators"
-     ],
-     [
-      14,
-      "DC Machine Problems",
-      "EE361/27-dc-machine-problems"
+      null,
+      "Speed Control of DC Motors",
+      "EE361/18-speed-control-of-dc-motors"
      ]
     ]
    }

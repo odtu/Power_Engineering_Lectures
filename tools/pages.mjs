@@ -60,15 +60,17 @@ let md = '';
 const cards = [];
 for (const c of courses) {
   const main = c.lists[0].items, more = c.lists.slice(1).flatMap((l) => l.items);
-  const rows = (items) => '  <ol>\n' + items.map((it) => { const d = decks[it.src]; return `    <li><a class="row" href="${d.course === c.id ? d.dir : '../' + d.course + '/' + d.dir}/"><span class="w">Week ${it.week}</span><span class="t">${esc(it.title)}</span><span class="c">${slides(d)} slides</span></a></li>`; }).join('\n') + '\n  </ol>';
+  const rows = (items) => '  <ol>\n' + items.map((it) => { const d = decks[it.src]; return `    <li><a class="row" href="${d.course === c.id ? d.dir : '../' + d.course + '/' + d.dir}/"><span class="w">${it.week ? 'Week ' + it.week : 'Extra'}</span><span class="t">${esc(it.title)}</span><span class="c">${slides(d)} slides</span></a></li>`; }).join('\n') + '\n  </ol>';
   const later = /updated/i.test((c.lists[1] || {}).heading || '') ? 'To be updated' : 'From previous years';
   fs.writeFileSync(path.join(ROOT, c.id, 'index.html'), page(`${c.id} ${c.name}`, '../',
     `    <p class="back"><a href="../">All courses</a></p>\n    <h1 class="course">${c.id}</h1>\n    <div class="cname">${esc(c.name)}</div>\n    <p class="lead">${esc(c.about)}</p>`,
-    `  <h2>Lectures</h2>\n${rows(main)}${more.length ? `\n  <h2>${later}</h2>\n${rows(more)}` : ''}`));
+    c.chapters ? c.lists.map((l) => `  <h2>${esc(l.heading)}</h2>\n${rows(l.items)}`).join('\n') : `  <h2>Lectures</h2>\n${rows(main)}${more.length ? `\n  <h2>${later}</h2>\n${rows(more)}` : ''}`));
   const n = main.length + more.length;
   cards.push(`    <li><a class="card" href="${c.id}/"><span class="id">${c.id}</span><b>${esc(c.name)}</b><p>${esc(c.about)}</p><span class="c">${plural(n, 'lecture')}</span></a></li>`);
-  const line = (it) => { const d = decks[it.src]; return `| ${it.week} | [${it.title}](${PAGES}${d.course}/${d.dir}/) | \`${d.course}/${d.dir}\` |`; };
-  md += `\n### ${c.id} ${c.name}\n\n| Week | Lecture | Folder |\n|---|---|---|\n${main.map(line).join('\n')}\n${more.length ? `\n${later}:\n\n| Week | Lecture | Folder |\n|---|---|---|\n${more.map(line).join('\n')}\n` : ''}`;
+  const line = (it) => { const d = decks[it.src]; return `| ${it.week || ''} | [${it.title}](${PAGES}${d.course}/${d.dir}/) | \`${d.course}/${d.dir}\` |`; };
+  const table = (items) => `| Week | Lecture | Folder |\n|---|---|---|\n${items.map(line).join('\n')}\n`;
+  if (c.chapters) md += `\n### ${c.id} ${c.name}\n${c.lists.map((l) => `\n#### ${l.heading}\n\n${table(l.items)}`).join('')}`;
+  else md += `\n### ${c.id} ${c.name}\n\n| Week | Lecture | Folder |\n|---|---|---|\n${main.map(line).join('\n')}\n${more.length ? `\n${later}:\n\n| Week | Lecture | Folder |\n|---|---|---|\n${more.map(line).join('\n')}\n` : ''}`;
 }
 fs.writeFileSync(path.join(ROOT, 'index.html'), page('Power Engineering Lectures · METU PowerLab', '',
   `    <h1 class="course">Power Engineering Lectures</h1>\n    <div class="cname">Middle East Technical University</div>\n    <p class="lead">Lecture slides of five courses on electrical machines, drives and power electronics. They run in the browser: arrow keys to advance, F for full screen, O for the slide index.</p>`,
@@ -87,7 +89,7 @@ else fs.writeFileSync(path.join(ROOT, 'missing-images.md'), `# Slides that need 
 console.log(gone.length + ' missing pictures listed in missing-images.md');
 // the list behind the lecture menu of the slides (key M)
 const menu = courses.map((c) => {
-  const lists = [{ title: 'Lectures', items: c.lists[0].items }], rest = c.lists.slice(1).flatMap((l) => l.items);
+  const lists = c.chapters ? c.lists.map((l) => ({ title: l.heading, items: l.items })) : [{ title: 'Lectures', items: c.lists[0].items }], rest = c.chapters ? [] : c.lists.slice(1).flatMap((l) => l.items);
   if (rest.length) lists.push({ title: /updated/i.test(c.lists[1].heading) ? 'To be updated' : 'From previous years', items: rest });
   return { id: c.id, name: c.name, lists: lists.map((l) => ({ title: l.title, items: l.items.map((it) => [it.week, it.title, decks[it.src].course + '/' + decks[it.src].dir]) })) };
 });
