@@ -60,7 +60,14 @@ Its efficiency is $4588/5200 = 88.2$ %, or $4588/5320 = 86.2$ % if you count the
 
 **d)** Power flow: 6000 → 5400 (field 120, armature 480) → 5200 (rotation 200) → 5000 (rotation 200) → 4588 (armature 412). Overall: $4588/6000 = 76.5$ %, and with the generator field $4588/6120 = 75.0$ %. State which definition you use.
 
-## 11. 2015 Final Exam, Q4
+## 11. Ex-2: Circuit and Power Flow
+The solution of parts a) to d) in two pictures. Let the class draw both before you click.
+
+**Click 1, the circuit.** The motor field and the motor armature are parallel, so the 50 A of the supply divide into 1 A and 49 A. The current flows **into** the plus terminal of the motor's $E_a$ and **out of** the plus terminal of the generator's $E_a$. The two machines have no electrical connection, only the shaft. The generator field has its own supply.
+
+**Click 2, the power flow.** Read it from left to right and subtract one loss after the other. The 5200 W between the two rotational losses is the power in the shaft. The efficiency of the motor is $5200/6000$, that of the generator $4588/5200$, and their product is the overall efficiency of 76.5 %. The 120 W of the generator field come from another source and are not in the picture. If you count them, the overall efficiency is 75.0 %. The widths of the losses are enlarged.
+
+## 12. 2015 Final Exam, Q4
 Without friction and without load the torque is zero, so $I_a = 0$ and there is no drop in $R_a$:
 
 $$E_a = V_t = 220\ \text{V}$$
@@ -69,7 +76,7 @@ This gives the machine constant for the rest of the problem. With $\omega = 1500
 
 $$K_a\phi = \frac{220}{157.1} = 1.40\ \text{V·s/rad}$$
 
-## 12. 2015 Final Exam, Q4
+## 13. 2015 Final Exam, Q4
 The field is unchanged, so $K_a\phi = 1.4$. Same speed means the same $E_a = 220$ V.
 
 - Friction is neglected, so $T_e = T_L = 100$ N·m.
@@ -79,7 +86,7 @@ The field is unchanged, so $K_a\phi = 1.4$. Same speed means the same $E_a = 220
 
 The terminal voltage had to rise only to cover the drop $I_aR_a$.
 
-## 13. 2015 Final Exam, Q4
+## 14. 2015 Final Exam, Q4
 Just after the step the speed has not changed, so $E_a = 220$ V still.
 
 - $I_a = (200-220)/0.5 = -40$ A: 40 A in the reverse direction.
@@ -88,7 +95,7 @@ Just after the step the speed has not changed, so $E_a = 220$ V still.
 - The machine is a **generator**, and its torque $1.4\cdot(-40) = -56$ N·m brakes. The load still brakes with 100 N·m.
 - Response: both torques slow the rotor, $J\,d\omega/dt = -156$ N·m. $E_a$ falls. When it is below 200 V, the current becomes positive again, and the machine is a motor. It settles at a lower speed.
 
-## 14. (Not in the exam)
+## 15. (Not in the exam)
 The new steady state has the same torque, so the same current of 71.4 A. Then $E_a = 200 - 35.7 = 164.3$ V and $\omega = 117.3$ rad/s, which is **1121 rpm**.
 
 Between the two states everything follows one exponential with $\tau = JR_a/(K_a\phi)^2$ (inductance neglected):
@@ -99,7 +106,7 @@ $$i_a(t) = 71.4 - 111.4\,e^{-t/\tau}\ \text{A}$$
 - Torque: the same shape, 100, −56, 100 N·m.
 - Speed and $E_a$: no jump, a smooth fall from 1500 to 1121 rpm and from 220 to 164 V.
 
-## 15. Voltage step, live
+## 16. Voltage step, live
 These are the four curves of the last question, computed with the numbers of the exam problem.
 
 - The shaded part is the time in which the machine generates.
@@ -107,14 +114,16 @@ These are the four curves of the last question, computed with the numbers of the
 - Add inductance: the current cannot jump any more, and its minimum is less deep.
 - Choose a new voltage above 220 V: the current stays positive, and the motor only reduces its torque.
 
-## 16. Ex
+## 17. Ex
 The load hangs on the drum, so the torque depends on the weight and the drum radius only, not on the speed:
 
 $$T = mgr = 100\cdot9.81\cdot0.1 = 98.1\ \text{N·m}$$
 
 At constant speed this is the motor torque. With $I_a = 100$ A the machine constant is $K_a\phi = 98.1/100 = 0.981$ V·s/rad, and it stays the same because the field is constant.
 
-## 17. Ex
+**The figure** shows the drive. The rope pulls at the surface of the drum, so its lever arm is the drum radius of 0.1 m. There is no gearbox, therefore motor and drum have the same speed and torque. The mass of the drum and the friction are neglected.
+
+## 18. Ex
 **a) Lifting at 5 m/s.** $\omega = v/r = 50$ rad/s, $E_a = 0.981\cdot50 = 49.05$ V, and
 
 $$V_t = 49.05 + 100\cdot0.5 = 99.05\ \text{V}$$
@@ -127,5 +136,16 @@ $\omega = -149.05/0.981 = -151.9$ rad/s, so the load goes down with **15.2 m/s**
 
 Reversing $I_f$ instead of $V_t$ gives the same speed; then the current reverses and $E_a$ stays positive.
 
-## 18. SOLUTIONS
+## 19. Ex: Both Operating Points
+The answer to a) and b) in one diagram. Show it after the class has calculated both speeds.
+
+The dashed line is the load. Its torque does not depend on the speed or on the direction, because the weight always pulls down. The red line is the motor with $+99.05$ V, the blue one with $-99.05$ V. They are parallel, because $R_a$ and the flux are the same.
+
+**Click 1.** In the first quadrant the motor lifts. The drop $I_aR_a = 50$ V reduces the speed.
+
+**Click 2.** In the fourth quadrant torque and speed have opposite signs, so the machine generates. Now the drop **adds** to the speed: the machine must turn faster until $E_a$ covers both the supply voltage and the drop.
+
+**Click 3.** 15.2 m/s is about 55 km/h, which is dangerous for a load on a rope. In practice you lower the load with a smaller voltage. For 5 m/s downward $E_a = -49.05$ V, and $V_t = -49.05 + 50 = +0.95$ V: almost no voltage is needed, and the energy of the load becomes heat in $R_a$.
+
+## 20. SOLUTIONS
 Links to the solved problems. Solve first, then compare. If your number differs, find the step where it happens; usually it is one of three: the speed correction of $E_a$, the field current in a shunt machine, or rpm used in place of rad/s.

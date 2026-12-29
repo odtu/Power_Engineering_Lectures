@@ -29,7 +29,7 @@
       <p class="t1" data-step="1">You already implemented in the first semester</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/hysteresis_pwm.svg" alt="Hysteresis (Bang-Bang) PWM" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/hysteresis_pwm.svg" alt="Hysteresis (Bang-Bang) PWM" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -45,7 +45,7 @@
       <p class="t2">If your current is higher than your reference, reduce the current (switch off), if not increase the current (Switch ON)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/hysteresis_pwm.svg" alt="Hysteresis (Bang-Bang) PWM" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/hysteresis_pwm.svg" alt="Hysteresis (Bang-Bang) PWM" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -61,7 +61,7 @@
       <p class="t2">For an inverter, just change your reference current to a sinusoidal waveform instead of a constant reference.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/hysteresis_pwm2.svg" alt="Hysteresis (Bang-Bang) PWM" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/hysteresis_pwm2.svg" alt="Hysteresis (Bang-Bang) PWM" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -72,16 +72,19 @@
 
 <section class="slide" data-title="Hysteresis (Bang-Bang) PWM">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Hysteresis (Bang-Bang) PWM</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <ul><li class="t1" data-step="1"> The switching frequency is varying </li>
         <li class="t1" data-step="2"> Difficult to design filter (because of varying fs) </li>
         <li class="t1" data-step="3"> Can induce side-band harmonics </li>
         <li class="t1" data-step="4"> Simple control and implementation </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B15_hyst_spectrum.svg" alt="Spectrum of the leg voltage with a carrier and with hysteresis control" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>For a leg with an inductance <span class="tex">L</span> and an average output voltage <span class="tex">u</span> the switching frequency is</p>
+    <p>For a leg with an inductance <span class="tex">L</span> and an average output voltage <span class="tex">u</span> the switching frequency is (derived two slides later)</p>
     <p><span class="tex d">f_s=\frac{(V_d/2)^2-u^2}{2\,HB\,L\,V_d}</span></p>
     <ul>
     <li><strong>Click 1.</strong> <span class="tex">u</span> follows a sine wave, so <span class="tex">f_s</span> is highest when <span class="tex">u=0</span> and lowest near the peak.</li>
@@ -89,6 +92,7 @@
     <li><strong>Click 3.</strong> Side bands appear around the switching frequency and move with the operating point. With a floating neutral the phases also disturb each other, and the error can become twice the band.</li>
     <li><strong>Click 4.</strong> One comparator per phase, a very fast response, and no knowledge of the load is needed.</li>
     </ul>
+    <p><strong>Figure.</strong> The spectrum of the leg voltage for the same output and the same number of switchings, simulated with <span class="tex">V_d=600</span> V, <span class="tex">L=20</span> mH, a reference of 10 A, a band of ±1 A and a back EMF of 200 V. With a carrier the energy lies in narrow groups at <span class="tex">f_s</span> and <span class="tex">2f_s</span>, and a filter can be designed for the lowest group. With hysteresis control it is spread from about 1.5 kHz upwards. No single line is large, but there is no gap where a filter could be placed safely above its resonance.</p>
   </aside>
 </section>
 
@@ -96,12 +100,35 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Hysteresis (Bang-Bang) PWM</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A15_hysteresis_band.svg" alt="Current inside the hysteresis band and the gate signals of the upper and lower switch" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A15_hysteresis_band.svg" alt="Current inside the hysteresis band and the gate signals of the upper and lower switch" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>A full period with the gate signals. When the current touches the upper band, <span class="tex">T_{A+}</span> turns off and <span class="tex">T_{A-}</span> turns on; at the lower band it is the other way round. The signals are always complementary.</p>
     <p>In the positive half period <span class="tex">T_{A+}</span> is on most of the time, in the negative half <span class="tex">T_{A-}</span>. Compare the distance between the pulses near the zero crossing and near the peaks: this is the variation of the switching frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Hysteresis (Bang-Bang) PWM: Switching Frequency">
+  <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Hysteresis (Bang-Bang) PWM: Switching Frequency</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t3"><span class="tex">u</span>: average voltage the load needs. The rest drives the ripple:</p>
+      <p class="t2"><span class="tex">T_{on} = \dfrac{2HB\,L}{V_d/2-u}</span>, &ensp;<span class="tex">T_{off} = \dfrac{2HB\,L}{V_d/2+u}</span></p>
+      <div class="callout" data-step="1"><span class="tex">f_s = \dfrac{1}{T_{on}+T_{off}} = \dfrac{(V_d/2)^2-u^2}{2\,HB\,L\,V_d}</span></div>
+      <p class="t2" data-step="2">Maximum at <span class="tex">u=0</span>: &ensp;<span class="tex">f_{s,max} = \dfrac{V_d}{8\,HB\,L}</span></p>
+      <p class="t3" data-step="3">600 V, 20 mH, ±1 A: <b>3.75 kHz</b>, but <b>1.15 kHz</b> at <span class="tex">u=250</span> V</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_hyst_frequency.svg" alt="Current inside the band and the switching frequency over one output period" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Enlarge a few switching cycles, so that the reference <span class="tex">i^*</span> looks constant. The leg gives <span class="tex">+V_d/2</span> or <span class="tex">-V_d/2</span>. The load needs the average voltage <span class="tex">u</span>: this is the back EMF plus the drop at the fundamental frequency. The difference lies across <span class="tex">L</span>, and the current follows a straight line. In each part it crosses the whole band <span class="tex">2HB</span>.</p>
+    <p><strong>Click 1.</strong> Add the two times. The sum of the fractions is <span class="tex">\frac{1}{V_d/2-u}+\frac{1}{V_d/2+u}=\frac{V_d}{(V_d/2)^2-u^2}</span>. The inverse gives <span class="tex">f_s</span>.</p>
+    <p><strong>Click 2.</strong> With <span class="tex">u=0</span> both slopes are equal and the frequency is highest. When <span class="tex">u</span> approaches <span class="tex">V_d/2</span>, the rising slope goes to zero and so does the frequency.</p>
+    <p><strong>Click 3.</strong> <span class="tex">600/(8\cdot1\cdot0.02)=3750</span> Hz and <span class="tex">(300^2-250^2)/(2\cdot1\cdot0.02\cdot600)=1146</span> Hz. The switches and the filter must be designed for the whole range.</p>
+    <p>The lower graph uses <span class="tex">u=\hat u\sin\omega t</span>. A smaller <span class="tex">\hat u</span> makes the frequency more constant. Two effects are left out. The delay of the comparator and the driver lets the current leave the band a little, which matters for small <span class="tex">L</span>. In a three-phase load with a floating star point the other two phases also change the voltage across <span class="tex">L</span>, so the real pattern is less regular.</p>
   </aside>
 </section>
 
@@ -127,7 +154,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Field Oriented Control (FOC)</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://www.roboteq.com/images/article-images/how-to/image014.png" alt="Field Oriented Control (FOC)" style="--w:880px"><a class="credit" href="https://www.roboteq.com/images/article-images/how-to/image014.png" target="_blank" rel="noopener">roboteq.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://www.roboteq.com/images/article-images/how-to/image014.png" alt="Field Oriented Control (FOC)" style="--w:880px"><a class="credit" href="https://www.roboteq.com/images/article-images/how-to/image014.png" target="_blank" rel="noopener">roboteq.com</a></figure>
     </div>
     <div class="txt">
       <ul><li class="t2" data-step="1"> <a href="https://www.youtube.com/watch?v=Nhy6g9wGHow" target="_blank" rel="noopener">What is FOC?</a> </li>
@@ -144,7 +171,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>How to aim to a moving target?</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://cdn.shopify.com/s/files/1/0264/5540/8674/files/carrot_and_donkey_large.jpg" alt="How to aim to a moving target?" style="--w:960px"><a class="credit" href="https://cdn.shopify.com/s/files/1/0264/5540/8674/files/carrot_and_donkey_large.jpg" target="_blank" rel="noopener">cdn.shopify.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0264/5540/8674/files/carrot_and_donkey_large.jpg" alt="How to aim to a moving target?" style="--w:960px"><a class="credit" href="https://cdn.shopify.com/s/files/1/0264/5540/8674/files/carrot_and_donkey_large.jpg" target="_blank" rel="noopener">cdn.shopify.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -190,7 +217,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>How do you define the resultant (black) phasor?</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/rotating_mmf_phasor2.gif" alt="How do you define the resultant (black) phasor?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/rotating_mmf_phasor2.gif" alt="How do you define the resultant (black) phasor?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -203,7 +230,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Clarke Transformation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A15_clarke.svg" alt="Clarke transformation: the same current vector in abc and in alpha beta components" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A15_clarke.svg" alt="Clarke transformation: the same current vector in abc and in alpha beta components" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -217,12 +244,35 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Clarke Transformation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/36e05ba56ec15de753eb9f3c60983bc874e31370" alt="Clarke Transformation" style="--w:1200px"><a class="credit" href="https://wikimedia.org/api/rest_v1/media/math/render/svg/36e05ba56ec15de753eb9f3c60983bc874e31370" target="_blank" rel="noopener">wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://wikimedia.org/api/rest_v1/media/math/render/svg/36e05ba56ec15de753eb9f3c60983bc874e31370" alt="Clarke Transformation" style="--w:1200px"><a class="credit" href="https://wikimedia.org/api/rest_v1/media/math/render/svg/36e05ba56ec15de753eb9f3c60983bc874e31370" target="_blank" rel="noopener">wikimedia.org</a></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The rows of the matrix are the projections of the phase axes: <span class="tex">\cos 0°,\cos 120°,\cos 240°</span> in the first row and the sines in the second.</p>
     <p>The factor <span class="tex">\frac{2}{3}</span> makes the length of the vector equal to the amplitude of the phase current, because the three phases together give <span class="tex">\frac{3}{2}</span> of it. With <span class="tex">\sqrt{2/3}</span> the power would be preserved in place of the amplitude. Both versions are in use, so check the factor before you use a formula from another book. With the <span class="tex">\frac{2}{3}</span> version the power is <span class="tex">p=\frac{3}{2}(v_\alpha i_\alpha+v_\beta i_\beta)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Clarke Transformation: The Factor 2/3">
+  <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Clarke Transformation: The Factor 2/3</h2></div></div>
+  <div class="body l-split even" style="--fs:0.98">
+    <div class="txt">
+      <p class="t3">Add the phase currents along their axes:</p>
+      <p class="t2"><span class="tex">i_a + i_b\,e^{j120^\circ} + i_c\,e^{j240^\circ} = \dfrac{3}{2}\,\hat{I}\,e^{j\omega t}</span></p>
+      <div class="callout" data-step="1"><span class="tex">\vec{i}_s = \dfrac{2}{3}\left(i_a + i_b\,e^{j120^\circ} + i_c\,e^{j240^\circ}\right) = i_\alpha + j\,i_\beta</span></div>
+      <p class="t3" data-step="2">Length of <span class="tex">\vec{i}_s</span> = amplitude of the phase current. The price:</p>
+      <p class="t2" data-step="2"><span class="tex">p = \dfrac{3}{2}\left(v_\alpha i_\alpha + v_\beta i_\beta\right)</span></p>
+      <p class="t3" data-step="3">10 A peak: the sum is 15 A long, <span class="tex">\vec{i}_s</span> is <b>10 A</b> long</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_clarke_sum.svg" alt="The three phase currents drawn along their axes and added tip to tail" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Draw each current along the axis of its phase and add them. In the figure <span class="tex">\omega t=20°</span>: <span class="tex">i_a=0.940</span>, <span class="tex">i_b=-0.174</span>, <span class="tex">i_c=-0.766</span>. The negative currents point against their axes. The sum has the length 1.5 and the angle 20°.</p>
+    <p>Why always 1.5: write <span class="tex">\cos x=\frac12(e^{jx}+e^{-jx})</span> for the three currents. The three terms that turn forward are in phase and add to <span class="tex">\frac32\hat Ie^{j\omega t}</span>. The three terms that turn backward are 120° apart and cancel. This holds for a balanced sinusoidal system. With unbalanced currents a backward part remains, and the vector moves on an ellipse.</p>
+    <p><strong>Click 1.</strong> The factor <span class="tex">\frac23</span> removes the 1.5. The real part of the bracket is the first row of the matrix, the imaginary part the second row.</p>
+    <p><strong>Click 2.</strong> The three phases together have 1.5 times the power of the product of two amplitudes, for example <span class="tex">p=3\cdot\frac12\hat V\hat I\cos\varphi</span>. So the factor <span class="tex">\frac32</span> must come back in the power and in the torque. It returns on the slide about the torque.</p>
   </aside>
 </section>
 
@@ -256,11 +306,14 @@
 
 <section class="slide" data-title="Park Transformation">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Park Transformation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t1" data-step="1">From rotating frame to stationary frame</p>
       <p class="t1" data-step="2">Instead of dealing with sinusoidal signals, just  use the magnitudes.</p>
       <p class="t1" data-step="3">When re-constructing signals use the rotor position information</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B15_pi_frames.svg" alt="The same PI controller on a sinusoidal current and on a dq current" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -270,6 +323,7 @@
     <li><strong>The price:</strong> the transformation needs the rotor angle <span class="tex">\theta</span> at every calculation step, from an encoder or an estimator. The same angle is needed again to come back.</li>
     </ul>
     <p>About the first line of the slide: the Park transformation goes from the stationary <span class="tex">\alpha\beta</span> frame to the rotating <span class="tex">dq</span> frame. The step from the rotating to the stationary frame is the inverse transformation.</p>
+    <p><strong>Figure.</strong> The same PI gains control the same R-L load, once with the sinusoidal current <span class="tex">i_\alpha</span> and once with <span class="tex">i_q</span>. The bandwidth is 200 Hz, the output 50 Hz. At 20 ms the reference rises from 10 to 15 A. Above, the current has almost the correct amplitude (97 %) but lags by 14°, also in steady state. The error vector is 24 % of the reference. Below, the error disappears a few milliseconds after each step. The lower case includes the decoupling that is explained with the control of the PMSM.</p>
   </aside>
 </section>
 
@@ -277,7 +331,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Park Transformation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58664f0f2994ca78b5145f29/1483099927549/?format=750w" alt="Park Transformation" style="--w:1425px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58664f0f2994ca78b5145f29/1483099927549/?format=750w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58664f0f2994ca78b5145f29/1483099927549/?format=750w" alt="Park Transformation" style="--w:1425px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58664f0f2994ca78b5145f29/1483099927549/?format=750w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -294,7 +348,7 @@
       <p class="t1" data-step="3"><span class="tex">I_q = I_\beta  cos(\theta) - I_\alpha sin (\theta)</span></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/park_transform.svg" alt="Park Transformation" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/park_transform.svg" alt="Park Transformation" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -311,7 +365,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Reference Frames</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/reference_frames.svg" alt="Reference Frames" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/reference_frames.svg" alt="Reference Frames" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -329,7 +383,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Clarke and Park Transformations</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/5866535e414fb5c4d35ed4cb/1483101083243/ClarkePark_Animation?format=500w" alt="Clarke and Park Transformations" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/5866535e414fb5c4d35ed4cb/1483101083243/ClarkePark_Animation?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/5866535e414fb5c4d35ed4cb/1483101083243/ClarkePark_Animation?format=500w" alt="Clarke and Park Transformations" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/5866535e414fb5c4d35ed4cb/1483101083243/ClarkePark_Animation?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -340,10 +394,13 @@
 
 <section class="slide" data-title="Torque and Flux Control">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Torque and Flux Control</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <div class="callout">Id: Proportional to flux in the air-gap</div>
       <div class="callout">Iq: Proportional to torque generated</div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_rotor_dq.svg" alt="Rotor with surface magnets, d and q axes and the stator current split into two parts" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -351,6 +408,36 @@
     <p><span class="tex d">T=\frac{3}{2}\,p\,\lambda_{pm}\,i_q</span></p>
     <p>with <span class="tex">p</span> pole pairs and the magnet flux linkage <span class="tex">\lambda_{pm}</span>. Only <span class="tex">i_q</span> produces torque.</p>
     <p><span class="tex">i_d</span> acts along the rotor flux and changes the flux in the air gap. In a PM machine the magnet already gives the flux, so <span class="tex">i_d=0</span> at normal speeds. A negative <span class="tex">i_d</span> weakens the field for higher speeds. In an induction motor there is no magnet, so <span class="tex">i_d</span> must be positive to create the rotor flux. The pair corresponds to the field current and the armature current of a DC motor.</p>
+    <p><strong>Figure.</strong> A rotor with surface magnets and one pole pair. The <span class="tex">d</span> axis points out of the north pole, the <span class="tex">q</span> axis is 90° ahead. The current vector <span class="tex">i_s</span> is split into <span class="tex">i_d</span>, in line with the magnet, and <span class="tex">i_q</span>, at a right angle to it. <span class="tex">i_q</span> pulls the rotor forward. <span class="tex">i_d</span> makes the field of the magnet stronger (positive) or weaker (negative).</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Torque and Flux Control: Machine Model">
+  <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Torque and Flux Control: Machine Model</h2></div></div>
+  <div class="body l-split even" style="--fs:0.98">
+    <div class="txt">
+      <p class="t3"><span class="tex">v_d = R\,i_d + L\dfrac{di_d}{dt} - \omega L\,i_q</span></p>
+      <p class="t3"><span class="tex">v_q = R\,i_q + L\dfrac{di_q}{dt} + \omega\left(L\,i_d + \lambda_{pm}\right)</span></p>
+      <p class="t3" data-step="1">Power: <span class="tex">p=\frac{3}{2}(v_d i_d+v_q i_q)</span>. &ensp;Copper loss, stored energy, and</p>
+      <p class="t3" data-step="1"><span class="tex">P_{mech} = \dfrac{3}{2}\,\omega\,\lambda_{pm}\,i_q = T\,\omega_m</span>, &ensp;with <span class="tex">\omega = p\,\omega_m</span></p>
+      <div class="callout" data-step="2"><span class="tex">T = \dfrac{3}{2}\,p\,\lambda_{pm}\,i_q</span></div>
+      <p class="t3" data-step="3"><span class="tex">p=4</span>, <span class="tex">\lambda_{pm}=0.1</span> Wb, <span class="tex">i_q=10</span> A: <b>6 Nm</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_dq_circuits.svg" alt="Equivalent circuits of the d axis and of the q axis with their speed voltages" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the rotating frame the machine becomes two simple DC circuits. Each has a resistance, an inductance and a speed voltage (purple). The speed voltages appear because the frame turns: the derivative of a rotating vector contains <span class="tex">j\omega</span> times the vector itself.</p>
+    <ul>
+    <li>The current of one axis produces a voltage in the other axis. This is the cross-coupling.</li>
+    <li>The magnet appears only in the <span class="tex">q</span> axis, as the back EMF <span class="tex">\omega\lambda_{pm}</span>.</li>
+    </ul>
+    <p>The model is for surface magnets, where <span class="tex">L_d=L_q=L</span>. <span class="tex">\omega</span> is the electrical speed, <span class="tex">\omega_m</span> the mechanical speed and <span class="tex">p</span> the number of pole pairs (in the first line of click 1, <span class="tex">p</span> is the power).</p>
+    <p><strong>Click 1.</strong> Multiply the voltages by the currents. The two terms with <span class="tex">\omega L</span> cancel: <span class="tex">-\omega Li_qi_d+\omega Li_di_q=0</span>. What is left besides loss and stored energy is the mechanical power.</p>
+    <p><strong>Click 2.</strong> Divide by <span class="tex">\omega_m</span>. The torque is proportional to <span class="tex">i_q</span> and does not depend on <span class="tex">i_d</span>. This is the reason for <span class="tex">i_d^*=0</span>: any <span class="tex">i_d</span> would only add copper loss. At high speed <span class="tex">\omega\lambda_{pm}</span> reaches the voltage limit of the inverter. Then a negative <span class="tex">i_d</span> reduces the <span class="tex">q</span> voltage by <span class="tex">\omega L|i_d|</span>: this is field weakening.</p>
+    <p>For a machine with buried magnets <span class="tex">L_d\ne L_q</span> and a reluctance torque <span class="tex">\frac32p(L_d-L_q)i_di_q</span> is added.</p>
+    <p><strong>Click 3.</strong> <span class="tex">1.5\cdot4\cdot0.1\cdot10=6</span> Nm.</p>
   </aside>
 </section>
 
@@ -388,17 +475,21 @@
 
 <section class="slide" data-title="Inverse Park Transform">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Inverse Park Transform</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t1" data-step="1">From rotation frame to stationary frame</p>
       <p class="t1" data-step="2"><span class="tex">I_\alpha = I_d  cos(\theta) - I_q sin (\theta)</span></p>
       <p class="t1" data-step="3"><span class="tex">I_\beta = I_q  cos(\theta) + I_d sin (\theta)</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B15_inverse_park.svg" alt="Projection of the currents of the d and q axis on the alpha axis" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Turn the vector back by <span class="tex">\theta</span>. The matrix of a rotation is orthogonal, so its inverse is its transpose: only the sign of the sine terms changes.</p>
     <p><strong>Test:</strong> with <span class="tex">I_d=0</span> and <span class="tex">I_q=I</span> we obtain <span class="tex">I_\alpha=-I\sin\theta</span> and <span class="tex">I_\beta=I\cos\theta</span>. This vector lies <span class="tex">90°</span> ahead of the <span class="tex">d</span> axis, as it should.</p>
     <p>Use the same <span class="tex">\theta</span> in both directions. In a digital controller the output appears one or two sampling periods later. At high speed the angle must be corrected for this delay.</p>
+    <p><strong>Figure.</strong> The projection on the <span class="tex">\alpha</span> axis. <span class="tex">I_d</span> contributes <span class="tex">I_d\cos\theta</span> to the right. <span class="tex">I_q</span> points to the left of the <span class="tex">\beta</span> axis and contributes <span class="tex">-I_q\sin\theta</span>. The black point is the sum <span class="tex">I_\alpha</span>. For <span class="tex">I_\beta</span> project on the vertical axis in the same way: both contributions are positive there.</p>
   </aside>
 </section>
 
@@ -409,7 +500,7 @@
       <p class="t2">From two-axis orthogonal plane to 3-phase stationary frame.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/171/3750._F764D653_.JPG" alt="Inverse Clarke Transform" style="--w:1115px"><a class="credit" href="http://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/171/3750._F764D653_.JPG" target="_blank" rel="noopener">e2e.ti.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/171/3750._F764D653_.JPG" alt="Inverse Clarke Transform" style="--w:1115px"><a class="credit" href="http://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/171/3750._F764D653_.JPG" target="_blank" rel="noopener">e2e.ti.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -422,8 +513,8 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Whole Workflow</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" alt="Whole Workflow" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
-      <figure class="fig"><img src="../img/foc_workflow.svg" alt="Whole Workflow" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" alt="Whole Workflow" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/foc_workflow.svg" alt="Whole Workflow" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -444,7 +535,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Classical Vector Control Diagram</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.ednasia.com/wp-content/uploads/sites/3/2021/07/FOC2_photos_v2_x2_colored-e1624401752113.png" alt="Classical Vector Control Diagram" style="--w:1330px"><a class="credit" href="https://www.ednasia.com/wp-content/uploads/sites/3/2021/07/FOC2_photos_v2_x2_colored-e1624401752113.png" target="_blank" rel="noopener">ednasia.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.ednasia.com/wp-content/uploads/sites/3/2021/07/FOC2_photos_v2_x2_colored-e1624401752113.png" alt="Classical Vector Control Diagram" style="--w:1330px"><a class="credit" href="https://www.ednasia.com/wp-content/uploads/sites/3/2021/07/FOC2_photos_v2_x2_colored-e1624401752113.png" target="_blank" rel="noopener">ednasia.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -464,7 +555,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Vector Control in PMSM</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A15_pmsm_foc.svg" alt="Vector control of a PMSM with position, speed and dq current loops" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A15_pmsm_foc.svg" alt="Vector control of a PMSM with position, speed and dq current loops" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -473,11 +564,36 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Vector Control in PMSM: Current Loop">
+  <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Vector Control in PMSM: Current Loop</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t3">Controller plus the speed voltages, calculated from the measured currents:</p>
+      <p class="t3"><span class="tex">v_q = \left(K_p+\dfrac{K_i}{s}\right)(i_q^*-i_q) + \omega\left(L\,i_d+\lambda_{pm}\right)</span></p>
+      <p class="t3" data-step="1">Left for the controller: <span class="tex">\dfrac{i_q}{v'_q} = \dfrac{1}{sL+R}</span>. &ensp;Cancel its pole:</p>
+      <div class="callout" data-step="2"><span class="tex">K_p = \omega_c L</span>, &ensp;<span class="tex">K_i = \omega_c R \;\Rightarrow\; \dfrac{i_q}{i_q^*} = \dfrac{1}{1+s/\omega_c}</span></div>
+      <p class="t3" data-step="3"><span class="tex">f_c \leq f_s/10</span>. &ensp;5 mH, 0.5 Ω, <span class="tex">f_c = 500</span> Hz:</p>
+      <p class="t3" data-step="3"><span class="tex">K_p = 15.7</span> V/A, <span class="tex">K_i = 1570</span> V/(As), rise time <b>0.7 ms</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_current_loop.svg" alt="Step response of the current loop with and without decoupling" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>How to choose the gains of the inner loops. In the machine model the two axes disturb each other through the speed voltages. The controller knows <span class="tex">\omega</span>, <span class="tex">L</span>, <span class="tex">\lambda_{pm}</span> and the currents, so it can calculate these voltages and add them to its output. For the <span class="tex">d</span> axis the added term is <span class="tex">-\omega L\,i_q</span>. This is called decoupling or feed-forward.</p>
+    <p><strong>Click 1.</strong> After that only a resistance and an inductance remain, a first-order system. <span class="tex">v'_q</span> is the output of the PI controller alone.</p>
+    <p><strong>Click 2.</strong> With <span class="tex">K_i/K_p=R/L</span> the zero of the controller cancels the pole of the machine. The open loop is <span class="tex">\omega_c/s</span>, with a phase margin of 90°. The closed loop is a first-order lag without overshoot.</p>
+    <p><strong>Click 3.</strong> The delay of sampling and PWM is about <span class="tex">1.5</span> switching periods. It limits the bandwidth to about a tenth of <span class="tex">f_s</span>. At <span class="tex">f_s=10</span> kHz, 500 Hz is a careful choice. The rise time from 10 to 90 % is <span class="tex">2.2/\omega_c</span>.</p>
+    <p><strong>Figure.</strong> A step of <span class="tex">i_q</span> to 10 A at an electrical frequency of 200 Hz, simulated with these values. Without decoupling <span class="tex">i_d</span> is pushed up to 3.2 A, and <span class="tex">i_q</span> needs more than 2 ms to reach 90 %. The integrators correct the error in the end, but slowly, with the time constant <span class="tex">L/R=10</span> ms.</p>
+    <p>Left out: the delay of the digital controller and the voltage limit <span class="tex">V_{DC}/\sqrt3</span>. With a low DC voltage the limit makes the step slower, and the integrator needs an anti-windup.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Vector Control in Induction Motors">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Vector Control in Induction Motors</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A15_im_foc.svg" alt="Indirect rotor flux oriented control of an induction motor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A15_im_foc.svg" alt="Indirect rotor flux oriented control of an induction motor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -492,7 +608,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Summary</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/donkey.png" alt="Summary" style="--w:960px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/donkey.png" alt="Summary" style="--w:960px"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -523,7 +639,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>3-Phase Two-Level Inverter</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/two_level_vsi.svg" alt="3-Phase Two-Level Inverter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/two_level_vsi.svg" alt="3-Phase Two-Level Inverter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2" data-step="1">Anti-parallel diodes are not shown.</p>
@@ -539,7 +655,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>3-Phase Two-Level Inverter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/two_level_vsi_simple.svg" alt="3-Phase Two-Level Inverter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/two_level_vsi_simple.svg" alt="3-Phase Two-Level Inverter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1"><b>Each leg has two positions:</b> <span data-step="1">top switch closed (1)</span> </p>
@@ -555,7 +671,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>3-Phase Two-Level Inverter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/two_level_vsi_simple.svg" alt="3-Phase Two-Level Inverter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/two_level_vsi_simple.svg" alt="3-Phase Two-Level Inverter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1"><b>Each leg has two positions:</b> <span data-step="1">bottom switch closed (0)</span> </p>
@@ -571,7 +687,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2><a href="https://www.switchcraft.org/learning/2017/3/15/space-vector-pwm-intro" target="_blank" rel="noopener">Voltage Vectors</a></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/voltage_vectors.svg" alt="Voltage Vectors" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/voltage_vectors.svg" alt="Voltage Vectors" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -582,7 +698,7 @@
 
 <section class="slide" data-title="000 - v_0 (zero vector)">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>000 - <span class="tex">v_0</span> (zero vector)</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t2">001 - <span class="tex">v_1</span> (Phase +U)</p>
       <p class="t2">010 - <span class="tex">v_2</span> (Phase +V)</p>
@@ -591,6 +707,9 @@
       <p class="t2">101 - <span class="tex">v_5</span> (Phase -V)</p>
       <p class="t2">110 - <span class="tex">v_6</span> (Phase -U)</p>
       <p class="t2">111 - <span class="tex">v_7</span> (zero vector)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_vector_sum.svg" alt="Phase voltages of the states 001 and 011 added along the axes of the phases" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -601,6 +720,7 @@
     <li>All equal (000, 111): zero.</li>
     </ul>
     <p>The length follows from the phase voltages. For 001: <span class="tex">v_u=\frac{2}{3}V_{DC}</span>, <span class="tex">v_v=v_w=-\frac{1}{3}V_{DC}</span>, and the Clarke transformation gives <span class="tex">v_\alpha=\frac{2}{3}V_{DC}</span>, <span class="tex">v_\beta=0</span>.</p>
+    <p><strong>Figure.</strong> The phase voltages in units of <span class="tex">V_{DC}</span>, drawn along the axes of U, V and W and added tip to tail. A negative voltage points against its axis. For 001 the sum is <span class="tex">\frac23+\frac13=1</span> long, and the factor <span class="tex">\frac23</span> of the Clarke transformation gives the black vector <span class="tex">v_1</span> with the length <span class="tex">\frac23V_{DC}</span>. For 011 two phases have <span class="tex">+\frac13</span> and one has <span class="tex">-\frac23</span>. The sum has the same length and points to 60°.</p>
   </aside>
 </section>
 
@@ -608,7 +728,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Vectors: V0</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/v0.svg" alt="Voltage Vectors: V0" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/v0.svg" alt="Voltage Vectors: V0" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -620,7 +740,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Vectors: V1</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/v1.svg" alt="Voltage Vectors: V1" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/v1.svg" alt="Voltage Vectors: V1" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -633,7 +753,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Vectors: V2</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/v2.svg" alt="Voltage Vectors: V2" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/v2.svg" alt="Voltage Vectors: V2" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -646,7 +766,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Vectors: V3</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/v3.svg" alt="Voltage Vectors: V3" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/v3.svg" alt="Voltage Vectors: V3" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -659,7 +779,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Vectors: V4</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/v4.svg" alt="Voltage Vectors: V4" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/v4.svg" alt="Voltage Vectors: V4" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -671,7 +791,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Vectors: V5</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/v5.svg" alt="Voltage Vectors: V5" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/v5.svg" alt="Voltage Vectors: V5" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -683,7 +803,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Vectors: V6</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/v6.svg" alt="Voltage Vectors: V6" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/v6.svg" alt="Voltage Vectors: V6" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -696,7 +816,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Vectors: V7</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/v7.svg" alt="Voltage Vectors: V7" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/v7.svg" alt="Voltage Vectors: V7" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -709,7 +829,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Square Wave Operation</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://media.giphy.com/media/aFdKsSmSHbLtC/giphy.gif" alt="Square Wave Operation" style="--w:1368px"><a class="credit" href="https://media.giphy.com/media/aFdKsSmSHbLtC/giphy.gif" target="_blank" rel="noopener">media.giphy.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://media.giphy.com/media/aFdKsSmSHbLtC/giphy.gif" alt="Square Wave Operation" style="--w:1368px"><a class="credit" href="https://media.giphy.com/media/aFdKsSmSHbLtC/giphy.gif" target="_blank" rel="noopener">media.giphy.com</a></figure>
     </div>
     <div class="txt">
       <p class="t2"><a href="https://www.youtube.com/watch?v=IiY01xIKg28" target="_blank" rel="noopener">BLDC Drive with square wave</a></p>
@@ -725,7 +845,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>What about the vectors in between?</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/rotating_mmf_sine.gif" alt="What about the vectors in between?" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/rotating_mmf_sine.gif" alt="What about the vectors in between?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -738,7 +858,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>What about the vectors in between?</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/rotating_mmf_phasor.gif" alt="What about the vectors in between?" style="--w:960px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/rotating_mmf_phasor.gif" alt="What about the vectors in between?" style="--w:960px"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -751,7 +871,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>What about the vectors in between?</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/rotating_mmf_phasor2.gif" alt="What about the vectors in between?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/rotating_mmf_phasor2.gif" alt="What about the vectors in between?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -764,7 +884,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Synthesizing</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fea6c8ebbd1a25ce89c905/1494287982183/Basic-Vectors-with-reference.png?format=500w" alt="Voltage Synthesizing" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fea6c8ebbd1a25ce89c905/1494287982183/Basic-Vectors-with-reference.png?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fea6c8ebbd1a25ce89c905/1494287982183/Basic-Vectors-with-reference.png?format=500w" alt="Voltage Synthesizing" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fea6c8ebbd1a25ce89c905/1494287982183/Basic-Vectors-with-reference.png?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -777,7 +897,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Synthesizing</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A15_dwell.svg" alt="Reference vector made of v1 and v3 with their dwell times" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A15_dwell.svg" alt="Reference vector made of v1 and v3 with their dwell times" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -788,11 +908,36 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Voltage Synthesizing: Derivation">
+  <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Voltage Synthesizing: Derivation</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t3">Height above <span class="tex">v_1</span>, calculated in two ways, with <span class="tex">|v_3|=\frac{2}{3}V_{DC}</span>:</p>
+      <p class="t2"><span class="tex">|v_{ref}|\sin\phi = \dfrac{T_3}{T_s}\cdot\dfrac{2}{3}V_{DC}\sin 60^\circ</span></p>
+      <p class="t2" data-step="1"><span class="tex">\Rightarrow\; \dfrac{T_3}{T_s} = \dfrac{\sqrt{3}\,|v_{ref}|}{V_{DC}}\sin\phi</span> &ensp;<span class="t3">(<span class="tex">T_1</span>: with <span class="tex">60^\circ-\phi</span>)</span></p>
+      <p class="t3" data-step="2">Sum: <span class="tex">\dfrac{T_1+T_3}{T_s} = \dfrac{\sqrt{3}\,|v_{ref}|}{V_{DC}}\cos(30^\circ-\phi) \leq 1</span></p>
+      <div class="callout" data-step="3"><span class="tex">|v_{ref}|_{max} = \dfrac{V_{DC}}{\sqrt{3}}</span></div>
+      <p class="t3" data-step="4">540 V: <b>312 V</b> peak per phase</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_dwell_heights.svg" alt="Reference vector built from two neighbours, with its height above the first one" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Where the formulas of the slide before come from. The average of the vector in one period must be <span class="tex">v_{ref}</span>: <span class="tex">T_sv_{ref}=T_1v_1+T_3v_3</span>. The zero vectors add nothing.</p>
+    <p>Look at the height of the tip above the direction of <span class="tex">v_1</span>. The part <span class="tex">v_1</span> has no height, so only <span class="tex">v_3</span> counts. It makes an angle of 60° with <span class="tex">v_1</span>.</p>
+    <p><strong>Click 1.</strong> <span class="tex">\frac23\sin60°=\frac{1}{\sqrt3}</span>, and <span class="tex">T_3</span> follows. For <span class="tex">T_1</span> measure the height above the direction of <span class="tex">v_3</span>: the angle is then <span class="tex">60°-\phi</span>.</p>
+    <p><strong>Click 2.</strong> <span class="tex">\sin(60°-\phi)+\sin\phi=2\sin30°\cos(30°-\phi)=\cos(30°-\phi)</span>. The two times together cannot be longer than <span class="tex">T_s</span>.</p>
+    <p><strong>Click 3.</strong> The worst case is <span class="tex">\phi=30°</span>, in the middle of the sector, where the cosine is 1. A vector that turns through all angles must respect this limit. It is the circle inside the hexagon. At <span class="tex">\phi=0</span> alone <span class="tex">\frac23V_{DC}</span> would be possible.</p>
+    <p><strong>Click 4.</strong> <span class="tex">540/\sqrt3=312</span> V, or 220 V rms. The same number appears again with the third harmonic injection.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="PWM Generation">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>PWM Generation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59110ff0ebbd1a1c7143886d/1494290426838/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59110ff0ebbd1a1c7143886d/1494290426838/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59110ff0ebbd1a1c7143886d/1494290426838/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59110ff0ebbd1a1c7143886d/1494290426838/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -808,7 +953,7 @@
       <p class="t2">Switching Sequence: 000-001-011-111</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59111028c534a5947d523098/1494290481944/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59111028c534a5947d523098/1494290481944/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59111028c534a5947d523098/1494290481944/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59111028c534a5947d523098/1494290481944/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -819,7 +964,7 @@
 
 <section class="slide" data-title="PWM Generation">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>PWM Generation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.95">
     <div class="txt">
       <h3>Switching Sequence:</h3>
       <ul><li class="t1"> Zero Vector (000) </li>
@@ -827,6 +972,9 @@
         <li class="t1" data-step="2"> Basic Vector (i.e. 011) </li>
         <li class="t1" data-step="3"> Zero Vector (i.e. 111) </li></ul>
       <p class="t1" data-step="4">Only one switch position is changed at each step!</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B15_sequence.svg" alt="Pulses of the legs U, V and W in one switching period with the states and their times" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -836,6 +984,7 @@
     <li>The pulses are centred in the period, which gives a small current ripple.</li>
     </ul>
     <p>In the next sector the active vectors change, for example to 011 and 010, but the rule stays the same.</p>
+    <p><strong>Figure.</strong> One complete switching period for the example <span class="tex">\phi=46°</span> and <span class="tex">|v_{ref}|=V_{DC}/3</span>, with equal zero times: <span class="tex">T_1=14\ \%</span>, <span class="tex">T_3=41.5\ \%</span> and <span class="tex">T_0=44.5\ \%</span> of <span class="tex">T_s</span>. Each active time is divided into two halves, the zero time into a quarter at each end and a half in the middle. Every border between two columns is one switching of one leg. Count them: six in one period, two for each leg.</p>
   </aside>
 </section>
 
@@ -843,7 +992,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>PWM Generation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58feacf5d482e9da38497463/1493085606567/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58feacf5d482e9da38497463/1493085606567/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58feacf5d482e9da38497463/1493085606567/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58feacf5d482e9da38497463/1493085606567/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -877,7 +1026,7 @@
       <p class="t3" data-step="1">Phase Voltages</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/spwm_svpwm.svg" alt="SPWM vs SVPWM" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/spwm_svpwm.svg" alt="SPWM vs SVPWM" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -892,15 +1041,19 @@
 
 <section class="slide" data-title="SPWM vs SVPWM">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>SPWM vs SVPWM</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Space Vector PWM generates less harmonic distortion </li>
         <li class="t1" data-step="2"> Space Vector PWM utilizes input voltage more <span class="tex">1/2</span> vs <span class="tex">1/\sqrt{3}</span> (15% more) </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B15_distortion.svg" alt="Current ripple of SPWM and SVPWM over the output voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p><strong>Click 1.</strong> The two zero vectors are placed symmetrically, so the current ripple is smaller than with sine PWM, mainly at high modulation. At low modulation the difference is small.</p>
     <p><strong>Click 2.</strong> <span class="tex">\frac{1}{\sqrt 3}\big/\frac{1}{2}=1.155</span>: from the same DC link we get 15 % more output voltage. This is free, because it needs only different numbers in the software. For the same power the motor current is lower by the same factor.</p>
+    <p><strong>Figure.</strong> The rms ripple of the current in an inductive load over the fundamental, calculated for the same carrier frequency (<span class="tex">m_f=63</span>) and relative to SPWM at its limit. Below half of the range both methods are equal. At <span class="tex">\hat V_1=\frac{V_{DC}}{2}</span> the ripple of SVPWM is 18 % lower. The red curve ends there, the blue one continues to 1.15.</p>
   </aside>
 </section>
 
@@ -912,7 +1065,7 @@
       <p class="t2" data-step="2"><span class="tex">\hat{V}_{p-n}=\dfrac{V_{DC}}{2}</span></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/spwm.svg" alt="SPWM vs SVPWM" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/spwm.svg" alt="SPWM vs SVPWM" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -931,7 +1084,7 @@
       <p class="t2" data-step="2"><span class="tex">V_{DC}=</span> <span data-step="3"><span class="tex">\dfrac{3\sqrt{2}}{\pi} V_{l-l}</span></span> <span data-step="4"><span class="tex">= 1.35 V_{l-l} = 540 V</span></span></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/vfd.svg" alt="SPWM vs SVPWM" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/vfd.svg" alt="SPWM vs SVPWM" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -951,7 +1104,7 @@
       <p class="t2" data-step="3">which is quite low for standard motors!</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/vfd.svg" alt="SPWM vs SVPWM" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/vfd.svg" alt="SPWM vs SVPWM" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -964,7 +1117,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>How can you increase the output voltage beyond the DC-link voltage limit?</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://images3.memedroid.com/images/UPLOADED950/5bbcb4de55956.jpeg" alt="How can you increase the output voltage beyond the DC-link voltage limit?" style="--w:922px"><a class="credit" href="https://images3.memedroid.com/images/UPLOADED950/5bbcb4de55956.jpeg" target="_blank" rel="noopener">images3.memedroid.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://images3.memedroid.com/images/UPLOADED950/5bbcb4de55956.jpeg" alt="How can you increase the output voltage beyond the DC-link voltage limit?" style="--w:922px"><a class="credit" href="https://images3.memedroid.com/images/UPLOADED950/5bbcb4de55956.jpeg" target="_blank" rel="noopener">images3.memedroid.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -980,7 +1133,7 @@
       <p class="t2" data-step="1">A sinusoidal reference voltage output:</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590687ddff7c50866d9f4f1d/1493600229378/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590687ddff7c50866d9f4f1d/1493600229378/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590687ddff7c50866d9f4f1d/1493600229378/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590687ddff7c50866d9f4f1d/1493600229378/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -996,7 +1149,7 @@
       <p class="t2">which composes of the fundamental and a third-harmonic component</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068b67725e256add1f37f5/1493601135313/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068b67725e256add1f37f5/1493601135313/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068b67725e256add1f37f5/1493601135313/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068b67725e256add1f37f5/1493601135313/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1013,7 +1166,7 @@
       <p class="t2">Such that <span class="tex">V = \dfrac{V_{DC}}{2}</span> at <span class="tex">\pi/3</span></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068e15e6f2e142b4adbe4f/1493601820281/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068e15e6f2e142b4adbe4f/1493601820281/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068e15e6f2e142b4adbe4f/1493601820281/?format=1000w" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068e15e6f2e142b4adbe4f/1493601820281/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1025,6 +1178,29 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Third Harmonic Injection (THIPWM): Why 1/6?">
+  <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Third Harmonic Injection (THIPWM): Why 1/6?</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2"><span class="tex">v = \hat{V}_1\left(\sin\omega t + k\,\sin 3\omega t\right)</span></p>
+      <p class="t3" data-step="1">At <span class="tex">60^\circ</span>: <span class="tex">\sin 180^\circ = 0</span>. For every <span class="tex">k</span> the curve passes through <span class="tex">\frac{\sqrt{3}}{2}\hat{V}_1</span>, so the peak cannot be lower.</p>
+      <p class="t3" data-step="2">Best case: this point is the maximum.</p>
+      <p class="t2" data-step="2"><span class="tex">\cos 60^\circ + 3k\cos 180^\circ = 0 \;\Rightarrow\; k = \dfrac{1}{6}</span></p>
+      <div class="callout" data-step="3"><span class="tex">\dfrac{\sqrt{3}}{2}\hat{V}_1 = \dfrac{V_{DC}}{2} \;\Rightarrow\; \hat{V}_1 = 1.155\,\dfrac{V_{DC}}{2}</span></div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_third_ratio.svg" alt="The sum of fundamental and third harmonic for three ratios, and its peak over the ratio" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>We look for the third harmonic that makes the peak of the sum as low as possible.</p>
+    <p><strong>Click 1.</strong> All curves in the upper graph meet at two points, 60° and 120°, because the third harmonic is zero there. The value is <span class="tex">\sin60°=0.866</span>. Whatever <span class="tex">k</span> we choose, the peak is at least 0.866.</p>
+    <p><strong>Click 2.</strong> We reach this bound only if the curve is horizontal at 60°. The derivative is <span class="tex">\cos\omega t+3k\cos3\omega t</span>. At 60° it is <span class="tex">\frac12-3k</span>, so <span class="tex">k=\frac16</span>. With this value the second derivative there is negative, so it is a maximum.</p>
+    <p>The lower graph shows the peak for all values of <span class="tex">k</span>. With <span class="tex">k=0</span> the peak is 1. For <span class="tex">k&gt;\frac16</span> two humps grow at the sides and the peak rises again. The minimum is flat: with <span class="tex">k=\frac14</span> the peak is only 2.9 % higher. Some converters use <span class="tex">\frac14</span>, because the current ripple is then slightly smaller.</p>
+    <p><strong>Click 3.</strong> Now let the peak touch the rail. <span class="tex">\frac{2}{\sqrt3}=1.155</span> is the gain of 15.5 % over sinusoidal PWM.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Third Harmonic Injection (THIPWM)">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Third Harmonic Injection (THIPWM)</h2></div></div>
   <div class="body l-split" style="--fs:1.2">
@@ -1033,12 +1209,37 @@
       <p class="t3">Third harmonic cancels itself (common-mode voltage), the potential of the neutral votlage is oscillating, but the winding doesn't see this change and observe a pure sinusoidal.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590691aed1758ec4d7664141/1493602742473/ThirdHarmonics.png?format=500w" alt="Third Harmonic Injection (THIPWM)" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590691aed1758ec4d7664141/1493602742473/ThirdHarmonics.png?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590691aed1758ec4d7664141/1493602742473/ThirdHarmonics.png?format=500w" alt="Third Harmonic Injection (THIPWM)" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590691aed1758ec4d7664141/1493602742473/ThirdHarmonics.png?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Three times <span class="tex">120°</span> is <span class="tex">360°</span>, so the third harmonics of the three legs are in phase: this is the black curve. It is the same in all legs and cancels in every line voltage.</p>
     <p>The solid curves are the phase voltages of the motor, pure sine waves. The dashed curves are the leg voltages against the midpoint of the DC link. The difference between them is the potential of the star point, which oscillates with three times the output frequency. Condition: the star point must not be connected. With a neutral wire a third harmonic current would flow.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Common-Mode Voltage">
+  <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Common-Mode Voltage</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t3">The average of the three legs is the potential of the star point:</p>
+      <p class="t2"><span class="tex">v_{cm} = \dfrac{v_{Uo}+v_{Vo}+v_{Wo}}{3}</span></p>
+      <p class="t3" data-step="1">Zero vectors: <span class="tex">\pm\dfrac{V_{DC}}{2}</span>, &ensp;active vectors: <span class="tex">\pm\dfrac{V_{DC}}{6}</span></p>
+      <div class="callout" data-step="2">Every switching: a step of <span class="tex">\dfrac{V_{DC}}{3}</span></div>
+      <p class="t3" data-step="3">Winding, frame and bearings form a capacitor: <span class="tex">i = C\,\dfrac{dv_{cm}}{dt}</span></p>
+      <p class="t3" data-step="3">180 V in 100 ns, 2 nF: <b>3.6 A</b> to ground</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_common_mode.svg" alt="Leg voltages over two switching periods and their average" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The winding does not see the common voltage, but the machine as a whole does. The third harmonic is only its slow part. The real waveform is a staircase with the switching frequency.</p>
+    <p>The figure shows two switching periods of space vector PWM (<span class="tex">\phi=46°</span>, <span class="tex">|v_{ref}|=V_{DC}/3</span>). <span class="tex">o</span> is the midpoint of the DC link.</p>
+    <p><strong>Click 1.</strong> With 000 or 111 all legs have the same potential. With an active vector two legs are on one rail and one is on the other, so the average is <span class="tex">\pm\frac13\cdot\frac{V_{DC}}{2}</span>.</p>
+    <p><strong>Click 2.</strong> One leg moves by <span class="tex">V_{DC}</span>, so the average moves by a third of it. This happens six times per switching period.</p>
+    <p><strong>Click 3.</strong> The star point is not connected, but there are stray capacitances from the winding to the stator iron and through the air gap to the rotor. Each step pushes a short current through them to ground: <span class="tex">2\cdot10^{-9}\cdot180/10^{-7}=3.6</span> A. The capacitance and the switching time are typical values for a motor of some kilowatts and an IGBT.</p>
+    <p>Consequences in practice: radio interference, false trips of residual current devices, and currents through the bearings that damage their surface. Remedies are a shielded motor cable, a common-mode choke, an insulated bearing or a grounding brush. Some PWM methods avoid the zero vectors and keep <span class="tex">v_{cm}</span> within <span class="tex">\pm V_{DC}/6</span>.</p>
   </aside>
 </section>
 
@@ -1062,7 +1263,7 @@
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Third Harmonic Injection (THIPWM)</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/thipwm.gif" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thipwm.gif" alt="Third Harmonic Injection (THIPWM)" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1073,7 +1274,7 @@
 
 <section class="slide" data-title="How about SVPWM?">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>How about SVPWM?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.98">
     <div class="txt">
       <p class="t2" data-step="1">What is the phase voltage for one of the SVPWM vectors?</p>
       <p class="t2" data-step="2"><span class="tex">\hat{V_n} = \dfrac{2}{3}V_{DC}</span></p>
@@ -1081,11 +1282,15 @@
       <p class="t2" data-step="4"><span class="tex">= \dfrac{2}{3}V_{DC} \dfrac{\sqrt{3}}{2} = \dfrac{1}{\sqrt{3}}V_{DC}</span></p>
       <p class="t2" data-step="4">Same with THIPWM: <span class="tex">V_{ph,rms}=  \dfrac{1}{\sqrt{6}}V_{DC} = 220 V</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B15_half_half.svg" alt="Two neighbouring vectors applied for half of the time each" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>One active vector has the length <span class="tex">\frac{2}{3}V_{DC}</span>. Two neighbours with 50 % each give the middle of the side of the hexagon:</p>
     <p><span class="tex d">\frac{2}{3}V_{DC}\cos 30°=\frac{1}{\sqrt 3}V_{DC}</span></p>
     <p>This is the direction in which the hexagon is closest to its centre, so it limits the circle. At this point no time is left for the zero vectors. The result is the same as with third harmonic injection: 220 V rms for 540 V. The two methods are closely related. Space vector PWM also adds a common voltage, which is nearly a triangle with three times the output frequency.</p>
+    <p><strong>Figure.</strong> Half of <span class="tex">v_1</span> plus half of <span class="tex">v_3</span> gives the black vector to the middle of the side of the hexagon. The angle is 30°, so its length is <span class="tex">\frac23V_{DC}\cos30°</span>. The dashed circle touches the side at this point. Every other point of the side is farther from the centre.</p>
   </aside>
 </section>
 
@@ -1096,7 +1301,7 @@
       <p class="t2">Magnitude comparison of SPWM and SVPWM</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/svpwm_locus.svg" alt="How about SVPWM?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/svpwm_locus.svg" alt="How about SVPWM?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1110,15 +1315,42 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="SVPWM with a Carrier">
+  <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>SVPWM with a Carrier</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t3">Add the same <span class="tex">v_0</span> to the three sine references. The motor does not see it.</p>
+      <p class="t3" data-step="1">Equal time for 000 and 111 means equal distance to both limits:</p>
+      <p class="t3" data-step="1"><span class="tex">\dfrac{V_{DC}}{2}-(v_{max}+v_0) = (v_{min}+v_0)+\dfrac{V_{DC}}{2}</span></p>
+      <div class="callout" data-step="2"><span class="tex">v_0 = -\dfrac{v_{max}+v_{min}}{2}</span></div>
+      <p class="t3" data-step="3">No sectors, no dwell times to calculate: find the largest and the smallest value</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B15_min_max.svg" alt="Three references at the limit of SVPWM without and with the common part" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Space vector PWM and carrier PWM are the same thing with a different common part. The proof is short.</p>
+    <p><span class="tex">v_{max}</span> and <span class="tex">v_{min}</span> are the largest and the smallest of the three sine references at this instant. The triangle runs between <span class="tex">-V_{DC}/2</span> and <span class="tex">+V_{DC}/2</span>. While it is above all three references, the state is 000. While it is below all three, the state is 111. Because the sides of the triangle are straight, these times are proportional to the distances between the outer references and the limits.</p>
+    <p><strong>Click 1.</strong> Space vector PWM divides the zero time equally, so the two distances must be equal.</p>
+    <p><strong>Click 2.</strong> Solve for <span class="tex">v_0</span>. In the figure it is the black curve, nearly a triangle with three times the output frequency and a quarter of the height of the sine references.</p>
+    <p>The upper graph has references with the peak <span class="tex">V_{DC}/\sqrt3</span>: they leave the limits by 15 %. The lower graph shows the same references with <span class="tex">v_0</span> added: they touch the limits and do not cross them.</p>
+    <p><strong>Click 3.</strong> This is how most microcontrollers calculate space vector PWM today. The active times <span class="tex">T_1</span> and <span class="tex">T_3</span> come out by themselves, because they depend only on the differences between the references.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Magnitude comparison of SPWM and SVPWM">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Magnitude comparison of SPWM and SVPWM</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.88">
     <div class="txt">
       <p class="t2">Space Vector (SVPWM)</p>
       <p class="t2">Max. <span class="tex">V_{l-l,rms} = \sqrt{3} \dfrac{\frac{V_{dc}}{\sqrt{3}}}{\sqrt{2}}</span> <span data-step="1"><span class="tex">= \dfrac{V_{dc}}{\sqrt{2}} = 0.707 V_{dc}</span></span></p>
       <p class="t2" data-step="2">Sinusoidal (SPWM)</p>
       <p class="t2" data-step="3">Max. <span class="tex">V_{l-l,rms} = \sqrt{3} \dfrac{\frac{V_{dc}}{2}}{\sqrt{2}}</span> <span data-step="4"><span class="tex">= \dfrac{ \sqrt{3} V_{dc}}{2\sqrt{2}} = 0.612 V_{dc}</span></span></p>
       <p class="t2" data-step="4">SVPWM is %15 higher than SPWM</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="4"><img loading="lazy" src="../img/B15_line_voltage_bars.svg" alt="Line voltages of the three methods from a DC link of 540 V" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1129,6 +1361,7 @@
     <li>For comparison, <strong>six-step:</strong> <span class="tex">0.78\,V_{dc}</span>, 421 V, but with 31 % distortion</li>
     </ul>
     <p>The result for SVPWM is easy to remember: the peak of the line voltage equals the DC link voltage. More is not possible without distortion, because no line voltage can exceed <span class="tex">V_{dc}</span>.</p>
+    <p><strong>Figure.</strong> The three limits for a drive on a 400 V grid with 540 V in the DC link. SPWM stays 17 % below the motor rating, SVPWM and third harmonic injection only 5 %. The grey bar is six-step operation.</p>
   </aside>
 </section>
 

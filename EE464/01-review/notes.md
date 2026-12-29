@@ -12,6 +12,10 @@ EE464 builds on both. The isolated supplies of the next lecture are the buck, bo
 
 The usual mistake is to write $PF=\cos\varphi$. A diode rectifier has $DPF$ close to 1 and still a poor power factor, because its current is distorted.
 
+**The figure** applies all five to one current: a square wave of a rectifier with a large inductor, 30° late. The dashed curve is its fundamental $i_{s1}$, with the rms value $0.90\,I_s$. The angle $\varphi_1$ is measured between the zero crossings of $v_s$ and of $i_{s1}$. The bars are the rms values of the harmonics, $0.90/n$ for odd $n$.
+
+**Click 6:** $DF=0.90$ and $DPF=\cos30°=0.866$ give $PF=0.78$. The other harmonics together are $\sqrt{1-0.90^2}=0.44$ of $I_s$, so $THD=0.44/0.90=48\%$. A capacitor could correct the angle, but not the 0.90.
+
 ## 4. Line Frequency Diode Rectifiers
 This block stands for every diode rectifier with a capacitor filter, single-phase or three-phase. The capacitor keeps $v_d$ close to the peak of the ac voltage. The diodes conduct only during the short time in which the ac voltage is higher than $v_d$.
 
@@ -35,6 +39,8 @@ Average one pulse of 120°, with the time origin at the peak of the phase voltag
 $$V_{dc}=\frac{3}{2\pi}\int_{-\pi/3}^{\pi/3}\sqrt2\,V_{rms}\cos\theta\,d\theta=\frac{3\sqrt6}{2\pi}V_{rms}=1.17\,V_{rms}$$
 
 Here $V_{rms}$ is the *phase* voltage. A 230 V phase voltage gives 269 V. In the general case with $m$ phases, replace $\pi/3$ by $\pi/m$: $V_{dc}=\hat V\,\frac{m}{\pi}\sin\frac{\pi}{m}$.
+
+**The figure:** the thick line is $v_o$, the largest of the three phase voltages. One pulse is a piece of a cosine around its peak, from $-\pi/3$ to $\pi/3$. The dashed rectangle has the same area, and its height is the average, $0.83\,\hat V$. **Click 1** writes this as an integral, **click 2** gives the result with $\int\cos\theta\,d\theta=2\sin\frac{\pi}{3}=\sqrt3$.
 
 ## 8. 3-Phase Full Wave (Bridge) Rectifier
 The bridge is two half-wave rectifiers in series. The upper group ($D_1$, $D_3$, $D_5$) connects the highest phase to the positive rail. The lower group ($D_4$, $D_6$, $D_2$) connects the lowest phase to the negative rail. The load therefore sees the largest line-to-line voltage.
@@ -63,6 +69,10 @@ $$V_{dc}=\frac{3}{\pi}\int_{-\pi/6}^{\pi/6}\sqrt2V_{LL}\cos\theta\,d\theta=\frac
 
 With $V_{LL}=\sqrt3V_{ph}$ this is $\frac{3\sqrt6}{\pi}V_{ph}=2.34V_{ph}$, twice the half-wave value. A 400 V grid gives 540 V. With a large capacitor and light load the output rises towards the peak, $\sqrt2\cdot400=566$ V, so choose the ratings for that value.
 
+**The figure** also answers the question about the current waveforms. With a smooth load current phase a carries $+I_d$ for 120° around its positive peak, $-I_d$ for 120° around its negative peak, and nothing between.
+
+**Click 3:** the current flows during 240° of 360°, so its rms value is $\sqrt{240/360}\,I_d=0.82\,I_d$. The commutation time is neglected here. In reality the source inductance makes the edges of $i_a$ sloped and lowers $V_{dc}$ a little.
+
 ## 13. Half-bridge Tyristor Rectifier
 This is the three-phase **half-wave** rectifier with thyristors in place of the diodes. A thyristor needs two things to turn on: a positive voltage from anode to cathode, and a gate pulse. Delaying the pulse beyond the natural commutation point delays the changeover.
 
@@ -74,6 +84,10 @@ The conduction interval keeps its length of 120° but starts $\alpha$ later, so 
 $$V_{dc}(\alpha)=\frac{3}{2\pi}\int_{-\pi/3+\alpha}^{\pi/3+\alpha}\sqrt2V_{ph}\cos\theta\,d\theta=\frac{3\sqrt6}{2\pi}V_{ph}\cos\alpha$$
 
 This holds for continuous load current, for example with a large inductor. With a purely resistive load $v_o$ cannot become negative. The current is then interrupted for $\alpha>30°$ and the formula no longer applies.
+
+**The figure** is drawn for $\alpha=45°$. The angle is counted from the crossing of two phase voltages, not from a zero crossing. Until the pulse comes, $v_o$ follows the old phase and even becomes negative at the end. The orange area minus the small negative part, divided by $2\pi/3$, is the average.
+
+**Click 3:** $269\cdot\cos45°=190$ V. In the lower plot the average passes zero at 90° and becomes negative beyond, which needs a source on the dc side.
 
 ## 15. Full-bridge Tyristor Rectifier
 The circuit and the numbering are those of the diode bridge. The gate pulses follow in the order $T_1, T_2,\dots,T_6$ with 60° between them, so $T_1$ comes 60° after $T_6$ and 60° before $T_2$.
@@ -131,6 +145,8 @@ The three basic converters use the same four parts: one transistor, one diode, o
 
 One rule solves all of them: in steady state the average voltage of an inductor and the average current of a capacitor are zero.
 
+**The figure** compares the voltage ratios in continuous conduction. The three points at $D=0.5$ are $\frac12$, 2 and 1. The buck line never leaves the region below 1, the boost curve never enters it, and the buck-boost curve crosses it at $D=0.5$. At the same $D$ the boost curve lies exactly 1 above the buck-boost curve, because $\frac{1}{1-D}-\frac{D}{1-D}=1$. The steep part on the right cannot be used in practice: losses pull the real curves down.
+
 ## 25. Step-Down (Buck) Converter
 **Click 1** gives the schematic. The switch and the diode chop the input into a rectangular voltage $v_{oi}$: it is $V_d$ while the switch is on and 0 while the diode conducts. The $LC$ filter passes the average and removes the switching frequency.
 
@@ -153,12 +169,18 @@ At the boundary (0.6 A for these values) the inductor current touches zero. Beyo
 
 **Click 2:** without losses the input power equals the output power, $V_dI_d=V_oI_o$, so $I_o=I_d/D$. The converter is a dc transformer with the ratio $D$: the voltage goes down, the current goes up. $I_d$ is the *average* input current. The instantaneous one is chopped, which is why a buck converter needs an input capacitor.
 
+**The figure** shows where $I_o=I_d/D$ comes from without using the power. The source current is the part of the inductor current that flows while the switch is on. Its height is $I_o$ and its width $DT_s$, so its average is $DI_o$.
+
+**Click 3:** the input capacitor has to supply the difference between pulse and average. For $D=0.5$ and a small ripple its rms current is $I_o\sqrt{D(1-D)}=2.5$ A.
+
 ## 29. Voltage Ripple
 The capacitor takes the ripple of the inductor current. The charge above the average is a triangle with the height $\Delta i_L/2$ and the base $T_s/2$:
 
 $$\Delta V_o=\frac{\Delta Q}{C}=\frac{\Delta i_LT_s}{8C},\qquad \Delta i_L=\frac{V_o(1-D)T_s}{L}$$
 
-Together they give **click 1**. **Click 2** uses the corner frequency $f_c=\frac{1}{2\pi\sqrt{LC}}$. If $f_c$ is 100 times lower than $f_s$ and $D=0.5$, the ripple is 0.025%. The load does not appear in CCM. In practice the series resistance of the capacitor often adds more ripple than this formula.
+That is **click 1**, and together they give **click 2**. **Click 3** uses the corner frequency $f_c=\frac{1}{2\pi\sqrt{LC}}$. If $f_c$ is 100 times lower than $f_s$ and $D=0.5$, the ripple is 0.025%. The load does not appear in CCM. In practice the series resistance of the capacitor often adds more ripple than this formula.
+
+**The figure:** while $i_C$ is positive the voltage rises, so $v_o$ has its minimum and maximum at the zero crossings of $i_C$, not at its peaks. The base of the triangle is always $T_s/2$, whatever the duty ratio is, because both slopes are cut in the middle.
 
 ## 30. Step-Up (Boost) Converter
 The inductor is in series with the source. While the switch is on, the inductor charges from $V_d$, the diode blocks and the capacitor alone feeds the load. While the switch is off, source and inductor in series push current through the diode into the output.
@@ -205,5 +227,15 @@ Volt-second balance: $V_dD=V_o(1-D)$, so $V_o=\frac{D}{1-D}V_d$. The ratio equal
 
 $V_o$ is a positive number here, because the circuit already shows + at the lower terminal. Measured against the common input terminal, the output is negative. Examples: $D=0.25$ gives $V_d/3$, $D=0.75$ gives $3V_d$. This formula with an additional turns ratio is the flyback converter of the next lecture.
 
-## 39. EE464
+## 39. DC/DC Converters: Comparison
+This table collects the results of the last slides. All rows are for continuous conduction and ideal parts.
+
+- **Click 1, inductor current.** In the buck converter the inductor feeds the output all the time, so its average is $I_o$. In the other two it feeds the output only during $1-D$, so it must carry more: $I_L(1-D)=I_o$.
+- **Click 2, switch voltage.** Apply KVL around the switch while the diode conducts. The buck-boost switch sees the sum of both voltages.
+- **Click 3, current shape.** The side that has the inductor is smooth, the other side is chopped and needs the better capacitor. The buck-boost inductor sits on neither side.
+- **Click 4, example.** The inductor carries 1 A in the buck converter and 2 A in the other two.
+
+The buck-boost converter is the most flexible and the most stressed. The same comparison returns with a transformer: the forward converter inherits the buck column, the flyback the buck-boost column.
+
+## 40. EE464
 These topologies come next. The Ćuk and SEPIC converters use two inductors and a coupling capacitor. Both can step up and down; the Ćuk output is inverted like that of the buck-boost, the SEPIC output is not. The flyback converter adds galvanic isolation. Resonant converters shape voltage or current into sine pieces, so that the transistors switch at zero voltage or zero current and lose less energy at high frequency.

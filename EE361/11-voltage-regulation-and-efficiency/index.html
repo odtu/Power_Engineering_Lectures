@@ -24,7 +24,7 @@
 
 <section class="slide" data-title="Voltage Regulation">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Voltage Regulation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.08">
     <div class="txt">
       <p class="t2" data-step="1">A transformer's ability to keep its output voltage constant.</p>
       <h3 data-step="2">Ideal transformer:</h3>
@@ -32,10 +32,14 @@
       <h3 data-step="3">Practical transformer:</h3>
       <p class="t2" data-step="3"><span class="tex">V_{out}</span> under load is generally smaller than <span class="tex">V_{out}</span> at No Load</p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B03_vout_load.svg" alt="Output voltage against load current of an ideal and of a practical transformer" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Voltage regulation measures how much the output voltage changes between no load and full load.</p>
     <p>An ideal transformer has no series impedance, so its output is the same with and without load. In a real transformer the load current flows through <span class="tex">R_{eq} + jX_{eq}</span> and part of the voltage is lost there. The word &quot;generally&quot; on the slide matters: with a capacitive load the output can rise above the no-load value, as the phasor diagrams show.</p>
+    <p>The curves are computed at constant input voltage for a 10 kVA transformer with <span class="tex">R_{eq} = 1.9\ \%</span> and <span class="tex">X_{eq} = 3.5\ \%</span>, the one measured in the last lecture. With rated current at 0.8 power factor lagging, the output falls to 96.4 % of its no-load value. The distance <span class="tex">\Delta V</span> divided by the full-load voltage is the regulation, here 3.8 %. The next slide writes this as a formula.</p>
   </aside>
 </section>
 
@@ -60,7 +64,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Voltage Regulation with Phasors</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/Transformer_equivalent_circuit_combined_no_parallel.svg" alt="Voltage Regulation with Phasors" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/Transformer_equivalent_circuit_combined_no_parallel.svg" alt="Voltage Regulation with Phasors" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Neglect the parallel branch (for now)</p>
@@ -78,7 +82,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Voltage Regulation</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/A03_regulation_phasors.svg" alt="Phasor diagrams at lagging, unity and leading power factor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A03_regulation_phasors.svg" alt="Phasor diagrams at lagging, unity and leading power factor" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Regulation can be calculated at any load.</p>
@@ -110,11 +114,38 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Voltage Regulation: Approximate Formula">
+  <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Voltage Regulation: Approximate Formula</h2></div></div>
+  <div class="body l-split even" style="--fs:0.98">
+    <div class="txt">
+      <p class="t2"><span class="tex">V_1 = V_2 + I\,(R_{eq} + jX_{eq})</span>, with <span class="tex">V_2</span> as reference</p>
+      <p class="t2" data-step="1">The drops are small, so <span class="tex">V_1</span> has almost the length of its projection on <span class="tex">V_2</span></p>
+      <p class="t2" data-step="2">Along <span class="tex">V_2</span>: <span class="tex">|V_1| - |V_2| \approx I R_{eq}\cos\varphi + I X_{eq}\sin\varphi</span></p>
+      <div class="callout" data-step="3"><span class="tex">\mathrm{Reg} \approx \dfrac{I\,(R_{eq}\cos\varphi + X_{eq}\sin\varphi)}{V_2}</span></div>
+      <p class="t3" data-step="3"><span class="tex">\varphi &gt; 0</span> lagging, <span class="tex">\varphi &lt; 0</span> leading. Zero at <span class="tex">\tan\varphi = -R_{eq}/X_{eq}</span></p>
+      <p class="t3" data-step="4"><span class="tex">R_{eq}</span> = 1 %, <span class="tex">X_{eq}</span> = 4 %, 0.8 pf: <b>+3.2 % lagging, −1.6 % leading</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B03_regulation_approx.svg" alt="Phasor diagram with the projections IR cos phi and IX sin phi on the load voltage" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The exact calculation needs complex numbers. This formula needs only the two projections, and it shows at once what matters.</p>
+    <ul>
+    <li><strong>Click 1:</strong> the dashed arc carries the length of <span class="tex">V_1</span> down to the axis. The piece between the projection and the arc is neglected. The drops in the figure are drawn about ten times larger than in a real transformer, so that you can see them.</li>
+    <li><strong>Click 2:</strong> the drop <span class="tex">IR_{eq}</span> points along the current, at the angle <span class="tex">-\varphi</span>. Its part along <span class="tex">V_2</span> is <span class="tex">IR_{eq}\cos\varphi</span>. The drop <span class="tex">IX_{eq}</span> is 90° ahead of the current. Its part along <span class="tex">V_2</span> is <span class="tex">IX_{eq}\sin\varphi</span>.</li>
+    <li><strong>Click 3:</strong> for a leading current <span class="tex">\sin\varphi</span> is negative and the reactive part changes sign. So a capacitive load can have positive, zero or negative regulation. This answers the question of the previous slide.</li>
+    <li><strong>Click 4:</strong> at 0.8 lagging <span class="tex">1 \cdot 0.8 + 4 \cdot 0.6 = 3.2\ \%</span>, at 0.8 leading <span class="tex">1 \cdot 0.8 - 4 \cdot 0.6 = -1.6\ \%</span>. The exact value for the lagging load is 3.23 %.</li>
+    </ul>
+    <p>The largest regulation is <span class="tex">I|Z_{eq}|/V_2</span>, when the load has the same angle as <span class="tex">Z_{eq}</span>. The neglected part is about <span class="tex">(IX_{eq}\cos\varphi - IR_{eq}\sin\varphi)^2/2V_2</span>. It counts only when the regulation itself is close to zero.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Voltage Regulation">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Voltage Regulation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/voltage_regulation.svg" alt="Voltage Regulation" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/voltage_regulation.svg" alt="Voltage Regulation" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -148,7 +179,7 @@
       <p class="t1" data-step="1"><a href="https://en.wikipedia.org/wiki/Voltage_regulation" target="_blank" rel="noopener">Effects to Electric Grid</a>, <a href="https://elements.visualcapitalist.com/the-solar-power-duck-curve-explained/" target="_blank" rel="noopener">Duck Curve</a></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Feeder_Voltage_Response_with_Advanced_VAR_Control.png" alt="Voltage Regulation" style="--w:1368px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/9/9f/Feeder_Voltage_Response_with_Advanced_VAR_Control.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Feeder_Voltage_Response_with_Advanced_VAR_Control.png" alt="Voltage Regulation" style="--w:1368px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/9/9f/Feeder_Voltage_Response_with_Advanced_VAR_Control.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -187,15 +218,19 @@
 
 <section class="slide" data-title="Transformer Efficiency">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Transformer Efficiency</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.08">
     <div class="txt">
       <div class="callout"><span class="tex d">\mathrm{Efficiency (\eta) = \frac{Pout}{Pin}}</span></div>
       <p class="t1" data-step="1"><span class="tex d">\mathrm{Efficiency (\eta) = \frac{Pout}{Pout+\mathrm{Losses}}}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B03_power_flow.svg" alt="Power flow from input to output with core loss and copper loss" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Efficiency compares useful output power with input power. Both are active powers in watts, never volt-amperes.</p>
     <p>The second form is the practical one. Transformer efficiency is often above 95 %, so input and output are almost equal. If you measured both with 1 % error, the error would be as large as the losses themselves. Calculating the losses from the two tests and adding them to the output is far more accurate.</p>
+    <p>The figure shows the power flow of the 10 kVA transformer of the last lecture at rated current and 0.8 power factor: <span class="tex">\eta = 8000/8290 = 96.5\ \%</span>. The loss branches are drawn much too wide; to scale they would be thin lines. The core loss leaves the flow first, because the parallel branch is at the input.</p>
   </aside>
 </section>
 
@@ -215,12 +250,15 @@
 
 <section class="slide" data-title="Transformer Efficiency">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Transformer Efficiency</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.08">
     <div class="txt">
       <ul><li class="t1"> Constant Losses: Core Losses (Eddy, Hysteresis) </li></ul>
       <p class="t2"><span class="tex d">\frac{V_1^2}{Rcore}</span></p>
       <ul><li class="t1" data-step="1"> Variable Losses: Copper Losses </li></ul>
       <p class="t2" data-step="1"><span class="tex d">I_1^2 (R_1 + R_2')</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B03_loss_load.svg" alt="Constant core loss and copper loss growing with the square of the load" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -230,21 +268,26 @@
     <li><strong>Copper loss</strong> grows with the square of the current. At half load it is one quarter of its full-load value. The short circuit test measures it.</li>
     </ul>
     <p>A distribution transformer is energized all day, so its core loss costs money even at night when nobody uses power.</p>
+    <p>The figure uses the test results of the 10 kVA transformer, 100 W core loss and 190 W copper loss at rated current. At half load the total is <span class="tex">100 + 190/4 = 148</span> W, not half of 290 W.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Best Power Transformer">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Best Power Transformer</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <ul><li class="t1"> Efficiency as high as possible </li>
         <li class="t1"> Voltage Regulation close to zero </li>
         <li class="t1"> Minimum Cost </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B03_leakage_choice.svg" alt="Voltage regulation and fault current as functions of the leakage reactance" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>All three wishes work against each other. Higher efficiency needs more copper and a larger core of better steel, which raises cost. Lower regulation needs a smaller leakage reactance, but a small reactance also means a larger short-circuit current when a fault happens.</p>
     <p>So a designer does not minimize <span class="tex">X_{eq}</span>; he chooses a value that balances voltage drop and fault current. The best transformer is the one with the lowest total cost over its life, purchase price plus losses.</p>
+    <p>The figure shows one of these conflicts. It is computed with <span class="tex">R_{eq} = 1\ \%</span> and a load at 0.8 power factor lagging. With <span class="tex">X_{eq} = 4\ \%</span> the regulation is 3.2 % and the fault current 24 times rated. With 12 % the regulation is 8.4 %, but the fault current is only 8 times rated. Small distribution transformers have about 4 to 6 %, large power transformers 10 % and more, and their voltage drop is corrected with a tap changer.</p>
   </aside>
 </section>
 
@@ -252,7 +295,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Golden Rule of Engineering Projects</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/management.png" alt="Golden Rule of Engineering Projects" style="--w:1429px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/management.png" alt="Golden Rule of Engineering Projects" style="--w:1429px"></figure>
     </div>
     <div class="txt">
       <p class="t1">You can only pick TWO from these three!</p>
@@ -271,7 +314,7 @@
       <p class="t2">How does the resistance change with temperature?</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.solara.in/cdn/shop/products/main_image_4c0c4b92-9215-46be-9d98-b5e6683d1d30.png?v=1645094643&amp;width=1946" alt="Temperature Effect" style="--w:100%"><a class="credit" href="https://www.solara.in/cdn/shop/products/main_image_4c0c4b92-9215-46be-9d98-b5e6683d1d30.png?v=1645094643&amp;width=1946" target="_blank" rel="noopener">solara.in</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.solara.in/cdn/shop/products/main_image_4c0c4b92-9215-46be-9d98-b5e6683d1d30.png?v=1645094643&amp;width=1946" alt="Temperature Effect" style="--w:100%"><a class="credit" href="https://www.solara.in/cdn/shop/products/main_image_4c0c4b92-9215-46be-9d98-b5e6683d1d30.png?v=1645094643&amp;width=1946" target="_blank" rel="noopener">solara.in</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -282,18 +325,22 @@
 
 <section class="slide" data-title="Temperature Effect">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Temperature Effect</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.08">
     <div class="txt">
       <p class="t1">Temperature Coefficient</p>
       <p class="t1"><span class="tex d">R(T) = R(T_0)(1 + \alpha\Delta T)</span></p>
       <p class="t1" data-step="1">For copper α = 0.393 % per degree C</p>
       <p class="t1" data-step="1">Resistivity of copper increases by 30 % from 20 C to 100 C.</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B03_resistance_temperature.svg" alt="Resistance of copper and of heating wire against temperature" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>For copper <span class="tex">\alpha = 0.00393</span> per °C at 20 °C. From 20 °C to 100 °C: <span class="tex">1 + 0.00393 \cdot 80 = 1.31</span>, which is the 30 % on the slide.</p>
     <p>The consequence: a transformer tested cold shows a copper loss that is too low. Test reports therefore correct the resistance to the working temperature. There is also a feedback. More loss heats the winding, higher temperature raises the resistance, and the loss grows further until cooling balances it.</p>
     <p>The formula also works backwards: measure the winding resistance before and after operation and you know its average temperature.</p>
+    <p>The grey line answers the question of the kettle. Nickel-chromium wire changes its resistance by about 0.02 % per degree, so the kettle draws almost the same current cold and hot. The line for copper is drawn with the formula on the slide.</p>
   </aside>
 </section>
 
@@ -301,7 +348,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Losses and Cooling</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://datsan.com.tr/images/products/distribution-transformers/200%20kVA/200kva-datsan-oil-immersed-distribution-transformer.jpg" alt="Losses and Cooling" style="--w:100%"><a class="credit" href="https://datsan.com.tr/images/products/distribution-transformers/200%20kVA/200kva-datsan-oil-immersed-distribution-transformer.jpg" target="_blank" rel="noopener">datsan.com.tr</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://datsan.com.tr/images/products/distribution-transformers/200%20kVA/200kva-datsan-oil-immersed-distribution-transformer.jpg" alt="Losses and Cooling" style="--w:100%"><a class="credit" href="https://datsan.com.tr/images/products/distribution-transformers/200%20kVA/200kva-datsan-oil-immersed-distribution-transformer.jpg" target="_blank" rel="noopener">datsan.com.tr</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -314,7 +361,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Losses and Cooling: Small Transformers</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A03_ei_transformer.svg" alt="Small transformer with an E-I core and two windings" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A03_ei_transformer.svg" alt="Small transformer with an E-I core and two windings" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -327,7 +374,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Losses and Cooling: Large Transformers</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.daelimtransformer.com/media/115/oil-cooled-transformer.webp" alt="Losses and Cooling: Large Transformers" style="--w:950px"><a class="credit" href="https://www.daelimtransformer.com/media/115/oil-cooled-transformer.webp" target="_blank" rel="noopener">daelimtransformer.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.daelimtransformer.com/media/115/oil-cooled-transformer.webp" alt="Losses and Cooling: Large Transformers" style="--w:950px"><a class="credit" href="https://www.daelimtransformer.com/media/115/oil-cooled-transformer.webp" target="_blank" rel="noopener">daelimtransformer.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -340,7 +387,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Losses and Cooling: Large Transformers</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/8/80/Drehstromtransformater_im_Schnitt_Hochspannung.jpg" alt="Losses and Cooling: Large Transformers" style="--w:1216px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/8/80/Drehstromtransformater_im_Schnitt_Hochspannung.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/80/Drehstromtransformater_im_Schnitt_Hochspannung.jpg" alt="Losses and Cooling: Large Transformers" style="--w:1216px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/8/80/Drehstromtransformater_im_Schnitt_Hochspannung.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -353,7 +400,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Losses and Cooling: Large Transformers</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Trafostation_Alter_Hellweg_IMGP4722.jpg/1280px-Trafostation_Alter_Hellweg_IMGP4722.jpg" alt="Losses and Cooling: Large Transformers" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Trafostation_Alter_Hellweg_IMGP4722.jpg/1280px-Trafostation_Alter_Hellweg_IMGP4722.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Trafostation_Alter_Hellweg_IMGP4722.jpg/1280px-Trafostation_Alter_Hellweg_IMGP4722.jpg" alt="Losses and Cooling: Large Transformers" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Trafostation_Alter_Hellweg_IMGP4722.jpg/1280px-Trafostation_Alter_Hellweg_IMGP4722.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -366,7 +413,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Losses and Cooling: Large Transformers</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://blog.sciencescore.com/media/elephant-ears1.jpg" alt="Losses and Cooling: Large Transformers" style="--w:1425px"><a class="credit" href="https://blog.sciencescore.com/media/elephant-ears1.jpg" target="_blank" rel="noopener">blog.sciencescore.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://blog.sciencescore.com/media/elephant-ears1.jpg" alt="Losses and Cooling: Large Transformers" style="--w:1425px"><a class="credit" href="https://blog.sciencescore.com/media/elephant-ears1.jpg" target="_blank" rel="noopener">blog.sciencescore.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -379,7 +426,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2><a href="https://web.archive.org/web/20230322002139/https://noticing.co/on-size-and-warmth/" target="_blank" rel="noopener">Who’ll Freeze First? A Puzzle About Size and Staying Warm</a></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/two-mice-shivering.png" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/two-mice-shivering.png" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -391,7 +438,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2><a href="https://web.archive.org/web/20230322002139/https://noticing.co/on-size-and-warmth/" target="_blank" rel="noopener">Who’ll Freeze First? A Puzzle About Size and Staying Warm</a></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/mouse-equals-cube.jpg" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/mouse-equals-cube.jpg" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -403,7 +450,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2><a href="https://web.archive.org/web/20230322002139/https://noticing.co/on-size-and-warmth/" target="_blank" rel="noopener">Who’ll Freeze First? A Puzzle About Size and Staying Warm</a></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/mouse-with-ruler-drawing1.png" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/mouse-with-ruler-drawing1.png" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -415,7 +462,7 @@
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2><a href="https://web.archive.org/web/20230322002139/https://noticing.co/on-size-and-warmth/" target="_blank" rel="noopener">Who’ll Freeze First? A Puzzle About Size and Staying Warm</a></h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/mouse-cubing-the-cube.jpg" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/mouse-cubing-the-cube.jpg" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><a href="https://web.archive.org/web/20230322003742/https://noticing.co/on-size-and-metabolism/" target="_blank" rel="noopener">Size and Metobolism</a></p>
@@ -440,12 +487,38 @@
       <p class="t2"><a href="https://www.youtube.com/watch?v=qoM17ikreio" target="_blank" rel="noopener">Small is mighty</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Angry_elephant_ears.jpg" alt="(Heat propto Mass, Heat Dissipation propto Surface Area)" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/4/43/Angry_elephant_ears.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/43/Angry_elephant_ears.jpg" alt="(Heat propto Mass, Heat Dissipation propto Surface Area)" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/4/43/Angry_elephant_ears.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
     </div>
   </div>
   <aside class="notes">
     <p>For a transformer with the same flux density and current density, the losses are proportional to the volume (<span class="tex">\sim l^3</span>) and the cooling surface to <span class="tex">l^2</span>. The temperature rise is roughly loss divided by surface, so it grows with <span class="tex">l</span>.</p>
     <p>The rated power grows even faster: voltage goes with core area, current with conductor area, so <span class="tex">S \sim l^4</span>. Large transformers are therefore more efficient (loss per kVA <span class="tex">\sim 1/l</span>), but harder to cool. This is why small ones need nothing and large ones need oil, radiators and fans, like the ears of the elephant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Size and Losses: Scaling Laws">
+  <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Size and Losses: Scaling Laws</h2></div></div>
+  <div class="body l-split" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2">Same <span class="tex">B</span>, same current density <span class="tex">J</span>, all lengths <span class="tex">\propto l</span></p>
+      <p class="t2" data-step="1">Rating: <span class="tex">S = VI \propto (B\, l^2)(J\, l^2) \propto l^4</span></p>
+      <p class="t2" data-step="2">Losses <span class="tex">\propto</span> volume <span class="tex">\propto l^3</span>, cooling surface <span class="tex">\propto l^2</span></p>
+      <div class="callout" data-step="3"><span class="tex">\dfrac{P_{loss}}{S} \propto \dfrac{1}{l} \qquad \Delta T \propto \dfrac{P_{loss}}{\text{surface}} \propto l</span></div>
+      <p class="t3" data-step="4">Twice the size: 16 × the power, 8 × the losses, 4 × the surface.<br><b>Half the loss per kVA, but twice as hot</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B03_scaling.svg" alt="Rating, losses, surface and temperature rise against the size" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The square-cube law written for a transformer. All lengths grow by the same factor, the materials are used in the same way.</p>
+    <ul>
+    <li><strong>Click 1:</strong> the voltage per turn is proportional to the flux, <span class="tex">B</span> times the core area, <span class="tex">\propto l^2</span>. The ampere-turns are current density times the copper area in the window, also <span class="tex">\propto l^2</span>. The product is <span class="tex">l^4</span>.</li>
+    <li><strong>Click 2:</strong> at fixed <span class="tex">B</span> and <span class="tex">J</span> each kilogram of steel and copper has the same loss, so the total loss goes with the volume.</li>
+    <li><strong>Click 3:</strong> divide. The efficiency improves with size, the temperature rise becomes worse.</li>
+    <li><strong>Click 4:</strong> double size as an example.</li>
+    </ul>
+    <p>So a large transformer with the same <span class="tex">B</span> and <span class="tex">J</span> would overheat without additional cooling. Radiators, fans and oil pumps increase the surface and the heat transfer, and the designer also reduces <span class="tex">J</span>. Real transformers therefore do not follow <span class="tex">l^4</span> exactly. The vertical axis of the figure is logarithmic. The temperature law assumes the same heat transfer per square metre and degree.</p>
   </aside>
 </section>
 
@@ -489,7 +562,7 @@
       <p class="t1">A transformer has highest efficiency while delivering unity pf</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/transformer_efficiency.svg" alt="Transformer Efficiency" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/transformer_efficiency.svg" alt="Transformer Efficiency" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -505,7 +578,7 @@
       <p class="t1" data-step="1">Copper Losses = Core Losses</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/transformer_efficiency2.svg" alt="A transformer has maximum efficiency when" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/transformer_efficiency2.svg" alt="A transformer has maximum efficiency when" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -513,6 +586,32 @@
     <p><span class="tex d">\eta = \frac{V\cos\varphi}{V\cos\varphi + P_c/I + I R_{eq}}</span></p>
     <p>The numerator is constant, so the maximum is where <span class="tex">P_c/I + I R_{eq}</span> is smallest. The derivative <span class="tex">-P_c/I^2 + R_{eq} = 0</span> gives <span class="tex">I^2 R_{eq} = P_c</span>: copper loss equals core loss.</p>
     <p>The best load is <span class="tex">x = \sqrt{P_c/P_{cu,rated}}</span>. In our example <span class="tex">\sqrt{30/10.5} = 1.69</span>, above the rated current, so this small transformer never reaches its maximum in normal service.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Maximum Efficiency: Derivation">
+  <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Maximum Efficiency: Derivation</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2">Load <span class="tex">x = I/I_{rated}</span>: <span class="tex">\;\eta = \dfrac{x\,S\cos\varphi}{x\,S\cos\varphi + P_{core} + x^2 P_{cu}}</span></p>
+      <p class="t2" data-step="1">Divide by <span class="tex">x</span>: only <span class="tex">\dfrac{P_{core}}{x} + x\,P_{cu}</span> depends on the load</p>
+      <p class="t2" data-step="2">Minimum: <span class="tex">-\dfrac{P_{core}}{x^2} + P_{cu} = 0</span></p>
+      <div class="callout" data-step="3"><span class="tex">x^2 P_{cu} = P_{core} \;\Rightarrow\; x_{best} = \sqrt{\dfrac{P_{core}}{P_{cu}}}</span></div>
+      <p class="t3" data-step="4">10 kVA, 100 W core, 190 W copper: best load <b>73 %</b>,<br><b><span class="tex">\eta_{max}</span> = 97.3 %</b> at unity pf</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B03_max_efficiency.svg" alt="Core loss and copper loss per delivered VA with their sum and its minimum" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">P_{cu}</span> is the copper loss at rated current, <span class="tex">S</span> the rated power and <span class="tex">x</span> the load as a fraction of rated current.</p>
+    <ul>
+    <li><strong>Click 1:</strong> divide numerator and denominator by <span class="tex">x</span>. The numerator is then constant, so the efficiency is highest when the loss term in the denominator is smallest.</li>
+    <li><strong>Click 2:</strong> set the derivative with respect to <span class="tex">x</span> to zero. The second derivative <span class="tex">2P_{core}/x^3</span> is positive, so this is a minimum of the loss term.</li>
+    <li><strong>Click 3:</strong> the copper loss at this load equals the core loss. The power factor has cancelled, so it does not move the best load.</li>
+    <li><strong>Click 4:</strong> <span class="tex">x = \sqrt{100/190} = 0.725</span>. The losses are then <span class="tex">100 + 100 = 200</span> W and the output is 7255 W: <span class="tex">\eta = 7255/7455 = 97.3\ \%</span>. At 0.8 power factor the maximum is 96.7 %, at the same load. At full load and unity power factor it is 97.2 %, almost the same: the maximum is flat.</li>
+    </ul>
+    <p>The figure shows the two terms per delivered VA. One falls with <span class="tex">1/x</span>, the other rises with <span class="tex">x</span>. Their sum has its minimum where the curves cross.</p>
   </aside>
 </section>
 
@@ -526,6 +625,32 @@
   <aside class="notes">
     <p>Set the load and look at the two bars. When they are equal, the efficiency is at its maximum and the grey line meets the green one.</p>
     <p>Change the power factor: the efficiency curve moves down, but the best load stays. Raise the core loss: the best load moves to the right. Distribution transformers run at low load most of the day, so they are designed with low core loss and a best load well below 100 %.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="All-Day Efficiency">
+  <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>All-Day Efficiency</h2></div></div>
+  <div class="body l-split" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2">A distribution transformer is on for 24 h, the load is not</p>
+      <div class="callout" data-step="1"><span class="tex">\eta_{day} = \dfrac{\text{energy out in 24 h}}{\text{energy in in 24 h}}</span></div>
+      <p class="t2" data-step="2">Core: <span class="tex">E_{core} = 24\,P_{core}</span></p>
+      <p class="t2" data-step="2">Copper: <span class="tex">E_{cu} = \sum x_k^2\, P_{cu}\,\Delta t</span></p>
+      <p class="t3" data-step="3">100 kVA, 145 W, 1750 W, pf 0.9: 810 kWh out,<br>3.5 + 7.1 kWh lost: <b><span class="tex">\eta_{day}</span> = 98.7 %</b></p>
+      <p class="t3" data-step="4">Core loss: 8 % of the full-load loss, but <b>33 % of the lost energy</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B03_all_day.svg" alt="Load and losses of a distribution transformer during one day" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The efficiency at one load does not tell the whole story. The customer of a distribution transformer pays for energy, so count kilowatt-hours over the day.</p>
+    <p>The load profile is an assumption for a residential area with an evening peak of 74 % and an average of 38 %. The data are those of the 100 kVA transformer whose nameplate you will read in the next lecture.</p>
+    <ul>
+    <li><strong>Click 2:</strong> the core loss is always there, <span class="tex">0.145\ \mathrm{kW} \cdot 24\ \mathrm{h} = 3.48</span> kWh. The copper loss is added hour by hour with the square of the load, 7.09 kWh in total. Do not use the average load for the copper loss: <span class="tex">0.375^2 \cdot 1.75 \cdot 24 = 5.9</span> kWh is too low.</li>
+    <li><strong>Click 3:</strong> <span class="tex">810/(810 + 3.48 + 7.09) = 98.7\ \%</span>.</li>
+    <li><strong>Click 4:</strong> at full load the core loss is 145 W of 1895 W. Over the day it is a third of all losses, and 1270 kWh per year. This is why distribution transformers are built with a small core loss and reach their best efficiency at 30 to 50 % load.</li>
+    </ul>
   </aside>
 </section>
 

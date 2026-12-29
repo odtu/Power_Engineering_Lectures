@@ -40,10 +40,13 @@
 
 <section class="slide" data-title="What about Q (Reactive power)?">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>What about Q (Reactive power)?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.12">
     <div class="txt">
       <p class="t1" data-step="1"><span class="tex">Q = 3 V_t I_a sin (\theta)</span> VAR</p>
       <p class="t1" data-step="2"><span class="tex">Q = \dfrac{3 V_t (E_f cos(\delta)-V_t)}{X_s}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B07_q_projection.svg" alt="Projection of the induced voltage on the terminal voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -56,14 +59,24 @@
     <li>zero: unity power factor</li>
     </ul>
     <p>Note that <span class="tex">E_f &gt; V_t</span> is not enough for a positive <span class="tex">Q</span>. The projection <span class="tex">E_f\cos\delta</span> has to be larger than <span class="tex">V_t</span>.</p>
+    <p><strong>The figure</strong> shows this projection. The orange part, from the tip of <span class="tex">V_t</span> to the foot of the vertical line, is <span class="tex">X_sI_a\sin\theta</span>. It is the reactive power, up to the factor <span class="tex">3V_t/X_s</span>. For an under-excited machine the foot lies to the left of the tip of <span class="tex">V_t</span> and the orange part becomes negative.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="What about Q (Reactive power)?">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>What about Q (Reactive power)?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.0">
     <div class="txt">
-      <p class="t1">Formal derivation</p>
+      <p class="t2">Formal derivation</p>
+      <p class="t2" data-step="1"><span class="tex">\vec{I_a}=\dfrac{\vec{E_f}-\vec{V_t}}{jX_s}=\dfrac{E_f\sin\delta}{X_s}-j\,\dfrac{E_f\cos\delta-V_t}{X_s}</span></p>
+      <p class="t2" data-step="2"><span class="tex">S=P+jQ=3\,\vec{V_t}\,\vec{I_a}^{*}</span></p>
+      <div class="callout" data-step="3"><span class="tex">P=\dfrac{3V_tE_f\sin\delta}{X_s}</span></div>
+      <div class="callout" data-step="3"><span class="tex">Q=\dfrac{3V_t(E_f\cos\delta-V_t)}{X_s}</span></div>
+      <p class="t3" data-step="4"><span class="tex">V_t=X_s=1</span>, <span class="tex">E_f=1.5</span>, <span class="tex">\delta=30^\circ</span>: <span class="tex">P=0.75</span> and <span class="tex">Q=0.30</span> pu</p>
+      <p class="t3" data-step="4">More load at the same excitation: <span class="tex">Q</span> falls and changes its sign</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="4"><img loading="lazy" src="../img/B07_pq_delta.svg" alt="Active and reactive power against the load angle for constant excitation" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -72,6 +85,8 @@
     <p>The complex power is <span class="tex">S = 3\vec{V}_t\vec{I}_a^*</span>. The conjugate changes the sign of the imaginary part:</p>
     <p><span class="tex d">S = \underbrace{\frac{3V_tE_f\sin\delta}{X_s}}_{P} + j\underbrace{\frac{3V_t(E_f\cos\delta - V_t)}{X_s}}_{Q}</span></p>
     <p>Forgetting the conjugate is the usual mistake. It turns the sign of <span class="tex">Q</span> around.</p>
+    <p><strong>The figure</strong> draws both results for <span class="tex">V_t = X_s = 1</span> and <span class="tex">E_f = 1.5</span>, with <span class="tex">S</span> in units of the three-phase base power. <span class="tex">P</span> is a sine. <span class="tex">Q</span> is a cosine that is shifted down by the constant <span class="tex">3V_t^2/X_s</span>, the reactive power that the machine needs for its own magnetization at zero excitation.</p>
+    <p>Follow the curve from left to right. At no load the machine supplies <span class="tex">Q = 0.5</span>. With more shaft power <span class="tex">Q</span> becomes smaller, although nobody touched the field current. It is zero where <span class="tex">\cos\delta = V_t/E_f</span>, at <span class="tex">48°</span>. Beyond this angle the machine absorbs reactive power. An operator who raises the active power therefore has to raise the field current as well.</p>
   </aside>
 </section>
 
@@ -92,20 +107,29 @@
 
 <section class="slide" data-title="Power-Reactive Power Directions">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Power-Reactive Power Directions</h2></div></div>
-  <div class="body l-text"></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_pq_generator.svg" alt="Generator, over-excited and under-excited: phasors and directions of P and Q" style="--w:100%"></figure>
+    </div>
+  </div>
   <aside class="notes">
-    <p>Here is the drawing for the generator. <span class="tex">E_f</span> leads <span class="tex">V_t</span>, so <span class="tex">P</span> flows from the machine to the grid.</p>
+    <p>This is the generator. <span class="tex">E_f</span> leads <span class="tex">V_t</span>, so <span class="tex">P</span> flows from the machine to the grid.</p>
     <ul>
     <li><strong>Over-excited:</strong> <span class="tex">E_f</span> is long, its projection on <span class="tex">V_t</span> goes past the tip of <span class="tex">V_t</span>. The current lags, and <span class="tex">Q</span> also flows to the grid. This is the normal state of a power plant generator.</li>
     <li><strong>Under-excited:</strong> <span class="tex">E_f</span> is short, its projection ends before the tip of <span class="tex">V_t</span>. The current leads, and <span class="tex">Q</span> flows from the grid into the machine.</li>
     </ul>
     <p>Check with numbers, <span class="tex">V_t = X_s = 1</span> and <span class="tex">\delta = 30°</span>: <span class="tex">E_f = 1.5</span> gives <span class="tex">Q = +0.30</span>, and <span class="tex">E_f = 1</span> gives <span class="tex">Q = -0.13</span> per unit.</p>
+    <p>The phasors are drawn to scale for <span class="tex">\delta = 30°</span> with <span class="tex">E_f = 1.5</span> on the left and <span class="tex">E_f = 0.8</span> on the right. The dashed line marks the projection of <span class="tex">E_f</span>. The left machine supplies <span class="tex">P = 0.75</span> and <span class="tex">Q = 0.30</span>. The right one supplies <span class="tex">P = 0.4</span> and absorbs <span class="tex">Q = 0.31</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Power-Reactive Power Directions">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Power-Reactive Power Directions</h2></div></div>
-  <div class="body l-text"></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_pq_motor.svg" alt="Motor, over-excited and under-excited: phasors and directions of P and Q" style="--w:100%"></figure>
+    </div>
+  </div>
   <aside class="notes">
     <p>Now the motor. <span class="tex">E_f</span> lags <span class="tex">V_t</span>, so <span class="tex">P</span> flows from the grid into the machine. Use <span class="tex">\vec{E}_f = \vec{V}_t - jX_s\vec{I}_a</span> with the current counted inwards.</p>
     <ul>
@@ -113,6 +137,7 @@
     <li><strong>Under-excited:</strong> the motor current lags and the motor absorbs <span class="tex">Q</span>, like an induction motor.</li>
     </ul>
     <p>This is a special ability of the synchronous motor. It can drive a load and improve the power factor of the factory at the same time.</p>
+    <p>The phasors are to scale for <span class="tex">\delta = -30°</span> and the same two excitations. Compare them with the generator: the <span class="tex">P</span> arrow has turned around, the <span class="tex">Q</span> arrows have not. The direction of <span class="tex">Q</span> depends only on the excitation.</p>
   </aside>
 </section>
 
@@ -120,7 +145,7 @@
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Direction of P, Q Summary</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/p_q_flow.svg" alt="Direction of P, Q Summary" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/p_q_flow.svg" alt="Direction of P, Q Summary" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -135,9 +160,12 @@
 
 <section class="slide" data-title="Standalone Operation">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Standalone Operation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <p class="t2">Let's draw output voltage vs. load</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B07_external.svg" alt="Terminal voltage against load current for four power factors at constant excitation" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -149,6 +177,7 @@
     </ul>
     <p><span class="tex d">V_t = \sqrt{E_f^2 - (X_sI_a\cos\theta)^2} - X_sI_a\sin\theta</span></p>
     <p>At a short circuit <span class="tex">V_t = 0</span> and all curves meet at <span class="tex">I_a = E_f/X_s</span>.</p>
+    <p><strong>Click 1</strong> shows the curves of this formula in relative units. All start at <span class="tex">E_f</span> and end at the short-circuit current <span class="tex">E_f/X_s</span>. With a purely inductive load the curve is a straight line, because the drop is parallel to <span class="tex">V_t</span>. The leading curve rises to <span class="tex">1.25\,E_f</span> and can carry more than the short-circuit current before it turns back. A real machine works only at the left of the figure, where <span class="tex">X_sI_a/E_f</span> is below about 0.6, and the iron saturates above rated voltage, so the rise is smaller than drawn.</p>
   </aside>
 </section>
 
@@ -170,7 +199,7 @@
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Synchronous Generator Connected to Infinite Bus</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/A07_inf_bus_vf.svg" alt="Infinite bus: frequency does not depend on P, voltage does not depend on Q" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A07_inf_bus_vf.svg" alt="Infinite bus: frequency does not depend on P, voltage does not depend on Q" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">Constant terminal voltage and speed</p>
@@ -204,12 +233,16 @@
 
 <section class="slide" data-title="Synchronous Generator Connected to Infinite Bus">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Synchronous Generator Connected to Infinite Bus</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:0.9">
     <div class="txt">
       <h3 class="t2">There exists two main operating modes:</h3>
       <ul><li class="t1"> Constant Excitation, Variable Load (Circle Diagram) </li>
         <li class="t1"> Constant Power, Variable Excitation </li></ul>
       <p class="t1"><a href="https://andymikeknight.github.io/machines/synchronous/sg_p_infinite_bus.html" target="_blank" rel="noopener">Animation</a></p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img loading="lazy" src="../img/B07_circle.svg" alt="Constant excitation: the induced voltage moves on a circle" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/B07_const_power.svg" alt="Constant power: the induced voltage moves on a line" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -219,20 +252,27 @@
     <li><strong>Constant power, variable excitation:</strong> you turn the field rheostat. The tip of <span class="tex">\vec{E}_f</span> moves on a line parallel to <span class="tex">\vec{V}_t</span>.</li>
     </ul>
     <p>The first mode was the subject of the previous lecture. The second one leads to the V-curves.</p>
+    <p><strong>Left figure:</strong> constant excitation, the steam valve opens. <strong>Right figure:</strong> constant power, the field current grows. In both figures the purple line <span class="tex">jX_sI_a</span> joins the tips of <span class="tex">V_t</span> and <span class="tex">E_f</span>, and the red current is perpendicular to it.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Constant Power, Variable Excitation">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Constant Power, Variable Excitation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t1">From geometry: <span class="tex">E_f sin (\delta) = X_s I_a cos (\theta)</span>  = Constant</p>
       <p class="t1"><span class="tex">E_f</span> moves on horizontal line</p>
+      <p class="t2" data-step="1">Shortest possible <span class="tex">E_f</span> at <span class="tex">\delta=90^\circ</span>:</p>
+      <div class="callout" data-step="1"><span class="tex">E_{f,min}=\dfrac{X_sP}{3V_t}</span></div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_min_excitation.svg" alt="The shortest possible induced voltage for a given power stands vertically" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p><span class="tex">P</span> and <span class="tex">V_t</span> are constant, so <span class="tex">E_f\sin\delta</span> and <span class="tex">I_a\cos\theta</span> are constant. With <span class="tex">\vec{V}_t</span> drawn horizontally, <span class="tex">E_f\sin\delta</span> is the height of the tip of <span class="tex">\vec{E}_f</span>. The tip can only move left and right.</p>
     <p>The shortest possible <span class="tex">E_f</span> is the one that stands vertically, with <span class="tex">\delta = 90°</span>. With less field current the machine cannot transfer the power any more and loses synchronism. The minimum is <span class="tex">E_{f,min} = X_sP/(3V_t)</span>.</p>
+    <p><strong>The figure</strong> shows the limit. The four phasors carry the same power. The red one is the shortest that still reaches the line. Example in per unit: with <span class="tex">X_s = 1</span> and <span class="tex">P = 0.6</span> the machine needs at least <span class="tex">E_f = 0.6</span>. If the field circuit opens at this load, a round-rotor machine loses synchronism.</p>
   </aside>
 </section>
 
@@ -243,7 +283,7 @@
       <p class="t2">Draw <span class="tex">I_f</span> vs <span class="tex">I_a</span> if the power kept constant (= constant <span class="tex">E_{f}sin(\delta)</span>.</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/generator_v_curve.svg" alt="For a generator connected to infinite bus" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/generator_v_curve.svg" alt="For a generator connected to infinite bus" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -264,7 +304,7 @@
       <p class="t2">In generating mode, excess <span class="tex">I_{field}</span> makes pf. lagging, and generator supplies reactive power to the grid.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/V_curve_synchronous_motor.svg/1280px-V_curve_synchronous_motor.svg.png" alt="V-Curves: Generating Mode" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/V_curve_synchronous_motor.svg/1280px-V_curve_synchronous_motor.svg.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/V_curve_synchronous_motor.svg/1280px-V_curve_synchronous_motor.svg.png" alt="V-Curves: Generating Mode" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/V_curve_synchronous_motor.svg/1280px-V_curve_synchronous_motor.svg.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -284,7 +324,7 @@
       <p class="t1">Phasor under constant power for the motoring mode</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/motor_v_curve.svg" alt="V-Curves: Motoring Mode" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/motor_v_curve.svg" alt="V-Curves: Motoring Mode" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -306,12 +346,38 @@
       <p class="t2">In motoring mode, excess <span class="tex">I_{field}</span> makes pf. leading.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A07_v_curves_motor.svg" alt="V-curves of a synchronous motor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A07_v_curves_motor.svg" alt="V-curves of a synchronous motor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The shape of the V-curves is the same for motors and generators. Only the names of the two sides are exchanged, because the motor counts its current inwards. An over-excited motor takes leading current, an over-excited generator delivers lagging current. In both cases the machine supplies reactive power.</p>
     <p>The no-load curve is a real V down to zero current. With load the curve lies higher and becomes rounder. On the right side the curves bend, because the iron saturates: more field current brings less and less extra voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="V-Curves: derivation">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>V-Curves: derivation</h2></div></div>
+  <div class="body l-split" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2">Cosine rule in the triangle <span class="tex">V_t,\ E_f,\ X_sI_a</span>:</p>
+      <p class="t3"><span class="tex">(X_sI_a)^2=E_f^2+V_t^2-2V_tE_f\cos\delta</span></p>
+      <p class="t2" data-step="1">Constant power fixes <span class="tex">\sin\delta</span>:</p>
+      <p class="t3" data-step="1"><span class="tex">E_f\cos\delta=\sqrt{E_f^2-\left(\dfrac{X_sP}{3V_t}\right)^2}</span></p>
+      <p class="t2" data-step="2">Lowest point: <span class="tex">E_f\cos\delta=V_t</span>, unity power factor</p>
+      <div class="callout" data-step="2"><span class="tex">I_{a,min}=\dfrac{P}{3V_t}</span></div>
+      <p class="t3" data-step="3"><span class="tex">P=1</span> pu, <span class="tex">X_s=1</span> pu: <span class="tex">E_f=\sqrt{1+1}=1.41</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B07_v_curves.svg" alt="Calculated V-curves with the unity power factor line and the stability limit" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Every point of a V-curve is one triangle with the sides <span class="tex">V_t</span>, <span class="tex">E_f</span> and <span class="tex">X_sI_a</span>. The angle between <span class="tex">V_t</span> and <span class="tex">E_f</span> is <span class="tex">\delta</span>, so the cosine rule gives the current.</p>
+    <p><strong>Click 1:</strong> the power formula gives <span class="tex">E_f\sin\delta = X_sP/(3V_t)</span>, a constant <span class="tex">h</span>. Then <span class="tex">E_f\cos\delta = \sqrt{E_f^2 - h^2}</span>, and the current depends on <span class="tex">E_f</span> only. The figure shows this function for <span class="tex">V_t = X_s = 1</span>. The number at each curve is its power in per unit.</p>
+    <p><strong>Click 2:</strong> the current is <span class="tex">X_sI_a = \sqrt{h^2 + (E_f\cos\delta - V_t)^2}</span>. It is smallest when the bracket is zero. This means <span class="tex">Q = 0</span>, so <span class="tex">I_a = h/X_s = P/(3V_t)</span>.</p>
+    <p><strong>Click 3:</strong> at the minimum <span class="tex">E_f = \sqrt{V_t^2 + (X_sI_a)^2}</span>. The green line joins these points. The orange line is the stability limit: <span class="tex">E_f = h</span> and <span class="tex">X_sI_a = \sqrt{V_t^2 + h^2}</span>.</p>
+    <p>For <span class="tex">P = 0</span> the root disappears and <span class="tex">X_sI_a = |E_f - V_t|</span>, two straight lines that form an exact V.</p>
+    <p>The formula holds for motor and generator, because the sign of <span class="tex">P</span> is squared. Resistance and saturation are neglected. With saturation the horizontal axis is no longer proportional to the field current, and the right side of the curves bends.</p>
   </aside>
 </section>
 
@@ -358,7 +424,7 @@
       <p class="t2" data-step="1">Can behave as a capacitor or an inductor!</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A07_v_curves_motor.svg" alt="V-curves of a synchronous motor" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A07_v_curves_motor.svg" alt="V-curves of a synchronous motor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -376,7 +442,7 @@
       <p class="t1">Any difference compared to a motor?</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://teletype.in/files/0d/0dcf01b2-14e7-46d9-8be2-2d285e2e93ac.jpeg" alt="Synchronous Condenser" style="--w:1425px"><a class="credit" href="https://teletype.in/files/0d/0dcf01b2-14e7-46d9-8be2-2d285e2e93ac.jpeg" target="_blank" rel="noopener">teletype.in</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://teletype.in/files/0d/0dcf01b2-14e7-46d9-8be2-2d285e2e93ac.jpeg" alt="Synchronous Condenser" style="--w:1425px"><a class="credit" href="https://teletype.in/files/0d/0dcf01b2-14e7-46d9-8be2-2d285e2e93ac.jpeg" target="_blank" rel="noopener">teletype.in</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -393,7 +459,7 @@
       <p class="t3">For curious students: <a href="https://new.abb.com/motors-generators/synchronous-condensers/rise-of-renewables-leads-to-synchronous-condenser-revival" target="_blank" rel="noopener">Rise of renewables leads to synchronous condenser revival</a>, <a href="http://search.abb.com/library/Download.aspx?DocumentID=9AKK107258&amp;LanguageCode=en&amp;DocumentPartId=&amp;Action=Launch" target="_blank" rel="noopener">An old tool rediscovered to address new grid challenges</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://static.weg.net/news/notice-ZA-0057/WEG-Manufactures-Mega-Synchronous-Condensers_noticia_detalhe_w_0000.jpg" alt="Largest Synchronous Condenser" style="--w:1330px"><a class="credit" href="https://static.weg.net/news/notice-ZA-0057/WEG-Manufactures-Mega-Synchronous-Condensers_noticia_detalhe_w_0000.jpg" target="_blank" rel="noopener">static.weg.net</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static.weg.net/news/notice-ZA-0057/WEG-Manufactures-Mega-Synchronous-Condensers_noticia_detalhe_w_0000.jpg" alt="Largest Synchronous Condenser" style="--w:1330px"><a class="credit" href="https://static.weg.net/news/notice-ZA-0057/WEG-Manufactures-Mega-Synchronous-Condensers_noticia_detalhe_w_0000.jpg" target="_blank" rel="noopener">static.weg.net</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -402,11 +468,36 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Synchronous Condenser: how large?">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Synchronous Condenser: how large?</h2></div></div>
+  <div class="body l-split" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2">A plant takes 10 MW at 0.7 lagging. Target: 0.95</p>
+      <div class="callout" data-step="1"><span class="tex">Q_c=P\,(\tan\theta_1-\tan\theta_2)</span></div>
+      <p class="t3" data-step="2"><span class="tex">Q_c=10\,(1.02-0.33)</span> = <b>6.9 Mvar</b></p>
+      <p class="t2" data-step="3">Line current falls by 26 %, line losses by 46 %</p>
+      <p class="t3" data-step="4">Excitation, with <span class="tex">X_s=1.5</span> pu at rated <span class="tex">Q</span>:</p>
+      <p class="t3" data-step="4"><span class="tex">Q=1=\dfrac{E_f-1}{1.5}\;\Rightarrow\;E_f=2.5</span> pu</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_condenser.svg" alt="Power triangle before and after the correction" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The machine is connected in parallel with the plant and carries no load. It supplies a part of the reactive power on the spot, so this part no longer flows through the line.</p>
+    <p><strong>Click 1:</strong> the active power stays the same. Before the correction the grid supplies <span class="tex">P\tan\theta_1</span>, afterwards <span class="tex">P\tan\theta_2</span>. The condenser supplies the difference.</p>
+    <p><strong>Click 2:</strong> <span class="tex">\cos\theta_1 = 0.7</span> gives <span class="tex">\tan\theta_1 = 1.02</span>, and 0.95 gives 0.33.</p>
+    <p><strong>Click 3:</strong> the apparent power falls from 14.3 to 10.5 MVA. At the same voltage the current falls in the same ratio, to 74 %. The losses in the line fall with the square, to 54 %.</p>
+    <p><strong>Click 4:</strong> the formula for <span class="tex">Q</span> with <span class="tex">\delta = 0</span> and <span class="tex">V_t = 1</span> gives the excitation. <span class="tex">E_f = 2.5</span> pu is a value on the unsaturated air-gap line. It shows why the field winding of a condenser is large. Without field current the same machine absorbs only <span class="tex">1/1.5 = 0.67</span> pu.</p>
+    <p>The losses of the condenser, about 1 to 2 % of its rating, are left out.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Losses in Synchronous Machines">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Losses in Synchronous Machines</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/sync_losses.svg" alt="Losses in Synchronous Machines" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/sync_losses.svg" alt="Losses in Synchronous Machines" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -455,7 +546,7 @@
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Operating Limits of Synchronous Machines</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/synch_limits.svg" alt="Operating Limits of Synchronous Machines" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/synch_limits.svg" alt="Operating Limits of Synchronous Machines" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -470,11 +561,57 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Operating Limits: where do the circles come from?">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Operating Limits: where do the circles come from?</h2></div></div>
+  <div class="body l-split" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2"><b>Stator:</b> constant <span class="tex">I_a</span></p>
+      <p class="t2"><span class="tex">P^2+Q^2=(3V_tI_a)^2</span></p>
+      <p class="t2" data-step="1"><b>Rotor:</b> constant <span class="tex">E_f</span></p>
+      <p class="t3" data-step="1"><span class="tex">P=\dfrac{3V_tE_f}{X_s}\sin\delta,\quad Q+\dfrac{3V_t^2}{X_s}=\dfrac{3V_tE_f}{X_s}\cos\delta</span></p>
+      <div class="callout" data-step="2"><span class="tex">P^2+\left(Q+\dfrac{3V_t^2}{X_s}\right)^2=\left(\dfrac{3V_tE_f}{X_s}\right)^2</span></div>
+      <p class="t3" data-step="3"><span class="tex">X_s=1</span> pu, rated 0.8 lagging: <span class="tex">E_f=1.79</span>. At <span class="tex">P=0</span> only <span class="tex">Q=0.79</span> pu is possible.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_limit_circles.svg" alt="Stator and rotor limit circles calculated for a machine with one per unit reactance" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The capability chart on the previous slide follows from two equations.</p>
+    <p><strong>Stator limit.</strong> The current heats the stator, so <span class="tex">S = 3V_tI_a</span> has a largest value. In the plane of <span class="tex">Q</span> and <span class="tex">P</span> this is a circle around the origin.</p>
+    <p><strong>Click 1, rotor limit.</strong> Take the formulas for <span class="tex">P</span> and <span class="tex">Q</span> and move the constant term to the left. <strong>Click 2:</strong> square both and add them. <span class="tex">\sin^2\delta + \cos^2\delta = 1</span> removes the angle. The result is a circle with the centre at <span class="tex">Q = -3V_t^2/X_s</span> and the radius <span class="tex">3V_tE_f/X_s</span>.</p>
+    <p><strong>Click 3:</strong> at the rated point the machine has rated current, rated power factor and its largest field current at the same time. In per unit <span class="tex">\vec{E}_f = 1 + j(0.8 - j0.6) = 1.6 + j0.8</span>, so <span class="tex">E_f = 1.79</span> and <span class="tex">\delta = 26.6°</span>. For less active power the rotor circle is the smaller limit: a synchronous condenser made from this machine can supply 0.79 pu, not 1 pu.</p>
+    <p>On the left side of the chart the current limit would allow <span class="tex">Q = -1</span> pu, but there <span class="tex">\delta</span> reaches <span class="tex">90°</span>. This side is therefore cut by the stability limit, which is not drawn here. The limit of the prime mover would be a horizontal line. Resistance and saturation are neglected.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Why Stay Far Below 90°?">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Why Stay Far Below 90°?</h2></div></div>
+  <div class="body l-stack" style="--fs:0.9">
+    <div class="txt">
+      <p class="t2">The rotor has inertia. After a step of the shaft power it swings past the new angle:</p>
+      <p class="t2"><span class="tex">J\,\dfrac{d^2\delta_m}{dt^2}=T_{mech}-T_{max}\sin\delta \qquad</span> <span data-step="1">largest swing: red area = green area</span></p>
+      <p class="t3" data-step="2"><span class="tex">P_{max}=2</span> pu. A step from 0.8 to <b>1.8</b> stays below <span class="tex">P_{max}</span>, and the machine still falls out of step.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_swing.svg" alt="Power-angle curve with equal areas, and the angle against time for two steps" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The sine curve suggests that the machine can carry any load up to <span class="tex">P_{max}</span>. This is true only if the load grows slowly.</p>
+    <p>The equation is Newton's law for the rotor, with <span class="tex">\delta_m = 2\delta/p</span> as the mechanical angle. After a step the electrical power is smaller than the shaft power, the rotor accelerates and gains energy, which is the red area. At the new balance point it is still faster than the field, so it runs on. It returns only after it has given the energy back, which is the green area. This is the equal area criterion.</p>
+    <p><strong>Blue:</strong> the step goes from 0.8 to 1.2 pu. The angle swings from <span class="tex">24°</span> to <span class="tex">48°</span> and settles at <span class="tex">37°</span>.</p>
+    <p><strong>Red, Click 2:</strong> the step goes to 1.8 pu. A balance point exists at <span class="tex">64°</span>, but the green area that is available above the line is too small. The angle passes the second crossing at <span class="tex">116°</span>, where the electrical power falls below the shaft power, and the rotor runs away. Without damping the largest safe step from 0.8 pu goes to 1.68 pu.</p>
+    <p>A short circuit in the grid is worse than a step of the shaft power, because the electrical power almost disappears for the time of the fault. This is why operators keep a rated angle of about <span class="tex">30°</span> and why protection has to clear a fault in about 0.1 s.</p>
+    <p><strong>Model:</strong> <span class="tex">H = 4</span> s, 50 Hz, a small damping term, <span class="tex">V_t</span> and the internal voltage constant.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Real Data">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine V-curves, Stability Regions</b></div><h2>Real Data</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/cummins_stability.png" alt="Real Data" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/cummins_stability.png" alt="Real Data" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><a href="http://power.cummins.com/sites/default/files/literature/technicalpapers/PT-6001-ImpactofPowerFactorLoads-en.pdf" target="_blank" rel="noopener">Source:Cummins Generators</a></p>

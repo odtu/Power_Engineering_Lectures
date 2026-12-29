@@ -29,7 +29,7 @@
       <p class="t2" data-step="1">Interface between control and power circuits</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="../img/A12_drive_block.svg" alt="Block diagram: controller, isolation, gate driver and power switch" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/A12_drive_block.svg" alt="Block diagram: controller, isolation, gate driver and power switch" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -41,12 +41,15 @@
 
 <section class="slide" data-title="Requirements">
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Requirements</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.95">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Supply enough current/voltage for switching (device specific, can be unipolar or bipolar) </li>
         <li class="t1" data-step="2"> Minimize turn-on, turn-off times </li>
         <li class="t1" data-step="3"> Isolate the low voltage logic from high voltage side </li>
         <li class="t1" data-step="4"> In some cases protection is embedded (dead-time, over-current, over-temp etc) </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_drive_levels.svg" alt="Gate voltage and gate current for a unipolar and a bipolar drive" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -57,6 +60,30 @@
     <li><strong>Protection.</strong> Dead time prevents that both switches of a leg conduct together. Under-voltage lockout prevents slow, lossy switching with a weak gate voltage.</li>
     </ul>
     <p>The average drive power is small: <span class="tex">P = Q_g\,V_g\,f_{sw}</span>, here <span class="tex">50\,\text{nC} \cdot 12\,\text{V} \cdot 100\,\text{kHz} = 60</span> mW.</p>
+    <p><strong>The graphs</strong> compare the two kinds of drive, with 10 Ω into a gate of 4.2 nF. The gate takes current only while its voltage changes. The first moment decides the size of the driver: 12 V across 10 Ω are 1.2 A, and the bipolar step of 23 V needs 2.3 A. The negative voltage of the IGBT holds it off safely when the other switch of the leg turns on. The Miller plateau is left out here.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Gate Charge: How Much Current and Power?">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Gate Charge: How Much Current and Power?</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2"><span class="tex">I_g = \dfrac{Q_g}{t}</span></p>
+      <p class="t3">Microcontroller pin, 20 mA: 50 nC take <b>2.5 µs</b><br>Driver, 1 A: <b>50 ns</b></p>
+      <p class="t3" data-step="1">In each period the supply gives <span class="tex">Q_g</span> at the voltage <span class="tex">V_g</span>:</p>
+      <div class="callout" data-step="1"><span class="tex">P = Q_g\,V_g\,f_{sw}</span></div>
+      <p class="t3" data-step="2">50 nC, 12 V, 100 kHz: <b>60 mW</b>, for any gate resistor</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_gate_charge.svg" alt="Gate charge curve with plateau and the energy per period" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This curve is in every MOSFET datasheet. It says how much charge the gate needs for a given voltage. Charge is easier to use than capacitance, because <span class="tex">C_{gd}</span> changes a lot with the voltage.</p>
+    <p><strong>Three parts.</strong> First <span class="tex">C_{gs}</span> is charged, and the current rises. On the plateau all of the gate current goes into <span class="tex">C_{gd}</span> while <span class="tex">v_{DS}</span> falls; this part is <span class="tex">Q_{gd}</span>. Then both capacitances are charged up to the driver voltage, which lowers <span class="tex">R_{DS(on)}</span>. The numbers are an example for a 100 V MOSFET with <span class="tex">Q_g = 50</span> nC, the value used in this lecture.</p>
+    <p><strong>The current</strong> is simply charge per time, so <span class="tex">I_g = Q_g/t</span> is a mean value. It tells you at once if you need a driver.</p>
+    <p><strong>Click 1, the power.</strong> The charge leaves the 12 V supply and returns to ground at turn-off. The energy per period is the whole orange rectangle, <span class="tex">50\,\text{nC} \cdot 12\,\text{V} = 0.6</span> µJ. It becomes heat in the gate resistor, in the driver and in the resistance inside the MOSFET. As in the RC snubber, the resistor changes the speed but not the energy.</p>
+    <p><strong>Click 2.</strong> 60 mW is little. At 1 MHz with a large module of 1 µC it would be 12 W, and the driver supply becomes a converter of its own.</p>
   </aside>
 </section>
 
@@ -67,7 +94,7 @@
       <p class="t2" data-step="1">Simple MOSFET Drive Circuit</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/drive1.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/drive1.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -84,7 +111,7 @@
       <p class="t2">Double emitter-follower drive circuit</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/drive2.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/drive2.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -101,7 +128,7 @@
       <p class="t2">IC drive with double emitter-follower buffer</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/drive3.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/drive3.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -114,11 +141,35 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Choose the Gate Resistor">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Choose the Gate Resistor</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t3">On the plateau the gate current has to move <span class="tex">Q_{gd}</span> in the time <span class="tex">t</span>:</p>
+      <div class="callout"><span class="tex">I_g = \dfrac{V_g - V_{plt}}{R_g} = \dfrac{Q_{gd}}{t}</span></div>
+      <p class="t3" data-step="1">15 nC in 30 ns: 0.5 A, so <span class="tex">R_g = \dfrac{12 - 5}{0.5}</span> = <b>14 Ω</b></p>
+      <p class="t3" data-step="2">At turn-off only <span class="tex">V_{plt}</span> = 5 V drives the current: <b>42 ns</b></p>
+      <p class="t3" data-step="3">So give turn-off its own, smaller resistor behind a diode</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_gate_resistor.svg" alt="Gate drive with separate resistors and duration of the voltage edge against gate resistance" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The gate resistor sets the speed of the voltage edge, and with it the switching loss, the ringing and the EMI.</p>
+    <p><strong>The formula.</strong> During the plateau the gate stays at <span class="tex">V_{plt}</span>, so the current through the resistor is constant. It must deliver the charge <span class="tex">Q_{gd}</span> of the previous curve in the wanted time.</p>
+    <p><strong>Click 1.</strong> The edge of 30 ns is a choice. At 48 V it means 1.6 V/ns. The 14 Ω are the <strong>total</strong> resistance: the output stage of the driver, the resistor on the board and the internal gate resistance, often 1 to 3 Ω each. The peak current at the start is <span class="tex">12/14 = 0.86</span> A.</p>
+    <p><strong>Click 2.</strong> At turn-off the driver pulls the gate to 0 V. The voltage across the resistor is then only <span class="tex">V_{plt}</span>, so the edge is slower: <span class="tex">15\,\text{nC} \cdot 14\,\Omega/5\,\text{V} = 42</span> ns.</p>
+    <p><strong>Click 3.</strong> The diode conducts only when current flows out of the gate, so <span class="tex">R_{off}</span> works at turn-off in parallel with <span class="tex">R_{on}</span>. A small <span class="tex">R_{off}</span> also holds the gate down when the drain voltage jumps. This matters in a bridge, as a later slide shows.</p>
+    <p><span class="tex">Q_{gd}</span> and <span class="tex">V_{plt}</span> are typical values. They change with the drain voltage and the load current, so test the edge on the board and correct the resistor.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Low Side vs. High Side Switches">
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Low Side vs. High Side Switches</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/high_low_side.svg" alt="Low Side vs. High Side Switches" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/high_low_side.svg" alt="Low Side vs. High Side Switches" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Buck converter: high-side switch, boost converter: low-side switch</p>
@@ -137,12 +188,15 @@
 
 <section class="slide" data-title="High Side Switch">
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>High Side Switch</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t1">How can you generate a gate voltage higher than Vs?</p>
       <ul><li class="t1" data-step="1"> Bootstrap Circuits </li>
         <li class="t1" data-step="1"> Galvanic Isolation (Pulse transformers) </li>
         <li class="t1" data-step="1"> Optocoupler and Floating Power Supply </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_high_side_levels.svg" alt="Voltages of gate and source of a high-side switch against ground" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -153,6 +207,7 @@
     <li><strong>Optocoupler with a floating supply:</strong> the signal goes by light, the power by an isolated DC/DC converter. Works for any duty cycle, but costs more.</li>
     </ul>
     <p>A fourth way is a p-channel MOSFET, which needs a gate voltage <strong>below</strong> <span class="tex">V_s</span>. It is used at low voltage and low power, since its on-resistance is higher.</p>
+    <p><strong>The graph</strong> shows a high-side switch at 48 V. Its source (blue) follows the switch node between 0 and 48 V. The gate (red) has to follow it and stay 12 V higher while the switch is on, so it needs 60 V against ground. No supply in the circuit has this voltage. The driver only has to provide the orange difference, 12 V, but its reference point moves by 48 V in some nanoseconds.</p>
   </aside>
 </section>
 
@@ -160,7 +215,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Bootstrap Circuits (Charge Pumps)</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/bootstrap1.svg" alt="Bootstrap Circuits (Charge Pumps)" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/bootstrap1.svg" alt="Bootstrap Circuits (Charge Pumps)" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2" data-step="1">S1 and S2 are controlled for driving the main switch</p>
@@ -177,7 +232,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>S1, S2 are ON, S3(diode) becomes ON, Main Switch OFF</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/bootstrap2.svg" alt="S1, S2 are ON, S3(diode) becomes ON, Main Switch OFF" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bootstrap2.svg" alt="S1, S2 are ON, S3(diode) becomes ON, Main Switch OFF" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -194,7 +249,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>S1, S2, S3 are OFF, Main Switch ON</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/bootstrap3.svg" alt="S1, S2, S3 are OFF, Main Switch ON" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bootstrap3.svg" alt="S1, S2, S3 are OFF, Main Switch ON" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -209,7 +264,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Charging a Bootstrap Circuit</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/bootstrap_charging.svg" alt="Charging a Bootstrap Circuit" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bootstrap_charging.svg" alt="Charging a Bootstrap Circuit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -228,7 +283,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Discharging a Bootstrap Circuit</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/bootstrap_discharging.svg" alt="Discharging a Bootstrap Circuit" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bootstrap_discharging.svg" alt="Discharging a Bootstrap Circuit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -237,6 +292,28 @@
     <p>Size of the capacitor: each turn-on takes the gate charge <span class="tex">Q_g</span>, and the driver takes a small leakage current. So</p>
     <p><span class="tex d">C_{BOOT} \ge \frac{Q_g + I_{leak}\,t_{on}}{\Delta V}</span></p>
     <p>With <span class="tex">Q_g = 50</span> nC and an allowed drop of 0.5 V this is 100 nF. Use a ceramic capacitor directly at the pins HB and HS, because the fast gate current flows through this loop.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Size of the Bootstrap Capacitor">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Size of the Bootstrap Capacitor</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t3">Each turn-on takes <span class="tex">Q_g</span>, the driver a small leakage current:</p>
+      <div class="callout"><span class="tex">C_{BOOT} \geq \dfrac{Q_g + I_{leak}\,t_{on}}{\Delta V}</span></div>
+      <p class="t3" data-step="1">50 nC, drop of 0.5 V: <b>100 nF</b></p>
+      <p class="t2" data-step="2">Refill: <span class="tex">\;3\,R_{BOOT}\,C_{BOOT} &lt; (1-D)\,T</span></p>
+      <p class="t3" data-step="2">10 Ω, 100 nF: 3 µs. At 100 kHz: <span class="tex">D</span> < 70 % for a full charge</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_bootstrap_ripple.svg" alt="Voltage of the bootstrap capacitor over three periods for three sizes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>The graph</strong> shows the voltage of the capacitor for three sizes, solved for <span class="tex">Q_g = 50</span> nC, <span class="tex">V_{DD} = 12</span> V, a diode drop of 0.6 V, 10 Ω and 0.1 mA. When Q1 turns on, the voltage falls at once by <span class="tex">Q_g/C</span>. While Q1 is on, it falls a little more because of the leakage. When Q2 is on, it is charged again.</p>
+    <p><strong>Click 1.</strong> With 100 nF the drop is 0.5 V and the gate gets 10.9 V. With 20 nF it is 2.5 V, so <span class="tex">R_{DS(on)}</span> is higher. With 10 nF the voltage falls below 8 V, and the under-voltage lockout (UVLO) switches the driver off.</p>
+    <p>Two practical points. An X7R capacitor of 25 V loses part of its value at 12 V, so take 220 nF where 100 nF are calculated. And for a duty cycle near 100 %, or at a low frequency, the leakage counts: 0.1 mA for 10 ms are 1 µC, 20 times the gate charge.</p>
+    <p><strong>Click 2.</strong> The capacitor can recharge only while Q2 is on. After three time constants it has 95 % of the missing voltage. The limit of 70 % is for a full charge. At a higher <span class="tex">D</span> the voltage settles lower, and the live page shows when it becomes critical.</p>
   </aside>
 </section>
 
@@ -297,7 +374,7 @@
       <p class="t2" data-step="1">Electric Isolation between HV and LV sider is usually required for proper operation and electric safety.</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A12_isolated_flyback.svg" alt="Isolated converter: the barrier runs through the transformer and the optocoupler" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A12_isolated_flyback.svg" alt="Isolated converter: the barrier runs through the transformer and the optocoupler" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -315,13 +392,35 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Isolation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://static.righto.com/images/magsafe/components1-w750.png" alt="Isolation" style="--w:1425px"><a class="credit" href="http://static.righto.com/images/magsafe/components1-w750.png" target="_blank" rel="noopener">static.righto.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://static.righto.com/images/magsafe/components1-w750.png" alt="Isolation" style="--w:1425px"><a class="credit" href="http://static.righto.com/images/magsafe/components1-w750.png" target="_blank" rel="noopener">static.righto.com</a></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The inside of a laptop charger, with labels. Find the <strong>isolation boundary</strong> in the upper middle: it runs through the transformer.</p>
     <p>On the primary side you find the bridge rectifier, the PFC circuit with its inductor and large capacitor, and the drive transistors. The secondary side has diodes, filter capacitors and a microcontroller. An opto-isolator carries the feedback across.</p>
     <p>On the left you touch the laptop connector, on the right is the mains. The distance between the two sides is a safety distance fixed by standards, typically several millimetres.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Creepage and Clearance">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Creepage and Clearance</h2></div></div>
+  <div class="body l-stack" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2"><b>Clearance:</b> the shortest way through the air. It must hold every surge</p>
+      <p class="t2" data-step="1"><b>Creepage:</b> the shortest way along the surface. Dirt and moisture make it conduct over the years</p>
+      <p class="t2" data-step="2">230 V mains, reinforced: about <b>3 mm</b> clearance and <b>5 mm</b> creepage. A slot adds creepage, not clearance</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_creepage.svg" alt="Isolation barrier on a board with clearance and creepage paths, without and with a slot" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A barrier can fail in two ways, so there are two distances.</p>
+    <p><strong>Clearance.</strong> Air breaks down within nanoseconds if the peak voltage is high enough. So the clearance follows from the highest <strong>surge</strong> that can come from the mains, not from the working voltage. It grows with the altitude, because thin air breaks down more easily.</p>
+    <p><strong>Creepage.</strong> On the surface of the board, dust and moisture form a thin conducting film. Small currents and sparks slowly burn a carbon track into the material, until the barrier fails. So the creepage follows from the <strong>rms working voltage</strong>, the pollution and the material. FR4 is one of the weaker materials in this respect.</p>
+    <p><strong>Click 2.</strong> The numbers follow from the tables of IEC 60664-1 for mains of 230 V, overvoltage category II, pollution degree 2, FR4 and reinforced insulation: 3.0 mm and 5.0 mm. Reinforced means that this single barrier replaces two independent ones. The standard of your product can ask for more, so always check it. For the optocoupler and the transformer the same distances apply between their pins, inside and outside.</p>
+    <p><strong>The slot.</strong> The creepage path has to go around the slot, because there is no surface to follow. The way through the air stays the same. The slot must be at least 1 mm wide to count.</p>
+    <p>Common mistakes: a track, a screw or a ground plane in an inner layer that enters the barrier strip.</p>
   </aside>
 </section>
 
@@ -334,7 +433,7 @@
       <p class="t2" data-step="2">Isolation Transformers</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="https://web.archive.org/web/20261115213638id_/https://www.allaboutcircuits.com/uploads/articles/TransformerSMDVariety.jpg" alt="(Galvanic) Isolation" style="--w:100%"><a class="credit" href="https://www.allaboutcircuits.com/uploads/articles/TransformerSMDVariety.jpg" target="_blank" rel="noopener">allaboutcircuits.com (Internet Archive)</a></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/photo_isolation_transformers.jpg" alt="Cross-section of a chip with isolation transformers" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Ethernet_transformer_cross_section_(top).png" target="_blank" rel="noopener">TubeTimeUS, CC BY-SA 4.0</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -351,7 +450,7 @@
       <ul><li class="t1"> Pulse Transformer Gate Driver </li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-03.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-03.jpg" target="_blank" rel="noopener">analog.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-03.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-03.jpg" target="_blank" rel="noopener">analog.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -368,7 +467,7 @@
       <ul><li class="t1"> Pulse Transformer in a IC </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Impulstransformatoren_TG110_TopBottom_C.jpg/1920px-Impulstransformatoren_TG110_TopBottom_C.jpg" alt="(Galvanic) Isolation" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Impulstransformatoren_TG110_TopBottom_C.jpg/1920px-Impulstransformatoren_TG110_TopBottom_C.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Impulstransformatoren_TG110_TopBottom_C.jpg/1920px-Impulstransformatoren_TG110_TopBottom_C.jpg" alt="(Galvanic) Isolation" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Impulstransformatoren_TG110_TopBottom_C.jpg/1920px-Impulstransformatoren_TG110_TopBottom_C.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -384,7 +483,7 @@
       <ul><li class="t1"> Embedded Isolation in Chip </li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-04.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-04.jpg" target="_blank" rel="noopener">analog.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-04.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-04.jpg" target="_blank" rel="noopener">analog.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -402,7 +501,7 @@
       <p class="t3"><a href="http://www.analog.com/en/analog-dialogue/articles/implementing-an-isolated-half-bridge-gate-driver.html" target="_blank" rel="noopener">More Info</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-05.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-05.jpg" target="_blank" rel="noopener">analog.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-05.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-05.jpg" target="_blank" rel="noopener">analog.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -419,7 +518,7 @@
       <ul><li class="t1"> Isolation with Capacitor (Less Common) </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A12_max256.svg" alt="MAX256 driving a diode bridge through two isolation capacitors" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A12_max256.svg" alt="MAX256 driving a diode bridge through two isolation capacitors" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -436,7 +535,7 @@
       <p class="t1" data-step="1">Signal is transmitted by light</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/optocoupler.svg" alt="Optic Isolation" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/optocoupler.svg" alt="Optic Isolation" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -450,7 +549,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Optic Isolation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-01.jpg" alt="Optic Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-01.jpg" target="_blank" rel="noopener">analog.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-01.jpg" alt="Optic Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-01.jpg" target="_blank" rel="noopener">analog.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -480,7 +579,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Comparison of Isolation Types</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A12_isolation_types.svg" alt="Comparison of transformer, on-chip transformer, capacitor and optocoupler isolation" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A12_isolation_types.svg" alt="Comparison of transformer, on-chip transformer, capacitor and optocoupler isolation" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -519,7 +618,7 @@
       <p class="t2">From Simulations to Hardware Impementation</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/sim_pcb.png" alt="Considerations/Problems" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/sim_pcb.png" alt="Considerations/Problems" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -530,12 +629,15 @@
 
 <section class="slide" data-title="Not all grounds are same!">
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Not all grounds are same!</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <h3 data-step="1">Be careful when connecting these:</h3>
       <ul><li class="t2" data-step="1"> Analog Ground (AGND) </li>
         <li class="t2" data-step="1"> Digital Ground (DGND) </li>
         <li class="t2" data-step="1"> Power Ground (PGND) </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_ground_error.svg" alt="Shared ground copper with its resistance and inductance and the resulting error voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -546,6 +648,7 @@
     <li><strong>AGND</strong> is the quiet reference of sensors and of the control loop.</li>
     </ul>
     <p>Example: 5 A through 2 mΩ of copper gives 10 mV. An ADC with 12 bits and 3.3 V has steps of 0.8 mV, so the error is 12 steps. A di/dt of 0.5 A/ns through 1 nH gives even 0.5 V. Connect the grounds at <strong>one</strong> well chosen point.</p>
+    <p><strong>The figure</strong> shows this example. Sensor and controller are connected by a signal wire and by the ground copper. The power stage sends its pulses of 5 A through the same copper, here with 2 mΩ and 1 nH. The controller measures the signal against its own ground, so the voltage along the copper is added to it. The 10 mV during the pulse are hardly visible beside the 0.5 V at each edge of 10 ns. The inductance matters far more than the resistance, so a wider track alone does not help. The power current must not flow through this piece at all.</p>
   </aside>
 </section>
 
@@ -553,7 +656,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Use Ground or Power Planes</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://kicad-info.s3.dualstack.us-west-2.amazonaws.com/original/3X/8/c/8ca7807736f3e06e86c61fb9248471a6574b6c1f.png" alt="Use Ground or Power Planes" style="--w:100%"><a class="credit" href="https://kicad-info.s3.dualstack.us-west-2.amazonaws.com/original/3X/8/c/8ca7807736f3e06e86c61fb9248471a6574b6c1f.png" target="_blank" rel="noopener">kicad-info.s3.dualstack.us-west-2.amazonaws.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://kicad-info.s3.dualstack.us-west-2.amazonaws.com/original/3X/8/c/8ca7807736f3e06e86c61fb9248471a6574b6c1f.png" alt="Use Ground or Power Planes" style="--w:100%"><a class="credit" href="https://kicad-info.s3.dualstack.us-west-2.amazonaws.com/original/3X/8/c/8ca7807736f3e06e86c61fb9248471a6574b6c1f.png" target="_blank" rel="noopener">kicad-info.s3.dualstack.us-west-2.amazonaws.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -566,7 +669,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Use Ground or Power Planes</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.onelectrontech.com/wp-content/uploads/2018/12/Vias-to-ground-plane.png" alt="Use Ground or Power Planes" style="--w:960px"><a class="credit" href="https://www.onelectrontech.com/wp-content/uploads/2018/12/Vias-to-ground-plane.png" target="_blank" rel="noopener">onelectrontech.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.onelectrontech.com/wp-content/uploads/2018/12/Vias-to-ground-plane.png" alt="Use Ground or Power Planes" style="--w:960px"><a class="credit" href="https://www.onelectrontech.com/wp-content/uploads/2018/12/Vias-to-ground-plane.png" target="_blank" rel="noopener">onelectrontech.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -580,7 +683,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Avoid Ground Loops</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://www.eevblog.com/forum/beginners/need-help-understanding-ground-loops-in-digital-design-am-i-over-thinking/?action=dlattach;attach=1310651;image" alt="Avoid Ground Loops" style="--w:1224px"><a class="credit" href="https://www.eevblog.com/forum/beginners/need-help-understanding-ground-loops-in-digital-design-am-i-over-thinking/?action=dlattach;attach=1310651;image" target="_blank" rel="noopener">eevblog.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.eevblog.com/forum/beginners/need-help-understanding-ground-loops-in-digital-design-am-i-over-thinking/?action=dlattach;attach=1310651;image" alt="Avoid Ground Loops" style="--w:1224px"><a class="credit" href="https://www.eevblog.com/forum/beginners/need-help-understanding-ground-loops-in-digital-design-am-i-over-thinking/?action=dlattach;attach=1310651;image" target="_blank" rel="noopener">eevblog.com</a></figure>
     </div>
     <div class="txt">
       <p class="t2">Ground loops create a potential difference at difference parts of the ground</p>
@@ -597,7 +700,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Avoid Ground Loops</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://resources.altium.com/sites/default/files/inline-images/agnd-dgnd.png" alt="Avoid Ground Loops" style="--w:100%"><a class="credit" href="https://resources.altium.com/sites/default/files/inline-images/agnd-dgnd.png" target="_blank" rel="noopener">resources.altium.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://resources.altium.com/sites/default/files/inline-images/agnd-dgnd.png" alt="Avoid Ground Loops" style="--w:100%"><a class="credit" href="https://resources.altium.com/sites/default/files/inline-images/agnd-dgnd.png" target="_blank" rel="noopener">resources.altium.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -611,7 +714,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Connection of Different Grounds</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://blogupvertercom.files.wordpress.com/2019/10/mixed_signal.jpg" alt="Connection of Different Grounds" style="--w:100%"><a class="credit" href="https://blogupvertercom.files.wordpress.com/2019/10/mixed_signal.jpg" target="_blank" rel="noopener">blogupvertercom.files.wordpress.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://blogupvertercom.files.wordpress.com/2019/10/mixed_signal.jpg" alt="Connection of Different Grounds" style="--w:100%"><a class="credit" href="https://blogupvertercom.files.wordpress.com/2019/10/mixed_signal.jpg" target="_blank" rel="noopener">blogupvertercom.files.wordpress.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -629,7 +732,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Identify High dI/dt paths</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/didt_path.svg" alt="Identify High dI/dt paths" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/didt_path.svg" alt="Identify High dI/dt paths" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Minimize the length and mutual inductance of these!</p>
@@ -655,7 +758,7 @@
         <li class="t2"> Minimize stray capacitance </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/stray_inductance.svg" alt="Be extremely careful with gate signals" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/stray_inductance.svg" alt="Be extremely careful with gate signals" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -672,7 +775,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Be extremely careful with gate signals</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/gate_loop.svg" alt="Be extremely careful with gate signals" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/gate_loop.svg" alt="Be extremely careful with gate signals" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><a href="https://www.semikron-shop.com/out/pictures/wysiwigpro/AN-7002_Connection_of_Gate_Drivers_to_IGBT_and_Controller_rev00.pdf" target="_blank" rel="noopener">Connection of Gate Drivers to IGBT and Controller</a></p>
@@ -689,11 +792,40 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Be extremely careful with gate signals: Turn-on by dv/dt">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Be extremely careful with gate signals: Turn-on by dv/dt</h2></div></div>
+  <div class="body l-stack" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">When the switch node jumps, <span class="tex">i = C_{gd}\,\dfrac{dv}{dt}</span> lifts the gate of the switch that is off: <span data-step="1"><span class="tex">\;\Delta v_{GS} \leq R_g\,C_{gd}\,\dfrac{dv}{dt}</span></span></p>
+      <p class="t3" data-step="2">50 pF, 50 V/ns: 2.5 A. With 2 Ω it is still 3.7 V, above <span class="tex">V_{th}</span>: <b>both switches conduct</b></p>
+      <p class="t3" data-step="3">Remedies: small turn-off resistor, negative gate voltage, Miller clamp</p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img loading="lazy" src="../img/B12_miller_circuit.svg" alt="Half bridge: the current through Cgd of the lower switch flows through its gate resistor" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B12_miller_wave.svg" alt="Gate voltage of the lower switch during the voltage edge for three gate resistors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The lower switch is off, and its driver holds the gate at 0 V. Now the upper switch turns on, and the switch node rises from 0 to 400 V in 8 ns. The capacitance <span class="tex">C_{gd}</span> between drain and gate has to be charged. Its current goes through the gate resistor to the driver, and a part goes into <span class="tex">C_{gs}</span>.</p>
+    <p><strong>Click 1.</strong> If the edge lasts long enough, the whole current flows through <span class="tex">R_g</span> and the formula gives the gate voltage. For a short edge <span class="tex">C_{gs}</span> takes part of it:</p>
+    <p><span class="tex d">\Delta v_{GS} = R_g C_{gd}\frac{dv}{dt}\left(1 - e^{-t_r/\tau}\right), \quad \tau = R_g\,(C_{gs}+C_{gd})</span></p>
+    <p><strong>Click 2, numbers</strong> for <span class="tex">C_{gs} = 3</span> nF and <span class="tex">C_{gd} = 50</span> pF. With 10 Ω the gate reaches 5.8 V. With 2 Ω the limit is 5 V and the exact value is 3.7 V, still above the threshold of 3 V. With 1 Ω it is 2.3 V. If the switch turns on, a short-circuit current flows through both switches at every edge. It is not destructive at once, but the loss and the noise are high.</p>
+    <p><strong>Click 3.</strong></p>
+    <ul>
+    <li>A small <span class="tex">R_{off}</span> with a diode, as in the slide about the gate resistor.</li>
+    <li>A negative gate voltage. The grey curve starts at −5 V and stays below 1 V even with 10 Ω.</li>
+    <li>A Miller clamp: a small transistor in the driver connects the gate directly to the source after turn-off.</li>
+    <li>A slower edge, or a device with a smaller ratio <span class="tex">C_{gd}/C_{gs}</span>.</li>
+    </ul>
+    <p>The inductance of the gate loop adds to the problem, since it hinders the driver just like the resistor. The internal gate resistance also counts, and nothing outside can remove it. The threshold falls with temperature, so test when hot. The curves assume constant capacitances; the real <span class="tex">C_{gd}</span> is much larger at low <span class="tex">v_{DS}</span>, and the first part of the edge is worse than calculated.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Place decoupling/filtering capacitors properly">
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Place decoupling/filtering capacitors properly</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.signalintegrityjournal.com/ext/resources/Blogs/Seven-Habits-of-Successful-2-layer-Board-Designers/Fig-5.jpg" alt="Place decoupling/filtering capacitors properly" style="--w:960px"><a class="credit" href="https://www.signalintegrityjournal.com/ext/resources/Blogs/Seven-Habits-of-Successful-2-layer-Board-Designers/Fig-5.jpg" target="_blank" rel="noopener">signalintegrityjournal.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.signalintegrityjournal.com/ext/resources/Blogs/Seven-Habits-of-Successful-2-layer-Board-Designers/Fig-5.jpg" alt="Place decoupling/filtering capacitors properly" style="--w:960px"><a class="credit" href="https://www.signalintegrityjournal.com/ext/resources/Blogs/Seven-Habits-of-Successful-2-layer-Board-Designers/Fig-5.jpg" target="_blank" rel="noopener">signalintegrityjournal.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -708,7 +840,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Place decoupling/filtering capacitors properly</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-17_Routing-Bypass-Caps-On-One-Layer.jpg" alt="Place decoupling/filtering capacitors properly" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-17_Routing-Bypass-Caps-On-One-Layer.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-17_Routing-Bypass-Caps-On-One-Layer.jpg" alt="Place decoupling/filtering capacitors properly" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-17_Routing-Bypass-Caps-On-One-Layer.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -726,7 +858,7 @@
         <li class="t2"> Fringing flux can interfere with analog signals </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-1-12_Near-Field-Coupling-Magnetic.jpg" alt="Be careful when placing inductors" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-1-12_Near-Field-Coupling-Magnetic.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-1-12_Near-Field-Coupling-Magnetic.jpg" alt="Be careful when placing inductors" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-1-12_Near-Field-Coupling-Magnetic.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -743,7 +875,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Sometimes noise just exist due to measurement</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-12_Good-and-Bad-Measurement-1.jpg" alt="Sometimes noise just exist due to measurement" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-12_Good-and-Bad-Measurement-1.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-12_Good-and-Bad-Measurement-1.jpg" alt="Sometimes noise just exist due to measurement" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-12_Good-and-Bad-Measurement-1.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -756,7 +888,7 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Sometimes noise just exist due to measurement</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-13_Good-and-Bad-Measurement-2.jpg" alt="Sometimes noise just exist due to measurement" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-13_Good-and-Bad-Measurement-2.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-13_Good-and-Bad-Measurement-2.jpg" alt="Sometimes noise just exist due to measurement" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-13_Good-and-Bad-Measurement-2.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -775,7 +907,7 @@
       <p class="t3">FTP: Foiled twisted pair</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.agkablosu.com/image/catalog/agkablosu_com/BLOG/UTP-STP.jpg" alt="Considerations/Problems" style="--w:100%"><a class="credit" href="https://www.agkablosu.com/image/catalog/agkablosu_com/BLOG/UTP-STP.jpg" target="_blank" rel="noopener">agkablosu.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.agkablosu.com/image/catalog/agkablosu_com/BLOG/UTP-STP.jpg" alt="Considerations/Problems" style="--w:100%"><a class="credit" href="https://www.agkablosu.com/image/catalog/agkablosu_com/BLOG/UTP-STP.jpg" target="_blank" rel="noopener">agkablosu.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -795,7 +927,7 @@
       <ul><li class="t2"> Shielding and  Minimize Stray Inductance </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/stray_inductance2.svg" alt="Considerations/Problems" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/stray_inductance2.svg" alt="Considerations/Problems" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -813,7 +945,7 @@
       <ul><li class="t2"> Reduction of Stray Inductance in Bus Bars </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A12_laminated_busbar.svg" alt="Two separate bus bars and a laminated bus bar with their currents" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A12_laminated_busbar.svg" alt="Two separate bus bars and a laminated bus bar with their currents" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">

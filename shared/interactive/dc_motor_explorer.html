@@ -6,118 +6,74 @@
 <title>DC Motor Explorer</title>
 
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --c1:#c0392b; --c2:#1f5fa8; --ok:#047857;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:960px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
-  header p{margin:0 0 4px;color:var(--muted)}
+  html,body{margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:6px 14px 10px}
+  header h1{margin:2px 0 0} header p{margin:0 0 4px;color:var(--muted)} .by{font-size:15px}
   svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .figs{display:grid;grid-template-columns:46fr 54fr;gap:4px 16px;align-items:start}
-  .panel-t{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:2px 0 0}
-  .controls{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center;margin-top:6px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:132px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
-  .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .buttons .lbl{font-size:12px;color:var(--muted);margin-right:-2px}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  button:hover{background:#f3f4f6}
-  button:disabled{opacity:.4;cursor:default}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
-  button.go{background:#047857;color:#fff;border-color:#047857}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+  .slider{display:flex;align-items:center;gap:8px;flex:1 1 240px;min-width:0} .slider label{white-space:nowrap} .slider input{flex:1;min-width:0}
+  .buttons,.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .buttons .lbl{color:var(--muted)}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap} button:disabled{opacity:.4;cursor:default}
   input[type=range]{height:28px;touch-action:pan-y}
-  .readout{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;font-size:13px;margin-top:4px;
-    background:var(--panel);padding:6px 11px;border-radius:8px;border:1px solid var(--grid)}
-  .readout .k{color:var(--muted)}
-  .readout .full{grid-column:1/-1}
-  .warn{color:#b91c1c;font-weight:600}
-  .tabs{display:flex;gap:4px;margin:2px 0 0;flex-wrap:wrap}
-  .tabs button{font-size:12px;padding:2px 9px}
-  .quiz{margin-top:10px;background:var(--panel);border:1px solid var(--grid);border-radius:8px;padding:7px 11px}
-  .quiz h3{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  .quiz .q{font-weight:600}
-  .quiz .a{margin-top:4px;color:var(--ok);display:none}
-  .quiz .row{display:flex;gap:6px;margin-top:6px}
-
-  body.embed header, body.embed .quiz, body.embed .panel-t, body.embed .hide-embed{display:none}
-  body.embed .wrap{padding:0 6px 2px}
-  body.embed .figs{gap:0 10px}
-  body.embed #svgC{max-height:206px}
-  body.embed #svgP{max-height:84px}
-  body.embed #svgG{max-height:228px}
-  body.embed .tabs{margin:0}
-  body.embed .controls{gap:0 16px;margin-top:0}
-  body.embed .slider{flex:1 1 230px}
-  body.embed .slider label{font-size:13px;min-width:118px}
-  body.embed input[type=range]{height:22px}
-  body.embed .buttons{gap:4px}
-  body.embed button{font-size:12px;padding:2px 8px}
-  body.embed .readout{margin-top:2px;padding:3px 9px;font-size:12px}
-
-  @media (max-width:700px){
-    .wrap{display:flex;flex-direction:column;padding:4px 8px 14px}
-    .figs{display:contents}
-    header{order:0} #left{order:1} .controls{order:2} #right{order:3} .quiz{order:4}
-    header h1{font-size:26px}
-    .controls{gap:4px;margin-top:4px}
-    .slider{flex:1 1 100%}
-    .slider label{min-width:132px;font-size:15px}
-    input[type=range]{height:36px}
-    input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
-    input[type=range]::-moz-range-thumb{width:26px;height:26px}
-    .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:14px;padding:6px 4px}
-    .buttons .lbl{width:100%}
-    .panel-t{margin-top:10px}
-    .tabs button{min-height:34px;flex:1}
-  }
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:3px 18px;margin-top:8px} .readout .k{color:var(--muted)} .readout .full{grid-column:1/-1}
+  .warn{color:var(--on);font-weight:700} .good{color:var(--ok);font-weight:700}
+  .quiz{margin-top:10px;background:var(--panel);padding:9px 13px} .quiz h3{margin:0 0 3px;color:var(--muted)} .quiz .q{font-weight:700}
+  .quiz .a{margin-top:4px;color:var(--ok);display:none} .quiz .row{display:flex;gap:6px;margin-top:8px}
+  .curves{display:flex;flex-direction:column;gap:6px;min-width:0} .plot{flex:1 1 0;min-height:0;min-width:0} .plot svg{height:100%} .explain{padding:8px 12px}
+  /* page itself: picture and numbers left, curves right, settings, all values, questions below */
+  .wrap.pl{display:grid;gap:10px 22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "vis wf" "info wf" "ctl ctl" "out out" "quiz quiz"}
+  .pl>header{grid-area:head} .pl>.vis{grid-area:vis;min-width:0} .pl>.info{grid-area:info;display:flex;flex-direction:column;gap:10px;min-width:0} .pl>.curves{grid-area:wf} .pl>.controls{grid-area:ctl} .pl>.readout{grid-area:out} .pl>.quiz{grid-area:quiz}
+  body:not(.embed) .plot{min-height:380px}
+  body.embed header,body.embed .quiz,body.embed .wrap>.readout{display:none}
+  @media (max-width:760px){ body:not(.embed) .wrap.pl{display:flex;flex-direction:column} .slider{flex:1 1 100%} input[type=range]{height:36px} .buttons button{min-height:42px} body:not(.embed) .plot{flex:none;height:380px} }
+</style>
+<link rel="stylesheet" href="powerlab.css">
+<style>
+  html body.embed .wrap.pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body.embed .plot svg,body:not(.embed) .plot svg{height:100%}
+  body.embed .controls .buttons{flex-wrap:nowrap} body.embed .more .buttons{flex-wrap:wrap}
+  @media (max-height:535px){ body.embed #svgC{max-height:calc(100vh - 262px)} }
+  #svgP{flex:none}
+  #iV,#iL,#iN,#iF{min-width:60px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
     <h1>DC Motor Explorer</h1>
     <p>Set the armature voltage, the field and the load. The operating point is where the motor's torque–speed
-      line meets the load. Drive the shaft from outside and the same machine becomes a generator.</p>
+      line meets the load. Drive the shaft from outside and the same machine becomes a generator.
+      <span class="by">By Ozan Keysan, PowerLab layout</span></p>
   </header>
 
-  <div class="figs">
-    <div id="left">
-      <div class="panel-t">Armature and field circuits (separately excited)</div>
-      <svg id="svgC" viewBox="0 0 400 278" role="img" aria-label="Armature and field circuits with live values"></svg>
-      <div class="panel-t">Power flow</div>
-      <svg id="svgP" viewBox="0 0 400 100" role="img" aria-label="Power flow bars"></svg>
-    </div>
-    <div id="right">
-      <div class="tabs"><button id="tabS">Torque–speed</button><button id="tabT">Start from rest</button></div>
-      <svg id="svgG" viewBox="0 0 400 250" role="img" aria-label="Torque-speed characteristic or start-up transient"></svg>
-      <div class="readout" id="out"></div>
-    </div>
+  <div class="vis"><svg id="svgC" viewBox="0 0 540 290" role="img" aria-label="Armature circuit and machine seen along the shaft, with live values"></svg></div>
+  <div class="info">
+    <div class="key" id="key"></div>
+    <svg id="svgP" viewBox="0 0 540 26" role="img" aria-label="Power flow bar"></svg>
+    <div class="explain" id="explain"></div>
+  </div>
+  <div class="curves">
+    <div class="tabs"><button id="tabS">Torque–speed</button><button id="tabT">Start from rest</button><button id="bStart" class="main">▶ Start again</button><button id="bLim">Current limit: off</button></div>
+    <div class="plot"><svg id="svgG" role="img" aria-label="Torque-speed characteristic or start-up transient"></svg></div>
   </div>
 
   <div class="controls">
     <div class="buttons" id="loadBtns">
-      <span class="lbl">Load:</span>
-      <button data-l="c">Constant torque</button><button data-l="f">Fan (∝ ω²)</button><button data-l="d">Driven shaft (generator)</button>
+      <span class="lbl">Load</span>
+      <button data-l="c">Constant</button><button data-l="f">Fan</button><button data-l="d">Driven shaft</button>
     </div>
     <div class="slider"><label for="iV">V<sub>a</sub> = <span id="vV"></span></label><input id="iV" type="range" min="0" max="48" step="1"></div>
-    <div class="slider"><label for="iF">Field Φ = <span id="vF"></span></label><input id="iF" type="range" min="70" max="120" step="5"></div>
-    <div class="slider"><label for="iR">R<sub>a</sub> = <span id="vR"></span></label><input id="iR" type="range" min="0.1" max="3" step="0.05"></div>
+    <div class="slider"><label for="iF">Φ = <span id="vF"></span></label><input id="iF" type="range" min="70" max="120" step="5"></div>
     <div class="slider" id="sL"><label for="iL" id="lL"></label><input id="iL" type="range" min="0" max="2" step="0.05"></div>
-    <div class="slider" id="sN"><label for="iN">Shaft speed = <span id="vN"></span></label><input id="iN" type="range" min="0" max="6000" step="50"></div>
-    <div class="buttons">
-      <span class="lbl">Start:</span>
-      <button id="bStart" class="go">▶ Start from rest</button><button id="bLim">Current limit: off</button>
-      <button id="bPre" class="hide-embed">Example (48 V, 0.5 Ω)</button>
+    <div class="slider" id="sN"><label for="iN">Speed = <span id="vN"></span></label><input id="iN" type="range" min="0" max="6000" step="50"></div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+      <div class="slider"><label for="iR">R<sub>a</sub> = <span id="vR"></span></label><input id="iR" type="range" min="0.1" max="3" step="0.05"></div>
+      <div class="buttons"><button id="bPre">Back to the example (48 V, 0.5 Ω, 1 N·m)</button></div>
     </div>
   </div>
+  <div class="readout" id="out"></div>
 
   <div class="quiz">
     <h3>Check yourself <span id="qn"></span></h3>
@@ -129,17 +85,43 @@
 
 <script>
 (function () {
-  const $ = id => document.getElementById(id);
-  const q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
-  const C = {c1:'#c0392b', c2:'#1f5fa8', fg:'#1f2937', mut:'#6b7280', grid:'#e5e7eb', ok:'#047857',
-             loss:'#e67e22', mech:'#047857', elec:'#c0392b', load:'#7c3aed'};
-  const TAU = 2 * Math.PI, RPM = 60 / TAU;
+  // ---------- page and drawing helpers (SVG as text, one unit = one pixel in the slide) ----------
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), EMB = q.has('embed');
+  if (EMB) document.body.classList.add('embed');
+  $('more').onclick = () => $('more').classList.toggle('on', $('morebox').classList.toggle('open'));
+  const D2R = Math.PI / 180, r1 = v => Math.round(v * 10) / 10;
+  const sb = (a, b, c = '') => `${a}<tspan dy="4" font-size="80%">${b}</tspan><tspan dy="-4">${c || '&#8203;'}</tspan>`;
+  const T = (x, y, s, {a = 'start', fs = 16, c = 'var(--fg)', w = 400, halo = 0, x: more = ''} = {}) => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${c}"${halo ? ' class="halo"' : ''}${more}>${s}</text>`;
+  const L = (x1, y1, x2, y2, c, w = 1, d = '') => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="${d ? 'butt' : 'round'}"/>`;
+  const PL_ = (p, c, w = 2, d = '', o = '') => `<polyline points="${p.map(a => r1(a[0]) + ',' + r1(a[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="${d ? 'butt' : 'round'}"${d ? ` stroke-dasharray="${d}"` : ''} ${o}/>`;
+  const R_ = (x, y, w, h, f, o = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(0, w))}" height="${r1(Math.max(0, h))}" fill="${f}" ${o}/>`;
+  const O_ = (x, y, r, f, s = 'none', w = 0) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+  const pol = (cx, cy, r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];                 // angle counterclockwise from +x, rad
+  const head = (x, y, ang, c, s = 8) => `<polygon points="${[[s, 0], [-s, s * .72], [-s, -s * .72]].map(p => r1(x + p[0] * Math.cos(ang) + p[1] * Math.sin(ang)) + ',' + r1(y - p[0] * Math.sin(ang) + p[1] * Math.cos(ang))).join(' ')}" fill="${c}"/>`;
+  const arrow = (x1, y1, x2, y2, c, w = 3, s = 8) => { const a = Math.atan2(y1 - y2, x2 - x1), k = Math.hypot(x2 - x1, y2 - y1); if (k < 2 * s) return head(x2, y2, a, c, Math.max(3, k / 2)); return L(x1, y1, x2 - 1.4 * s * Math.cos(a), y2 + 1.4 * s * Math.sin(a), c, w) + head(x2 - s * Math.cos(a), y2 + s * Math.sin(a), a, c, s); };
+  function arc(cx, cy, r, a0, a1, c, w = 3, s = 8) {                                            // arc with arrow head at a1 (degrees, counterclockwise)
+    const d = Math.sign(a1 - a0), e = a1 - d * s * 1.5 / r / D2R, p = pol(cx, cy, r, a0 * D2R), t = pol(cx, cy, r, e * D2R), h = pol(cx, cy, r, (a1 - d * s / r / D2R) * D2R);
+    return `<path d="M${r1(p[0])},${r1(p[1])}A${r},${r} 0 ${Math.abs(e - a0) > 180 ? 1 : 0} ${d > 0 ? 0 : 1} ${r1(t[0])},${r1(t[1])}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>` + head(h[0], h[1], a1 * D2R + d * Math.PI / 2 - d * s / r * .6, c, s);
+  }
+  // conductor seen from the front: s > 0 current out of the page (dot), s < 0 into the page (cross), 0 no current
+  const cond = (x, y, r, s, c, f = '#fff') => O_(x, y, r, f, c, 2) + (s > 0 ? O_(x, y, r * .36, c) : s < 0 ? L(x - r * .5, y - r * .5, x + r * .5, y + r * .5, c, 2) + L(x - r * .5, y + r * .5, x + r * .5, y - r * .5, c, 2) : '');
+  const zig = (x1, y1, x2, y2, n = 6, a = 8) => { const dx = (x2 - x1) / n, dy = (y2 - y1) / n, k = Math.hypot(x2 - x1, y2 - y1), u = -(y2 - y1) / k * a, v = (x2 - x1) / k * a, p = [[x1, y1]]; for (let i = 0; i < n; i++) p.push([x1 + dx * (i + .25) + u, y1 + dy * (i + .25) + v], [x1 + dx * (i + .75) - u, y1 + dy * (i + .75) - v]); p.push([x2, y2]); return p; };
+  // moving dots along a path: ph = distance already travelled
+  function dots(p, ph, c, gap = 20, r = 3.4) {
+    let o = '', d = ((ph % gap) + gap) % gap;
+    for (let i = 1; i < p.length; i++) { const k = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (; d < k; d += gap) o += O_(p[i - 1][0] + (p[i][0] - p[i - 1][0]) * d / k, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * d / k, r, c, '#fff', .8); d -= k; }
+    return o;
+  }
+  const niceStep = x => { const e = 10 ** Math.floor(Math.log10(x)), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; };
+  const niceCeil = (x, step) => Math.ceil(x / step - 1e-9) * step;
+  // drawing area of a plot: as many units as pixels
+  const size = svg => { const b = svg.parentNode, W = Math.max(380, Math.round(b.clientWidth)), H = Math.max(120, Math.round(b.clientHeight)); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return [W, H]; };
+  const RPM = 60 / (2 * Math.PI), CI = 'var(--on)', CV = 'var(--vx)', CN = 'var(--vl)', CP = 'var(--cu)';   // current, voltage, speed, power
 
   // ---------- model ----------
   // Permanent-magnet / separately excited DC machine, steady state:
   //   E = KΦ·ω,  V = E + I·R,  T = KΦ·I
-  // KΦ at 100 % field: 12 V at 3000 rpm -> 0.0382 V·s/rad (= N·m/A)
+  // KΦ at 100 % field: 48 V at 4000 rpm -> 0.115 V·s/rad (= N·m/A)
   const K0 = 48 / (4000 / RPM);   // 48 V machine: 4000 rpm no-load at full field
   const LA = 2e-3, J = 0.013, ILIM = 20, WREF = 4000 / RPM;
   const IF0 = 1, RF = 48;          // field: 1 A rated (100 % Φ), 48 Ω; linear magnetisation, Φ ∝ I_f
@@ -162,165 +144,11 @@
     const E = K * w, T = K * I;
     return {w, I, E, T, stall, Pin: V * I, Pcu: I * I * R, Pm: E * I, Tst: K * V / R, w0: V / K};
   }
-
-  // ---------- svg helpers ----------
-  const svgNS = 'http://www.w3.org/2000/svg';
-  function el(tag, attrs, parent) {
-    const e = document.createElementNS(svgNS, tag);
-    for (const kk in attrs) e.setAttribute(kk, attrs[kk]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-  function txt(parent, x, y, s, attrs = {}) {
-    const t = el('text', Object.assign({x, y, 'font-size': 11, fill: C.mut}, attrs), parent);
-    t.innerHTML = s; return t;
-  }
   function fmt(x, d = 3) {
     if (!isFinite(x)) return '—';
     if (Math.abs(x) < 5e-4) return '0';
-    return (+x.toPrecision(d)).toString();
+    return (+x.toPrecision(d)).toString().replace('-', '−');
   }
-  const sub = (a, b) => `${a}<tspan font-size="10" dy="3">${b}</tspan><tspan dy="-3"></tspan>`;
-
-  // ---------- circuit ----------
-  function zig(x1, x2, y, n = 6, a = 8) {
-    const w = (x2 - x1) / n; let d = `M${x1},${y}`;
-    for (let i = 0; i < n; i++) d += ` L${x1 + w * (i + .25)},${y - a} L${x1 + w * (i + .75)},${y + a}`;
-    return d + ` L${x2},${y}`;
-  }
-  function drawCircuit(st) {
-    const g = $('svgC'); g.innerHTML = '';
-    const gen = st.I < -1e-6, col = gen ? C.c2 : C.c1;
-    const W = {stroke: C.fg, 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round'};
-    el('path', Object.assign({d: `M44,40 L96,40 ${zig(96, 160, 40).slice(zig(96, 160, 40).indexOf('L'))} L250,40 L250,72 M250,128 L250,160 L44,160`}, W), g);
-    el('circle', {cx: 40, cy: 40, r: 4.5, fill: '#fff', stroke: C.fg, 'stroke-width': 2}, g);
-    el('circle', {cx: 40, cy: 160, r: 4.5, fill: '#fff', stroke: C.fg, 'stroke-width': 2}, g);
-    el('circle', {cx: 250, cy: 100, r: 27, fill: '#fff', stroke: C.fg, 'stroke-width': 2.2}, g);
-    el('rect', {x: 242, y: 68, width: 16, height: 8, fill: C.fg}, g);
-    el('rect', {x: 242, y: 124, width: 16, height: 8, fill: C.fg}, g);
-    txt(g, 220, 84, '+', {'font-size': 16, fill: C.fg, 'font-weight': 700});
-    txt(g, 221, 126, '−', {'font-size': 16, fill: C.fg, 'font-weight': 700});
-    txt(g, 18, 45, '+', {'font-size': 16, fill: C.fg, 'font-weight': 700});
-    txt(g, 18, 165, '−', {'font-size': 16, fill: C.fg, 'font-weight': 700});
-    // labels with values
-    txt(g, 14, 98, sub('V', 'a'), {'font-size': 15, fill: C.fg, 'font-style': 'italic'});
-    txt(g, 10, 116, fmt(S.V, 3) + ' V', {'font-size': 12, fill: C.fg});
-    txt(g, 116, 22, sub('R', 'a') + ` = ${fmt(S.R, 2)} Ω`, {'font-size': 12, fill: C.fg});
-    txt(g, 192, 98, sub('E', 'a'), {'font-size': 15, fill: C.fg, 'font-style': 'italic'});
-    txt(g, 178, 116, fmt(st.E, 3) + ' V', {'font-size': 12, fill: C.fg});
-    // current arrow
-    if (Math.abs(st.I) > 1e-6) {
-      el('path', {d: gen ? 'M58,40 l12,-6 v12 z' : 'M78,40 l-12,-6 v12 z', fill: col}, g);
-    }
-    txt(g, 52, 64, sub('I', 'a') + ` = ${fmt(Math.abs(st.I), 3)} A`, {'font-size': 12, fill: col, 'font-weight': 600});
-    // shaft and load
-    el('line', {x1: 277, y1: 100, x2: 330, y2: 100, stroke: '#6b7280', 'stroke-width': 6}, g);
-    el('rect', {x: 330, y: 78, width: 52, height: 44, rx: 6, fill: '#ede9fe', stroke: C.load}, g);
-    txt(g, 356, 97, S.load === 'd' ? 'prime' : (S.load === 'f' ? 'fan' : 'load'), {'text-anchor': 'middle', 'font-size': 11, fill: C.load});
-    txt(g, 356, 111, S.load === 'd' ? 'mover' : '', {'text-anchor': 'middle', 'font-size': 11, fill: C.load});
-    txt(g, 330, 56, `${fmt(st.w * RPM, 4)} rpm`, {'text-anchor': 'middle', 'font-size': 12, fill: C.fg});
-    txt(g, 330, 70, `T = ${fmt(st.T, 3)} N·m`, {'text-anchor': 'middle', 'font-size': 12, fill: C.fg});
-    // field circuit (separate source)
-    const If = IF0 * S.F / 100, Vf = If * RF, FC = C.c2;
-    el('path', Object.assign({d: `M368,182 L346,182 ${zig(346, 300, 182, 5, 6).replace('M', 'L')} L270,182 L270,192 ` +
-      Array.from({length: 4}, () => 'a6.5,6.5 0 0 0 0,13').join(' ') + ' L270,252 L368,252'}, W), g);
-    el('circle', {cx: 372, cy: 182, r: 4, fill: '#fff', stroke: C.fg, 'stroke-width': 2}, g);
-    el('circle', {cx: 372, cy: 252, r: 4, fill: '#fff', stroke: C.fg, 'stroke-width': 2}, g);
-    txt(g, 383, 187, '+', {'font-size': 14, fill: C.fg, 'font-weight': 700});
-    txt(g, 383, 257, '−', {'font-size': 14, fill: C.fg, 'font-weight': 700});
-    txt(g, 378, 216, sub('V', 'f'), {'font-size': 14, fill: C.fg, 'font-style': 'italic'});
-    txt(g, 376, 232, fmt(Vf, 3) + ' V', {'font-size': 11, fill: C.fg});
-    txt(g, 302, 170, sub('R', 'f') + ` = ${RF} Ω`, {'font-size': 11, fill: C.fg});
-    txt(g, 240, 224, sub('L', 'f'), {'font-size': 14, fill: C.fg, 'font-style': 'italic'});
-    el('path', {d: 'M358,182 l-10,-5 v10 z', fill: FC}, g);
-    txt(g, 288, 212, sub('I', 'f') + ` = ${fmt(If, 3)} A`, {'font-size': 12, fill: FC, 'font-weight': 600});
-    txt(g, 288, 230, `Φ ∝ I<tspan font-size="9" dy="2">f</tspan><tspan dy="-2">: ${S.F} %</tspan>`, {'font-size': 12, fill: FC});
-    txt(g, 320, 272, 'Field (stator)', {'font-size': 10, 'text-anchor': 'middle'});
-    txt(g, 150, 178, 'Armature (rotor)', {'font-size': 10, 'text-anchor': 'middle'});
-    const mode = st.stall ? 'STALLED' : (gen ? 'GENERATOR' : (Math.abs(st.I) < 1e-3 ? 'NO LOAD' : 'MOTOR'));
-    txt(g, 140, 210, mode + (gen ? '  (E<tspan font-size="9" dy="2">a</tspan><tspan dy="-2"> &gt; V</tspan><tspan font-size="9" dy="2">a</tspan><tspan dy="-2">)</tspan>' : (mode === 'MOTOR' ? '  (V<tspan font-size="9" dy="2">a</tspan><tspan dy="-2"> &gt; E</tspan><tspan font-size="9" dy="2">a</tspan><tspan dy="-2">)</tspan>' : '')),
-      {'text-anchor': 'middle', 'font-size': 13, fill: st.stall ? '#b91c1c' : col, 'font-weight': 700});
-  }
-
-  // ---------- power flow ----------
-  function drawPower(st) {
-    const g = $('svgP'); g.innerHTML = '';
-    const gen = st.I < -1e-6;
-    const pin = gen ? -st.Pm : st.Pin;                 // power going in
-    const pout = gen ? -st.Pin : st.Pm;                // useful power out
-    const X0 = 8, WD = 384;
-    if (pin < 1e-3) { txt(g, 200, 50, 'No power flow (no current)', {'text-anchor': 'middle', 'font-size': 13, fill: C.fg}); return; }
-    const sc = WD / pin;
-    const inCol = gen ? C.mech : C.elec, outCol = gen ? C.elec : C.mech;
-    el('rect', {x: X0, y: 8, width: WD, height: 30, fill: inCol, opacity: .85, rx: 3}, g);
-    txt(g, X0 + 8, 28, `${gen ? 'Mechanical in Tω' : 'Electrical in V<tspan font-size="9" dy="2">a</tspan><tspan dy="-2">I</tspan><tspan font-size="9" dy="2">a</tspan><tspan dy="-2"></tspan>'} = ${fmt(pin, 3)} W`, {'font-size': 12, fill: '#fff', 'font-weight': 600});
-    const wl = st.Pcu * sc, wo = Math.max(0, pout) * sc;
-    el('rect', {x: X0, y: 46, width: wo, height: 30, fill: outCol, opacity: .85, rx: 3}, g);
-    el('rect', {x: X0 + wo, y: 46, width: wl, height: 30, fill: C.loss, opacity: .9, rx: 3}, g);
-    const lo = `${gen ? 'Electrical out' : 'Mechanical out'} ${fmt(pout, 3)} W`;
-    const ll = `I²R ${fmt(st.Pcu, 3)} W`;
-    if (wo > 120) txt(g, X0 + 8, 66, lo, {'font-size': 12, fill: '#fff', 'font-weight': 600});
-    else txt(g, X0 + 4, 94, lo, {'font-size': 11, fill: outCol, 'font-weight': 600});
-    if (wl > 80) txt(g, X0 + wo + 6, 66, ll, {'font-size': 12, fill: '#fff', 'font-weight': 600});
-    else txt(g, X0 + WD, 94, ll, {'font-size': 11, fill: C.loss, 'font-weight': 600, 'text-anchor': 'end'});
-  }
-
-  // ---------- torque–speed (speed on x, torque on y) ----------
-  const GX0 = 44, GX1 = 390, GY0 = 24, GY1 = 220;
-  let TMIN = -0.6, TMAX = 0.8, NMAX = 6000;       // rescaled in drawTS to keep the operating point in view
-  function niceStep(x) {                         // 1, 2, 2.5, 5 × 10^k at or above x
-    const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e;
-    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e;
-  }
-  const niceCeil = (x, step) => Math.ceil(x / step - 1e-9) * step;
-  const gx = n => GX0 + (GX1 - GX0) * n / NMAX;
-  const gy = T => GY1 - (GY1 - GY0) * (T - TMIN) / (TMAX - TMIN);
-  function clipPath(pts) {                         // pts: [T, n]
-    let d = '', pen = false;
-    for (const [T, n] of pts) {
-      const ok = T >= TMIN && T <= TMAX && n >= 0 && n <= NMAX;
-      if (ok) { d += (pen ? 'L' : 'M') + gx(n).toFixed(1) + ',' + gy(T).toFixed(1); pen = true; } else pen = false;
-    }
-    return d;
-  }
-  function drawTS(st) {
-    const g = $('svgG'); g.innerHTML = '';
-    // axes: speed up to the no-load / operating / driven speed, torque to cover load and operating point
-    const nStep = 1000; NMAX = 6000;               // field ≥ 70 % and V ≤ 48 V keep the speed below 6000 rpm
-    const tTop = 1.12 * Math.max(1.5, S.TL, st.T), tBot = 1.12 * Math.max(1, -st.T);
-    const tStep = niceStep((tTop + tBot) / 7); TMAX = niceCeil(tTop, tStep); TMIN = -niceCeil(tBot, tStep);
-    el('rect', {x: GX0, y: gy(0), width: GX1 - GX0, height: gy(TMIN) - gy(0), fill: '#eff6ff'}, g);
-    txt(g, GX1 - 6, gy(TMIN) - 8, 'generating / braking', {fill: C.c2, 'font-size': 11, 'text-anchor': 'end'});
-    txt(g, GX1 - 6, GY0 + 14, 'motoring', {fill: C.c1, 'font-size': 11, 'text-anchor': 'end'});
-    for (let n = 0; n <= NMAX + 1e-6; n += nStep) {
-      el('line', {x1: gx(n), y1: GY0, x2: gx(n), y2: GY1, stroke: C.grid}, g);
-      txt(g, gx(n), GY1 + 13, n >= 10000 ? (n / 1000) + 'k' : String(n), {'text-anchor': 'middle', 'font-size': 10});
-    }
-    for (let T = TMIN; T <= TMAX + 1e-9; T += tStep) {
-      const t = Math.round(T * 1000) / 1000;
-      el('line', {x1: GX0, y1: gy(t), x2: GX1, y2: gy(t), stroke: t === 0 ? '#9ca3af' : C.grid}, g);
-      txt(g, GX0 - 4, gy(t) + 4, String(t), {'text-anchor': 'end', 'font-size': 10});
-    }
-    txt(g, GX1, GY1 + 27, 'Speed (rpm)', {'text-anchor': 'end', 'font-size': 11});
-    txt(g, 4, 11, 'Torque (N·m)', {'font-size': 11});
-    // motor line
-    const K = k(), pts = [];
-    for (let i = 0; i <= 200; i++) { const T = TMIN + (TMAX - TMIN) * i / 200; pts.push([T, (S.V - T * S.R / K) / K * RPM]); }
-    el('path', {d: clipPath(pts), fill: 'none', stroke: C.fg, 'stroke-width': 2.4}, g);
-    // load line
-    let ld = '';
-    if (S.load === 'c') ld = clipPath([[S.TL, 0], [S.TL, NMAX]]);
-    else if (S.load === 'f') { const lp = []; for (let n = 0; n <= NMAX; n += NMAX / 120) lp.push([loadT(n / RPM), n]); ld = clipPath(lp); }
-    else ld = clipPath([[TMIN, S.n], [TMAX, S.n]]);
-    el('path', {d: ld, fill: 'none', stroke: C.load, 'stroke-width': 2, 'stroke-dasharray': '6 4'}, g);
-    // operating point
-    if (st.T >= TMIN && st.T <= TMAX && st.w * RPM <= NMAX) {
-      el('circle', {cx: gx(st.w * RPM), cy: gy(st.T), r: 6, fill: st.I < -1e-6 ? C.c2 : C.c1, stroke: '#fff', 'stroke-width': 2}, g);
-    } else txt(g, 200, 120, 'operating point off the chart', {'text-anchor': 'middle', fill: '#b91c1c', 'font-size': 12});
-    txt(g, GX0, GY1 + 27, 'motor (solid), load (dashed)', {'font-size': 10});
-  }
-
-  // ---------- start-up transient ----------
   function simulate() {
     const K = k(), R = S.R, V = S.V, dt = 2e-5, tEnd = 2.5;
     let i = 0, w = 0, ipk = 0, t90 = null, wmax = 0;
@@ -337,44 +165,162 @@
     }
     return {pts: out, ipk, t90, tEnd, wmax};
   }
-  function drawSim() {
-    const g = $('svgG'); g.innerHTML = '';
-    const sim = S.sim, X0 = 40, X1 = 360, Y0 = 22, Y1 = 220;
-    if (!sim) { txt(g, 200, 120, 'Press ▶ Start from rest', {'text-anchor': 'middle', 'font-size': 13, fill: C.fg}); return; }
-    const imax = Math.max(14, sim.ipk * 1.1);
-    const nStep = 2000, nmax = 6000;
-    const X = t => X0 + (X1 - X0) * t / sim.tEnd, Yi = i => Y1 - (Y1 - Y0) * i / imax, Yn = n => Y1 - (Y1 - Y0) * n / nmax;
-    for (let t = 0; t <= sim.tEnd + 1e-9; t += 0.5) {
-      el('line', {x1: X(t), y1: Y0, x2: X(t), y2: Y1, stroke: C.grid}, g);
-      txt(g, X(t), Y1 + 13, String(t), {'text-anchor': 'middle', 'font-size': 10});
-    }
-    txt(g, X1, Y1 + 27, 'time (s)', {'text-anchor': 'end'});
-    const istep = niceStep(imax / 7);
-    for (let i = 0; i <= imax; i += istep) txt(g, X0 - 4, Yi(i) + 4, String(i), {'text-anchor': 'end', fill: C.c1, 'font-size': 10});
-    for (let n = 0; n <= nmax + 1e-6; n += nStep) txt(g, X1 + 4, Yn(n) + 4, String(n / 1000) + 'k', {fill: C.c2, 'font-size': 10});
-    txt(g, 4, 9, 'I<tspan font-size="9" dy="2">a</tspan><tspan dy="-2"> (A)</tspan>', {fill: C.c1});
-    txt(g, X1 - 90, 9, 'speed (rpm)', {fill: C.c2});
-    el('line', {x1: X0, y1: Y1, x2: X1, y2: Y1, stroke: '#9ca3af'}, g);
-    const shown = sim.pts.filter(p => p[0] <= S.simT);
-    let di = '', dn = '';
-    shown.forEach((p, j) => { di += (j ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Yi(p[1]).toFixed(1);
-                              dn += (j ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Yn(p[2] * RPM).toFixed(1); });
-    el('path', {d: di, fill: 'none', stroke: C.c1, 'stroke-width': 2.2}, g);
-    el('path', {d: dn, fill: 'none', stroke: C.c2, 'stroke-width': 2.2}, g);
-    const st = steady();
-    el('line', {x1: X0, y1: Yi(st.I), x2: X1, y2: Yi(st.I), stroke: C.c1, 'stroke-dasharray': '3 4', opacity: .6}, g);
-    txt(g, X1 - 4, Yi(st.I) - 4, 'running current', {'text-anchor': 'end', fill: C.c1, 'font-size': 10});
-    if (S.lim) {
-      el('line', {x1: X0, y1: Yi(ILIM), x2: X1, y2: Yi(ILIM), stroke: '#b91c1c', 'stroke-dasharray': '2 3'}, g);
-      txt(g, X0 + 4, Yi(ILIM) - 4, `limit ${ILIM} A`, {fill: '#b91c1c', 'font-size': 10});
-    }
+  // state shown in the picture: steady operating point, or the present instant of the start
+  function live() {
+    const s = S.sim;
+    if (S.tab !== 'T' || !s) return Object.assign({V: S.V}, steady());
+    const [t, I, w] = s.pts[Math.min(s.pts.length - 1, Math.round(S.simT / s.tEnd * (s.pts.length - 1)))], E = k() * w;
+    const V = S.lim ? Math.min(S.V, E + S.R * ILIM) : S.V;
+    return {t, I, w, E, V, T: k() * I, Pin: E * I + I * I * S.R, Pcu: I * I * S.R, Pm: E * I, run: true};
   }
 
-  // ---------- update ----------
+  // ---------- machine and circuit ----------
+  // Field from N (left) to S (right). Force on a conductor F = I × B: current out of the page on the right
+  // is pushed up, into the page on the left is pushed down, so a motor current turns the rotor counterclockwise.
+  let ang = 0.1, ph = 0;
+  const MX = 366, MY = 145, RR = 74;
+  const ARM = [[[36, 122], [36, 16], [84, 16]], [[148, 16], [MX, 16], [MX, MY - RR - 14]], [[MX, MY + RR + 14], [MX, 276], [36, 276], [36, 168]]];
+  function pole(sx) {                                   // sx = -1 N pole on the left, +1 S pole on the right
+    const X = u => MX + sx * u, a = 52 * D2R, c = Math.cos(a), s = Math.sin(a), r = RR + 8;
+    const p = `M${X(152)},${MY - 34}L${X(104)},${MY - 34}L${X(82 * c + 14)},${MY - r * s}L${X(r * c)},${MY - r * s}A${r},${r} 0 0 ${sx < 0 ? 0 : 1} ${X(r * c)},${MY + r * s}L${X(82 * c + 14)},${MY + r * s}L${X(104)},${MY + 34}L${X(152)},${MY + 34}Z`;
+    return `<path d="${p}" fill="#d9dde3" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>`;
+  }
+  function drawCircuit(st) {
+    const I = st.I, on = Math.abs(I) > 0.01, f = S.F / 100;
+    let g = '';
+    // stator: yoke, poles, field coils (current out of the page above the poles, into it below: flux to the right)
+    g += `<path d="M204,30H528a8,8 0 0 1 8,8V252a8,8 0 0 1 -8,8H204a8,8 0 0 1 -8,-8V38a8,8 0 0 1 8,-8Z M214,48V242H518V48Z" fill="#eceef2" stroke="#8a8a8a" stroke-width="1.4" fill-rule="evenodd"/>`;
+    g += pole(-1) + pole(1);
+    for (const x of [228, 480]) for (const s of [1, -1]) for (const d of [0, 24]) g += cond(x + d, MY - s * 48, 9.5, s, 'var(--cu)', '#fff3e0');
+    g += T(234, MY + 7, 'N', {a: 'middle', fs: 22, w: 700}) + T(498, MY + 7, 'S', {a: 'middle', fs: 22, w: 700});
+    // rotor
+    g += O_(MX, MY, RR, '#e9ebef', '#222', 1.8);
+    const nl = 2 + Math.round((S.F - 60) / 15);
+    for (let i = 0; i < nl; i++) {
+      const y = MY + (i - (nl - 1) / 2) * 104 / nl, u = Math.sqrt((RR + 9) ** 2 - (y - MY) ** 2);
+      g += `<g opacity=".6">${L(MX - u, y, MX + u, y, CV, 1.4, '6 5')}${head(MX + u - 9, y, 0, CV, 6)}</g>`;
+    }
+    for (let j = 0; j < 12; j++) {
+      const a = ang + j * Math.PI / 6, [x, y] = pol(MX, MY, RR - 13, a), c = Math.cos(a);
+      g += cond(x, y, 9.5, !on || Math.abs(c) < 0.15 ? 0 : Math.sign(c * I), on && Math.abs(c) >= 0.15 ? 'var(--on)' : '#8a8a8a');
+    }
+    g += O_(MX, MY, 9, '#8a94a3', '#222', 1.4) + L(...pol(MX, MY, 2, ang), ...pol(MX, MY, 8, ang), '#222', 2);
+    // rotation and torque
+    if (st.w > 0.5) g += arc(MX, MY, 40, 215, 325, '#222', 2.6, 8) + T(MX, MY + 32, 'ω', {a: 'middle', fs: 18, w: 700, halo: 1});
+    if (Math.abs(st.T) > 0.01) {
+      const sp = Math.min(150, 45 + 45 * Math.abs(st.T)), d = Math.sign(st.T);
+      g += arc(MX, MY, 40, 90 - d * sp / 2, 90 + d * sp / 2, CI, 4.5, 10) + T(MX, MY - 19, 'T', {a: 'middle', fs: 18, w: 700, c: CI, halo: 1});
+    }
+    // armature circuit
+    ARM.forEach(p => g += PL_(p, '#fff', 8) + PL_(p, on ? CI : '#222', 2.6));
+    g += R_(MX - 9, MY - RR - 15, 18, 14, '#222') + R_(MX - 9, MY + RR + 1, 18, 14, '#222');
+    if (on) ARM.forEach(p => g += dots(I > 0 ? p : p.slice().reverse(), ph, CI));
+    g += PL_(zig(84, 16, 148, 16, 6, 8), '#222', 2.4) + T(116, 46, sb('R', 'a', ` = ${fmt(S.R, 2)} Ω`), {a: 'middle'});
+    g += O_(36, 145, 23, '#fff', '#222', 2.2) + T(36, 141, '+', {a: 'middle', fs: 18, w: 700}) + T(36, 162, '−', {a: 'middle', fs: 18, w: 700});
+    g += T(MX - 15, MY - RR - 2 - 14, '+', {a: 'end', fs: 20, w: 700}) + T(MX - 15, MY + RR + 24, '−', {a: 'end', fs: 20, w: 700});
+    g += T(68, 139, sb('V', 'a'), {fs: 18, c: CV, w: 700}) + T(68, 160, fmt(st.V, 3) + ' V', {c: CV});
+    g += arrow(182, 206, 182, 70, CV, 1.8, 7) + T(173, 139, sb('E', 'a'), {a: 'end', fs: 18, c: CV, w: 700}) + T(173, 160, fmt(st.E, 3) + ' V', {a: 'end', c: CV});
+    if (on) g += head(36, 78, I > 0 ? Math.PI / 2 : -Math.PI / 2, CI, 10);
+    g += T(54, 84, sb('I', 'a', ` = ${fmt(Math.abs(I), 3)} A`), {w: 700, c: on ? CI : 'var(--muted)'});
+    g += T(222, 233, sb('I', 'f', ` = ${fmt(IF0 * f, 3)} A`), {c: CP, w: 700}) + T(510, 233, `Φ = ${S.F} %`, {a: 'end', c: CV, w: 700});
+    $('svgC').innerHTML = g;
+  }
+
+  // ---------- power flow: one bar, split into useful power and copper loss ----------
+  function drawPower(st) {
+    const gen = st.I < -1e-6, pin = gen ? -st.Pm : st.Pin, pout = gen ? -st.Pin : st.Pm;
+    let g = '';
+    if (pin < 1e-2) g = R_(0, 1, 540, 24, '#eee') + T(270, 18, 'no power flow', {a: 'middle', c: 'var(--muted)'});
+    else {
+      const wo = 540 * Math.max(0, Math.min(1, pout / pin)), lo = `${gen ? 'to the supply' : 'to the shaft'} ${fmt(pout, 3)} W`, ll = `I²R ${fmt(st.Pcu, 3)} W`;
+      g = R_(0, 1, wo, 24, CP) + R_(wo, 1, 540 - wo, 24, '#6b6b6b');
+      if (wo > 170) g += T(10, 18, lo, {c: '#fff', w: 700});
+      if (540 - wo > 95) g += T(530, 18, ll, {a: 'end', c: '#fff', w: 700}); else if (wo > 330) g += T(wo - 8, 18, ll, {a: 'end', c: '#fff', w: 700});
+    }
+    $('svgP').innerHTML = g;
+  }
+
+  // ---------- torque–speed (speed on x, torque on y) ----------
+  function drawTS(st) {
+    const [W, H] = size($('svgG')), X0 = 48, X1 = W - 12, Y0 = 26, Y1 = H - 44, NMAX = 6000;
+    const tTop = 1.12 * Math.max(1.5, S.TL, st.T), tBot = 1.12 * Math.max(1, -st.T), step = niceStep((tTop + tBot) / 7);
+    const TMAX = niceCeil(tTop, step), TMIN = -niceCeil(tBot, step);
+    const X = n => X0 + (X1 - X0) * n / NMAX, Y = t => Y1 - (Y1 - Y0) * (t - TMIN) / (TMAX - TMIN);
+    let g = R_(X0, Y(0), X1 - X0, Y1 - Y(0), '#f1f5fa');
+    for (let n = 0; n <= NMAX; n += 1000) g += L(X(n), Y0, X(n), Y1, 'var(--grid)') + T(X(n), Y1 + 18, n, {a: n === NMAX ? 'end' : 'middle', fs: 15, c: 'var(--muted)'});
+    for (let t = TMIN; t <= TMAX + 1e-9; t += step) g += L(X0, Y(t), X1, Y(t), Math.abs(t) < 1e-9 ? '#8a8a8a' : 'var(--grid)') + T(X0 - 6, Y(t) + 5, fmt(t), {a: 'end', fs: 15, c: 'var(--muted)'});
+    g += T(4, 15, 'Torque (N·m)', {c: 'var(--muted)'}) + T(X1, Y1 + 38, 'Speed (rpm)', {a: 'end', c: 'var(--muted)'});
+    g += T(X0 + 10, Y0 + 20, 'motoring', {w: 700, c: 'var(--muted)'}) + T(X0 + 10, Y1 - 10, 'generating', {w: 700, c: 'var(--muted)'});
+    g += `<clipPath id="ts">${R_(X0, Y0, X1 - X0, Y1 - Y0, '#000')}</clipPath><g clip-path="url(#ts)">`;
+    const K = k(), mot = (V, K_, R) => [[X((V - TMIN * R / K_) / K_ * RPM), Y(TMIN)], [X((V - TMAX * R / K_) / K_ * RPM), Y(TMAX)]];
+    const moved = S.V !== 48 || S.F !== 100 || S.R !== 0.5;
+    if (moved) g += PL_(mot(48, K0, 0.5), '#b5b5b5', 2, '3 5');
+    if (S.load === 'c') g += L(X0, Y(S.TL), X1, Y(S.TL), CP, 2.6, '9 6');
+    else if (S.load === 'f') { const p = []; for (let n = 0; n <= NMAX; n += 50) p.push([X(n), Y(loadT(n / RPM))]); g += PL_(p, CP, 2.6, '9 6'); }
+    else g += L(X(S.n), Y0, X(S.n), Y1, CP, 2.6, '9 6');
+    g += PL_(mot(S.V, K, S.R), '#222', 3) + '</g>';
+    // labels: load line, no-load speed, operating point
+    const n = st.w * RPM, n0 = st.w0 * RPM, px = X(n), py = Y(st.T);
+    if (S.load === 'c') g += T(X1 - 6, Y(S.TL) - 8, 'load', {a: 'end', w: 700, c: CP}); else if (S.load === 'f') g += T(X1 - 6, Math.max(Y0 + 16, Y(loadT(5700 / RPM)) - 14), 'fan', {a: 'end', w: 700, c: CP});
+    else g += T(X(S.n) + (S.n > 4500 ? -8 : 8), Y0 + (S.n < 1200 ? 44 : 20), 'driven', {a: S.n > 4500 ? 'end' : 'start', w: 700, c: CP});
+    if (moved && !(st.T < 0 && st.T > -.6) && Math.abs(mot(48, K0, 0.5)[0][0] - mot(S.V, K, S.R)[0][0]) > 12) g += T(Math.max(X0 + 90, X(4000)) + 6, Y(0) + 40, '48 V, 100 %', {fs: 15, c: '#8a8a8a'});
+    if (S.V > 0) g += O_(X(n0), Y(0), 4.5, '#fff', '#222', 2) + (Math.abs(st.T) > 0.12 * TMAX ? T(X(n0) - 9, Y(0) + 20, 'no load ' + fmt(n0, 4), {a: 'end', fs: 15}) : '');
+    g += O_(px, py, 8, CI, '#fff', 2.5);
+    const right = px < X0 + (X1 - X0) * .55, below = st.T < 0;
+    g += T(px + (right ? 15 : -15), py + (below ? 24 : -12), `${fmt(n, 4)} rpm, ${fmt(st.T, 3)} N·m`, {a: right ? 'start' : 'end', w: 700, c: CI});
+    $('svgG').innerHTML = g;
+  }
+
+  // ---------- start from rest: current and speed over time ----------
+  function drawSim() {
+    const [W, H] = size($('svgG')), sim = S.sim, X0 = 48, X1 = W - 12, ph_ = (H - 26 - 30 - 40) / 2, A = [26, 26 + ph_], B = [26 + ph_ + 30, 26 + 2 * ph_ + 30];
+    const X = t => X0 + (X1 - X0) * t / 2.5;
+    let g = '';
+    const panel = ([a, b], max, st) => { const Y = v => b - (b - a) * v / max; for (let v = 0; v <= max + 1e-6; v += st) g += L(X0, Y(v), X1, Y(v), v ? 'var(--grid)' : '#8a8a8a') + T(X0 - 6, Y(v) + 5, fmt(v, 4), {a: 'end', fs: 15, c: 'var(--muted)'}); for (let t = 0; t <= 2.5; t += .5) g += L(X(t), a, X(t), b, 'var(--grid)'); return Y; };
+    const cur = steady(), top = Math.max(14, sim ? sim.ipk * 1.12 : 14, S.lim ? 24 : 0), is = niceStep(top / 5), Yi = panel(A, top, is), Yn = panel(B, 6000, 2000);
+    for (let t = 0; t <= 2.5; t += .5) g += T(X(t), B[1] + 18, t, {a: t === 2.5 ? 'end' : 'middle', fs: 15, c: 'var(--muted)'});
+    g += T(X1, B[1] + 37, 'time (s)', {a: 'end', c: 'var(--muted)'});
+    g += T(4, A[0] - 10, sb('Current I', 'a', ' (A)'), {w: 700, c: CI}) + T(4, B[0] - 10, 'Speed (rpm)', {w: 700, c: CN});
+    if (sim) {
+      const p = sim.pts.filter(a => a[0] <= S.simT + 1e-9), e = p[p.length - 1];
+      g += L(X0, Yi(cur.I), X1, Yi(cur.I), CI, 1.4, '5 5') + (cur.I > .06 * top ? T(X1 - 4, Yi(cur.I) - 7, `running ${fmt(cur.I, 3)} A`, {a: 'end', c: CI}) : '');
+      if (S.lim && cur.I < 16) g += L(X0, Yi(ILIM), X1, Yi(ILIM), '#222', 1.4, '3 4') + T(X1 - 4, Yi(ILIM) - 7, `limit ${ILIM} A`, {a: 'end'});
+      g += PL_(p.map(a => [X(a[0]), Yi(a[1])]), CI, 3) + PL_(p.map(a => [X(a[0]), Yn(a[2] * RPM)]), CN, 3);
+      if (e[0] > 0.12 && !S.lim) g += T(X(0.03) + 14, Yi(sim.ipk) + 14, `peak ${fmt(sim.ipk, 3)} A`, {w: 700, c: CI});
+      if (sim.t90 !== null && e[0] >= sim.t90) g += O_(X(sim.t90), Yn(0.9 * cur.w * RPM), 4.5, '#fff', CN, 2.2) + T(X(sim.t90) + (sim.t90 > 1.9 ? -6 : 10), Yn(0.9 * cur.w * RPM) + 22, `90 % after ${fmt(sim.t90, 2)} s`, {c: CN, a: sim.t90 > 1.9 ? 'end' : 'start'});
+      g += L(X(e[0]), A[0], X(e[0]), B[1], '#222', 1.2) + O_(X(e[0]), Yi(e[1]), 5, CI) + O_(X(e[0]), Yn(e[2] * RPM), 5, CN);
+    }
+    $('svgG').innerHTML = g;
+  }
+
+  // ---------- numbers and words ----------
+  function words(st, gen) {
+    if (st.run) {
+      if (S.lim && st.I > ILIM - 1.5 && st.t < 2.4) return `<b>Current limit.</b> The drive raises V<sub>a</sub> together with E<sub>a</sub>, so the current stays at ${ILIM} A. The start takes longer.`;
+      if (st.E < 0.35 * S.V) return `<b>Standstill:</b> E<sub>a</sub> is still small, so only R<sub>a</sub> limits the current: V<sub>a</sub>/R<sub>a</sub> = ${fmt(S.V / S.R, 3)} A.`;
+      if (st.I > 1.15 * steady().I) return `<b>Speeding up:</b> E<sub>a</sub> grows with the speed and pushes the current down.`;
+      return `<b>Running.</b> E<sub>a</sub> is close to V<sub>a</sub>. The current is what the load torque needs.`;
+    }
+    if (st.stall) return `<b style="color:var(--on)">Stalled.</b> The load needs more than the stall torque ${fmt(st.Tst, 3)} N·m. E<sub>a</sub> = 0: the motor draws V<sub>a</sub>/R<sub>a</sub> and all power is heat.`;
+    if (gen) return `<b>Generator:</b> E<sub>a</sub> &gt; V<sub>a</sub>, so the current leaves the + brush. The torque T acts against ω; the driven shaft must push.`;
+    if (Math.abs(st.I) < 1e-3) return `<b>No load:</b> E<sub>a</sub> = V<sub>a</sub>, no current and no torque.`;
+    if (S.load === 'd') return `<b>Motor:</b> at this speed E<sub>a</sub> &lt; V<sub>a</sub>, so the current enters the + brush and T acts with the rotation. Raise the speed above no load to generate.`;
+    return `<b>Motor:</b> V<sub>a</sub> &gt; E<sub>a</sub>, so the current enters the + brush. The load sets the torque, and with T = KΦI<sub>a</sub> also the current.`;
+  }
+  let lastWords = '';
+  function show() {
+    const st = live(), gen = st.I < -1e-6;
+    drawCircuit(st); drawPower(st);
+    const eta = st.stall ? 0 : gen ? (st.Pm < 0 ? Math.max(0, st.Pin / st.Pm) : 0) : (st.Pin > 0 ? Math.max(0, st.Pm / st.Pin) : 0);
+    $('key').innerHTML = `<div><small>Speed</small><b style="color:${CN}">${fmt(st.w * RPM, 4)} rpm</b><small>= E<sub>a</sub>/KΦ</small></div>
+      <div><small>Current I<sub>a</sub></small><b style="color:${CI}">${fmt(st.I, 3)} A</b><small>= (V<sub>a</sub> − E<sub>a</sub>)/R<sub>a</sub></small></div>
+      <div><small>Efficiency</small><b style="color:${CP}">${fmt(eta * 100, 3)} %</b><small>${gen ? `${fmt(-st.Pin, 3)} of ${fmt(-st.Pm, 3)} W` : `${fmt(st.Pm, 3)} of ${fmt(st.Pin, 3)} W`}</small></div>`;
+    const t = words(st, gen); if (t !== lastWords) $('explain').innerHTML = lastWords = t;
+  }
   function update() {
     const st = steady(), gen = st.I < -1e-6;
-    drawCircuit(st); drawPower(st);
     if (S.tab === 'S') drawTS(st); else drawSim();
+    show();
     const eta = gen ? (st.Pm < 0 ? st.Pin / st.Pm : 0) : (st.Pin > 0 ? Math.max(0, st.Pm / st.Pin) : 0);
     let html =
       `<div><span class="k">KΦ:</span> ${fmt(k(), 3)} V·s/rad</div>` +
@@ -396,15 +342,17 @@
   function syncLabels() {
     $('vV').textContent = fmt(S.V, 3) + ' V'; $('vF').textContent = S.F + ' %';
     $('vR').textContent = fmt(S.R, 2) + ' Ω'; $('vN').textContent = S.n + ' rpm';
-    $('lL').innerHTML = (S.load === 'f' ? 'T<sub>load</sub> @4000 rpm = ' : 'T<sub>load</sub> = ') + `<span>${fmt(S.TL, 2)} N·m</span>`;
+    $('lL').innerHTML = `T<sub>load</sub> = <span>${S.TL.toFixed(2)} N·m</span>`; $('lL').title = S.load === 'f' ? 'load torque at 4000 rpm' : '';
     $('sL').style.display = S.load === 'd' ? 'none' : ''; $('sN').style.display = S.load === 'd' ? '' : 'none';
     document.querySelectorAll('#loadBtns button').forEach(b => b.classList.toggle('on', b.dataset.l === S.load));
     $('tabS').classList.toggle('on', S.tab === 'S'); $('tabT').classList.toggle('on', S.tab === 'T');
-    $('bLim').textContent = `Current limit (${ILIM} A): ${S.lim ? 'on' : 'off'}`; $('bLim').classList.toggle('on', S.lim);
-    $('bStart').disabled = $('bLim').disabled = $('tabT').disabled = S.load === 'd';
+    $('bLim').textContent = `Limit ${ILIM} A: ${S.lim ? 'on' : 'off'}`; $('bLim').classList.toggle('on', S.lim);
+    $('tabT').disabled = S.load === 'd';
+    $('bStart').style.display = $('bLim').style.display = S.tab === 'T' ? '' : 'none';
   }
   function syncInputs() { $('iV').value = S.V; $('iF').value = S.F; $('iR').value = S.R; $('iL').value = S.TL; $('iN').value = S.n; syncLabels(); }
-  const changed = () => { S.sim = null; update(); };
+  // after a change on the start tab the whole new run is shown at once
+  const changed = () => { cancelAnimationFrame(anim); S.sim = null; if (S.tab === 'T') { S.sim = simulate(); S.simT = S.sim.tEnd; } update(); };
   $('iV').addEventListener('input', e => { S.V = +e.target.value; changed(); });
   $('iF').addEventListener('input', e => { S.F = +e.target.value; changed(); });
   $('iR').addEventListener('input', e => { S.R = +e.target.value; changed(); });
@@ -413,22 +361,33 @@
   document.querySelectorAll('#loadBtns button').forEach(b => b.addEventListener('click', () => {
     S.load = b.dataset.l; if (S.load === 'd') S.tab = 'S'; changed(); }));
   $('tabS').addEventListener('click', () => { S.tab = 'S'; update(); });
-  $('tabT').addEventListener('click', () => { S.tab = 'T'; update(); });
-  $('bLim').addEventListener('click', () => { S.lim = !S.lim; S.sim = null; update(); });
+  $('tabT').addEventListener('click', start);
+  $('bLim').addEventListener('click', () => { S.lim = !S.lim; start(); });
 
-  // start-up animation: 2.5 s of simulated time shown over ~4 s
+  // start-up animation: 2.5 s of simulated time shown over 5 s
   let anim = null;
   function start() {
     if (S.load === 'd') return;
     S.tab = 'T'; S.sim = simulate(); S.simT = 0;
     const t0 = performance.now(); cancelAnimationFrame(anim);
-    const step = now => { S.simT = Math.min(S.sim ? S.sim.tEnd : 0, (now - t0) / 1600); update();
-      if (S.sim && S.simT < S.sim.tEnd) anim = requestAnimationFrame(step); };
-    anim = requestAnimationFrame(step);
+    const step = now => { if (S.tab !== 'T' || !S.sim) return; S.simT = Math.max(0, Math.min(S.sim.tEnd, (now - t0) / 2000)); update();
+      if (S.simT < S.sim.tEnd) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step); update();
   }
   $('bStart').addEventListener('click', start);
   function preset(p) { Object.assign(S, {V: 48, F: 100, R: 0.5, load: 'c', TL: 1, n: 4400, lim: false, sim: null}, p); syncInputs(); update(); }
   $('bPre').addEventListener('click', () => preset({}));
+
+  // the rotor turns 60 × slower than the real one, the dots follow the current
+  let last = null;
+  function frame(now) {
+    if (last !== null) {
+      const dt = Math.min(.05, (now - last) / 1000), st = live();
+      ang = (ang + st.w * dt / 60) % (2 * Math.PI); ph += Math.min(170, 12 + 6 * Math.abs(st.I)) * dt;
+      drawCircuit(st);
+    }
+    last = now; requestAnimationFrame(frame);
+  }
 
   // ---------- quiz ----------
   const QUIZ = [
@@ -439,7 +398,7 @@
      'I<sub>a</sub> = 1/0.115 = 8.73 A, E<sub>a</sub> = 48 − 8.73 × 0.5 = 43.6 V, speed = 381 rad/s = 3640 rpm. P<sub>in</sub> = 419 W, I²R = 38 W, P<sub>out</sub> = 381 W: η = 91 %.',
      {TL: 1}],
     ['Start the loaded motor from rest (Start tab). How large is the first current peak?',
-     'About 94 A, close to V/R = 96 A: at standstill E<sub>a</sub> = 0, so only R<sub>a</sub> limits the current. That is over 10× the running current, and it stays high until the rotor speeds up (about 1 s). Turn on the 20 A current limit to see how a drive avoids it, at the cost of a slower start.',
+     'About 93 A, close to V/R = 96 A: at standstill E<sub>a</sub> = 0, so only R<sub>a</sub> limits the current. That is over 10× the running current, and it stays high until the rotor speeds up (about 1 s). Turn on the 20 A current limit to see how a drive avoids it, at the cost of a slower start.',
      {TL: 1, go: true}],
     ['Reduce V<sub>a</sub> to 24 V with the same 1 N·m load. What happens to the current and the speed?',
      'The current stays 8.73 A (the torque fixes it). E<sub>a</sub> = 24 − 4.36 = 19.6 V, so the speed falls to 1640 rpm. The line shifts left to lower speeds, keeping its slope: armature voltage control.',
@@ -469,6 +428,8 @@
   if (q.has('lim')) S.lim = true;
   syncInputs(); showQ(); update();
   if (q.get('tab') === 'T') start();
+  new ResizeObserver(() => update()).observe($('svgG').parentNode);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>

@@ -55,12 +55,15 @@
 
 <section class="slide" data-title="Inductor Design">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Inductor Design</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Magnetic Design: Calculating B, H, magnetic energy </li>
         <li class="t1" data-step="2"> Electrical Design: Choosing number of turns, copper size, wire type, current density </li>
         <li class="t1" data-step="3"> Parameter Estimation: Inductance, Leakage, Resistance </li>
         <li class="t1" data-step="4"> Thermal: Losses, Efficiency </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_design_loop.svg" alt="The four steps of an inductor design and the way back" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -71,6 +74,7 @@
     <li><strong>Click 3, parameters:</strong> calculate inductance, leakage and resistance of what you have designed.</li>
     <li><strong>Click 4, thermal:</strong> add copper loss and core loss and check the temperature. If it is too hot, take a larger core and start again.</li>
     </ul>
+    <p>The figure gives the key formula of each step: the smallest number of turns, the copper area of one turn, the values that follow, and the losses that decide. The red arrow is the normal case. Most designs need two or three rounds.</p>
   </aside>
 </section>
 
@@ -78,7 +82,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Typical Core</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/typical_core.svg" alt="Typical Core" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/typical_core.svg" alt="Typical Core" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -89,12 +93,15 @@
 
 <section class="slide" data-title="Core Types">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Types</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2; grid-template-columns:3fr 9fr">
     <div class="txt">
       <ul><li class="t1"> U, I Core </li>
         <li class="t1"> E Core </li>
         <li class="t1"> Toroid Core </li>
         <li class="t1"> Pot Core </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_core_types.svg" alt="U, E, toroid and pot core with their flux paths" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -105,18 +112,22 @@
     <li><strong>Toroid:</strong> no gap in the path, the winding covers the whole core, so little stray field. It is harder to wind.</li>
     <li><strong>Pot:</strong> the core surrounds the winding and shields it. Heat and thick leads get out with difficulty.</li>
     </ul>
+    <p>The dashed lines are the flux paths. In the E core each outer leg carries half of the flux of the centre leg. The toroid is the only one without a joint between two halves. The pot core is drawn as one half: its outer wall closes around the winding and the slot lets the leads out.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Core Materials">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Materials</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2; grid-template-columns:4fr 8fr">
     <div class="txt">
       <ul><li class="t1"> Ferrites </li>
         <li class="t1"> Laminated Electrical Sheets </li>
         <li class="t1"> Kool Mu Powder </li>
         <li class="t1"> Metglass </li>
         <li class="t1"> Powdered Iron </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_core_materials.svg" alt="Saturation flux density and usual frequency range of the core materials" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -127,6 +138,26 @@
     <li><strong>Kool Mu and powdered iron:</strong> metal grains in an insulating binder. The gap is distributed between the grains, which suits dc inductors, and they saturate softly.</li>
     <li><strong>Metglas:</strong> a thin amorphous metal ribbon, about 1.5 T with low loss at medium frequency.</li>
     </ul>
+    <p>The chart shows the trade. High saturation and high frequency do not come together: metals conduct, so they saturate late but suffer from eddy currents. The boxes give typical ranges, not limits. Use the curves in the data sheet of the material for a design.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Core Materials: Saturation">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Materials: Saturation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2">Above saturation the inductance disappears and only the voltage limits the current: <span class="tex">\dfrac{di}{dt} = \dfrac{v_L}{L(i)}</span></p>
+      <p class="t2" data-step="1">100 µH inductors for 5 A: the <b>ferrite</b> drops suddenly, the <b>powder core</b> softly</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_saturation.svg" alt="Inductance against current and the current at overload for a ferrite and a powder core" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two inductors with 100 µH at small current, both rated for 5 A dc.</p>
+    <p><strong>Ferrite with gap</strong> (E32 core, 24 turns, gap 0.56 mm): the gap keeps the inductance constant up to about 7 A. Then the core reaches 0.39 T, its limit at 100 °C, and the inductance collapses. <strong>Powder core</strong> (60 µ, chosen so that 80 % is left at 5 A): the inductance falls from the beginning, but slowly. At 10 A one half is still there.</p>
+    <p><strong>Right:</strong> the converter applies the same voltage to both, enough for 1.5 A of ripple in 100 µH. At an average of 7.3 A the peak of the ferrite inductor passes the knee, and the current shoots up to almost 15 A for a moment. The powder core only shows a larger ripple of 2.3 A. The transistor must survive this peak, so rate a ferrite inductor for the peak current at the current limit, not for the average.</p>
+    <p>Assumptions: the ferrite is modelled with a relative permeability of 2000 and a smooth limiter at 0.39 T, the powder core with the typical law of its data sheet. The average current is held constant, and hysteresis is neglected.</p>
   </aside>
 </section>
 
@@ -138,7 +169,7 @@
       <p class="t2"><a href="https://www.youtube.com/watch?v=2ttzm1itctA" target="_blank" rel="noopener">Coil Winding</a>, <a href="https://www.youtube.com/watch?v=82PpCzM2CUg" target="_blank" rel="noopener">toroidal winding</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/core_bobbin.jpg" alt="Core Bobbin" style="--w:950px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/core_bobbin.jpg" alt="Core Bobbin" style="--w:950px"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -154,7 +185,7 @@
       <p class="t2"><a href="https://www.direnc.net/feritler" target="_blank" rel="noopener">Nüve Çeşitleri</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/e_core.jpg" alt="E-Core" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/e_core.jpg" alt="E-Core" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -167,7 +198,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Pot Core</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/pot_core.jpg" alt="Pot Core" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/pot_core.jpg" alt="Pot Core" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -194,9 +225,33 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Inductor Fundamentals: Where Is the Energy?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Inductor Fundamentals: Where Is the Energy?</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <h3 class="t2">Same flux in core and gap, same B</h3>
+      <p class="t2" data-step="1"><span class="tex">NI = \dfrac{B}{\mu_0}\left(\dfrac{l_c}{\mu_r} + g\right) \;\Rightarrow\; L = \dfrac{\mu_0 N^2 A_c}{g + l_c/\mu_r}</span></p>
+      <p class="t2" data-step="2">Energy per volume: <span class="tex">\dfrac{B^2}{2\mu_0\mu_r}</span> in the core, <span class="tex">\dfrac{B^2}{2\mu_0}</span> in the gap</p>
+      <div class="callout" data-step="3"><span class="tex">\dfrac{W_{gap}}{W_{core}} = \dfrac{\mu_r\, g}{l_c}</span></div>
+      <p class="t2" data-step="4">E32 core, 100 µH, 24 turns: <span class="tex">l_c = 74</span> mm, <span class="tex">\mu_r = 2000</span>, <span class="tex">g = 0.56</span> mm</p>
+      <p class="t2" data-step="4">Ratio 15: <b>94 % of the energy is in the gap</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_gap_energy.svg" alt="Gapped core with winding, and the share of the energy in gap and core" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The flux has only one path, so <span class="tex">B</span> is the same in the core and in the gap when we neglect the fringing field. <span class="tex">H</span> is not: in the gap it is <span class="tex">\mu_r</span> times larger.</p>
+    <p><strong>Click 1:</strong> Ampere's law along the dashed line gives <span class="tex">NI = H_c l_c + H_g g</span>. With <span class="tex">L = N B A_c / I</span> the inductance follows. For <span class="tex">\mu_r \to \infty</span> it is the formula with the gap alone.</p>
+    <p><strong>Clicks 2 and 3:</strong> multiply the energy densities by the volumes <span class="tex">A_c l_c</span> and <span class="tex">A_c g</span> and divide. <span class="tex">A_c</span> and <span class="tex">B</span> cancel.</p>
+    <p><strong>Click 4:</strong> the ratio is <span class="tex">2000 \cdot 0.56/74 = 15</span>. The core only guides the flux, the energy is in half a millimetre of air. At the peak of 5.75 A it is 1.65 mJ in total.</p>
+    <p>The gap also stabilises the inductance. If <span class="tex">\mu_r</span> rises from 2000 to 3000 with temperature, <span class="tex">g + l_c/\mu_r</span> changes from 0.601 to 0.588 mm and <span class="tex">L</span> grows by only 2 %. Without a gap it would grow by 50 %. Near the gap the field bulges out. This fringing makes the real inductance somewhat larger and heats copper that lies close to the gap.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Winding Design">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Winding Design</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2; grid-template-columns:5fr 7fr">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Winding area, copper area </li>
         <li class="t1" data-step="2"> Fill Factor (<span class="tex">k_{cu}</span>) </li>
@@ -204,11 +259,40 @@
         <li class="t2" data-step="3"> <span class="tex">k_{cu} = 0.6</span> for round wire </li>
         <li class="t2" data-step="3"> <span class="tex">k_{cu} = 0.7-0.8</span>  for rectangular wire </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_fill_factor.svg" alt="Window with Litz wire, round wire and rectangular wire" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p><strong>Click 1:</strong> the window area of the core is fixed, but only a part of it is copper. The rest is insulation, air between round wires, the bobbin and the tape.</p>
     <p><strong>Clicks 2 and 3:</strong> the fill factor is <span class="tex">k_{cu} = N A_{wire}/A_{window}</span>. Litz wire has the lowest value, because each thin strand has its own insulation. Rectangular wire or foil fills best.</p>
     <p>Example: a window of 150 mm² with round wire holds <span class="tex">0.6 \cdot 150 = 90</span> mm² of copper. For 30 turns each conductor gets 3 mm², which carries 12 A at 4 A/mm². With Litz wire it is only 1.5 mm² and 6 A. Do not forget that a transformer shares the window between both windings.</p>
+    <p>The figure shows the same window three times. The blue frame is the bobbin. Between round wires the corners stay empty, and Litz wire loses space twice: between the bundles and between the strands inside each bundle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Winding Design: Area Product">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Winding Design: Area Product</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <h3 class="t2">How large must the core be?</h3>
+      <p class="t2" data-step="1">Flux: <span class="tex">L\,\hat{I} = N B_{max} A_c</span></p>
+      <p class="t2" data-step="2">Copper: <span class="tex">N I_{rms} = J\,k_{cu} A_w</span></p>
+      <p class="t2" data-step="3">Multiply both, <span class="tex">N</span> cancels:</p>
+      <div class="callout" data-step="3"><span class="tex">A_c A_w = \dfrac{L\,\hat{I}\,I_{rms}}{B_{max}\,J\,k_{cu}}</span></div>
+      <p class="t2" data-step="4">100 µH, 5.75 A peak, 5.02 A rms, 0.3 T, 4 A/mm², <span class="tex">k_{cu} = 0.5</span>: <b>0.48 cm⁴</b></p>
+      <p class="t2" data-step="4">E25 has 0.46 cm⁴, too small. Take E32 with 1.26 cm⁴</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_area_product.svg" alt="E core half with the core area and the window area" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The core has two areas, and each one limits something. The centre leg <span class="tex">A_c</span> carries flux and is limited by saturation. The window <span class="tex">A_w</span> carries ampere-turns and is limited by heat.</p>
+    <p><strong>Clicks 1 and 2:</strong> write both limits as equations. More turns help the first one and hurt the second.</p>
+    <p><strong>Click 3:</strong> the product does not contain <span class="tex">N</span>. You can therefore choose the core before you know the number of turns. The numerator is close to twice the stored energy, so the core size follows the energy.</p>
+    <p><strong>Click 4:</strong> <span class="tex">100\,\mu\text{H}\cdot 5.75\cdot 5.02/(0.3\cdot 4\cdot10^6\cdot 0.5) = 4.8\cdot10^{-9}\ \text{m}^4 = 0.48\ \text{cm}^4</span>. The next live slide uses the same example and the same core. In the drawing the window appears on both sides of the leg, but it is one winding: count <span class="tex">A_w</span> once.</p>
+    <p>For a transformer both windings share the window, and Faraday's law replaces the first line. The result has the same form. The formula only gives a first choice. It knows nothing about core loss, so at high frequency use a lower <span class="tex">B_{max}</span>.</p>
   </aside>
 </section>
 
@@ -219,7 +303,7 @@
       <p class="t2">Typical core loss for a power ferrite</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/core_loss.svg" alt="Core Loss" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/core_loss.svg" alt="Core Loss" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -231,17 +315,44 @@
 
 <section class="slide" data-title="Core Loss">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Loss</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <p class="t2">Steinmetz's Equation</p>
       <div class="callout" data-step="1"><span class="tex">P_{fe} = K_{fe} f^{\alpha} (\Delta B)^{\beta} A_c l_c</span></div>
       <p class="t2" data-step="1">Usually the constants are given in the datasheet</p>
       <p class="t2" data-step="1">Alternatively core loss graphs can be available</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_loss_loops.svg" alt="Two B-H loops with single and double flux swing" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Steinmetz's equation is a fit to the curves of the previous slide, not a law of physics. <span class="tex">A_c l_c</span> is the core volume. Typical ferrites have <span class="tex">\alpha</span> between 1 and 2 and <span class="tex">\beta</span> between 2 and 3. From the lines of the previous slide, <span class="tex">\beta \approx 3</span> at 100 kHz and <span class="tex">2.4</span> at 500 kHz.</p>
     <p>Three warnings: the constants hold only for a limited frequency range, only for sinusoidal flux, and only at one temperature. Check also if the data sheet uses the peak value <span class="tex">\hat B</span> or the peak-to-peak value <span class="tex">\Delta B</span>: with <span class="tex">\beta = 3</span> the mistake is a factor of 8.</p>
+    <p>The figure shows where the exponents come from. In every cycle the core loses the energy inside its loop, so the loss is proportional to <span class="tex">f</span>, a little more because of eddy currents. The red swing is twice the blue one. Its loop is wider and also taller, and its area is 4.7 times larger, which means <span class="tex">\beta = 2.2</span> for this loop. The loops are calculated with the Rayleigh model for small fields. A dc bias shifts the loop but hardly appears in the formula.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Core Loss against Copper Loss">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Loss against Copper Loss</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <h3 class="t2">Same core, same L: choose N</h3>
+      <p class="t2" data-step="1"><span class="tex">P_{cu} = a\,N^2 \qquad \Delta B \propto \dfrac{1}{N} \;\Rightarrow\; P_{fe} = b\,N^{-\beta}</span></p>
+      <p class="t2" data-step="2"><span class="tex">\dfrac{d}{dN}\left(P_{cu} + P_{fe}\right) = 0 \;\Rightarrow\; 2aN = \beta\, b\, N^{-\beta-1}</span></p>
+      <div class="callout" data-step="3"><span class="tex">P_{cu} = \dfrac{\beta}{2}\,P_{fe}</span></div>
+      <p class="t2" data-step="4">E32, 100 µH, 4 A with 8 A ripple, 100 kHz, <span class="tex">\beta = 2.5</span></p>
+      <p class="t2" data-step="4"><span class="tex">N = 43</span>: 0.70 W + 0.54 W = <b>1.24 W</b>. With 33 turns 1.46 W</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_loss_optimum.svg" alt="Copper loss, core loss and their sum against the number of turns" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> more turns need thinner wire in the same window: the length grows with <span class="tex">N</span> and the area falls with <span class="tex">1/N</span>, so the resistance and the copper loss grow with <span class="tex">N^2</span>. The flux swing <span class="tex">\Delta B = L\,\Delta I/(N A_c)</span> falls with <span class="tex">1/N</span>, and Steinmetz's equation gives the core loss.</p>
+    <p><strong>Clicks 2 and 3:</strong> set the derivative to zero and multiply by <span class="tex">N</span>: <span class="tex">2P_{cu} = \beta P_{fe}</span>. With <span class="tex">\beta</span> between 2 and 3 both losses are nearly equal at the optimum. This is the rule of thumb of every transformer design.</p>
+    <p><strong>Click 4:</strong> the numbers belong to the preset &quot;high ripple&quot; of the next slide. The minimum is flat. Between 38 and 48 turns the loss changes by only 3 %, so round to a number of turns that fits the winding layers.</p>
+    <p>Two limits: the optimum must lie above the number of turns that saturation demands, here 33. And the copper loss is calculated with the dc resistance. At 100 kHz the ac resistance is higher, which moves the real optimum to fewer turns.</p>
   </aside>
 </section>
 
@@ -265,16 +376,23 @@
 
 <section class="slide" data-title="Skin Effect">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Skin Effect</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2; grid-template-columns:4fr 8fr">
     <div class="txt">
       <p class="t2">For 100 C copper resistivity:</p>
       <p class="t1" data-step="1"><span class="tex">\delta = \dfrac{7.5}{\sqrt{f}}</span> cm</p>
+      <p class="t2" data-step="2">from <span class="tex">\delta = \sqrt{\dfrac{\rho}{\pi \mu_0 f}}</span></p>
+      <p class="t2" data-step="2">100 kHz: <b>0.24 mm</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_skin_sections.svg" alt="Current density in a 1 mm copper wire at 10 kHz, 100 kHz and 1 MHz" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>An alternating current produces an alternating field inside its own wire. This field induces eddy currents that oppose the current in the middle and support it at the surface. The current density falls as <span class="tex">e^{-x/\delta}</span> below the surface, with</p>
     <p><span class="tex d">\delta = \sqrt{\frac{\rho}{\pi\mu_0 f}} = \frac{7.5}{\sqrt f}\ \text{cm at 100 °C}, \quad f \text{ in Hz}</span></p>
     <p>At 50 Hz this gives 10.6 mm, at 100 kHz only 0.24 mm. A wire much thicker than <span class="tex">2\delta</span> carries almost no current in its middle, so extra copper is wasted.</p>
+    <p><strong>Click 2:</strong> the constant 7.5 contains the resistivity of copper at 100 °C: <span class="tex">\sqrt{2.3\cdot10^{-8}/(\pi\cdot4\pi\cdot10^{-7})} = 0.076</span> m, or 7.6 cm.</p>
+    <p>The figure shows the exact current density in a wire of 1 mm for the same total current. At 10 kHz it is uniform. At 100 kHz the surface carries 1.6 times the average and the resistance is 1.3 times the dc value. At 1 MHz the middle is empty and the resistance is 3.5 times higher.</p>
   </aside>
 </section>
 
@@ -282,12 +400,36 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Skin Depth</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/skin_depth.svg" alt="Skin Depth" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/skin_depth.svg" alt="Skin Depth" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The skin depth falls with the square root of the frequency: two decades in frequency give one decade in depth. Hot copper has a higher resistivity, so its skin depth is a little <strong>larger</strong>.</p>
     <p>The right scale compares the depth with wire diameters. At 100 kHz, <span class="tex">\delta = 0.24</span> mm is about the diameter of AWG 30 (0.255 mm). As a rule choose a strand diameter below <span class="tex">2\delta</span>, here AWG 24 or 25. If you need more copper area, use several insulated strands in parallel, twisted so that every strand takes every position: Litz wire.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Skin Effect: Choosing the Wire">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Skin Effect: Choosing the Wire</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">For <span class="tex">d \gg \delta</span> only a shell of thickness <span class="tex">\delta</span> conducts:</p>
+      <div class="callout" data-step="1"><span class="tex">R_{ac} \approx \dfrac{\rho\, l}{\pi d\, \delta} \;\propto\; \dfrac{\sqrt{f}}{d}</span></div>
+      <p class="t2" data-step="2">Twice the diameter: four times the copper, but only <b>half</b> the resistance</p>
+      <p class="t2" data-step="3">2 mm wire at 100 kHz: 7.3 → 17.2 mΩ/m</p>
+      <p class="t2" data-step="4">Same copper in 64 insulated strands of 0.25 mm (<span class="tex">d \approx \delta</span>): 7.3 mΩ/m</p>
+      <p class="t2" data-step="5">Many strands lie side by side, so the next enemy is the <b>proximity effect</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_wire_choice.svg" alt="Resistance per metre of round copper wire against its diameter at several frequencies" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the shell has the circumference <span class="tex">\pi d</span> and the thickness <span class="tex">\delta</span>. Compare with dc, where <span class="tex">R = 4\rho l/(\pi d^2)</span>.</p>
+    <p><strong>Clicks 2 and 3:</strong> in the plot all curves follow the dashed dc line up to about <span class="tex">d = 2\delta</span>. Then the slope halves. At 2 mm and 100 kHz the resistance is 2.3 times the dc value. The shell formula gives 15.2 mΩ/m instead of the exact 17.2, because the shell is not very thin compared with the radius.</p>
+    <p><strong>Click 4:</strong> 64 strands of 0.25 mm have the same 3.14 mm² of copper. For a strand alone the skin effect is only 0.1 %. The strands must be insulated and twisted, otherwise they behave like one thick wire.</p>
+    <p><strong>Click 5:</strong> the plot is valid for a single wire without neighbours. In a winding the field of the other turns and strands adds loss. The next slides treat this, and there the rule becomes stricter: the more layers, the thinner the strand.</p>
+    <p>All values are for copper at 100 °C, solved with Bessel functions.</p>
   </aside>
 </section>
 
@@ -299,7 +441,7 @@
       <p class="t2" data-step="1">Coil-1 carries a high frequency current, Coil-2 open circuited.</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/proximity1.svg" alt="Proximity Effect" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/proximity1.svg" alt="Proximity Effect" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -313,7 +455,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Increased copper loss</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/proximity2.svg" alt="Increased copper loss" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/proximity2.svg" alt="Increased copper loss" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -332,7 +474,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Leakage Flux</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/leakage_flux.svg" alt="Leakage Flux" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/leakage_flux.svg" alt="Leakage Flux" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -348,7 +490,7 @@
       <p class="t1">MMF Distribution</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/mmf_distribution.svg" alt="Leakage Flux" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/mmf_distribution.svg" alt="Leakage Flux" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -359,6 +501,30 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Leakage Flux: How Large Is It?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Leakage Flux: How Large Is It?</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">Field in the window: <span class="tex">H = \dfrac{N_1 i}{l_w}</span> between the windings, a ramp inside them</p>
+      <p class="t2" data-step="1"><span class="tex">\tfrac12 L_{leak}\, i^2 = \int \tfrac12 \mu_0 H^2\, dV</span></p>
+      <p class="t2" data-step="2">The average of <span class="tex">(x/h)^2</span> is <span class="tex">\tfrac13</span></p>
+      <div class="callout" data-step="3"><span class="tex">L_{leak} = \mu_0 N_1^2\, \dfrac{MLT}{l_w}\left(g_i + \dfrac{h_1 + h_2}{3}\right)</span></div>
+      <p class="t2" data-step="4"><span class="tex">N_1 = 30</span>, <span class="tex">MLT = 59</span> mm, <span class="tex">l_w = 20</span> mm, <span class="tex">h_1 = h_2 = 2.4</span> mm, <span class="tex">g_i = 0.3</span> mm: <b>6.3 µH</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_leakage_calc.svg" alt="Primary and secondary in the window, with the field and its square" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the MMF diagram of the previous slide, divided by the height <span class="tex">l_w</span> of the window. The core needs almost no <span class="tex">H</span>, so all ampere-turns act along <span class="tex">l_w</span>.</p>
+    <p><strong>Click 1:</strong> the energy in the field equals the energy of the leakage inductance, with <span class="tex">i</span> on the primary side.</p>
+    <p><strong>Click 2:</strong> in the gap <span class="tex">g_i</span> (insulation) the field is constant. Inside the windings it rises and falls linearly, so its square is a parabola with one third of the area.</p>
+    <p><strong>Click 3:</strong> the volume element is <span class="tex">dV = MLT \cdot l_w\, dx</span>, with <span class="tex">MLT</span> the mean length of one turn. One factor <span class="tex">l_w</span> cancels.</p>
+    <p><strong>Click 4:</strong> the bracket is <span class="tex">0.3 + 1.6 = 1.9</span> mm, and the result is 6.3 µH. Three lessons: leakage grows with <span class="tex">N_1^2</span>, a long and low winding is better than a short and high one, and the thickness of the insulation counts three times as much as copper.</p>
+    <p>Assumptions: the field runs parallel to the layers, the windings fill the full height, and the frequency is low enough that the current is uniform in the copper. Gap position and <span class="tex">\mu_r</span> of the core do not appear. With the sandwich that comes soon, the same copper has <span class="tex">\tfrac14(2 g_i + 1.6\ \text{mm}) = 0.55</span> mm in place of 1.9 mm, and 1.8 µH remain.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Interleaving Windings">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Interleaving Windings</h2></div></div>
   <div class="body l-stack" style="--fs:1.1">
@@ -366,7 +532,7 @@
       <p class="t1" data-step="1">Can help to reduce proximity effect and leakage</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/interleaved_winding.svg" alt="Interleaving Windings" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/interleaved_winding.svg" alt="Interleaving Windings" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -382,7 +548,7 @@
       <p class="t1" data-step="1">Worst Case</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/interleaved.svg" alt="Interleaving Windings" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/interleaved.svg" alt="Interleaving Windings" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -398,7 +564,7 @@
       <p class="t1" data-step="1">Better Case</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/interleaved2.svg" alt="Interleaving Windings" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/interleaved2.svg" alt="Interleaving Windings" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -414,7 +580,7 @@
       <p class="t1" data-step="1">Best Case</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/interleaved3.svg" alt="Interleaving Windings" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/interleaved3.svg" alt="Interleaving Windings" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -461,7 +627,7 @@
       <p class="t1"><a href="https://www.hioki.com/euro-en/learning/usage/lcr-meters_7.html" target="_blank" rel="noopener">Equivalent Circuit Models</a></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/rlc_series_parallel.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/rlc_series_parallel.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -478,7 +644,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2><a href="https://www.hioki.com/en/products/listUse/?category=10" target="_blank" rel="noopener">Equivalent Circuit Models</a></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/rlc_series_parallel2.svg" alt="Equivalent Circuit Models" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/rlc_series_parallel2.svg" alt="Equivalent Circuit Models" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -492,6 +658,30 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Equivalent Circuit Models: A Real Coil">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Equivalent Circuit Models: A Real Coil</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">Each turn has a small capacitance to its neighbours</p>
+      <p class="t2" data-step="1"><span class="tex">f_0 = \dfrac{1}{2\pi\sqrt{LC}}</span> &nbsp; 100 µH, 20 pF: <b>3.6 MHz</b></p>
+      <p class="t2" data-step="2">Below it the meter shows</p>
+      <div class="callout" data-step="2"><span class="tex">L_{meas} \approx \dfrac{L}{1 - (f/f_0)^2}</span></div>
+      <p class="t2" data-step="3">1 MHz: 8.6 % too high. <span class="tex">f_0/10</span>: only 1 %</p>
+      <figure class="fig" style="align-self:center; width:78%"><img loading="lazy" src="../img/B14_real_coil_circuit.svg" alt="Coil with series resistance, core loss resistance and winding capacitance" style="--w:100%"></figure>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_real_coil.svg" alt="Impedance and measured inductance of a real coil against frequency" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The models of the previous slides contain only <span class="tex">L</span> and resistances. Above some frequency the winding capacitance <span class="tex">C</span> (purple) takes over.</p>
+    <p><strong>Click 1:</strong> <span class="tex">L</span> and <span class="tex">C</span> are in parallel, so the impedance has a peak at the self-resonance. Above it the coil behaves as a capacitor and does not filter anything.</p>
+    <p><strong>Click 2:</strong> the reactance of <span class="tex">L</span> parallel to <span class="tex">C</span> is <span class="tex">\omega L/(1-\omega^2LC)</span>. The meter divides it by <span class="tex">\omega</span> and shows a value that is too large. Close to the resonance the reading goes to infinity, and above it becomes negative. A negative inductance on the display is a sure sign that you measure too high.</p>
+    <p><strong>Click 3:</strong> stay below one tenth of the resonance and the error is 1 %.</p>
+    <p>The curves are calculated with <span class="tex">L = 100</span> µH, <span class="tex">C = 20</span> pF, <span class="tex">R_s = 50</span> mΩ and <span class="tex">R_p = 30</span> kΩ. The interleaving that reduces leakage makes <span class="tex">C</span> larger, so the resonance moves down.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="How to use an RLC Meter?">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>How to use an RLC Meter?</h2></div></div>
   <div class="body l-split" style="--fs:1.2">
@@ -500,7 +690,7 @@
       <p class="t2"><a href="https://www.youtube.com/watch?v=WiboSO5cJW4" target="_blank" rel="noopener">Measure Primary Inductance with Osciloscope</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/primary_secondary_L.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/primary_secondary_L.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -517,7 +707,7 @@
       <p class="t1">Leakage Inductance Measurement</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/leakage_inductance.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/leakage_inductance.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -531,7 +721,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2><a href="https://www.youtube.com/watch?v=P0-iGnAW7FM" target="_blank" rel="noopener">Mutual Inductance Measurement</a>: <span class="tex">L_m = (L_a - L_o)/4</span></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A14_mutual_series.svg" alt="Two series connections of coupled coils at an LCR meter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A14_mutual_series.svg" alt="Two series connections of coupled coils at an LCR meter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -546,7 +736,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2><a href="https://www.youtube.com/watch?v=P0-iGnAW7FM" target="_blank" rel="noopener">Mutual Inductance Measurement</a>: <span class="tex">L_m = (L_a - L_o)/4</span></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/mutual_inductance.svg" alt="Mutual Inductance Measurement: L_m = (L_a - L_o)/4" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/mutual_inductance.svg" alt="Mutual Inductance Measurement: L_m = (L_a - L_o)/4" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -558,15 +748,20 @@
 
 <section class="slide" data-title="How to use an RLC Meter?">
   <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>How to use an RLC Meter?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2">
     <div class="txt">
       <p class="t1"><a href="https://www.youtube.com/watch?v=3giTLF-e_HA" target="_blank" rel="noopener">Turns Ratio Measurement</a></p>
+      <div class="callout"><span class="tex">\dfrac{v_2}{v_1} \approx \dfrac{N_2}{N_1}</span></div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B14_turns_ratio.svg" alt="Transformer with a source on one winding and the other winding open" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Apply a sinusoidal voltage to one winding, leave the other open and measure both voltages. Their ratio is the turns ratio, as long as the coupling is close to 1:</p>
     <p><span class="tex d">\frac{v_2}{v_1} = k\sqrt{\frac{L_2}{L_1}} \approx \frac{N_2}{N_1}</span></p>
     <p>Feed the winding with <strong>more</strong> turns: the output voltage is then small and safe, and the magnetising current is low. Choose the frequency so that the magnetising reactance is large compared with the resistance of the winding.</p>
+    <p>The secondary is open, so the source delivers only the small magnetising current <span class="tex">i_m</span>. Its drop on the winding resistance and on the leakage is small, and the ratio of the voltages is close to the ratio of the turns. The dots tell the polarity: with an oscilloscope on both sides <span class="tex">v_1</span> and <span class="tex">v_2</span> are in phase.</p>
   </aside>
 </section>
 

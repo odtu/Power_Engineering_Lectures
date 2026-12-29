@@ -6,118 +6,75 @@
 <title>Inductor Design Explorer</title>
 
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --cu:#ea580c; --fe:#2563eb; --tot:#111827; --ok:#047857; --flux:#1d4ed8; --sat:#dc2626; --en:#ca8a04;
-    --core:#64748b;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:980px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
-  header p{margin:0 0 4px;color:var(--muted)}
-  body.embed header, body.embed .quiz{display:none}
-  svg{width:100%;height:auto;display:block;user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .vis{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:flex-start}
-  .vis > div{flex:1 1 400px;min-width:0}
-  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:12px;color:var(--muted);margin:0 0 4px}
-  .legend i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:3px}
-  .controls{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:4px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:118px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
-  .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .buttons .lbl{font-size:12px;color:var(--muted);margin-right:-2px}
-  .sep{width:1px;height:22px;background:var(--grid);margin:0 4px}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  button:hover{background:#f3f4f6}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+  html,body{margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:6px 14px 10px}
+  header h1{margin:2px 0 0} header p{margin:0 0 4px;color:var(--muted)} .by{font-size:15px}
+  svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+  .slider{display:flex;align-items:center;gap:8px;flex:1 1 240px;min-width:0} .slider label{white-space:nowrap} .slider input{flex:1;min-width:0}
+  .buttons,.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .buttons .lbl{color:var(--muted)}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap} button:disabled{opacity:.4;cursor:default}
   input[type=range]{height:28px;touch-action:pan-y}
-  .explain{margin-top:6px;padding:6px 11px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;min-height:3.2em}
-  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3px 14px;
-    margin-top:6px;background:var(--panel);padding:7px 11px;border-radius:8px;border:1px solid var(--grid)}
-  .readout .k{color:var(--muted)}
-  .readout .hd{grid-column:1/-1;border-top:1px dashed var(--grid);padding-top:3px;margin-top:2px;font-weight:700;color:var(--flux);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .warn{color:var(--sat);font-weight:700}
-  .good{color:var(--ok);font-weight:700}
-  .quiz{margin-top:10px;background:var(--panel);border:1px solid var(--grid);border-radius:8px;padding:7px 11px}
-  .quiz h3{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  .quiz .q{font-weight:600}
-  .quiz .a{margin-top:6px;display:none;border-left:3px solid var(--ok);padding:2px 0 2px 10px}
-  .quiz .a .ans{color:var(--ok);font-weight:600}
-  .quiz .row{display:flex;gap:6px;margin-top:6px}
-  .nav{font-size:13px;margin:0 0 2px;color:var(--muted)}
-  .nav a{color:var(--fe);text-decoration:none;margin-right:10px}
-  .nav b{margin-right:10px;color:var(--fg)}
-  body.embed .wrap{padding:0 6px 4px}
-  body.embed #core, body.embed #loss{max-height:218px}
-  body.embed .legend{margin:0;font-size:11px}
-  body.embed .readout > div:nth-child(n+14){display:none}
-  body.embed .vis > div{flex:1 1 340px}
-  body.embed .controls{gap:3px 12px;margin-top:0}
-  body.embed .buttons{gap:4px}
-  body.embed button{font-size:12px;padding:2px 8px}
-  body.embed .slider input{height:22px}
-  body.embed .slider label{font-size:13px;min-width:108px}
-  body.embed .explain{font-size:12.5px;padding:3px 9px;margin-top:3px;min-height:0}
-  body.embed .readout{font-size:12px;margin-top:3px;padding:3px 9px;gap:0 10px;grid-template-columns:repeat(3,1fr)}
-  body.embed .readout .hd{display:none}
-  body.embed .xtra{display:none}
-  body.view-core #lossbox, body.view-core .legend{display:none}
-  body.view-loss #corebox{display:none}
-  @media (max-height:500px){header{display:none}}
-  @media (max-width:640px){
-    .wrap{padding:4px 8px 12px}
-    header h1{font-size:26px}
-    .controls{gap:10px;margin-top:8px}
-    .slider{flex:1 1 100%}
-    .slider label{min-width:124px;font-size:15px}
-    input[type=range]{height:36px}
-    input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
-    input[type=range]::-moz-range-thumb{width:26px;height:26px}
-    .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:15px;padding:6px 4px}
-    .buttons .lbl{width:100%}
-    .sep{display:none}
-    .readout{grid-template-columns:1fr;font-size:13px}
-  }
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:3px 18px;margin-top:8px} .readout .k{color:var(--muted)} .readout .full{grid-column:1/-1}
+  .warn{color:var(--on);font-weight:700} .good{color:var(--ok);font-weight:700}
+  .quiz{margin-top:10px;background:var(--panel);padding:9px 13px} .quiz h3{margin:0 0 3px;color:var(--muted)} .quiz .q{font-weight:700}
+  .quiz .a{margin-top:4px;color:var(--ok);display:none} .quiz .row{display:flex;gap:6px;margin-top:8px}
+  .curves{display:flex;flex-direction:column;gap:6px;min-width:0} .plot{flex:1 1 0;min-height:0;min-width:0} .plot svg{height:100%} .explain{padding:8px 12px}
+  /* page itself: picture and numbers left, curves right, settings, all values, questions below */
+  .wrap.pl{display:grid;gap:10px 22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "vis wf" "info wf" "ctl ctl" "out out" "quiz quiz"}
+  .pl>header{grid-area:head} .pl>.vis{grid-area:vis;min-width:0} .pl>.info{grid-area:info;display:flex;flex-direction:column;gap:10px;min-width:0} .pl>.curves{grid-area:wf} .pl>.controls{grid-area:ctl} .pl>.readout{grid-area:out} .pl>.quiz{grid-area:quiz}
+  body:not(.embed) .plot{min-height:380px}
+  body.embed header,body.embed .quiz,body.embed .wrap>.readout{display:none}
+  @media (max-width:760px){ body:not(.embed) .wrap.pl{display:flex;flex-direction:column} .slider{flex:1 1 100%} input[type=range]{height:36px} .buttons button{min-height:42px} body:not(.embed) .plot{flex:none;height:380px} }
+  .nav{font-size:16px;margin:0 0 2px;color:var(--muted)} .nav a{color:var(--vx);text-decoration:none;margin-right:10px} .nav b{margin-right:10px;color:var(--fg)}
+  .readout .hd{grid-column:1/-1;border-top:1px solid var(--grid);padding-top:4px;margin-top:3px;font-weight:700;color:var(--muted)}
+  .quiz .a .ans{font-weight:700}
+</style>
+<link rel="stylesheet" href="powerlab.css">
+<script src="powerlab.js"></script>
+<style>
+  html body.embed .wrap.pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body.embed .plot svg,body:not(.embed) .plot svg{height:100%}
+  body.embed .controls .buttons{flex-wrap:nowrap} body.embed .more .buttons{flex-wrap:wrap}
+  @media (max-height:535px){ body.embed #core{max-height:calc(100vh - 268px)} }
+  :root{--fe:#1f4e9c}
+  .explain{min-height:62px} #N{min-width:70px}
+  body.embed .more .slider label{min-width:128px} body.embed .more.open{gap:4px}
+  body.view-loss .vis{display:none} body.view-loss .wrap.pl{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"head" "wf" "info" "ctl" "out" "quiz"!important;grid-template-rows:auto}
+  body.embed.view-loss .wrap.pl{grid-template-areas:"wf" "info" "ctl"!important;grid-template-rows:minmax(0,1fr) auto auto!important}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
     <h1>Inductor Design Explorer</h1>
     <div class="nav"><b>Inductor design</b><a href="winding_loss_explorer.html">Winding losses &amp; interleaving →</a></div>
-    <p>Gapped ferrite E-core pair, gap in the centre leg. Material: N87-like ferrite at 100 °C (μ<sub>r</sub> = 2000, B<sub>sat</sub> ≈ 0.39 T, P<sub>v</sub> = 2.1·f<sup>1.4</sup>·B̂<sup>2.5</sup> W/m³). Copper at 100 °C. The wire is sized to fill the window (k<sub>cu</sub>·A<sub>w</sub>/N).</p>
+    <p>Gapped ferrite E-core pair, gap in the centre leg. Material: N87-like ferrite at 100 °C (μ<sub>r</sub> = 2000, B<sub>sat</sub> ≈ 0.39 T, P<sub>v</sub> = 2.1·f<sup>1.4</sup>·B̂<sup>2.5</sup> W/m³). Copper at 100 °C. The wire is sized to fill the window (k<sub>cu</sub>·A<sub>w</sub>/N). <span class="by">By Ozan Keysan, PowerLab layout</span></p>
   </header>
 
-  <div class="vis">
-    <div id="corebox"><svg id="core" viewBox="0 0 420 250" role="img" aria-label="E-core cross-section with turns, air gap, flux and flux density gauge"></svg></div>
-    <div id="lossbox"><svg id="loss" viewBox="0 0 440 250" role="img" aria-label="Copper, core and total loss versus number of turns"></svg></div>
+  <div class="vis" id="corebox"><svg id="core" viewBox="0 0 540 300" role="img" aria-label="E-core pair cut open, with turns, air gap, flux and a flux density gauge"></svg></div>
+  <div class="info">
+    <div class="key" id="key"></div>
+    <div class="explain" id="explain"></div>
   </div>
-  <div class="legend"><span><i style="background:var(--cu)"></i>copper loss</span><span><i style="background:var(--fe)"></i>core loss</span><span><i style="background:var(--tot)"></i>total</span><span><i style="background:#fecaca;height:8px"></i>N too small (saturates or no gap)</span></div>
+  <div class="curves" id="lossbox"><div class="plot"><svg id="loss" role="img" aria-label="Losses, or flux density and air gap, versus number of turns"></svg></div></div>
 
   <div class="controls">
-    <div class="buttons">
-      <span class="lbl">Preset:</span>
-      <button id="pA">Buck filter</button><button id="pB">High ripple (BCM)</button><button id="pC">AC (no DC)</button>
-      <span class="sep"></span>
-      <span class="lbl">Core:</span><span id="cores" class="buttons"></span>
+    <div class="buttons" id="pres"><button id="pA">Buck filter</button><button id="pB">High ripple</button><button id="pC">AC, no DC</button></div>
+    <div class="buttons" id="corebar"><span class="lbl">Core</span><span id="cores" class="buttons"></span></div>
+    <div class="slider"><label for="N">Turns N = <span id="Nv"></span></label><input id="N" type="range" min="1" max="150" step="1"></div>
+    <div class="buttons"><button id="bMin">N = N<sub>min</sub></button><button id="bOpt">Lowest loss</button></div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+      <div class="slider"><label for="L">L = <span id="Lv"></span></label><input id="L" type="range" min="1" max="3" step="any"></div>
+      <div class="slider"><label for="I">I<sub>dc</sub> = <span id="Iv"></span></label><input id="I" type="range" min="0" max="20" step="0.1"></div>
+      <div class="slider"><label for="dI">ΔI<sub>pp</sub> = <span id="dIv"></span></label><input id="dI" type="range" min="0.1" max="20" step="0.1"></div>
+      <div class="slider"><label for="F">f<sub>s</sub> = <span id="Fv"></span></label><input id="F" type="range" min="20" max="500" step="5"></div>
+      <div class="slider"><label for="Bm">B<sub>max</sub> = <span id="Bmv"></span></label><input id="Bm" type="range" min="0.15" max="0.38" step="0.01"></div>
+      <div class="slider"><label for="K">k<sub>cu</sub> = <span id="Kv"></span></label><input id="K" type="range" min="0.2" max="0.7" step="0.05"></div>
     </div>
-    <div class="slider"><label for="L">L = <span id="Lv"></span></label><input id="L" type="range" min="1" max="3" step="any"></div>
-    <div class="slider"><label for="I">I<sub>dc</sub> = <span id="Iv"></span></label><input id="I" type="range" min="0" max="20" step="0.1"></div>
-    <div class="slider"><label for="dI">ΔI<sub>pp</sub> = <span id="dIv"></span></label><input id="dI" type="range" min="0.1" max="20" step="0.1"></div>
-    <div class="slider"><label for="F">f<sub>s</sub> = <span id="Fv"></span></label><input id="F" type="range" min="20" max="500" step="5"></div>
-    <div class="slider"><label for="Bm">B<sub>max</sub> = <span id="Bmv"></span></label><input id="Bm" type="range" min="0.15" max="0.38" step="0.01"></div>
-    <div class="slider"><label for="K">k<sub>cu</sub> = <span id="Kv"></span></label><input id="K" type="range" min="0.2" max="0.7" step="0.05"></div>
-    <div class="slider"><label for="N">N = <span id="Nv"></span></label><input id="N" type="range" min="1" max="150" step="1"></div>
-    <div class="buttons"><button id="bMin">N = N<sub>min</sub></button><button id="bOpt">N = optimum</button></div>
   </div>
-
-  <div class="explain" id="explain"></div>
   <div class="readout" id="out"></div>
 
   <div class="quiz">
@@ -130,6 +87,37 @@
 
 <script>
 (() => {
+  // ---------- page and drawing helpers (SVG as text, one unit = one pixel in the slide) ----------
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), EMB = q.has('embed');
+  if (EMB) document.body.classList.add('embed');
+  $('more').onclick = () => $('more').classList.toggle('on', $('morebox').classList.toggle('open'));
+  const D2R = Math.PI / 180, r1 = v => Math.round(v * 10) / 10;
+  const sb = (a, b, c = '') => `${a}<tspan dy="4" font-size="80%">${b}</tspan><tspan dy="-4">${c || '&#8203;'}</tspan>`;
+  const T = (x, y, s, {a = 'start', fs = 16, c = 'var(--fg)', w = 400, halo = 0, x: more = ''} = {}) => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${c}"${halo ? ' class="halo"' : ''}${more}>${s}</text>`;
+  const L = (x1, y1, x2, y2, c, w = 1, d = '') => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="${d ? 'butt' : 'round'}"/>`;
+  const PL_ = (p, c, w = 2, d = '', o = '') => `<polyline points="${p.map(a => r1(a[0]) + ',' + r1(a[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="${d ? 'butt' : 'round'}"${d ? ` stroke-dasharray="${d}"` : ''} ${o}/>`;
+  const R_ = (x, y, w, h, f, o = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(0, w))}" height="${r1(Math.max(0, h))}" fill="${f}" ${o}/>`;
+  const O_ = (x, y, r, f, s = 'none', w = 0) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+  const pol = (cx, cy, r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];                 // angle counterclockwise from +x, rad
+  const head = (x, y, ang, c, s = 8) => `<polygon points="${[[s, 0], [-s, s * .72], [-s, -s * .72]].map(p => r1(x + p[0] * Math.cos(ang) + p[1] * Math.sin(ang)) + ',' + r1(y - p[0] * Math.sin(ang) + p[1] * Math.cos(ang))).join(' ')}" fill="${c}"/>`;
+  const arrow = (x1, y1, x2, y2, c, w = 3, s = 8) => { const a = Math.atan2(y1 - y2, x2 - x1), k = Math.hypot(x2 - x1, y2 - y1); if (k < 2 * s) return head(x2, y2, a, c, Math.max(3, k / 2)); return L(x1, y1, x2 - 1.4 * s * Math.cos(a), y2 + 1.4 * s * Math.sin(a), c, w) + head(x2 - s * Math.cos(a), y2 + s * Math.sin(a), a, c, s); };
+  function arc(cx, cy, r, a0, a1, c, w = 3, s = 8) {                                            // arc with arrow head at a1 (degrees, counterclockwise)
+    const d = Math.sign(a1 - a0), e = a1 - d * s * 1.5 / r / D2R, p = pol(cx, cy, r, a0 * D2R), t = pol(cx, cy, r, e * D2R), h = pol(cx, cy, r, (a1 - d * s / r / D2R) * D2R);
+    return `<path d="M${r1(p[0])},${r1(p[1])}A${r},${r} 0 ${Math.abs(e - a0) > 180 ? 1 : 0} ${d > 0 ? 0 : 1} ${r1(t[0])},${r1(t[1])}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>` + head(h[0], h[1], a1 * D2R + d * Math.PI / 2 - d * s / r * .6, c, s);
+  }
+  // conductor seen from the front: s > 0 current out of the page (dot), s < 0 into the page (cross), 0 no current
+  const cond = (x, y, r, s, c, f = '#fff') => O_(x, y, r, f, c, 2) + (s > 0 ? O_(x, y, r * .36, c) : s < 0 ? L(x - r * .5, y - r * .5, x + r * .5, y + r * .5, c, 2) + L(x - r * .5, y + r * .5, x + r * .5, y - r * .5, c, 2) : '');
+  const zig = (x1, y1, x2, y2, n = 6, a = 8) => { const dx = (x2 - x1) / n, dy = (y2 - y1) / n, k = Math.hypot(x2 - x1, y2 - y1), u = -(y2 - y1) / k * a, v = (x2 - x1) / k * a, p = [[x1, y1]]; for (let i = 0; i < n; i++) p.push([x1 + dx * (i + .25) + u, y1 + dy * (i + .25) + v], [x1 + dx * (i + .75) - u, y1 + dy * (i + .75) - v]); p.push([x2, y2]); return p; };
+  // moving dots along a path: ph = distance already travelled
+  function dots(p, ph, c, gap = 20, r = 3.4) {
+    let o = '', d = ((ph % gap) + gap) % gap;
+    for (let i = 1; i < p.length; i++) { const k = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (; d < k; d += gap) o += O_(p[i - 1][0] + (p[i][0] - p[i - 1][0]) * d / k, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * d / k, r, c, '#fff', .8); d -= k; }
+    return o;
+  }
+  const niceStep = x => { const e = 10 ** Math.floor(Math.log10(x)), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; };
+  const niceCeil = (x, step) => Math.ceil(x / step - 1e-9) * step;
+  // drawing area of a plot: as many units as pixels
+  const size = svg => { const b = svg.parentNode, W = Math.max(380, Math.round(b.clientWidth)), H = Math.max(120, Math.round(b.clientHeight)); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return [W, H]; };
   const MU0 = 4e-7 * Math.PI, MUR = 2000, BSAT = 0.39, RHO = 2.3e-8;
   const KS = 2.1, AL = 1.4, BE = 2.5;   // Steinmetz: Pv [W/m^3] = KS f^AL Bhat^BE
   // Approximate catalogue values (mm, mm^2). A: width, B: half height, C: depth, D: half window height,
@@ -141,10 +129,7 @@
     'E42': {name:'E42/21/15', A:42, B:21.2, C:15.2, D:14.8, E:29.5, F:12.2, Ae:178,  le:97},
     'E55': {name:'E55/28/21', A:55, B:27.8, C:20.7, D:18.5, E:37.5, F:17.2, Ae:354,  le:124},
   };
-  const $ = id => document.getElementById(id);
   const LIn = $('L'), IIn = $('I'), dIIn = $('dI'), FIn = $('F'), BmIn = $('Bm'), KIn = $('K'), NIn = $('N');
-  const q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
   if (q.get('view') === 'core' || q.get('view') === 'loss') document.body.classList.add('view-' + q.get('view'));
   let coreKey = CORES[q.get('core')] ? q.get('core') : 'E32';
   $('cores').innerHTML = Object.keys(CORES).map(k => `<button data-c="${k}">${k}</button>`).join('');
@@ -156,10 +141,10 @@
   let autoN = !q.has('N') ? 'min' : q.get('N') === 'opt' ? 'opt' : q.get('N') === 'min' ? 'min' : null;
   if (autoN === null) NIn.value = +q.get('N');
   let playing = q.get('play') !== '0', ph = 0, last = null;
-
-  const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" fill="${o.c || 'var(--fg)'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 400}">${t}</text>`;
-  const line = (x1, y1, x2, y2, c, w = 1, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
-  const fmt = (v, d = 2) => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(d > 1 ? 1 : 0) : v.toFixed(d);
+  const VIEW = q.get('view');                            // 'core': flux density and gap over N instead of the losses
+  // settings used less often go behind "More": the cores, or the presets when the page is about the core
+  if (EMB) $('morebox').prepend($(VIEW === 'core' ? 'pres' : 'corebar'));
+  const CF = 'var(--vx)', CC = 'var(--cu)', CR = 'var(--on)';                     // flux and core loss, winding, limits
   const W = v => v >= 1 ? v.toFixed(2) + ' W' : (v * 1e3).toFixed(v >= 0.1 ? 0 : 1) + ' mW';
 
   function geom(c) {
@@ -206,7 +191,7 @@
     const gmm = d.gap * 1e3;
     const Ffr = d.gap > 0 ? 1 + gmm / Math.sqrt(c.Ae) * Math.log(2 * g0.h / gmm) : 1;
     s = {p, c, g0, d, Nmin, Nsat, Ngap, opt, delta, dw, Ap, ApReq, dT, gmm, Ffr};
-    ui(); drawLoss(); drawCore();
+    ui(); VIEW === 'core' ? drawB() : drawLoss(); drawCore();
   }
 
   function ui() {
@@ -249,12 +234,18 @@
     else msg = `Pick N with the slider: more turns → lower B and core loss, but thinner wire and more copper loss.`;
     if (s.dT > 60 && !sat && !nogap) msg += ` Temperature rise ≈ ${s.dT.toFixed(0)} °C: try the next core size.`;
     $('explain').innerHTML = msg;
+    // energy at the peak current: gap and ferrite (B²/2μ × volume), together ½LÎ²
+    const Vol = c.Ae * 1e-6, wg = d.gap > 0 ? d.Bpk ** 2 / (2 * MU0) * Vol * d.gap : 0, wf = d.Bpk ** 2 / (2 * MU0 * MUR) * Vol * c.le * 1e-3, mT = (d.Bpk * 1e3).toFixed(0);
+    const colB = sat || overB ? CR : CF;
+    $('key').innerHTML = `<div><small>Peak flux density B̂</small><b style="color:${colB}">${mT} mT</b><small>${sat ? 'saturated' : `limit ${(p.Bmax * 1e3).toFixed(0)} mT`}</small></div>
+      <div><small>Air gap g</small><b style="color:var(--fg)">${nogap ? 'none' : s.gmm.toFixed(2) + ' mm'}</b><small>${VIEW === 'core' ? `for L = ${(p.L * 1e6).toFixed(0)} µH` : `for ${(p.L * 1e6).toFixed(0)} µH`}</small></div>` +
+      (VIEW === 'core' ? `<div><small>Energy at ${d.Ipk.toFixed(2)} A</small><b style="color:${CC}">${(500 * p.L * d.Ipk ** 2).toFixed(2)} mJ</b><small>${nogap ? '½LÎ²' : `${(100 * wg / (wg + wf)).toFixed(0)} % of it in the gap`}</small></div>`
+        : `<div><small>Loss</small><b>${W(d.P)}</b><small>copper ${W(d.Pcu)}</small></div>`);
   }
 
   // ---------- loss vs N chart ----------
   function drawLoss() {
-    const {p, Nmin, opt, d} = s;
-    const X0 = 48, X1 = 428, Y0 = 18, Y1 = 212;
+    const {p, Nmin, opt, d} = s, [WW, H] = size($('loss')), X0 = 74, X1 = WW - 12, Y0 = 30, Y1 = H - 46;
     const Nmax = Math.min(150, Math.max(40, Math.ceil(2.2 * Math.max(Nmin, opt ? opt.N : 0, d.N))));
     const pts = []; for (let n = 1; n <= Nmax; n++) pts.push(design(n, p));
     const vals = pts.flatMap(o => [o.Pcu, o.Pfe, o.P]).filter(v => v > 0);
@@ -264,110 +255,98 @@
     const xs = n => X0 + (n - 1) / (Nmax - 1) * (X1 - X0);
     const ys = v => { const t = (Math.log10(Math.max(v, lo)) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)); return Y1 - Math.min(1.02, t) * (Y1 - Y0); };
     let h = '';
-    if (Nmin > 1) h += `<rect x="${X0}" y="${Y0}" width="${Math.max(0, xs(Math.min(Nmin, Nmax)) - X0)}" height="${Y1 - Y0}" fill="#fee2e2"/>`;
-    for (let e = Math.log10(lo); e <= Math.log10(hi) + 1e-9; e++) {
-      const v = Math.pow(10, e), y = ys(v);
-      h += line(X0, y, X1, y, 'var(--grid)') + T(X0 - 4, y + 4, v >= 1 ? v + ' W' : (v * 1e3) + ' mW', {a: 'end', fs: 11, c: 'var(--muted)'});
-    }
+    if (Nmin > 1) { const w = xs(Math.min(Nmin, Nmax)) - X0; h += R_(X0, Y0, w, Y1 - Y0, '#fdf1f2'); if (w > 110) h += T(X0 + 10, Y1 - 12, `too few turns`, {c: CR, w: 700}); }
+    for (let e = Math.log10(lo); e <= Math.log10(hi) + 1e-9; e++) { const v = Math.pow(10, e); h += L_(X0, ys(v), X1, ys(v), 'var(--grid)') + T(X0 - 6, ys(v) + 5, v >= 0.999 ? Math.round(v) + ' W' : (v > 5e-5 ? +(v * 1e3).toPrecision(2) + ' mW' : v > 5e-7 ? +(v * 1e6).toPrecision(2) + ' µW' : +(v * 1e9).toPrecision(2) + ' nW'), {a: 'end', fs: 15, c: 'var(--muted)'}); }
     const st = nice(Nmax / 6);
-    for (let n = st; n <= Nmax; n += st) h += line(xs(n), Y1, xs(n), Y1 + 4, 'var(--muted)') + T(xs(n), Y1 + 16, n, {a: 'middle', fs: 11, c: 'var(--muted)'});
-    h += line(X0, Y1, X1, Y1, 'var(--muted)') + line(X0, Y0, X0, Y1, 'var(--muted)');
-    h += T((X0 + X1) / 2, Y1 + 32, 'number of turns N', {a: 'middle', c: 'var(--muted)'});
-    const path = (k, c, w) => `<polyline points="${pts.map(o => xs(o.N).toFixed(1) + ',' + ys(o[k]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
-    h += path('Pcu', 'var(--cu)', 2) + path('Pfe', 'var(--fe)', 2) + path('P', 'var(--tot)', 2.5);
-    if (Nmin > 1 && Nmin <= Nmax) h += T(X0 + 4, Y0 + 13, `N &lt; ${Nmin}`, {fs: 11, c: 'var(--sat)'});
-    if (opt && opt.N <= Nmax) {
-      h += `<circle cx="${xs(opt.N)}" cy="${ys(opt.P)}" r="5" fill="none" stroke="var(--ok)" stroke-width="2"/>`;
-      h += T(xs(opt.N), ys(opt.P) - 9, 'best', {a: 'middle', fs: 11, c: 'var(--ok)', w: 700});
-    }
+    for (let n = st; n <= Nmax; n += st) h += L_(xs(n), Y1, xs(n), Y1 + 5, '#8a8a8a') + T(xs(n), Y1 + 21, n, {a: n > .97 * Nmax ? 'end' : 'middle', fs: 15, c: 'var(--muted)'});
+    h += L_(X0, Y1, X1, Y1, '#8a8a8a') + L_(X0, Y0, X0, Y1, '#8a8a8a') + T((X0 + X1) / 2, Y1 + 40, 'number of turns N', {a: 'middle', c: 'var(--muted)'}) + T(4, 16, 'Loss', {w: 700});
+    const path = (k, c, w) => { const v = pts.filter(o => o[k] >= lo * .98 && o[k] <= hi * 1.02); h += PL_(v.map(o => [xs(o.N), ys(o[k])]), c, w); return v; };
+    path('Pcu', CC, 2.6); path('Pfe', CF, 2.6); path('P', '#222', 3.4);
+    // names at the curves
+    const near = (k, n) => pts[Math.max(0, Math.min(pts.length - 1, Math.round(n) - 1))][k], n1 = 0.93 * Nmax;
+    const yC = ys(near('Pcu', n1)), yF = ys(near('Pfe', n1)), lab = (y, o) => { const v = y + (y > o && y - o < 24 ? 46 : 23); return v > Y1 - 5 ? y - 12 : v; };
+    if (near('Pfe', n1) >= lo) h += T(X1 - 4, lab(yF, yC), 'core loss', {a: 'end', w: 700, c: CF});
+    h += T(X1 - 4, lab(yC, yF), 'copper loss', {a: 'end', w: 700, c: CC}) + T(X1 - 4, Math.max(Y0 + 14, Math.min(...[yC, yF, ys(near('P', n1))]) - 16), 'total', {a: 'end', w: 700});
+    if (opt && opt.N <= Nmax) h += O_(xs(opt.N), ys(opt.P), 9, 'none', 'var(--ok)', 3) + T(xs(opt.N), ys(opt.P) - 17, opt.N === Nmin ? 'best allowed' : 'lowest loss', {a: 'middle', c: 'var(--ok)', w: 700});
     if (d.N <= Nmax) {
-      h += line(xs(d.N), Y0, xs(d.N), Y1, d.ok ? 'var(--tot)' : 'var(--sat)', 1, '4 3');
-      h += `<circle cx="${xs(d.N)}" cy="${ys(d.P)}" r="4" fill="${d.ok ? 'var(--tot)' : 'var(--sat)'}"/>`;
-      h += T(Math.min(X1 - 2, xs(d.N) + 5), Y0 + 12, `N = ${d.N}`, {fs: 11, w: 700, a: xs(d.N) > X1 - 60 ? 'end' : 'start'});
+      const right = xs(d.N) > X1 - 90, c = d.ok ? '#222' : CR;
+      h += L_(xs(d.N), Y0, xs(d.N), Y1, c, 1.4, '5 4') + O_(xs(d.N), ys(d.P), 6, c, '#fff', 1.5) + T(xs(d.N) + (right ? -7 : 7), Y0 + 15, `N = ${d.N}`, {a: right ? 'end' : 'start', w: 700, c});
     }
     $('loss').innerHTML = h;
   }
+  const L_ = L;
   function nice(v) { const e = Math.pow(10, Math.floor(Math.log10(v))), m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }
 
-  // ---------- core drawing ----------
-  let coreStatic = '';
+  // ---------- flux density and gap vs N (view=core) ----------
+  function drawB() {
+    const {p, Nmin, d} = s, [WW, H] = size($('loss')), X0 = 50, X1 = WW - 12, h1 = (H - 122) * .56, A = [30, 30 + h1], B = [A[1] + 42, H - 46];
+    const Nmax = Math.min(150, Math.max(40, Math.ceil(2.2 * Math.max(Nmin, d.N)))), xs = n => X0 + (n - 1) / (Nmax - 1) * (X1 - X0), pts = []; for (let n = 1; n <= Nmax; n++) pts.push(design(n, p));
+    const Yb = b => A[1] - Math.min(1, b / 0.6) * (A[1] - A[0]), gm = Math.max(.2, pts[Nmax - 1].gap * 1e3), st = niceStep(gm / 3), gt = niceCeil(gm, st), Yg = g => B[1] - Math.max(0, g) / gt * (B[1] - B[0]);
+    let h = R_(X0, A[0], xs(Math.min(Nmin, Nmax)) - X0, A[1] - A[0], '#fdf1f2');
+    for (const b of [0, .2, .4, .6]) h += L_(X0, Yb(b), X1, Yb(b), b ? 'var(--grid)' : '#8a8a8a') + T(X0 - 6, Yb(b) + 5, b.toFixed(1), {a: 'end', fs: 15, c: 'var(--muted)'});
+    for (let g = 0; g <= gt + 1e-9; g += st) h += L_(X0, Yg(g), X1, Yg(g), g ? 'var(--grid)' : '#8a8a8a') + T(X0 - 6, Yg(g) + 5, +g.toFixed(2), {a: 'end', fs: 15, c: 'var(--muted)'});
+    const sn = nice(Nmax / 6); for (let n = sn; n <= Nmax; n += sn) h += T(xs(n), B[1] + 20, n, {a: n > .97 * Nmax ? 'end' : 'middle', fs: 15, c: 'var(--muted)'}) + L_(xs(n), B[1], xs(n), B[1] + 5, '#8a8a8a');
+    h += T(4, 16, 'Peak flux density B̂ (T)', {w: 700, c: CF}) + T(4, B[0] - 14, 'Air gap g (mm) for the same L', {w: 700}) + T((X0 + X1) / 2, B[1] + 40, 'number of turns N', {a: 'middle', c: 'var(--muted)'});
+    h += L_(X0, Yb(BSAT), X1, Yb(BSAT), CR, 2) + T(X1 - 4, Yb(BSAT) - 8, sb('B', 'sat', ' = 0.39 T'), {a: 'end', w: 700, c: CR}) + L_(X0, Yb(p.Bmax), X1, Yb(p.Bmax), CR, 1.6, '8 5') + T(X1 - 4, Yb(p.Bmax) + 20, sb('design limit B', 'max'), {a: 'end', c: CR});
+    h += PL_(pts.filter(o => o.Bpk <= .6).map(o => [xs(o.N), Yb(o.Bpk)]), CF, 3.2) + PL_(pts.filter(o => o.gap >= 0).map(o => [xs(o.N), Yg(o.gap * 1e3)]), '#222', 3.2);
+    if (d.N <= Nmax) { const right = xs(d.N) > X1 - 90, c = d.ok ? '#222' : CR; h += L_(xs(d.N), A[0], xs(d.N), B[1], c, 1.4, '5 4') + O_(xs(d.N), Yb(d.Bpk), 7, d.ok ? CF : CR, '#fff', 2) + O_(xs(d.N), Yg(d.gap * 1e3), 7, '#222', '#fff', 2) + T(xs(d.N) + (right ? -8 : 8), A[0] + 14, `N = ${d.N}`, {a: right ? 'end' : 'start', w: 700, c}); }
+    $('loss').innerHTML = h;
+  }
+
+  // ---------- core drawing: E-core pair cut open at the middle of its depth ----------
+  let coreStatic = '', paths = [], ph2 = 0;
   function drawCore() {
     const {c, g0, d, gmm} = s;
-    const sc = Math.min(260 / c.A, 220 / (2 * c.B));
-    const W0 = c.A * sc, H0 = 2 * c.B * sc;
-    const ox = 14 + (260 - W0) / 2, oy = 14 + (220 - H0) / 2, cx = ox + W0 / 2, cy = oy + H0 / 2;
+    const DX = 26, DY = -18, big = CORES.E55, k0 = Math.min(330 / c.A, 222 / (2 * c.B)), sc = k0 * (0.72 + 0.28 * c.A / big.A);   // small cores a little smaller
+    const W0 = c.A * sc, H0 = 2 * c.B * sc, ox = 14 + (330 - W0) / 2, oy = 40 + (228 - H0) / 2, cx = ox + W0 / 2, cy = oy + H0 / 2;
     const wl = g0.w * sc, wh = g0.h * sc, Fw = c.F * sc, leg = (c.A - c.E) / 2 * sc;
-    const gpx = d.gap > 0 ? Math.max(2, Math.min(gmm * sc, wh * 0.4)) : 0;
-    const Bn = Math.min(1.2, d.Bpk / BSAT);
-    const fill = d.Bpk > BSAT ? '#fca5a5' : `rgb(${Math.round(203 - 110 * Bn)},${Math.round(213 - 90 * Bn)},${Math.round(225 - 20 * Bn)})`;
-    let h = '';
-    // core: outer rect minus windows, centre leg split by gap
-    const winL = ox + leg, winR = cx + Fw / 2, winT = cy - wh / 2;
-    h += `<path d="M${ox},${oy}h${W0}v${H0}h${-W0}z M${winL},${winT}v${wh}h${wl}v${-wh}z M${winR},${winT}v${wh}h${wl}v${-wh}z" fill="${fill}" fill-rule="evenodd" stroke="#334155"/>`;
-    if (gpx) h += `<rect x="${cx - Fw / 2 - 0.5}" y="${cy - gpx / 2}" width="${Fw + 1}" height="${gpx}" fill="#fff"/>` +
-      line(cx - Fw / 2, cy - gpx / 2, cx + Fw / 2, cy - gpx / 2, '#334155') + line(cx - Fw / 2, cy + gpx / 2, cx + Fw / 2, cy + gpx / 2, '#334155');
-    h += line(ox - 4, cy, ox + leg + 2, cy, '#94a3b8', 0.8, '2 2') + line(ox + W0 - leg - 2, cy, ox + W0 + 4, cy, '#94a3b8', 0.8, '2 2');
-    // flux loops
-    const op = Math.min(1, 0.25 + 0.75 * Math.min(1, d.Bpk / BSAT));
-    const yoke = winT - oy;
-    for (const k of [0.3, 0.72]) for (const [wx, li, ri] of [[winL, leg, Fw / 2], [winR, Fw / 2, leg]]) {
-      const x1 = wx - k * li, x2 = wx + wl + k * ri, y1 = winT - k * yoke, y2 = winT + wh + k * yoke, r = 3;
-      h += `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="${r}" fill="none" stroke="var(--flux)" stroke-width="1.3" opacity="${op}"/>`;
+    const gpx = d.gap > 0 ? Math.max(3, Math.min(gmm * sc, wh * 0.4)) : 0, winL = ox + leg, winR = cx + Fw / 2, winT = cy - wh / 2, sat = d.Bpk > BSAT;
+    const fill = sat ? '#f3b9c2' : '#d9dde3', top = sat ? '#f9dbe0' : '#eef0f3', side = sat ? '#d98a97' : '#b4bac4', F = PL.face;
+    // body, two windows with the walls that are seen through them
+    let h = F([[ox, oy], [ox + W0, oy], [ox + W0 + DX, oy + DY], [ox + DX, oy + DY]], top) + F([[ox + W0, oy], [ox + W0 + DX, oy + DY], [ox + W0 + DX, oy + H0 + DY], [ox + W0, oy + H0]], side) + F([[ox, oy], [ox + W0, oy], [ox + W0, oy + H0], [ox, oy + H0]], fill);
+    for (const x of [winL, winR]) h += F([[x, winT], [x + wl, winT], [x + wl, winT + wh], [x, winT + wh]], '#fff') + F([[x, winT], [x + DX * .55, winT], [x + DX * .55, winT + wh + DY * .55], [x, winT + wh]], side) + F([[x, winT + wh], [x + DX * .55, winT + wh + DY * .55], [x + wl, winT + wh + DY * .55], [x + wl, winT + wh]], top);
+    if (gpx) h += R_(cx - Fw / 2 - 1, cy - gpx / 2, Fw + 2, gpx, '#fff') + L_(cx - Fw / 2, cy - gpx / 2, cx + Fw / 2, cy - gpx / 2, '#222', 1.6) + L_(cx - Fw / 2, cy + gpx / 2, cx + Fw / 2, cy + gpx / 2, '#222', 1.6);
+    h += L_(ox, cy, winL, cy, '#8a8a8a', 1.2) + L_(ox + W0 - leg, cy, ox + W0, cy, '#8a8a8a', 1.2) + L_(ox + W0, cy, ox + W0 + DX, cy + DY, '#8a8a8a', 1.2);
+    // turns first, then the flux on top of the iron
+    const N = d.N, dw = s.dw * 1e3 * sc, cols = Math.max(1, Math.floor(Math.sqrt(N * wl / wh) + 1e-9)), rows = Math.ceil(N / cols);
+    const px = wl / cols, py = wh / rows, rr = Math.max(0.8, Math.min(dw / 2, px / 2 - 0.4, py / 2 - 0.4));
+    for (const [x0, m] of [[winL, -1], [winR, 1]]) for (let i = 0; i < N; i++) {
+      const col = Math.floor(i / rows), row = i % rows, x = m < 0 ? x0 + wl - px * (col + 0.5) : x0 + px * (col + 0.5), y = winT + py * (row + 0.5), r = +rr.toFixed(2);
+      h += rr > 4.5 ? cond(x, y, r, m, '#8a4600', '#f0a64a') : O_(x, y, r, '#e8952f', '#8a4600', rr > 2 ? .8 : .4);
     }
-    // fringing arcs at the gap
+    // flux: into the page on the left of the centre leg, out of it on the right, so down the centre leg and up the outer legs
+    const op = 0.35 + 0.65 * Math.min(1, d.Bpk / BSAT), yoke = winT - oy, w = 1.2 + 2 * Math.min(1, d.Bpk / BSAT);
+    paths = [];
+    for (const k of [0.3, 0.72]) for (const [m, xc, xo] of [[-1, cx - Fw / 2 * (1 - k), winL - k * leg], [1, cx + Fw / 2 * (1 - k), winR + wl + k * leg]]) {
+      const y1 = winT - k * yoke, y2 = winT + wh + k * yoke, p = [[xc, y1], [xc, y2], [xo, y2], [xo, y1], [xc, y1]];
+      h += PL_(p, CF, r1(w), '', `opacity="${r1(op)}"`); if (k < .5) paths.push(p);
+    }
     if (gpx) {
-      const r = Math.min(wl * 0.45, 3 + gmm * sc * 1.2);
-      for (const side of [-1, 1]) {
-        const x = cx + side * Fw / 2;
-        h += `<path d="M${x},${cy - gpx / 2 - r * 0.7} Q${x + side * r},${cy} ${x},${cy + gpx / 2 + r * 0.7}" fill="none" stroke="var(--flux)" stroke-width="1.1" opacity="${op}"/>`;
-        h += `<path d="M${x},${cy - gpx / 2 - r * 0.35} Q${x + side * r * 0.55},${cy} ${x},${cy + gpx / 2 + r * 0.35}" fill="none" stroke="var(--flux)" stroke-width="1.1" opacity="${op}"/>`;
-      }
-      h += T(cx, oy + H0 + 14, `centre-leg air gap g = ${gmm.toFixed(2)} mm`, {a: 'middle', fs: 11, w: 700});
+      const r = Math.min(wl * 0.45, 5 + gmm * sc * 1.2);
+      for (const m of [-1, 1]) for (const [a, b] of [[.7, 1], [.35, .55]]) { const x = cx + m * Fw / 2; h += `<path d="M${r1(x)},${r1(cy - gpx / 2 - r * a)}Q${r1(x + m * r * b)},${r1(cy)} ${r1(x)},${r1(cy + gpx / 2 + r * a)}" fill="none" stroke="${CF}" stroke-width="1.6" opacity="${r1(op)}"/>`; }
     }
-    // turns
-    const N = d.N, dw = s.dw * 1e3 * sc;
-    const cols = Math.max(1, Math.floor(Math.sqrt(N * wl / wh) + 1e-9)), rows = Math.ceil(N / cols);
-    const px = wl / cols, py = wh / rows, rr = Math.max(0.8, Math.min(dw / 2, px / 2 - 0.2, py / 2 - 0.2));
-    for (const [x0, mark] of [[winL, 'x'], [winR, 'o']]) {
-      for (let i = 0; i < N; i++) {
-        const col = Math.floor(i / rows), row = i % rows;
-        const x = mark === 'x' ? x0 + wl - px * (col + 0.5) : x0 + px * (col + 0.5);
-        const y = winT + py * (row + 0.5);
-        h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" fill="#fdba74" stroke="#c2410c" stroke-width="${rr > 3 ? 0.8 : 0.4}"/>`;
-        if (rr > 4) h += mark === 'x'
-          ? line(x - rr * .5, y - rr * .5, x + rr * .5, y + rr * .5, '#7c2d12', 0.8) + line(x - rr * .5, y + rr * .5, x + rr * .5, y - rr * .5, '#7c2d12', 0.8)
-          : `<circle cx="${x}" cy="${y}" r="${rr * .22}" fill="#7c2d12"/>`;
-      }
-    }
-    h += T(cx, oy - 3, `${c.name}: A<tspan dy="3" font-size="75%">e</tspan><tspan dy="-3"> = ${c.Ae} mm², l</tspan><tspan dy="3" font-size="75%">e</tspan><tspan dy="-3"> = ${c.le} mm, A</tspan><tspan dy="3" font-size="75%">w</tspan><tspan dy="-3"> = ${g0.Aw.toFixed(0)} mm²</tspan>`, {a: 'middle', fs: 11, c: 'var(--muted)'});
-    if (d.Bpk > BSAT) h += T(cx, oy + H0 + 28, 'SATURATED', {a: 'middle', fs: 12, w: 700, c: 'var(--sat)'});
+    h += T(ox, Math.max(14, oy + DY - 8), c.name, {w: 700}) + T(ox + 78, Math.max(14, oy + DY - 8), sb('A', 'e', ` = ${c.Ae} mm²`), {c: 'var(--muted)'});
+    h += T(cx, oy + H0 + 23, sat ? 'SATURATED' : gpx ? `gap in the centre leg: ${gmm.toFixed(2)} mm` : 'no gap possible: L is too small', {a: 'middle', w: 700, c: sat || !gpx ? CR : 'var(--fg)'});
     coreStatic = h;
     drawGauge();
   }
   // flux-density gauge with moving operating point
   function drawGauge() {
-    const {d, p} = s;
-    const gx = 330, gy0 = 30, gy1 = 220, Bt = 0.45, ys = b => gy1 - Math.min(1, Math.max(0, b / Bt)) * (gy1 - gy0);
-    const Bmin = d.Bpk - d.dB;
-    let h = coreStatic;
-    h += T(gx + 12, 18, 'B (T)', {a: 'middle', fs: 11, c: 'var(--muted)'});
-    h += `<rect x="${gx}" y="${gy0}" width="24" height="${gy1 - gy0}" fill="#f1f5f9" stroke="#cbd5e1"/>`;
-    for (const b of [0, 0.1, 0.2, 0.3, 0.4]) h += line(gx - 3, ys(b), gx, ys(b), 'var(--muted)') + T(gx - 5, ys(b) + 4, b.toFixed(1), {a: 'end', fs: 10, c: 'var(--muted)'});
-    h += `<rect x="${gx + 2}" y="${ys(d.Bpk)}" width="20" height="${Math.max(1.5, ys(Bmin) - ys(d.Bpk))}" fill="var(--flux)" opacity=".55"/>`;
-    if (Bmin > 0.002) h += `<rect x="${gx + 2}" y="${ys(Bmin)}" width="20" height="${gy1 - ys(Bmin)}" fill="var(--flux)" opacity=".18"/>`;
-    h += line(gx - 6, ys(BSAT), gx + 30, ys(BSAT), 'var(--sat)', 1.5) + T(gx + 33, ys(BSAT) + 4, 'B<tspan dy="3" font-size="75%">sat</tspan>', {fs: 11, c: 'var(--sat)'});
-    h += line(gx - 6, ys(p.Bmax), gx + 30, ys(p.Bmax), 'var(--sat)', 1, '4 3') + T(gx + 33, ys(p.Bmax) + 4, 'B<tspan dy="3" font-size="75%">max</tspan>', {fs: 11, c: 'var(--sat)'});
-    const tri = ph < 0.5 ? ph * 2 : 2 - ph * 2;
-    const b = Bmin + d.dB * tri;
-    h += `<circle cx="${gx + 12}" cy="${ys(b)}" r="5" fill="var(--flux)" stroke="#fff" stroke-width="1.5"/>`;
-    const yB = Math.abs(ys(d.Bpk) - ys(p.Bmax)) < 11 ? ys(d.Bpk) + 14 : Math.abs(ys(d.Bpk) - ys(BSAT)) < 11 ? ys(d.Bpk) + 14 : ys(d.Bpk) + 4;
-    h += T(gx + 33, yB, '<tspan font-weight="700">B̂</tspan>', {fs: 11, c: 'var(--flux)'});
-    if (d.Bdc > 0.005 && d.dB > 0) h += T(gx + 12, gy1 + 14, `ΔB = ${(d.dB * 1e3).toFixed(0)} mT`, {a: 'middle', fs: 10, c: 'var(--muted)'});
+    const {d, p} = s, gx = 436, gy0 = 34, gy1 = 266, Bt = 0.45, ys = b => gy1 - Math.min(1, Math.max(0, b / Bt)) * (gy1 - gy0), Bmin = d.Bpk - d.dB;
+    const tri = ph < 0.5 ? ph * 2 : 2 - ph * 2, b = Bmin + d.dB * tri;
+    let h = coreStatic; paths.forEach(a => h += dots(a, ph2, CF, 34, 3.6));
+    h += T(gx + 14, 20, 'B (T)', {a: 'middle', w: 700, c: CF}) + R_(gx, gy0, 28, gy1 - gy0, '#f6f6f6', 'stroke="#c4c4c4"');
+    for (const v of [0, 0.1, 0.2, 0.3, 0.4]) h += L_(gx - 5, ys(v), gx, ys(v), '#8a8a8a') + T(gx - 8, ys(v) + 5, v.toFixed(1), {a: 'end', fs: 15, c: 'var(--muted)'});
+    h += R_(gx + 2, ys(d.Bpk), 24, Math.max(2, ys(Bmin) - ys(d.Bpk)), CF, 'opacity=".5"') + (Bmin > 0.002 ? R_(gx + 2, ys(Bmin), 24, gy1 - ys(Bmin), CF, 'opacity=".16"') : '');
+    const y1 = ys(BSAT), y2 = Math.max(ys(p.Bmax), y1 + 19);
+    h += L_(gx - 3, y1, gx + 34, y1, CR, 2.4) + T(gx + 40, y1 + 3, sb('B', 'sat'), {w: 700, c: CR}) + L_(gx - 3, ys(p.Bmax), gx + 34, ys(p.Bmax), CR, 1.8, '5 3') + T(gx + 40, y2 + 5, sb('B', 'max'), {c: CR});
+    const yb = d.Bpk > BSAT ? y1 - 18 : Math.max(ys(d.Bpk) + 5, y2 + 26); h += T(gx + 40, yb, 'B̂', {w: 700, c: CF});
+    h += O_(gx + 14, ys(b), 8, CF, '#fff', 2) + T(gx + 14, gy1 + 22, `ΔB = ${(d.dB * 1e3).toFixed(0)} mT`, {a: 'middle', c: 'var(--muted)'});
     $('core').innerHTML = h;
   }
 
   function frame(t) {
-    if (last != null && playing) ph = (ph + (t - last) / 1600) % 1;
+    if (last != null && playing) { const dt = Math.min(.1, (t - last) / 1000), i = Math.max(0, s.d.Bpk - s.d.dB * (ph < .5 ? 1 - ph * 2 : ph * 2 - 1)); ph = (ph + dt / 1.6) % 1; ph2 += dt * Math.min(110, 220 * i); }
     last = t; if (playing) drawGauge();
     requestAnimationFrame(frame);
   }
@@ -392,11 +371,11 @@
      'The gap dominates the reluctance (g ≫ l<sub>e</sub>/μ<sub>r</sub>), so L ≈ μ<sub>0</sub>N²A<sub>e</sub>/g roughly halves. L ∝ N², so √2 ≈ 1.41× more turns restore it.'],
     ['A DC inductor needs an air gap, but a ferrite forward-converter transformer usually does not. Why?',
      'The inductor stores ½LI² and the energy density B²/(2μ) is highest where μ is lowest: the gap holds most of the energy and keeps B below B<sub>sat</sub> at full DC current. In a transformer the primary and secondary ampere-turns cancel and only the small magnetising current sets B.'],
-    ['Press <b>High ripple (BCM)</b>: ΔI = 2·I<sub>dc</sub>, boundary conduction. Compare P<sub>fe</sub> and P<sub>cu</sub>. What ratio does theory predict at the optimum?',
+    ['Press <b>High ripple</b> (BCM): ΔI = 2·I<sub>dc</sub>, boundary conduction. Compare P<sub>fe</sub> and P<sub>cu</sub>. What ratio does theory predict at the optimum?',
      'With wire filling the window, P<sub>cu</sub> ∝ N² and P<sub>fe</sub> ∝ N<sup>−β</sup>. Setting dP/dN = 0 gives P<sub>fe</sub> = (2/β)·P<sub>cu</sub> = 0.8·P<sub>cu</sub> for β = 2.5. The two losses are similar but not exactly equal.'],
     ['In a buck converter, doubling f<sub>s</sub> lets you halve L for the same ΔI. What happens to N<sub>min</sub> and to the core size you need?',
      'N<sub>min</sub> ∝ L·Î halves. The area product A<sub>w</sub>A<sub>e</sub> ∝ L·Î·I<sub>rms</sub>/(k<sub>cu</sub>JB<sub>max</sub>) also halves, so a smaller core fits (try E25 at 50 µH). The limit is core loss: P<sub>v</sub> rises with f<sup>1.4</sup>, which is why high-frequency designs use a lower B̂.'],
-    ['Use the <b>High ripple (BCM)</b> preset and look at the skin-depth line. Why is the DC-resistance copper loss here an underestimate?',
+    ['Use the <b>High ripple</b> (BCM) preset and look at the skin-depth line. Why is the DC-resistance copper loss here an underestimate?',
      'At 100 kHz δ ≈ 0.24 mm, but the round wire is about 1.8 mm thick. The 8 A pk-pk ripple flows near the wire surface and the proximity effect between layers adds more loss. Use Litz wire or foil. The winding-loss explorer shows how big the effect is.'],
   ];
   let qi = 0;
@@ -406,6 +385,7 @@
   showQ();
 
   compute();
+  new ResizeObserver(() => VIEW === 'core' ? drawB() : drawLoss()).observe($('loss').parentNode);
   requestAnimationFrame(frame);
 })();
 </script>

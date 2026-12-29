@@ -28,9 +28,11 @@ Each block needs the one before it:
 - **Power electronics** (weeks 13 and 14): changing voltage and frequency with switches.
 
 ## 9. Scope of EE361 (and 362)
-Electromechanical energy conversion means changing electrical energy into mechanical energy or back. A motor and a generator are the same kind of machine; only the direction of the power flow differs.
+Electromechanical energy conversion means changing electrical energy into mechanical energy or back. A motor and a generator are the same kind of machine; only the direction of the power flow differs. In the figure the same machine works along both arrows.
 
 A transformer has no moving part and changes electrical energy into electrical energy at another voltage, so it is not a conversion device in this sense. It is in the course because its physics, coils coupled by flux in an iron core, is the physics of machines without the motion. Power electronics is called static conversion because nothing moves there either. EE362 continues with AC machines: synchronous and induction.
+
+The three rows of the figure sort the devices by what goes in and what comes out. The machine changes the form of the energy. The transformer changes only the voltage, the frequency stays. A converter can change both, and it can also make DC.
 
 ## 10. Electric Motors
 **Click 1.** Count: the fan of the projector, the fans of laptops, hard disks, the ventilation, motorised blinds, a watch. There are usually more motors than people in the room.
@@ -67,6 +69,8 @@ Keep two quantities apart: capacity and consumption in GW are **power**, the ann
 
 363 TWh divided by 3900 kWh gives 93 million people, more than the population. Generation is larger than consumption: lines and transformers lose a part, and power plants use some themselves.
 
+The bars put the three powers beside each other. The average is the only one that contains the energy: 363 TWh spread evenly over the 8760 hours of a year.
+
 ## 15. Per Capita Consumption: 3900 kWh/year
 Electricity use per person follows income and industry, but also climate and what a country heats with. The link compares several countries and explains their curves. Look for sudden changes: a war, a crisis or a new industry shows up at once in the electricity data.
 
@@ -83,6 +87,8 @@ One watt for one second is one joule. That is too small for daily use, so electr
 $$1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3.6\ \text{MJ}$$
 
 The usual mistake is to write kW when kWh is meant, or to say "kW per hour". A 2 kW heater uses 2 kWh in one hour, not 2 kW per hour.
+
+The figure shows an example hour in a kitchen. The base load is 0.15 kW, the kettle adds 2 kW for 4 minutes and the oven 1.5 kW for 24 minutes. The areas are $0.15$, $2 \cdot \tfrac{4}{60} = 0.13$ and $1.5 \cdot \tfrac{24}{60} = 0.60$ kWh, together 0.88 kWh. The kettle has the highest power, but the oven uses more energy. The lower curve is steep where the power is high.
 
 ## 18. Cost of Energy
 **Click 1.** A kettle takes about 2 kW. In one minute it uses
@@ -210,7 +216,7 @@ During the War of Currents, Edison's side showed the danger of AC by killing ani
 Both kinds of current are dangerous at high voltage. Around 50 Hz the heart is especially sensitive to AC.
 
 ## 39. Direct-Current Grid
-**Click 1.** A transformer needs a changing flux: $v = N\,d\Phi/dt$. With DC the flux is constant, the second winding gets no voltage, and the first one is almost a short circuit.
+**Click 1.** A transformer needs a changing flux: $v = N\,d\Phi/dt$. With DC the flux is constant, the second winding gets no voltage, and the first one is almost a short circuit. In the figure the DC voltage is switched on at $t=0$. While the flux builds up, the second winding gives one short pulse. Then the flux is constant and $v_2 = 0$, although $v_1$ is still there. With AC the flux never stops changing. The curves are calculated for a linear core, with a time constant $L/R$ of 12 ms for DC and 60 ms for AC, so that both can be seen; the AC curves are the steady state.
 
 **Click 2 and 3.** Without a transformer the generator, the line and the lamp all work at the same low voltage. The current is large, and the loss $I^2 R$ grows with its square.
 
@@ -220,6 +226,14 @@ Both kinds of current are dangerous at high voltage. Around 50 Hz the heart is e
 For a given power, $I = P/(\sqrt{3}\,V)$: ten times the voltage needs a tenth of the current. The loss $3 I^2 R$ then falls to one hundredth with the same wire. You can also keep the loss and use a wire with one hundredth of the cross-section.
 
 A large transformer loses less than 1 % of its power. Two of them, one at each end, cost far less than what the line saves. The upper limit comes from the insulation: higher voltage needs taller towers and longer insulators.
+
+**Click 4.** The figure sends 10 MW to a city over the same line, 5 Ω per phase, about 27 km of 150 mm² aluminium. At 15.4 kV the current is 375 A and the loss $3 \cdot 375^2 \cdot 5 = 2.1$ MW. At 154 kV it is 37.5 A and 21 kW. The widths of the bands are to scale; at 154 kV the loss is too thin to see.
+
+**Click 5.** Put the current into the loss, and the factor 3 cancels:
+
+$$P_{loss} = 3\left(\frac{P}{\sqrt3\,V}\right)^2 R = \frac{P^2 R}{V^2}$$
+
+Assumptions: unity power factor, and $V$ is the line voltage at the city. The factor $\sqrt 3$ comes with the lecture on three-phase systems.
 
 ## 41. Why high voltage? Live
 The page sends the power $P$ over a three-phase aluminium line and allows 5 % loss. It then calculates how thick each conductor must be:

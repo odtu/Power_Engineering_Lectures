@@ -43,13 +43,17 @@
 
 <section class="slide" data-title="Fundamental Definitions">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Fundamental Definitions</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.95">
     <div class="txt">
-      <ul><li class="t1" data-step="1"> RMS (Root Mean Square) </li>
-        <li class="t1" data-step="2"> Distortion Factor </li>
-        <li class="t1" data-step="3"> Displacement Power Factor </li>
-        <li class="t1" data-step="4"> (True) Power Factor </li>
-        <li class="t1" data-step="5"> THD (Total Harmonic Distortion) </li></ul>
+      <ul><li class="t2" data-step="1"> RMS (Root Mean Square) <br><span class="tex">I_s=\sqrt{\tfrac{1}{T}\int_0^T i_s^2\,dt}</span></li>
+        <li class="t2" data-step="2"> Distortion Factor <span class="tex">\;=I_{s1}/I_s</span></li>
+        <li class="t2" data-step="3"> Displacement Power Factor <span class="tex">\;=\cos\varphi_1</span></li>
+        <li class="t2" data-step="4"> (True) Power Factor <br><span class="tex">PF=\dfrac{P}{S}=\dfrac{I_{s1}}{I_s}\cos\varphi_1</span></li>
+        <li class="t2" data-step="5"> THD (Total Harmonic Distortion) <br><span class="tex">THD=\dfrac{\sqrt{I_s^2-I_{s1}^2}}{I_{s1}}</span></li></ul>
+      <p class="t3" data-step="6">In the figure: <span class="tex">0.90\cdot\cos 30\degree=</span> <b>0.78</b>, THD <b>48 %</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_definitions.svg" alt="Square line current with its fundamental, the angle to the voltage and the harmonic spectrum" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -61,6 +65,8 @@
     <li><strong>THD:</strong> <span class="tex">THD=\sqrt{I_s^2-I_{s1}^2}/I_{s1}</span>, so <span class="tex">DF=1/\sqrt{1+THD^2}</span>.</li>
     </ul>
     <p>The usual mistake is to write <span class="tex">PF=\cos\varphi</span>. A diode rectifier has <span class="tex">DPF</span> close to 1 and still a poor power factor, because its current is distorted.</p>
+    <p><strong>The figure</strong> applies all five to one current: a square wave of a rectifier with a large inductor, 30° late. The dashed curve is its fundamental <span class="tex">i_{s1}</span>, with the rms value <span class="tex">0.90\,I_s</span>. The angle <span class="tex">\varphi_1</span> is measured between the zero crossings of <span class="tex">v_s</span> and of <span class="tex">i_{s1}</span>. The bars are the rms values of the harmonics, <span class="tex">0.90/n</span> for odd <span class="tex">n</span>.</p>
+    <p><strong>Click 6:</strong> <span class="tex">DF=0.90</span> and <span class="tex">DPF=\cos30°=0.866</span> give <span class="tex">PF=0.78</span>. The other harmonics together are <span class="tex">\sqrt{1-0.90^2}=0.44</span> of <span class="tex">I_s</span>, so <span class="tex">THD=0.44/0.90=48\%</span>. A capacitor could correct the angle, but not the 0.90.</p>
   </aside>
 </section>
 
@@ -68,7 +74,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Line Frequency Diode Rectifiers</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/rectifier_block.svg" alt="Line Frequency Diode Rectifiers" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/rectifier_block.svg" alt="Line Frequency Diode Rectifiers" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -84,7 +90,7 @@
       <p class="t2">N-Phase Generalized Form</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/n_phase_half_bridge.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/n_phase_half_bridge.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -101,7 +107,7 @@
       <p class="t1">Voltage Waveforms</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/3ph_half_bridge_voltage.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3ph_half_bridge_voltage.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -112,16 +118,23 @@
 
 <section class="slide" data-title="3-Phase Half Wave Rectifier">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.05">
     <div class="txt">
       <p class="t1">Average Voltage?</p>
-      <p class="t1" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{2 \pi} V_{rms}</span></p>
+      <p class="t3" data-step="1">Area of one pulse, divided by its width <span class="tex">2\pi/3</span>:</p>
+      <p class="t2" data-step="1"><span class="tex">V_{dc}=\dfrac{3}{2\pi}\displaystyle\int_{-\pi/3}^{\pi/3}\sqrt2\,V_{rms}\cos\theta\,d\theta</span></p>
+      <div class="callout" data-step="2"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{2 \pi} V_{rms}</span></div>
+      <p class="t3" data-step="2"><span class="tex">V_{rms}=230</span> V: <b>269 V</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_halfwave_pulse.svg" alt="One 120 degree pulse of the output voltage and the rectangle with the same area" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Average one pulse of 120°, with the time origin at the peak of the phase voltage:</p>
     <p><span class="tex d">V_{dc}=\frac{3}{2\pi}\int_{-\pi/3}^{\pi/3}\sqrt2\,V_{rms}\cos\theta\,d\theta=\frac{3\sqrt6}{2\pi}V_{rms}=1.17\,V_{rms}</span></p>
     <p>Here <span class="tex">V_{rms}</span> is the <em>phase</em> voltage. A 230 V phase voltage gives 269 V. In the general case with <span class="tex">m</span> phases, replace <span class="tex">\pi/3</span> by <span class="tex">\pi/m</span>: <span class="tex">V_{dc}=\hat V\,\frac{m}{\pi}\sin\frac{\pi}{m}</span>.</p>
+    <p><strong>The figure:</strong> the thick line is <span class="tex">v_o</span>, the largest of the three phase voltages. One pulse is a piece of a cosine around its peak, from <span class="tex">-\pi/3</span> to <span class="tex">\pi/3</span>. The dashed rectangle has the same area, and its height is the average, <span class="tex">0.83\,\hat V</span>. <strong>Click 1</strong> writes this as an integral, <strong>click 2</strong> gives the result with <span class="tex">\int\cos\theta\,d\theta=2\sin\frac{\pi}{3}=\sqrt3</span>.</p>
   </aside>
 </section>
 
@@ -129,7 +142,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/3ph_full_bridge.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/3ph_full_bridge.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -145,7 +158,7 @@
       <p class="t2">Can you draw the voltage and current waveforms?</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/3ph_diode_voltage.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/3ph_diode_voltage.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -161,7 +174,7 @@
       <p class="t2">Can you draw the voltage and current waveforms?</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/3ph_diode_voltage2.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3ph_diode_voltage2.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -174,7 +187,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Diode Bridge, live</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_rectifier_explorer.html?embed" title="3-phase diode rectifier explorer" allowfullscreen style="--z:1.2"></iframe></div>
+      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_rectifier_explorer.html?embed" title="3-phase diode rectifier explorer" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
@@ -185,19 +198,26 @@
 
 <section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.0">
     <div class="txt">
       <p class="t1">Average voltage?</p>
-      <p class="t1" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{ \pi} V_{ph}</span></p>
+      <p class="t2" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{ \pi} V_{ph}</span></p>
       <p class="t2" data-step="1">or</p>
-      <p class="t1" data-step="2"><span class="tex">V_{dc}= \dfrac{3\sqrt{2}}{ \pi} V_{l-l} = 1.35 V_{l-l}</span></p>
+      <p class="t2" data-step="2"><span class="tex">V_{dc}= \dfrac{3\sqrt{2}}{ \pi} V_{l-l} = 1.35 V_{l-l}</span></p>
       <p class="t2" data-step="2">=540 Vdc for a 400 V grid</p>
+      <h3 class="t2" data-step="3">Line current</h3>
+      <p class="t2" data-step="3"><span class="tex">I_a=\sqrt{\tfrac{2}{3}}\,I_d=0.82\,I_d</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_bridge_currents.svg" alt="Output voltage of the bridge with its average, and the current of phase a" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Average one pulse of 60° around the peak of the line-to-line voltage:</p>
     <p><span class="tex d">V_{dc}=\frac{3}{\pi}\int_{-\pi/6}^{\pi/6}\sqrt2V_{LL}\cos\theta\,d\theta=\frac{3\sqrt2}{\pi}V_{LL}=1.35\,V_{LL}</span></p>
     <p>With <span class="tex">V_{LL}=\sqrt3V_{ph}</span> this is <span class="tex">\frac{3\sqrt6}{\pi}V_{ph}=2.34V_{ph}</span>, twice the half-wave value. A 400 V grid gives 540 V. With a large capacitor and light load the output rises towards the peak, <span class="tex">\sqrt2\cdot400=566</span> V, so choose the ratings for that value.</p>
+    <p><strong>The figure</strong> also answers the question about the current waveforms. With a smooth load current phase a carries <span class="tex">+I_d</span> for 120° around its positive peak, <span class="tex">-I_d</span> for 120° around its negative peak, and nothing between.</p>
+    <p><strong>Click 3:</strong> the current flows during 240° of 360°, so its rms value is <span class="tex">\sqrt{240/360}\,I_d=0.82\,I_d</span>. The commutation time is neglected here. In reality the source inductance makes the edges of <span class="tex">i_a</span> sloped and lowers <span class="tex">V_{dc}</span> a little.</p>
   </aside>
 </section>
 
@@ -205,7 +225,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Half-bridge Tyristor Rectifier</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A13_half_wave_thyristor.svg" alt="Three-phase half-wave thyristor rectifier" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A13_half_wave_thyristor.svg" alt="Three-phase half-wave thyristor rectifier" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -216,16 +236,24 @@
 
 <section class="slide" data-title="Half-bridge Tyristor Rectifier">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Half-bridge Tyristor Rectifier</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.0">
     <div class="txt">
       <p class="t1">Average Voltage?</p>
-      <p class="t1"><span class="tex">V_{dc(\alpha)}= \dfrac{3\sqrt{6}}{2 \pi} V_{ph,rms} cos (\alpha)</span></p>
+      <p class="t3" data-step="1">The pulse keeps its width and starts <span class="tex">\alpha</span> later:</p>
+      <p class="t3" data-step="1"><span class="tex">V_{dc}=\dfrac{3}{2\pi}\displaystyle\int_{-\pi/3+\alpha}^{\pi/3+\alpha}\sqrt2\,V_{ph,rms}\cos\theta\,d\theta</span></p>
+      <div class="callout" data-step="2"><span class="tex">V_{dc(\alpha)}= \dfrac{3\sqrt{6}}{2 \pi} V_{ph,rms} cos (\alpha)</span></div>
+      <p class="t3" data-step="3">230 V, <span class="tex">\alpha=45\degree</span>: <b>190 V</b> instead of 269 V</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_halfwave_alpha.svg" alt="Output voltage at a firing angle of 45 degrees and the average against the firing angle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The conduction interval keeps its length of 120° but starts <span class="tex">\alpha</span> later, so the limits of the integral shift:</p>
     <p><span class="tex d">V_{dc}(\alpha)=\frac{3}{2\pi}\int_{-\pi/3+\alpha}^{\pi/3+\alpha}\sqrt2V_{ph}\cos\theta\,d\theta=\frac{3\sqrt6}{2\pi}V_{ph}\cos\alpha</span></p>
     <p>This holds for continuous load current, for example with a large inductor. With a purely resistive load <span class="tex">v_o</span> cannot become negative. The current is then interrupted for <span class="tex">\alpha&gt;30°</span> and the formula no longer applies.</p>
+    <p><strong>The figure</strong> is drawn for <span class="tex">\alpha=45°</span>. The angle is counted from the crossing of two phase voltages, not from a zero crossing. Until the pulse comes, <span class="tex">v_o</span> follows the old phase and even becomes negative at the end. The orange area minus the small negative part, divided by <span class="tex">2\pi/3</span>, is the average.</p>
+    <p><strong>Click 3:</strong> <span class="tex">269\cdot\cos45°=190</span> V. In the lower plot the average passes zero at 90° and becomes negative beyond, which needs a source on the dc side.</p>
   </aside>
 </section>
 
@@ -233,7 +261,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Full-bridge Tyristor Rectifier</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/3ph_thyristor.svg" alt="Full-bridge Tyristor Rectifier" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/3ph_thyristor.svg" alt="Full-bridge Tyristor Rectifier" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -246,7 +274,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/3phase_thyristor_0.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/3phase_thyristor_0.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -260,7 +288,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/3phase_thyristor_30.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3phase_thyristor_30.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -273,7 +301,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/3phase_thyristor_60.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3phase_thyristor_60.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -286,7 +314,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/3phase_thyristor_90.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3phase_thyristor_90.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -299,7 +327,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/3phase_thyristor_120.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3phase_thyristor_120.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -312,7 +340,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/3phase_thyristor_150.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3phase_thyristor_150.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -325,7 +353,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/3phase_thyristor_180.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3phase_thyristor_180.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p>s</p>
@@ -352,11 +380,14 @@
 
 <section class="slide" data-title="DC/DC Converters">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>DC/DC Converters</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.15">
     <div class="txt">
       <ul><li class="t1"> Buck Converter </li>
         <li class="t1"> Boost Converter </li>
         <li class="t1"> Buck-Boost Converter </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_gains.svg" alt="Voltage ratio of buck, boost and buck-boost converter against the duty cycle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -367,6 +398,7 @@
     <li><strong>Buck-boost:</strong> inductor between switch and diode, any magnitude, inverted polarity.</li>
     </ul>
     <p>One rule solves all of them: in steady state the average voltage of an inductor and the average current of a capacitor are zero.</p>
+    <p><strong>The figure</strong> compares the voltage ratios in continuous conduction. The three points at <span class="tex">D=0.5</span> are <span class="tex">\frac12</span>, 2 and 1. The buck line never leaves the region below 1, the boost curve never enters it, and the buck-boost curve crosses it at <span class="tex">D=0.5</span>. At the same <span class="tex">D</span> the boost curve lies exactly 1 above the buck-boost curve, because <span class="tex">\frac{1}{1-D}-\frac{D}{1-D}=1</span>. The steep part on the right cannot be used in practice: losses pull the real curves down.</p>
   </aside>
 </section>
 
@@ -378,7 +410,7 @@
       <p class="t2" data-step="1"><a href="https://www.plexim.com/academy/power-electronics/buck-conv" target="_blank" rel="noopener">Buck Converter Simulation</a></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/step_down_low_pass.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/step_down_low_pass.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -395,7 +427,7 @@
       <p>CCM: Continuous Conduction Mode</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/buck_converter_voltages.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/buck_converter_voltages.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -409,7 +441,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck Converter, live</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <div class="embed live"><iframe data-src="../../shared/interactive/buck_converter_explorer.html?embed" title="Buck converter explorer" allowfullscreen style="--z:0.85"></iframe></div>
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_converter_explorer.html?embed" title="Buck converter explorer" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
@@ -420,31 +452,44 @@
 
 <section class="slide" data-title="Step-Down (Buck) Converter">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.15">
     <div class="txt">
       <div class="callout" data-step="1"><span class="tex">V_o = D V_d</span></div>
       <p class="t2" data-step="2">Neglecting losses</p>
       <div class="callout" data-step="2"><span class="tex">I_o = I_d/D</span></div>
+      <p class="t3" data-step="3">24 V to 12 V at 5 A: the source gives <b>2.5 A</b> on average, but in pulses of <b>5 A</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B13_buck_currents.svg" alt="Inductor current and chopped input current of the buck converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p><strong>Click 1:</strong> the equal areas give <span class="tex">(V_d-V_o)D=V_o(1-D)</span>, so <span class="tex">V_o=DV_d</span>. The output is the average of the switch-node voltage.</p>
     <p><strong>Click 2:</strong> without losses the input power equals the output power, <span class="tex">V_dI_d=V_oI_o</span>, so <span class="tex">I_o=I_d/D</span>. The converter is a dc transformer with the ratio <span class="tex">D</span>: the voltage goes down, the current goes up. <span class="tex">I_d</span> is the <em>average</em> input current. The instantaneous one is chopped, which is why a buck converter needs an input capacitor.</p>
+    <p><strong>The figure</strong> shows where <span class="tex">I_o=I_d/D</span> comes from without using the power. The source current is the part of the inductor current that flows while the switch is on. Its height is <span class="tex">I_o</span> and its width <span class="tex">DT_s</span>, so its average is <span class="tex">DI_o</span>.</p>
+    <p><strong>Click 3:</strong> the input capacitor has to supply the difference between pulse and average. For <span class="tex">D=0.5</span> and a small ripple its rms current is <span class="tex">I_o\sqrt{D(1-D)}=2.5</span> A.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Voltage Ripple">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Voltage Ripple</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.0">
     <div class="txt">
-      <p class="t2" data-step="1"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{(1-D) T_s^2 }{8LC}</span></p>
-      <p class="t2" data-step="2"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{\pi^2 (1-D) }{2} {\bigg(\dfrac{f_c}{f_s}\bigg)}^2</span></p>
+      <p class="t3" data-step="1">Shaded triangle: <span class="tex">\Delta Q=\tfrac12\cdot\tfrac{T_s}{2}\cdot\tfrac{\Delta i_L}{2}</span></p>
+      <p class="t3" data-step="1"><span class="tex">\Delta V_o=\dfrac{\Delta Q}{C}=\dfrac{\Delta i_L\,T_s}{8C},\;\; \Delta i_L=\dfrac{V_o(1-D)T_s}{L}</span></p>
+      <p class="t2" data-step="2"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{(1-D) T_s^2 }{8LC}</span></p>
+      <p class="t2" data-step="3"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{\pi^2 (1-D) }{2} {\bigg(\dfrac{f_c}{f_s}\bigg)}^2</span></p>
+      <p class="t3" data-step="4"><span class="tex">D=0.5,\; f_s=100\,f_c</span>: <b>0.025 %</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_ripple_charge.svg" alt="Capacitor current with the charge of half a period and the output voltage ripple" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The capacitor takes the ripple of the inductor current. The charge above the average is a triangle with the height <span class="tex">\Delta i_L/2</span> and the base <span class="tex">T_s/2</span>:</p>
     <p><span class="tex d">\Delta V_o=\frac{\Delta Q}{C}=\frac{\Delta i_LT_s}{8C},\qquad \Delta i_L=\frac{V_o(1-D)T_s}{L}</span></p>
-    <p>Together they give <strong>click 1</strong>. <strong>Click 2</strong> uses the corner frequency <span class="tex">f_c=\frac{1}{2\pi\sqrt{LC}}</span>. If <span class="tex">f_c</span> is 100 times lower than <span class="tex">f_s</span> and <span class="tex">D=0.5</span>, the ripple is 0.025%. The load does not appear in CCM. In practice the series resistance of the capacitor often adds more ripple than this formula.</p>
+    <p>That is <strong>click 1</strong>, and together they give <strong>click 2</strong>. <strong>Click 3</strong> uses the corner frequency <span class="tex">f_c=\frac{1}{2\pi\sqrt{LC}}</span>. If <span class="tex">f_c</span> is 100 times lower than <span class="tex">f_s</span> and <span class="tex">D=0.5</span>, the ripple is 0.025%. The load does not appear in CCM. In practice the series resistance of the capacitor often adds more ripple than this formula.</p>
+    <p><strong>The figure:</strong> while <span class="tex">i_C</span> is positive the voltage rises, so <span class="tex">v_o</span> has its minimum and maximum at the zero crossings of <span class="tex">i_C</span>, not at its peaks. The base of the triangle is always <span class="tex">T_s/2</span>, whatever the duty ratio is, because both slopes are cut in the middle.</p>
   </aside>
 </section>
 
@@ -452,7 +497,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/boost_converter.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/boost_converter.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -465,7 +510,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/boost_on_off_voltage.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/boost_on_off_voltage.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -478,7 +523,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Boost Converter, live</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <div class="embed live"><iframe data-src="../../shared/interactive/boost_converter_explorer.html?embed" title="Boost converter explorer" allowfullscreen style="--z:0.85"></iframe></div>
+      <div class="embed live"><iframe data-src="../../shared/interactive/boost_converter_explorer.html?embed" title="Boost converter explorer" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
@@ -506,7 +551,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck-Boost Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/buck_boost.svg" alt="Buck-Boost Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/buck_boost.svg" alt="Buck-Boost Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1" data-step="1"><a href="https://www.plexim.com/academy/power-electronics/buckboost-conv" target="_blank" rel="noopener">Plexim Simulation</a></p>
@@ -526,7 +571,7 @@
       <p class="t2" data-step="1">Switch is ON (Inductor Charges)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A13_buckboost_on.svg" alt="Buck-boost converter, switch on: the source charges the inductor, the capacitor feeds the load" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A13_buckboost_on.svg" alt="Buck-boost converter, switch on: the source charges the inductor, the capacitor feeds the load" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -543,7 +588,7 @@
       <p class="t2" data-step="1">Switch is OFF (Inductor Discharges)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A13_buckboost_off.svg" alt="Buck-boost converter, switch off: the inductor feeds the capacitor and the load" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A13_buckboost_off.svg" alt="Buck-boost converter, switch off: the inductor feeds the capacitor and the load" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -556,7 +601,7 @@
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck-Boost Converter, live</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <div class="embed live"><iframe data-src="../../shared/interactive/buck_boost_converter_explorer.html?embed" title="Buck-boost converter explorer" allowfullscreen style="--z:0.85"></iframe></div>
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_boost_converter_explorer.html?embed" title="Buck-boost converter explorer" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
@@ -580,11 +625,37 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="DC/DC Converters: Comparison">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>DC/DC Converters: Comparison</h2></div></div>
+  <div class="body l-text" style="--fs:1.25">
+    <div class="txt">
+      <table class="tb">
+        <tr><th></th><th>Buck</th><th>Boost</th><th>Buck-boost</th></tr>
+        <tr><td><b>Voltage ratio</b></td><td><span class="tex">D</span></td><td><span class="tex">\dfrac{1}{1-D}</span></td><td><span class="tex">\dfrac{D}{1-D}</span></td></tr>
+        <tr data-step="1"><td><b>Average inductor current</b></td><td><span class="tex">I_o</span></td><td><span class="tex">\dfrac{I_o}{1-D}</span></td><td><span class="tex">\dfrac{I_o}{1-D}</span></td></tr>
+        <tr data-step="2"><td><b>Switch must block</b></td><td><span class="tex">V_d</span></td><td><span class="tex">V_o</span></td><td><span class="tex">V_d+V_o</span></td></tr>
+        <tr data-step="3"><td><b>Input / output current</b></td><td>pulsed / smooth</td><td>smooth / pulsed</td><td>pulsed / pulsed</td></tr>
+        <tr data-step="4"><td><b>24 V, <span class="tex">D=0.5</span>, 1 A load</b></td><td>12 V, blocks 24 V</td><td>48 V, blocks 48 V</td><td>24 V, blocks 48 V</td></tr>
+      </table>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This table collects the results of the last slides. All rows are for continuous conduction and ideal parts.</p>
+    <ul>
+    <li><strong>Click 1, inductor current.</strong> In the buck converter the inductor feeds the output all the time, so its average is <span class="tex">I_o</span>. In the other two it feeds the output only during <span class="tex">1-D</span>, so it must carry more: <span class="tex">I_L(1-D)=I_o</span>.</li>
+    <li><strong>Click 2, switch voltage.</strong> Apply KVL around the switch while the diode conducts. The buck-boost switch sees the sum of both voltages.</li>
+    <li><strong>Click 3, current shape.</strong> The side that has the inductor is smooth, the other side is chopped and needs the better capacitor. The buck-boost inductor sits on neither side.</li>
+    <li><strong>Click 4, example.</strong> The inductor carries 1 A in the buck converter and 2 A in the other two.</li>
+    </ul>
+    <p>The buck-boost converter is the most flexible and the most stressed. The same comparison returns with a transformer: the forward converter inherits the buck column, the flyback the buck-boost column.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="EE464">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>EE464</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://web.archive.org/web/20260222000259id_/http://legendsrevealed.com/entertainment/wp-content/uploads/2015/10/future-continued.jpg" alt="EE464" style="--w:100%"><a class="credit" href="http://legendsrevealed.com/entertainment/wp-content/uploads/2015/10/future-continued.jpg" target="_blank" rel="noopener">legendsrevealed.com (Internet Archive)</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/P00_to_be_continued.svg" alt="To be continued" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t1"> Ćuk Converter </li>

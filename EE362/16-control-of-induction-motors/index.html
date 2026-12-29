@@ -26,7 +26,7 @@
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Full Operating Range of Induction Machines</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/induction_torque.svg" alt="Full Operating Range of Induction Machines" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/induction_torque.svg" alt="Full Operating Range of Induction Machines" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -37,16 +37,20 @@
 
 <section class="slide" data-title="Operation Modes of Induction Motors">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Operation Modes of Induction Motors</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <div class="callout">1- Motoring</div>
       <div class="callout">2- Generating</div>
       <div class="callout">3- Braking (Plugging)</div>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_modes.svg" alt="Power between stator, rotor and shaft in the three modes of an induction machine" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>The slip alone decides the mode: motoring for <span class="tex">0&lt;s&lt;1</span>, generating for <span class="tex">s&lt;0</span>, braking for <span class="tex">s&gt;1</span>.</p>
     <p>For speed control this is important. When a drive lowers its frequency quickly, the synchronous speed falls below the rotor speed. The slip becomes negative and the motor turns into a generator until the rotor has slowed down.</p>
+    <p>In the figure the air-gap power is set to 100 %. The rotor always takes the part <span class="tex">s</span> as heat, and the shaft gets the part <span class="tex">1-s</span>. In braking with <span class="tex">s=2</span> both sides deliver 100 % and the rotor takes 200 %.</p>
   </aside>
 </section>
 
@@ -58,7 +62,7 @@
       <p class="t1">Power Flow: Electrical to Mechanical</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/induction_motor_power_flow.png" alt="Motoring" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/induction_motor_power_flow.png" alt="Motoring" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -76,7 +80,7 @@
       <p class="t1">Power Flow: Mechanical to Electrical</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/induction_generator_power_flow.png" alt="Generating" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/induction_generator_power_flow.png" alt="Generating" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -94,7 +98,7 @@
       <p class="t2">Plugging obtained by interchanging two stator phases</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A08_plugging.svg" alt="Plugging: two stator leads interchanged, electrical and mechanical power become heat in the rotor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A08_plugging.svg" alt="Plugging: two stator leads interchanged, electrical and mechanical power become heat in the rotor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -111,7 +115,7 @@
       <p class="t1"><span class="tex">T_{elec} - T_{load} = J \dfrac{d \omega}{dt}</span></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/motor_drive.png" alt="Machine Dynamics" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/motor_drive.png" alt="Machine Dynamics" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -130,7 +134,7 @@
       <p class="t2">but beware of unstable intersection points.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/load_curve.svg" alt="Machine Dynamics" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/load_curve.svg" alt="Machine Dynamics" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -141,12 +145,15 @@
 
 <section class="slide" data-title="Speed Control Problems">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Speed Control Problems</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:0.95">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Load constant, speed reference is changed </li>
         <li class="t1" data-step="2"> You want the speed constant, but load torque is varying </li>
         <li class="t1" data-step="3"> Both speed reference and load variable </li></ul>
       <p class="t1" data-step="4">We need to modify machine characteristic</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_speed_problems.svg" alt="Three tasks of speed control in the torque-speed plane" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -157,6 +164,7 @@
     <li><strong>Click 3:</strong> both change, as in an electric vehicle.</li>
     </ul>
     <p><strong>Click 4.</strong> The grid gives one fixed motor curve, so each load torque belongs to exactly one speed. To choose the speed we must modify the curve. The torque equation shows what we can change: the voltage <span class="tex">V</span>, the rotor resistance <span class="tex">r_2'</span> and the frequency <span class="tex">f</span>. The number of poles is a fourth possibility, but only in large steps.</p>
+    <p>In the figure the grey curve belongs to the grid, and the blue point is the present operating point. The red point is the one we want. In the first case it moves horizontally, in the second vertically, in the third in both directions. None of the red points lies on the grey curve on its stable side. The dashed curve is the one that a drive has to create, here with another frequency.</p>
   </aside>
 </section>
 
@@ -164,8 +172,8 @@
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Closed Loop Control of an Electrical Machine</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/motor_drive.png" alt="Closed Loop Control of an Electrical Machine" style="--w:100%"></figure>
-      <figure class="fig"><img src="../img/motor_control.svg" alt="Closed Loop Control of an Electrical Machine" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/motor_drive.png" alt="Closed Loop Control of an Electrical Machine" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/motor_control.svg" alt="Closed Loop Control of an Electrical Machine" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -187,7 +195,7 @@
       <p class="t2">Control is limited to a small range as Ns is constant</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/voltage_control.svg" alt="Speed Control Methods" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/voltage_control.svg" alt="Speed Control Methods" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -206,13 +214,37 @@
       <p class="t2">Only applicable to wound rotor induction machines</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/rotor_resistance_control.svg" alt="Speed Control Methods" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/rotor_resistance_control.svg" alt="Speed Control Methods" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>More resistance in the rotor circuit moves the peak to a lower speed. The height of the peak stays the same. The crossing with the load curve moves to the left, and the speed falls.</p>
     <p>The price is the loss. The rotor circuit turns <span class="tex">sP_{ag}</span> into heat. At 70 % speed that is 30 % of the air-gap power. Most of the heat appears in the external rheostat, so the motor survives it, but the energy is lost.</p>
     <p>A second problem is the weak speed hold: with a large resistance the curve is flat, so a small change of the load gives a large change of speed. The method works only with slip rings.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Why Slip Control Wastes Power">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Why Slip Control Wastes Power</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2">Voltage and rotor resistance control keep <span class="tex">\omega_s</span> and raise the slip:</p>
+      <div class="callout"><span class="tex">P_{cu,2} = s\,P_{ag} \qquad \eta_{rotor} = 1-s</span></div>
+      <p class="t3" data-step="1">Constant torque at half speed: 50 % becomes heat</p>
+      <p class="t2" data-step="2">Fan, <span class="tex">T \propto \omega^2</span>, with <span class="tex">x=\omega/\omega_s = 1-s</span>:</p>
+      <p class="t2" data-step="2"><span class="tex">P_{cu,2} \propto s\,x^2 = (1-x)\,x^2</span></p>
+      <p class="t2" data-step="3">Maximum at <span class="tex">x = \tfrac23</span>: <span class="tex">\;\tfrac{4}{27} = 15\,\%</span> of <span class="tex">T_N\,\omega_s</span></p>
+      <p class="t3" data-step="3">Change <span class="tex">\omega_s</span> instead, and the slip stays small</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_slip_loss.svg" alt="Rotor loss of a fan drive with slip control and with frequency control" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both methods seen so far, lower voltage and more rotor resistance, leave the synchronous speed at its value. The torque needs the air-gap power <span class="tex">P_{ag}=T\omega_s</span>, whatever the rotor speed is. Only the part <span class="tex">1-s</span> reaches the shaft.</p>
+    <p><strong>Click 1.</strong> With constant torque the loss grows in proportion to the slip. At half speed the rotor circuit burns as much power as the shaft delivers. With voltage control this heat stays inside the motor.</p>
+    <p><strong>Click 2 and 3.</strong> For a fan the torque falls with the square of the speed, so the loss has a maximum. Set the derivative of <span class="tex">x^2-x^3</span> to zero: <span class="tex">x=2/3</span>. In the figure the loss is divided by the rated shaft power at 97.2 % speed, so the maximum is 16 %. This is six times the rotor loss of rated operation, while the fan on the shaft moves less air for cooling. This is why voltage control is used only for small fans.</p>
+    <p>The green curve is the rotor loss with constant <span class="tex">V/f</span>. The slip speed follows the torque, and the loss at low speed is almost zero.</p>
   </aside>
 </section>
 
@@ -224,7 +256,7 @@
       <p class="t3" data-step="1">What happens if we change the synchronous speed by changing the stator voltage frequency?</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/stator_frequency.svg" alt="Speed Control Methods" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/stator_frequency.svg" alt="Speed Control Methods" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -239,12 +271,15 @@
 
 <section class="slide" data-title="Linear Approximation of Torque">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Linear Approximation of Torque</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.0">
     <div class="txt">
       <h3>Accurate torque expression</h3>
       <p class="t2">Valid for all values of slip</p>
       <p class="t2"><span class="tex">T_e = \dfrac{3 V_{th}^2}{(R_{th}+\dfrac{r'_2}{s})^2 + (X_{th}+X'_2)^2}\dfrac{r'_2}{s \omega_s}</span></p>
       <p class="t2">However, under steady-state conditions, slip is usually very small (&lt;5%)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_thevenin.svg" alt="Thevenin equivalent circuit of the induction machine" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -252,17 +287,21 @@
     <p><span class="tex d">I_2' = \frac{V_{th}}{\sqrt{(R_{th}+r_2'/s)^2+(X_{th}+X_2')^2}}, \qquad T_e = \frac{3 I_2'^2\, r_2'/s}{\omega_s}</span></p>
     <p>Use the synchronous speed <span class="tex">\omega_s</span> here, not the rotor speed, because <span class="tex">3I_2'^2r_2'/s</span> is the air-gap power and not the mechanical power. This is a common mistake.</p>
     <p>In steady state the slip is below about 5 %. Then most terms of the equation can be dropped, as the next slide shows.</p>
+    <p>The figure shows this circuit. The three elements in the upper wire limit the current. The resistance <span class="tex">r_2'/s</span> takes the whole air-gap power and is the only element that depends on the speed.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Linear Approximation of Torque">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Linear Approximation of Torque</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <p class="t1"><span class="tex">s &lt; 0.05</span></p>
       <p class="t1"><span class="tex">\dfrac{r_2'}{s} &gt;&gt; R_{th}, X_{th}, X_{2}'</span></p>
       <p class="t2">Torque equation becomes</p>
       <p class="t2" data-step="1"><span class="tex">T_{e} \approx \dfrac{3 V_{th}^2 s}{r'_2 \omega_s}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B08_thevenin_small_slip.svg" alt="The same circuit at small slip: only r2/s remains" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -270,38 +309,48 @@
     <p><strong>Click 1.</strong></p>
     <p><span class="tex d">T_e \approx \frac{3V_{th}^2}{(r_2'/s)^2}\cdot\frac{r_2'}{s\,\omega_s} = \frac{3V_{th}^2\,s}{r_2'\,\omega_s}</span></p>
     <p>The rotor is almost purely resistive at small slip, so the current is in phase with the air-gap voltage and proportional to the slip.</p>
+    <p>What remains in the circuit is one source and one resistance. The current is <span class="tex">V_{th}/(r_2'/s)</span> and the air-gap power <span class="tex">3V_{th}^2/(r_2'/s)</span>. Divide it by <span class="tex">\omega_s</span> to get the torque on the slide.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Linear Approximation of Torque">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Linear Approximation of Torque</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <p class="t1"><span class="tex">T_{e} \approx \dfrac{3 V_{th}^2 s}{r'_2 \omega_s}</span></p>
       <p class="t1"><span class="tex">T_{e} \approx k s</span></p>
       <p class="t1">(only valid for small values of s)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_linear.svg" alt="Exact torque and linear approximation against slip" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>For a fixed supply everything except the slip is constant, so <span class="tex">T_e\approx ks</span>. The curve near synchronous speed is a straight line.</p>
     <p>This gives quick answers. If a motor has 3 % slip at rated torque, it has 1.5 % at half torque. At 1.5 times the torque the slip is about 4.5 %.</p>
     <p>Do not use the line for the starting torque or near the peak. There the leakage reactance limits the current, and the formula gives values that are far too large.</p>
+    <p>The figure compares the line with the exact curve of a 15 kW motor (<span class="tex">R_1=0.3\ \Omega</span>, <span class="tex">r_2'=0.25\ \Omega</span>, <span class="tex">X_1+X_2'=1.6\ \Omega</span>, <span class="tex">X_m=25\ \Omega</span>). The line gives 3 % too much torque at <span class="tex">s=0.01</span>, 10 % at <span class="tex">s=0.03</span> and more than twice the real torque at <span class="tex">s=0.15</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Variable Stator Voltage Frequency">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Variable Stator Voltage Frequency</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <p class="t2">What happens if we reduce f, with constant V?</p>
       <p class="t1" data-step="1"><span class="tex">E = 4.44 f_s N_s \Phi</span></p>
       <p class="t1" data-step="1">Motor core starts saturating which is not desirable!</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B08_saturation.svg" alt="Magnetization curve and magnetizing current at 50 Hz and at 40 Hz with the same voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The applied voltage is almost equal to the induced voltage <span class="tex">E = 4.44 f_s N_s\Phi</span>. With constant <span class="tex">V</span> the product <span class="tex">f_s\Phi</span> is constant.</p>
     <p><strong>Click 1.</strong> At half the frequency the flux would have to double. The iron is already near the knee of its magnetization curve at rated flux, so it saturates. The magnetizing current becomes many times larger, and iron loss and copper loss overheat the motor.</p>
     <p>The rule is simple: when you lower the frequency, lower the voltage too.</p>
+    <p>In the figure the frequency falls only from 50 to 40 Hz at constant voltage. The flux has to rise by 25 %. Because of the knee of the magnetization curve the peak of the magnetizing current becomes 3.4 times larger, and its rms value 2.8 times. The current is no longer sinusoidal: it has high peaks where the flux is at its maximum. At 25 Hz the current would be far outside the diagram.</p>
+    <p>The curve is a typical one for a machine, <span class="tex">i_m=0.65\,\Phi+0.35\,\Phi^9</span> in per unit. The exact shape depends on the steel and the air gap.</p>
   </aside>
 </section>
 
@@ -313,7 +362,7 @@
       <p class="t3">Reduction of torque under constant voltage with increasing frequency</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/torque_freq.svg" alt="Variable Stator Voltage Frequency" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/torque_freq.svg" alt="Variable Stator Voltage Frequency" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -343,13 +392,38 @@
       <p class="t2">Stator voltage is varied with frequency to eliminate torque reduction</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/constant_flux.svg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/constant_flux.svg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>With constant flux the torque depends only on the slip speed. The curve keeps its shape and its height and slides along the speed axis. Compare it with the constant-voltage curves two slides before.</p>
     <p>With the load torque <span class="tex">T_L</span> the five operating points lie on a horizontal line. The distance <span class="tex">\omega_{sl}</span> to the synchronous speed is the same for each frequency. The rotor loss <span class="tex">T\omega_{sl}</span> is therefore the same too, and the drive is efficient at low speed.</p>
     <p>Watch the difference between slip and slip speed. If the slip speed is 60 rpm, the slip is 4 % at 1500 rpm and 10 % at 600 rpm.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Constant Flux: Torque Depends on Slip Speed">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant Flux: Torque Depends on Slip Speed</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">Linear torque equation, with <span class="tex">s = \omega_{sl}/\omega_s</span>:</p>
+      <p class="t2"><span class="tex">T_e \approx \dfrac{3V^2 s}{r'_2\,\omega_s} = \dfrac{3V^2}{r'_2\,\omega_s}\cdot\dfrac{\omega_{sl}}{\omega_s}</span></p>
+      <div class="callout" data-step="1"><span class="tex">T_e \approx \dfrac{3}{r'_2}\left(\dfrac{V}{\omega_s}\right)^2 \omega_{sl}</span></div>
+      <p class="t3" data-step="1"><span class="tex">V/f</span> constant: only <span class="tex">\omega_{sl}</span> is left, for every frequency</p>
+      <p class="t2" data-step="2">Peak: <span class="tex">X = 2\pi f_s L</span> falls with the frequency</p>
+      <p class="t2" data-step="2"><span class="tex">T_{max} \approx \dfrac{3V^2}{2\,\omega_s X} \propto \left(\dfrac{V}{f_s}\right)^2</span> = constant</p>
+      <p class="t3" data-step="3">15 kW motor: 98 N·m needs about 40 rpm of slip speed at 50, 30 and 15 Hz</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_slip_speed.svg" alt="Torque against slip speed for three frequencies with constant flux: one single curve" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the reason for the parallel curves on the previous slide.</p>
+    <p><strong>Click 1.</strong> Replace the slip by the slip speed <span class="tex">\omega_{sl}=\omega_s-\omega_m</span>. The voltage and the synchronous speed then appear only as the ratio <span class="tex">V/\omega_s</span>, and this ratio is proportional to the flux. If it is constant, the torque does not know which frequency is applied.</p>
+    <p><strong>Click 2.</strong> The leakage reactance is proportional to the frequency, so the maximum torque contains the same ratio. Height and shape of the curve stay the same. Here <span class="tex">V</span> is the phase voltage, <span class="tex">\omega_s</span> the mechanical synchronous speed.</p>
+    <p><strong>Click 3.</strong> In the figure the three curves of 50, 30 and 15 Hz lie on top of each other. They are calculated with the full equation. The dashed line is the linear formula. A drive uses this curve in the other direction: to get a torque, it sets the slip speed.</p>
+    <p>The stator resistance is neglected here. The slide after the animation shows where this fails.</p>
   </aside>
 </section>
 
@@ -371,6 +445,31 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Low Frequency: Voltage Boost">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Low Frequency: Voltage Boost</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2">Not <span class="tex">V/f</span> but <span class="tex">E/f</span> must stay constant:</p>
+      <p class="t2"><span class="tex">\hat V = \hat E + (R_1 + jX_1)\,\hat I_1</span></p>
+      <p class="t3" data-step="1"><span class="tex">X_1</span> falls with <span class="tex">f</span>, but <span class="tex">R_1</span> does not. 15 kW motor: <span class="tex">R_1 I = 7.9</span> V</p>
+      <p class="t2" data-step="1">50 Hz: 231 V, drop on <span class="tex">R_1</span> <b>3 %</b></p>
+      <p class="t2" data-step="1">5 Hz: 23 V, drop on <span class="tex">R_1</span> <b>34 %</b></p>
+      <p class="t3" data-step="2">At 5 Hz the maximum torque is 77 N·m, below the rated 98 N·m</p>
+      <div class="callout" data-step="3"><span class="tex">V = \dfrac{V_{rated}}{f_{rated}}\,f + V_{boost}</span> at low <span class="tex">f</span></div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_boost.svg" alt="Torque curves at 3, 5, 10, 25 and 50 Hz without and with voltage boost" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The derivation before used <span class="tex">E\approx V</span>. This fails at low frequency.</p>
+    <p><strong>Click 1.</strong> The voltage falls with the frequency, the resistive drop does not. At 5 Hz a third of the voltage is lost before it can produce flux.</p>
+    <p><strong>Click 2.</strong> The upper plot shows the result. The numbers at the curves are the frequencies in Hz. The red curve for 5 Hz stays below the rated torque, so a loaded conveyor or crane would not start.</p>
+    <p><strong>Click 3.</strong> With 8 V of extra voltage at standstill, reduced linearly to zero at 50 Hz, the 5 Hz curve reaches 132 N·m.</p>
+    <p>Too much boost is dangerous. At no load the drop on <span class="tex">R_1</span> is small, and the full 30 V instead of 23 V act on the flux at 5 Hz: about 30 % too much, and the core saturates. A motor with a fixed boost gets hot at low speed without any load. Better drives measure the current and add <span class="tex">R_1I</span> only when it is there (IR compensation). <span class="tex">R_1</span> also changes by up to 40 % between a cold and a hot motor.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Constant V/f Operation (or Constant Flux)">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant V/f Operation (or Constant Flux)</h2></div></div>
   <div class="body l-stack" style="--fs:1.1">
@@ -378,7 +477,7 @@
       <p class="t2">Use a Variable Voltage-Frequency Drive (VFD)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A08_vfd_control.svg" alt="Variable frequency drive with constant V/f control" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A08_vfd_control.svg" alt="Variable frequency drive with constant V/f control" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -401,7 +500,7 @@
       <p class="t3">For curious students: <a href="https://www.electrical4u.com/variable-frequency-drive/" target="_blank" rel="noopener">Variable Frequency Drive</a>, <a href="https://www.vfds.com/blog/what-is-a-vfd" target="_blank" rel="noopener">What is VFD?</a>, <a href="https://www.youtube.com/watch?v=6bPhAHe-37U" target="_blank" rel="noopener">Basics of the Inverter</a>, <a href="https://www.youtube.com/watch?v=ln9VZIL8rVs" target="_blank" rel="noopener">How Inverters Work?</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A08_vfd_power.svg" alt="Power circuit of a variable frequency drive: diode bridge, dc bus, IGBT inverter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A08_vfd_power.svg" alt="Power circuit of a variable frequency drive: diode bridge, dc bus, IGBT inverter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -423,7 +522,7 @@
       <p class="t3">If we set the slip to the point where max torque is produced (<span class="tex">s_{max-T}</span>), the machine can be accelerated quickly.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/constant_torque.svg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/constant_torque.svg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -440,7 +539,7 @@
       <p class="t3"><a href="https://youtu.be/LpaLgF1uLB8?t=38s" target="_blank" rel="noopener">Tesla Insane Mode</a>, <a href="https://youtu.be/Y8-S7FghyEA?t=27s" target="_blank" rel="noopener">Tesla Insane Mode- Slow Motion</a>, <a href="https://www.youtube.com/watch?v=EEU1nmvb3pA" target="_blank" rel="noopener">Tesla Model S P100D vs Dodge Demon 170</a>, <a href="https://www.youtube.com/watch?v=nyYukYVDeVw" target="_blank" rel="noopener">Tesla Model S Plaid vs Bugatti Chiron</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://i.redd.it/a3ar6o7rlzyz.jpg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"><a class="credit" href="https://i.redd.it/a3ar6o7rlzyz.jpg" target="_blank" rel="noopener">i.redd.it</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://i.redd.it/a3ar6o7rlzyz.jpg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"><a class="credit" href="https://i.redd.it/a3ar6o7rlzyz.jpg" target="_blank" rel="noopener">i.redd.it</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -457,7 +556,7 @@
       <p class="t3"><a href="https://youtu.be/LpaLgF1uLB8?t=38s" target="_blank" rel="noopener">Tesla Insane Mode</a>, <a href="https://youtu.be/Y8-S7FghyEA?t=27s" target="_blank" rel="noopener">Tesla Insane Mode- Slow Motion</a>, <a href="https://www.youtube.com/watch?v=EEU1nmvb3pA" target="_blank" rel="noopener">Tesla Model S P100D vs Dodge Demon 170</a>, <a href="https://www.youtube.com/watch?v=nyYukYVDeVw" target="_blank" rel="noopener">Tesla Model S Plaid vs Bugatti Chiron</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://cdn.shopify.com/s/files/1/0196/5170/files/Tesla-Model-S-Plaid-vs-Porsche-Taycan-Turbo-S-vs-Lucid-Air-Grand-Touring.jpg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"><a class="credit" href="https://cdn.shopify.com/s/files/1/0196/5170/files/Tesla-Model-S-Plaid-vs-Porsche-Taycan-Turbo-S-vs-Lucid-Air-Grand-Touring.jpg" target="_blank" rel="noopener">cdn.shopify.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://cdn.shopify.com/s/files/1/0196/5170/files/Tesla-Model-S-Plaid-vs-Porsche-Taycan-Turbo-S-vs-Lucid-Air-Grand-Touring.jpg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"><a class="credit" href="https://cdn.shopify.com/s/files/1/0196/5170/files/Tesla-Model-S-Plaid-vs-Porsche-Taycan-Turbo-S-vs-Lucid-Air-Grand-Touring.jpg" target="_blank" rel="noopener">cdn.shopify.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -474,7 +573,7 @@
       <p class="t2">If the torque is kept constant at high speeds, power limit will be exceeded.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/field_weakening.svg" alt="Flux Weakening Range" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/field_weakening.svg" alt="Flux Weakening Range" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -495,7 +594,7 @@
       <p class="t2">Operation of an induction machine is determined by: phase voltage, magnetic flux, phase current, cooling capability, mechanical constraints</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/capability_induction.svg" alt="Flux Weakening Range" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/capability_induction.svg" alt="Flux Weakening Range" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -545,6 +644,31 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Flux Weakening: Where Does Constant Power End?">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Flux Weakening: Where Does Constant Power End?</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2">Above <span class="tex">\omega_{base}</span>: <span class="tex">V</span> constant, <span class="tex">\Phi \propto 1/\omega</span></p>
+      <p class="t2" data-step="1">Limit of the machine: <span class="tex">\;T_{max} = T_{max,0}\left(\dfrac{\omega_{base}}{\omega}\right)^2</span></p>
+      <p class="t2" data-step="2">Constant power needs: <span class="tex">\;T = T_{rated}\,\dfrac{\omega_{base}}{\omega}</span></p>
+      <p class="t3" data-step="3">Both are equal at <span class="tex">\omega_{BT}</span>:</p>
+      <div class="callout" data-step="3"><span class="tex">\dfrac{\omega_{BT}}{\omega_{base}} = \dfrac{T_{max,0}}{T_{rated}}</span></div>
+      <p class="t2" data-step="4">15 kW motor: <span class="tex">T_{max,0} = 2.6\,T_{rated}</span></p>
+      <p class="t2" data-step="4">constant power up to about <b>2.6 times</b> base speed</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_fw_limit.svg" alt="Maximum torque and constant-power torque against speed, crossing at the breakdown speed" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The maximum torque is proportional to <span class="tex">(V/f)^2</span>. With constant voltage it falls with the square of the speed.</p>
+    <p><strong>Click 2.</strong> For constant power the torque has to fall only with the first power of the speed.</p>
+    <p><strong>Click 3.</strong> The steeper curve reaches the other one at the speed <span class="tex">\omega_{BT}</span>. The overload capability of the motor at base speed decides how far its constant power range goes. Because <span class="tex">T_{max}\approx3V^2/(2\omega_sX)</span>, a motor for a wide speed range needs a <strong>small leakage reactance</strong>. This contradicts the wish for a small starting current, but a motor at an inverter never starts directly.</p>
+    <p><strong>Click 4.</strong> The simple formula gives 2.6. The curves are calculated with the stator resistance, which loses importance at high frequency, so they meet at 2.9.</p>
+    <p>A drive keeps a margin of 20 to 30 % to the pull-out torque. Its usable range is therefore a little shorter than the calculated one. Beyond <span class="tex">\omega_{BT}</span> the motor can still run, but with less power.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Rotor Resistance Control">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Rotor Resistance Control</h2></div></div>
   <div class="body l-stack" style="--fs:1.2">
@@ -553,7 +677,7 @@
       <p class="t2">Rotor Currents are dissipated as heat</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A08_rotor_resistance_wind.svg" alt="Wound-rotor generator with rotor resistors: 70 % electric energy, 30 % heat" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A08_rotor_resistance_wind.svg" alt="Wound-rotor generator with rotor resistors: 70 % electric energy, 30 % heat" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -569,7 +693,7 @@
       <p class="t1">Use a Converter to Increase Efficiency</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A08_slip_recovery.svg" alt="Slip energy recovery: a converter feeds the rotor energy back to the grid" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A08_slip_recovery.svg" alt="Slip energy recovery: a converter feeds the rotor energy back to the grid" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -582,7 +706,7 @@
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators(<a href="http://en.wikipedia.org/wiki/Doubly_fed_electric_machine" target="_blank" rel="noopener">DFIG</a>)</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://api.intechopen.com/media/chapter/17118/media/image3.png" alt="Doubly-fed Induction Generators(DFIG)" style="--w:1395px"><a class="credit" href="https://api.intechopen.com/media/chapter/17118/media/image3.png" target="_blank" rel="noopener">api.intechopen.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://api.intechopen.com/media/chapter/17118/media/image3.png" alt="Doubly-fed Induction Generators(DFIG)" style="--w:1395px"><a class="credit" href="https://api.intechopen.com/media/chapter/17118/media/image3.png" target="_blank" rel="noopener">api.intechopen.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -596,6 +720,32 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="DFIG: How Much Power Goes through the Converter?">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>DFIG: How Much Power Goes through the Converter?</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2">Losses neglected, power counted towards the grid:</p>
+      <p class="t2" data-step="1">Stator: <span class="tex">P_s = T\,\omega_s</span>, shaft: <span class="tex">P_m = T\,\omega_m = (1-s)\,P_s</span></p>
+      <div class="callout" data-step="2"><span class="tex">P_r = P_m - P_s = -s\,P_s</span></div>
+      <p class="t3" data-step="2"><span class="tex">s &lt; 0</span> (fast): the rotor delivers power too</p>
+      <p class="t3" data-step="2"><span class="tex">s &gt; 0</span> (slow): the rotor takes power back</p>
+      <p class="t2" data-step="3">2 MW turbine at <span class="tex">1.3\,n_s</span>:</p>
+      <p class="t2" data-step="3">stator <b>1.54 MW</b>, rotor <b>0.46 MW</b></p>
+      <p class="t3" data-step="3">The converter handles only 23 % of the power</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_dfig.svg" alt="Stator, rotor and total power of a doubly-fed generator against speed" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The torque at the shaft is the same as the torque of the field. The field turns with <span class="tex">\omega_s</span> and the shaft with <span class="tex">\omega_m</span>, so the two powers differ by the factor <span class="tex">1-s</span>.</p>
+    <p><strong>Click 2.</strong> The difference passes through the slip rings and the converter. Above synchronous speed the slip is negative and the rotor power is positive.</p>
+    <p><strong>Click 3.</strong> At 1.3 times synchronous speed: <span class="tex">P_s=2/1.3=1.54</span> MW. The rest is rotor power.</p>
+    <p>The curves assume that the turbine follows its best operating point, where the power grows with <span class="tex">n^3</span>. Below <span class="tex">n_s</span> the wind is weak, so the power taken by the rotor is small, 0.13 MW at <span class="tex">0.7\,n_s</span>.</p>
+    <p>The price for the small converter: the stator is connected directly to the grid. During a short circuit in the grid large currents are induced in the rotor, and the converter needs a protection circuit (crowbar). New large turbines often use a converter for the full power for this reason.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Doubly-fed Induction Generators">
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
   <div class="body l-stack" style="--fs:1.1">
@@ -603,7 +753,7 @@
       <p class="t2">Used in most wind turbines</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.thewindpower.net/images/image9167.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://www.thewindpower.net/images/image9167.jpg" target="_blank" rel="noopener">thewindpower.net</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.thewindpower.net/images/image9167.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://www.thewindpower.net/images/image9167.jpg" target="_blank" rel="noopener">thewindpower.net</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -619,7 +769,7 @@
       <p class="t2">Used in most wind turbines</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/OPW/96445B7D-9B5F-8A1A-10E05B9E7AFD97F7.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/OPW/96445B7D-9B5F-8A1A-10E05B9E7AFD97F7.jpg" target="_blank" rel="noopener">cached.imagescaler.hbpl.co.uk</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/OPW/96445B7D-9B5F-8A1A-10E05B9E7AFD97F7.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/OPW/96445B7D-9B5F-8A1A-10E05B9E7AFD97F7.jpg" target="_blank" rel="noopener">cached.imagescaler.hbpl.co.uk</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -635,7 +785,7 @@
       <p class="t2">Used in most wind turbines</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/MPW/0C9FABCC-CACF-B0B0-F1CD48C63AD088C7.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/MPW/0C9FABCC-CACF-B0B0-F1CD48C63AD088C7.jpg" target="_blank" rel="noopener">cached.imagescaler.hbpl.co.uk</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/MPW/0C9FABCC-CACF-B0B0-F1CD48C63AD088C7.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/MPW/0C9FABCC-CACF-B0B0-F1CD48C63AD088C7.jpg" target="_blank" rel="noopener">cached.imagescaler.hbpl.co.uk</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -648,7 +798,7 @@
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://www.eurotrib.com/files/3/090312_nacelle_C_Power.jpg" alt="Doubly-fed Induction Generators" style="--w:100%"><a class="credit" href="http://www.eurotrib.com/files/3/090312_nacelle_C_Power.jpg" target="_blank" rel="noopener">eurotrib.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/photo_nacelle.jpg" alt="Nacelle of a wind turbine" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Nacelle_of_Turbine_Tower_No_26_-_geograph.org.uk_-_824692.jpg" target="_blank" rel="noopener">Paul Anderson, CC BY-SA 2.0</a></figure>
     </div>
     <div class="txt">
       <p class="t1">RePower 6 MW, <a href="http://en.wikipedia.org/wiki/BARD_Offshore_1" target="_blank" rel="noopener">Bard Turbines</a></p>
@@ -664,7 +814,7 @@
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://notrickszone.com/wp-content/uploads/2014/09/Bard-Offshore-windpark.jpg" alt="Doubly-fed Induction Generators" style="--w:100%"><a class="credit" href="http://notrickszone.com/wp-content/uploads/2014/09/Bard-Offshore-windpark.jpg" target="_blank" rel="noopener">notrickszone.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://notrickszone.com/wp-content/uploads/2014/09/Bard-Offshore-windpark.jpg" alt="Doubly-fed Induction Generators" style="--w:100%"><a class="credit" href="http://notrickszone.com/wp-content/uploads/2014/09/Bard-Offshore-windpark.jpg" target="_blank" rel="noopener">notrickszone.com</a></figure>
     </div>
     <div class="txt">
       <p class="t1"><a href="https://www.renewable-technology.com/projects/bard-offshore-i-bo1-north-sea/" target="_blank" rel="noopener">Bard Offshore Wind Farm</a></p>
@@ -680,7 +830,7 @@
   <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://c2.staticflickr.com/4/3468/3400738277_70cde9f67c_b.jpg" alt="Doubly-fed Induction Generators" style="--w:100%"><a class="credit" href="https://c2.staticflickr.com/4/3468/3400738277_70cde9f67c_b.jpg" target="_blank" rel="noopener">c2.staticflickr.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://c2.staticflickr.com/4/3468/3400738277_70cde9f67c_b.jpg" alt="Doubly-fed Induction Generators" style="--w:100%"><a class="credit" href="https://c2.staticflickr.com/4/3468/3400738277_70cde9f67c_b.jpg" target="_blank" rel="noopener">c2.staticflickr.com</a></figure>
     </div>
     <div class="txt">
       <p class="t1"><a href="https://www.renewable-technology.com/projects/bard-offshore-i-bo1-north-sea/" target="_blank" rel="noopener">Bard Offshore Wind Farm</a></p>
@@ -876,6 +1026,28 @@
     <li><strong>Mechanical power</strong> <span class="tex">P=T\omega</span>: jumps with the torque, falls again and ends higher than before: <span class="tex">91\cdot101.6=9.2</span> kW at A and <span class="tex">91\cdot122.5=11.2</span> kW at B.</li>
     </ul>
     <p>If the initial slip lies beyond the peak of the new curve, the torque first rises to its maximum before it falls.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="2016-MT2: Solution of e) and f)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>2016-MT2: Solution of e) and f)</h2></div></div>
+  <div class="body l-stack" style="--fs:0.95">
+    <div class="txt">
+      <p class="t3">Calculated with a total leakage reactance of 2 Ω (at 50 Hz) and <span class="tex">J = 2</span> kg·m², which the question does not give. A: 970 rpm, B: 1170 rpm.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B08_crane_step.svg" alt="Path from A to B in the torque-speed plane, and speed, torque and power against time" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Left the two torque curves, right the three time functions of part f).</p>
+    <ol>
+    <li>The frequency jumps at <span class="tex">t=0</span>. The speed is still 970 rpm. The operating point moves vertically from A to the 60 Hz curve, to about 380 N·m.</li>
+    <li>The torque is much larger than 91 N·m and accelerates the load. The point follows the 60 Hz curve (green path).</li>
+    <li>At 1170 rpm motor and load torque are equal again: point B.</li>
+    </ol>
+    <p>The speed is continuous, torque and power jump. The torque ends at the value at which it started. The power ends higher, 11.2 kW instead of 9.2 kW, because the speed is higher. In between the motor delivers almost 40 kW, 2.4 times its rated power. A real drive would not let the frequency jump. It raises it with a ramp, so that motor and inverter stay within their current limits.</p>
+    <p>With another leakage reactance or inertia the height of the jump and the time scale change, but not the end points. The electrical transients are neglected.</p>
   </aside>
 </section>
 

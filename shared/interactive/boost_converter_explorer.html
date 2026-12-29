@@ -85,39 +85,46 @@
   .nav b{margin-right:10px;color:var(--fg)}
   body.embed .nav{display:none}
 </style>
+<link rel="stylesheet" href="powerlab.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
     <h1 id="h1"></h1>
     <div class="nav" id="nav"></div>
     <p>V<sub>d</sub> = 24 V, ideal switch and diode, large C (V<sub>o</sub> ≈ constant; tick <i>Show output ripple</i> to see its small variation)</p>
+    <p>By Ozan Keysan, PowerLab layout</p>
   </header>
 
-  <svg id="ckt" viewBox="20 6 580 182" role="img" aria-label="Converter circuit with animated current flow"></svg>
-  <div class="legend" id="legend"></div>
-  <svg id="wf" role="img" aria-label="Switch state, voltage and current waveforms">
+  <div class="vis"><svg id="ckt" viewBox="20 6 580 182" role="img" aria-label="Converter circuit with animated current flow"></svg>
+  <div class="legend" id="legend"></div></div>
+  <div class="curves"><svg id="wf" role="img" aria-label="Switch state, voltage and current waveforms">
     <g id="wfs"></g><g id="wfc"></g>
-  </svg>
+  </svg></div>
 
   <div class="controls">
     <div class="buttons">
-      <span class="lbl">Preset:</span>
-      <button id="pC">CCM</button><button id="pB">Boundary</button><button id="pD">DCM</button>
-      <span class="sep"></span>
       <button id="play">▶ Play</button><button id="slow">Slow</button>
+      <span class="sep"></span>
+      <button id="pC">CCM</button><button id="pB">Boundary</button><button id="pD">DCM</button>
     </div>
     <div class="slider"><label for="D">D = <span id="Dv"></span></label><input id="D" type="range" min="0.05" step="0.01"></div>
     <div class="slider"><label for="R">R = <span id="Rv"></span></label><input id="R" type="range"></div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
     <div class="slider"><label for="L">L = <span id="Lv"></span></label><input id="L" type="range" min="20" max="400" step="5"></div>
     <div class="slider"><label for="F">f<sub>s</sub> = <span id="Fv"></span></label><input id="F" type="range" min="10" max="200" step="5"></div>
     <label class="chk"><input type="checkbox" id="rip"> Show output ripple</label>
     <div class="slider" id="Cbox" style="display:none"><label for="C">C = <span id="Cv"></span></label><input id="C" type="range" min="0.3" max="2" step="0.01"></div>
     <div class="slider"><label for="tc">t = <span id="tcv"></span></label><input id="tc" type="range" min="0" max="1.999" step="0.001"></div>
+    </div>
   </div>
 
-  <div class="explain" id="explain"></div>
-  <div class="readout" id="out"></div>
+  <div class="info">
+    <div class="key" id="key"></div>
+    <div class="explain" id="explain"></div>
+    <div class="readout" id="out"></div>
+  </div>
 
   <div class="quiz">
     <h3>Check yourself <span id="qn"></span></h3>
@@ -153,6 +160,9 @@
   LIn.value = q.has('L') ? +q.get('L') : 100; tcIn.value = 0.2;
   FIn.value = q.has('fs') ? +q.get('fs') : 50;
   CIn.value = Math.log10(q.has('C') ? +q.get('C') : 10); ripIn.checked = q.has('C');
+  const EMB = q.has('embed');
+  $('more').onclick = () => $('morebox').classList.toggle('open');
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
   let playing = q.get('play') !== '0', slow = false, last = null, dirty = true;
 
   // ---------- helpers ----------
@@ -226,7 +236,10 @@
     const mode = s.boundary ? `<span class="badge" style="background:#a16207">Boundary</span>` :
       s.ccm ? `<span class="badge" style="background:var(--vx)">CCM</span>` : `<span class="badge" style="background:var(--cap)">DCM</span>`;
     const ratio = s.Vo / VD, eq = s.ccm || s.boundary;
-    $('out').innerHTML = `
+    $('key').innerHTML = `<div><small>${BB ? '|V<sub>o</sub>|' : 'V<sub>o</sub>'}</small><b style="color:var(--vx)">${f1(s.Vo)} V</b><small>${eq ? '= ' + CFG.ratio + ' · V<sub>d</sub>' : 'more than ' + CFG.ratio + ' · V<sub>d</sub>'}</small></div>
+      <div><small>Δi<sub>L</sub></small><b style="color:var(--on)">${f2(s.Imax - s.Imin)} A</b><small>${f2(s.Imin)} to ${f2(s.Imax)} A</small></div>
+      <div><small>Conduction</small><b>${s.boundary ? 'Boundary' : s.ccm ? 'Continuous' : 'Discontinuous'}</b><small>I<sub>o</sub> = ${f2(s.Io)} A, limit ${f2(s.IoB)} A</small></div>`;
+    $('out').innerHTML = EMB ? (s.rip ? `<div><span class="k">ΔV<sub>o</sub> =</span> <b style="color:var(--vo)">${fV(s.dV)}</b> <span class="k">(${(100 * s.dV / s.Vo).toFixed(2)} % of V<sub>o</sub>)</span></div>` : '') : `
       <div><span class="k">Mode:</span> ${mode} <span class="k">I<sub>o</sub> ${s.boundary ? '≈' : s.Io >= s.IoB ? '≥' : '<'} ${CFG.IB} = ${f2(s.IoB)} A</span></div>
       <div><span class="k">${BB ? '|V<sub>o</sub>|' : 'V<sub>o</sub>'} =</span> <b>${f1(s.Vo)} V</b> <span class="k">(V<sub>o</sub>/V<sub>d</sub> = ${ratio.toFixed(3)} ${eq ? '= ' + CFG.ratio : '> ' + CFG.ratio + ' = ' + s.Mccm.toFixed(3)})</span>${BB ? ' <span class="k">· inverted polarity</span>' : ''}</div>
       <div><span class="k">I<sub>o</sub> = V<sub>o</sub>/R =</span> <b>${f2(s.Io)} A</b></div>
@@ -248,18 +261,14 @@
   // ---------- waveform layout ----------
   let Lw = {};
   function setLayout() {
-    const w = wf.clientWidth || 900, narrow = w < 640;
-    const W = narrow ? 480 : 900, px0 = narrow ? 40 : 52, px1 = W - 8, fs = 13;
-    const gh = 22, ph = narrow ? 92 : 96, gap = 20;
-    let y = 4;
-    const g = [y, y + gh]; y += gh + gap;
-    const p1 = [y, y + ph]; y += ph + gap;
-    const p2 = [y, y + ph]; y += ph + gap;
-    const p3 = [y, y + ph + 10]; y += ph + 10;
-    let p4 = null;
-    if (ripIn.checked) { y += gap; p4 = [y, y + ph]; y += ph; }
-    y += 30;
-    Lw = {W, H: y, px0, px1, fs, sm: fs - 1, g, p1, p2, p3, p4, last: p4 || p3, narrow};
+    const w = wf.parentNode.clientWidth || 900, narrow = w < 480, W = Math.max(narrow ? 420 : 520, Math.round(w)), px0 = narrow ? 44 : 50, px1 = W - 8, fs = 16;
+    const n = ripIn.checked ? 4 : 3, gh = 26, gap = 27, foot = 24, room = EMB ? wf.parentNode.clientHeight : n * 122 + 60;
+    const ph = Math.max(48, (room - gh - n * gap - foot - 4) / n);
+    let y = 2;
+    const g = [y, y + gh]; y += gh;
+    const p = [1, 2, 3, 4].map(k => { if (k > n) return null; y += gap; const a = [y, y + ph]; y += ph; return a; });
+    y += foot;
+    Lw = {W, H: y, px0, px1, fs, sm: fs, g, p1: p[0], p2: p[1], p3: p[2], p4: p[3], last: p[3] || p[2], narrow};
     wf.setAttribute('viewBox', `0 0 ${W} ${y}`);
   }
   const xs = tau => Lw.px0 + tau / 2 * (Lw.px1 - Lw.px0);
@@ -268,7 +277,7 @@
     let g = `<rect x="${Lw.px0}" y="${y0}" width="${Lw.px1 - Lw.px0}" height="${y1 - y0}" fill="none" stroke="var(--grid)"/>`;
     ticks.forEach(v => {
       g += line(Lw.px0, ys(v), Lw.px1, ys(v), v === 0 ? '#9ca3af' : 'var(--grid)', 1);
-      g += T(Lw.px0 - 5, ys(v) + 4, fmt(v), {a: 'end', fs: Lw.sm - 1, c: 'var(--muted)'});
+      g += T(Lw.px0 - 5, ys(v) + 4, fmt(v), {a: 'end', fs: 15, c: 'var(--muted)'});
     });
     return {g, ys, y0, y1};
   }
@@ -289,16 +298,16 @@
   function drawStatic() {
     const {px0, px1, sm, g: G, p1, p2, p3, p4} = Lw, S = segs(), BOT = Lw.last[1];
     let g = '';
-    S.forEach(([a, b, st]) => { if (st !== 'off') g += `<rect x="${xs(a)}" y="${G[0]}" width="${xs(b) - xs(a)}" height="${BOT - G[0]}" fill="${st === 'on' ? '#fff7ed' : '#f3f4f6'}"/>`; });
+    S.forEach(([a, b, st]) => { if (st !== 'off') g += `<rect x="${xs(a)}" y="${G[0]}" width="${xs(b) - xs(a)}" height="${BOT - G[0]}" fill="${st === 'on' ? '#fdf1f2' : '#f3f3f3'}"/>`; });
     // gate strip
     S.forEach(([a, b, st]) => {
       const yy = st === 'on' ? G[0] + 3 : G[1] - 3;
       g += line(xs(a), yy, xs(b), yy, stCol(st), 2.4);
       const lbl = st === 'on' ? 'S on' : st === 'off' ? 'diode on' : 'both off';
-      if (xs(b) - xs(a) > (Lw.narrow ? 46 : 58)) g += T((xs(a) + xs(b)) / 2, G[0] + 15, lbl, {a: 'middle', fs: sm - 1, c: stCol(st) === 'var(--idle)' ? 'var(--muted)' : stCol(st), w: 700});
+      if (xs(b) - xs(a) > 66) g += T((xs(a) + xs(b)) / 2, G[0] + 18, lbl, {a: 'middle', fs: sm - 1, c: stCol(st) === 'var(--idle)' ? 'var(--muted)' : stCol(st), w: 700});
     });
     S.forEach(([a], i) => { if (i) g += line(xs(a), G[0] + 3, xs(a), G[1] - 3, '#9ca3af', 1); });
-    g += T(px0 - 5, G[0] + 15, 'S', {a: 'end', fs: sm, w: 700});
+    g += T(px0 - 5, G[0] + 19, 'S', {a: 'end', fs: sm, w: 700});
 
     // panel 1: diode voltage (buck) or switch voltage (boost, buck-boost)
     const vmax = BUCK ? VD : BOOST ? s.Vo : VD + s.Vo;
@@ -309,7 +318,7 @@
     const avg1 = BUCK ? s.Vo : VD;
     g += line(px0, P1.ys(avg1), px1, P1.ys(avg1), 'var(--vx)', 1.4, '7 4');
     g += T(px1 - 4, P1.ys(avg1) - 5, BUCK ? sb('V', 'o', ` = avg(v`) + sb('', 'oi', `) = ${f1(s.Vo)} V`) : 'avg(v' + sb('', 'S', ') = V') + sb('', 'd', ` = ${VD} V`), {a: 'end', c: 'var(--vx)', fs: sm, w: 700});
-    g += T(px0, p1[0] - 5, BUCK ? sb('v', 'oi', '  (switch node / diode voltage)') : sb('v', 'S', '  (switch voltage)'), {c: 'var(--vx)', w: 700, fs: sm});
+    g += T(px0, p1[0] - 5, BUCK ? sb('v', 'oi', '  diode voltage') : sb('v', 'S', '  switch voltage'), {c: 'var(--vx)', w: 700, fs: sm});
 
     // panel 2: inductor voltage with volt-second areas
     const m = Math.max(s.vLon, s.vLoff);
@@ -317,15 +326,15 @@
     pts = [];
     S.forEach(([a, b, st]) => {
       const va = ev(a).vL, vb = evE(b).vL;
-      if (st !== 'idle') g += `<polygon points="${xs(a)},${P2.ys(0)} ${xs(a)},${P2.ys(va)} ${xs(b)},${P2.ys(vb)} ${xs(b)},${P2.ys(0)}" fill="${st === 'on' ? 'rgba(234,88,12,.18)' : 'rgba(22,163,74,.18)'}"/>`;
+      if (st !== 'idle') g += `<polygon points="${xs(a)},${P2.ys(0)} ${xs(a)},${P2.ys(va)} ${xs(b)},${P2.ys(vb)} ${xs(b)},${P2.ys(0)}" fill="${st === 'on' ? 'rgba(207,10,44,.16)' : 'rgba(46,125,50,.16)'}"/>`;
       pts.push([xs(a), P2.ys(va)]); pts.push([xs(b), P2.ys(vb)]);
     });
     g += P2.g + poly(pts, 'var(--vl)', 2.4);
     const A = s.vLon * s.D * US, B = s.vLoff * s.D2 * US;
-    if (xs(s.D) - xs(0) > 40) g += T((xs(0) + xs(s.D)) / 2, P2.ys(s.vLon / 2) + 4, Lw.narrow ? 'A' : `A = ${A.toFixed(0)} V·µs`, {a: 'middle', c: 'var(--on)', fs: sm, w: 700});
-    if (xs(s.D + s.D2) - xs(s.D) > 40) g += T((xs(s.D) + xs(s.D + s.D2)) / 2, P2.ys(-s.vLoff / 2) + 4, Lw.narrow ? 'B' : `B = ${B.toFixed(0)} V·µs`, {a: 'middle', c: 'var(--off)', fs: sm, w: 700});
+    if (xs(s.D) - xs(0) > 40) g += T((xs(0) + xs(s.D)) / 2, P2.ys(s.vLon / 2) + 4, xs(s.D) - xs(0) < 110 ? 'A' : `A = ${A.toFixed(0)} V·µs`, {a: 'middle', c: 'var(--on)', fs: sm, w: 700});
+    if (xs(s.D + s.D2) - xs(s.D) > 40) g += T((xs(s.D) + xs(s.D + s.D2)) / 2, P2.ys(-s.vLoff / 2) + 4, xs(s.D2) - xs(0) < 110 ? 'B' : `B = ${B.toFixed(0)} V·µs`, {a: 'middle', c: 'var(--off)', fs: sm, w: 700});
     g += T(px0, p2[0] - 5, sb('v', 'L', ' = L di') + sb('', 'L', '/dt'), {c: 'var(--vl)', w: 700, fs: sm});
-    g += T(px1, p2[0] - 5, Lw.narrow ? 'area A = area B' : 'area A = area B  →  avg(v' + sb('', 'L', ') = 0'), {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
+    g += T(px1, p2[0] - 5, 'A = B: the average is zero', {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
 
     // panel 3: inductor current
     const hi = nice(Math.max(s.Imax, s.Io) * 1.18 / 2) * 2;
@@ -371,8 +380,7 @@
     }
     // time axis
     const ax = Lw.last;
-    for (let k = 0; k <= 4; k++) g += T(xs(k / 2), ax[1] + 14, +(k * US / 2).toFixed(1) + (k === 4 ? ' µs' : ''), {a: k === 0 ? 'start' : k === 4 ? 'end' : 'middle', fs: sm - 1, c: 'var(--muted)'});
-    g += T(xs(1), ax[1] + 27, sb('T', 's'), {a: 'middle', fs: sm - 1, c: 'var(--muted)'}) + T(xs(2), ax[1] + 27, sb('2T', 's'), {a: 'end', fs: sm - 1, c: 'var(--muted)'});
+    [0, 1, 2].forEach(k => g += T(xs(k), ax[1] + 18, k ? (k === 2 ? '2T' : 'T') + sb('', 's', ` = ${+(k * US).toFixed(1)} µs`) : '0', {a: ['start', 'middle', 'end'][k], fs: 15, c: 'var(--muted)'}));
     wfs.innerHTML = g;
     P = {P1, P2, P3, P4};
   }

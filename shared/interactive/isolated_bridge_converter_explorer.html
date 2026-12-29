@@ -4,113 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Isolated Bridge Converter Explorer</title>
-
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --p1:#ea580c; --p2:#2563eb; --fw:#16a34a; --both:#9333ea; --vx:#0891b2; --cap:#7c3aed; --load:#374151;
-    --idle:#cbd5e1; --vo:#be185d; --ok:#047857; --warn:#dc2626;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:980px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
+  html,body{margin:0}
+  :root{--clamp:#d97706;--com:#0b7285;--lk:#7b3fa0;--rst:#d97706;--fw:#2e7d32;--t2:#d97706;--p1:#cf0a2c;--p2:#d97706;--both:#0b7285;--warn:#cf0a2c}
+  .wrap{max-width:1240px;margin:0 auto;padding:6px 14px 10px}
+  header h1{margin:2px 0 0}
   header p{margin:0 0 4px;color:var(--muted)}
-  body.embed header, body.embed .quiz{display:none}
-  svg{width:100%;height:auto;display:block;user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  #cktbox{width:100%;max-width:760px;margin:0 auto}
-  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:12px;color:var(--muted);margin:0 0 4px}
-  .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
-  .controls{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:4px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:112px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
+  body.embed header, body.embed .quiz, body.embed #out{display:none}
+  svg{width:100%;display:block;user-select:none}
+  #ckt{height:auto}
+  /* right side: waveforms or core, chosen with the two buttons */
+  .curves{display:flex;flex-direction:column;gap:4px}
+  .stage{height:620px;min-height:0} .stage svg{height:100%}
+  body.embed .stage{height:auto;flex:1 1 0}
+  body.view-wf #mag, body.view-mag #wf{display:none}
+  .tabs{display:flex} .tabs button{border-radius:0;flex:1;padding:3px 12px !important} .tabs button:first-child{border-radius:4px 0 0 4px;border-right:0} .tabs button:last-child{border-radius:0 4px 4px 0}
+  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+  .controls{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:4px}
+  .slider{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
+  .slider label{white-space:nowrap;min-width:112px}
+  .slider input{flex:1;min-width:0}
   .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .buttons .lbl{font-size:12px;color:var(--muted);margin-right:-2px}
+  body.embed .buttons{flex-wrap:nowrap} body.embed button{white-space:nowrap}
   .sep{width:1px;height:22px;background:var(--grid);margin:0 4px}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  button:hover{background:#f3f4f6}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+  .chk{white-space:nowrap}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   input[type=range]{height:28px;touch-action:pan-y}
-  .explain{margin-top:6px;padding:6px 11px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;min-height:3.2em}
-  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3px 14px;
-    margin-top:6px;background:var(--panel);padding:7px 11px;border-radius:8px;border:1px solid var(--grid)}
+  .explain{padding:7px 12px;margin-top:8px}
+  .explain.alarm{background:#fdf1f2}
+  .key b{white-space:nowrap}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:3px 22px;margin-top:8px}
   .readout .k{color:var(--muted)}
-  .readout .hd{grid-column:1/-1;border-top:1px dashed var(--grid);padding-top:3px;margin-top:2px;font-weight:700;color:var(--p2);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .badge{display:inline-block;padding:0 7px;border-radius:9px;color:#fff;font-weight:700;font-size:12px}
-  .banner{display:none;margin-top:6px;padding:6px 11px;border-radius:8px;border:1px solid #fca5a5;background:#fef2f2;color:#991b1b;font-weight:600}
-  .quiz{margin-top:10px;background:var(--panel);border:1px solid var(--grid);border-radius:8px;padding:7px 11px}
-  .quiz h3{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  .quiz .q{font-weight:600}
+  .readout .hd{grid-column:1/-1;border-top:1px solid var(--grid);padding-top:5px;margin-top:3px;font-weight:700}
+  .badge{display:inline-block;padding:0 8px;border-radius:9px;color:#fff;font-weight:700}
+  .warn{color:var(--sat);font-weight:700}
+  .banner{display:none;margin-top:8px;padding:7px 12px;border-left:4px solid var(--sat);background:#fdf1f2}
+  body.embed .banner{display:none !important}
+  .quiz{margin-top:10px;background:var(--panel);padding:9px 14px}
+  .quiz h3{margin:0 0 3px;color:var(--muted)}
+  .quiz .q{font-weight:700}
   .quiz .a{margin-top:6px;display:none;border-left:3px solid var(--ok);padding:2px 0 2px 10px}
-  .quiz .a .ans{color:var(--ok);font-weight:600}
+  .quiz .a .ans{color:var(--ok);font-weight:700}
   .quiz .a .sec{margin-top:5px}
-  .quiz .a .hd{font-weight:700;color:var(--p2)}
+  .quiz .a .hd{font-weight:700}
   .quiz .a button{margin-top:7px}
-  .quiz .row{display:flex;gap:6px;margin-top:6px}
-  .nav{font-size:13px;margin:0 0 2px;color:var(--muted)}
-  .nav a{color:var(--p2);text-decoration:none;margin-right:10px}
-  .nav b{margin-right:10px;color:var(--fg)}
-  body.embed .wrap{padding:0 6px 4px;display:flex;flex-direction:column}
-  body.embed .controls{gap:3px 12px;margin-top:0}
-  body.embed .buttons{gap:4px}
-  body.embed button{font-size:12px;padding:2px 8px}
-  body.embed .slider input{height:22px}
-  body.embed .slider label{font-size:13px;min-width:104px}
-  body.embed .explain{font-size:12.5px;padding:3px 9px;margin-top:3px}
-  body.embed .readout{font-size:12px;margin-top:3px;padding:3px 9px;gap:0 10px;grid-template-columns:repeat(3,1fr)}
-  body.embed #cktbox{order:1;max-width:610px} body.embed .legend{order:2} body.embed .controls{order:3}
-  body.embed .explain{order:4} body.embed .banner{order:4} body.embed #wf{order:5} body.embed .readout{order:6}
-  body.view-ckt #wf{display:none}
-  body.view-wf #cktbox{display:none}
-  body.embed.view-wf .readout{display:none}
-  @media (max-height:500px){header{display:none}}
+  .quiz .row{margin-top:8px}
+  .nav{margin:0 0 2px;color:var(--muted)}
+  .nav a{color:var(--vx);margin-right:12px} .nav b{margin-right:12px}
+  html body.embed .wrap.pl{grid-template-columns:minmax(0,52fr) minmax(0,48fr)}
+  @media (min-width:900px){
+    body:not(.embed) .wrap.pl{display:grid;gap:4px 24px;grid-template:"head head" auto "vis wf" auto "info wf" 1fr "ctl ctl" auto "out out" auto "quiz quiz" auto / minmax(0,52fr) minmax(0,48fr)}
+    body:not(.embed) header{grid-area:head} body:not(.embed) .vis{grid-area:vis} body:not(.embed) .info{grid-area:info} body:not(.embed) .curves{grid-area:wf}
+    body:not(.embed) .controls{grid-area:ctl} body:not(.embed) #out{grid-area:out} body:not(.embed) .quiz{grid-area:quiz}
+  }
   @media (max-width:640px){
-    .wrap{padding:4px 8px 12px}
-    header h1{font-size:26px}
-    .controls{gap:10px;margin-top:8px}
-    .slider{flex:1 1 100%}
-    .slider label{min-width:118px;font-size:15px}
-    input[type=range]{height:36px}
-    input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
-    input[type=range]::-moz-range-thumb{width:26px;height:26px}
-    .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:15px;padding:6px 4px}
-    .buttons .lbl{width:100%}
-    .sep{display:none}
-    .readout{grid-template-columns:1fr;font-size:13px}
+    .wrap{padding:4px 8px 12px} .slider{flex:1 1 100%} input[type=range]{height:36px}
+    .buttons button{min-height:42px} .sep{display:none} .readout{grid-template-columns:1fr} .wrap .key{gap:2px 10px;grid-template-columns:repeat(3,minmax(0,1fr))} .wrap .key div, .wrap .key b{white-space:normal} .wrap .key b{font-size:19px}
   }
 </style>
+<link rel="stylesheet" href="powerlab.css">
+<script src="powerlab.js"></script>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
     <h1>Isolated Bridge Converter Explorer</h1>
+    <p class="by">By Ozan Keysan, PowerLab layout</p>
     <div class="nav"><a href="push_pull_converter_explorer.html">Push-pull</a><b>Full / half bridge, current-fed</b><a href="full_bridge_pwm_explorer.html">Full-bridge PWM</a><a href="pfc_boost_explorer.html">Boost PFC</a></div>
     <p>V<sub>s</sub> = 100 V, f<sub>s</sub> = 50 kHz, ideal switches and diodes, large C, ideal transformer (magnetising current neglected) with N<sub>P</sub> = 20 turns and a centre-tapped secondary N<sub>S</sub> + N<sub>S</sub>. L<sub>x</sub> = 50 µH on the output (bridges) or 500 µH on the input (current-fed). Circuits as in Hart.</p>
   </header>
 
-  <div id="cktbox"><svg id="ckt" viewBox="0 0 680 262" role="img" aria-label="Converter circuit with animated current flow"></svg></div>
-  <div class="legend" id="legend"></div>
-  <div class="banner" id="banner"></div>
-  <svg id="wf" role="img" aria-label="Gate signals, transformer voltage, currents and switch voltages"><g id="wfs"></g><g id="wfc"></g></svg>
+  <div class="vis"><svg id="ckt" viewBox="0 0 606 276" role="img" aria-label="Converter circuit with animated current flow"></svg>
+  <div class="legend" id="legend"></div></div>
+  <div class="info">
+    <div class="key" id="key"></div>
+    <div class="explain" id="explain"></div>
+    <div class="banner" id="banner"></div>
+  </div>
+  <div class="curves">
+    <div class="tabs"><button id="vW">Waveforms</button><button id="vM">Core and flux</button></div>
+    <div class="stage">
+      <svg id="wf" role="img" aria-label="Gate signals, transformer voltage, currents and switch voltages"><g id="wfs"></g><g id="wfc"></g></svg>
+      <svg id="mag" role="img" aria-label="Transformer core with windings, flux and B against mmf"></svg>
+    </div>
+  </div>
 
   <div class="controls">
     <div class="buttons">
-      <span class="lbl">Topology:</span><button id="tF">Full bridge</button><button id="tH">Half bridge</button><button id="tC">Current-fed</button>
+      <button id="play">▶ Play</button><button id="slow">Slow</button><button id="step" title="Hold in the next interval">Step</button>
       <span class="sep"></span>
-      <button id="play">▶ Play</button><button id="slow">Slow</button>
+      <button id="tF">Full bridge</button><button id="tH">Half bridge</button><button id="tC">Current-fed</button>
     </div>
     <div class="slider"><label for="D">D = <span id="Dv"></span></label><input id="D" type="range" min="0.05" max="0.49" step="0.01"></div>
-    <div class="slider"><label for="R">R = <span id="Rv"></span></label><input id="R" type="range" min="1" max="100" step="0.5"></div>
     <div class="slider"><label for="Ns">N<sub>P</sub>:N<sub>S</sub> = <span id="Nsv"></span></label><input id="Ns" type="range" min="4" max="40" step="1"></div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+    <div class="slider"><label for="R">R = <span id="Rv"></span></label><input id="R" type="range" min="1" max="100" step="0.5"></div>
     <div class="slider"><label for="tc">t = <span id="tcv"></span></label><input id="tc" type="range" min="0" max="1.999" step="0.001"></div>
+    </div>
   </div>
 
-  <div class="explain" id="explain"></div>
   <div class="readout" id="out"></div>
 
   <div class="quiz">
@@ -122,30 +117,195 @@
 </div>
 
 <script>
+// ---------- drawing and playing, the same in the five isolated-converter pages ----------
+const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), EMB = q.has('embed');
+const ckt = $('ckt'), mag = $('mag'), wf = $('wf'), wfs = $('wfs'), wfc = $('wfc'), tcIn = $('tc');
+if (EMB) document.body.classList.add('embed');
+const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), f3 = v => v.toFixed(3);
+const fA = v => v < 9.995 ? f2(v) : v < 99.95 ? f1(v) : v.toFixed(0), fJ = v => v < 9.9995e-3 ? (v * 1e6).toFixed(0) + ' µJ' : fA(v * 1e3) + ' mJ';
+const sb = (b, s, rest = '') => `${b}<tspan dy="3.5" font-size="76%">${s}</tspan><tspan dy="-3.5">${rest || '\u200b'}</tspan>`;
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 16}" fill="${o.c || 'var(--fg)'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 400}"${o.halo ? ' class="halo"' : ''}>${t}</text>`;
+const line = (x1, y1, x2, y2, c, w = 1, d = '', op) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}${op != null ? ` opacity="${op}"` : ''}/>`;
+const poly = (pts, c, w = 2, d = '') => `<polyline points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+const ball = (x, y, c, r = 4.5) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}"/>`;
+const nice = v => { const e = Math.pow(10, Math.floor(Math.log10(v))), m = v / e; return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(k => m <= k + 1e-9) * e; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const hexOf = {}, hex = c => c[0] === '#' ? c : hexOf[c] || (hexOf[c] = getComputedStyle(document.documentElement).getPropertyValue(c.slice(4, -1)).trim());
+const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const IDL = '#8f8f8f';                                  // parts that carry no current
+
+// ---------- circuit parts ----------
+function makeNet() {
+  const len = {}, ph = {}; let BR = {};
+  const seg = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), GAP = 20;
+  const ptAt = (p, d) => { for (let i = 1; i < p.length; i++) { const l = seg(p[i - 1], p[i]); if (d <= l) { const t = d / l; return [p[i - 1][0] + t * (p[i][0] - p[i - 1][0]), p[i - 1][1] + t * (p[i][1] - p[i - 1][1])]; } d -= l; } return p[p.length - 1]; };
+  return {
+    set(b) { BR = b; for (const k in BR) { len[k] = 0; BR[k].forEach((p, i) => { if (i) len[k] += seg(BR[k][i - 1], p); }); ph[k] = ph[k] || 0; } },
+    move(c, ref, d) { for (const b in BR) ph[b] = (ph[b] + (c[b] || 0) / (typeof ref === 'function' ? ref(b) : ref) * d + 1e6 * GAP) % GAP; },
+    draw(c, col) {                                       // idle wires first, then the conducting path with its moving dots
+      const on = b => Math.abs(c[b] || 0) > 1e-6; let g = '';
+      for (const b in BR) if (!on(b)) g += poly(BR[b], 'var(--idle)', 2.4);
+      for (const b in BR) if (on(b)) g += poly(BR[b], col[b], 3.2);
+      for (const b in BR) if (on(b)) for (let d = ph[b]; d < len[b]; d += GAP) { const [x, y] = ptAt(BR[b], d); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="${col[b]}" stroke="#fff" stroke-width="1"/>`; }
+      return g;
+    },
+  };
+}
+const W_ = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>`;
+const node = (...p) => p.map(([x, y]) => ball(x, y, 'var(--fg)', 3.6)).join('');
+const coilV = (x, y1, n, right, col) => { let d = `M${x},${y1}`; for (let i = 0; i < n; i++) d += ` a11.25,11.25 0 0 ${right ? 1 : 0} 0,22.5`; return W_(right ? x - 3 : x - 16, y1 - 1, 19, n * 22.5 + 2) + `<path d="${d}" fill="none" stroke="${col || IDL}" stroke-width="3"/>`; };
+const coilH = (x1, y, n, col, r = 11) => { let d = `M${x1},${y}`; for (let i = 0; i < n; i++) d += ` a${r},${r} 0 0 1 ${2 * r},0`; return W_(x1 - 1, y - r - 2, n * 2 * r + 2, r + 5) + `<path d="${d}" fill="none" stroke="${col || IDL}" stroke-width="3"/>`; };
+function diode(cx, cy, dir, col) {
+  const c = col || IDL, up = dir === 'up', p = up ? [[-12, 9], [12, 9], [0, -9]] : [[-9, -12], [-9, 12], [9, 0]], b = up ? [-13, -9, 13, -9] : [9, -13, 9, 13];
+  return W_(cx - 14, cy - 14, 28, 28) + (up ? line(cx, cy - 15, cx, cy + 15, c, 3) : line(cx - 15, cy, cx + 15, cy, c, 3)) + `<polygon points="${p.map(k => (cx + k[0]) + ',' + (cy + k[1])).join(' ')}" fill="${col || '#fff'}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>` + line(cx + b[0], cy + b[1], cx + b[2], cy + b[3], c, 3);
+}
+/* switches: closed in colour, open with a raised blade; label beside or above/below */
+const swV = (x, ym, on, col, lbl) => W_(x - 6, ym - 16, 12, 32) + line(x, ym + 14, on ? x : x + 14, on ? ym - 14 : ym - 9, on ? col : 'var(--fg)', 3.4) + ball(x, ym - 14, 'var(--fg)', 3.6) + ball(x, ym + 14, 'var(--fg)', 3.6) + T(x - 11, ym + 6, lbl, {a: 'end', w: 700, c: on ? col : 'var(--fg)'});
+const swH = (x1, x2, y, on, col, lbl, below) => W_(x1 - 2, y - 6, x2 - x1 + 4, 12) + line(x2, y, on ? x1 : x1 + 5, on ? y : y + (below ? -18 : 18), on ? col : 'var(--fg)', 3.4) + ball(x1, y, 'var(--fg)', 3.6) + ball(x2, y, 'var(--fg)', 3.6) + T((x1 + x2) / 2, below ? y + 24 : y - 12, lbl + (on ? ' on' : ' off'), {a: 'middle', w: 700, c: on ? col : 'var(--muted)'});
+const source = (x, y, hor) => `<circle cx="${x}" cy="${y}" r="18" fill="#fff" stroke="var(--fg)" stroke-width="2"/>` + (hor ? T(x + 9, y + 6, '+', {a: 'middle', fs: 18, w: 700}) + T(x - 9, y + 6, '−', {a: 'middle', fs: 18, w: 700}) : T(x, y - 2, '+', {a: 'middle', fs: 18, w: 700}) + T(x, y + 14, '−', {a: 'middle', fs: 18, w: 700}));
+const plates = (x, y) => W_(x - 17, y - 6, 34, 12) + line(x - 16, y - 6, x + 16, y - 6, 'var(--fg)', 3) + line(x - 16, y + 6, x + 16, y + 6, 'var(--fg)', 3);
+const hop = (x, y, cV, cH) => W_(x - 9, y - 3, 18, 6) + line(x, y - 5, x, y + 5, cV, 3) + `<path d="M${x - 9},${y} a9,9 0 0 1 18,0" fill="none" stroke="${cH}" stroke-width="3"/>`;
+/* core bars between the windings; the tint follows |B| */
+const bars = (x, y0, y1, Bn, sat) => `<rect x="${x - 9}" y="${y0}" width="18" height="${y1 - y0}" fill="${sat ? '#cf0a2c' : '#1f4e9c'}" opacity="${(0.06 + 0.5 * clamp(Math.abs(Bn), 0, 1)).toFixed(3)}"/>` + line(x - 5, y0, x - 5, y1, 'var(--fg)', 2.4) + line(x + 5, y0, x + 5, y1, 'var(--fg)', 2.4);
+/* output: capacitor at xc, resistor at xr, voltage at xv, all around the height y */
+function load(xc, xr, xv, y, iC, Vo, ic) {
+  let z = `${xr},${y - 28}`; for (let i = 0; i < 6; i++) z += ` ${xr + (i % 2 ? -9 : 9)},${y - 23 + i * 9}`; z += ` ${xr},${y + 28}`;
+  return plates(xc, y) + T(xc - 21, y + 5, 'C', {a: 'end', w: 700}) + T(ic[0], ic[1], sb('i', 'C', (iC < 0 ? ' ↑ ' : ' ↓ ') + fA(Math.abs(iC)) + ' A'), {a: ic[2], w: 700, c: 'var(--cap)'}) +
+    W_(xr - 12, y - 29, 24, 58) + `<polyline points="${z}" fill="none" stroke="var(--load)" stroke-width="2.6" stroke-linejoin="round"/>` + T(xr - 13, y + 5, 'R', {a: 'end', w: 700}) +
+    T(xv, y - 28, '+', {a: 'middle', fs: 18, w: 700}) + T(xv, y - 4, sb('V', 'o'), {a: 'middle', w: 700, c: 'var(--vo)'}) + T(xv, y + 15, (Vo < 99.95 ? f1(Vo) : Vo.toFixed(0)) + ' V', {a: 'middle', w: 700, c: 'var(--vo)'}) + T(xv, y + 40, '−', {a: 'middle', fs: 18, w: 700});
+}
+
+// ---------- waveforms ----------
+let Lw = {};
+function waveLayout(n, NC, gh = 26) {
+  const st = wf.parentNode, W = Math.max(420, st.clientWidth), H = Math.max(380, st.clientHeight), gap = 25, foot = 23, ph = (H - 3 - gh - n * gap - foot) / n;
+  let y = 2; const g = [y, y + gh]; y += gh;
+  const p = []; for (let i = 0; i < n; i++) { y += gap; p.push([y, y + ph]); y += ph; }
+  Lw = {W, H, NC, px0: 52, px1: W - 6, g, p, bot: y};
+  wf.setAttribute('viewBox', `0 0 ${W} ${H}`); mag.setAttribute('viewBox', `0 0 ${W} ${H}`);
+}
+const xs = tau => Lw.px0 + tau / Lw.NC * (Lw.px1 - Lw.px0);
+function panel(k, lo, hi, ticks, fmt = v => +v.toFixed(1)) {
+  const [y0, y1] = Lw.p[k], ys = v => y1 - (clamp(v, lo - (hi - lo) * .05, hi + (hi - lo) * .05) - lo) / (hi - lo) * (y1 - y0), used = [];
+  let g = `<rect x="${Lw.px0}" y="${y0}" width="${Lw.px1 - Lw.px0}" height="${y1 - y0}" fill="none" stroke="var(--grid)"/>`;
+  ticks.forEach(v => { const y = ys(v); g += line(Lw.px0, y, Lw.px1, y, v === 0 ? '#9ca3af' : 'var(--grid)', 1); if (used.every(u => Math.abs(u - y) > 14)) { used.push(y); g += T(Lw.px0 - 6, y + 5, fmt(v), {a: 'end', fs: 15, c: 'var(--muted)'}); } });
+  return {g, ys, y0, y1};
+}
+const head = (k, left, right, c, cr) => T(Lw.px0, Lw.p[k][0] - 6, left, {c: c || 'var(--fg)', w: 700}) + (right ? T(Lw.px1, Lw.p[k][0] - 6, right, {a: 'end', c: cr || 'var(--muted)', fs: 15}) : '');
+const shade = (a, b, c) => c ? `<rect x="${xs(a)}" y="${Lw.g[0]}" width="${xs(b) - xs(a)}" height="${Lw.bot - Lw.g[0]}" fill="${c}"/>` : '';
+const gate = (a, b, up, col, lbls) => { const y = up ? Lw.g[0] + 2 : Lw.g[1] - 3, w = xs(b) - xs(a), t = [].concat(lbls).find(l => l.replace(/<[^>]*>/g, '').length * 8.2 + 8 < w); return line(xs(a), y, xs(b), y, col, 3) + (t ? T((xs(a) + xs(b)) / 2, Lw.g[0] + 18, t, {a: 'middle', fs: 15, c: col === 'var(--idle)' ? 'var(--muted)' : col, w: 700}) : ''); };
+function timeAxis(US) {
+  const NC = Lw.NC, y = Lw.bot + 18; let g = '';
+  if (NC === 2) [0, 1, 2].forEach(k => g += T(xs(k), y, k ? (k === 2 ? '2T' : 'T') + sb('', 's', ` = ${+(k * US).toFixed(1)} µs`) : '0', {a: ['start', 'middle', 'end'][k], fs: 15, c: 'var(--muted)'}));
+  else { const st = Math.max(1, Math.ceil(NC / 8)); for (let k = 0; k <= NC; k += st) g += T(xs(k), y, k ? `${k > 1 ? k : ''}T` + sb('', 's') : '0', {a: k === 0 ? 'start' : k === NC ? 'end' : 'middle', fs: 15, c: 'var(--muted)'}); }
+  return g;
+}
+const cursor = x => line(x, Lw.g[0], x, Lw.bot, 'var(--fg)', 1.6);
+
+// ---------- core with depth, flux and windings ----------
+const DX = 34, DY = -22;
+function frame(below = 158) { const ox = (Lw.W - 520) / 2, y = 30, w = 276, x = ox + 106, Q = 50, h = Lw.H - y - 28 - below; return {ox, x, y, w, h, Q, yb: Lw.H - below, win: [y + Q, y + h - Q], cx: x + w / 2 + DX / 2, cy: y + h / 2}; }
+const head3 = (x, y, dir, c, op = 1, k = 1) => { const a = {up: -90, down: 90, right: 0, left: 180}[dir]; return `<polygon points="${8 * k},0 ${-6 * k},${-6 * k} ${-6 * k},${6 * k}" transform="translate(${x},${y}) rotate(${a})" fill="${c}" opacity="${op}"/>`; };
+function core3(F, {b, sat, gap = 0, glow = 0, ph = 0}) {       // b = B / Bsat with sign: > 0 is up the left limb and down the right limb
+  const {x, y, w, h, Q} = F, t = clamp(Math.abs(b), 0, 1) * .34, base = sat ? '#cf0a2c' : '#1f4e9c', m = c => mix(c, base, t), fc = sat ? '#cf0a2c' : '#1f4e9c', P = a => a.map(p => p.join()).join(' ');
+  let g = PL.core(x, y, w, h, Q, {dx: DX, dy: DY, fill: m('#d9dde3'), top: m('#eef0f3'), side: m('#b4bac4')});
+  const mx = x + w / 2;
+  if (gap) {
+    const a = mx - gap / 2, c = mx + gap / 2;
+    g += `<clipPath id="gapc"><polygon points="${P([[a, y + Q], [a, y], [a + DX, y + DY], [c + DX, y + DY], [c, y], [c, y + Q]])}"/></clipPath><g clip-path="url(#gapc)"><rect x="${a - 2}" y="${y + DY - 2}" width="${gap + DX + 4}" height="${Q - DY + 4}" fill="#fff"/>` +
+      PL.face([[a, y], [a + DX, y + DY], [a + DX, y + Q + DY], [a, y + Q]], m('#b4bac4')) + `<rect x="${a - 2}" y="${y + DY - 2}" width="${gap + DX + 4}" height="${Q - DY + 4}" fill="#f59e0b" opacity="${(.15 + .7 * glow).toFixed(2)}"/></g>` + poly([[a + DX, y + DY], [a, y], [a, y + Q]], '#222', 1.6) + poly([[c + DX, y + DY], [c, y], [c, y + Q]], '#222', 1.6);
+  }
+  const NL = 5, nl = clamp(Math.abs(b), 0, 1.2) * NL, pos = b >= 0;
+  for (let k = 0; k < NL; k++) {
+    const op = clamp(nl - k, 0, 1); if (op <= .02) continue;
+    const d = 8 + k * 8.5, x0 = x + d, x1 = x + w - d, y0 = y + d, y1 = y + h - d;
+    g += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="7" fill="none" stroke="${fc}" stroke-width="2.2" stroke-dasharray="11 6" stroke-dashoffset="${(-ph % 17).toFixed(2)}" opacity="${op.toFixed(2)}"/>`;
+    if (k % 2 === 0) for (const u of [.24, .8]) g += head3(x0 + u * (x1 - x0), y0, pos ? 'right' : 'left', fc, op, .85) + head3(x0 + u * (x1 - x0), y1, pos ? 'left' : 'right', fc, op, .85);
+  }
+  return g;
+}
+/* One winding on a limb. side 'L' or 'R' (which limb, leads outwards).
+   sense 'A': seen from the front the wire runs down to the right, so a current entering at the TOP drives flux UP the limb (right-hand rule).
+   sense 'B': the mirror image, a current entering at the top drives flux DOWN the limb.
+   dot 'top' or 'bot'; enter = lead at which the current enters now ('top', 'bot' or null). Returns the part behind the core (b), the part in front (f) and the lead ends. */
+function wind(F, {side, sense, y0, n, pitch, col, enter, dot, ext = 54}) {
+  const L = side === 'L', xl = L ? F.x : F.x + F.w - F.Q, xr = xl + F.Q, c = enter ? hex(col) : '#c4c4c4', A = sense === 'A', out = L ? xl - ext : xr + DX + ext - 18;
+  const direct = {top: A === L, bot: A !== L}, ys = Array.from({length: n}, (_, i) => y0 + i * pitch), ye = ys[n - 1];
+  const yt = direct.top ? y0 : y0 - 12 + (L ? 0 : -4), yb = direct.bot ? ye + 5 : ye + (L ? 17 : 14);
+  let b = '', f = '';
+  ys.forEach((v, i) => {
+    let p = A ? [[xl + 1, v - 6], [xl - 4, v - 4], [xl - 5, v - 1], [xl, v], [xr, v + 5], [xr + 4, v + 3], [xr + DX + 2, v + 5 + DY], [xr + DX + 4, v + 8 + DY], [xr + DX + 1, v + 11 + DY]]
+      : [[xr + DX + 1, v - 6 + DY], [xr + DX + 4, v - 3 + DY], [xr + DX + 2, v + DY], [xr + 4, v - 2], [xr, v], [xl, v + 5], [xl - 5, v + 6], [xl - 4, v + 9], [xl + 1, v + 11]];
+    if (i === 0 && direct.top) p = [[out, yt], ...p.slice(A ? 3 : 4)];
+    if (i === n - 1 && direct.bot) p = [...p.slice(0, p.length - (A ? 4 : 3)), [out, yb]];
+    f += PL.tube(p, c);
+  });
+  const back = y => PL.tube([[out, y], [L ? xl + 12 : xr + DX - 12, y]], c);
+  if (!direct.top) b += back(yt);
+  if (!direct.bot) b += back(yb);
+  const am = L ? out + 20 : out - 18, into = L ? 'right' : 'left', off = L ? 'left' : 'right';
+  if (enter) f += [['top', yt], ['bot', yb]].map(([e, y]) => head3(am, y, e === enter ? into : off, c, 1, 1.1)).join('');
+  const dx = L ? xl - 14 : xr + DX + 15;
+  f += ball(out, yt, '#222', 4) + ball(out, yb, '#222', 4) + ball(dx, dot === 'top' ? yt - 12 : yb + 13, '#222', 5);
+  return {b, f, top: [out, yt], bot: [out, yb], mid: (yt + yb) / 2};
+}
+const turnsOf = (N, per, max) => clamp(Math.round(N / per), 1, max);
+/* B against mmf. quad 1 (0 .. B) or 2 (both signs) */
+function bhAxes(x, y, w, h, Fm, Bm, Bs, quad) {
+  const xF = f => quad === 2 ? x + w / 2 + clamp(f / Fm, -1, 1) * w / 2 : x + clamp(f / Fm, 0, 1) * w, yB = b => quad === 2 ? y + h / 2 - clamp(b / Bm, -1, 1) * h / 2 : y + h - clamp(b / Bm, 0, 1) * h;
+  let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="var(--grid)"/>`;
+  if (quad === 2) g += line(xF(0), y, xF(0), y + h, '#9ca3af') + line(x, yB(0), x + w, yB(0), '#9ca3af') + line(x, yB(-Bs), x + w, yB(-Bs), 'var(--sat)', 1.4, '6 4');
+  g += line(x, yB(Bs), x + w, yB(Bs), 'var(--sat)', 1.4, '6 4');
+  return {g, xF, yB};
+}
+const meter = (x, y, w, frac, c) => `<rect x="${x}" y="${y}" width="${w}" height="16" rx="2" fill="#fff" stroke="#c9c9c9"/><rect x="${x}" y="${y}" width="${(w * clamp(frac, 0, 1)).toFixed(1)}" height="16" rx="2" fill="${c}"/>`;
+
+// ---------- view, More, play / slow / step ----------
+function setView(v) { document.body.classList.toggle('view-mag', v === 'mag'); document.body.classList.toggle('view-wf', v !== 'mag'); $('vM').classList.toggle('on', v === 'mag'); $('vW').classList.toggle('on', v !== 'mag'); }
+const isMag = () => document.body.classList.contains('view-mag');
+setView(['mag', 'ckt'].includes(q.get('view')) ? 'mag' : 'wf');
+$('more').onclick = () => $('morebox').classList.toggle('open');
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
+const keys = a => { $('key').innerHTML = a.map(([n, v, c, u]) => `<div><small>${n}</small><b${c ? ` style="color:${c}"` : ''}>${v}</b><small>${u}</small></div>`).join(''); };
+/* o: cuts() interval limits, end() saturation time or Infinity, fast(NC) playing faster for many cycles, move(tau, distance), draw(tau) */
+function player(o) {
+  const NORM = 2.4, SLOW = 7; let playing = false, slow = false, flow = false, last = null, hold = 0;
+  const me = {
+    dirty: true,
+    set(p) { playing = p; flow = false; $('play').textContent = p ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', p); last = null; },
+    start() { me.set(q.get('play') !== '0'); requestAnimationFrame(tick); },
+  };
+  $('play').onclick = () => me.set(!playing);
+  $('slow').onclick = () => { slow = !slow; $('slow').classList.toggle('on', slow); };
+  $('step').onclick = () => {                            // hold in the middle of the next interval, the current keeps moving
+    const c = o.cuts().filter((v, i, a) => !i || v - a[i - 1] > .002), t = +tcIn.value; let i = c.findIndex(v => v > t + 1e-6); if (i < 0 || i > c.length - 2) i = 0;
+    me.set(false); flow = true; tcIn.value = (c[i] + c[i + 1]) / 2; me.dirty = true;
+  };
+  tcIn.addEventListener('input', () => { me.set(false); me.dirty = true; });
+  const tick = ts => {
+    let tau = +tcIn.value; const dt = last == null ? 0 : Math.min(.05, (ts - last) / 1000), NC = Lw.NC; last = ts;
+    if (playing) {
+      if (tau >= o.end()) { hold += dt; if (hold > 2) { hold = 0; tau = 0; } } else tau = (tau + dt * o.fast(NC) / (slow ? SLOW : NORM)) % NC;
+      tcIn.value = tau;
+    }
+    if (playing || flow) o.move(tau, dt * (slow ? NORM / SLOW : 1));
+    if (playing || flow || me.dirty) { o.draw(tau); me.dirty = false; }
+    requestAnimationFrame(tick);
+  };
+  return me;
+}
+</script>
+<script>
 (() => {
   const VS = 100, NP = 20, TS = 20e-6, US = 20, LXO = 50e-6, LXI = 500e-6, AE = 80e-6;
-  const NORM = 2.4, SLOW = 7;
-  const $ = id => document.getElementById(id);
-  const ckt = $('ckt'), wf = $('wf'), wfs = $('wfs'), wfc = $('wfc');
-  const DIn = $('D'), RIn = $('R'), NIn = $('Ns'), tcIn = $('tc');
-  const q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
-  if (q.get('view') === 'ckt' || q.get('view') === 'wf') document.body.classList.add('view-' + q.get('view'));
+  const BSAT = 0.4;                                          // only for the picture of the core: ferrite as in the other pages
+  const DIn = $('D'), RIn = $('R'), NIn = $('Ns');
   let topo = {full: 'F', half: 'H', cf: 'C'}[q.get('topo')] || 'F';
   const DEF = {F: {D: 0.35, R: 5, Ns: 10}, H: {D: 0.35, R: 2.5, Ns: 10}, C: {D: 0.65, R: 50, Ns: 10}};
   const setDefaults = () => { const d = DEF[topo]; DIn.min = topo === 'C' ? 0.52 : 0.05; DIn.max = topo === 'C' ? 0.95 : 0.49; DIn.value = d.D; RIn.value = d.R; NIn.value = d.Ns; };
   setDefaults();
   if (q.has('D')) DIn.value = +q.get('D'); if (q.has('R')) RIn.value = +q.get('R'); if (q.has('Ns')) NIn.value = +q.get('Ns');
   tcIn.value = 0.15;
-  let playing = q.get('play') !== '0', slow = false, last = null, dirty = true;
-
-  const f1 = v => v.toFixed(1), f2 = v => v.toFixed(2), f3 = v => v.toFixed(3);
-  const sb = (b, s, rest = '') => `${b}<tspan dy="3" font-size="75%">${s}</tspan><tspan dy="-3">${rest}</tspan>`;
-  const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 13}" fill="${o.c || 'var(--fg)'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 400}">${t}</text>`;
-  const line = (x1, y1, x2, y2, c, w = 1, d = '', op) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}${op != null ? ` opacity="${op}"` : ''}/>`;
-  const poly = (pts, c, w = 2, d = '') => `<polyline points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
-  const nice = v => { const e = Math.pow(10, Math.floor(Math.log10(v))), m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; };
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const NAME = {F: ['S1, S2', 'S3, S4'], H: ['Sw1', 'Sw2'], C: ['Sw1', 'Sw2']};
 
   // ---------- analysis ----------
@@ -180,7 +340,7 @@
       s.ccm = s.imin > 0;
       s.Bpk = s.VP * (1 - D) * TS / (2 * NP * AE);
     }
-    ui(); setLayout(); drawStatic(); dirty = true;
+    ui(); setLayout(); drawStatic(); pl.dirty = true;
   }
   function iLo(th) {   // bridge output inductor current, th in [0,1)
     if (s.ccm) { let i = s.i0; for (const [a, b, sl] of s.segs) { if (th < b) return i + sl * (th - a); i += sl * (b - a); } return i; }
@@ -226,20 +386,19 @@
     return {th, pst, both, on1: sw1, on2: sw2, iL: iLc, iPA, iPB, iD1, iD2, ix, vP, vSa, vSb, iC: ix - s.Io, B};
   }
 
+
   function ui() {
     ['tF', 'tH', 'tC'].forEach(id => $(id).classList.toggle('on', id === 't' + topo));
     $('Dv').textContent = f2(s.D);
     $('Rv').textContent = (+RIn.value) + ' Ω';
     $('Nsv').textContent = `${NP}:${s.Ns}`;
     const C = topo === 'C', F = topo === 'F';
-    $('legend').innerHTML = C
-      ? `<span><i style="background:var(--both)"></i>both switches on (L<sub>x</sub> charges)</span><span><i style="background:var(--p1)"></i>Sw1 only + D1</span><span><i style="background:var(--p2)"></i>Sw2 only + D2</span><span><i style="background:var(--cap)"></i>i<sub>C</sub></span>`
-      : `<span><i style="background:var(--p1)"></i>${NAME[topo][0]} on + D1</span><span><i style="background:var(--p2)"></i>${NAME[topo][1]} on + D2</span><span><i style="background:var(--fw)"></i>Δ: all switches off, both diodes freewheel</span><span><i style="background:var(--cap)"></i>${F ? 'i<sub>C</sub>' : 'i<sub>C</sub>, C<sub>1</sub>, C<sub>2</sub>'}</span>`;
+    $('legend').innerHTML = [[C ? 'Sw1 alone, D<sub>1</sub>' : NAME[topo][0] + ' on, D<sub>1</sub>', '--p1'], [C ? 'Sw2 alone, D<sub>2</sub>' : NAME[topo][1] + ' on, D<sub>2</sub>', '--p2'], C ? ['both on', '--both'] : ['Δ: both diodes', '--fw']].map(([t, c]) => `<span><i style="background:var(${c})"></i>${t}</span>`).join('');
     $('banner').style.display = C && !s.ccm ? 'block' : 'none';
     $('banner').innerHTML = C && !s.ccm ? '⚠ The input current reaches zero (light load): the current-fed formula assumes a continuous input current. Lower R or raise D.' : '';
     let h;
     if (!C) {
-      const mode = s.ccm ? `<span class="badge" style="background:var(--p2)">CCM</span>` : `<span class="badge" style="background:var(--cap)">DCM</span>`;
+      const mode = s.ccm ? `<span class="badge" style="background:var(--vx)">CCM</span>` : `<span class="badge" style="background:var(--cap)">DCM</span>`;
       const form = F ? '2V<sub>s</sub>(N<sub>S</sub>/N<sub>P</sub>)D' : 'V<sub>s</sub>(N<sub>S</sub>/N<sub>P</sub>)D';
       h = `<div><span class="k">Output:</span> ${mode} <span class="k">ripple at 2f<sub>s</sub> = 100 kHz</span></div>
       <div><span class="k">V<sub>o</sub> =</span> <b>${f2(s.Vo)} V</b> <span class="k">(${s.ccm ? '=' : '>'} ${form}${s.ccm ? '' : ' = ' + f2(2 * s.D * s.Vx) + ' V'}) · I<sub>o</sub> = ${f2(s.Io)} A</span></div>
@@ -261,28 +420,15 @@
       <div><span class="k">Flux swing ±B̂ =</span> <b>±${f3(s.Bpk)} T</b> <span class="k">(changes only when one switch is on)</span></div>`;
     }
     $('out').innerHTML = h;
+    const flux = ['Peak flux density', '±' + f2(s.Bpk) + ' T', 'var(--flux)', C ? 'the same for every D' : F ? 'V<sub>s</sub> on the primary' : 'V<sub>s</sub>/2 on the primary'];
+    keys([['V<sub>o</sub>', f1(s.Vo) + ' V', 'var(--vo)', C ? '= V<sub>s</sub>(N<sub>S</sub>/N<sub>P</sub>)/(2(1 − D))' : s.ccm ? (F ? '= 2D (N<sub>S</sub>/N<sub>P</sub>)V<sub>s</sub>' : '= D (N<sub>S</sub>/N<sub>P</sub>)V<sub>s</sub>') : 'more than ' + f1(2 * s.D * s.Vx) + ' V of CCM'],
+      ['Peak switch voltage', (C ? 2 * s.VP : VS).toFixed(0) + ' V', '', C ? '= V<sub>s</sub>/(1 − D)' : '= V<sub>s</sub>, push-pull 2V<sub>s</sub>'],
+      isMag() ? flux : C ? ['Input current', f2(s.Iin) + ' A', s.ccm ? 'var(--on)' : 'var(--sat)', s.ccm ? 'nearly constant' : 'reaches zero: formula fails'] : ['Primary voltage', '±' + s.VP + ' V', '', F ? '= ±V<sub>s</sub>, 4 switches' : '= ±V<sub>s</sub>/2, 2 switches']]);
   }
 
+
   // ---------- waveforms ----------
-  let Lw = {};
-  function setLayout() {
-    const w = wf.clientWidth || 900, narrow = w < 640;
-    const W = narrow ? 480 : 900, px0 = narrow ? 44 : 56, px1 = W - 8;
-    const gh = topo === 'C' ? 30 : 22, ph = narrow ? 74 : 78, gap = 20;
-    let y = 4; const g = [y, y + gh]; y += gh + gap;
-    const p = []; for (let i = 0; i < 4; i++) { p.push([y, y + ph]); y += ph + gap; }
-    y += 10;
-    Lw = {W, px0, px1, sm: 12, g, p, last: p[3], narrow};
-    wf.setAttribute('viewBox', `0 0 ${W} ${y}`);
-  }
-  const xs = tau => Lw.px0 + tau / 2 * (Lw.px1 - Lw.px0);
-  function panel(y0, y1, lo, hi, ticks, fmt = v => +v.toFixed(1)) {
-    const ys = v => y1 - (clamp(v, lo - (hi - lo) * 0.05, hi + (hi - lo) * 0.05) - lo) / (hi - lo) * (y1 - y0);
-    let g = `<rect x="${Lw.px0}" y="${y0}" width="${Lw.px1 - Lw.px0}" height="${y1 - y0}" fill="none" stroke="var(--grid)"/>`;
-    ticks.forEach(v => { g += line(Lw.px0, ys(v), Lw.px1, ys(v), v === 0 ? '#9ca3af' : 'var(--grid)', 1) + T(Lw.px0 - 5, ys(v) + 4, fmt(v), {a: 'end', fs: Lw.sm - 1, c: 'var(--muted)'}); });
-    return {g, ys};
-  }
-  const uniq = a => a.filter((v, i) => a.findIndex(w => Math.abs(w - v) < 0.5) === i);
+  const setLayout = () => waveLayout(4, 2);
   const PCOL = {P1: 'var(--p1)', P2: 'var(--p2)', gap: 'var(--fw)', both: 'var(--both)'};
   let P = {}, SM = [];
   function sample() {
@@ -297,100 +443,55 @@
     return pts.map(t => [t, at(t)]);
   }
   function drawStatic() {
-    const {px0, px1, sm, g: G, p} = Lw, BOT = Lw.last[1], C = topo === 'C';
     SM = sample();
-    let g = '';
-    let a0 = 0, st0 = SM[0][1].pst;
-    const flush = (a, b, st) => {
-      const bg = {P1: '#fff7ed', P2: '#eff6ff', gap: '#f0fdf4', both: '#faf5ff'}[st];
-      g += `<rect x="${xs(a)}" y="${G[0]}" width="${xs(b) - xs(a)}" height="${BOT - G[0]}" fill="${bg}"/>`;
-      const lab = C ? {both: 'both on', P1: 'Sw1 only', P2: 'Sw2 only'}[st] : {P1: NAME[topo][0] + ' on', P2: NAME[topo][1] + ' on', gap: 'Δ'}[st];
-      if (xs(b) - xs(a) > (Lw.narrow ? 34 : 44)) g += T((xs(a) + xs(b)) / 2, G[1] - 4, lab, {a: 'middle', fs: sm - 1, c: PCOL[st], w: 700});
-    };
+    const C = topo === 'C', O = 'var(--p1)', B = 'var(--p2)', {px0, px1} = Lw; let g = '', g2 = '', a0 = 0, st0 = SM[0][1].pst;
+    const lab = C ? {both: ['both on', 'both', '1+2'], P1: ['Sw1 alone', 'Sw1', '1'], P2: ['Sw2 alone', 'Sw2', '2']} : {P1: [NAME[topo][0] + ' on', NAME[topo][0], '1'], P2: [NAME[topo][1] + ' on', NAME[topo][1], '2'], gap: ['Δ']};
+    const flush = (a, b, st) => { g += shade(a, b, {P1: '#fdf1f2', P2: '#fdf0dc', both: '#e6f2f4'}[st]); g2 += gate(a, b, st !== 'gap', PCOL[st], lab[st]); };
     SM.forEach(([t, r], i) => { const st = r.pst; if (st !== st0 || i === SM.length - 1) { flush(a0, t, st0); a0 = t; st0 = st; } });
-    // gate bars
-    const bar = (y, f, col) => { let pts = []; SM.forEach(([t, r]) => pts.push([xs(t), f(r) ? y - 5 : y])); return poly(pts, col, 2.2); };
-    if (C) { g += bar(G[0] + 9, r => r.on1, 'var(--p1)') + bar(G[0] + 19, r => r.on2, 'var(--p2)') + T(px0 - 4, G[0] + 9, 'Sw1', {a: 'end', fs: sm - 2, c: 'var(--p1)', w: 700}) + T(px0 - 4, G[0] + 19, 'Sw2', {a: 'end', fs: sm - 2, c: 'var(--p2)', w: 700}); }
-    else { g += bar(G[0] + 8, r => r.on1, 'var(--p1)') + bar(G[0] + 8, r => r.on2, 'var(--p2)'); }
-    const series = (P_, f, col, w = 2.4, dash = '') => poly(SM.map(([t, r]) => [xs(t), P_.ys(f(r))]), col, w, dash);
-    // panel 1: primary voltage
-    const vpk = s.VP;
-    const P1 = panel(p[0][0], p[0][1], -vpk * 1.25, vpk * 1.25, [-vpk, 0, vpk]);
-    g += P1.g + series(P1, r => r.vP, '#111827', 2.4);
-    g += T(px0, p[0][0] - 5, C ? sb('v', 'P', ' (each primary half)') : sb('v', 'P', ' (primary)'), {w: 700, fs: sm});
-    if (!Lw.narrow) g += T(px1, p[0][0] - 5, C ? 'both on: v' + sb('', 'P', ' = 0;  one on: ±(N') + sb('', 'P', '/N') + sb('', 'S', ')V') + sb('', 'o') : topo === 'F' ? '±V' + sb('', 's', ': the full source across the winding') : '±V' + sb('', 's', '/2: the capacitor divider sets the midpoint'), {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
+    g += g2;
+    const series = (Pn, f, c, w = 2.6, d = '') => poly(SM.map(([t, r]) => [xs(t), Pn.ys(f(r))]), c, w, d);
+    const two = (a, b, sub) => `<tspan fill="${O}">${sb(a, sub[0])}</tspan>, <tspan fill="${B}">${sb(b, sub[1])}</tspan>`;
+    // 1: primary voltage
+    const P1 = panel(0, -s.VP * 1.15, s.VP * 1.15, [0, s.VP, -s.VP]);
+    g += P1.g + series(P1, r => r.vP, 'var(--vx)') + head(0, sb('v', 'P', C ? ' each primary half' : ' primary'), C ? 'zero while both are on' : topo === 'F' ? 'the full ±V' + sb('', 's') : '±V' + sb('', 's', '/2 from the capacitors'), 'var(--vx)');
     let P2, P3, P4;
     if (!C) {
-      P2 = panel(p[1][0], p[1][1], -s.Vx * 0.15, s.Vx * 1.25, uniq([0, s.Vo, s.Vx]));
-      g += `<polygon points="${[[0, 0], ...SM.map(([t, r]) => [t, r.vx]), [SM[SM.length - 1][0], 0]].map(([t, v]) => xs(t).toFixed(1) + ',' + P2.ys(v).toFixed(1)).join(' ')}" fill="rgba(8,145,178,.13)"/>`;
-      g += P2.g + series(P2, r => r.vx, 'var(--vx)') + line(px0, P2.ys(s.Vo), px1, P2.ys(s.Vo), 'var(--vo)', 1.4, '7 4');
-      g += T(px1 - 4, P2.ys(s.Vo) - 5, sb('V', 'o', ` = avg(v`) + sb('', 'x', `) = ${f2(s.Vo)} V`), {a: 'end', c: 'var(--vo)', fs: sm, w: 700});
-      g += T(px0, p[1][0] - 5, sb('v', 'x', ' (rectified secondary)'), {c: 'var(--vx)', w: 700, fs: sm});
-      const hi = nice(Math.max(s.ILmax, s.Io) * 1.2 / 2) * 2;
-      P3 = panel(p[2][0], p[2][1], -hi * 0.08, hi, [0, hi / 2, hi], v => +v.toFixed(2));
-      g += P3.g + series(P3, r => r.iL, 'var(--load)', 2.6) + series(P3, r => r.iD1, 'var(--p1)', 1.6) + series(P3, r => r.iD2, 'var(--p2)', 1.6, '6 3');
-      g += T(px0, p[2][0] - 5, `${sb('i', 'Lx')}  <tspan fill="var(--p1)">${sb('i', 'D1')}</tspan>  <tspan fill="var(--p2)">${sb('i', 'D2', ' (dashed)')}</tspan>`, {w: 700, fs: sm});
-      if (!Lw.narrow) g += T(px1, p[2][0] - 5, 'output stage = buck converter at 2f' + sb('', 's'), {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
-      P4 = panel(p[3][0], p[3][1], -VS * 0.12, VS * 1.25, [0, VS / 2, VS]);
-      g += P4.g + series(P4, r => r.vSa, 'var(--p1)', 2.4) + series(P4, r => r.vSb, 'var(--p2)', 2, '6 3');
-      const n1 = topo === 'F' ? 'S1' : 'Sw1', n2 = topo === 'F' ? 'S3' : 'Sw2';
-      g += T(px0, p[3][0] - 5, `<tspan fill="var(--p1)">${sb('v', n1)}</tspan>  <tspan fill="var(--p2)">${sb('v', n2, ' (dashed)')}</tspan>`, {w: 700, fs: sm});
-      if (!Lw.narrow) g += T(px1, p[3][0] - 5, 'off switch: V' + sb('', 's', ' (not 2V') + sb('', 's', ' as in the push-pull)'), {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
+      P2 = panel(1, -s.Vx * .08, s.Vx * 1.12, [0, s.Vx]);
+      g += `<polygon points="${[[0, 0], ...SM.map(([t, r]) => [t, r.vx]), [SM[SM.length - 1][0], 0]].map(([t, v]) => xs(t).toFixed(1) + ',' + P2.ys(v).toFixed(1)).join(' ')}" fill="rgba(31,78,156,.1)"/>` + P2.g + series(P2, r => r.vx, 'var(--vx)') + line(px0, P2.ys(s.Vo), px1, P2.ys(s.Vo), 'var(--vx)', 1.6, '7 4');
+      g += head(1, sb('v', 'x', ' at the filter'), 'average V' + sb('', 'o', ' = ' + f1(s.Vo) + ' V, twice per T') + sb('', 's'), 'var(--vx)');
+      const hi = nice(Math.max(s.ILmax, s.Io) * 1.1 / 2) * 2; P3 = panel(2, -hi * .06, hi, [0, hi, hi / 2], v => +v.toFixed(2));
+      g += P3.g + series(P3, r => r.iL, 'var(--fg)', 3) + series(P3, r => r.iD1, O, 2) + series(P3, r => r.iD2, B, 2, '7 4') + head(2, `${sb('i', 'Lx')}, ${two('i', 'i', ['D1', 'D2'])} (A)`, 'in Δ each diode carries half');
+      P4 = panel(3, -VS * .08, VS * 1.12, [0, VS, VS / 2]);
+      g += P4.g + series(P4, r => r.vSa, O) + series(P4, r => r.vSb, B, 2.6, '7 4') + head(3, two('v', 'v', topo === 'F' ? ['S1', 'S3'] : ['Sw1', 'Sw2']), 'the open switch sees V' + sb('', 's'));
     } else {
-      const hi = nice(s.imax * 1.2 / 2) * 2;
-      P2 = panel(p[1][0], p[1][1], -hi * 0.08, hi, [0, hi / 2, hi], v => +v.toFixed(2));
-      g += P2.g + series(P2, r => r.iL, 'var(--load)', 2.6) + line(px0, P2.ys(s.Iin), px1, P2.ys(s.Iin), '#9ca3af', 1, '7 4');
-      g += T(px0, p[1][0] - 5, sb('i', 'Lx', ' (input current, nearly constant)'), {w: 700, fs: sm});
-      if (!Lw.narrow) g += T(px1, p[1][0] - 5, 'rises when both are on, falls when one is on', {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
-      const h3 = nice(s.imax / s.n * 1.2 / 2) * 2;
-      P3 = panel(p[2][0], p[2][1], -h3 * 0.08, h3, [0, h3 / 2, h3], v => +v.toFixed(2));
-      g += P3.g + series(P3, r => r.iD1, 'var(--p1)', 2.2) + series(P3, r => r.iD2, 'var(--p2)', 2.2, '6 3') + line(px0, P3.ys(s.Io), px1, P3.ys(s.Io), 'var(--vo)', 1.2, '7 4');
-      g += T(px0, p[2][0] - 5, `<tspan fill="var(--p1)">${sb('i', 'D1')}</tspan>  <tspan fill="var(--p2)">${sb('i', 'D2', ' (dashed)')}</tspan>  <tspan fill="var(--vo)">${sb('I', 'o', ' (dashed)')}</tspan>`, {w: 700, fs: sm});
-      if (!Lw.narrow) g += T(px1, p[2][0] - 5, 'i' + sb('', 'x', ' = i') + sb('', 'D1', ' + i') + sb('', 'D2', ': zero during the overlap'), {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
-      const v4 = 2 * s.VP;
-      P4 = panel(p[3][0], p[3][1], -v4 * 0.12, v4 * 1.2, uniq([0, VS, v4]));
-      g += P4.g + series(P4, r => r.vSa, 'var(--p1)', 2.4) + series(P4, r => r.vSb, 'var(--p2)', 2, '6 3');
-      g += T(px0, p[3][0] - 5, `<tspan fill="var(--p1)">${sb('v', 'Sw1')}</tspan>  <tspan fill="var(--p2)">${sb('v', 'Sw2', ' (dashed)')}</tspan>`, {w: 700, fs: sm});
-      if (!Lw.narrow) g += T(px1, p[3][0] - 5, 'off switch: 2(N' + sb('', 'P', '/N') + sb('', 'S', ')V') + sb('', 'o', ` = V`) + sb('', 's', `/(1 − D) = ${f1(v4)} V`), {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
+      const hi = nice(s.imax * 1.1 / 2) * 2; P2 = panel(1, -hi * .06, hi, [0, hi, hi / 2], v => +v.toFixed(2));
+      g += P2.g + series(P2, r => r.iL, 'var(--fg)', 3) + head(1, sb('i', 'Lx', ' input (A)'), 'rises while both are on');
+      const h3 = nice(s.imax / s.n * 1.1 / 2) * 2; P3 = panel(2, -h3 * .06, h3, [0, h3, h3 / 2], v => +v.toFixed(2));
+      g += P3.g + series(P3, r => r.iD1, O) + series(P3, r => r.iD2, B, 2.6, '7 4') + line(px0, P3.ys(s.Io), px1, P3.ys(s.Io), 'var(--load)', 1.5, '9 4') + head(2, two('i', 'i', ['D1', 'D2']) + ' (A)', 'average I' + sb('', 'o', ' = ' + f2(s.Io) + ' A'));
+      const v4 = 2 * s.VP; P4 = panel(3, -v4 * .08, v4 * 1.12, [0, v4, VS], v => v.toFixed(0));
+      g += P4.g + series(P4, r => r.vSa, O) + series(P4, r => r.vSb, B, 2.6, '7 4') + head(3, two('v', 'v', ['Sw1', 'Sw2']), 'V' + sb('', 's', '/(1 − D) = ' + v4.toFixed(0) + ' V'));
     }
-    const ax = Lw.last;
-    for (let k = 0; k <= 4; k++) g += T(xs(k / 2), ax[1] + 14, +(k * US / 2).toFixed(1) + (k === 4 ? ' µs' : ''), {a: k === 0 ? 'start' : k === 4 ? 'end' : 'middle', fs: sm - 1, c: 'var(--muted)'});
-    wfs.innerHTML = g;
+    wfs.innerHTML = g + timeAxis(US);
     P = {P1, P2, P3, P4};
   }
   function drawCursor(tau) {
-    const r = at(tau), xc = xs(tau), C = topo === 'C';
-    let g = line(xc, Lw.g[0], xc, Lw.last[1], '#111827', 1.3);
-    g += `<circle cx="${xc}" cy="${P.P1.ys(r.vP)}" r="4" fill="#111827"/>`;
-    if (!C) g += `<circle cx="${xc}" cy="${P.P2.ys(r.vx)}" r="4" fill="var(--vx)"/><circle cx="${xc}" cy="${P.P3.ys(r.iL)}" r="4.5" fill="var(--load)"/>`;
-    else g += `<circle cx="${xc}" cy="${P.P2.ys(r.iL)}" r="4.5" fill="var(--load)"/>` + (r.iD1 > 0 ? `<circle cx="${xc}" cy="${P.P3.ys(r.iD1)}" r="4" fill="var(--p1)"/>` : '') + (r.iD2 > 0 ? `<circle cx="${xc}" cy="${P.P3.ys(r.iD2)}" r="4" fill="var(--p2)"/>` : '');
-    g += `<circle cx="${xc}" cy="${P.P4.ys(r.vSa)}" r="4" fill="var(--p1)"/><circle cx="${xc}" cy="${P.P4.ys(r.vSb)}" r="3.5" fill="var(--p2)"/>`;
-    wfc.innerHTML = g;
+    const r = at(tau), x = xs(tau), C = topo === 'C', O = 'var(--p1)', B = 'var(--p2)';
+    wfc.innerHTML = cursor(x) + ball(x, P.P1.ys(r.vP), 'var(--vx)') + (C ? ball(x, P.P2.ys(r.iL), 'var(--fg)') + (r.iD1 > 0 ? ball(x, P.P3.ys(r.iD1), O) : '') + (r.iD2 > 0 ? ball(x, P.P3.ys(r.iD2), B) : '') : ball(x, P.P2.ys(r.vx), 'var(--vx)') + ball(x, P.P3.ys(r.iL), 'var(--fg)')) +
+      ball(x, P.P4.ys(r.vSa), O) + ball(x, P.P4.ys(r.vSb), B, r.vSa === r.vSb ? 3 : 4.5);
   }
 
   // ---------- circuit ----------
-  const XG = 30, XL = 100, XR = 180, XP = 250, XS2 = 322, XK = 420, XO = 530, XRL = 596, YA = 30, YM = 130, YB = 230;
-  let BR = {};
+  const YA = 42, YM = 142, YB = 242, XG = 24, XL = 90, XR = 158, XP = 232, XS2 = 312, XK = 404, XO = 498, XRL = 542, XV = 580, YC = 92, CA = 64, CB = 152;
+  const net = makeNet(); let fluxPh = 0;
   function buildBranches() {
-    const sec = {
-      S1: [[XS2, YM], [XS2, YA], [XK, YA]], S2: [[XS2, YM], [XS2, YB], [XK, YB], [XK, YA]],
-      L: [[XK, YA], [XO, YA]], C: [[XO, YA], [XO, YM]], R: [[XO, YA], [XRL, YA], [XRL, YM], [XO, YM]], Ret: [[XO, YM], [XS2, YM]],
-    };
-    if (topo === 'F') BR = {src: [[XG, YB], [XG, YA]], rt1: [[XG, YA], [XL, YA]], rt2: [[XL, YA], [XR, YA]],
-      Sa: [[XL, YA], [XL, YM]], Sd: [[XL, YM], [XL, YB]], Sc: [[XR, YA], [XR, YM]], Sb: [[XR, YM], [XR, YB]],
-      pT: [[XL, YM], [140, YM], [140, 62], [XP, 62], [XP, 85]], pB: [[XP, 175], [XP, 198], [212, 198], [212, YM], [XR, YM]],
-      rb2: [[XR, YB], [XL, YB]], rb1: [[XL, YB], [XG, YB]], ...sec};
-    else if (topo === 'H') BR = {src: [[XG, YB], [XG, YA]], rt1: [[XG, YA], [XL, YA]], rt2: [[XL, YA], [XR, YA]],
-      C1: [[XL, YA], [XL, YM]], C2: [[XL, YM], [XL, YB]], Sa: [[XR, YA], [XR, YM]], Sb: [[XR, YM], [XR, YB]],
-      pT: [[XR, YM], [214, YM], [214, 62], [XP, 62], [XP, 85]], pB: [[XP, 175], [XP, 198], [140, 198], [140, YM], [XL, YM]],
-      rb2: [[XR, YB], [XL, YB]], rb1: [[XL, YB], [XG, YB]], ...sec};
-    else BR = {Src: [[XG, YM], [XP, YM]], PA: [[XP, YM], [XP, YA], [XG, YA], [XG, YM]], PB: [[XP, YM], [XP, YB], [XG, YB], [XG, YM]],
-      S1: sec.S1, S2: sec.S2, L: [[XK, YA], [XO, YA]], C: sec.C, R: sec.R, Ret: sec.Ret};
-    for (const k in BR) { let l = 0; const p = BR[k]; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); len[k] = l; ph[k] = ph[k] || 0; }
+    const sec = {S1: [[XS2, YM], [XS2, YA], [XK, YA]], S2: [[XS2, YM], [XS2, YB], [XK, YB], [XK, YA]], L: [[XK, YA], [XO, YA]], C: [[XO, YA], [XO, YM]], R: [[XO, YA], [XRL, YA], [XRL, YM], [XO, YM]], Ret: [[XO, YM], [XS2, YM]]};
+    const rail = {src: [[XG, YB], [XG, YA]], rt1: [[XG, YA], [XL, YA]], rt2: [[XL, YA], [XR, YA]], rb2: [[XR, YB], [XL, YB]], rb1: [[XL, YB], [XG, YB]]};
+    net.set(topo === 'F' ? {...rail, Sa: [[XL, YA], [XL, YM]], Sd: [[XL, YM], [XL, YB]], Sc: [[XR, YA], [XR, YM]], Sb: [[XR, YM], [XR, YB]],
+        pT: [[XL, YM], [114, YM], [114, 60], [XP, 60], [XP, 97]], pB: [[XP, 187], [XP, 212], [188, 212], [188, YM], [XR, YM]], ...sec}
+      : topo === 'H' ? {...rail, C1: [[XL, YA], [XL, YM]], C2: [[XL, YM], [XL, YB]], Sa: [[XR, YA], [XR, YM]], Sb: [[XR, YM], [XR, YB]],
+        pT: [[XR, YM], [192, YM], [192, 60], [XP, 60], [XP, 97]], pB: [[XP, 187], [XP, 212], [114, 212], [114, YM], [XL, YM]], ...sec}
+      : {Src: [[XG, YM], [XP, YM]], PA: [[XP, YM], [XP, YA], [XG, YA], [XG, YM]], PB: [[XP, YM], [XP, YB], [XG, YB], [XG, YM]], ...sec});
   }
-  const len = {}, ph = {};
-  const ptAt = (k, d) => { const p = BR[k]; for (let i = 1; i < p.length; i++) { const l = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (d <= l) { const t = d / l; return [p[i - 1][0] + t * (p[i][0] - p[i - 1][0]), p[i - 1][1] + t * (p[i][1] - p[i - 1][1])]; } d -= l; } return p[p.length - 1]; };
-  const SPACING = 20, SPD = 75;
   function curr(r) {
     const c = {};
     if (topo === 'C') {
@@ -403,104 +504,70 @@
     }
     return c;
   }
-  function moveDots(r, dt) {
-    const c = curr(r), Iref = topo === 'C' ? Math.max(s.imax, s.Io, 1e-6) : Math.max(s.ILmax, s.Io, 1e-6), k = SPD * NORM / (slow ? SLOW : NORM);
-    for (const b in BR) ph[b] = (ph[b] + (c[b] || 0) / Iref * k * dt + 1e6 * SPACING) % SPACING;
-  }
-  const W_ = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/>`;
-  function coilV(x, y1, nA, right, col) { let d = `M${x},${y1}`; for (let i = 0; i < nA; i++) d += ` a11.25,11.25 0 0 ${right ? 1 : 0} 0,22.5`; return W_(right ? x - 3 : x - 16, y1 - 2, 19, nA * 22.5 + 4) + `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6"/>`; }
-  function coilH(x1, y, nA, col) { let d = `M${x1},${y}`; for (let i = 0; i < nA; i++) d += ' a11,11 0 0 1 22,0'; return W_(x1 - 2, y - 13, nA * 22 + 4, 16) + `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6"/>`; }
-  function diodeR(cx, cy, live, col) {
-    const c = live ? col : 'var(--fg)', f = live ? col : '#fff';
-    return W_(cx - 14, cy - 14, 28, 28) + `<polygon points="${cx - 9},${cy - 12} ${cx - 9},${cy + 12} ${cx + 9},${cy}" fill="${f}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>` + line(cx + 9, cy - 13, cx + 9, cy + 13, c, 2.6);
-  }
-  function swV(x, ym, on, col, lbl, labelLeft) {
-    const a = ym - 15, b = ym + 15;
-    return W_(x - 6, a - 2, 12, b - a + 4) + `<circle cx="${x}" cy="${a}" r="3.2" fill="var(--fg)"/><circle cx="${x}" cy="${b}" r="3.2" fill="var(--fg)"/>` +
-      line(x, b, on ? x : x + (labelLeft ? 13 : -13), on ? a : a + 4, on ? col : 'var(--fg)', 3) +
-      T(labelLeft ? x - 10 : x + 10, ym + 5, lbl, {a: labelLeft ? 'end' : 'start', fs: 12.5, w: 700, c: on ? col : 'var(--muted)'});
-  }
-  function swH(x1, x2, y, on, col, lbl, below) {
-    const xm = (x1 + x2) / 2;
-    return W_(x1 - 4, y - 6, x2 - x1 + 8, 12) + `<circle cx="${x1}" cy="${y}" r="3.4" fill="var(--fg)"/><circle cx="${x2}" cy="${y}" r="3.4" fill="var(--fg)"/>` +
-      line(x2, y, on ? x1 : x1 + 5, on ? y : y + (below ? -20 : 20), on ? col : 'var(--fg)', 3) +
-      T(xm, below ? y + 24 : y - 10, lbl + (on ? ' ON' : ' off'), {a: 'middle', fs: 12.5, w: 700, c: on ? col : 'var(--muted)'});
-  }
-  function capV(x, ym, lbl, col) { return W_(x - 16, ym - 7, 32, 14) + line(x - 15, ym - 6, x + 15, ym - 6, 'var(--fg)', 2.6) + line(x - 15, ym + 6, x + 15, ym + 6, 'var(--fg)', 2.6) + T(x + 20, ym + 5, lbl, {fs: 12.5, w: 700, c: col || 'var(--fg)'}); }
-  const hop = (x, y, colV, colH) => W_(x - 8, y - 3, 16, 6) + line(x, y - 4, x, y + 4, colV, 2.6) + `<path d="M${x - 8},${y} a8,8 0 0 1 16,0" fill="none" stroke="${colH}" stroke-width="2.6"/>`;
-  function drawCircuit(tau) {
-    const r = at(tau), c = curr(r), live = v => Math.abs(v || 0) > 1e-9, C = topo === 'C';
-    const pc = r.pst === 'P1' ? 'var(--p1)' : r.pst === 'P2' ? 'var(--p2)' : r.pst === 'both' ? 'var(--both)' : 'var(--fw)';
-    const col = {};
-    for (const b in BR) col[b] = live(c[b]) ? pc : 'var(--idle)';
-    if (!C) { col.S1 = live(c.S1) ? (r.pst === 'gap' ? 'var(--fw)' : 'var(--p1)') : 'var(--idle)'; col.S2 = live(c.S2) ? (r.pst === 'gap' ? 'var(--fw)' : 'var(--p2)') : 'var(--idle)'; }
-    else { col.S1 = live(c.S1) ? 'var(--p1)' : 'var(--idle)'; col.S2 = live(c.S2) ? 'var(--p2)' : 'var(--idle)'; col.L = live(c.L) ? pc : 'var(--idle)'; col.Ret = col.L; col.PA = live(c.PA) ? (r.both ? 'var(--both)' : 'var(--p1)') : 'var(--idle)'; col.PB = live(c.PB) ? (r.both ? 'var(--both)' : 'var(--p2)') : 'var(--idle)'; col.Src = live(c.Src) ? pc : 'var(--idle)'; }
-    col.C = live(c.C) ? 'var(--cap)' : 'var(--idle)'; col.R = 'var(--load)';
-    if (topo === 'H') { col.C1 = live(c.C1) ? 'var(--cap)' : 'var(--idle)'; col.C2 = live(c.C2) ? 'var(--cap)' : 'var(--idle)'; }
-    let g = '';
-    for (const b in BR) g += poly(BR[b], col[b], 2.6);
-    for (const b in BR) { if (!live(c[b])) continue; for (let d = ph[b]; d < len[b]; d += SPACING) { const [x, y] = ptAt(b, d); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${col[b]}" stroke="#fff" stroke-width="0.8"/>`; } }
-    g += hop(XK, YM, col.S2, col.Ret);
-    const nS = s.Ns;
+  function drawCircuit(r) {
+    const c = curr(r), live = v => Math.abs(v || 0) > 1e-9, C = topo === 'C', F = topo === 'F', O = 'var(--p1)', B = 'var(--p2)', W = 'var(--fw)', pc = PCOL[r.pst], gp = r.pst === 'gap';
+    const col = {}; Object.keys(c).forEach(b => col[b] = pc);
+    Object.assign(col, {S1: gp ? W : O, S2: gp ? W : B, C: 'var(--cap)', R: 'var(--load)', C1: 'var(--cap)', C2: 'var(--cap)', PA: r.both ? 'var(--both)' : O, PB: r.both ? 'var(--both)' : B});
+    const k = b => live(c[b]) ? col[b] : null, m = b => k(b) || 'var(--muted)', id = b => k(b) || 'var(--idle)', cx = (XP + XS2) / 2, V2 = 'V' + sb('', 's', '/2');
+    let g = net.draw(c, col) + hop(XK, YM, id('S2'), id('Ret'));
     if (!C) {
-      // source
-      const ym = YM;
-      g += `<circle cx="${XG}" cy="${ym}" r="18" fill="#fff" stroke="var(--fg)" stroke-width="2"/>` + T(XG, ym - 4, '+', {a: 'middle', fs: 15, w: 700}) + T(XG, ym + 13, '−', {a: 'middle', fs: 15, w: 700});
-      g += T(XG + 6, YB + 22, sb('V', 's', ' = 100 V'), {a: 'middle', fs: 12, w: 700});
-      g += T(XG + 24, YA + 18, sb('i', 's', ` = ${f2(c.src)}`), {fs: 11, w: 700, c: live(c.src) ? pc : 'var(--muted)'});
-      if (topo === 'F') {
-        g += swV(XL, (YA + YM) / 2, r.on1, 'var(--p1)', 'S1', true) + swV(XL, (YM + YB) / 2, r.on2, 'var(--p2)', 'S4', true);
-        g += swV(XR, (YA + YM) / 2, r.on2, 'var(--p2)', 'S3', true) + swV(XR, (YM + YB) / 2, r.on1, 'var(--p1)', 'S2', true);
-        g += hop(XR, 62, col.Sc, col.pT);
-      } else {
-        g += capV(XL, (YA + YM) / 2, sb('C', '1'), live(c.C1) ? 'var(--cap)' : null) + capV(XL, (YM + YB) / 2, sb('C', '2'), live(c.C2) ? 'var(--cap)' : null);
-        g += T(XL - 20, (YA + YM) / 2 + 5, 'V' + sb('', 's', '/2'), {a: 'end', fs: 11, c: 'var(--muted)'}) + T(XL - 20, (YM + YB) / 2 + 5, 'V' + sb('', 's', '/2'), {a: 'end', fs: 11, c: 'var(--muted)'});
-        g += swV(XR, (YA + YM) / 2, r.on1, 'var(--p1)', 'Sw1', true) + swV(XR, (YM + YB) / 2, r.on2, 'var(--p2)', 'Sw2', true);
-        g += hop(XR, 198, col.Sb, col.pB);
-      }
-      g += coilV(XP, 85, 4, true, live(c.pT) ? pc : 'var(--fg)');
-      g += `<circle cx="${XP - 9}" cy="90" r="3.6" fill="var(--fg)"/>` + T(XP - 12, YM + 4, sb('N', 'P'), {a: 'end', fs: 13, w: 700});
-      g += T(XP - 6, 216, sb('v', 'P', ` = ${f1(r.vP)} V`), {a: 'middle', fs: 11, w: 700, c: '#111827'});
-      g += T(XP - 6, 230, sb('i', 'P', ` = ${f2(r.iP)} A`), {a: 'middle', fs: 11, w: 700, c: live(r.iP) ? pc : 'var(--muted)'});
-      [[XL, YA], [XL, YM], [XL, YB], [XR, YA], [XR, YM], [XR, YB], [XG, YA], [XG, YB]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="3" fill="var(--fg)"/>`);
+      g += source(XG, YM) + T(4, YB + 25, sb('V', 's', ' = 100 V'), {w: 700}) + T(4, YA - 15, sb('i', 's', ' = ' + f2(c.src) + ' A'), {w: 700, c: m('src')});
+      if (F) g += hop(XR, 60, id('Sc'), id('pT')) + swV(XL, 100, r.on1, O, 'S1') + swV(XL, 192, r.on2, B, 'S4') + swV(XR, 100, r.on2, B, 'S3') + swV(XR, 192, r.on1, O, 'S2');
+      else g += hop(XR, 212, id('Sb'), id('pB')) + plates(XL, 92) + plates(XL, 192) + T(XL - 20, 90, sb('C', '1'), {a: 'end', w: 700}) + T(XL - 20, 190, sb('C', '2'), {a: 'end', w: 700}) + T(XL - 20, 109, V2, {a: 'end', fs: 15, c: 'var(--muted)'}) + T(XL - 20, 209, V2, {a: 'end', fs: 15, c: 'var(--muted)'}) + swV(XR, 100, r.on1, O, 'Sw1') + swV(XR, 180, r.on2, B, 'Sw2');
+      g += coilV(XP, 97, 4, true, k('pT')) + ball(XP - 10, 101, 'var(--fg)') + T(XP - 7, YM + 5, sb('N', 'P'), {a: 'end', w: 700});
+      g += T(XR + 14, YB + 7, sb('v', 'P', ' = ' + r.vP.toFixed(0).replace('-', '−') + ' V'), {w: 700, c: 'var(--vx)'}) + T(XR + 14, YB + 27, sb('i', 'P', ' = ' + f2(r.iP).replace('-', '−') + ' A'), {w: 700, c: m('pT')});
+      g += node([XL, YA], [XL, YM], [XL, YB], [XR, YM]);
     } else {
-      const xsC = 70;
-      g += `<circle cx="${xsC}" cy="${YM}" r="18" fill="#fff" stroke="var(--fg)" stroke-width="2"/>` + T(xsC + 9, YM + 5, '+', {a: 'middle', fs: 15, w: 700}) + T(xsC - 9, YM + 5, '−', {a: 'middle', fs: 15, w: 700});
-      g += T(xsC, YM + 36, sb('V', 's', ' = 100 V'), {a: 'middle', fs: 12, w: 700});
-      g += coilH(122, YM, 3, live(c.Src) ? pc : 'var(--fg)') + T(155, YM - 18, sb('L', 'x', ` · ${f2(r.iL)} A`), {a: 'middle', fs: 12, w: 700, c: pc});
-      g += swH(110, 150, YA, r.on1, 'var(--p1)', 'Sw1', false) + swH(110, 150, YB, r.on2, 'var(--p2)', 'Sw2', true);
-      g += coilV(XP, YM - 77.5, 3, true, live(c.PA) ? col.PA : 'var(--fg)') + coilV(XP, YM + 10, 3, true, live(c.PB) ? col.PB : 'var(--fg)');
-      g += [[XP - 9, YM - 16], [XP - 9, YM + 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="var(--fg)"/>`).join('');
-      g += T(XP - 14, YM - 38, sb('N', 'P'), {a: 'end', fs: 13, w: 700}) + T(XP - 14, YM + 50, sb('N', 'P'), {a: 'end', fs: 13, w: 700});
-      g += T(XP + 16, YM + 4, 'CT', {fs: 9.5, c: 'var(--muted)'});
-      if (r.both) g += T(XP - 14, YM - 58, 'v = 0', {a: 'end', fs: 11, w: 700, c: 'var(--both)'});
-      [[XP, YM], [XG, YM]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="3.2" fill="var(--fg)"/>`);
+      g += source(62, YM, true) + T(62, YM + 37, sb('V', 's', ' = 100 V'), {a: 'middle', w: 700}) + coilH(112, YM, 3, k('Src')) + T(140, YM - 20, sb('L', 'x', ': ' + f2(r.iL) + ' A'), {a: 'middle', w: 700, c: m('Src')});
+      g += swH(104, 144, YA, r.on1, O, 'Sw1', false) + swH(104, 144, YB, r.on2, B, 'Sw2', true) + coilV(XP, CA, 3, true, k('PA')) + coilV(XP, CB, 3, true, k('PB')) + ball(XP - 10, CA + 62, 'var(--fg)') + ball(XP - 10, CB + 62, 'var(--fg)');
+      g += T(XP - 8, 104, sb('N', 'P'), {a: 'end', w: 700}) + T(XP - 8, 190, sb('N', 'P'), {a: 'end', w: 700}) + node([XP, YM], [XG, YM]);
     }
-    // core + secondary
-    const sec0 = C ? YM - 77.5 : 52, sec1 = C ? YM + 10 : 140.5;
-    g += coilV(XS2, sec0, 3, false, live(c.S1) ? col.S1 : 'var(--fg)') + coilV(XS2, sec1, 3, false, live(c.S2) ? col.S2 : 'var(--fg)');
-    const cxm = (XP + XS2) / 2;
-    g += line(cxm - 5, 48, cxm - 5, 212, 'var(--fg)', 2.4) + line(cxm + 5, 48, cxm + 5, 212, 'var(--fg)', 2.4);
-    g += T(cxm, 42, `B = ${f2(r.B)} T`, {a: 'middle', fs: 10.5, w: 700, c: '#1d4ed8'});
-    g += [[XS2 + 9, sec0 + 5], [XS2 + 9, sec1 + 5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="var(--fg)"/>`).join('');
-    g += T(XS2 + 16, sec0 + 42, sb('N', 'S'), {fs: 13, w: 700}) + T(XS2 + 16, sec1 + 42, sb('N', 'S'), {fs: 13, w: 700}) + T(XS2 + 16, sec0 + 56, `${nS}`, {fs: 10.5, c: 'var(--muted)'}) + T(XS2 + 16, sec1 + 56, `${nS}`, {fs: 10.5, c: 'var(--muted)'});
-    g += diodeR(372, YA, live(c.S1), col.S1) + T(372, YA - 16, sb('D', '1'), {a: 'middle', fs: 13, w: 700});
-    g += diodeR(372, YB, live(c.S2), col.S2) + T(372, YB + 26, sb('D', '2'), {a: 'middle', fs: 13, w: 700});
-    g += T(370, YA + 30, sb('i', 'D1', ` = ${f2(r.iD1)}`), {a: 'middle', fs: 11, w: 700, c: live(c.S1) ? col.S1 : 'var(--muted)'}) + T(XK + 8, YB - 8, sb('i', 'D2', ` = ${f2(r.iD2)}`), {fs: 11, w: 700, c: live(c.S2) ? col.S2 : 'var(--muted)'});
-    if (!C) {
-      g += coilH(XK + 36, YA, 3, live(c.L) ? col.L : 'var(--fg)') + T(XK + 69, YA - 16, sb('L', 'x', ` · ${f2(r.iL)} A`), {a: 'middle', fs: 12, w: 700, c: live(c.L) ? col.L : 'var(--muted)'});
-      g += T(XK + 10, YM - 30, sb('v', 'x', ` = ${f1(r.vx)} V`), {fs: 11.5, w: 700, c: 'var(--vx)'});
-    } else g += T(XK + 40, YA - 10, sb('i', 'x', ` = ${f2(r.ix)} A`), {fs: 11.5, w: 700, c: live(c.L) ? col.L : 'var(--muted)'});
-    const YC = (YA + YM) / 2, cUp = r.iC < 0;
-    g += W_(XO - 18, YC - 6, 36, 11) + line(XO - 17, YC - 6, XO + 17, YC - 6, 'var(--fg)', 2.6) + line(XO - 17, YC + 6, XO + 17, YC + 6, 'var(--fg)', 2.6);
-    g += T(XO + 20, YC - 8, 'C', {fs: 14, w: 700}) + T(XO - 4, YM + 18, sb('i', 'C', (cUp ? ' ↑ ' : ' ↓ ') + f2(Math.abs(r.iC))), {a: 'middle', fs: 11.5, w: 700, c: 'var(--cap)'});
-    let zz = `${XRL},${YC - 26}`; for (let i = 0; i < 6; i++) zz += ` ${XRL + (i % 2 ? -8 : 8)},${YC - 22 + i * 8} `; zz += ` ${XRL},${YC + 24}`;
-    g += W_(XRL - 11, YC - 28, 22, 54) + `<polyline points="${zz}" fill="none" stroke="var(--load)" stroke-width="2.4" stroke-linejoin="round"/>` + T(XRL - 14, YC + 5, 'R', {a: 'end', fs: 14, w: 700});
-    g += T(640, YC - 26, '+', {a: 'middle', fs: 16, w: 700}) + T(640, YC + 4, sb('V', 'o'), {a: 'middle', fs: 15, w: 700}) + T(640, YC + 20, f2(s.Vo) + ' V', {a: 'middle', fs: 11, c: 'var(--muted)', w: 700}) + T(640, YC + 44, '−', {a: 'middle', fs: 16, w: 700});
-    [[XS2, YM], [XK, YA], [XO, YA], [XO, YM]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="3.4" fill="var(--fg)"/>`);
+    g += bars(cx, CA - 4, CB + 71, r.B / BSAT) + coilV(XS2, CA, 3, false, k('S1')) + coilV(XS2, CB, 3, false, k('S2')) + ball(XS2 + 11, CA + 5, 'var(--fg)') + ball(XS2 + 11, CB + 6, 'var(--fg)') + T(XS2 + 14, 104, sb('N', 'S'), {w: 700}) + T(XS2 + 14, 190, sb('N', 'S'), {w: 700});
+    g += T(cx, YA + 2, 'B = ' + r.B.toFixed(2).replace('-', '−') + ' T', {a: 'middle', fs: 15, w: 700, c: 'var(--flux)', halo: 1});
+    g += diode(358, YA, 'right', k('S1')) + T(354, YA - 21, sb('D', '1', ': ' + f2(r.iD1) + ' A'), {a: 'middle', w: 700, c: m('S1')}) + diode(358, YB, 'right', k('S2')) + T(354, YB + 28, sb('D', '2', ': ' + f2(r.iD2) + ' A'), {a: 'middle', w: 700, c: m('S2')});
+    g += C ? T(XK + 47, YA - 12, sb('i', 'x', ' = ' + f2(r.ix) + ' A'), {a: 'middle', w: 700, c: m('L')}) : T(XK + 9, YA + 34, sb('v', 'x', ' = ' + f1(r.vx) + ' V'), {w: 700, c: 'var(--vx)'}) + coilH(XK + 15, YA, 3, k('L')) + T(XK + 48, YA - 21, sb('L', 'x', ': ' + f2(r.iL) + ' A'), {a: 'middle', w: 700, c: m('L')});
+    g += load(XO, XRL, XV, YC, r.iC, s.Vo, [XO, YM + 24, 'middle']) + node([XS2, YM], [XK, YA], [XO, YA], [XO, YM]);
     ckt.innerHTML = g;
   }
 
+  // ---------- magnetic circuit ----------
+  function drawMag(r) {
+    const F = frame(150), C = topo === 'C', gp = r.pst === 'gap', O = 'var(--p1)', B = 'var(--p2)', W = 'var(--fw)', Z = 'var(--both)', [w0, w1] = F.win, Lh = w1 - w0, X = F.ox + 2, Y = F.ox + 518, mu = 'var(--muted)';
+    const n2 = turnsOf(s.Ns, 7, 6), p1 = Math.min(18, Lh * .42 / 3), p2 = Math.min(18, Lh * .42 / n2), d1 = r.iD1 > 1e-9, d2 = r.iD2 > 1e-9, tie = (a, b, c) => PL.tube([a.bot, b.top], c ? hex(c) : '#c4c4c4');
+    const B1 = wind(F, {side: 'R', sense: 'B', y0: w0 + 10, n: n2, pitch: p2, col: gp ? W : O, enter: d1 ? 'bot' : null, dot: 'top'}), B2 = wind(F, {side: 'R', sense: 'B', y0: w0 + Lh * .6 + 10, n: n2, pitch: p2, col: gp ? W : B, enter: d2 ? 'top' : null, dot: 'top'});
+    let bk = B1.b + B2.b + tie(B1, B2, d1 || d2 ? (gp ? W : d1 ? O : B) : null), fr = B1.f + B2.f, tx = '';
+    if (C) {                                                  // two primary halves, fed at the tap
+      const c1 = r.both ? Z : O, c2 = r.both ? Z : B, a1 = r.iPA > 1e-9, a2 = r.iPB > 1e-9;
+      const A1 = wind(F, {side: 'L', sense: 'B', y0: w0 + 6, n: 3, pitch: p1, col: c1, enter: a1 ? 'bot' : null, dot: 'bot'}), A2 = wind(F, {side: 'L', sense: 'B', y0: w0 + Lh * .6, n: 3, pitch: p1, col: c2, enter: a2 ? 'top' : null, dot: 'bot'});
+      bk += A1.b + A2.b + tie(A1, A2, a1 || a2 ? PCOL[r.pst] : null); fr += A1.f + A2.f;
+      tx += T(X, A1.top[1] - 16, 'Sw1: ' + f2(r.iPA) + ' A', {w: 700, c: a1 ? c1 : mu}) + T(X, A2.bot[1] + 30, 'Sw2: ' + f2(r.iPB) + ' A', {w: 700, c: a2 ? c2 : mu}) + T(X, (A1.bot[1] + A2.top[1]) / 2 + 5, 'L' + sb('', 'x'), {w: 700});
+    } else {
+      const lv = Math.abs(r.iP) > 1e-9, c = lv ? PCOL[r.pst] : mu, A = wind(F, {side: 'L', sense: 'A', y0: w0 + 10, n: 4, pitch: (Lh - 14) / 4, col: PCOL[r.pst], enter: lv ? (r.iP > 0 ? 'top' : 'bot') : null, dot: 'top'});
+      bk += A.b; fr += A.f; tx += T(X, A.top[1] - 26, sb('i', 'P', ' = ' + f2(r.iP).replace('-', '−') + ' A'), {w: 700, c}) + T(X, A.mid + 5, sb('N', 'P', ' = ' + NP), {w: 700, c});
+    }
+    let g = bk + core3(F, {b: r.B / BSAT, ph: fluxPh}) + fr + tx;
+    g += T(Y, B1.top[1] - 24, sb('D', '1', ': ' + f2(r.iD1) + ' A'), {a: 'end', w: 700, c: d1 ? (gp ? W : O) : mu}) + T(Y, B2.bot[1] + 26, sb('D', '2', ': ' + f2(r.iD2) + ' A'), {a: 'end', w: 700, c: d2 ? (gp ? W : B) : mu}) + T(Y, (B1.bot[1] + B2.top[1]) / 2 + 5, 'return', {a: 'end', w: 700});
+    const dir = r.vP > 0 ? 'rises' : r.vP < 0 ? 'falls' : 'stays';
+    g += T(F.cx, F.cy - 4, 'φ = ' + (r.B * AE * 1e6).toFixed(1).replace('-', '−') + ' µWb', {a: 'middle', fs: 17, w: 700, c: 'var(--flux)'}) + T(F.cx, F.cy + 18, dir, {a: 'middle', c: mu});
+    g += T(F.x + F.w / 2, F.y + F.h + 21, r.both ? 'equal currents, opposite mmf: the flux stays' : r.vP > 0 ? 'positive voltage: the flux rises' : r.vP < 0 ? 'negative voltage: the flux falls' : 'no winding voltage: the flux stays', {a: 'middle', w: 700, c: PCOL[r.pst]});
+    // B against mmf for ferrite, both directions
+    const Fm = 1.5 * BSAT, px = F.ox + 4, py = F.yb + 12, pw = 270, ph = Lw.H - py - 4, {g: ax, xF, yB} = bhAxes(px, py, pw, ph, Fm, BSAT * 1.2, BSAT, 2);   // horizontal axis in units of B/μ, without numbers
+    g += ax + poly([[xF(-Fm), yB(-BSAT * 1.04)], [xF(-BSAT), yB(-BSAT)], [xF(BSAT), yB(BSAT)], [xF(Fm), yB(BSAT * 1.04)]], 'var(--flux)', 1.6) + line(xF(-s.Bpk), yB(-s.Bpk), xF(s.Bpk), yB(s.Bpk), '#7f9bc8', 7) + ball(xF(r.B), yB(r.B), PCOL[r.pst], 6);
+    g += T(xF(0) - 7, py + 32, 'B', {a: 'end', w: 700, c: 'var(--flux)'}) + T(px + 5, yB(BSAT) + 17, sb('B', 'sat'), {fs: 15, c: 'var(--sat)', halo: 1}) + T(px + pw - 5, yB(0) + 18, 'mmf', {a: 'end', fs: 15, c: mu});
+    const ex = px + pw + 18;
+    g += T(ex, py + 20, 'B: −' + f2(s.Bpk) + ' to +' + f2(s.Bpk) + ' T', {w: 700, c: 'var(--flux)'}) + ['Both directions are used,', 'no reset winding is needed.', 'Drawn for ferrite with', sb('B', 'sat', ' = 0.4 T.')].map((t, i) => T(ex, py + 46 + i * 20, t, {fs: 15, c: mu})).join('');
+    mag.innerHTML = g;
+  }
+
+  // ---------- one sentence for the present state ----------
+  const brief = r => {
+    const b = (c, t) => `<b style="color:var(${c})">${t}</b> `;
+    if (topo === 'C') return r.both ? b('--both', 'Both switches on.') + 'i<sub>Lx</sub> splits into two equal halves whose mmfs cancel, so v<sub>P</sub> = 0. V<sub>s</sub> charges L<sub>x</sub> and C feeds the load.'
+      : (r.on1 ? b('--p1', 'Sw1 alone.') : b('--p2', 'Sw2 alone.')) + `All of i<sub>Lx</sub> flows in one primary half and D<sub>${r.on1 ? 1 : 2}</sub> feeds the output. v<sub>P</sub> = ${s.VP.toFixed(0)} V is more than V<sub>s</sub>, so i<sub>Lx</sub> falls.`;
+    if (r.pst === 'gap') return r.iL > 1e-9 ? b('--fw', 'All switches off (Δ).') + 'i<sub>Lx</sub> flows through both diodes, half in each. The winding voltages are zero and the flux stays.' : b('--muted', 'All off.') + 'i<sub>Lx</sub> has reached zero, so C feeds the load.';
+    if (topo === 'F') return r.on1 ? b('--p1', 'S1 and S2 on.') + 'The whole V<sub>s</sub> is on the primary and D<sub>1</sub> conducts. S3 and S4 each block V<sub>s</sub>, not 2V<sub>s</sub>.' : b('--p2', 'S3 and S4 on.') + 'The primary voltage is −V<sub>s</sub>: the flux goes back and D<sub>2</sub> conducts.';
+    return r.on1 ? b('--p1', 'Sw1 on.') + 'The primary sees V<sub>s</sub>/2 from C<sub>1</sub>. Half of i<sub>P</sub> comes from C<sub>1</sub>, the other half from the source through C<sub>2</sub>.' : b('--p2', 'Sw2 on.') + 'The primary sees −V<sub>s</sub>/2 from C<sub>2</sub>. The capacitor currents reverse, so the middle stays at V<sub>s</sub>/2.';
+  };
   function explain(tau) {
     const r = at(tau), tt = `t = ${(tau * US).toFixed(1)} µs`;
     let h;
@@ -518,33 +585,26 @@
       else h = `<b style="color:var(--p2)">Sw2 only.</b> Mirror of the previous interval: D2 conducts, the flux falls. If both switches were OFF here, L<sub>x</sub> would have no path: that is why the current-fed converter needs overlap (D &gt; 0.5).`;
     }
     const cap = ` Capacitor ${r.iC >= 0 ? 'charging' : 'discharging'}.`;
-    $('explain').innerHTML = `<b>${tt}</b> · ` + h + cap;
+    $('explain').innerHTML = `<b>${tt}</b> · ` + (EMB ? brief(r) : h + cap);
     $('tcv').textContent = (tau * US).toFixed(1) + ' µs';
   }
 
-  function setPlaying(p) { playing = p; $('play').textContent = p ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', p); last = null; }
-  $('play').addEventListener('click', () => setPlaying(!playing));
-  $('slow').addEventListener('click', () => { slow = !slow; $('slow').classList.toggle('on', slow); });
+
+  // ---------- controls ----------
+  const PLAY = {
+    cuts() { const c = [0]; SM.forEach(([t, r], i) => { if (i && r.pst !== SM[i - 1][1].pst) c.push(t); }); return [...c, 2]; }, end: () => Infinity, fast: () => 1,
+    move(tau, dt) { const r = at(tau); net.move(curr(r), topo === 'C' ? Math.max(s.imax, s.Io, 1e-6) : Math.max(s.ILmax, s.Io, 1e-6), 75 * dt); fluxPh = (fluxPh + r.B / BSAT * 40 * dt) % 1700; },
+    draw(tau) { const r = at(tau); drawCircuit(r); if (isMag()) drawMag(r); else drawCursor(tau); explain(tau); },
+  };
+  const pl = player(PLAY), redraw = () => { setLayout(); drawStatic(); pl.dirty = true; };
+  $('vW').onclick = () => { setView('wf'); ui(); redraw(); };
+  $('vM').onclick = () => { setView('mag'); ui(); redraw(); };
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(redraw, 120); });
   const setTopo = t => { topo = t; setDefaults(); buildBranches(); compute(); };
   $('tF').addEventListener('click', () => setTopo('F'));
   $('tH').addEventListener('click', () => setTopo('H'));
   $('tC').addEventListener('click', () => setTopo('C'));
   [DIn, RIn, NIn].forEach(el => el.addEventListener('input', compute));
-  tcIn.addEventListener('input', () => { setPlaying(false); dirty = true; });
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const n = Lw.narrow; setLayout(); if (n !== Lw.narrow) { drawStatic(); dirty = true; } }, 120); });
-
-  function tick(ts) {
-    let tau = +tcIn.value;
-    if (playing) {
-      const dt = last == null ? 0 : Math.min(0.05, (ts - last) / 1000);
-      last = ts;
-      tau = (tau + dt / (slow ? SLOW : NORM)) % 2;
-      tcIn.value = tau;
-      moveDots(at(tau), dt);
-    }
-    if (playing || dirty) { drawCircuit(tau); drawCursor(tau); explain(tau); dirty = false; }
-    requestAnimationFrame(tick);
-  }
 
   // quiz: state [topo, D, R, Ns, t]
   const QUIZ = [
@@ -562,7 +622,7 @@
      st: ['H', 0.35, 2.5, 10, 0.15]},
     {q: 'Why can D not reach 0.5 in the voltage-fed bridges, but must exceed 0.5 in the current-fed converter?',
      ans: 'Voltage-fed: S1 + S4 (or Sw1 + Sw2) on together <b>short-circuits the source</b>. Current-fed: both switches off would <b>open-circuit L<sub>x</sub></b>, so the switches must overlap.',
-     wf: 'This is the "do not turn both ON / do not turn both OFF" slide. In the current-fed mode the overlap (purple) is where L<sub>x</sub> stores energy, like the ON interval of a boost converter.',
+     wf: 'This is the "do not turn both ON / do not turn both OFF" slide. In the current-fed mode the overlap (teal) is where L<sub>x</sub> stores energy, like the ON interval of a boost converter.',
      st: ['C', 0.65, 50, 10, 0.05]},
     {q: 'Current-fed, D = 0.65, 20:10. Find V<sub>o</sub> and the peak switch voltage.',
      ans: 'V<sub>o</sub> = V<sub>s</sub>(N<sub>S</sub>/N<sub>P</sub>)/(2(1 − D)) = 100 × 0.5/0.7 = <b>71.4 V</b>. Peak switch voltage = 2(N<sub>P</sub>/N<sub>S</sub>)V<sub>o</sub> = V<sub>s</sub>/(1 − D) = <b>286 V</b>.',
@@ -582,14 +642,14 @@
     $('qa').style.display = 'none'; $('qshow').textContent = 'Show answer';
     $('qdemo').addEventListener('click', () => {
       const [t, D, R, N, tt] = Q.st; topo = t; setDefaults(); DIn.value = D; RIn.value = R; NIn.value = N; buildBranches(); compute(); tcIn.value = tt;
-      setPlaying(false); dirty = true; ckt.scrollIntoView({behavior: 'smooth', block: 'start'});
+      pl.set(false); pl.dirty = true; ckt.scrollIntoView({behavior: 'smooth', block: 'start'});
     });
   }
   $('qshow').addEventListener('click', () => { const on = $('qa').style.display !== 'block'; $('qa').style.display = on ? 'block' : 'none'; $('qshow').textContent = on ? 'Hide answer' : 'Show answer'; });
   $('qnext').addEventListener('click', () => { qi = (qi + 1) % QUIZ.length; showQ(); });
 
-  buildBranches(); setLayout(); setPlaying(playing); compute(); showQ(); requestAnimationFrame(tick);
-  window.__s = () => s;
+
+  buildBranches(); compute(); showQ(); pl.start();
 })();
 </script>
 </body>

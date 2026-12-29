@@ -6,73 +6,86 @@
 <title>AC Phasor &amp; Power Explorer</title>
 
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --v:#2563eb; --i:#ea580c; --p:#16a34a; --neg:#dc2626; --q:#9333ea;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:920px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
-  header p{margin:0 0 4px;color:var(--muted)}
-  body.embed header{display:none}
+  html,body{margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:6px 14px 14px}
+  header h1{margin:2px 0 0}
+  header p{margin:0 0 6px;color:var(--muted)}
+  body.embed header, body.embed .quiz, body.embed .readout{display:none}
   svg{width:100%;height:auto;display:block;user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .controls{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:4px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 280px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:92px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
-  .slider .ends{font-size:12px;color:var(--muted);white-space:nowrap}
+  .stage{position:relative}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:10px}
+  .slider{display:flex;align-items:center;gap:8px;flex:1 1 250px;min-width:0}
+  .slider label, .slider .ends{white-space:nowrap}
+  .slider .ends{color:var(--muted);font-size:15px}
+  .slider input{flex:1;min-width:0;height:28px;touch-action:pan-y}
   .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer}
-  button:hover{background:#f3f4f6}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
-  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:3px 14px;
-    margin-top:8px;background:var(--panel);padding:7px 11px;border-radius:8px;border:1px solid var(--grid)}
-  .readout div{white-space:nowrap}
+  .buttons .lbl{color:var(--muted)}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+  button:disabled{opacity:.35;cursor:default}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3px 18px;margin-top:10px}
   .readout .k{color:var(--muted)}
-  .warn{color:var(--neg);font-weight:600}
-  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  input[type=range]{height:28px;touch-action:pan-y}
-  svg{max-height:72vh}
-  @media (max-height:500px){header{display:none}}
-  @media (max-width:640px){
+  .readout .wide{grid-column:1/-1}
+  .warn{color:var(--on);font-weight:700}
+  .okc{color:var(--off);font-weight:700}
+  .explain{padding:6px 12px}
+  .quiz{margin-top:14px;background:var(--panel);padding:10px 14px}
+  .quiz h3{margin:0 0 4px;color:var(--muted)}
+  .quiz .q{font-weight:700}
+  .quiz .a{margin-top:6px;display:none;border-left:3px solid var(--off);padding:2px 0 2px 10px}
+  .quiz .a .ans{color:var(--off);font-weight:700}
+  .quiz .a .sec{margin-top:5px}
+  .quiz .a .hd{font-weight:700}
+  .quiz .a button{margin-top:7px}
+  .quiz .row{margin-top:8px}
+  @media (max-width:700px){
     .wrap{padding:4px 8px 12px}
-    header h1{font-size:26px}
-    .controls{gap:10px;margin-top:8px}
     .slider{flex:1 1 100%}
-    .slider label{min-width:84px;font-size:15px}
-    input[type=range]{height:36px}
+    .slider input{height:36px}
     input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
     input[type=range]::-moz-range-thumb{width:26px;height:26px}
     .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:15px;padding:6px 4px}
-    .readout{grid-template-columns:1fr 1fr;font-size:13px}
-    .readout div{white-space:normal}
+    .buttons button{flex:1;min-height:42px}
+    .buttons .lbl{width:100%}
+    .readout{grid-template-columns:1fr}
+    .key,.explain{margin-top:8px}
+  }
+</style>
+<link rel="stylesheet" href="powerlab.css">
+<style>
+  body:not(.embed) #load{display:none}
+  :root{--i:#cf0a2c; --p:#2e7d32; --pt:#d97706; --q:#7b3fa0}
+  /* one drawing over the whole width, text laid over its free corners, controls below */
+  body.embed .wrap.pl{grid-template:"fig" minmax(0,1fr) "ctl" auto / minmax(0,1fr)}
+  body.embed .pl > .stage{grid-area:fig;min-height:0;min-width:0}
+  body.embed .stage > svg{height:100%}
+  body.embed .pl > .controls{gap:6px 18px}
+  body.embed .more .lbl{min-width:84px}
+  .key.col{display:flex;flex-direction:column;gap:12px}
+  @media (max-width:700px){.key.col{flex-direction:row;justify-content:space-between}}
+  @media (min-width:701px){.over{position:absolute;margin:0}}
+  @media (min-width:701px){
+    #key{left:0;top:4px;width:190px}
+    #explain{left:0;bottom:0;width:430px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
     <h1>AC Phasor &amp; Power Explorer</h1>
-    <p>230 V<sub>rms</sub>, 50 Hz source feeding a series R–X load</p>
+    <p>230 V<sub>rms</sub>, 50 Hz source feeding a series R–X load · By Ozan Keysan, PowerLab layout</p>
   </header>
 
-  <svg id="fig" role="img" aria-label="Rotating phasors, waveforms, instantaneous power and power triangle"></svg>
+  <div class="stage curves">
+    <svg id="fig" role="img" aria-label="Rotating phasors, waveforms, instantaneous power and power triangle"></svg>
+    <div class="key col over" id="key"></div>
+    <div class="explain over" id="explain"></div>
+  </div>
 
   <div class="controls">
-    <div class="slider">
-      <label for="R">R = <span id="Rv"></span> Ω</label>
-      <input id="R" type="range" min="0" max="30" step="0.5">
-    </div>
-    <div class="slider">
-      <label for="X">X = <span id="Xv"></span> Ω</label>
-      <span class="ends">C</span>
-      <input id="X" type="range" min="-30" max="30" step="0.5">
-      <span class="ends">L</span>
+    <div class="buttons" id="transport">
+      <button id="play">▶ Play</button><button id="slow">Slow</button>
     </div>
     <div class="buttons" id="presets">
       <button data-r="10" data-x="0">R</button>
@@ -81,10 +94,21 @@
       <button data-r="8" data-x="6">RL</button>
       <button data-r="8" data-x="-6">RC</button>
     </div>
-    <div class="buttons" id="transport">
-      <button id="play">▶ Play</button>
-      <button id="stop">■ Stop</button>
-      <button id="slow">Slow</button>
+    <div class="slider">
+      <label for="R">R = <span id="Rv"></span></label>
+      <input id="R" type="range" min="0" max="30" step="0.5">
+    </div>
+    <div class="slider">
+      <label for="X">X = <span id="Xv"></span></label>
+      <span class="ends">C</span>
+      <input id="X" type="range" min="-30" max="30" step="0.5">
+      <span class="ends">L</span>
+    </div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+      <div class="slider"><label for="tc">t = <span id="tcv"></span></label><input id="tc" type="range" min="0" max="39.99" step="0.01"></div>
+      <div class="buttons"><button id="stop">■ Stop at t = 0</button></div>
+      <div id="load"></div>
     </div>
   </div>
 
@@ -93,16 +117,38 @@
 
 <script>
 (() => {
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search), EMB = q.has('embed');
+  if (EMB) document.body.classList.add('embed');
+  // ---------- drawing helpers (one unit = one pixel) ----------
+  const n1 = v => (+v).toFixed(1);
+  const T = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" font-size="${o.fs || 16}" fill="${o.c || 'var(--fg)'}" text-anchor="${o.a || 'start'}"${o.w ? ` font-weight="${o.w}"` : ''}${o.it ? ' font-style="italic"' : ''}${o.b ? ` dominant-baseline="${o.b}"` : ''}>${s}</text>`;
+  const sb = (m, x, rest = '') => `${m}<tspan dy="4" font-size="78%">${x}</tspan>${rest ? `<tspan dy="-4">${rest}</tspan>` : ''}`;
+  const line = (x1, y1, x2, y2, c, w = 1, d = '') => `<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+  const pts = p => p.map(a => n1(a[0]) + ',' + n1(a[1])).join(' ');
+  const curve = (p, c, w = 2.6, d = '') => `<polyline points="${pts(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+  const area = (p, c, o = .2, x = '') => `<polygon points="${pts(p)}" fill="${c}" fill-opacity="${o}" ${x}/>`;
+  const dot = (x, y, c, r = 5) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" fill="${c}" stroke="#fff" stroke-width="1.2"/>`;
+  function arrow(x1, y1, x2, y2, c, w = 3, d = '') {
+    const a = Math.atan2(y2 - y1, x2 - x1), len = Math.hypot(x2 - x1, y2 - y1); if (len < 2) return '';
+    const h = Math.min(8 + 2 * w, len * .45), bx = x2 - h * Math.cos(a), by = y2 - h * Math.sin(a), s = .42 * h;
+    return line(x1, y1, bx, by, c, w, d) + `<polygon points="${pts([[x2, y2], [bx + s * Math.sin(a), by - s * Math.cos(a)], [bx - s * Math.sin(a), by + s * Math.cos(a)]])}" fill="${c}"/>`;
+  }
+  // arc from angle a1 the short way to a2 (mathematical angles), with a label outside
+  function arc(cx, cy, r, a1, a2, label, c = '#222', out = 16, w = 1.8) {
+    let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; if (Math.abs(d) < .03) return '';
+    const p = a => n1(cx + r * Math.cos(a)) + ',' + n1(cy - r * Math.sin(a)), m = a1 + d / 2;
+    return `<path d="M${p(a1)} A${n1(r)},${n1(r)} 0 0 ${d > 0 ? 0 : 1} ${p(a1 + d)}" fill="none" stroke="${c}" stroke-width="${w}"/>` + (label ? T(cx + (r + out) * Math.cos(m), cy - (r + out) * Math.sin(m), label, {a: 'middle', b: 'central', w: 700, c}) : '');
+  }
+  // ---------- "More" panel ----------
+  if ($('more')) $('more').onclick = () => $('morebox').classList.toggle('open');
+  document.addEventListener('pointerdown', e => { if ($('more') && !e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
+
   const VRMS = 230, F = 50, W = 2 * Math.PI * F, VM = VRMS * Math.SQRT2;
   const ZREF = 7;                     // impedance whose current fills the phasor circle
   const IREF = VRMS / ZREF;           // A rms
-  const SREF = VRMS * IREF;           // VA, used for p(t) & triangle scaling
-  const ICAP = 1.0;                   // max drawn current length (× radius)
-
-  const $ = id => document.getElementById(id);
-  const fig = $('fig'), Rin = $('R'), Xin = $('X');
-  const q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
+  const SREF = 5290;                  // VA, load that fills the p(t) panel and the triangle; larger loads are scaled down
+  const fig = $('fig'), Rin = $('R'), Xin = $('X'), tcIn = $('tc');
 
   const presets = {R:[10,0], L:[0,10], C:[0,-10], RL:[8,6], RC:[8,-6]};
   let R = 8, X = 6;
@@ -111,7 +157,8 @@
   if (q.has('X')) X = +q.get('X');
   Rin.value = R; Xin.value = X;
 
-  let playing = q.get('play') === '1', slow = false, phase = 0, last = null, dirty = true;
+  const SPAN = 4 * Math.PI;            // two periods on the time axis
+  let playing = q.get('play') !== '0', slow = false, phase = playing ? 0.7 : 0, last = null, dirty = true;
 
   // ---------- derived quantities ----------
   let s = {};
@@ -125,28 +172,37 @@
       P: I * I * (short ? Z * Math.cos(th) : R),
       Q: I * I * (short ? Z * Math.sin(th) : X),
       S: VRMS * I };
-    $('Rv').textContent = R.toFixed(1);
-    $('Xv').textContent = (X > 0 ? '+' : '') + X.toFixed(1);
+    $('Rv').textContent = R.toFixed(1) + ' Ω';
+    $('Xv').textContent = (X > 0 ? '+' : X < 0 ? '−' : '') + Math.abs(X).toFixed(1) + ' Ω';
     readout();
     dirty = true;
     document.querySelectorAll('#presets button[data-r]').forEach(b =>
       b.classList.toggle('on', +b.dataset.r === R && +b.dataset.x === X));
   }
 
-  const fmtP = (v, u) => Math.abs(v) >= 1000 ? (v / 1000).toFixed(2) + ' k' + u : v.toFixed(0) + ' ' + u;
+  const fmtP = (v, u) => (Math.abs(v) >= 1000 ? (Math.abs(v) / 1000).toFixed(2) + ' k' + u : Math.abs(v) < .5 ? '0 ' + u : Math.abs(v).toFixed(0) + ' ' + u).replace(/^/, v < -.5 ? '−' : '');
   const deg = r => (r * 180 / Math.PI);
 
   function readout() {
-    const d = deg(s.th), ad = Math.abs(d).toFixed(1);
+    const d = deg(s.th), ad = Math.abs(d).toFixed(1), un = Math.abs(d) < 0.05, ms = (Math.abs(d) / 18).toFixed(1);
     let eq;
     if (X > 0) eq = `R = ${R} Ω, L = ${(X / W * 1000).toFixed(1)} mH`;
     else if (X < 0) eq = `R = ${R} Ω, C = ${(1e6 / (W * -X)).toFixed(0)} µF`;
     else eq = `R = ${R} Ω (pure resistive)`;
     const pf = Math.cos(s.th);
-    const pfType = Math.abs(d) < 0.05 ? 'unity' : d > 0 ? 'lagging' : 'leading';
-    const rel = Math.abs(d) < 0.05 ? 'in phase with V' : d > 0 ? `lags V by ${ad}°` : `leads V by ${ad}°`;
+    const pfType = un ? 'unity' : d > 0 ? 'lagging' : 'leading';
+    const rel = un ? 'in phase with V' : d > 0 ? `lags V by ${ad}°` : `leads V by ${ad}°`;
+    const z = `${s.Z.toFixed(2)} Ω ∠ ${d.toFixed(1).replace('-', '−')}°`;
+    $('key').innerHTML = `<div><small>Current</small><b style="color:var(--i)">${s.I.toFixed(1)} A</b><small>${rel}</small></div>
+      <div><small>Power factor cos θ</small><b>${pf.toFixed(2)}</b><small>${pfType}</small></div>`;
+    $('load').innerHTML = `Load: ${eq}<br>Z = ${z}`;
+    const pure = Math.abs(ad - 90) < 0.05;
+    $('explain').innerHTML = s.short ? '<b class="warn">Near short circuit:</b> |Z| is below 1 Ω. The current is limited to 230 A here.' :
+      un ? '<b>Resistive:</b> v and i cross zero together. p(t) never goes below zero: all energy goes to the load.' :
+      pure ? `<b>Pure ${d > 0 ? 'inductance' : 'capacitance'}:</b> i is a quarter period ${d > 0 ? 'late' : 'early'}. The green and red areas are equal: energy only swings, P = 0.` :
+      `<b>${d > 0 ? 'Inductive' : 'Capacitive'}:</b> i peaks ${ms} ms ${d > 0 ? 'after' : 'before'} v. The energy of the red areas goes back to the source.`;
     $('out').innerHTML = `
-      <div><span class="k">Z =</span> <b>${s.Z.toFixed(2)} Ω ∠ ${d.toFixed(1)}°</b></div>
+      <div><span class="k">Z =</span> <b>${z}</b></div>
       <div><span class="k">Load:</span> ${eq}</div>
       <div><span class="k">I =</span> <b>${s.I.toFixed(1)} A<sub>rms</sub></b>, ${rel}</div>
       <div><span class="k">PF = cos θ =</span> <b>${pf.toFixed(2)}</b> ${pfType}</div>
@@ -157,174 +213,87 @@
   }
 
   // ---------- layout ----------
-  function layout() {
-    const wide = fig.parentElement.clientWidth >= 640;
-    return wide
-      ? {W:880, H:405, cx:150, cy:135, r0:108, wx0:290, wx1:866, py0:283, py1:398, tx0:18, tx1:272, ty0:276, ty1:402, fs:14, sm:11, cyc:2}
-      : {W:400, H:372, cx:86,  cy:104, r0:72,  wx0:174, wx1:394, py0:216, py1:366, tx0:6,  tx1:166, ty0:212, ty1:368, fs:14, sm:11.5, cyc:1};
+  let L = {};
+  function setLayout() {
+    const w = fig.parentNode.clientWidth;
+    if (w >= 640) {
+      const H = EMB ? fig.parentNode.clientHeight : 510, top = Math.round(H * .53), r0 = Math.min(118, top / 2 - 24);
+      L = {W: w, H, cx: 430 - r0 - 26, cy: top / 2 + 6, r0, wx0: 462, wx1: w - 4, py0: top + 34, py1: H - 24, tx: 118, ty0: top + 14, ty1: H - 74, lx: w - 4, wide: true};
+    } else L = {W: 400, H: 580, cx: 92, cy: 116, r0: 76, wx0: 190, wx1: 396, py0: 250, py1: 396, tx: 118, ty0: 430, ty1: 566, lx: 396, wide: false};
+    fig.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
+    dirty = true;
   }
-
-  // ---------- svg helpers ----------
-  const T = (x, y, str, o = {}) =>
-    `<text x="${x}" y="${y}" font-size="${o.fs || L.fs}" fill="${o.c || 'var(--fg)'}" text-anchor="${o.a || 'start'}"` +
-    `${o.w ? ` font-weight="${o.w}"` : ''}${o.it ? ' font-style="italic"' : ''} dominant-baseline="${o.b || 'auto'}">${str}</text>`;
-  const line = (x1, y1, x2, y2, c, w = 1, dash = '') =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
-  function arrow(x1, y1, x2, y2, c, w = 3) {
-    const a = Math.atan2(y2 - y1, x2 - x1), len = Math.hypot(x2 - x1, y2 - y1);
-    if (len < 2) return '';
-    const h = Math.min(12, len * 0.45), bx = x2 - h * Math.cos(a), by = y2 - h * Math.sin(a);
-    const p1 = [bx + h * 0.45 * Math.sin(a), by - h * 0.45 * Math.cos(a)];
-    const p2 = [bx - h * 0.45 * Math.sin(a), by + h * 0.45 * Math.cos(a)];
-    return line(x1, y1, bx, by, c, w) +
-      `<polygon points="${x2},${y2} ${p1} ${p2}" fill="${c}"/>`;
-  }
-  const poly = pts => pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-
-  let L = layout();
 
   // ---------- frame ----------
   function draw() {
-    const {cx, cy, r0, wx0, wx1, py0, py1} = L;
-    const th = s.th;
-    const iLen = Math.min(s.I / IREF, ICAP) * r0;   // drawn peak length of I
-    const clipped = s.I / IREF > ICAP;
-    const a = phase;
+    const {cx, cy, r0, wx0, wx1, py0, py1, wide} = L, th = s.th, a = phase;
+    const iLen = Math.min(s.I / IREF, 1) * r0, clipped = s.I / IREF > 1.001;   // drawn peak length of I
+    const xs = u => wx0 + u / SPAN * (wx1 - wx0), xc = xs(a);
     let g = '';
 
-    // defs: clips for p(t) area
-    const pmin = -SREF * 1.12, pmax = SREF * 2.5;
-    const py = p => py1 - (p - pmin) / (pmax - pmin) * (py1 - py0);
-    const y0 = py(0);
-    g += `<defs>
-      <clipPath id="cpPanel"><rect x="${wx0}" y="${py0}" width="${wx1 - wx0}" height="${py1 - py0}"/></clipPath>
-      <clipPath id="cpPos"><rect x="${wx0}" y="${py0}" width="${wx1 - wx0}" height="${y0 - py0}"/></clipPath>
-      <clipPath id="cpNeg"><rect x="${wx0}" y="${y0}" width="${wx1 - wx0}" height="${py1 - y0}"/></clipPath>
-    </defs>`;
-
     // ---- phasor diagram ----
-    g += `<circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="var(--grid)" stroke-dasharray="3 4"/>`;
-    g += line(cx - r0 - 12, cy, cx + r0 + 12, cy, '#cbd5e1') + line(cx, cy - r0 - 12, cx, cy + r0 + 12, '#cbd5e1');
-    g += T(cx + r0 + 8, cy + 16, 'Re', {c: 'var(--muted)', fs: L.fs - 2, a: 'end'});
-    g += T(cx + 6, cy - r0 - 2, 'Im', {c: 'var(--muted)', fs: L.fs - 2});
-
+    g += `<circle cx="${cx}" cy="${cy}" r="${r0}" fill="none" stroke="#cfcfcf" stroke-dasharray="3 4"/>`;
+    g += line(cx - r0 - 10, cy, wx1, cy, '#c4c4c4') + line(cx, cy - r0 - 10, cx, cy + r0 + 10, '#c4c4c4');
     const vx = cx + r0 * Math.cos(a), vy = cy - r0 * Math.sin(a);
     const ix = cx + iLen * Math.cos(a - th), iy = cy - iLen * Math.sin(a - th);
 
-    // projections to the waveform axis
-    g += line(vx, vy, wx0, vy, 'var(--v)', 1, '4 4') + line(ix, iy, wx0, iy, 'var(--i)', 1, '4 4');
+    // ---- v(t), i(t) and p(t): time runs to the right, the cursor marks "now" ----
+    const N = 240, vP = [], iP = [], pP = [], Sx = Math.max(s.S, SREF), hi = 2.08 * Sx, lo = -1.06 * Sx;
+    const py = p => py1 - (p - lo) / (hi - lo) * (py1 - py0), y0 = py(0), p = u => 2 * s.S * Math.sin(u) * Math.sin(u - th);
+    for (let k = 0; k <= N; k++) { const u = k / N * SPAN; vP.push([xs(u), cy - r0 * Math.sin(u)]); iP.push([xs(u), cy - iLen * Math.sin(u - th)]); pP.push([xs(u), py(p(u))]); }
+    for (let c = 0; c <= 4; c++) g += line(xs(c * Math.PI), cy - r0 - 4, xs(c * Math.PI), py1, c ? '#e2e2e2' : '#b5b5b5') +
+      T(xs(c * Math.PI), py1 + 19, c ? c * 10 + (c === 4 ? ' ms' : '') : '0', {a: c === 4 ? 'end' : 'middle', fs: 15, c: 'var(--muted)'});
+    g += curve(vP, 'var(--v)') + curve(iP, 'var(--i)');
+    const lt = wide ? [`v(t), peak ${VM.toFixed(0)} V`, `i(t), peak ${(s.I * Math.SQRT2).toFixed(1)} A` + (clipped ? ' (cut)' : '')] : ['v(t)', 'i(t)' + (clipped ? ' (cut)' : '')];
+    g += T(wx0 + 6, cy - r0 - 10, lt[0], {c: 'var(--v)', w: 700}) + T(wx0 + (wide ? 160 : 46), cy - r0 - 10, lt[1], {c: 'var(--i)', w: 700});
+    g += `<defs><clipPath id="cP"><rect x="${wx0}" y="${py0 - 4}" width="${wx1 - wx0}" height="${y0 - py0 + 4}"/></clipPath><clipPath id="cN"><rect x="${wx0}" y="${y0}" width="${wx1 - wx0}" height="${py1 - y0 + 4}"/></clipPath></defs>`;
+    const ar = [...pP, [wx1, y0], [wx0, y0]];
+    g += area(ar, '#2e7d32', .2, 'clip-path="url(#cP)"') + area(ar, '#cf0a2c', .28, 'clip-path="url(#cN)"') + line(wx0, y0, wx1, y0, '#8a8a8a', 1.2) + curve(pP, 'var(--pt)');
+    g += line(wx0, py(s.P), wx1, py(s.P), 'var(--p)', 2, '8 5');
+    g += T(wx0 + 6, py0 - 10, wide ? 'p(t) = v(t) · i(t)' : 'p = v·i', {c: 'var(--pt)', w: 700});
+    const kx = wide ? wx0 + 150 : wx0 + 62;
+    g += T(kx, py0 - 10, wide ? '■ to the load' : '■ to load', {c: 'var(--p)', fs: 15}) + T(kx + (wide ? 108 : 74), py0 - 10, wide ? '■ back to the source' : '■ back', {c: 'var(--i)', fs: 15});
+    g += T(wide ? wx1 - 4 : wx0 - 10, wide ? py0 - 10 : py(s.P) + 5, (wide ? 'average ' : '') + `P = ${fmtP(s.P, 'W')}`, {a: 'end', w: 700, c: 'var(--p)'});
 
-    // angle arc
-    if (Math.abs(th) > 0.035) {
-      const rA = Math.min(34, iLen * 0.8, r0 * 0.4), a1 = a - th, a2 = a;
-      const sx = cx + rA * Math.cos(a1), sy = cy - rA * Math.sin(a1);
-      const ex = cx + rA * Math.cos(a2), ey = cy - rA * Math.sin(a2);
-      const sweep = th > 0 ? 0 : 1;
-      g += `<path d="M${sx},${sy} A${rA},${rA} 0 0 ${sweep} ${ex},${ey}" fill="none" stroke="#374151" stroke-width="1.5"/>`;
-      const am = a - th / 2, rl = rA + 11;
-      g += T(cx + rl * Math.cos(am), cy - rl * Math.sin(am), 'θ', {a: 'middle', b: 'middle', it: true, w: 600});
-    }
-    g += arrow(cx, cy, vx, vy, 'var(--v)', 3.2) + arrow(cx, cy, ix, iy, 'var(--i)', 3.2);
-    // labels sit beside each arrow, on the side away from the other phasor
-    const lab = (len, ang, side, str, c) => {
-      const b = Math.max(0.68 * len, 18), n = 13 * side;
-      const x = cx + b * Math.cos(ang) - n * Math.sin(ang), y = cy - b * Math.sin(ang) - n * Math.cos(ang);
-      return T(x, y, str, {c, a: 'middle', b: 'middle', w: 700});
+    // ---- phasors, joined to the curves ----
+    g += line(xc, cy - r0 - 4, xc, cy + r0 + 4, '#222', 1.4) + line(xc, py0 - 4, xc, py1, '#222', 1.4);
+    g += line(vx, vy, xc, vy, 'var(--v)', 1.2, '5 4') + line(ix, iy, xc, iy, 'var(--i)', 1.2, '5 4');
+    if (Math.abs(th) > 0.035) g += arc(cx, cy, Math.min(36, Math.max(27, iLen * 0.8)), a - th, a, Math.abs(th) > .25 ? 'θ' : '', '#222', 13);
+    g += arrow(cx, cy, vx, vy, 'var(--v)', 4) + arrow(cx, cy, ix, iy, 'var(--i)', 4);
+    const lab = (len, ang, side, str, c) => {      // beside each arrow, on the side away from the other phasor
+      const b = Math.max(0.68 * len, 18), n = 15 * side;
+      return T(cx + b * Math.cos(ang) - n * Math.sin(ang), cy - b * Math.sin(ang) - n * Math.cos(ang), str, {c, a: 'middle', b: 'central', w: 700, fs: 19});
     };
     const sv = th >= 0 ? 1 : -1;
     g += lab(r0, a, sv, 'V', 'var(--v)') + lab(iLen, a - th, -sv, 'I', 'var(--i)');
-    g += T(cx - r0 - 10, cy + r0 + 22, (L.W > 600 ? 'phasor length = peak value' : 'length = peak') + (clipped ? ' (I clipped)' : ''), {c: 'var(--muted)', fs: L.sm});
+    g += dot(xc, vy, 'var(--v)') + dot(xc, iy, 'var(--i)') + dot(xc, py(p(a)), 'var(--pt)');
 
-    // ---- waveforms v(t), i(t) ----
-    const N = 220, span = L.cyc * 2 * Math.PI;      // history shown
-    const vPts = [], iPts = [], pPts = [];
-    for (let k = 0; k <= N; k++) {
-      const x = wx0 + k / N * (wx1 - wx0), d = k / N * span;
-      vPts.push([x, cy - r0 * Math.sin(a - d)]);
-      iPts.push([x, cy - iLen * Math.sin(a - th - d)]);
-      const p = VM * Math.SQRT2 * s.I * Math.sin(a - d) * Math.sin(a - th - d);
-      pPts.push([x, py(p)]);
-    }
-    g += line(wx0, cy, wx1, cy, '#cbd5e1') + line(wx0, cy - r0 - 8, wx0, cy + r0 + 8, '#cbd5e1');
-    for (let c = 1; c <= 2 * L.cyc; c++) {
-      const x = wx0 + c / (2 * L.cyc) * (wx1 - wx0);
-      g += line(x, cy - r0 - 8, x, cy + r0 + 8, 'var(--grid)', 1, '2 4');
-    }
-    g += `<polyline points="${poly(vPts)}" fill="none" stroke="var(--v)" stroke-width="2.4"/>`;
-    g += `<polyline points="${poly(iPts)}" fill="none" stroke="var(--i)" stroke-width="2.4"/>`;
-    g += `<circle cx="${wx0}" cy="${vy}" r="4.5" fill="var(--v)"/><circle cx="${wx0}" cy="${iy}" r="4.5" fill="var(--i)"/>`;
-    g += T(wx1, cy - r0 - 10, 'v(t)', {c: 'var(--v)', a: 'end', w: 700}) +
-         T(wx1 - 42, cy - r0 - 10, 'i(t)', {c: 'var(--i)', a: 'end', w: 700});
-    g += T(wx0 + 6, cy + r0 + 22, '◀ now', {c: 'var(--muted)', fs: L.sm}) +
-         T(wx1, cy + r0 + 22, (L.W > 600 ? 'past (2 cycles = 40 ms) ▶' : 'past (20 ms) ▶'), {c: 'var(--muted)', fs: L.sm, a: 'end'});
-
-    // ---- p(t) panel ----
-    g += `<rect x="${wx0}" y="${py0}" width="${wx1 - wx0}" height="${py1 - py0}" fill="var(--panel)" stroke="var(--grid)"/>`;
-    const area = poly(pPts) + ` ${wx1},${y0} ${wx0},${y0}`;
-    g += `<g clip-path="url(#cpPanel)">
-      <polygon points="${area}" fill="var(--p)" fill-opacity=".18" clip-path="url(#cpPos)"/>
-      <polygon points="${area}" fill="var(--neg)" fill-opacity=".22" clip-path="url(#cpNeg)"/>
-      <polyline points="${poly(pPts)}" fill="none" stroke="var(--p)" stroke-width="2.2"/>
-    </g>`;
-    g += line(wx0, y0, wx1, y0, '#94a3b8');
-    const yP = Math.max(py0 + 2, Math.min(py1 - 2, py(s.P)));
-    g += line(wx0, yP, wx1, yP, '#111827', 1.6, '7 5');
-    g += T(wx1 - 6, yP - 5, (L.W > 600 ? 'average = ' : '') + `P = ${fmtP(s.P, 'W')}`, {a: 'end', fs: L.fs - 1, w: 700});
-    g += T(wx0 + 6, py0 + 16, 'p(t) = v(t)·i(t)', {c: 'var(--p)', w: 700, fs: L.fs - 1});
-    const wide = L.W > 600, lx = wide ? wx0 + 150 : wx0 + 6, ly = wide ? py0 + 16 : py0 + 33;
-    const l1 = wide ? 'energy to load' : 'to load', l2 = wide ? 'returned to source' : 'returned', gap = wide ? 112 : 64;
-    g += T(lx, ly, '■', {c: 'var(--p)', fs: L.sm}) + T(lx + 13, ly, l1, {c: 'var(--muted)', fs: L.sm}) +
-         T(lx + gap, ly, '■', {c: 'var(--neg)', fs: L.sm}) + T(lx + gap + 13, ly, l2, {c: 'var(--muted)', fs: L.sm});
-    g += `<circle cx="${wx0}" cy="${pPts[0][1]}" r="4" fill="var(--p)" clip-path="url(#cpPanel)"/>`;
-
-    // ---- power triangle ----
-    g += triangle();
-
-    fig.innerHTML = g;
+    fig.innerHTML = g + triangle();
+    $('tcv').textContent = (a / SPAN * 40).toFixed(1) + ' ms'; tcIn.value = a / SPAN * 40;
   }
 
   function triangle() {
-    const {tx0, tx1, ty0, ty1} = L;
-    const avail = ty1 - ty0 - 34;
-    const k = Math.min(avail / SREF, avail / Math.max(s.S, 1));
-    const P = s.P * k, Q = s.Q * k;
-    const ox = tx0 + 14, oy = s.Q >= 0 ? ty1 - 14 : ty0 + 26;
-    const px = ox + P, qy = oy - Q;
-    let g = T(tx1, s.Q >= 0 ? ty0 + 12 : ty1 - 4, 'Power triangle', {a: 'end', w: 700, fs: L.fs - 1, c: 'var(--muted)'});
-    if (P > 1) g += arrow(ox, oy, px, oy, 'var(--p)', 3);
-    if (Math.abs(Q) > 1) g += arrow(px, oy, px, qy, 'var(--q)', 3);
-    g += arrow(ox, oy, px, qy, '#111827', 2.4);
-    const below = s.Q >= 0 ? 16 : -8;
-    if (P > 22) g += T(ox + P / 2, oy + below, 'P', {a: 'middle', c: 'var(--p)', w: 700});
-    if (Math.abs(Q) > 14) g += T(px + 8, oy - Q / 2, 'Q', {c: 'var(--q)', w: 700, b: 'middle'});
-    const sl = Math.hypot(P, Q);
-    if (sl > 24) {
-      const sg = s.Q >= 0 ? 1 : -1, mx = ox + P / 2, my = oy - Q / 2, nx = -sg * Q / sl, ny = -sg * P / sl;
-      g += T(mx + nx * 12, my + ny * 12, 'S', {a: 'middle', b: 'middle', w: 700});
-    }
-    if (Math.abs(s.th) > 0.05 && sl > 30) {
-      const rA = 22, sweep = s.Q >= 0 ? 0 : 1;
-      const ex = ox + rA * Math.cos(s.th), ey = oy - rA * Math.sin(s.th);
-      g += `<path d="M${ox + rA},${oy} A${rA},${rA} 0 0 ${sweep} ${ex},${ey}" fill="none" stroke="#374151"/>`;
-      g += T(ox + rA + 8, oy - (s.Q >= 0 ? 7 : -12), 'θ', {it: true, fs: L.fs - 1});
-    }
+    const {tx, ty0, ty1} = L, len = Math.min(ty1 - ty0 - 24, 150), k = len / Math.max(s.S, SREF), P = s.P * k, Q = s.Q * k;
+    const ox = tx, oy = s.Q >= 0 ? ty1 - 20 : ty0 + 22, px = ox + P, qy = oy - Q;
+    let g = area([[ox, oy], [px, oy], [px, qy]], '#7b3fa0', .07);
+    if (P > 1) g += arrow(ox, oy, px, oy, 'var(--p)', 3.6);
+    if (Math.abs(Q) > 1) g += arrow(px, oy, px, qy, 'var(--q)', 3.6);
+    if (P > 1 && Math.abs(Q) > 1) g += arrow(ox, oy, px, qy, '#222', 3);
+    g += T(ox, oy + (s.Q >= 0 ? 20 : -9), `P = ${fmtP(s.P, 'W')}`, {c: 'var(--p)', w: 700, fs: 17});
+    g += T(px + 12, oy - Q / 2 + (Math.abs(Q) < 1 ? 0 : 0), `Q = ${fmtP(s.Q, 'var')}`, {c: 'var(--q)', w: 700, fs: 17, b: 'central'});
+    const up = s.Q >= 0 ? -1 : 1, flat = Math.abs(Q) < 0.35 * P;
+    g += T(flat ? ox - 10 : ox + P / 2 - 12, flat ? oy : oy - Q / 2 + up * 10, `S = ${fmtP(s.S, 'VA')}`, {a: 'end', b: 'central', w: 700, fs: 17});
+    if (P > 44 && Math.abs(s.th) > 0.12) g += arc(ox, oy, 26, 0, s.th, Math.abs(s.th) > .45 ? 'θ' : '', '#222', 12);
     return g;
   }
 
   // ---------- loop & events ----------
   function tick(t) {
-    if (last !== null && playing) phase += (t - last) / 1000 * (2 * Math.PI / (slow ? 9 : 3.5));
+    if (last !== null && playing) phase = (phase + Math.min(60, t - last) / 1000 * (2 * Math.PI / (slow ? 9 : 3.5))) % SPAN;
     last = t;
     if (playing || dirty) { draw(); dirty = false; }
     requestAnimationFrame(tick);
   }
-
-  function setLayout() {
-    L = layout();
-    fig.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
-    dirty = true;
-  }
-
   Rin.addEventListener('input', compute);
   Xin.addEventListener('input', compute);
   document.querySelectorAll('#presets button[data-r]').forEach(b => b.addEventListener('click', () => {
@@ -340,6 +309,12 @@
   // Stop: freeze at the reference frame (V phasor at 0°)
   $('stop').addEventListener('click', () => { setPlaying(false); phase = 0; dirty = true; });
   $('slow').addEventListener('click', e => { slow = !slow; e.currentTarget.classList.toggle('on', slow); });
+  tcIn.addEventListener('input', () => { setPlaying(false); phase = tcIn.value / 40 * SPAN; });
+  // drag over the waveforms to move the cursor
+  const scrub = e => { const r = fig.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * L.W; if (x < L.wx0 - 6 && !scrub.on) return; scrub.on = true; setPlaying(false); phase = Math.max(0, Math.min(.9999, (x - L.wx0) / (L.wx1 - L.wx0))) * SPAN; };
+  fig.addEventListener('pointerdown', scrub);
+  fig.addEventListener('pointermove', e => { if (e.buttons && scrub.on) scrub(e); });
+  addEventListener('pointerup', () => scrub.on = false);
   window.addEventListener('resize', setLayout);
 
   // When embedded in a remark.js deck, let slide keys pass through to the deck.

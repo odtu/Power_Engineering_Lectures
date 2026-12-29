@@ -8,10 +8,14 @@ Move an iron surface of area $A$ by $dx$ at constant flux. The gap volume shrink
 
 The formula needs $B$ perpendicular to the surface and iron with $\mu \gg \mu_0$. For two poles add both forces. A common mistake is to use $H$ of the iron; $H$ and $B$ here are the values in the air gap.
 
+**Click 2** adds the derivation, and the figure shows it. The green slice is the volume $A\,dx$. The iron has no field energy, because $\mu \rightarrow \infty$. At constant flux $B$ stays the same in the rest of the gap, and the source delivers nothing. Therefore the energy of the slice must appear as work.
+
 ## 4. Example: Magnetic Pressure
 With exact numbers: $1/(8\pi \cdot 10^{-7}) = 398$ kPa, and on $0.01\ \mathrm{m}^2$ this is 3.98 kN, the weight of 406 kg. At 1.6 T the pressure is $1.6^2 = 2.56$ times higher, 1.02 MPa.
 
 Because iron saturates near 2 T, magnetic pressure cannot grow much beyond this. A hydraulic cylinder works at 20 MPa and more. This is why hydraulic machines are smaller for the same force, and why the size of an electric motor is given by its torque.
+
+The curve is $B^2/2\mu_0$. The grey zone marks where ordinary electrical steel is saturated. It sets the practical limit of 1 to 1.5 MPa.
 
 ## 5. Magnets
 A bare magnet has a long return path through air. A steel backplate gives the flux on the back side an easy path, so more flux comes out at the front. The magnet holds better, and less field leaks to the back. The photo shows a magnet of a hard disk drive on such a plate.
@@ -29,6 +33,8 @@ The forms $W = Fx$ and $W = T\theta$ hold only for constant force and torque. Ot
 Torque accelerates inertia as force accelerates mass. $J = \int r^2\,dm$ counts mass far from the axis more: a solid cylinder has $J = \tfrac12 m r^2$, so doubling the radius at constant length multiplies $J$ by 16.
 
 In the equation $T$ is the net torque, motor torque minus load torque and friction. Example: 5 N·m on $0.01\ \mathrm{kg\,m^2}$ gives 500 rad/s², so the machine reaches 157 rad/s in about 0.3 s.
+
+The figure shows this run-up. The motor gives 6 N·m and the load takes 1 N·m, so 5 N·m are left for the inertia. The speed rises in a straight line, 500 rad/s², and reaches 157 rad/s after 0.31 s. Then the motor torque is reduced to the load torque, and the speed stays constant. A motor at constant speed needs torque only for the load and the friction.
 
 ## 8. What would happen in this circuit?
 The coil drives flux through the stator, across two air gaps and through the rotor. The rotor is only a piece of iron, without winding and without magnet. In the drawn position the flux has to take a longer path through air.
@@ -59,14 +65,25 @@ Check that they agree: $L = N^2/\mathcal R$, so $\dfrac{dL}{d\theta} = -\dfrac{N
 
 No torque without a change of inductance: a round iron rotor in a round stator gives $dL/d\theta = 0$ and no reluctance torque.
 
-## 13. How can we achieve a constant rotation?
+## 13. Reluctance Torque: From L(θ) to T(θ)
+Read the two plots together. The torque is the slope of the inductance curve, multiplied by $\tfrac12 i^2$.
+
+- $L_0$ is the average inductance. It gives no torque, because its derivative is zero. $L_2$ is half the difference between the aligned and the unaligned inductance. Only this difference makes torque.
+- **Click 1:** the derivative of $\cos 2\theta$ is $-2\sin 2\theta$, and the 2 cancels the factor $\tfrac12$.
+- **Stable and unstable points:** at 0° and 180° (green dots) the torque pushes back from both sides. At 90° (red circles) it pushes away on both sides. A rotor at rest exactly at 90° does not move, but the smallest disturbance turns it.
+- **Click 2:** the green and the red areas are equal. A constant current gives no continuous rotation.
+- **Click 3:** $T_{max} = L_2 i^2 = 0.2 \cdot 25 = 5$ N·m. The curves are drawn with $L_0 = 0.3$ H.
+
+The real inductance also contains higher harmonics, because poles have edges. The period and the zero crossings stay the same. The core is assumed to be linear.
+
+## 14. How can we achieve a constant rotation?
 With constant current the rotor locks at the aligned position. To keep it turning, the attracting position must move ahead. A variable reluctance motor has several phases and more than one pair of poles, and an electronic switch feeds the phase whose poles lie just ahead of the rotor poles.
 
 In the animation the green windings are the ones that carry current. Watch the sequence of the stator phases and the direction in which the rotor turns. The next slide lets you control the switching.
 
 The magnetorquer behind the link uses another torque: a coil turned by the earth's field.
 
-## 14. Switched Reluctance Motor, live
+## 15. Switched Reluctance Motor, live
 The machine has 6 stator and 4 rotor poles. Each phase conducts for 30° while the rotor poles approach it, so its inductance rises and the torque is positive. Then the next phase takes over.
 
 - The rotor turns anticlockwise, but the energized poles step clockwise, A, C, B. Each step moves the rotor by only 30°.
@@ -75,37 +92,46 @@ The machine has 6 stator and 4 rotor poles. Each phase conducts for 30° while t
 
 The controller must know the rotor position, so this motor needs a sensor or an estimator.
 
-## 15. Stepper Motor (PM Rotor)
+## 16. In Practice: the Current Needs Time
+The animation on the previous slide lets the current follow the switch. This slide shows one phase of a real 6/4 machine, computed with its voltage equation.
+
+- **Click 1:** the last term is the motional voltage. It exists because $\lambda = L(\theta)\,i$ and $\theta$ changes with time.
+- **Click 2, grey curves:** the switch turns off at −2°, where the inductance reaches its maximum. The converter applies the negative supply voltage, but the current needs until 25° to reach zero. During this time $dL/d\theta < 0$, and the red area is negative torque.
+- **Click 3, blue curves:** the switch turns off at −10°. Some positive torque is lost, but the tail almost disappears. The average torque of the phase rises from 0.90 to 1.31 N·m.
+
+Data: 300 V supply, $R = 1\ \Omega$, $L$ between 10 and 80 mH, 1500 rpm, switch on at −30°. $L$ changes linearly and does not depend on the current. In a real machine saturation is strong, and the best angles are found by simulation or by measurement. At higher speed the same time is a larger angle, so both switching angles must be advanced.
+
+## 17. Stepper Motor (PM Rotor)
 The coils are switched on one after the other, and the magnet turns until its poles face the energized coil. With four coils each step is 90°. Count the steps and you know the position without a sensor, as long as the load torque is not too high.
 
 Feeding two neighbouring coils with different currents places the rotor between them. This is micro-stepping. Real stepper motors have many small teeth and reach steps of 1.8°.
 
 The torque of the magnet depends on the direction of the current; that of a toothed iron rotor does not.
 
-## 16. Reluctance Motors
+## 18. Reluctance Motors
 The photo shows the parts of a switched reluctance motor. The stator has thick poles with one simple coil on each. The rotor is a stack of steel sheets with teeth, without winding, magnets or cage.
 
 This makes it cheap, robust and suitable for high temperature and high speed. The price is torque ripple, acoustic noise and the need for a power electronic converter that knows the rotor position.
 
-## 17. Reluctance Motors
+## 19. Reluctance Motors
 The end of this machine is cut open. The rotor sheets have curved slots, called flux barriers. Flux passes easily along the steel bridges between them and badly across them, so the rotor has an axis with high and an axis with low inductance.
 
 This is a synchronous reluctance motor. The stator is that of an ordinary three-phase machine, with a rotating field, and the rotor follows it at the same speed. There is no current in the rotor and therefore almost no rotor loss, which gives a high efficiency class and cooler bearings.
 
-## 18. Who is this guy?
-This is James Dyson, the inventor of the bagless vacuum cleaner. The picture is no longer online. The next slides show the motors that his company develops.
+## 20. Who is this guy?
+This is James Dyson, the inventor of the bagless vacuum cleaner, with one of his motors. The next slides show the motors that his company develops.
 
-## 19. James Dyson
+## 21. James Dyson
 In a vacuum cleaner the fan must move a lot of air with a small motor. Power is torque times speed, and torque decides the size of a motor. If the speed is ten times higher, the same power needs about one tenth of the torque and a much smaller machine.
 
 The videos show motors built for very high speed. At such speeds brushes would wear out quickly, so the current is switched by electronics.
 
-## 20. Dyson uses Switched Reluctance Motors
+## 22. Dyson uses Switched Reluctance Motors
 The exploded view shows a motor with electronic switching: housing, impeller, stator with coils, and a compact rotor on a thin shaft. A solid steel rotor without windings fits high speed, because nothing on it can come loose.
 
 The switched reluctance principle needs only one or two phases for a fan, since the starting torque is low and the direction is always the same. Not every "digital motor" is of this type: many high speed appliance motors use a permanent magnet rotor. The switching by rotor position is the same idea in both.
 
-## 21. Reluctance Motor Example
+## 23. Reluctance Motor Example
 Take $L(\theta) = L_0 + L_2\cos 2\theta$, so $T = -L_2\,i^2\sin 2\theta$.
 
 - **Constant current:** over one turn the positive and negative parts cancel. The average torque is zero.
@@ -115,12 +141,22 @@ $$T_{avg} = \tfrac12 L_2 I^2 \sin 2\delta$$
 
 The motor runs only at synchronous speed, does not start by itself, and gives its highest torque at $\delta = 45^\circ$. The links give torque graphs and solutions.
 
-## 22. Try it: Reluctance Motor
+## 24. Reluctance Motor: Average Torque with AC
+This is the solution of the second case of the example.
+
+- **Click 1:** at $t = 0$ the current has its peak and the rotor is still $\delta$ before alignment. $\omega_m$ is the mechanical speed in rad/s.
+- **Click 2:** the factor 1 gives a plain sine, whose average is zero as long as the rotor turns. The other term is a product: $\cos a \sin b = \tfrac12[\sin(a+b) + \sin(b-a)]$. The difference frequency is $2(\omega_m - \omega)$. Only when it is zero does a constant remain, $\tfrac12\sin(-2\delta)$.
+- **Click 3:** the two minus signs cancel. A positive $\delta$ gives motor operation: the current peaks before the poles are aligned.
+- **Click 4:** $\tfrac12 \cdot 0.2 \cdot 25 = 2.5$ N·m.
+
+The figure shows both cases, computed over five periods. At synchronous speed almost the whole torque is positive. At 60 % of synchronous speed the positive and negative parts cancel. So this motor cannot start by itself. When the load rises, $\delta$ grows, and beyond 45° the motor falls out of step. Rotation in the other direction with $\omega_m = -\omega$ is also possible.
+
+## 25. Try it: Reluctance Motor
 Begin with direct current and turn the rotor by hand: the torque changes sign four times per turn. Then choose "AC sine". With the speed ratio $\omega_m/\omega = 1$ the average torque is not zero, and it changes with the angle $\delta$. At any other speed the turning rotor gives no average torque.
 
 With "Pulsed" the current flows only during rising inductance, and the machine works at any speed. This is the step from a synchronous reluctance machine to a switched one. The round rotor gives no torque in any mode.
 
-## 23. Summary
+## 26. Summary
 The rotor moves to the position with the largest inductance and the smallest reluctance. At constant flux this lowers the stored energy, at constant current it raises the co-energy.
 
 For calculations: find $L(\theta)$, differentiate, multiply by $\tfrac12 i^2$. For continuous rotation: change the current with the position of the rotor, so that it flows while $dL/d\theta > 0$. The next lecture adds a second winding on the rotor.

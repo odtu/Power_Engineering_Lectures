@@ -12,6 +12,8 @@ A sinusoid appears whenever a system with a spring-like restoring force swings: 
 
 Fourier showed that any periodic signal is a sum of sinusoids. MP3 and JPEG use this: they store the strong components and drop those that nobody hears or sees. We use it too. Once a circuit is solved for one sinusoid, it is solved for all of them.
 
+The figure builds a square wave. The sinusoid with the frequency $f$ has the amplitude $4/\pi$, the next ones have $3f$ and $5f$ with one third and one fifth of it. Three terms already look like the square wave, twenty come close. Only the small overshoot at the jumps stays, however many terms you add.
+
 ## 6. Sinusoid
 Sine and cosine have the same shape; cosine is only a quarter period earlier. You may choose either, but keep to one of them within a calculation. In this course phasors refer to the cosine, unless a slide says otherwise.
 
@@ -25,6 +27,8 @@ $$\omega = 2\pi f = \frac{2\pi}{T}$$
 For the 50 Hz grid $T = 20$ ms and $\omega = 314$ rad/s. For 60 Hz, $\omega = 377$ rad/s.
 
 $V_{max}$ is measured from zero to the peak, not from peak to peak. Set your calculator to radians when you put in $\omega t$, and convert $\phi$ if it is given in degrees.
+
+The figure has two scales below the axis: time for 50 Hz, and the angle $\omega t$. One period is 20 ms or $2\pi$.
 
 ## 8. Phase Difference: V(t) = V_max sin (omega t + phi)
 The solid curve is $v_1 = V_m \sin\omega t$, the dashed one $v_2 = V_m \sin(\omega t + \phi)$. Find a zero crossing with rising slope. The dashed curve has it at $\omega t = -\phi$, so everything happens earlier by $\phi$: $v_2$ **leads** $v_1$.
@@ -85,7 +89,7 @@ Now ask for an operation that gives $-1$ when done **twice**: that is a rotation
 Mathematicians write $i$. Electrical engineers write $j$, because $i$ is the current.
 
 ## 16. Phasors
-The rectangular form $x + jy$ and the polar form $r\angle\phi$ describe the same arrow. Use rectangular for adding and subtracting, polar for multiplying and dividing:
+The rectangular form $x + jy$ and the polar form $r\angle\phi$ describe the same arrow. For $8 + j6$ in the figure, $r = \sqrt{64 + 36} = 10$ and $\phi = \tan^{-1}(6/8) = 36.9°$. Use rectangular for adding and subtracting, polar for multiplying and dividing:
 
 $$r_1\angle\phi_1 \cdot r_2\angle\phi_2 = r_1 r_2\,\angle(\phi_1 + \phi_2)$$
 
@@ -105,10 +109,16 @@ The amplitude is multiplied by $\omega$ and the angle grows by 90°. In the phas
 
 This is the reason for using phasors: differential equations become ordinary algebra. Integration is division by $j\omega$, a turn by $-90°$. The price is that you see only the steady state, not what happens after switching on.
 
+In the upper figure the derivative is divided by $\omega$, so that both curves have the same height. Where $i$ is flat, its derivative is zero, and the derivative peaks a quarter period earlier. Below, the same fact is one turn of the arrow by 90°.
+
 ## 19. Phasor Circuit Analysis: Inductor
 An inductor opposes changes of its current: $v = L\,di/dt$. Replace $d/dt$ by $j\omega$ and you get $\mathrm{V} = j\omega L\,\mathrm{I}$.
 
 The magnitude gives $V = \omega L\,I$, an "Ohm's law" with the reactance $X_L = \omega L$ in ohms. The $j$ tells you that voltage and current are 90° apart. The reactance grows with frequency: for DC an inductor is a wire, at high frequency it is almost open.
+
+**Click 1.** The voltage of an inductor is the slope of its current, times $L$. At the top of $i$ the slope is zero, so $v = 0$. At the rising zero crossing the slope is largest, so $v$ peaks there, a quarter period before $i$.
+
+**Click 2.** The short proof: write the current as $\mathrm I\,e^{j\omega t}$ and differentiate. The phasor $\mathrm I$ is a constant, only $e^{j\omega t}$ changes, and its derivative brings the factor $j\omega$. Then $e^{j\omega t}$ cancels on both sides.
 
 ## 20. Phasor Circuit Analysis: Inductor
 On the left is the circuit in the time domain, on the right the same circuit with phasors. Only the symbols change: small $v$ and $i$ become $\mathbf{V}$ and $\mathbf{I}$, and $L\,d/dt$ becomes $j\omega L$.
@@ -141,12 +151,14 @@ Impedance is the ratio of the voltage phasor to the current phasor, in ohms. It 
 
 All rules for resistors apply: series, parallel, voltage divider, Kirchhoff, Thévenin. An impedance is not a phasor. It does not stand for a sinusoid, it only connects two of them.
 
+The graph has $R = 10\ \Omega$, $L = 31.8$ mH and $C = 318$ µF, chosen so that all three have 10 Ω at 50 Hz. Both axes are logarithmic. At ten times the frequency the inductor has 100 Ω and the capacitor 1 Ω, while the resistor stays the same. Real components follow these lines only in a limited range: the capacitance between the turns of a coil and the inductance of the leads of a capacitor bend them back at high frequency.
+
 ## 25. Impedance
 In series, impedances add like resistors, but as complex numbers. The real part $R$ and the imaginary part $X$ are the sides of a right triangle:
 
 $$|Z| = \sqrt{R^2 + X^2}, \qquad \theta = \tan^{-1}\frac{X}{R}$$
 
-With $R = 3\ \Omega$ and $X = 4\ \Omega$ the result is 5 Ω, not 7 Ω. The angle $\theta$ of the impedance is also the angle by which the voltage leads the current, and it will reappear as the power factor angle.
+In the figure 8 Ω and 6 Ω give 10 Ω, not 14 Ω. The angle $\theta$ of the impedance is also the angle by which the voltage leads the current, and it will reappear as the power factor angle.
 
 ## 26. What is the magnitude of grid voltage?
 The sign means it. What harms the body is the current through it, and 230 V can drive a deadly one. The skin's resistance falls when it is wet. About 30 mA for a short time can already be dangerous, which is why residual current devices trip at 30 mA.
@@ -168,14 +180,14 @@ The lower curve is $v^2$. It never goes below zero and swings between 0 and $V_m
 ## 29. What is RMS?
 Read the name backwards, and you have the recipe: **square** the signal, take the **mean** over one period, take the square **root**.
 
-Why the square? The average power in a resistor is
+**Click 2.** Why the square? The average power in a resistor is
 
 $$P = \frac{1}{T}\int_0^T \frac{v^2}{R}\,dt = \frac{V_{rms}^2}{R}$$
 
-So the RMS value is defined such that the DC formula $P = V^2/R$ stays true. The definition holds for every periodic waveform, not only for sinusoids.
+So the RMS value is defined such that the DC formula $P = V^2/R$ stays true. $R$ cancels, so the RMS value does not depend on the resistor. The definition holds for every periodic waveform, not only for sinusoids.
 
 ## 30. RMS of a Sinusoid
-Use $\cos^2 x = \tfrac{1}{2}(1 + \cos 2x)$. Over a full period the $\cos 2x$ part averages to zero, and one half remains. So the mean of $V_m^2\cos^2\omega t$ is $V_m^2/2$.
+**Click 1.** Use $\cos^2 x = \tfrac{1}{2}(1 + \cos 2x)$. Over a full period the $\cos 2x$ part averages to zero, and one half remains. So the mean of $V_m^2\cos^2\omega t$ is $V_m^2/2$.
 
 **Click 2.** $230 \cdot \sqrt 2 = 325$ V.
 
@@ -199,7 +211,7 @@ $$\tfrac{1}{2}\,V_m I_m\cos\theta = \tfrac12\cdot\sqrt2\,V\cdot\sqrt2\,I\,\cos\t
 Impedances do not change either, because the factor $\sqrt 2$ cancels in $V/I$. Trouble starts only when you mix the conventions. Write "rms" beside your first phasor and stay with it.
 
 ## 34. Peak vs RMS
-Move the slider for the RMS voltage and compare the two boxes on the right. The length of the arrow differs by $\sqrt 2$, the power is the same. The lower waveform is $v^2$; its average gives the RMS value.
+Move the slider for the RMS voltage and compare the two boxes at the lower left. The length of the arrow differs by $\sqrt 2$, the power is the same. The lower waveform is $v^2$; its average gives the RMS value.
 
 Look also at the heating box: for a 10 Ω resistor at 230 V, $V_{rms}^2/R = 5.29$ kW is right. Using the peak value gives 10.58 kW, twice too much. That is the first mistake on the next slide.
 
@@ -208,6 +220,8 @@ Look also at the heating box: for a 10 Ω resistor at 230 V, $V_{rms}^2/R = 5.29
 - **Click 2.** With only one of the two values as a peak, the error is $\sqrt 2$, 41 %. It is harder to notice, because the result still looks reasonable.
 - **Click 3.** $\sqrt2$ is only for sinusoids. For a square wave the factor is 1, for a triangle $\sqrt3$, for a PWM pulse train it depends on the duty ratio: $V_{rms} = V_p\sqrt D$.
 - **Click 4.** Cheap multimeters measure the average and multiply by the factor for a sinusoid. For distorted waveforms you need a "true RMS" meter.
+
+The figure shows the RMS value as a dashed line for the same peak $V_p$. Each one follows from the definition. The square wave has $v^2 = V_p^2$ all the time, so the RMS value is the peak. The triangle is a straight line, and the mean of $x^2$ from 0 to 1 is $\tfrac13$, which gives $V_p/\sqrt3$. The PWM wave has $v^2 = V_p^2$ for the part $D$ of the period, so its mean square is $D V_p^2$; for $D = 0.4$ the RMS value is $0.63\,V_p$.
 
 ## 36. Active and Reactive Power
 The voltage across the inductor is 1 V, the current is 1 A, but the average power is **0 W**.
@@ -223,36 +237,51 @@ which has no average. The energy $\tfrac12 L i^2$ fills and empties twice per pe
 
 Reactive power is the amplitude of this exchange: here $Q = VI = 1$ var. It does no work, but the current is real. It flows through the lines, heats them and occupies their capacity. That is why we count it.
 
+In the figure the power is positive in one quarter period and negative in the next. The lowest curve is the stored energy: it grows while $p > 0$, is largest when the current peaks, and is back at zero when the current crosses zero. Its slope is the power.
+
 ## 38. Active and Reactive Power
 **Click 1 and 2.** The product of the two RMS values is the **apparent power** $S$, in VA. It says how large the equipment must be: the voltage fixes the insulation, the current fixes the conductor.
 
-**Click 3.** Only the part of the current in phase with the voltage carries average power, and this part is $I\cos\theta$. So $P = VI\cos\theta$, in watts.
+**Click 3.** Only the part of the current in phase with the voltage carries average power, and this part is $I\cos\theta$, the green arrow. The purple one, $I\sin\theta$, stands at 90° to the voltage and has no average power, as in the inductor before. So $P = VI\cos\theta$, in watts.
 
 **Click 4.** The power factor $P/S$ lies between 0 and 1. For sinusoids it is $\cos\theta$. The three units W, var and VA have the same dimension; the different names keep you from adding the wrong things.
 
-## 39. Unity Power Factor
+## 39. Active and Reactive Power: Derivation
+Both waveforms have RMS values $V$ and $I$, and the current lags by $\theta$.
+
+**Click 1.** Use $2\cos a\cos b = \cos(a-b) + \cos(a+b)$ with $a = \omega t$ and $b = \omega t - \theta$. The factor $\sqrt2\cdot\sqrt2 = 2$ is used up here. The power has a constant part and a part with twice the frequency.
+
+**Click 2.** Expand $\cos(2\omega t - \theta) = \cos 2\omega t\cos\theta + \sin 2\omega t\sin\theta$ and collect the terms with $\cos\theta$ and with $\sin\theta$.
+
+**Click 3.** The green part $P(1 + \cos 2\omega t)$ pulsates, but it never becomes negative. It flows only to the load, and its average is $P$. The purple part swings around zero with the amplitude $Q$. Nothing of it remains on average.
+
+**Click 4.** The numbers belong to the load 8 Ω and 6 Ω that comes back in the example. The upper curve is the real power $v\,i$, up to 9.52 kW and down to $-1.06$ kW. In general the extremes are $P \pm S$. In the red part the load returns energy to the source.
+
+The result holds for sinusoidal voltage and current in steady state. For $\theta = 0$ only the green part is left, for $\theta = 90°$ only the purple one.
+
+## 40. Unity Power Factor
 Voltage and current cross zero together and peak together, so $\phi = 0$ and $\cos\phi = 1$. The product $v \cdot i$ is never negative: energy flows only towards the load. The current is the smallest one that can deliver this power at this voltage.
 
 Pure resistors behave like this. "Compensated" means that a capacitor beside an inductive load supplies its reactive power, so that the grid sees a resistor.
 
-## 40. Lagging Power Factor
+## 41. Lagging Power Factor
 The current crosses zero after the voltage, by the angle $\phi$; in the phasor diagram it points below the voltage. The load contains inductance: motors, transformers, magnetic ballasts. This is the usual case in industry.
 
 The word lagging always describes the **current**, with the voltage as reference. Between the zero crossings of $v$ and $i$ the product is negative, and for that time the load returns energy to the source.
 
 A power factor of 0.8 alone is not complete information. Say 0.8 lagging or 0.8 leading.
 
-## 41. Leading Power Factor
+## 42. Leading Power Factor
 Now the current crosses zero first and its phasor points above the voltage. The load contains capacitance: capacitor banks, long unloaded cables, some electronic power supplies.
 
 Inductive and capacitive reactive currents have opposite signs, so they cancel when both loads are in parallel. This is the idea behind power factor correction. Too much capacitance is also bad: the power factor becomes low again, now leading, and the voltage at the load rises.
 
-## 42. Explore: Phasors, Waveforms & Power
+## 43. Explore: Phasors, Waveforms & Power
 Choose the RL preset: $R = 8\ \Omega$ and $X = 6\ \Omega$ give a current of 23 A that lags by 36.9°, and the power triangle on the lower left.
 
 Then try the others and watch the power curve. With R alone it stays above zero. With L or C alone the green and the red areas are equal, and $P = 0$. With RL a small part is red: this energy goes back to the source in each half period. Move $X$ from the inductive to the capacitive side and see $Q$ change its sign, while the current changes from lagging to leading.
 
-## 43. S = sqrtP^2 + Q^2
+## 44. S = sqrtP^2 + Q^2
 The three powers form a right triangle, because $P$ belongs to the part of the current in phase with the voltage and $Q$ to the part 90° away. Therefore
 
 $$S = \sqrt{P^2 + Q^2}, \qquad \cos\theta = \frac{P}{S}, \qquad \tan\theta = \frac{Q}{P}$$
@@ -261,12 +290,12 @@ It is the impedance triangle multiplied by $I^2$: $P = I^2R$, $Q = I^2X$, $S = I
 
 Active powers of several loads may be added, and so may reactive powers. Apparent powers may not: 3 kVA and 4 kVA give 7 kVA only if their angles are equal.
 
-## 44. S = sqrtP^2 + Q^2
+## 45. S = sqrtP^2 + Q^2
 You pay for the whole bag, the kVA, and the bag must be large enough for its whole content. What you can eat is the kW part. The air on top is the kvar part: it takes room, but it does not feed anyone.
 
 The picture has one weakness. It adds kW and kvar like lengths on one line. In reality they stand at right angles: 4 kW and 3 kvar make 5 kVA, not 7. As with the air in the bag, some reactive power has a use: it magnetises motors and transformers.
 
-## 45. Complex Power
+## 46. Complex Power
 Multiply the voltage phasor by the **conjugate** of the current phasor. With $V\angle\theta_v$ and $I\angle\theta_i$,
 
 $$S = VI\,\angle(\theta_v - \theta_i) = VI\cos\theta + j\,VI\sin\theta = P + jQ$$
@@ -275,7 +304,9 @@ The conjugate changes the sign of $\theta_i$, so the difference of the angles ap
 
 With this definition $Q$ is positive for an inductive load: it consumes reactive power, and a capacitor supplies it.
 
-## 46. Example
+**Click 2.** The conjugate turns $+\theta_i$ into $-\theta_i$. The figure draws $S$ as an arrow. To the right a device takes active power, to the left it delivers it. Upwards it takes reactive power, downwards it supplies it. A motor lies in the upper right. The generator in the figure supplies both; a synchronous generator can be moved up and down with its field current, as you will see in EE362.
+
+## 47. Example
 **Click 1.** $X_L = 314.16 \cdot 0.0191 = 6.0\ \Omega$, so $|Z| = \sqrt{8^2+6^2} = 10\ \Omega$ and $\theta = \tan^{-1}(6/8) = 36.9°$.
 
 **Click 2.** With the voltage as reference, $I = 230\angle 0° / 10\angle 36.9° = 23\angle{-36.9°}$ A.
@@ -284,7 +315,9 @@ With this definition $Q$ is positive for an inductive load: it consumes reactive
 
 **Click 4.** $P = 23^2 \cdot 8 = 4232$ W, $Q = 23^2 \cdot 6 = 3174$ var, $S = 230 \cdot 23 = 5290$ VA. Check: $\sqrt{4232^2 + 3174^2} = 5290$. Do not calculate $P$ as $230^2/8$: only a part of the 230 V is across the resistor.
 
-## 47. Why do we care about power factor?
+The phasor diagram is a check: the resistor voltage $23 \cdot 8 = 184$ V lies along the current, the inductor voltage $23 \cdot 6 = 138$ V stands 90° ahead of it. Their sum is $\sqrt{184^2 + 138^2} = 230$ V.
+
+## 48. Why do we care about power factor?
 For 10 kW the current is $I = P/(V\cos\theta)$: 43.5 A at unity and 54.3 A at 0.8. The customer gets the same useful power, but the line carries 25 % more current.
 
 **Click 1.** Loss goes with $I^2$: $1.25^2 = 1.56$.
@@ -293,9 +326,35 @@ For 10 kW the current is $I = P/(V\cos\theta)$: 43.5 A at unity and 54.3 A at 0.
 
 $$C = \frac{Q}{\omega V^2} = \frac{3174}{314.16 \cdot 230^2} = 191\ \mu\text{F}$$
 
-The grid current falls from 23 A to 18.4 A, while the load current remains 23 A. The 191 µF belong to that 4.2 kW load. A 10 kW load at 0.8 needs 7.5 kvar and 451 µF.
+The grid current falls from 23 A to 18.4 A, while the load current remains 23 A. The 191 µF belong to that 4.2 kW load. A 10 kW load at 0.8 needs 7.5 kvar and 451 µF; the next two slides calculate it.
 
-## 48. Important AC Power Equations
+## 49. Power Factor Correction: the Capacitor
+The load is not changed: it still takes its 54.3 A and its 7.5 kvar. Only the way of the reactive power changes. It now swings between the load and the capacitor beside it, and no longer through the line.
+
+**Click 1.** In the power triangle $Q = P\tan\theta$. Before, $Q_1 = P\tan\theta_1$, afterwards the grid delivers only $Q_2 = P\tan\theta_2$. The difference comes from the capacitor.
+
+**Click 2.** The capacitor has the reactance $1/(\omega C)$, so its current is $\omega C V$, and all of it is reactive.
+
+**Click 4.** From $\cos\theta_1 = 0.8$ follows $\tan\theta_1 = 0.75$, from $\cos\theta_2 = 0.95$ follows $\tan\theta_2 = 0.329$. Then $Q_C = 4.21$ kvar and
+
+$$C = \frac{4213}{314.16 \cdot 230^2} = 254\ \mu\text{F}$$
+
+The apparent power falls from 12.5 to 10.5 kVA. The line loss falls to $(45.8/54.3)^2 = 71\ \%$ of its value. Assumptions: sinusoidal voltage and current, and a capacitor without losses.
+
+The capacitor stands in parallel, because in series it would change the voltage at the load.
+
+## 50. Power Factor Correction: How Much?
+The curve is the grid current of the same 10 kW load at 230 V. The active part, 43.5 A, always remains. The capacitor can only remove the reactive part, which adds at right angles. That is why the curve is flat near its minimum.
+
+**Click 1.** From PF 0.8 to 0.95 the current falls by 8.6 A. From 0.95 to 1 it takes nearly as much capacitance again and saves only 2.3 A. In practice one stops at about 0.95 to 0.98, or where the penalty ends.
+
+**Click 2.** With 903 µF the load has a power factor of 0.8 again, now leading, and the current is as large as without any capacitor. A leading current through the inductance of the grid also raises the voltage.
+
+**Click 3.** A capacitor that is right at full load is too large when the machines stand still. A controller therefore switches several capacitors as needed.
+
+In practice there is one more limit. The capacitor and the inductance of the supply transformer form a resonant circuit. If rectifiers draw harmonic currents near its frequency, the capacitor is overloaded, so it gets a small inductor in series.
+
+## 51. Important AC Power Equations
 All single-phase power calculations come from the first line. $\mathbf V$ and $\mathbf I$ in bold are phasors with RMS lengths, plain letters are magnitudes, and the star means the conjugate.
 
 - The magnitude of $\mathbf S$ is the apparent power, its real part $P$, its imaginary part $Q$.
@@ -304,5 +363,5 @@ All single-phase power calculations come from the first line. $\mathbf V$ and $\
 
 If you know two of $P$, $Q$, $S$ and the power factor, you can find the others from the triangle.
 
-## 49. Any questions?
+## 52. Any questions?
 To test yourself: an AC motor takes 5 A at 230 V with a power factor of 0.8 lagging. Then $S = 1150$ VA, $P = 920$ W and $Q = 690$ var. If you can explain each of these numbers and their signs, you are ready for three-phase systems.

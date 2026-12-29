@@ -3,6 +3,8 @@
 - **Constant power:** single-phase power pulsates at twice the line frequency. In a balanced three-phase system the three pulsations are 120° apart and cancel, so the sum is constant. Motors and generators see a smooth torque.
 - **Rotating MMF:** three windings shifted in space with three currents shifted in time make a field that turns by itself. This is the basis of ac machines and a main topic of EE362.
 
+The figure shows the second point with resistive loads. One phase gives $p = VI(1 + \cos 2\omega t)$, which falls to zero 100 times per second in a 50 Hz network. The three pulsating parts are $240^\circ$ apart and add up to zero, so the sum is $3VI$ at every instant.
+
 ## 3. Delta (Delta) - Wye (Y) Connection
 Three identical elements can be connected in two ways. In delta each element lies between two lines and there is no common point. In wye each element lies between one line and a common point, the neutral.
 
@@ -98,6 +100,8 @@ The first letter is the primary, the second the secondary. Four combinations are
 - Which winding sees which voltage? In wye the winding sees $V_{LL}/\sqrt3$, which saves insulation at high voltage. In delta it carries $I_L/\sqrt3$, which suits high currents.
 - What happens to third harmonics and to the phase angle? A delta gives the third harmonic a closed path. Mixed connections shift the voltages by 30°.
 
+The drawings follow the clicks: Y-Y top left, Δ-Δ top right, Y-Δ bottom left, Δ-Y bottom right. Windings with the same colour sit on the same limb. They carry the same flux, so they are drawn parallel, and the position of a terminal is the direction of its voltage phasor. Compare $A$ with $a$ in each drawing. In the first two they point the same way. In Y-Δ the terminal $a$ is turned back by 30°, in Δ-Y it is turned forward by 30°.
+
 ## 18. Transformer Nameplates
 How to read this 100 kVA distribution transformer:
 
@@ -118,22 +122,65 @@ Each winding is connected directly between two lines on both sides, so $V_{AB} =
 
 The third-harmonic magnetizing current circulates inside the delta and does not enter the lines, so the flux stays sinusoidal. Another advantage: with a bank of three units, the system can continue with two units in open delta at about 58 % of the original rating. The disadvantages are that there is no neutral, and each winding must be insulated for the full line voltage.
 
-## 21. Wye-Delta: (Y-Delta)
+## 21. The 3rd Harmonic Problem
+This slide explains the remarks about harmonics on the two slides before.
+
+**Upper plot.** The applied voltage fixes a sinusoidal flux. Because of saturation the current that belongs to it is pointed. In this example the 3rd harmonic is 28 % of the fundamental.
+
+**Click 1, middle plot.** The fundamentals of the three phases are 120° apart and cancel. The 3rd harmonics are shifted by $3 \cdot 120^\circ = 360^\circ$, so they are in phase and add. What remains is a current of three times the line frequency. The same is true for the 9th, 15th and so on.
+
+**Click 2.** This sum must flow somewhere. In a delta all three windings form a ring, and the current circulates in it without entering the lines. In Y-Y without neutral the sum is forced to zero. Then the flux cannot be sinusoidal any more.
+
+**Lower plot.** The dashed curve is the sinusoidal phase voltage, the solid one the voltage without a path for the 3rd harmonic. Its peak is 37 % higher, which stresses the insulation. The line-to-line voltages stay sinusoidal, because the equal harmonics cancel in the difference.
+
+The curves are computed for a bank of three single-phase units with $i = 0.4\lambda + 0.6\lambda^9$ (per unit), without hysteresis. In a three-limb core the 3rd harmonic flux must return through air and tank, so the distortion of the voltage is much smaller.
+
+## 22. Wye-Delta: (Y-Delta)
 Here the primary winding sees $V_{AN} = V_{AB}/\sqrt3$, while the secondary winding is connected directly between lines $a$ and $b$. So $V_{ab}$ is in phase with $V_{AN}$, and $V_{AN}$ lags $V_{AB}$ by 30°. The secondary line voltage lags the primary one by 30° with this wiring.
 
 The line ratio is $\sqrt3\,N_1/N_2$: the connection steps down by an extra factor of $\sqrt3$. The wye on the high voltage side needs less insulation and gives a neutral for grounding, so it fits step-down units at the receiving end of a line.
 
-## 22. Delta-Wye: (Delta-Y)
+## 23. Delta-Wye: (Delta-Y)
 The primary winding lies between two lines, so $V_{an}$ is in phase with $V_{AB}$. The secondary line voltage $V_{ab}$ leads $V_{an}$ by 30°, so it leads $V_{AB}$ by 30°. The line ratio is $N_1/(\sqrt3\,N_2)$.
 
 As a step-up unit the generator side is delta and the high voltage side is wye, with less insulation and a grounded neutral. In distribution it is used to step down as Dyn: the low voltage neutral gives 230 V for homes, and unbalanced single-phase loads and third harmonics are taken care of by the delta.
 
-## 23. Explore: Connection Types
+## 24. Where Does the 30° Come From?
+Every phase shift in a transformer connection follows from one rule: the two windings on one limb have voltages in phase.
+
+- **Click 1:** in delta-wye the primary winding lies between lines A and B, the secondary winding between terminal a and the neutral. So $V_{an}$ is parallel to $V_{AB}$ (red arrows).
+- **Click 2:** the network sees the line voltage. $V_{ab}$ goes from the tip of $V_{bn}$ to the tip of $V_{an}$.
+- **Click 3:** $1 - 1\angle{-120^\circ} = 1.5 + j0.866 = \sqrt3\,\angle 30^\circ$. The secondary line voltage leads the primary one by 30°. This is vector group Dy11: the secondary phasor stands at 11 o'clock when the primary stands at 12.
+- **Click 4:** in Y-Y and Δ-Δ both sides use the same kind of voltage, and neither the factor nor the angle appears.
+
+If the delta is closed the other way, with the winding between A and C, the shift is −30° (Dy1). For Y-Δ make the same construction with the roles exchanged. The phase order is A-B-C; with the opposite order the sign of the angle changes. Leakage and resistance are neglected.
+
+## 25. The Four Connections Compared
+The table collects the slides on the four connections. Cover a column and fill it from memory.
+
+- The ratio follows from what one winding sees: line voltage in delta, line voltage divided by $\sqrt3$ in wye.
+- A phase shift appears only if the two sides are different.
+- A neutral exists only on a wye side. Homes need it for 230 V, high voltage networks need it for grounding.
+- Put the wye on the side with the higher voltage, because each winding is insulated for only 58 % of the line voltage. This explains the typical use in the last two lines. The distribution transformer is the exception: there the neutral on the low voltage side is more important.
+
+The uses are common practice, not strict rules.
+
+## 26. Explore: Connection Types
 Choose the connection of both sides and step through the construction. Load the preset of the lecture example (Δ-Y, 10 kV/230 V) and of Sen's example (Y-Δ, 1330/230 V) and compare the line ratio with the turns ratio.
 
 Then reverse the wiring of the delta. The 30° shift changes its sign, the magnitudes do not. This is why two transformers may only be connected in parallel if their vector groups match.
 
-## 24. Turns-Ratio vs Line Voltage Ratio
+## 27. Why the Shift Matters: Parallel Operation
+For the calculation of one transformer the 30° can be ignored. When two transformers feed the same busbar, it decides between normal service and a fault.
+
+- **Click 1:** both have the same rated voltages, so a voltmeter on each one shows the same value. The difference of the two phasors is the red arrow. The triangle is isosceles with 30° at the top, so its base is $2V\sin 15^\circ = 0.518\,V$.
+- **Click 2:** this voltage drives a current around the loop of the two secondary windings. The primary sides are connected to the same stiff network. $z_1$ and $z_2$ are the short-circuit impedances in per unit, both on the same rated power and with the same $X/R$.
+- **Click 3:** $0.518/0.08 = 6.5$. The protection trips at once.
+- **Click 4:** a small difference of the ratio also drives a circulating current, for example 1 % difference gives $0.01/0.08 = 12.5\ \%$. If the impedances differ, the load does not divide in proportion to the ratings.
+
+Before two transformers are connected in parallel for the first time, the voltage between corresponding terminals is measured. It must be zero.
+
+## 28. Turns-Ratio vs Line Voltage Ratio
 The turns ratio belongs to the windings on one limb: $n = N_1/N_2 = V_{1,ph}/V_{2,ph}$. The line ratio belongs to the terminals.
 
 - Y-Y and Δ-Δ: line ratio $= n$
@@ -142,7 +189,9 @@ The turns ratio belongs to the windings on one limb: $n = N_1/N_2 = V_{1,ph}/V_{
 
 The nameplate and the network use line-to-line voltages, so the line ratio is what you need for calculations. Use it also to refer impedances once everything is converted to per-phase wye. Using the turns ratio there is the most common mistake in this topic.
 
-## 25. Per-Phase Analysis of 3-Phase Transformers
+The table takes the same three transformers, 1000 V on the primary winding and 100 V on the secondary winding, and connects them in the four ways. The turns ratio is always 10. The line ratio changes by a factor of three between Δ-Y and Y-Δ, only by moving wires at the terminals.
+
+## 29. Per-Phase Analysis of 3-Phase Transformers
 A balanced three-phase circuit repeats itself three times, so one phase is enough.
 
 1. Convert every delta to wye, impedances divided by 3.
@@ -150,7 +199,9 @@ A balanced three-phase circuit repeats itself three times, so one phase is enoug
 3. Refer with the square of the line ratio. With everything in wye, the phase ratio is $(V_{1,LL}/\sqrt3)/(V_{2,LL}/\sqrt3)$, so $\sqrt3$ cancels. The formula on the slide moves an impedance from side 1 to side 2.
 4. The 30° shift moves all voltages and currents of one side together, so magnitudes, losses and regulation do not change.
 
-## 26. Example on 3-ph Transformers
+The figure shows the steps one below the other. In drawing 1 a delta load becomes a wye load. In drawing 2 one phase is left, with the line voltage ratio written on the ideal transformer. In drawing 3 the source and the impedance of side 1 have moved to side 2 (marked with a prime), and the ideal transformer is gone.
+
+## 30. Example on 3-ph Transformers
 Each unit has 10 kV on its HV winding and 230 V on its LV winding.
 
 - HV in delta: $V_{LL} = 10$ kV. Winding current $2\,\mathrm{MVA}/10\,\mathrm{kV} = 200$ A, line current $\sqrt3 \cdot 200 = 346$ A.
@@ -158,26 +209,26 @@ Each unit has 10 kV on its HV winding and 230 V on its LV winding.
 
 Check: $\sqrt3 \cdot 398 \cdot 8696 = 6$ MVA.
 
-## 27. Example on 3-ph Transformers
+## 31. Example on 3-ph Transformers
 b) Three units of 2 MVA give $S = 6$ MVA. The connection does not change this, because each winding still works at its own rated voltage and current.
 
 c) The turns ratio is $10\,000/230 = 43.5$. The line ratio is $10\,000/398 = 25.1$. Their quotient is $\sqrt3$, as expected for Δ-Y.
 
-## 28. Assume the transformer has an equivalent reactance transferred to LV side : jx_1' + jx_2 = j8mOmega
+## 32. Assume the transformer has an equivalent reactance transferred to LV side : jx_1' + jx_2 = j8mOmega
 Work per phase in wye on the LV side. The source reactance is on the HV side and is moved with the square of the line ratio:
 
 $$X'_s = \frac{0.3125}{25.1^2} = 0.496\ \mathrm{m}\Omega \approx 0.5\ \mathrm{m}\Omega$$
 
 The equivalent circuit is a source $V'_s$ in series with $j0.5$ (source), $j8$ (transformer) and $j1.5$ mΩ (feeder), and then the load: $j10$ mΩ in total. The $8$ mΩ need no conversion, because they are already given on the LV side, where the windings are in wye.
 
-## 29. Assume the transformer has an equivalent reactance transferred to LV side : jx_1' + jx_2 = j8mOmega
+## 33. Assume the transformer has an equivalent reactance transferred to LV side : jx_1' + jx_2 = j8mOmega
 Rated current is 8696 A, and at unity power factor it is in phase with the load voltage:
 
 $$V'_s = 230 + j\,8696 \cdot 0.010 = 230 + j87.0 = 245.9\,\angle 20.7^\circ\ \mathrm{V}$$
 
 This is a line-to-neutral voltage on the LV side. As a line-to-line voltage on the HV side it is $245.9 \cdot \sqrt3 \cdot 25.1 = 10.69$ kV. The source must be about 7 % above 10 kV, although the drop is 87 V out of 230 V: at unity power factor the reactive drop is perpendicular to the voltage and mainly turns it.
 
-## 30. Example: Solution
+## 34. Example: Solution
 Compare your results with the list. Two checks are worth doing every time.
 
 - Power on both sides: $\sqrt3 \cdot 10\,\mathrm{kV} \cdot 346\,\mathrm{A} = \sqrt3 \cdot 398\,\mathrm{V} \cdot 8696\,\mathrm{A} = 6$ MVA.
@@ -185,17 +236,24 @@ Compare your results with the list. Two checks are worth doing every time.
 
 If you had used the turns ratio 43.5 instead of 25.1, $X'_s$ would be three times too small. The result in e) would change little here, but only because the source reactance is a small part of the total.
 
-## 31. Example (P.Sen Ex. 2.8)
+## 35. Example: Circuit and Phasors
+The same solution as a drawing. The three reactances in series give $j10$ mΩ. The orange one was moved from the high voltage side.
+
+**Click 1:** the phasor diagram is to scale. At unity power factor the current points along the load voltage, so the drop $jXI = j87$ V is at a right angle to it. The source voltage is the hypotenuse, $\sqrt{230^2 + 87^2} = 245.9$ V. A drop of 38 % of the load voltage raises the source voltage by only 6.9 %, but it turns it by 20.7°.
+
+This angle is what carries the active power through a reactance. You will meet it again as the load angle of the synchronous machine in EE362.
+
+## 36. Example (P.Sen Ex. 2.8)
 The chain is: source, HV feeder, Y-Δ transformer bank, LV feeder, load. The clicks add the data one after the other.
 
 Notice two details. The impedance $0.12 + j0.25\ \Omega$ is given for one transformer on its 230 V winding, and these windings are connected in delta. So it must be divided by 3 before it enters a per-phase wye circuit. And the load voltage of 230 V is line-to-line, so the phase value is $230/\sqrt3 = 132.8$ V.
 
-## 32. Example (P.Sen Ex. 2.8)
+## 37. Example (P.Sen Ex. 2.8)
 The drawing shows all three phases. The wye with the HV windings is on the left; each winding sees $V_{LL}/\sqrt3 = 1330$ V at rated voltage, so the HV line voltage is 2304 V. On the right the LV windings form a delta with 230 V between the lines.
 
 Each line has its own feeder impedance on both sides. Because everything is balanced, the three phases carry the same current with 120° shift, and one phase is enough for the calculation.
 
-## 33. Example (P.Sen Ex. 2.8)
+## 38. Example (P.Sen Ex. 2.8)
 This is the per-phase wye circuit with an ideal transformer in the middle.
 
 - Line ratio: $\sqrt3 \cdot 1330/230 = 10.02$, written as 10:1.
@@ -203,7 +261,7 @@ This is the per-phase wye circuit with an ideal transformer in the middle.
 
 The HV feeder $0.8 + j5$ and the LV feeder $0.003 + j0.015$ keep their values, each on its own side.
 
-## 34. Example (P.Sen Ex. 2.8)
+## 39. Example (P.Sen Ex. 2.8)
 Now everything is moved to the LV side and added.
 
 - HV feeder: $(0.8 + j5)/100.3 = 0.008 + j0.050\ \Omega$
@@ -212,14 +270,14 @@ Now everything is moved to the LV side and added.
 
 The sum is $0.051 + j0.148\ \Omega$. The figure uses Sen's rounding, $V_L = 133$ V and $j0.149$, which gives 67.67 A. The next slide uses 132.8 V and gets 67.8 A. The difference is rounding only.
 
-## 35. Example (P.Sen Ex. 2.8): Solution (per-phase Y, LV side)
+## 40. Example (P.Sen Ex. 2.8): Solution (per-phase Y, LV side)
 The current is $27\,000/(\sqrt3 \cdot 230) = 67.8$ A, at $-\arccos 0.9 = -25.8^\circ$. Then
 
 $$V'_s = 132.8 + 67.8\,\angle{-25.8^\circ}\,(0.051 + j0.148) = 140.5\,\angle 3.1^\circ\ \mathrm{V}$$
 
 The line voltage at the source is $140.5 \cdot 10.02 \cdot \sqrt3 = 2437$ V. With the rounded ratio 10.0 you would get 2433 V. The source must be 6 % above the 2304 V that an ideal system would need, because of the drops in the feeders and the transformer.
 
-## 36. Example on 3-ph Transformers
+## 41. Example on 3-ph Transformers
 Refer everything to the 10 kV side. The transformer reactance is already given there as a per-phase wye value, so it needs no factor 3. Line ratio: $10/0.4 = 25$.
 
 - Source: $E_s/\sqrt3$ in series with $jX_s$
@@ -230,5 +288,5 @@ Refer everything to the 10 kV side. The transformer reactance is already given t
 
 The total series reactance is $j(X_s + 4.96)\ \Omega$. Notice that 1 mΩ on the 400 V side counts like 0.6 Ω on the 10 kV side: short thick cables matter at low voltage.
 
-## 37. Extra Reading Material
+## 42. Extra Reading Material
 These texts cover the same topic in more detail: the construction and connections of three-phase transformers, and the lecture notes of Osman Sevaioğlu on METU OpenCourseWare. Use them for more solved examples, especially on vector groups and per-phase circuits.

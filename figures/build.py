@@ -4,11 +4,12 @@
 import glob, importlib.util, io, os, sys, traceback
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import kit
+from slim import slim
 from PIL import Image
 args = [a for a in sys.argv[1:] if not a.startswith('--')]; compare = '--compare' in sys.argv; only = next((a[7:] for a in sys.argv if a.startswith('--file=')), '')
 for f in sorted(glob.glob(os.path.join(HERE, '*.py'))):
     n = os.path.basename(f)[:-3]
-    if n in ('kit', 'build', 'apply') or (only and n != only): continue
+    if n in ('kit', 'build', 'apply', 'slim') or (only and n != only): continue
     try: spec = importlib.util.spec_from_file_location(n, f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     except Exception: print('cannot load', n); traceback.print_exc(limit=-2)
 want = args[0] if args else ''
@@ -19,7 +20,7 @@ for target, fn in kit.FIGS.items():
         if fn not in cache:
             r = fn(); figure = r if hasattr(r, 'savefig') else r.draw(show=False).fig
             svg, png = io.BytesIO(), io.BytesIO(); o = dict(bbox_inches='tight', pad_inches=.08, facecolor='white')
-            figure.savefig(svg, format='svg', metadata={'Date': None}, **o); figure.savefig(png, format='png', dpi=75, **o); kit.plt.close('all'); cache[fn] = svg.getvalue(), png.getvalue()
+            figure.savefig(svg, format='svg', metadata={'Date': None}, **o); figure.savefig(png, format='png', dpi=75, **o); kit.plt.close('all'); cache[fn] = slim(svg.getvalue().decode()).encode(), png.getvalue()
         svg, png = cache[fn]; course, name = target.split('/')
         with open(os.path.join(ROOT, course, 'img', name + '.svg'), 'wb') as h: h.write(svg)
         done += 1

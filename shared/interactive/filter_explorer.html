@@ -6,136 +6,111 @@
 <title>Input Capacitor Explorer</title>
 
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --v:#d97706; --ghost:#9ca3af; --snb:#2563eb; --ok:#047857; --blue:#2563eb; --sat:#dc2626; --cur:#7c3aed;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:980px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
-  header p{margin:0 0 4px;color:var(--muted)}
-  body.embed header, body.embed .quiz{display:none}
+  html,body{margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:12px 20px 24px}
+  header h1{margin:0} header p{margin:6px 0 10px;color:var(--muted)}
+  .by{font-size:15px;color:var(--muted);margin:2px 0}
+  .nav a{color:var(--v);text-decoration:none;margin-right:14px} .nav b{margin-right:14px}
+  body.embed header, body.embed .quiz, body.embed .page{display:none}
   svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .vis{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:flex-start}
-  #cbox{flex:1 1 330px;min-width:0}
-  #sbox{flex:1.3 1 400px;min-width:0}
-  #sp{cursor:crosshair;touch-action:manipulation}
-  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:12px;color:var(--muted);margin:0 0 4px}
-  .legend i{display:inline-block;width:14px;height:3px;margin-right:4px;vertical-align:3px;border-radius:2px}
-  .controls{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:4px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:130px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
-  .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .buttons .lbl{font-size:12px;color:var(--muted);margin-right:-2px}
-  .sep{width:1px;height:22px;background:var(--grid);margin:0 4px}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  button:hover{background:#f3f4f6}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
-  input[type=range]{height:28px;touch-action:pan-y}
-  input[type=number]{font:inherit;width:90px;padding:3px 6px;border:1px solid #d1d5db;border-radius:6px}
-  details.circ{flex:1 1 100%}
-  details.circ summary{cursor:pointer;color:var(--muted);font-size:13px;margin:2px 0}
-  details.circ .controls{margin-top:0}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+  .slider{display:flex;align-items:center;gap:10px;flex:1 1 250px;min-width:0}
+  .slider label{white-space:nowrap} .slider input{flex:1;min-width:0;height:28px;touch-action:pan-y}
+  .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .buttons .lbl{color:var(--muted)}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap} button:disabled,input:disabled{opacity:.4}
   .hide{display:none!important}
-  .explain{margin-top:6px;padding:6px 11px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;min-height:3.2em}
-  .explain.bad{border-color:#fecaca;background:#fef2f2}
-  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3px 14px;
-    margin-top:6px;background:var(--panel);padding:7px 11px;border-radius:8px;border:1px solid var(--grid)}
-  .readout .k{color:var(--muted)}
-  .warn{color:var(--sat);font-weight:700}
-  .good{color:var(--ok);font-weight:700}
-  .board{margin-top:6px;padding:7px 11px;border-radius:8px;border:1px solid #ddd6fe;background:#f5f3ff}
-  .board h3{margin:0 0 3px;font-size:15px}
-  .board .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:5px}
-  .board table{border-collapse:collapse;margin-top:6px;font-size:13px}
-  .board td,.board th{border:1px solid #e5e7eb;padding:2px 8px;text-align:left;background:#fff}
-  .quiz{margin-top:10px;background:var(--panel);border:1px solid var(--grid);border-radius:8px;padding:7px 11px}
-  .quiz h3{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  .quiz .q{font-weight:600}
-  .quiz .a{margin-top:6px;display:none;border-left:3px solid var(--ok);padding:2px 0 2px 10px}
-  .quiz .a .ans{color:var(--ok);font-weight:600}
-  .quiz .row{display:flex;gap:6px;margin-top:6px}
-  .nav{font-size:13px;margin:0 0 2px;color:var(--muted)}
-  .nav a{color:var(--blue);text-decoration:none;margin-right:10px}
-  .nav b{margin-right:10px;color:var(--fg)}
-  body.embed .wrap{padding:0 6px 4px}
-  body.embed #cp{max-height:230px} body.embed #sp{max-height:250px}
-  body.embed .legend{margin:0;font-size:11px}
-  body.embed .controls{gap:3px 12px;margin-top:0}
-  body.embed .buttons{gap:4px}
-  body.embed button{font-size:12px;padding:2px 8px}
-  body.embed .slider input{height:22px}
-  body.embed .slider label{font-size:13px;min-width:110px}
-  body.embed .explain{font-size:12.5px;padding:3px 9px;margin-top:3px;min-height:0}
-  body.embed .readout{font-size:12px;margin-top:3px;padding:3px 9px;gap:0 10px;grid-template-columns:repeat(3,1fr)}
-  body.embed .xtra{display:none}
-  @media (max-height:500px){header{display:none}}
-  @media (max-width:640px){
-    .wrap{padding:4px 8px 12px}
-    header h1{font-size:26px}
-    #sbox{order:-1}
-    .controls{gap:10px;margin-top:8px}
-    .slider{flex:1 1 100%}
-    .slider label{min-width:130px;font-size:15px}
-    input[type=range]{height:36px}
-    input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
-    input[type=range]::-moz-range-thumb{width:26px;height:26px}
-    .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:15px;padding:6px 4px}
-    .buttons .lbl{width:100%}
-    .sep{display:none}
-    .readout{grid-template-columns:1fr;font-size:13px}
-    body.embed .readout{grid-template-columns:1fr 1fr}
-    input[type=number]{font-size:16px;width:100px}
-  }
-  body.embed #p1,body.embed #p2{max-height:300px}
-  .hide{display:none!important}
+  .info{display:flex;flex-direction:column;gap:10px} .explain{padding:8px 14px} body.embed .explain{line-height:1.3}
+  .warn{color:var(--sat);font-weight:700} .good{color:var(--ok);font-weight:700} .k{color:var(--muted)}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:3px 22px}
+  .quiz{background:var(--panel);padding:10px 16px} .quiz h3{margin:0 0 4px;color:var(--muted);font-weight:400} .quiz .q{font-weight:700}
+  .quiz .a{margin-top:8px;display:none;border-left:4px solid var(--ok);padding:2px 0 2px 12px} .quiz .ans{color:var(--ok);font-weight:700} .quiz .row{margin-top:8px}
+  @media (min-width:900px){ body:not(.embed) .pl{display:grid;gap:12px 28px;align-items:start;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:auto auto 1fr}
+    body:not(.embed) .pl > *{grid-column:1/-1} body:not(.embed) .pl > .vis{grid-area:2/1} body:not(.embed) .pl > .info{grid-area:3/1} body:not(.embed) .pl > .curves{grid-area:2/2/4/3} }
+  @media (max-width:899px){ .pl > *{margin-bottom:10px} }
+  @media (max-width:640px){ .wrap .key{gap:2px 10px} .wrap .key b{font-size:20px} .wrap .key small{font-size:13px} .wrap{padding:6px 10px 14px} .slider{flex:1 1 100%} input[type=range]{height:36px!important} .buttons button{min-height:42px} .readout{grid-template-columns:1fr} }
+  #views{margin-bottom:8px} body.embed .curves{display:flex;flex-direction:column} body.embed .fill{flex:1;min-height:0}
+  input[type=number]{font:inherit;width:90px;padding:3px 6px;border:1px solid #c9c9c9;border-radius:4px}
+  .board{padding:12px 16px;border:1px solid #c9c9c9;border-radius:4px} .board h3{margin:0 0 4px;font-size:19px}
+  .board .row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:8px}
+  .board table{border-collapse:collapse;margin-top:10px} .board td,.board th{border:1px solid var(--grid);padding:3px 10px;text-align:left}
 </style>
+<link rel="stylesheet" href="powerlab.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
-    <h1>Input Capacitor Explorer</h1>
+    <h1>Input Capacitor Explorer</h1><div class="by">By Ozan Keysan, PowerLab layout</div>
     <div class="nav"><b>Input capacitors (buck)</b><a href="rectifier_filter_explorer.html">Rectifier filters →</a></div>
     <p>Your buck board has input capacitors but no input inductor, and runs from a bench supply. The supply <b>cable</b> is the inductor: about 1 µH per metre. Choose the capacitors and see what happens between 20 and 48 V. Ceramic values are the real ones at the working voltage, not the marked ones. The electrolytics are typical example parts.</p>
   </header>
-  <div class="vis">
-    <div id="cbox"><svg id="cp" viewBox="0 -18 380 268" role="img" aria-label="Lab supply, cable, ceramic and electrolytic capacitors, buck converter"></svg></div>
-    <div id="sbox"><svg id="sp" viewBox="0 0 420 270" role="img" aria-label="Plot of the selected effect"></svg></div>
+  <div class="vis"><svg id="cp" role="img" aria-label="Lab supply, cable, ceramic and electrolytic capacitors, buck converter; moving dots show the currents"></svg></div>
+  <div class="curves">
+    <div class="buttons" id="views"><span class="lbl">Look at:</span><button data-v="ripple">Voltage</button><button data-v="cable">Cable</button><button data-v="supply">Supply</button><button data-v="hotplug">Live plug</button></div>
+    <div class="fill"><svg id="sp" role="img" aria-label="Plot of the selected effect"></svg></div>
   </div>
   <div class="controls">
-    <div class="buttons" id="views"><span class="lbl">Look at:</span><button data-v="ripple">Voltage</button><button data-v="cable">Cable</button><button data-v="supply">Supply</button><button data-v="hotplug">Live plug</button></div>
-    <div class="slider" id="mbox"><label for="m">Cable = <span id="mv"></span></label><input id="m" type="range" min="0.5" max="3" step="0.5" value="1"></div>
+    <div class="buttons" id="els"><button id="play"></button><span class="lbl">&nbsp;Electrolytic:</span><button data-e="0">None</button><button data-e="1">47 µF</button><button data-e="2">100 µF</button><button data-e="3">220 µF</button><button data-e="4">Polymer</button></div>
     <div class="slider"><label for="c">Ceramic = <span id="cv"></span></label><input id="c" type="range" min="0" step="1"></div>
-    <div class="buttons" id="els"><span class="lbl">Electrolytic:</span><button data-e="0">None</button><button data-e="1">47 µF</button><button data-e="2">100 µF</button><button data-e="3">220 µF</button><button data-e="4">Polymer</button></div>
-    <details class="circ" id="circ"><summary>Converter values (input voltage, output current, switching frequency)</summary>
-      <div class="controls">
-        <div class="slider"><label for="vin">V<sub>in</sub> = <span id="vinv"></span></label><input id="vin" type="range" min="20" max="48" step="1"></div>
-        <div class="slider"><label for="io">I<sub>o</sub> = <span id="iov"></span></label><input id="io" type="range" min="1" max="7.5" step="0.5"></div>
-        <div class="slider"><label for="fs">f<sub>sw</sub> = <span id="fsv"></span></label><input id="fs" type="range" min="50" max="300" step="10"></div>
-      </div></details>
-    <div class="buttons xtra"><button id="chal">Group challenge (in-class exercise)</button><button id="free" class="hide">Back to free mode</button></div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+      <div class="slider" id="mbox"><label for="m">Cable = <span id="mv"></span></label><input id="m" type="range" min="0.5" max="3" step="0.5" value="1"></div>
+      <div class="slider circ"><label for="vin">V<sub>in</sub> = <span id="vinv"></span></label><input id="vin" type="range" min="20" max="48" step="1"></div>
+      <div class="slider circ"><label for="io">I<sub>o</sub> = <span id="iov"></span></label><input id="io" type="range" min="1" max="7.5" step="0.5"></div>
+      <div class="slider circ"><label for="fs">f<sub>sw</sub> = <span id="fsv"></span></label><input id="fs" type="range" min="50" max="300" step="10"></div>
+      <div class="buttons page"><button id="chal">Group challenge (in-class exercise)</button><button id="free" class="hide">Back to free mode</button></div>
+    </div>
   </div>
-  <div class="board hide" id="board">
+  <div class="info">
+    <div class="key" id="key"></div>
+    <div class="explain" id="explain"></div>
+  </div>
+  <div class="board page hide" id="board">
     <h3 id="btitle"></h3><div id="bspec"></div>
     <div class="row"><label>Ceramic that resonates with the cable at f<sub>sw</sub> <input id="cres" type="number" min="0.1" max="99" step="0.01"> µF</label><label>Largest output capacitor ESR <input id="esro" type="number" min="1" max="999" step="1"> mΩ</label></div>
     <div class="row"><label>Group number (1–6) <input id="bnum" type="number" min="1" max="6" step="1"></label><button id="bgo">Load</button><button id="bcheck">Check my design</button></div>
     <div id="bres"></div>
   </div>
-  <div class="explain" id="explain"></div>
-  <div class="readout" id="out"></div>
+  <div class="readout page" id="out"></div>
   <div class="quiz"><h3>Check yourself <span id="qn"></span></h3><div class="q" id="qq"></div><div class="a" id="qa"></div>
     <div class="row buttons"><button id="qshow">Show answer</button><button id="qnext">Next ▶</button></div></div>
 </div>
 <script>
 (() => {
-  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
+  // ---------- page helpers: drawing in pixels, current paths with moving dots, questions ----------
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), EMB = q.has('embed'); if (EMB) document.body.classList.add('embed');
+  const BL = '#1f4e9c', RD = '#cf0a2c', GN = '#2e7d32', OR = '#d97706', PU = '#7b3fa0', INK = '#222', MU = '#6b6b6b', GR = '#e2e2e2', ID = '#c4c4c4', LOAD = '#333';
+  const size = (svg, h) => { const b = svg.parentNode, W = Math.max(460, Math.round(b.clientWidth)), H = EMB && b.matches('.curves, .fill') ? Math.round(b.clientHeight) : h; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return [W, H]; };
+  const sb = (a, b, r = '') => `${a}<tspan dy="4" font-size=".76em">${b}</tspan>` + (r ? `<tspan dy="-4">${r}</tspan>` : '');
+  const T = (x, y, s, o = {}) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.fs || 16}" fill="${o.c || INK}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 400}"${o.id ? ` id="${o.id}"` : ''} class="halo"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`;
+  const ln = (x1, y1, x2, y2, c = INK, w = 2, da = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${da ? ` stroke-dasharray="${da}"` : ''} stroke-linecap="round"/>`;
+  const pa = (d, c = INK, w = 2, da = '', f = 'none') => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"${da ? ` stroke-dasharray="${da}"` : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+  const rc = (x, y, w, h, f, c = 'none', o = '') => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${f}" stroke="${c}" ${o}/>`;
+  const ci = (x, y, r, f, c = 'none', w = 2, o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}" ${o}/>`;
+  const poly = pts => !pts.length ? 'M0 0' : 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const stepOf = (r, n = 4) => { const p = 10 ** Math.floor(Math.log10(r / n)); return [1, 2, 2.5, 5, 10].map(m => m * p).find(s => r / s <= n + 0.01); };
+  // axis box with grid lines; returns the drawing and the scale
+  const panel = (x0, x1, y0, y1, lo, hi, o = {}) => { const y = v => y1 - (v - lo) / (hi - lo) * (y1 - y0), st = o.step || stepOf(hi - lo, o.n || 4); let s = '';
+    for (let v = Math.ceil(lo / st - 1e-6) * st; v <= hi + st * 1e-6; v += st) s += ln(x0, y(v), x1, y(v), Math.abs(v) < st / 1e3 ? '#9a9a9a' : GR, 1) + T(x0 - 7, y(v) + 5, +v.toFixed(3), { a: 'end', fs: 15, c: MU });
+    if (o.title) s += T(x0, y0 - 8, o.title, { c: o.c, w: 700 }); if (o.right) s += T(x1, y0 - 8, o.right, { a: 'end', c: o.rc || MU }); return { s, y }; };
+  // circuit parts, centred on (x, y); the wire behind is covered
+  const zig = (x, y, c = INK, h = 44) => rc(x - 4, y - h / 2, 8, h, '#fff') + pa(`M${x} ${y - h / 2}` + [0, 1, 2, 3, 4, 5].map(k => `L${x + (k % 2 ? -8 : 8)} ${y - h / 2 + h * (k + .5) / 6}`).join('') + `L${x} ${y + h / 2}`, c, 2.4);
+  const coil = (x, y, c = OR, n = 4, r = 8) => rc(x - n * r, y - 4, 2 * n * r, 8, '#fff') + pa(`M${x - n * r} ${y}` + `a${r} ${r} 0 0 1 ${2 * r} 0`.repeat(n), c, 3);
+  const capa = (x, y, c = PU, w = 15) => rc(x - 5, y - 5, 10, 10, '#fff') + ln(x - w, y - 5, x + w, y - 5, c, 3.4) + ln(x - w, y + 5, x + w, y + 5, c, 3.4);
+  const diode = (x, y, up = true, id = '') => { const s = up ? 1 : -1; return `<g${id ? ` id="${id}"` : ''} fill="#fff" stroke="${INK}"><path d="M${x - 11} ${y + 9 * s}H${x + 11}L${x} ${y - 9 * s}Z" stroke-width="2" stroke-linejoin="round"/><path d="M${x - 12} ${y - 10 * s}H${x + 12}" stroke-width="3"/></g>`; };
+  const lit = (id, on, c = GN) => { const g = $(id); if (g) { g.setAttribute('fill', on ? c : '#fff'); g.setAttribute('stroke', on ? c : '#9a9a9a'); } };
+  const src = (x, y, r = 19, ac = false) => ci(x, y, r, '#fff', INK) + (ac ? pa(`M${x - 10} ${y}c4 -11 7 -11 10 0c3 11 6 11 10 0`, INK, 2) : T(x, y - 3, '+', { a: 'middle' }) + T(x, y + 14, '−', { a: 'middle' }));
+  const dot = (x, y) => ci(x, y, 3.6, INK);
+  // current paths: pale while idle, coloured with moving dots while they conduct; speed follows the current
+  const flow = { B: [], P: {}, start() { this.B = []; }, add(key, d, c, w = 2.6, dw = 7) { this.B.push([key, c]); return `<path data-f="${key}" d="${d}" fill="none" stroke="${ID}" stroke-width="${w}" stroke-linejoin="round"/><path data-fm="${key}" d="${d}" fill="none" stroke="${c}" stroke-width="${dw}" stroke-linecap="round" stroke-dasharray="0 17" opacity="0"/>`; },
+    move(I, full, dt) { for (const [key, c] of this.B) { const u = I[key] / full || 0, on = Math.abs(u) > 0.012; this.P[key] = ((this.P[key] || 0) - Math.sign(u) * Math.min(1, Math.abs(u)) ** .7 * 75 * dt) % 17; const a = document.querySelector(`[data-f="${key}"]`), b = document.querySelector(`[data-fm="${key}"]`); if (!a) continue; a.setAttribute('stroke', on ? c : ID); b.setAttribute('opacity', on ? 1 : 0); b.setAttribute('stroke-dashoffset', this.P[key].toFixed(2)); } } };
+  const key3 = a => $('key').innerHTML = a.map(([l, v, s, c]) => `<div><small>${l}</small><b style="color:${c || INK}">${v}</b><small>${s}</small></div>`).join('');
+  const say = h => $('explain').innerHTML = h.replace(/(\d) (?=(?:%|°C|V|A|W|K\/W|Ω|mH|µH|nH|nF|pF|µF|mm|m\/s|ns|µs|MHz|kHz|W\/)(?![a-z]))/g, '$1\u00a0');
+  if ($('more')) { $('more').onclick = () => $('morebox').classList.toggle('open'); document.addEventListener('pointerdown', e => { if (!e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); }); }
+  let play = !matchMedia('(prefers-reduced-motion: reduce)').matches; const setPlay = v => { play = v; if ($('play')) $('play').textContent = v ? '❚❚ Pause' : '▶ Play'; }; if ($('play')) { $('play').onclick = () => setPlay(!play); setPlay(play); }
+  const loop = fn => { let t0 = 0; const f = t => { const dt = Math.min(.05, (t - t0) / 1e3); t0 = t; fn(dt); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const quiz = QZ => { let k = 0; const show = () => { $('qn').textContent = `(${k + 1}/${QZ.length})`; $('qq').innerHTML = QZ[k][0]; $('qa').innerHTML = '<span class="ans">Answer: </span>' + QZ[k][1]; $('qa').style.display = 'none'; }; $('qshow').onclick = () => $('qa').style.display = 'block'; $('qnext').onclick = () => { k = (k + 1) % QZ.length; show(); }; show(); };
+  const refit = fn => { let w = innerWidth, h = innerHeight; addEventListener('resize', () => { if (innerWidth !== w || EMB && innerHeight !== h) { w = innerWidth; h = innerHeight; fn(); } }); };
   const num = (k, d) => q.has(k) && q.get(k) !== '' && isFinite(+q.get(k)) ? +q.get(k) : d;
   const CS = [2.2, 4.7, 10, 15, 22, 33, 47, 68];                          // µF, real value
   const EL = [{ n: 'none', C: 0, R: 1, I: Infinity, p: 0 }, { n: '47 µF', C: 47, R: 0.6, I: 0.5, p: 4 }, { n: '100 µF', C: 100, R: 0.3, I: 0.8, p: 6 }, { n: '220 µF', C: 220, R: 0.15, I: 1.3, p: 10 }, { n: '100 µF polymer', C: 100, R: 0.03, I: 3, p: 30 }];
@@ -149,23 +124,23 @@
 
   // ---------- physics ----------
   const cx = { add: (a, b) => [a[0] + b[0], a[1] + b[1]], inv: a => { const m = a[0] * a[0] + a[1] * a[1]; return [a[0] / m, -a[1] / m]; }, mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], abs: a => Math.hypot(a[0], a[1]) };
-  function waves(d, Io, D, fs, NT = 400) {                               // steady state by Fourier sum: input voltage ripple, cable ripple, electrolytic rms
-    const L = d.m * UH * 1e-6, C = d.C * 1e-6, E = EL[d.e], v = new Float64Array(NT), i = new Float64Array(NT); let ie = 0;
+  function waves(d, Io, D, fs, NT = 400) {                               // steady state by Fourier sum: input voltage ripple, cable ripple, electrolytic current (wave and rms)
+    const L = d.m * UH * 1e-6, C = d.C * 1e-6, E = EL[d.e], v = new Float64Array(NT), i = new Float64Array(NT), e = new Float64Array(NT); let ie = 0;
     for (let h = 1; h <= 60; h++) {
       const w = 2 * Math.PI * h * fs, a = 2 * Io / (h * Math.PI) * Math.sin(h * Math.PI * D), YL = cx.inv([RL, w * L]), Yc = cx.inv([ESR, -1 / (w * C)]), Ye = d.e ? cx.inv([E.R, -1 / (w * E.C * 1e-6)]) : [0, 0];
-      const Z = cx.inv(cx.add(cx.add(YL, Yc), Ye)), H = cx.mul(Z, YL); ie += (a * cx.abs(cx.mul(Z, Ye))) ** 2 / 2;
-      for (let k = 0; k < NT; k++) { const p = 2 * Math.PI * h * (2 * k / NT - D / 2), c = Math.cos(p), s = Math.sin(p); v[k] -= a * (Z[0] * c - Z[1] * s); i[k] += a * (H[0] * c - H[1] * s); }
+      const Z = cx.inv(cx.add(cx.add(YL, Yc), Ye)), H = cx.mul(Z, YL), M = cx.mul(Z, Ye); ie += (a * cx.abs(M)) ** 2 / 2;
+      for (let k = 0; k < NT; k++) { const p = 2 * Math.PI * h * (2 * k / NT - D / 2), c = Math.cos(p), s = Math.sin(p); v[k] -= a * (Z[0] * c - Z[1] * s); i[k] += a * (H[0] * c - H[1] * s); e[k] -= a * (M[0] * c - M[1] * s); }
     }
-    const mm = x => [Math.min(...x), Math.max(...x)], V = mm(v), I = mm(i); return { v, i, vpp: V[1] - V[0], ipk: (I[1] - I[0]) / 2, ie: Math.sqrt(ie) };
+    const mm = x => [Math.min(...x), Math.max(...x)], V = mm(v), I = mm(i); return { v, i, e, vpp: V[1] - V[0], ipk: (I[1] - I[0]) / 2, ie: Math.sqrt(ie) };
   }
   function hot(d, V, keep, T0) {                                          // live supply plugged into empty capacitors, buck off (RK4)
     const L = d.m * UH * 1e-6, C = d.C * 1e-6, E = EL[d.e], Cd = E.C * 1e-6, Tn = 2 * Math.PI * Math.sqrt(L * C), dt = Math.min(Tn / 160, d.e ? E.R * C / 3 : 1), T = T0 || 5 * Tn, n = Math.ceil(T / dt);
     const f = (i, v, u) => { const id = d.e ? (v - u) / E.R : 0; return [(V - RL * i - v) / L, (i - id) / C, d.e ? id / Cd : 0]; };
-    let i = 0, v = 0, u = 0, pk = 0; const tr = [[0, 0]], sk = Math.max(1, Math.floor(n / 700));
+    let i = 0, v = 0, u = 0, pk = 0; const tr = [[0, 0, 0, 0]], sk = Math.max(1, Math.floor(n / 700));
     for (let k = 1; k <= n; k++) {
       const a = f(i, v, u), b = f(i + dt / 2 * a[0], v + dt / 2 * a[1], u + dt / 2 * a[2]), c = f(i + dt / 2 * b[0], v + dt / 2 * b[1], u + dt / 2 * b[2]), e = f(i + dt * c[0], v + dt * c[1], u + dt * c[2]);
       i += dt / 6 * (a[0] + 2 * b[0] + 2 * c[0] + e[0]); v += dt / 6 * (a[1] + 2 * b[1] + 2 * c[1] + e[1]); u += dt / 6 * (a[2] + 2 * b[2] + 2 * c[2] + e[2]);
-      if (v > pk) pk = v; if (keep && k % sk === 0) tr.push([k * dt, v]);
+      if (v > pk) pk = v; if (keep && k % sk === 0) tr.push([k * dt, v, i, d.e ? (v - u) / E.R : 0]);
     }
     return { pk, tr, T };
   }
@@ -177,87 +152,95 @@
   function judge(d, g) { let ie = 0, vw = 0; VRNG.forEach(V => { const x = waves(d, g.Io, VO / V, g.fs, 200).ie; if (x > ie) { ie = x; vw = V; } }); return { ie, vw, h: d.e >= 2 && ie <= EL[d.e].I, cost: cost(d) }; }
   function best(g) { const all = []; CS.forEach(C => EL.forEach((_, e) => all.push({ m: g.m, C, e }))); all.sort((a, b) => cost(a) - cost(b)); for (const d of all) { if (d.e < 2) continue; const j = judge(d, g); if (j.h) return { d, j }; } }
 
-  // ---------- drawing ----------
-  const NS = 'http://www.w3.org/2000/svg';
-  const mk = svg => { const sc = innerWidth < 640 ? 1.25 : 1; return (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, k === 'font-size' ? at[k] * sc : at[k]); if (txt != null) e.innerHTML = txt; svg.appendChild(e); return e; }; };
-  const sub = (a, b) => `${a}<tspan font-size="9" dy="3">${b}</tspan><tspan dy="-3"> </tspan>`;
+  // ---------- circuit ----------
+  const TE = '#0b7285';                                                  // electrolytic: teal, ceramic: purple
   function circuit(d) {
-    const svg = $('cp'); svg.innerHTML = ''; const e = mk(svg), W = '#374151', E = EL[d.e], on = d.e > 0, B = on ? '#047857' : '#cbd5e1';
-    const L = (x1, y1, x2, y2, c = W, w = 2) => e('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }), T = (x, y, s, o = {}) => e('text', Object.assign({ x, y, 'font-size': 12, fill: '#1f2937', 'text-anchor': 'middle' }, o), s);
-    e('rect', { x: 142, y: 34, width: 234, height: 196, rx: 8, fill: '#f0fdf4', stroke: '#86efac', 'stroke-dasharray': '5 4' }); T(259, 246, 'your board', { fill: '#15803d', 'font-size': 11 });
-    L(36, 50, 62, 50); L(122, 50, 333, 50); L(36, 215, 333, 215); L(36, 50, 36, 112); L(36, 152, 36, 215);
-    e('circle', { cx: 36, cy: 132, r: 20, fill: '#fff', stroke: W, 'stroke-width': 2 }); T(36, 128, '+', { 'font-size': 14 }); T(36, 147, '−', { 'font-size': 14 }); T(38, 238, view === 'hotplug' ? '48 V' : G ? '20–48 V' : $('vin').value + ' V', { 'font-size': 11 });
-    let p = 'M62 50'; for (let i = 0; i < 4; i++) p += ' a7.5 7.5 0 0 1 15 0'; e('path', { d: p, fill: 'none', stroke: '#ea580c', 'stroke-width': 2.4 }); T(92, 26, 'cable', { 'font-weight': 700, fill: '#ea580c' }); T(92, 74, d.m + ' m ≈ ' + d.m * UH + ' µH', { fill: '#9a3412', 'font-size': 10.5 });
-    L(178, 50, 178, 125); L(178, 135, 178, 215); L(163, 125, 193, 125, '#2563eb', 3); L(163, 135, 193, 135, '#2563eb', 3); T(183, 121, 'ceramic', { 'font-weight': 700, fill: '#2563eb', 'text-anchor': 'start', 'font-size': 10.5 }); T(184, 153, d.C + ' µF', { fill: '#1d4ed8', 'font-size': 11, 'text-anchor': 'start' });
-    L(240, 50, 240, 70, B); e('path', { d: 'M240 70 l7 4 l-14 7 l14 7 l-14 7 l14 7 l-14 7 l7 4', fill: 'none', stroke: B, 'stroke-width': 2 }); L(240, 113, 240, 145, B); L(225, 145, 255, 145, B, 3); e('path', { d: 'M225 159 Q240 150 255 159', fill: 'none', stroke: B, 'stroke-width': 3 }); L(240, 155, 240, 215, B);
-    if (on) { T(252, 90, 'ESR', { fill: B, 'font-size': 10, 'text-anchor': 'start' }); T(252, 104, E.R + ' Ω', { fill: B, 'font-size': 10.5, 'text-anchor': 'start' }); T(240, 184, E.C + ' µF', { fill: B, 'font-size': 11 }); } else T(240, 184, 'none', { fill: '#94a3b8', 'font-size': 10 });
-    e('rect', { x: 296, y: 80, width: 74, height: 100, rx: 6, fill: '#fff', stroke: W, 'stroke-width': 2 }); L(333, 50, 333, 80); L(333, 180, 333, 215); T(333, 118, 'Buck', { 'font-weight': 700 }); T(333, 134, view === 'hotplug' ? 'off' : '12 V,', { 'font-size': 11 }); if (view !== 'hotplug') T(333, 149, (G ? G.Io : $('io').value) + ' A', { 'font-size': 11 });
-    // where the graph measures: meters in the colours of the curves
-    const halo = (p, c) => { const h = e('path', { d: p, fill: 'none', stroke: c, 'stroke-width': 10, 'stroke-opacity': 0.28, 'stroke-linecap': 'round' }); svg.insertBefore(h, svg.children[2]); };
-    const meter = (x, y, l, c) => { e('circle', { cx: x, cy: y, r: 10, fill: c, stroke: '#fff', 'stroke-width': 1.5 }); e('text', { x, y: y + 4.5, 'text-anchor': 'middle', fill: '#fff', 'font-weight': 700, style: 'font-size:12.5px' }, l); };
-    const volt = c => { [50, 215].forEach(y => e('circle', { cx: 154, cy: y, r: 4.5, fill: c })); e('path', { d: 'M154 58 V207 M149 65 L154 57 L159 65 M149 200 L154 208 L159 200', fill: 'none', stroke: c, 'stroke-width': 2 }); meter(154, 178, 'V', c); };
-    const O = '#d97706', R = '#dc2626', K = '#6b7280'; let cap;
-    if (view === 'ripple') { volt(O); cap = ['Graph: voltage V across the input capacitors', O]; }
-    if (view === 'hotplug') { volt(O); cap = ['Graph: voltage V on your board', O]; }
-    if (view === 'cable') { halo('M36 50 H138', R); halo('M333 50 V80', K); meter(48, 50, 'A', R); meter(333, 63, 'A', K); cap = ['Graph: current A in the cable and into the buck', R]; }
-    if (view === 'supply') { halo('M36 50 H138', R); volt('#111827'); meter(48, 50, 'A', R); cap = ['Graph: supply current A against input voltage V', R]; }
-    T(190, -4, cap[0], { fill: cap[1], 'font-weight': 700, 'font-size': 11.5 });
+    const svg = $('cp'), [W] = size(svg, 262), E = EL[d.e], on = d.e > 0, hp = view === 'hotplug', xs = 34, xb = 150, xc = 208, xe = 292, xk = W - 52, yt = 56, yb = 224; flow.start(); const A = (k, p, c) => flow.add(k, p, c);
+    let g = rc(xb, 26, W - xb - 2, 224, '#f7f7f7', '#bbb', 'rx="6" stroke-dasharray="5 4"') + T(xb + 10, 20, 'your board', { c: MU, fs: 15 });
+    g += A('cab', `M${xs} 121V${yt}H${xc}`, RD) + A('car', `M${xc} ${yb}H${xs}V159`, RD) + A('b1', `M${xc} ${yt}H${xe}`, LOAD) + A('b1r', `M${xe} ${yb}H${xc}`, LOAD) + A('b2', `M${xe} ${yt}H${xk}V${yb}H${xe}`, LOAD) + A('cer', `M${xc} ${yt}V${yb}`, PU) + (on ? A('ele', `M${xe} ${yt}V${yb}`, TE) : '');
+    g += src(xs, 140) + T(xs + 25, 137, 'Supply', { w: 700 }) + T(xs + 25, 155, hp ? '48 V, live' : G ? '20–48 V' : $('vin').value + ' V', { fs: 15 });
+    g += coil(88, yt, OR, 4, 8) + T(88, yt - 14, `cable ${d.m} m`, { a: 'middle', c: OR, w: 700 }) + T(88, yt + 21, `≈ ${d.m * UH} µH`, { a: 'middle', c: OR, fs: 15 });
+    g += capa(xc, 140, PU, 15) + T(xc + 8, yt + 26, 'ceramic', { c: PU, w: 700 }) + T(xc + 8, yt + 45, d.C + ' µF', { c: PU, fs: 15 });
+    if (on) g += zig(xe, 112, TE, 38) + ln(xe - 15, 168, xe + 15, 168, TE, 3.4) + rc(xe - 3, 170, 6, 6, '#f7f7f7') + pa(`M${xe - 15} 181Q${xe} 171 ${xe + 15} 181`, TE, 3.4) + T(xe + 14, 110, 'ESR', { c: TE, w: 700 }) + T(xe + 14, 128, E.R + ' Ω', { c: TE, fs: 15 }) + T(xe + 14, 200, E.C + ' µF', { c: TE, w: 700 }) + dot(xe, yt) + dot(xe, yb);
+    else g += T(xe, 136, 'no', { a: 'middle', c: MU, fs: 15 }) + T(xe, 154, 'electrolytic', { a: 'middle', c: MU, fs: 15 });
+    g += dot(xc, yt) + dot(xc, yb) + `<rect x="${xk - 42}" y="92" width="84" height="96" rx="5" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(xk, 118, 'Buck', { a: 'middle', w: 700 }) + T(xk, 139, hp ? 'off' : `12 V, ${G ? G.Io : $('io').value} A`, { a: 'middle', fs: 15 }) + T(xk, 172, '', { a: 'middle', w: 700, id: 'q1' });
+    g += pa(`M${xb + 18} ${yb - 12}V${yt + 12}M${xb + 13} ${yt + 20}L${xb + 18} ${yt + 11}L${xb + 23} ${yt + 20}`, BL) + T(xb + 10, 146, 'v', { a: 'end', c: BL, w: 700 }) + T(xs + 12, yb + 20, '', { c: RD, w: 700, id: 'ical' }); svg.innerHTML = g;
   }
-  const X0 = 46, X1 = 408, Y0 = 16, Y1 = 226;
-  function axes(e, xl, yl) { e('rect', { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: '#fff', stroke: '#9ca3af' }); e('text', { x: (X0 + X1) / 2, y: 262, 'font-size': 11, fill: '#374151', 'text-anchor': 'middle' }, xl); e('text', { x: 11, y: (Y0 + Y1) / 2, 'font-size': 11, fill: '#374151', transform: `rotate(-90 11 ${(Y0 + Y1) / 2})`, 'text-anchor': 'middle' }, yl); }
-  const tx = (e, x, y, s, o) => e('text', Object.assign({ x, y, 'font-size': 10.5, fill: '#6b7280' }, o), s);
-  const pathOf = (e, pts, col, w, da) => e('path', { d: pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(''), fill: 'none', stroke: col, 'stroke-width': w || 2, 'stroke-dasharray': da || '', 'stroke-linejoin': 'round' });
-  const step = max => [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200].find(s => max / s <= 6) || 500;
-  function grid(e, lo, hi, y) { const st = step(hi - lo); for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) { e('line', { x1: X0, x2: X1, y1: y(v), y2: y(v), stroke: '#e5e7eb' }); tx(e, X0 - 4, y(v) + 4, +v.toFixed(2), { 'text-anchor': 'end' }); } }
+
+  // ---------- plots ----------
+  let S = null;                                                          // what the marker needs: kind, x scale, curves
+  const path = (e, c, w = 3, da = '') => pa(poly(e), c, w, da);
   function plot(d, op) {
-    const svg = $('sp'); svg.innerHTML = ''; const e = mk(svg);
+    const svg = $('sp'), [W, H] = size(svg, 420), x0 = 50, x1 = W - 8, y0 = 28, yb = H - 26; let g = ''; S = { k: view, x0, x1, W };
     if (view === 'ripple' || view === 'cable') {
-      const w = waves(d, op.Io, op.D, op.fs), x = t => X0 + t / 2 * (X1 - X0), n = w.v.length;
+      const w = waves(d, op.Io, op.D, op.fs), n = w.v.length, x = t => x0 + t / 2 * (x1 - x0), D = op.D, I = op.Io, av = I * D, wrap = (A, f) => Array.from(A, (v, k) => [x(2 * k / n), f(v, k)]).concat([[x(2), f(A[0], 0)]]), buck = k => (2 * k / n) % 1 < D ? I : 0; Object.assign(S, { w, n, x, av, I, D, y0, yb });
+      [0, 1].forEach(k => g += rc(x(k), y0, x(k + D) - x(k), yb - y0, '#fdf1f2'));
+      const lab = y => [0, 1].map(k => T((x(k) + x(k + D)) / 2, y, 'Q1 on', { a: 'middle', c: RD, fs: 15 })).join('');
       if (view === 'ripple') {
-        axes(e, 'time (two switching periods)', 'change of input voltage (V)'); const h = Math.max(1, w.vpp * 0.62), y = v => (Y0 + Y1) / 2 - v / h * (Y1 - Y0) / 2; grid(e, -h, h, y);
-        pathOf(e, Array.from(w.v, (v, k) => [x(2 * k / n), y(v)]).concat([[x(2), y(w.v[0])]]), '#d97706', 2.4); tx(e, x(op.D / 2), 241, 'Q1 on', { 'text-anchor': 'middle' }); tx(e, x(1 + op.D / 2), 241, 'Q1 on', { 'text-anchor': 'middle' }); e('rect', { x: x(0), y: Y1 - 4, width: x(op.D) - x(0), height: 4, fill: '#6b7280' }); e('rect', { x: x(1), y: Y1 - 4, width: x(op.D) - x(0), height: 4, fill: '#6b7280' });
+        const ym = y0 + (yb - y0) * .5, h = Math.max(1, w.vpp * 0.62), V = panel(x0, x1, y0, ym - 6, -h, h, { n: 4, title: sb('v', 'in', ' ripple of the input voltage (V)'), c: BL });
+        const ic = Array.from(w.i, (v, k) => av + v - buck(k) - w.e[k]), hi = Math.max(...ic, ...w.e, ...ic.map(v => -v), ...w.e.map(v => -v)) * 1.12, C = panel(x0, x1, ym + 30, yb, -hi, hi, { n: 4, title: 'Current into the capacitors (A)', c: INK, right: `<tspan font-weight="700" fill="${PU}">ceramic</tspan>` + (d.e ? `<tspan dx="12" font-weight="700" fill="${TE}">electrolytic</tspan>` : '') });
+        g += V.s + C.s + lab(ym - 13) + path(wrap(w.v, v => V.y(v)), BL) + path(wrap(ic, v => C.y(v)), PU) + (d.e ? path(wrap(w.e, v => C.y(v)), TE) : ''); S.m = k => [[V.y(w.v[k]), BL], [C.y(ic[k]), PU]].concat(d.e ? [[C.y(w.e[k]), TE]] : []);
       } else {
-        axes(e, 'time (two switching periods)', 'current (A)'); const av = op.Io * op.D; let hi = Math.max(op.Io, av + w.ipk) * 1.12, lo = Math.min(0, av - w.ipk * 1.1); const y = v => Y1 - (v - lo) / (hi - lo) * (Y1 - Y0); grid(e, lo, hi, y); const D = op.D, I = op.Io;
-        pathOf(e, [[0, I], [D, I], [D, 0], [1, 0], [1, I], [1 + D, I], [1 + D, 0], [2, 0]].map(p => [x(p[0]), y(p[1])]), '#9ca3af', 1.8); pathOf(e, Array.from(w.i, (v, k) => [x(2 * k / n), y(av + v)]).concat([[x(2), y(av + w.i[0])]]), '#dc2626', 2.4);
-        tx(e, X0 + 6, 241, 'buck draws', { 'font-weight': 700 }); tx(e, X1 - 4, 241, 'cable carries', { fill: '#dc2626', 'font-weight': 700, 'text-anchor': 'end' });
+        const hi = Math.max(I, av + w.ipk) * 1.12, lo = Math.min(0, av - w.ipk * 1.1), P = panel(x0, x1, y0, yb, lo, hi, { n: 6, title: 'Current (A)', right: `<tspan fill="${MU}">the buck draws pulses</tspan><tspan dx="12" font-weight="700" fill="${RD}">the cable carries</tspan>` });
+        g += P.s + lab(y0 + 18) + path([[0, I], [D, I], [D, 0], [1, 0], [1, I], [1 + D, I], [1 + D, 0], [2, 0]].map(p => [x(p[0]), P.y(p[1])]), '#8a8a8a', 2) + path(wrap(w.i, v => P.y(av + v)), RD); S.m = k => [[P.y(av + w.i[k]), RD]];
       }
+      g += T(x0, H - 6, '0', { fs: 15, c: MU }) + T(x(1), H - 6, sb('T', 's', ` = ${+(1e6 / op.fs).toFixed(1)} µs`), { a: 'middle', fs: 15, c: MU }) + T(x1, H - 6, sb('2T', 's'), { a: 'end', fs: 15, c: MU });
     } else if (view === 'hotplug') {
-      axes(e, 'time after plugging in (µs)', 'voltage on your board (V)'); const b = d.e ? hot({ ...d, e: 0 }, VHOT, true) : null, a = hot(d, VHOT, true, b && b.T), T = a.T, hi = 110, x = t => X0 + t / T * (X1 - X0), y = v => Y1 - Math.max(0, v) / hi * (Y1 - Y0); grid(e, 0, 100, y);
-      const st = step(T * 1e6); for (let t = 0; t < T * 1e6; t += st) tx(e, x(t * 1e-6), 241, +t.toFixed(1), { 'text-anchor': 'middle' });
-      e('line', { x1: X0, x2: X1, y1: y(VLIM), y2: y(VLIM), stroke: '#dc2626', 'stroke-dasharray': '6 4' }); tx(e, X1 - 4, y(VLIM) - 4, '63 V capacitors', { fill: '#dc2626', 'text-anchor': 'end' });
-      if (b) pathOf(e, b.tr.map(p => [x(p[0]), y(p[1])]), '#cbd5e1', 1.6); pathOf(e, a.tr.map(p => [x(p[0]), y(p[1])]), '#d97706', 2.4); if (b) tx(e, X1 - 4, y(4), 'grey: ceramic only', { 'text-anchor': 'end' });
+      const b = d.e ? hot({ ...d, e: 0 }, VHOT, true) : null, a = hot(d, VHOT, true, b && b.T), Tm = a.T, x = t => x0 + t / Tm * (x1 - x0), P = panel(x0, x1, y0, yb, 0, 110, { step: 20, title: 'Voltage on your board (V)', c: BL, right: b ? 'grey: ceramic only' : '' });
+      g += rc(x0, y0, x1 - x0, P.y(VLIM) - y0, '#fdf1f2') + P.s; const st = stepOf(Tm * 1e6, 5); for (let t = 0; t <= Tm * 1e6; t += st) g += T(Math.min(x(t * 1e-6), x1 - 22), H - 6, +t.toFixed(1) + (t + st > Tm * 1e6 ? ' µs' : ''), { a: t ? 'middle' : 'start', fs: 15, c: MU });
+      g += ln(x0, P.y(VLIM), x1, P.y(VLIM), RD, 1.8, '7 5') + T(x1 - 4, P.y(VLIM) - 7, '63 V capacitors: limit', { a: 'end', c: RD, w: 700 }) + ln(x0, P.y(VHOT), x1, P.y(VHOT), '#777', 1.4, '7 5');
+      if (b) g += path(b.tr.map(p => [x(p[0]), P.y(p[1])]), '#b5b5b5', 1.8); g += path(a.tr.map(p => [x(p[0]), P.y(p[1])]), BL); Object.assign(S, { tr: a.tr, x, m: k => [[P.y(a.tr[k][1]), BL]], y0, yb, Tm });
     } else {
-      axes(e, 'input voltage (V)', 'input current (A)'); const ym = op.Io > 6 ? 9 : 7, x = v => X0 + v / 65 * (X1 - X0), y = i => Y1 - i / ym * (Y1 - Y0); grid(e, 0, ym, y); for (let v = 10; v <= 60; v += 10) tx(e, x(v), 241, v, { 'text-anchor': 'middle' });
-      e('rect', { x: x(0), y: y(6), width: x(30) - x(0), height: Y1 - y(6), fill: '#2563eb', 'fill-opacity': 0.12, stroke: '#2563eb' }); e('rect', { x: x(0), y: y(3), width: x(60) - x(0), height: Y1 - y(3), fill: '#047857', 'fill-opacity': 0.12, stroke: '#047857' }); tx(e, x(30) + 5, y(6) + 11, 'parallel: 30 V, 6 A', { fill: '#1d4ed8', 'font-weight': 700 }); tx(e, x(60) - 4, y(3) - 5, 'series: 60 V, 3 A', { fill: '#047857', 'font-weight': 700, 'text-anchor': 'end' });
-      const p = []; for (let v = 0; v <= 60; v += 0.5) p.push([x(v), y(iin(v, op.Io))]); pathOf(e, p, '#dc2626', 2.6); [20, 24, 36, 48].forEach(v => e('circle', { cx: x(v), cy: y(iin(v, op.Io)), r: 4, fill: '#dc2626' })); if (!G) e('circle', { cx: x(op.V), cy: y(iin(op.V, op.Io)), r: 7, fill: 'none', stroke: '#111827', 'stroke-width': 2 });
+      const ym = op.Io > 6 ? 9 : 7, x = v => x0 + v / 65 * (x1 - x0), P = panel(x0, x1, y0, yb, 0, ym, { step: 1, title: 'Input current of the buck (A)', c: RD, right: 'power stays the same' }), y = P.y;
+      g += rc(x(0), y(6), x(30) - x(0), yb - y(6), '#dde5f1', BL, 'stroke-width="1.5"') + rc(x(0), y(3), x(60) - x(0), yb - y(3), 'rgba(46,125,50,.14)', GN, 'stroke-width="1.5"') + P.s.replace(/<line[^>]*stroke="#e2e2e2"[^>]*>/g, m => m.replace('#e2e2e2', 'rgba(0,0,0,.1)')); for (let v = 0; v <= 60; v += 10) g += T(x(v), H - 6, v + (v === 60 ? ' V' : ''), { a: v ? 'middle' : 'start', fs: 15, c: MU });
+      const p = []; for (let v = 0; v <= 60; v += 0.5) p.push([x(v), y(iin(v, op.Io))]); g += path(p, RD);
+      g += T(x(30) + 8, y(6) + 16, 'supply in parallel: 30 V, 6 A', { c: BL, w: 700 }) + T(x(60) - 6, yb - 12, 'in series: 60 V, 3 A', { c: GN, w: 700, a: 'end' }) + [20, 24, 36, 48].map(v => ci(x(v), y(iin(v, op.Io)), 4.5, RD)).join('');
+      if (!G) { const I = iin(op.V, op.Io); g += ln(x(op.V), yb, x(op.V), y(I), INK, 1.4, '4 4') + ci(x(op.V), y(I), 8, '#fff', INK, 3) + T(x(op.V) + 12, y(I) - 11, `${op.V} V: ${I.toFixed(1)} A`, { w: 700 }); S.I = I; }
     }
+    svg.innerHTML = g + '<g id="mk"></g>';
   }
+  function cover() { const svg = $('sp'), [W, H] = size(svg, 420); S = null; svg.innerHTML = `<rect x="50" y="28" width="${W - 58}" height="${H - 54}" rx="6" fill="#f7f7f7" stroke="#9a9a9a" stroke-dasharray="6 5"/>` + T(W / 2 + 20, H / 2 - 8, 'Covered until you check', { a: 'middle', fs: 20 }) + T(W / 2 + 20, H / 2 + 18, 'your design', { a: 'middle', fs: 20 }); }
+
+  // ---------- marker and moving currents ----------
+  let u = .1;
+  function tick(dt) {
+    if (play) u = (u + dt / 9) % 1; const Io = G ? G.Io : +$('io').value; let I, q = '', ic = null, m = $('mk');
+    if (S && S.w) { const k = Math.min(S.n - 1, Math.floor(u * S.n)), on = (u * 2) % 1 < S.D, b = on ? S.I : 0, c = S.av + S.w.i[k], e = S.w.e[k]; I = { cab: c, cer: c - b - e, ele: e, b1: b + e, b2: b }; q = on ? 'Q1 on' : 'Q1 off'; ic = c; const X = S.x(u * 2); m.innerHTML = ln(X, S.y0, X, S.yb, INK, 1.2) + S.m(k).map(p => ci(X, p[0], 5.5, p[1], '#fff', 1.5)).join(''); }
+    else if (S && S.tr) { const n = S.tr.length, k = Math.min(n - 1, Math.floor(u * n)), [t, , i, e] = S.tr[k]; I = { cab: i, cer: i - e, ele: e, b1: e, b2: 0 }; ic = i; const X = S.x(t); m.innerHTML = ln(X, S.y0, X, S.yb, INK, 1.2) + S.m(k).map(p => ci(X, p[0], 5.5, p[1], '#fff', 1.5)).join(''); }
+    else { const i = S ? S.I || 0 : Io * .5; I = { cab: i, cer: 0, ele: 0, b1: i, b2: i }; ic = S ? i : null; }
+    flow.move({ ...I, car: I.cab, b1r: I.b1 }, S && S.tr ? 60 : Io, dt); $('q1').textContent = q; $('q1').setAttribute('fill', q === 'Q1 on' ? RD : MU); $('ical').textContent = ic == null ? '' : `cable: ${ic.toFixed(1).replace('-', '−')} A`;
+  }
+
   const mA = a => a >= 1 ? a.toFixed(2) + ' A' : (a * 1e3).toFixed(0) + ' mA', g3 = v => +v.toPrecision(3), c = (ok, s) => `<span class="${ok ? 'good' : 'warn'}">${s}</span>`;
+  const L = s => EMB ? '' : ' ' + s;
   function render() {
     const d = design(), E = EL[d.e]; $('mv').textContent = d.m + ' m'; $('cv').textContent = d.C + ' µF'; $('vinv').textContent = $('vin').value + ' V'; $('iov').textContent = $('io').value + ' A'; $('fsv').textContent = $('fs').value + ' kHz';
     document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === view)); document.querySelectorAll('[data-e]').forEach(b => b.classList.toggle('on', +b.dataset.e === el)); $('mbox').classList.toggle('hide', !!G); document.querySelector('[data-v="supply"]').classList.toggle('hide', !!G); circuit(d);
     if (G) {
-      $('explain').innerHTML = `Calculate first. The plot stays covered until you press <b>Check my design</b>.`; $('explain').classList.remove('bad');
+      say(`Calculate first. The plot stays covered until you press <b>Check my design</b>.`); key3([['Cost', cost(d) + ' points', 'lowest wins'], ['Electrolytic ESR', d.e ? E.R + ' Ω' : '–', E.n, TE], ['Ripple rating', d.e ? E.I + ' A' : '–', 'rms', TE]]);
       $('out').innerHTML = `<div><span class="k">Cost =</span> <b>${cost(d)} points</b></div>` + (d.e ? `<div><span class="k">${E.n}: ESR</span> ${E.R} Ω, <span class="k">ripple current rating</span> ${E.I} A</div>` : '');
-      if (last && last.C === d.C && last.e === d.e) plot(d, { Io: G.Io, D: 0.5, fs: G.fs, V: 24 }); else { const svg = $('sp'); svg.innerHTML = ''; const e = mk(svg); e('rect', { x: X0, y: Y0, width: X1 - X0, height: Y1 - Y0, fill: '#f8fafc', stroke: '#9ca3af', 'stroke-dasharray': '5 4', rx: 6 }); tx(e, 227, 116, 'Covered until you check', { 'text-anchor': 'middle', 'font-size': 14, fill: '#374151' }); tx(e, 227, 138, 'your design', { 'text-anchor': 'middle', 'font-size': 14, fill: '#374151' }); }
+      if (last && last.C === d.C && last.e === d.e) plot(d, { Io: G.Io, D: 0.5, fs: G.fs, V: 24 }); else cover();
       return;
     }
     const V = +$('vin').value, Io = +$('io').value, fs = +$('fs').value * 1e3, D = VO / V, op = { V, Io, D, fs }; plot(d, op);
     const w = waves(d, Io, D, fs), h = hot(d, VHOT), f0 = 1 / (2 * Math.PI * Math.sqrt(d.m * UH * d.C * 1e-12)), Z0 = Math.sqrt(d.m * UH / d.C), irms = Io * Math.sqrt(D * (1 - D)), I = iin(V, Io), md = mode(V, Io);
     $('out').innerHTML = `<div><span class="k">Input voltage ripple:</span> ${'<b>' + w.vpp.toFixed(2) + ' V</b>'} p-p</div><div><span class="k">Cable ripple:</span> ${mA(w.ipk)} peak</div><div><span class="k">All capacitors:</span> ${irms.toFixed(1)} A rms</div>
       <div><span class="k">Electrolytic:</span> ${d.e ? c(w.ie <= E.I, w.ie.toFixed(2) + ' A') + ` rms (rated ${E.I} A)` : '–'}</div><div><span class="k">Live plug-in at 48 V:</span> ${c(h.pk <= VLIM, h.pk.toFixed(0) + ' V')}</div><div><span class="k">Supply:</span> ${I.toFixed(2)} A, ${md === 'none' ? c(false, 'not possible') : md + ' mode'}</div>`;
-    let t = '', bad = false;
-    if (view === 'ripple') { bad = d.e && w.ie > E.I || Math.abs(f0 / fs - 1) < 0.35; t = `Q1 on: the capacitors feed the buck and the voltage falls. Q1 off: the cable refills them. ` + (Math.abs(f0 / fs - 1) < 0.35 ? `<b>Careful: cable and ceramic resonate at ${(f0 / 1e3).toFixed(0)} kHz, close to f<sub>sw</sub>.</b>` : d.e && w.ie > E.I ? `The electrolytic takes ${w.ie.toFixed(1)} A but is rated for ${E.I} A: it overheats. More ceramic would take over.` : d.e ? `The ceramic takes most of the ripple current, so the electrolytic stays cool.` : `The ceramic carries all ${irms.toFixed(1)} A of ripple current.`); }
-    if (view === 'cable') { bad = Math.abs(f0 / fs - 1) < 0.35 || f0 > fs; t = `The cable and the ceramic form an LC filter with f<sub>0</sub> = ${(f0 / 1e3).toFixed(0)} kHz. ` + (Math.abs(f0 / fs - 1) < 0.35 ? `<b>That is close to f<sub>sw</sub>: the ripple is amplified.</b>` : f0 > fs ? `f<sub>0</sub> is above f<sub>sw</sub>, so the pulses reach the cable almost unfiltered.` : `The cable still carries ${mA(w.ipk)} of ripple. A long cable with ripple is an antenna.`); }
-    if (view === 'hotplug') { bad = h.pk > VLIM; t = d.e ? (E.R < 0.6 * Z0 ? `The ESR (${E.R} Ω) is far below √(L/C) = ${Z0.toFixed(2)} Ω, so it damps little.` : `The ESR (${E.R} Ω) is close to or above √(L/C) = ${Z0.toFixed(2)} Ω and damps the ring.`) + ` Peak ${h.pk.toFixed(0)} V instead of ${hot({ ...d, e: 0 }, VHOT).pk.toFixed(0)} V.` : `The cable charges the empty ceramic and overshoots to almost <b>twice</b> the supply.`; t += ` This happens only when a cable that is already live is plugged in. With the Output button of the bench supply the voltage rises slowly and nothing overshoots.`; }
-    if (view === 'supply') { bad = md === 'none' || I > 3 && V > 30; t = `The buck keeps its output power constant, so it draws <b>more</b> current at low voltage: ${I.toFixed(2)} A at ${V} V (90 % efficiency assumed). ` + (I > 3 ? `Series mode (3 A) is not enough here.` : `Both supply modes can give this current here.`) + ` During start-up the curve passes ${iin(12, Io).toFixed(1)} A at 12 V: turned up slowly with full load, the supply gets stuck in current limit.`; }
-    $('explain').innerHTML = t; $('explain').classList.toggle('bad', bad);
+    const near = Math.abs(f0 / fs - 1) < 0.35;
+    key3([['Input voltage ripple', w.vpp.toFixed(2) + ' V', 'peak to peak', BL], ['Electrolytic current', d.e ? w.ie.toFixed(2) + ' A' : '–', d.e ? `rms, rated ${E.I} A` : 'none fitted', d.e ? w.ie <= E.I ? GN : RD : INK],
+      view === 'hotplug' ? ['Peak at live plug-in', h.pk.toFixed(0) + ' V', 'limit 63 V', h.pk <= VLIM ? GN : RD] : view === 'supply' ? ['Supply current', I.toFixed(2) + ' A', md === 'none' ? 'not possible' : md + ' mode', md === 'none' ? RD : INK] : ['Cable ripple', mA(w.ipk), `peak, f<sub>0</sub> = ${(f0 / 1e3).toFixed(0)} kHz`, near ? RD : INK]]);
+    let t = '';
+    if (view === 'ripple') t = `Q1 on: the capacitors feed the buck and the voltage falls. Q1 off: the cable refills them. ` + (near ? `<b>Careful: cable and ceramic resonate at ${(f0 / 1e3).toFixed(0)} kHz, close to f<sub>sw</sub>.</b>` : d.e && w.ie > E.I ? `The electrolytic takes ${w.ie.toFixed(1)} A but is rated for ${E.I} A: it <b>overheats</b>. More ceramic would take over.` : d.e ? `The ceramic takes most of the ripple current, so the electrolytic stays cool.` : `The ceramic carries all ${irms.toFixed(1)} A of ripple current.`);
+    if (view === 'cable') t = `The cable and the ceramic form an LC filter with f<sub>0</sub> = ${(f0 / 1e3).toFixed(0)} kHz. ` + (near ? `<b>That is close to f<sub>sw</sub>: the ripple is amplified.</b>` : f0 > fs ? `f<sub>0</sub> is above f<sub>sw</sub>, so the pulses reach the cable almost unfiltered.` : `The cable still carries ${mA(w.ipk)} of ripple. A long cable with ripple is an antenna.`);
+    if (view === 'hotplug') t = (d.e ? (E.R < 0.6 * Z0 ? `The ESR (${E.R} Ω) is far below √(L/C) = ${Z0.toFixed(2)} Ω, so it damps little.` : `The ESR (${E.R} Ω) is close to or above √(L/C) = ${Z0.toFixed(2)} Ω and damps the ring.`) + ` Peak ${h.pk.toFixed(0)} V instead of ${hot({ ...d, e: 0 }, VHOT).pk.toFixed(0)} V.` : `The cable charges the empty ceramic and overshoots to almost <b>twice</b> the supply.`) + ` This happens only when a live cable is plugged in.` + L(`With the Output button of the bench supply the voltage rises slowly and nothing overshoots.`);
+    if (view === 'supply') t = `The buck keeps its output power constant, so it draws <b>more</b> current at low voltage: ${I.toFixed(2)} A at ${V} V. ` + (md === 'none' ? `Neither supply mode can do this.` : V > 30 ? `Only series mode reaches this voltage.` : I > 3 ? `Series mode (3 A) is not enough here.` : `Both supply modes can give this current here.`) + L(`(90 % efficiency assumed.) During start-up the curve passes ${iin(12, Io).toFixed(1)} A at 12 V: turned up slowly with full load, the supply gets stuck in current limit.`);
+    say(t);
   }
 
   // ---------- challenge ----------
   function enter(n) {
     n = Math.max(1, Math.min(CARDS.length, Math.round(n) || 1)); G = card(n); tries = 0; last = null; if (view === 'supply') view = 'ripple'; $('bnum').value = n; $('bres').innerHTML = '';
-    $('board').classList.remove('hide'); $('circ').classList.add('hide'); $('chal').classList.add('hide'); $('free').classList.remove('hide'); $('btitle').textContent = `Group ${n}: your board`;
+    $('board').classList.remove('hide'); circ(false); $('chal').classList.add('hide'); $('free').classList.remove('hide'); $('btitle').textContent = `Group ${n}: your board`;
     $('bspec').innerHTML = `Must work from 20 to 48 V. 12 V out, <b>I<sub>o</sub> = ${G.Io} A</b>${G.Io > 5 ? ' (overload bonus)' : ''}, <b>f<sub>sw</sub> = ${G.fs / 1e3} kHz</b>, <b>${G.m} m</b> of cable (${G.m} µH), output inductor <b>${G.Lo} µH</b>.<br><b>Capacitors</b>: at least 100 µF of electrolytic or polymer, within its ripple current rating at every input voltage<br><b>Cable</b>: the ceramic value that would resonate with it exactly at f<sub>sw</sub><br><b>Output</b>: largest ESR that keeps the output ripple within 120 mV<br><b>Cost</b>: 1 per µF of ceramic; 100 µF: 6, 220 µF: 10, polymer: 30. Lowest wins. <b>3 checks</b>.`;
     render();
   }
@@ -270,16 +253,18 @@
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { view = b.dataset.v; render(); }); document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { el = +b.dataset.e; render(); });
   ['m', 'c', 'vin', 'io', 'fs'].forEach(k => $(k).addEventListener('input', render));
   $('chal').onclick = () => enter(+$('bnum').value || 1); $('bgo').onclick = () => enter(+$('bnum').value); $('bcheck').onclick = check;
-  $('free').onclick = () => { G = null; $('board').classList.add('hide'); $('circ').classList.remove('hide'); $('chal').classList.remove('hide'); $('free').classList.add('hide'); render(); };
+  $('free').onclick = () => { G = null; $('board').classList.add('hide'); circ(true); $('chal').classList.remove('hide'); $('free').classList.add('hide'); render(); };
+  const circ = v => document.querySelectorAll('.circ').forEach(e => e.classList.toggle('hide', !v));
+  const seek = e => { if (!S || !(S.w || S.tr)) return; const b = $('sp').getBoundingClientRect(), X = (e.clientX - b.left) / b.width * S.W; if (X >= S.x0 && X <= S.x1) { setPlay(false); u = Math.min(.999, (X - S.x0) / (S.x1 - S.x0)); } };
+  $('sp').addEventListener('pointerdown', seek); $('sp').addEventListener('pointermove', e => { if (e.buttons) seek(e); });
   const QZ = [
     ['Cable view, 1 m, no electrolytic. Go from 10 µF down to 2.2 µF of ceramic. What happens near 2.2 µF?', 'Cable and ceramic resonate at 1/(2π√(1 µH × 2.2 µF)) = 107 kHz, almost exactly f<sub>sw</sub>. The ripple is amplified. A "10 µF" X7R part can lose more than half of its value at 48 V, so this is a real risk.'],
     ['Voltage view, 100 µF electrolytic. Reduce the ceramic from 22 µF to 4.7 µF. What happens to the electrolytic?', 'Its ripple current rises from 0.6 A to 2 A, far above its 0.8 A rating. It overheats and ages. The ceramic is there to keep this current away from it.'],
     ['Voltage view: change V<sub>in</sub> from 20 to 48 V. Where are the input capacitors loaded most?', 'At 24 V, where D = 0.5. The rms current is I<sub>o</sub>√(D(1 − D)), at most half of I<sub>o</sub>.'],
     ['Supply view: you turn the voltage up slowly from 0 with the full 5 A load connected, in series mode. What happens?', 'Below 20 V the buck needs up to 5.6 A (at 12 V), but the supply gives 3 A. It gets stuck in current limit. Set the voltage first and then press Output, or keep the buck off with undervoltage lockout.'],
     ['Supply view: which supply mode do you need at 20 V, and why not the other one?', 'At 20 V the buck draws 60 W / 0.9 / 20 V = 3.3 A. Series mode gives only 3 A, so use parallel mode (up to 30 V, 6 A).']];
-  let qi = 0; const showQ = () => { $('qn').textContent = `(${qi + 1}/${QZ.length})`; $('qq').innerHTML = QZ[qi][0]; $('qa').innerHTML = '<span class="ans">Answer: </span>' + QZ[qi][1]; $('qa').style.display = 'none'; };
-  $('qshow').onclick = () => $('qa').style.display = 'block'; $('qnext').onclick = () => { qi = (qi + 1) % QZ.length; showQ(); }; showQ();
-  $('bnum').value = 1; if (q.has('group')) enter(num('group', 1)); else render(); window.__cap = { card, best, judge, waves, hot, CARDS, EL };
+  quiz(QZ);
+  $('bnum').value = 1; if (q.has('group')) enter(num('group', 1)); else render(); refit(render); loop(tick); window.__cap = { card, best, judge, waves, hot, CARDS, EL };
 })();
 </script>
 </body>

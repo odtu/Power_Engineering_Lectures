@@ -29,7 +29,7 @@
       <p class="t1">Magnetic circuits are analogous to electric circuits:</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/magnetic_electric_circuit.svg" alt="Review" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/magnetic_electric_circuit.svg" alt="Review" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -47,7 +47,7 @@
       <p class="t2">Remember the right hand rule!</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A02_ampere.svg" alt="Straight wire with circular magnetic field lines around it" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A02_ampere.svg" alt="Straight wire with circular magnetic field lines around it" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -77,12 +77,15 @@
 
 <section class="slide" data-title="Assumptions we make in this courses">
   <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Assumptions we make in this courses</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:0.95">
     <div class="txt">
       <ul><li class="t2" data-step="1">All flux contained in magnetic circuit (no leakage)</li>
         <li class="t2" data-step="2">Uniform flux distribution in the core</li>
         <li class="t2" data-step="3">Flux travels straight in airgaps (no fringing)</li>
         <li class="t2" data-step="4">In some cases infinite permeability is assumed</li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B02_assumptions.svg" alt="Assumed flux in a gapped core and the solved field with leakage, fringing and crowded inner corners" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -92,6 +95,30 @@
     <li><strong>No fringing.</strong> At a gap the flux bulges outwards, which makes the effective gap area larger and the reluctance smaller. The error is small if the gap is short compared with the width of the core.</li>
     <li><strong>Infinite permeability.</strong> Then <span class="tex">H = 0</span> in the iron and all the MMF appears across the air gaps. This is a good first estimate when there is a gap and the iron does not saturate.</li>
     </ul>
+    <p><strong>The figure.</strong> Both cores carry the same coil. On the left the flux runs as we assume. On the right the field is solved numerically for iron with <span class="tex">\mu_r = 4000</span> and a gap of 10 mm. You see all of the first three errors at once: a line that crosses the window (leakage), lines that bulge out at the gap (fringing), and lines that crowd at the inner corners.</p>
+    <p>In this core only 58 % of the flux in the coil limb arrives at the pole faces. With a gap of 3 mm it is 80 %. The flux density in the gap still agrees with the simple calculation within 2 %. It is the coil limb that carries more flux than calculated, and the inductance is therefore higher. The solution is two-dimensional, for a core that is very deep; it is meant to show the size of the effect.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Fringing: How Large Is the Error?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Fringing: How Large Is the Error?</h2></div></div>
+  <div class="body l-split even" style="--fs:1.12">
+    <div class="txt">
+      <p class="t2">The flux bulges out by about half a gap on each side:</p>
+      <p class="t2" data-step="1"><span class="tex">A_g \approx (w+g)(d+g)</span></p>
+      <div class="callout" data-step="2"><span class="tex">\mathcal{R}_g = \dfrac{g}{\mu_0\,(w+g)(d+g)}</span></div>
+      <p class="t3" data-step="3">50 mm × 50 mm, <span class="tex">g</span> = 3 mm: <span class="tex">A_g</span> = 2809 mm² instead of 2500 mm²</p>
+      <p class="t2" data-step="3"><span class="tex">\mathcal{R}_g</span> is <b>11 % smaller</b>, <span class="tex">\Phi</span> <b>12 % larger</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B02_fringing.svg" alt="Two pole pieces with bulging flux lines; the effective width is w + g" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The iron is an equipotential, so the flux lines leave it at right angles. At the edge of the gap they have more room and bow outwards. Some even start on the side faces of the poles.</p>
+    <p><strong>Clicks 1 and 2.</strong> We replace the bulging field by a uniform one over a larger area. The usual rule adds one gap length to each side of the cross-section, <span class="tex">w</span> and <span class="tex">d</span> (<span class="tex">d</span> is the depth of the core, into the page). The lines in the figure are solved for <span class="tex">g/w = 0.16</span>. Between the dashed lines the solved flux is that of a uniform field of width <span class="tex">1.15\,w</span>, and the rule gives <span class="tex">1.16\,w</span>.</p>
+    <p><strong>Click 3.</strong> The core of the last lecture with a gap of 3 mm: <span class="tex">53 \cdot 53 = 2809</span> mm². <span class="tex">\mathcal{R}_g</span> falls from 955 000 to 850 000 A/Wb. With 50 A the flux rises from 50.3 to 56.2 µWb.</p>
+    <p>Use the rule for short gaps only. When <span class="tex">g</span> is more than about a tenth of <span class="tex">w</span>, the flux that starts further up on the sides is no longer small, and one calculates the field.</p>
   </aside>
 </section>
 
@@ -140,23 +167,27 @@
   </div>
   <aside class="notes">
     <p>The page starts with the exercise: 5 turns, 10 A, no gap, <span class="tex">B = 0.50</span> T. Move the current to 20 A. The flux, <span class="tex">B</span> and the point on the B-H line all double.</p>
-    <p>Then choose the saturating iron and repeat with 200 turns. From 1 A to 2 A, <span class="tex">B</span> rises only from 1.12 T to 1.35 T. The bar in the middle shows how the MMF is shared between the core and the gap. Open the gap by 1 mm and watch the bar move to the gap side at once.</p>
+    <p>Then choose the saturating iron and repeat with 200 turns. From 1 A to 2 A, <span class="tex">B</span> rises only from 1.12 T to 1.35 T. The bar shows how the MMF is shared between the core and the gap. Open the gap by 1 mm and watch the bar move to the gap side at once.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Linearity vs. Non-linearity">
   <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Linearity vs. Non-linearity</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <p class="t1" data-step="1"><span class="tex d">\vec{B} = \mu \vec{H}</span></p>
       <h3 data-step="2">Linear B-H Characteristics</h3>
       <ul><li class="t1" data-step="2"> Air </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B02_linear.svg" alt="H doubled: in air B doubles, in iron it grows by 20 percent" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p><span class="tex">B = \mu H</span> is always a definition of <span class="tex">\mu</span>. The question is whether <span class="tex">\mu</span> is a constant.</p>
     <p>In a linear material it is. The best example is air, and copper, aluminium and plastics behave almost the same. Twice the <span class="tex">H</span> gives twice the <span class="tex">B</span>, and superposition holds: you may calculate the flux of each coil alone and add the results.</p>
     <p>In iron <span class="tex">\mu</span> depends on <span class="tex">H</span> and on the past of the material. Superposition fails there. You must add the MMFs first and then look up the flux.</p>
+    <p><strong>The figure</strong> makes the same step twice, from <span class="tex">H = 400</span> to 800 A/m. In air <span class="tex">B</span> goes from 0.50 to 1.01 mT, exactly twice. In the iron it goes from 1.12 to 1.35 T, only 1.2 times. Look at the units: millitesla on the left, tesla on the right. The iron curve is the saturating material of the live page.</p>
   </aside>
 </section>
 
@@ -164,7 +195,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>B-H Curve of Air/Vacuum (Linear)</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A02_bh_air.svg" alt="B-H line of air, slope 4 pi 1e-7 H/m" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A02_bh_air.svg" alt="B-H line of air, slope 4 pi 1e-7 H/m" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t1" data-step="2"> Slope gives permeability (<span class="tex">\mu = \frac{B}{H}</span>) </li>
@@ -186,7 +217,7 @@
         <li class="t2"> B limit ⇒ Saturation </li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A02_bh_permeability.svg" alt="B-H curve with apparent and incremental permeability" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A02_bh_permeability.svg" alt="B-H curve with apparent and incremental permeability" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -209,52 +240,67 @@
   </div>
   <aside class="notes">
     <p>The core has no gap, 200 turns and saturating iron. At 4 A the field is <span class="tex">H = 200 \cdot 4/0.5 = 1600</span> A/m and <span class="tex">B = 1.47</span> T. The apparent relative permeability has dropped from 4000 to about 730.</p>
-    <p>Raise the current to 8 A. The field doubles to 3200 A/m, and <span class="tex">B</span> moves only to 1.54 T. Compare the two inductances on the page: <span class="tex">\lambda/i</span> falls slowly, <span class="tex">d\lambda/di</span> falls almost to nothing.</p>
+    <p>Raise the current to 8 A. The field doubles to 3200 A/m, and <span class="tex">B</span> moves only to 1.54 T. The two inductances behave differently: <span class="tex">\lambda/i</span> falls slowly, <span class="tex">d\lambda/di</span> falls almost to nothing.</p>
     <p>Now add an air gap. The operating point moves back down to the linear part, because the gap takes most of the MMF. This is how gapped inductors avoid saturation.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Faraday's Law of Induction">
   <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Faraday's Law of Induction</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <p class="t2" data-step="1"><span class="tex">\nabla \times \vec{E}  = - \dfrac{\partial \vec{B}}{\partial t}</span></p>
       <p class="t2" data-step="1">which equals to:</p>
       <p class="t2" data-step="2"><span class="tex d">\oint_C \vec{E} dl  = - \dfrac{d\Phi}{dt} = -\dfrac{d}{dt}\iint \vec{B} dA</span></p>
       <p class="t2" data-step="2">!! The most important equation for EE362</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B02_faraday_loop.svg" alt="A growing magnetic field through a loop with an electric field around it" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>A magnetic field that changes in time creates an electric field that closes around it. The differential form says this for one point, the integral form for a whole loop: the voltage around a closed path equals the rate at which the flux through it changes.</p>
     <p>Two details are worth a second look. Only the change counts; a constant flux of any size induces nothing. And the loop does not have to be a wire. The electric field also exists in the iron itself, where it drives eddy currents.</p>
     <p>Generators, transformers and induction motors all live from this one equation. That is why the slide calls it the most important one for the next course.</p>
+    <p>In the figure <span class="tex">\vec B</span> points up and grows. By the right-hand rule the positive direction around the contour is anticlockwise, seen from above. The minus sign turns it around: <span class="tex">\vec E</span> runs clockwise. Put a wire along <span class="tex">C</span>, and the current it drives makes a field pointing down, against the growth.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Faraday's Law of Induction">
   <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Faraday's Law of Induction</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <p class="t2">Induced Voltage in a Coil</p>
       <p class="t1"><span class="tex d">e= \oint \vec{E} dl = -\dfrac{d \Phi}{dt}</span></p>
       <p class="t1"><span class="tex d">e = -\dfrac{d \Phi}{dt} = -\dfrac{d}{dt}\int \vec{B} dA</span></p>
+      <p class="t3" data-step="1">Volt-seconds under <span class="tex">e</span> = change of flux</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B02_flux_steps.svg" alt="Flux of one turn and induced voltage: only a changing flux gives a voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>For one turn, <span class="tex">e = -d\Phi/dt</span>. For a flat turn in a uniform field <span class="tex">\Phi = BA\cos\theta</span>, so the flux can change in three ways: <span class="tex">B</span> changes, the area <span class="tex">A</span> changes, or the angle <span class="tex">\theta</span> changes.</p>
     <p>The minus sign is Lenz's law. It tells the direction: a current driven by the induced voltage makes a flux against the change. In circuit calculations we usually choose the polarity marks so that the sign is built in, and write <span class="tex">v = d\Phi/dt</span> with the plus sign where the current enters.</p>
-    <p>Example: a flux that falls evenly from 2 mWb to 0 in 1 ms induces 2 V in one turn.</p>
+    <p>The figure shows one turn. The flux rises by 2 mWb in 2 ms: <span class="tex">e = -1</span> V. It stays constant: no voltage, although the flux is at its largest. It falls by 2 mWb in 1 ms: <span class="tex">e = +2</span> V.</p>
+    <p><strong>Click 1.</strong> Both shaded areas are <span class="tex">2\ \text{mVs} = 2</span> mWb. A fast change gives a high voltage for a short time, a slow one a low voltage for a long time, and the area is always the change of the flux.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Ways to generate voltage in a coil">
   <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Ways to generate voltage in a coil</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Time variation of flux (e.g. AC excitation) </li>
         <li class="t1" data-step="2"> Due to conductor movement in a stationary field </li>
         <li class="t1" data-step="3"> Rotation (e.g. motors) </li>
         <li class="t1" data-step="4"> Deformation of coil (Area changes) </li></ul>
+    </div>
+    <div class="med c2">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B02_way_ac.svg" alt="Coil at rest in an alternating field" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B02_way_move.svg" alt="Conductor moving in a constant field" style="--w:100%"></figure>
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B02_way_rotate.svg" alt="Turn rotating between two poles" style="--w:100%"></figure>
+      <figure class="fig" data-step="4"><img loading="lazy" src="../img/B02_way_deform.svg" alt="Turn whose area is squeezed" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -265,15 +311,45 @@
     <li><strong>Rotation</strong>: the flux through the turn varies as <span class="tex">\cos\omega t</span>, so the voltage varies as <span class="tex">\sin\omega t</span>. This is how almost all electrical energy is generated.</li>
     <li><strong>Deformation</strong>: if the coil area shrinks or grows in the field, the flux changes too. It is rare in machines, but it is a good test of whether you have understood the law.</li>
     </ul>
+    <p>Each click adds one picture: an alternating field through a resting coil, a bar on rails, a turn between two poles, a ring that is squeezed. In the last three the field itself is constant. Ask each time what happens to the flux through the loop.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Moving Conductor: e = Blv">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Moving Conductor: e = Blv</h2></div></div>
+  <div class="body l-split even" style="--fs:1.12">
+    <div class="txt">
+      <p class="t2">Flux through the loop:</p>
+      <p class="t2"><span class="tex">\Phi = B\,A = B\,l\,x</span></p>
+      <p class="t2" data-step="1">Only <span class="tex">x</span> changes:</p>
+      <p class="t2" data-step="1"><span class="tex">|e| = \dfrac{d\Phi}{dt} = B\,l\,\dfrac{dx}{dt}</span></p>
+      <div class="callout" data-step="2"><span class="tex">e = B\,l\,v</span></div>
+      <p class="t2" data-step="3">1 T, 0.5 m, 20 m/s: <b>10 V</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B02_blv.svg" alt="Bar of length l sliding on rails in a constant field" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The bar slides on two rails and closes a loop. The field <span class="tex">B</span> points towards you and is constant. The flux through the loop is <span class="tex">B</span> times the area <span class="tex">l\,x</span>.</p>
+    <p><strong>Click 1.</strong> In the time <span class="tex">dt</span> the bar moves by <span class="tex">v\,dt</span>, and the area grows by the dark strip <span class="tex">l\,v\,dt</span>. <span class="tex">B</span> and <span class="tex">l</span> are constants and come out of the derivative.</p>
+    <p><strong>Click 2.</strong> The result holds if field, bar and velocity are at right angles to each other. Otherwise only the perpendicular parts count.</p>
+    <p><strong>Click 3.</strong> One conductor gives only a few volts, even with a strong field and a high speed. Machines put many conductors in series.</p>
+    <p><strong>Direction.</strong> The flux towards you grows, so the current makes a field away from you: it runs clockwise, down in the bar. The force on this current points to the left, against <span class="tex">v</span>. You have to push, and your mechanical work becomes electrical energy. This is a generator.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Faraday's Law of Induction">
   <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Faraday's Law of Induction</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <p class="t1">Total voltage in a coil with N turns</p>
-      <p class="t1"><span class="tex">V_{coil} = N\dfrac{d \Phi}{dt} = \dfrac{d \lambda}{dt}</span></p>
+      <p class="t2"><span class="tex">V_{coil} = N\dfrac{d \Phi}{dt} = \dfrac{d \lambda}{dt}</span></p>
+      <p class="t3" data-step="1">200 turns, 5 mWb peak, 50 Hz:</p>
+      <p class="t3" data-step="1"><span class="tex">\hat V = N\omega\hat\Phi = 200 \cdot 314 \cdot 0.005 = 314</span> V</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B02_coil_voltage.svg" alt="Sinusoidal flux of 5 mWb and the voltage of 200 turns, 314 V peak" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -281,6 +357,7 @@
     <p><span class="tex d">V_{coil} = N\frac{d\Phi}{dt} = \frac{d\lambda}{dt}</span></p>
     <p>This is why high-voltage windings have many turns. Example: a coil of 200 turns whose flux varies as <span class="tex">5\sin(314t)</span> mWb has a peak voltage of <span class="tex">200 \cdot 314 \cdot 0.005 = 314</span> V.</p>
     <p>Turned around, the equation says that the voltage fixes the flux: <span class="tex">\lambda</span> is the integral of the voltage. A coil on a 50 Hz supply must have this flux, whatever the core looks like.</p>
+    <p><strong>The figure</strong> is the example. The voltage is largest where the flux crosses zero, since there the flux is steepest. At the peak of the flux the slope is zero, and so is the voltage. The voltage leads the flux by a quarter period, 5 ms.</p>
   </aside>
 </section>
 
@@ -293,7 +370,7 @@
       <p class="t2" data-step="1"><span class="tex">\lambda = N_{turns} \Phi</span> (turn. Weber)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A02_short_coil.svg" alt="Field lines of a short coil that link its four turns" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A02_short_coil.svg" alt="Field lines of a short coil that link its four turns" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -307,7 +384,7 @@
   <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Kircchoff's Voltage Law</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A02_kirchhoff.svg" alt="Kirchhoff current law at a node and voltage law in a loop" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A02_kirchhoff.svg" alt="Kirchhoff current law at a node and voltage law in a loop" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -325,13 +402,35 @@
       <p class="t3">For more, watch: <a href="https://www.youtube.com/watch?v=eqjl-qRy71w" target="_blank" rel="noopener">Walter Lewin-part1</a>, <a href="https://www.youtube.com/watch?v=1bUWcy8HwpM" target="_blank" rel="noopener">part2</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://i.pinimg.com/736x/f1/98/32/f1983283e078a166bcb2527f7c910bf2--michael-faraday-famous-quotes.jpg" alt="Kircchoff's Voltage Law Out!" style="--w:1398px"><a class="credit" href="https://i.pinimg.com/736x/f1/98/32/f1983283e078a166bcb2527f7c910bf2--michael-faraday-famous-quotes.jpg" target="_blank" rel="noopener">i.pinimg.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://i.pinimg.com/736x/f1/98/32/f1983283e078a166bcb2527f7c910bf2--michael-faraday-famous-quotes.jpg" alt="Kircchoff's Voltage Law Out!" style="--w:1398px"><a class="credit" href="https://i.pinimg.com/736x/f1/98/32/f1983283e078a166bcb2527f7c910bf2--michael-faraday-famous-quotes.jpg" target="_blank" rel="noopener">i.pinimg.com</a></figure>
     </div>
   </div>
   <aside class="notes">
     <p>If a changing flux passes through a loop, the electric field around it does not add up to zero. It adds up to <span class="tex">-d\Phi/dt</span>. Faraday's law is the general one, and Kirchhoff's voltage law is the special case with no changing flux.</p>
     <p>In the lectures of Walter Lewin two voltmeters are connected to the same two points of a circuit and show different values. Each voltmeter forms its own loop with its leads, and the loops enclose different amounts of changing flux.</p>
     <p>In circuit theory we save Kirchhoff's law with a trick. We put the changing flux into an element, the inductor, and count its <span class="tex">L\,di/dt</span> as a voltage drop. Outside this element the law then works again.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Two Voltmeters, the Same Two Points">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits 2</b></div><h2>Two Voltmeters, the Same Two Points</h2></div></div>
+  <div class="body l-split even" style="--fs:1.12">
+    <div class="txt">
+      <p class="t2">The changing flux drives <span class="tex">i = \dfrac{1\ \text{V}}{100 + 900\ \Omega} = 1</span> mA</p>
+      <p class="t2" data-step="1">Left loop, no flux inside: <span class="tex">V_{AB} = +100\,i = </span> <b>+0.1 V</b></p>
+      <p class="t2" data-step="2">Right loop, no flux inside: <span class="tex">V_{AB} = -900\,i = </span> <b>−0.9 V</b></p>
+      <div class="callout" data-step="3">The difference is the enclosed <span class="tex">\dfrac{d\Phi}{dt} = 1</span> V</div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B02_two_voltmeters.svg" alt="Loop of two resistors around a changing flux with a voltmeter on each side" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the experiment of the linked lectures. Two resistors form a loop around a coil whose flux grows by 1 Wb per second, away from you. All wires are ideal. Both voltmeters are connected to the same points A and B, with the plus terminal at A.</p>
+    <p>The induced current opposes the growth, so its own flux points towards you, and it runs anticlockwise: from B up through the 900 Ω to A, then down through the 100 Ω.</p>
+    <p><strong>Click 1.</strong> The left voltmeter and the 100 Ω form a loop without flux. Kirchhoff's law holds there, and the meter shows the drop over the 100 Ω. The current enters at A: +0.1 V.</p>
+    <p><strong>Click 2.</strong> The same on the right. There the current leaves the 900 Ω at A: −0.9 V.</p>
+    <p><strong>Click 3.</strong> Neither meter is wrong. With a changing flux the voltage between two points depends on the path of the leads. The path along both meters goes once around the flux, and the two readings differ by exactly <span class="tex">d\Phi/dt</span>. In the laboratory the same effect falsifies a measurement when the probe leads form a large loop near a transformer or an inductor.</p>
   </aside>
 </section>
 

@@ -5,6 +5,8 @@ The torque is largest when the two fields are at right angles and zero when they
 
 $\delta$ is an electrical angle. In a machine with $p$ poles the mechanical angle between the field axes is $2\delta/p$.
 
+**The figure** shows one instant. $\Phi_f$ points along the rotor pole. The stator currents add $\Phi_{ar}$, and the sum $\Phi_R$ is the field that the air gap really has. The whole picture turns with $\omega_s$, so $\delta$ stays constant in steady state. Here the rotor field is ahead of the resultant field, so the machine is a generator.
+
 ## 3. Torque vs Load Angle
 The sign of $\delta$ tells who pulls whom.
 
@@ -14,6 +16,8 @@ The sign of $\delta$ tells who pulls whom.
 - **$\delta = 0$:** the fields are aligned and there is no torque.
 
 The donkey follows a carrot that always stays a little ahead. When it reaches the carrot the angle is zero and nothing pulls any more. In all these cases the rotor turns at synchronous speed. Only the angle changes with load, not the speed.
+
+**The figure** replaces the rotor by a magnet. The green arrow is the resultant field $\Phi_R$, and both turn anticlockwise. On the left the magnet is ahead, and the field holds it back: mechanical power goes in. On the right the magnet is behind and is pulled along: mechanical power comes out.
 
 ## 4. Torque vs Load Angle
 The curve is $T = T_{max}\sin\delta$. The upper right half is generator operation with a typical point $g$. The lower left half is motor operation with the point $m$.
@@ -55,6 +59,8 @@ Two angles share the same reference, the phase voltage $\vec{V}_t$.
 - **Power factor angle $\theta$:** between $\vec{V}_t$ and $\vec{I}_a$. It is linked to the split between active and reactive power.
 
 They are different quantities. In a stand-alone generator the load impedance fixes $\theta$, and $\delta$ follows from the current and $X_s$. On a large grid the shaft power and the field current fix both.
+
+**The figure** shows the same angles as time shifts for a lagging load. $e_f$ reaches its peak first, $v_t$ follows after $\delta$, and $i_a$ after another $\theta$. The curves are calculated for $V_t = 1$, $X_sI_a = 0.7$ and $\theta = 30°$. This gives $E_f = 1.48$ and $\delta = 24°$. At 50 Hz, $24°$ is a shift of 1.3 ms.
 
 ## 9. Load Angle and Power Factor
 Draw the phasor diagram in this order:
@@ -126,7 +132,20 @@ The load current moves by itself. Touch a slider to take over, press Play to let
 
 The reactance is 0.7 pu and the resistance is neglected.
 
-## 18. Voltage Regulation
+## 18. Terminal Voltage under Load: derivation
+The live figure and the three phasor diagrams follow one formula. It comes from the triangle of $\vec{E}_f = \vec{V}_t + jX_s\vec{I}_a$.
+
+**Click 1:** the drop is perpendicular to the current, so it makes the angle $\theta$ with the vertical. Its part along $V_t$ is $X_sI_a\sin\theta$, and its part across $V_t$ is $X_sI_a\cos\theta$. The first belongs to the reactive current, the second to the active current.
+
+**Clicks 2 and 3:** Pythagoras gives $E_f$. Solve for $V_t$ and take the positive root.
+
+**What the formula says:** the active current acts only under the root, as a square, so it hardly changes the voltage. The reactive current is subtracted directly. For a leading current $\sin\theta$ is negative and the voltage rises.
+
+**Check of the limits:** without current $V_t = E_f$. For a short circuit $V_t = 0$ and $X_sI_a = E_f$.
+
+**Numbers** in per unit: the root is $\sqrt{1 - 0.28^2} = 0.96$, and the reactive part is $0.35\cdot 0.6 = 0.21$. So $0.96 \mp 0.21$ gives 0.75 and 1.17. At unity power factor $\sqrt{1 - 0.35^2} = 0.94$. $X_sI_a = 0.35$ means $X_s = 0.7$ and half of the rated current.
+
+## 19. Voltage Regulation
 Voltage regulation tells how much the terminal voltage would change between full load and no load if nobody touched the field current or the speed. At no load the terminal voltage equals $E_f$, so
 
 $$V_{reg} = \frac{E_f - V_t}{V_t}$$
@@ -135,29 +154,42 @@ It is positive for resistive and lagging loads and can be negative for leading l
 
 A small value is convenient, but it needs a small $X_s$, which means a larger air gap, more field copper and higher short-circuit currents. Designers accept a poor regulation and let a controller correct it.
 
-## 19. In a standalone power system, we want to keep the frequency and voltage constant.
+**The figure** is calculated for that generator, with its resistance. For each power factor the field current is first set so that full load has 480 V. Then the field current is held and the load is removed. The voltage ends at 532 V (+10.9 %) for the lagging load, 495 V (+3.2 %) for unity power factor and 451 V (−6.0 %) for the leading load. The open circuit value is read directly as $E_f$, because no current flows.
+
+## 20. In a standalone power system, we want to keep the frequency and voltage constant.
 The voltage equation is $\vec{V}_t = \vec{E}_f - jX_s\vec{I}_a$. The load decides $\vec{I}_a$ and the construction fixes $X_s$. The only quantity left to adjust is $E_f$, and it depends on speed and field current. The speed is reserved for the frequency, so the field current controls the voltage.
 
 More lagging load needs more field current. The field circuit takes only a small share of the rated power, so a small controller can steer a large machine.
 
-## 20. AVR?
+**Click 3** shows what the regulator has to do. At each load $E_f = |\vec{V}_t + (R_a + jX_s)\vec{I}_a|$ is calculated for a constant 480 V, and the field current is read from the open-circuit curve of the exercise. All curves start at 4.4 A. A lagging load needs the most, a leading load less than no load. Read the full-load values after you have solved parts c and f of the exercise. The upper curve becomes steeper, because the iron saturates.
+
+## 21. AVR?
 An automatic voltage regulator (AVR) closes the loop. It measures the terminal voltage, compares it with the setpoint and changes the field current until the error disappears.
 
 The photo shows a unit for a small generator: a power stage on a heat sink with its electronics. In small brushless generators the AVR feeds the field of a small exciter machine on the same shaft. The exciter output is rectified on the rotor and supplies the main field, so no slip rings are needed.
 
 The response time is set by the inductance of the field winding. A sudden load step therefore causes a short voltage dip before the regulator can recover it.
 
-## 21. What does this device do?
+## 22. AVR: Response to a Load Step
+Here the theory of the steady state is not enough. $X_s$ describes the machine after everything has settled. In the first moment the field winding keeps its flux constant, because its current cannot jump without inducing a voltage. The machine then behaves like a constant voltage $E'$ behind a much smaller reactance, the transient reactance $X'_d$.
+
+**Click 1:** the load is a reactance of 2 pu, so it takes half of the rated current. The voltage jumps to $2/(0.25 + 2) = 0.89$ pu. No regulator can change this value. Only a machine with a smaller $X'_d$ can.
+
+**Click 2:** with a constant field current the flux decays, and the voltage settles at $2/(2 + 2) = 0.5$ pu, the value given by $X_s$. The AVR sees the error and raises the field voltage to more than twice the no-load value. The voltage is back above 97 % after about 0.8 s.
+
+**Model:** speed constant, no saturation, no damper windings, resistances neglected. $X_d = 2$ pu, $X'_d = 0.25$ pu, open-circuit time constant of the field 3 s, exciter 0.1 s, field voltage limited to 5 pu, PI regulator. For a round rotor $X_d = X_s$.
+
+## 23. What does this device do?
 The brass part with the two balls, driven by the engine, is a centrifugal governor. It measures the speed and adjusts the fuel or steam supply. The next slide explains the mechanism.
 
 It is a sensor, a controller and an actuator in one mechanical part, without any electronics.
 
-## 22. Speed Governor
+## 24. Speed Governor
 The spindle turns with the engine. The balls swing outwards until the centrifugal force balances their weight. If the engine speeds up, the balls move further out and pull the sleeve up. The lever turns about its pivot, pushes the rod down and closes the throttle valve. Less steam enters and the engine slows down. If the speed drops, everything moves the other way.
 
 This is negative feedback. It is a proportional controller: the valve opening depends on the speed error, so a heavier load settles at a slightly lower speed. This remaining difference is called droop, and it lets several generators share a load.
 
-## 23. Speed Governor, live
+## 25. Speed Governor, live
 The load changes in steps. Watch the order of events after a load increase: the frequency falls, the balls drop, the valve opens, the mechanical power rises until it equals the load.
 
 - The new steady frequency is a little below 50 Hz. That is the droop of a proportional governor.
@@ -166,12 +198,12 @@ The load changes in steps. Watch the order of events after a load increase: the 
 
 The droop is exaggerated here to make it visible. Real governors work with a few percent.
 
-## 24. Watt's Steam Engine
+## 26. Watt's Steam Engine
 James Watt used the flyball governor to keep his steam engines at a steady speed. Look for the spinning balls and follow the linkage from the sleeve to the steam valve.
 
 Modern power plants use the same loop with electronic parts: a speed sensor, a digital controller and a hydraulic valve actuator. The principle has not changed.
 
-## 25. Speed control ensures constant frequency
+## 27. Speed control ensures constant frequency
 The frequency is tied rigidly to the speed:
 
 $$f = \frac{p\,n}{120}$$
@@ -182,7 +214,15 @@ $$J\frac{d\omega}{dt} = T_{mech} - T_{elec}$$
 
 Any difference between the two torques changes the speed. When the electrical load rises, the first joules come from the kinetic energy of the rotor, so the speed falls. The governor raises $T_{mech}$ until the balance is restored. Active power and frequency belong together, in the same way as reactive power and voltage.
 
-## 26. Full Control Scheme of a Diesel Generator
+**The figure** is a simulation of a load step from 50 % to 80 % of rated power.
+
+- **Valve fixed (red):** nothing balances the load, and the frequency falls by 3.75 Hz per second.
+- **Governor with droop (blue):** the valve opens in proportion to the speed error. The frequency dips to 48.9 Hz, because the valve and the turbine need time, and settles at 49.4 Hz. The remaining error is the droop, $R\,\Delta P$ in per unit.
+- **Set point corrected (green):** a second, slow loop raises the set point until the error is zero.
+
+The model uses the inertia constant $H = 2$ s (kinetic energy at rated speed divided by rated power), one time constant of 0.4 s for valve and turbine, and a load that does not depend on the frequency. The initial slope is $\Delta P f/(2H) = 0.3\cdot 50/4$.
+
+## 28. Full Control Scheme of a Diesel Generator
 Follow the two loops separately.
 
 - **Left, speed loop:** the speed setpoint (514 rpm) is compared with $\omega(t)$. The governor drives an electro-hydraulic actuator and the injection pump, which set the fuel and so the torque of the diesel engine.
@@ -192,10 +232,10 @@ The coloured blocks are additions that damp oscillations of the rotor. The power
 
 514 rpm belongs to a 60 Hz machine with 14 poles: $120\cdot 60/14 = 514.3$.
 
-## 27. Exercise (Chapman Ex. 4.2)
+## 29. Exercise (Chapman Ex. 4.2)
 The exercise uses everything from this lecture: speed and poles, the open-circuit characteristic, the phasor equation, losses and efficiency. The data and questions follow on the next slides. Work through them with a calculator before you read the solution.
 
-## 28. Exercise (Chapman Ex. 4.2)
+## 30. Exercise (Chapman Ex. 4.2)
 The curve is the open-circuit characteristic (OCC): terminal voltage without load against field current, at rated speed. It is straight at first and bends when the iron saturates.
 
 Two remarks for the solution:
@@ -203,7 +243,7 @@ Two remarks for the solution:
 - The machine is delta connected. The phase voltage equals the line voltage, 480 V, and the phase current is the line current divided by $\sqrt{3}$.
 - At no load $V_t = E_f$, so the same curve gives the field current for any internal voltage $E_A$. In a delta machine the terminal voltage on the axis is directly the phase voltage. In a star machine you would multiply $E_A$ by $\sqrt{3}$ before reading the curve.
 
-## 29. Exercise (Chapman Ex. 4.2)
+## 31. Exercise (Chapman Ex. 4.2)
 **a)** $n = 120f/p = 120\cdot 60/4 = 1800$ rpm.
 
 **Click 1, b)** At no load $E_A = 480$ V. The curve gives $I_F \approx 4.4$ A.
@@ -216,7 +256,7 @@ The curve gives $I_F \approx 5.6$ A for 532 V. Reading errors of $\pm 0.1$ A are
 
 The voltage must rise by 11 %, but the field current rises by about 26 %, because the iron is already saturated. In the figure the drops are drawn larger than to scale, so that you can see them.
 
-## 30. Exercise (Chapman Ex. 4.2)
+## 32. Exercise (Chapman Ex. 4.2)
 **d)** Follow the flow from right to left.
 
 - Output: $P_{out} = \sqrt{3}\cdot 480\cdot 1200\cdot 0.8 = 798$ kW
@@ -228,7 +268,7 @@ The voltage must rise by 11 %, but the field current rises by about 26 %, becaus
 
 Remember that the copper loss uses the phase current. With 1200 A you would get three times too much.
 
-## 31. Exercise (Chapman Ex. 4.2)
+## 33. Exercise (Chapman Ex. 4.2)
 **e)** The current disappears, so the drop disappears too. The field current is still 5.6 A, and the terminal voltage jumps to $E_A = 532$ V. The AVR then has to reduce the field. The prime mover also speeds up until the governor acts, which raises the voltage a little more.
 
 **Click 1, f)** With $+36.87°$: $\vec{E}_A = 446.7 + j61.7 = 451\angle 7.9°$ V, so $I_F \approx 3.9$ A. This is less than at no load.

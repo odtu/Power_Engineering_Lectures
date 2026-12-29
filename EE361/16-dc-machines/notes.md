@@ -5,10 +5,14 @@ $$T = \frac{1}{2} i^2 \frac{dL}{d\theta}$$
 
 so there is torque only while the inductance changes with position. The sign of the current does not matter, because it is squared.
 
+**The curves.** The rotor is a bar between two poles. $L$ is largest when the bar lies along the poles (0° and 180°) and smallest when it stands across them (90°). The torque below is $\frac12 i^2$ times the slope of the upper curve. A small turn away from 0° gives a torque in the other direction, which pulls the bar back. At 90° the torque is zero too, but there the slightest turn makes the bar move on to one of the aligned positions.
+
 ## 3. Review
 With two windings there is a third term. The first two terms are **reluctance torque**: each needs only its own current and a self inductance that changes with angle. The last term is the **mutual torque**: it needs both currents, and it changes its sign when one of them is reversed.
 
 A DC machine lives from the last term. The field winding carries $i_1$, the armature carries $i_2$, and their mutual inductance changes as the rotor turns. If rotor and stator are both round, $L_{11}$ and $L_{22}$ are constant and only $i_1 i_2 \, dM/d\theta$ is left.
+
+**The curves** are for a round rotor. The blue arrow is the field axis of the rotor coil, and the stator field points to the right. $M = \hat{M}\cos\theta$, so with constant currents $T = -i_1 i_2 \hat{M}\sin\theta$: the rotor turns until the two fields are aligned, and stops there. The torque is largest when the two axes are perpendicular. The commutator keeps the armature axis at 90° to the field while the rotor turns, so a DC machine always works at the largest point of this curve.
 
 ## 4. Coupled mechanical and electrical systems
 Three equations describe every electromechanical device:
@@ -20,6 +24,8 @@ Three equations describe every electromechanical device:
 The acceleration is $d^2x/dt^2$. The speed voltage is what links the first and the last equation; in a DC machine it becomes $E_a$.
 
 The flywheel video shows the same torque balance in space: accelerate a wheel one way and the satellite turns the other way.
+
+**The figure** puts the three equations side by side. In the forward direction the current makes the torque. In the backward direction the motion makes the voltage $e$. The two backward arrows are easy to forget, but without them the machine would convert no energy: electrical power $e\,i$ goes into the coupling field and mechanical power $T\omega$ comes out. For linear motion read force and velocity in place of torque and speed.
 
 ## 5. Introduction to Electric Machines
 The same machine works in both directions. If you feed electrical power to it, it turns a shaft. If you turn its shaft, it delivers electrical power. Nothing inside has to change: a conductor that carries current in a magnetic field feels a force, and a conductor that moves in a magnetic field has an induced voltage. Both effects are present at the same time, always.
@@ -67,6 +73,8 @@ because $J \cdot A$ is the current. Only the length **inside the field** counts;
 
 Example: 100 A in a conductor of 0.2 m in a field of 1 T gives $F = 1\cdot100\cdot0.2 = 20$ N. One conductor gives a small force, so machines use many of them.
 
+**The figure:** the field of the N pole points up and the current flows to the right. With the right hand, thumb to the right and fingers up, the palm pushes toward you. The force is perpendicular to both. The current flows along the whole wire, but only the part above the pole, the length $l$, feels the force.
+
 ## 11. DC Motor Animation
 Follow one side of the coil. The field goes from N to S, to the right. On the left the current flows away from you, so the force points down. On the right the current comes toward you, so the force points up. The two forces make the coil turn anticlockwise.
 
@@ -89,6 +97,8 @@ Two names say what a part does, two say where it is.
 - **Commutator and brushes:** reverse the coil current at the right position.
 
 Why is the armature on the rotor? Its coils must see an alternating flux, and the commutator that rectifies the voltage must turn with them. In large synchronous machines it is the other way round: the field turns and the armature stands still.
+
+**The figure** is a cut across the shaft. The field winding drives the flux from the N pole through the rotor to the S pole, and back through the two halves of the yoke. The dots and crosses are the armature currents: all conductors on the left carry current into the page, all on the right carry it out. This pattern stands still while the rotor turns through it, because each conductor changes its current when it passes the line of the brushes. The brushes are drawn on that line; in a real machine they sit where the ends of the coils on this line are connected.
 
 ## 14. DC Machine Parts
 The machine is taken apart. The **frame** holds the machine and carries the flux from pole to pole, so it is made of steel and not of plastic. The **pole piece** spreads the flux over the armature, and the **field winding** sits around the pole.
@@ -117,6 +127,8 @@ $$\Phi_{max} = B\,(2 r L)$$
 
 Do not use the surface of the cylinder ($\pi r L$ for half of it). In a uniform field only the area seen in the direction of the field counts. With curved poles and a radial field the result is different.
 
+Ask first, then click. The figure shows the loop in the position $\alpha = 0$: every field line that hits the shaded rectangle passes through the loop.
+
 ## 19. Induced Voltage in a Rotating Coil
 Start from $\Phi_{max} = 2\hat{B}rL$. With the coil turning at $\omega$, the flux through it is $\Phi_{max}\cos\omega t$, and Faraday's law gives
 
@@ -125,6 +137,8 @@ $$V_{coil} = -N\frac{d\Phi}{dt} = N\omega\Phi_{max}\sin\omega t$$
 You get the same result from $e = Blv$: the wire speed is $v = \omega r$, there are two sides of length $L$ and $N$ turns, so the peak is $2N\hat{B}L\omega r = N\omega\Phi_{max}$.
 
 Example: $\hat{B}=0.5$ T, $r=0.05$ m, $L=0.2$ m gives $\Phi_{max}=10$ mWb. With $N=20$ at 1500 rpm ($\omega=157$ rad/s) the peak voltage is 31.4 V.
+
+**The curves:** the small pictures show the loop from its end. Lying flat, it links the whole flux and the voltage is zero. Standing upright, it links none, but its sides cut the field lines at full speed, so the voltage has its peak. The voltage follows the flux by 90°.
 
 ## 20. Induced Voltage Waveform
 The voltage inside the coil alternates (dashed). The commutator exchanges the coil ends every half turn, exactly when the coil voltage passes through zero. The brushes therefore see $|\sin\omega t|$, a DC voltage with a large ripple.
@@ -138,6 +152,8 @@ $$E_{av} = \frac{1}{\pi}\int_0^{\pi}E_{max}\sin\theta\,d\theta = \frac{2}{\pi}E_
 
 With $E_{max} = N\omega\Phi_{max}$ this becomes $\frac{2}{\pi}N\omega\Phi_{max}$. The mean voltage is proportional to **speed** and to **flux**. Everything else is a property of the winding, and later it is put into one constant $K_a$. In the example of slide 19, $E_{av} = 0.637\cdot31.4 = 20$ V.
 
+**The figure:** the average is the height of the rectangle that has the same area as the arch. The orange area above the red line fills the hatched gaps below it. The area under one arch of a sine with peak 1 is 2, its base is $\pi$, so the height is $2/\pi$.
+
 ## 22. How can you increase the torque of a DC Machine?
 Think of the force on one conductor, $F = BIl$, and its lever arm $r$. With $Z$ conductors the torque is about $T = Z\,B\,I\,l\,r$. Every factor in this product is an answer: more conductors, more flux density, more current, more length, more radius. The next slide shows what limits each of them.
 
@@ -149,6 +165,10 @@ Think of the force on one conductor, $F = BIl$, and its lever arm $r$. With $Z$ 
 
 So the torque is roughly proportional to the rotor volume. More speed gives more power from the same machine, but not more torque.
 
+**The four pictures** belong to the four lines. Below about 1.5 T the flux density follows the field current, above it the curve is flat. Twice the current gives twice the torque but four times the heat. Twice the length gives twice the torque.
+
+Twice the radius gives **four** times the torque if the current per metre of circumference stays the same: there is room for twice the conductors, and each acts on twice the lever arm. The current per metre is limited by cooling, so it is the fair quantity to keep constant.
+
 ## 24. Torque in a DC Motor
 **Waveform:** with a uniform field and a constant current the torque of one coil is $T_{max}|\sin\omega t|$, the same shape as the rectified voltage. It falls to zero twice per turn. This is a problem at start: a rotor that stops in this position does not start.
 
@@ -159,17 +179,41 @@ Click 1 shows the answer: a rotor with many coils and a commutator with many seg
 
 Only the few coils that pass under the brushes are being switched at any moment. All the others produce torque. That is why a real DC machine has a smooth torque and a nearly constant voltage.
 
-## 26. Try it: DC Commutator
+## 26. Torque in a DC Motor: Ripple
+Here is the answer to the last question as a calculation. $n$ equal coils are connected in series and spread evenly, so neighbouring coils are $\pi/n$ apart. The field is uniform and the current is constant.
+
+**Why these limits?** Between two switching moments the signs of all terms are fixed, so the sum of the $n$ sines is again one sine. Its peak is $1/\sin(\pi/2n)$. The next coil is switched when the angle is $\pi/2n$ away from this peak, and there the sum is $\cos(\pi/2n)/\sin(\pi/2n)$. Check with $n=1$: maximum 1, minimum 0. With $n=2$: 1.414 and 1.
+
+**Click 1:** every coil has the mean $2/\pi$, so $n$ coils have $n\cdot 2/\pi$.
+
+**Click 2:** the exact ripple is $\frac{\pi}{2n}\tan\frac{\pi}{4n}$. For small angles the tangent equals its angle, and the result is $\pi^2/8n^2$. For one coil use the exact form: 157 %.
+
+Twice the coils give a quarter of the ripple. The curves are divided by their mean to compare the shapes. The voltage at the brushes has exactly the same ripple, because it has the same form. Pole shoes make the real ripple smaller still; the slots of the rotor add another one.
+
+## 27. Try it: DC Commutator
 Start with one coil and turn the rotor slowly. The thin line is the voltage in the coil, the thick line is the voltage at the brushes. Look at the moment when the brushes change segments: the coil voltage passes through zero there.
 
 Then increase the number of coils and watch the ripple disappear, while the average stays below the peak. Change to pole shoes: the curve gets a flat top. Finally switch to the torque and check that it has the same shape as the voltage. That is no accident, because both come from the same $Blr$.
 
-## 27. DC Motor Equivalent Circuit Model
+## 28. The Commutator in Practice: Sparking
+**Left.** The brush collects the current of two parallel paths, $I_c$ from each side. Before the change the red coil belongs to the left path and carries $+I_c$. Then the brush touches both of its segments and short-circuits it. Afterwards the coil belongs to the right path and must carry $-I_c$.
+
+The time for this is short: $T_c$ is the brush width divided by the speed of the commutator surface. A brush of 10 mm on a commutator of 100 mm diameter at 1500 rpm gives $T_c = 10\,\text{mm}/7.85\,\text{m/s} = 1.3$ ms.
+
+**Click 1.** Without inductance the contact resistance alone divides the current in proportion to the two contact areas, and the current changes linearly (green). With inductance the change comes too late (red). At the end the leaving segment has almost no contact area left but still carries current. The voltage across this edge rises and it sparks. The spark burns the copper and the carbon.
+
+The voltage $e_r$ grows with current **and** speed (orange). This is the real limit of large and fast DC machines, not the torque.
+
+Remedies: carbon brushes with a high contact resistance, coils with few turns, and above all **interpoles**. These are small poles between the main poles that carry the armature current and induce a voltage opposite to $e_r$ in the short-circuited coil.
+
+The curves solve $L_c\,di/dt + R_b\left[\frac{I_c+i}{1-t/T_c} - \frac{I_c-i}{t/T_c}\right] = 0$ with $R_b = 0.04\ \Omega$ (1 V at 25 A) and constant contact resistivity. Real brushes are not so linear, so take the shape and not the exact values.
+
+## 29. DC Motor Equivalent Circuit Model
 George Box was a statistician. His sentence is a good rule for engineers: a model leaves things out, and the question is whether they matter for your problem.
 
 The circuit on the next slides ignores commutation ripple, brush voltage, iron losses, inductance and temperature. It still predicts speed, current and efficiency to within a few per cent. Know what the model leaves out, and you will know when it fails.
 
-## 28. Simplest Equivalent Circuit of a DC Machine
+## 30. Simplest Equivalent Circuit of a DC Machine
 In steady state the armature is a voltage source $E_a$ in series with the winding resistance $R_a$:
 
 $$V_a = E_a + I_a R_a$$
@@ -178,7 +222,7 @@ $E_a$ is the sum of all induced conductor voltages between the brushes. With a p
 
 The inductance of the winding is missing because the current is constant. You need it for transients. $R_a$ is small, so a small change of $E_a$ changes the current a lot.
 
-## 29. Induced Voltage in Armature
+## 31. Induced Voltage in Armature
 The average voltage of the simple coil was $\frac{2}{\pi}N\omega\Phi_{max}$. In a real machine the numbers of poles, conductors and parallel paths are different, but the form is the same: a constant times speed times flux.
 
 For a winding with $Z$ conductors, $p$ poles and $a$ parallel paths, $K_a = \dfrac{Zp}{2\pi a}$.
@@ -187,24 +231,41 @@ For a winding with $Z$ conductors, $p$ poles and $a$ parallel paths, $K_a = \dfr
 - $\Phi_{pp}$ is the flux of one pole in weber.
 - Often only the product $K_a\Phi$ is given, in V·s/rad.
 
-## 30. DC Machines
+## 32. Induced Voltage in Armature: Derivation
+The constant $K_a$ is not a measured number without meaning. It counts conductors, poles and paths.
+
+**The figure** unrolls the air gap. Under a pole $B$ is nearly constant, between the poles it is zero. The shaded area times the length $l$ is the flux of one pole. Its average over the pole pitch $2\pi r/p$ is $B_{av}$. A conductor runs through this curve with the speed $v = \omega_m r$ and induces $e = Blv$.
+
+**Click 1.** Insert $B_{av}$: the length $l$ and the radius $r$ cancel. Only flux, speed and number of poles are left. The shape of $B$ does not matter for the average.
+
+**Click 2.** Between two brushes $Z/a$ conductors are in series. Each has a different voltage at this moment, but the sum of many conductors is their number times the average. Under the next pole the voltage has the opposite sign, and the winding connects these conductors in the opposite direction, so the voltages add.
+
+**Click 3.** This is the motor of all examples that follow: 200 V, 50 A, 1500 rpm, $R_a = 0.2\ \Omega$. $K_a\Phi_{pp} = 63.7\cdot0.019 = 1.21$ V·s/rad, times 157.1 rad/s is 190 V. With $r = 0.1$ m and $l = 0.2$ m the average flux density is 0.6 T.
+
+Check with the single coil: $N$ turns are $Z = 2N$ conductors in $a = 1$ path with $p = 2$. The formula gives $\frac{2}{\pi}N\omega\Phi$, as before.
+
+## 33. DC Machines
 Motor and generator are not two kinds of machine but two directions of power. Suppose a machine is connected to a constant voltage. When the load torque is removed and you begin to drive the shaft, the speed rises a little, $E_a$ becomes larger than $V_a$, and the current reverses. Now the machine generates.
 
 No switch was operated. An electric car does this every time it brakes with its motor.
 
-## 31. Induced Voltage in Armature
+**The figure** shows the same machine twice, with the same field and the same direction of rotation. Compare the dots and crosses: only the armature current is reversed. With it the torque reverses (orange). In the motor it drives the rotation, in the generator it acts against it, and the shaft must be driven from outside.
+
+## 34. Induced Voltage in Armature
 The same equation again, because it is the first of the two that you need for every DC machine problem. A useful form for calculations is the ratio of two operating points, in which $K_a$ cancels:
 
 $$\frac{E_2}{E_1} = \frac{\omega_2}{\omega_1}\cdot\frac{\Phi_2}{\Phi_1}$$
 
 Example: a machine has 200 V at 1000 rpm. At 1500 rpm with the same field it has 300 V.
 
-## 32. Equivalent Circuit of a DC Motor
+**The figure** is for the example motor with $K_a\Phi_{pp} = 1.21$ V·s/rad. At 1500 rpm it has 190 V, at half the speed 95 V. With half the flux the line is half as steep. You can measure this line on any machine: drive it, leave the armature open and read the voltmeter.
+
+## 35. Equivalent Circuit of a DC Motor
 Most larger machines have a field winding instead of magnets. The field circuit is separate: $V_f = I_f R_f$ in steady state. $L_f$ is drawn, but a constant current gives no voltage across it.
 
 The field current sets the flux, and the flux couples the two circuits: it determines $E_a$ and the torque. The field winding needs only a small power, a few per cent of the rating, all of which becomes heat. It does not take part in the energy conversion, yet it controls it.
 
-## 33. Equivalent Circuit of a DC Motor
+## 36. Equivalent Circuit of a DC Motor
 Look at the sign of the current: $I_a = (V_a - E_a)/R_a$.
 
 - $V_a > E_a$: the current flows into the plus terminal and the machine takes electrical power. **Motor.**
@@ -212,19 +273,19 @@ Look at the sign of the current: $I_a = (V_a - E_a)/R_a$.
 
 The difference between the two voltages is small. Example: $V_a = 200$ V, $R_a = 0.2\ \Omega$. With $E_a = 190$ V the motor takes 50 A. With $E_a = 210$ V, only about 10 % more speed, the generator delivers 50 A.
 
-## 34. Losses in the Machine
+## 37. Losses in the Machine
 Both windings heat up. The armature loss $I_a^2R_a$ changes with the load, and at rated load it is usually the largest loss. The field loss $I_f^2R_f$ is there even without load.
 
 These are only the copper losses. There are also core losses in the armature iron, friction in bearings and brushes, windage, and the voltage drop of the brushes. They are treated together as rotational losses.
 
-## 35. Electromechanical Power
+## 38. Electromechanical Power
 Multiply the voltage equation by the current:
 
 $$V_aI_a = E_aI_a + I_a^2R_a$$
 
 The left side is the electrical input of the armature, the last term is heat. What is left, $E_aI_a$, is the power that crosses the air gap and becomes mechanical. A current that flows against an induced voltage converts electrical into mechanical power; it is the same as charging a battery, but here the energy goes to the shaft.
 
-## 36. Electromechanical Power
+## 39. Electromechanical Power
 $E_aI_a$ is the converted power in both modes.
 
 - **Motor:** $I_a$ is positive, $E_aI_a$ goes from electrical to mechanical. The shaft gets $E_aI_a$ minus the rotational losses.
@@ -232,19 +293,25 @@ $E_aI_a$ is the converted power in both modes.
 
 So $E_aI_a$ is always between input and output.
 
-## 37. Torque Relations
+## 40. Torque Relations
 Write the converted power twice, once mechanically and once electrically: $T\omega = E_aI_a$. Insert $E_a = K_a\omega\Phi_{pp}$ and the speed cancels:
 
 $$T = K_a\Phi_{pp}I_a$$
 
 The **same constant** appears in the voltage and the torque equation. In SI units $K_a\Phi$ in V·s/rad and in N·m/A is one number. So you can measure the torque constant of a motor with a voltmeter: turn it at a known speed and measure the open-circuit voltage.
 
-## 38. Torque Proportional to Current
+## 41. Torque Proportional to Current
 The torque depends on flux and armature current, and **not on speed**. If the flux is constant, the ammeter in the armature circuit is a torque meter.
 
 Read it in the other direction too: the load decides the current. In steady state the motor torque equals the load torque, so $I_a = T_{load}/(K_a\Phi)$. A change of the supply voltage changes the speed, not the steady-state current. This surprises many students.
 
-## 39. What happens to DC motor at start-up?
+**Click 1** derives the torque a second time, without energy. One conductor carries $I_a/a$ and feels the force $B_{av}\,l\,I_a/a$ at the lever arm $r$. There are $Z$ of them. Insert $B_{av} = \Phi_{pp}\,p/(2\pi r l)$, and $r$ and $l$ cancel. The constant is the same $K_a = Zp/(2\pi a)$ as in the voltage. Force and voltage are two sides of the same interaction.
+
+In the figure all forces push anticlockwise, on the left down and on the right up, because the current changes its sign together with the field. Conductors between the poles have no field and give no force.
+
+**Click 2:** one conductor of the example motor gives only $0.6\cdot0.2\cdot12.5 = 1.5$ N. 400 of them at 0.1 m give 60.5 N·m.
+
+## 42. What happens to DC motor at start-up?
 At standstill there is no induced voltage, so only the small $R_a$ limits the current:
 
 $$I_{start} = \frac{V_t}{R_a}$$
@@ -253,22 +320,37 @@ Example: 200 V and 0.2 Ω give 1000 A, twenty times a rated current of 50 A. The
 
 The current is dangerous for the winding, the commutator and the supply. Real drives start with a reduced voltage or, in older plants, with a series resistor that is removed in steps.
 
-## 40. Maximum Torque at Startup
+**The curves** are solved for the example motor with $J = 0.4$ kg·m² and half of the rated load torque. The inductance is neglected; with it the current needs some milliseconds to rise and its peak is a little lower. The current falls exponentially with the time constant $JR_a/(K_a\Phi)^2 = 55$ ms. After 0.2 s it is below the rated current.
+
+## 43. What happens to DC motor at start-up? Starting Resistor
+Older plants start their DC motors in this way, and the calculation is a good exercise on the equivalent circuit. $R_1, R_2, \dots$ are the **total** resistances of the armature circuit: 2.0, 1.125, 0.63, 0.36 and finally $R_a = 0.2\ \Omega$. The resistors in the figure are the differences.
+
+**Click 1.** At a switching moment the speed cannot jump, so $V_t - E_a$ is the same before and after:
+
+$$V_t - E_a = I_{min}R_1 = I_{max}R_2$$
+
+Every step has the same ratio. After $n$ steps $R_1$ has become $R_a$, so the ratio is the $n$-th root of $R_1/R_a$.
+
+**Click 2.** $I_{max}$ is twice the rated current here. $I_{min}$ must stay above the load current, otherwise the motor stops accelerating before the next step. If it is too low, use more steps.
+
+The curves are solved with $J = 0.4$ kg·m² and half of the rated torque. The steps follow faster and faster, because a smaller resistance has a shorter time constant $JR/(K_a\Phi)^2$. The disadvantage is the heat: without load, the resistors and the armature together burn as much energy as the rotor receives. A converter starts the motor with a reduced voltage and without this loss.
+
+## 44. Maximum Torque at Startup
 An electric motor gives its maximum torque at zero speed. A combustion engine gives none there, so it needs a clutch and gears, and it reaches its best torque only at some thousand rpm. In a drag race the start decides.
 
 The White Zombie of the videos is an old small car that was converted to electric drive with DC motors, and it beats much stronger cars over a short distance. The limits at the start are the current of the battery and controller, and the grip of the tyres.
 
-## 41. You need to wait until EE362, but
+## 45. You need to wait until EE362, but
 Modern electric cars do not use DC motors with brushes. They use three-phase motors, with magnets or with an induced rotor current, fed by an inverter. The inverter does electronically what the commutator does mechanically: it sends the current to the right coil at the right time.
 
 If you understand $E = K\omega\Phi$ and $T = K\Phi I$ here, you understand most of the behaviour of these motors too. The rotating field that they need is the subject of EE362.
 
-## 42. Tesla vs Lamborghini LP570-4 Super Trofeo
+## 46. Tesla vs Lamborghini LP570-4 Super Trofeo
 The comparison is the same as before: full torque from standstill against an engine that must first come up to speed. Over a short distance the electric car wins; at very high speed the power decides, not the torque.
 
 Check the 3.4 s for 0 to 100 km/h: the mean acceleration is $27.8/3.4 = 8.2$ m/s², or 0.83 g. That is close to what ordinary tyres can transfer to the road, so four driven wheels help more than extra motor torque would.
 
-## 43. Try it: DC Motor Operating Point
+## 47. Try it: DC Motor Operating Point
 Set the voltage and field, then change the load torque. The operating point is where the motor line crosses the load line.
 
 - Raise the load: the speed falls a little and the current grows.
@@ -278,7 +360,7 @@ Set the voltage and field, then change the load torque. The operating point is w
 
 Then press the start button and look at the current at zero speed.
 
-## 44. Summary
+## 48. Summary
 Two equations and one circuit:
 
 $$E_a = K_a\omega_m\Phi_{pp},\qquad T = K_a\Phi_{pp}I_a,\qquad V_a = E_a + I_aR_a$$

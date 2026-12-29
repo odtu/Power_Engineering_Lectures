@@ -10,6 +10,8 @@ Aluminium has 1.7 times the resistivity of copper, but less than a third of its 
 
 $$R = \rho\,\frac{l}{A}$$
 
+The figure compares wires of the same length and the same resistance. The number in the circle is the cross-section relative to copper, $\rho/\rho_{Cu}$. Multiply it by the density (copper 8.96, aluminium 2.70, silver 10.49, gold 19.30 g/cm³) and you get the weight: aluminium needs 68 % more area but only half the weight. Gold is worse than copper in both.
+
 ## 4. Why some connectors are gold plated?
 Gold is not a better conductor than copper. Its advantage is that it does **not corrode**. A copper or silver surface forms a thin layer that can disturb the contact between two parts. Gold stays clean, so a thin layer on the contacts of a plug is good engineering.
 
@@ -37,6 +39,8 @@ No material ignores a magnetic field completely.
 - **Diamagnetic:** the field changes the motion of the electrons so that they oppose it. For water and copper $\mu_r = 0.99999$, so they are pushed away.
 
 A frog is mostly water. In a very strong magnet of about 16 T the weak push is enough to carry its weight, and it floats. For engineering, all of these have $\mu_r = 1$.
+
+The figure is the exact field of a long round bar in a uniform field, but with $\mu_r = 2.5$ and 0.4 instead of the real values. With real aluminium or copper the lines would look perfectly straight. In iron the bending is much stronger than in the upper picture.
 
 ## 9. Electric Circuits
 A pump creates a pressure difference, the water flows, and a narrow pipe limits the flow. In the same way a battery creates a voltage, the current flows, and a resistor limits it. For a given pipe, more pressure gives more flow; that is Ohm's law.
@@ -72,12 +76,16 @@ For flux the ratio is only a few thousand, and it falls when the iron saturates.
 
 Two consequences follow. First, air belongs in the circuit: an air gap is a component with its own reluctance. A gap of 1 mm is as hard for the flux as 3 m of iron with $\mu_r = 3000$. Second, a magnetic circuit is always an approximation, because some flux leaks.
 
+Both scales in the figure have the same length for each factor of ten. The conductivities of air and copper are 22 decades apart, the permeabilities of air and iron only 3.5. Air is closer to iron than sea water is to copper.
+
 ## 15. Magnetic Circuits
 - **Flux** $\Phi$, in weber, is the total amount of field through a surface. It is the "current" of the magnetic circuit.
 - **Flux density** $B = \Phi/A$, in tesla, is the flux per area. It decides whether the iron saturates, for electrical steel around 1.5 to 2 T. The magnetic field of the Earth is about 50 µT.
 - **MMF** $\mathcal{F} = NI$, in ampere-turns, is the drive. One turn with 100 A and 100 turns with 1 A do the same job.
 
 The unit of the MMF is the ampere, since turns have no dimension. We write A·turns to remember where it comes from.
+
+**Click 3.** In the figure the same flux of 1.25 mWb goes around the whole core. In the wide limb it spreads over 2500 mm² and $B = 0.5$ T. The narrow limb has half the area, so $B = 1.25 \cdot 10^{-3}/1250 \cdot 10^{-6} = 1.0$ T. The narrow limb saturates first. The flux is the same everywhere because leakage is neglected.
 
 ## 16. Magnetic Circuits and Maxwell Equations
 The four equations describe all classical electricity and magnetism. For magnetic circuits you need three of them.
@@ -115,14 +123,14 @@ Divergence measures whether field lines start or end at a point. For $\vec E$ th
 ## 20. Gauss Law (for Magnetism)
 Take any closed surface. The flux that enters equals the flux that leaves, so the sum is zero. If you cut a bar magnet in half, you get two magnets, each with a north and a south pole.
 
-For a magnetic circuit this is very practical. Where a core splits into two limbs,
+**Click 1.** For a magnetic circuit this is very practical. The dashed circle in the figure is a closed surface around the node. Where a core splits into two limbs,
 
 $$\Phi_1 = \Phi_2 + \Phi_3$$
 
 exactly as with currents in a node. And along an unbranched core the flux is the same everywhere, also in the air gap, if leakage is neglected.
 
 ## 21. Ohm's Law (for Magnetic Circuit)
-The formula for the reluctance follows from what we have. In a core with constant cross-section, $NI = Hl$, $B = \mu H$ and $\Phi = BA$. Put them together:
+**Click 4.** The formula for the reluctance follows from what we have. In a core with constant cross-section, $NI = Hl$, $B = \mu H$ and $\Phi = BA$. Put them together:
 
 $$NI = \frac{B}{\mu}\,l = \Phi\,\frac{l}{\mu A} = \Phi\,\mathcal{R}$$
 
@@ -141,6 +149,8 @@ Students often mix up $B$ and $H$. $H$ is the cause; it comes from the ampere-tu
 $\mu_0 = 1.257 \cdot 10^{-6}$ H/m is a very small number, so air needs a large $H$: for 1 T in air, $H = 1/\mu_0 \approx 796\,000$ A/m. In iron with $\mu_r = 4000$ it takes only 199 A/m.
 
 **Click 1.** The relative permeability has no unit. It is about 1 for air, copper and aluminium, and several thousand for electrical steel. The most common mistake in exams is to forget $\mu_0$ and to use $\mu_r$ alone.
+
+**Click 2.** The last column is $H = B/(\mu_0\mu_r)$ for the same flux density, 0.3 T. The values of $\mu_r$ are typical ones; each grade has its own, and it changes with $B$ and with temperature. 0.3 T is chosen because a ferrite saturates soon above it, while electrical steel goes far beyond 1 T.
 
 ## 24. Exercise
 The flux follows the dashed line, the mean path, of length $l_c$. The red surface is the cross-section $A_c$ that it passes through. By the right-hand rule the current drives the flux up in the left limb and clockwise around the core.
@@ -175,11 +185,35 @@ The page starts with the core from the first exercise: 5 turns with 10 A give 50
 
 $$\Phi = \frac{50}{39\,800} = 1.26\ \text{mWb}, \qquad B = \frac{\Phi}{A} = 0.50\ \text{T}$$
 
-Press the preset for the 3 mm gap. The flux falls to 0.05 mWb and $B$ to 0.02 T. The bar in the middle shows where the MMF is used: 96 % in the gap and 4 % in the iron.
+Move $g$ to 3 mm. The flux falls to 0.05 mWb and $B$ to 0.02 T. The bar shows where the MMF is used: 96 % in the gap and 4 % in the iron.
 
 Then remove the gap again, choose the saturating iron and raise the current. At first $B$ grows with $I$, then it bends. The equivalent circuit with a constant reluctance is only valid before the bend.
 
-## 28. Solutions
+## 28. Air Gap: Fringing
+Air beside the gap has the same permeability as air in the gap. So the flux also uses the space next to it, and the lines bulge out. The figure is a field calculation in two dimensions for the core of the exercise.
+
+**Click 1.** A common rule adds the gap length $g$ to both sides $a$ and $b$ of the cross-section. It is an estimate for gaps that are short against the sides.
+
+**Click 2.** With $g = 3$ mm the area grows from 2500 to 2809 mm², and the reluctance falls by 11 %.
+
+**Click 3.** With the iron in series the total is $39\,800 + 850\,000 = 890\,000$ A/Wb, against $995\,000$ before. The flux for 50 A·turns rises from 50 to 56 µWb.
+
+The rule is careful. In the field calculation the flux across the gap region is 20 % larger than the part between the two faces, with only two of the four sides of the gap counted. The wide arcs far from the gap make the difference. If you need the inductance of a gapped core precisely, calculate the field or measure.
+
+Fringing flux also enters the windings and heats them with eddy currents when it alternates, so keep the copper away from the gap.
+
+## 29. Leakage Flux
+The whole core is calculated here as a field, in two dimensions, with 50 A·turns on the left limb, $\mu_r = 4000$ and 3 mm gap. The blue lines cross the gap between the faces. The orange ones cross beside it, that is the fringing flux of the last slide. The purple ones leave the iron and return to the winding without passing the gap at all. There is little fringing and leakage flux, so its lines are drawn four times denser than the blue ones.
+
+**Click 1.** In the equivalent circuit the leakage path is a reluctance $\mathcal R_l$ in parallel with the gap. The winding must drive both fluxes. The calculation gives 64.4 µWb in the limb with the winding and 60.2 µWb through the gap region, so 7 % is lost on the way.
+
+Nearly the whole MMF lies across the gap, about 48 of the 50 A. From this $\mathcal R_l \approx 48/4.2\,\mu\text{Wb} \approx 11 \cdot 10^6$ A/Wb, more than ten times $\mathcal R_g$. That is why we may often neglect it. Without a gap the iron needs only a small MMF, and leakage nearly disappears. With a larger gap, or with saturated iron, it grows.
+
+Put the winding on the limb with the gap and the leakage becomes smaller. In transformers and machines the leakage flux links only one winding; you will meet it as the leakage reactance.
+
+The numbers are for a two-dimensional field with 50 mm depth. The real core also leaks at its front and back, so its leakage factor is somewhat higher.
+
+## 30. Solutions
 The title is a link to the solved exercises. Work through them on paper first, then compare.
 
 The results to expect: without the gap $0.05/\mu_0 \approx 39\,800$ A/Wb, with the gap $1.25/\mu_0 \approx 995\,000$ A/Wb. If you are wrong by a factor of 1000, look at the conversion of mm² to m².

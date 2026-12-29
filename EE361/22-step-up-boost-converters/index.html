@@ -26,7 +26,7 @@
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/boost_converter.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/boost_converter.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2" data-step="1">Same components with buck, but with a different order</p>
@@ -48,7 +48,7 @@
       <p class="t2" data-step="1">The source stores energy in L. The diode is off, so the capacitor alone feeds the load</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/boost_on.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/boost_on.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -69,7 +69,7 @@
       <p class="t2"><span class="tex">v_L = V_d - V_o</span>. <span class="tex">i_L</span> must fall, so <span class="tex">V_o &gt; V_d</span></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/boost_off.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/boost_off.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -91,7 +91,7 @@
       <p class="t2"><a href="https://www.youtube.com/watch?v=SJz14z51BkE" target="_blank" rel="noopener">Su Koçu nasıl yapılır?</a>, <a href="https://www.youtube.com/watch?v=mFftIcH84Cg" target="_blank" rel="noopener">Su koçu</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/ram_pump.png" alt="Mechanical Analogy: Ram Pump" style="--w:912px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/ram_pump.png" alt="Mechanical Analogy: Ram Pump" style="--w:912px"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -176,7 +176,7 @@
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/boost_on_off_voltage.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/boost_on_off_voltage.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -188,13 +188,16 @@
 
 <section class="slide" data-title="Output Voltage">
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Output Voltage</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.05">
     <div class="txt">
       <p class="t3" data-step="1">Steady state: <span class="tex">i_L</span> ends each period where it started, so <span class="tex">\int_0^{T_s} v_L \, dt = 0</span></p>
       <p class="t2" data-step="2"><span class="tex">V_d \, D T_s + (V_d - V_o)(1-D) T_s = 0</span></p>
-      <p class="t1" data-step="3"><span class="tex">V_o = \dfrac{V_d}{1-D}</span></p>
+      <div class="callout" data-step="3"><span class="tex">V_o = \dfrac{V_d}{1-D}</span></div>
       <p class="t2" data-step="4">Neglecting losses: <span class="tex">V_d I_d = V_o I_o</span>, so <span class="tex">I_o = (1-D) I_d</span></p>
       <p class="t2" data-step="5">Like a DC transformer with a turns ratio of <span class="tex">(1-D):1</span> !</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B05_boost_volt_second.svg" alt="Inductor voltage with the equal areas A and B, and the inductor current of the boost converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -203,6 +206,7 @@
     <p>The terms with <span class="tex">V_dD</span> cancel, and <span class="tex">V_d=V_o(1-D)</span> remains.</p>
     <p><strong>Click 3.</strong> So <span class="tex">V_o=\dfrac{V_d}{1-D}</span>. For <span class="tex">D=0</span> the output equals the input, for <span class="tex">D=0.5</span> it is twice the input, for <span class="tex">D=0.75</span> four times.</p>
     <p><strong>Click 4 and 5.</strong> Power balance gives <span class="tex">I_o=(1-D)I_d</span>. The converter raises the voltage and lowers the current. It does not create power: a load current of 1 A at twice the voltage costs 2 A at the input.</p>
+    <p>The figure is drawn for <span class="tex">D=0.4</span>, so <span class="tex">V_o=1.67\,V_d</span> and area B has the height <span class="tex">0.67\,V_d</span>. Compare it with the buck converter: the shapes are the same, only the levels are different.</p>
   </aside>
 </section>
 
@@ -219,20 +223,48 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Step-Up (Boost) Converter: Ripple">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter: Ripple</h2></div></div>
+  <div class="body l-split even" style="--fs:1.05">
+    <div class="txt">
+      <p class="t2">Switch ON: <span class="tex">v_L = V_d</span></p>
+      <div class="callout"><span class="tex">\Delta i_L = \dfrac{V_d}{L}\, D T_s</span></div>
+      <p class="t2" data-step="1">Switch ON: the capacitor alone supplies <span class="tex">I_o</span></p>
+      <div class="callout" data-step="1"><span class="tex">\Delta V_o = \dfrac{I_o}{C}\, D T_s</span></div>
+      <p class="t2" data-step="2">50 V to 100 V, 5 A, 50 kHz, 100 µH, 100 µF: <b>5 A</b> and <b>0.5 V</b></p>
+      <p class="t2" data-step="3">The diode current jumps by 12.5 A: hard work for the capacitor</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B05_boost_ripple.svg" alt="Inductor current, diode current and output ripple of the boost converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both formulas come from the interval in which the switch is on, because then everything is simple: the inductor sees <span class="tex">V_d</span>, and the capacitor sees <span class="tex">-I_o</span>.</p>
+    <p><strong>Click 1.</strong> The diode is off during <span class="tex">DT_s</span>. The capacitor loses the charge <span class="tex">I_oDT_s</span>, and its voltage falls along a straight line.</p>
+    <p><strong>Click 2.</strong> These are the values of the live page, with a capacitor of 100 µF. <span class="tex">D=0.5</span> and <span class="tex">T_s=20</span> µs give <span class="tex">\Delta i_L=\dfrac{50}{10^{-4}}\cdot10^{-5}=5</span> A and <span class="tex">\Delta V_o=\dfrac{5}{10^{-4}}\cdot10^{-5}=0.5</span> V. The average input current is <span class="tex">I_d=I_o/(1-D)=10</span> A, so <span class="tex">i_L</span> moves between 7.5 A and 12.5 A.</p>
+    <p><strong>Click 3.</strong> In the buck converter the capacitor receives the small ripple of the inductor. Here it receives the full pulses of the diode current minus <span class="tex">I_o</span>. For the same power a boost converter therefore needs a larger output capacitor with a low series resistance.</p>
+    <p>Assumptions: ideal elements, continuous conduction, constant load current.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Example: Toyota Prius">
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Example: Toyota Prius</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.1">
     <div class="txt">
-      <p class="t2">Battery: about 200 V. Motor drive: up to 650 V</p>
+      <p class="t2">Battery: about 200 V. Motor drive: up to 650&nbsp;V</p>
       <p class="t2" data-step="1">What is the duty cycle at 650 V?</p>
       <p class="t2" data-step="2"><span class="tex">1 - D = 200/650 = 0.31</span>, so <span class="tex">D = 0.69</span></p>
       <p class="t2" data-step="3">Higher voltage: less current for the same motor power, so thinner wires and less loss</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B05_prius.svg" alt="Battery, boost converter, inverter and motor with the voltages and currents at 50 kW" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>A hybrid car needs a small battery and a powerful motor. The battery has about 200 V, the motor drive works with up to 650 V, and a boost converter connects them.</p>
     <p><span class="tex d">\frac{V_o}{V_d}=\frac{1}{1-D} \;\Rightarrow\; 1-D=\frac{200}{650}=0.31 \;\Rightarrow\; D=0.69</span></p>
     <p><strong>Click 3.</strong> Why the effort? For 50 kW the motor side carries <span class="tex">50\,000/650=77</span> A of DC current instead of 250 A at 200 V. Losses grow with <span class="tex">I^2</span>, so the same wires lose about ten times less. The higher voltage also lets the motor reach a higher speed. The battery side still carries the large current, but over a short distance.</p>
+    <p>The figure shows the DC currents at 50 kW without losses. The thickness of the lines follows the current. The power is the same at every point of the chain.</p>
   </aside>
 </section>
 
@@ -244,7 +276,7 @@
       <p class="t2" data-step="1"><span class="tex">\dfrac{V_o}{V_d} = \dfrac{T_s}{t_{off}} = \dfrac{1}{1-D}</span></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="../img/boost_ideal.svg" alt="Ideal vs. Reality" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/boost_ideal.svg" alt="Ideal vs. Reality" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -256,11 +288,35 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Ideal vs. Reality: Winding Resistance">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Ideal vs. Reality: Winding Resistance</h2></div></div>
+  <div class="body l-split even" style="--fs:1.05">
+    <div class="txt">
+      <p class="t2">The winding takes <span class="tex">r_L I_L</span> all the time:</p>
+      <p class="t2"><span class="tex">V_d - r_L I_L = (1-D)\, V_o</span></p>
+      <p class="t2" data-step="1">Insert <span class="tex">I_L = \dfrac{I_o}{1-D}</span> and <span class="tex">I_o = \dfrac{V_o}{R}</span>:</p>
+      <div class="callout" data-step="1"><span class="tex">\dfrac{V_o}{V_d} = \dfrac{1}{1-D}\cdot\underbrace{\dfrac{1}{1 + \dfrac{r_L}{R(1-D)^2}}}_{\eta}</span></div>
+      <p class="t2" data-step="2">Maximum <span class="tex">\tfrac{1}{2}\sqrt{R/r_L}</span>. With <span class="tex">r_L</span> = 1 % of <span class="tex">R</span>: <b>5 times</b>, at 50&nbsp;% efficiency</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B05_boost_gain.svg" alt="Voltage ratio and efficiency of the boost converter for three winding resistances" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The previous slide shows that the real curve falls. This slide calculates it with only one parasitic element, the winding resistance.</p>
+    <p>The average of the inductor voltage is zero. The source gives <span class="tex">V_d</span>, the resistance takes <span class="tex">r_LI_L</span>, and the node after the inductor has the average voltage <span class="tex">(1-D)V_o</span>, because it is at <span class="tex">V_o</span> only while the switch is off.</p>
+    <p><strong>Click 1.</strong> The inductor current grows as <span class="tex">1/(1-D)</span>. Its loss <span class="tex">r_LI_L^2</span> grows with the square. The first factor of the result is the ideal ratio, the second is the efficiency <span class="tex">V_oI_o/(V_dI_d)</span>.</p>
+    <p><strong>Click 2.</strong> Set the derivative to zero: the maximum lies at <span class="tex">1-D=\sqrt{r_L/R}</span>. There the bracket is <span class="tex">1+1</span>, so the efficiency is exactly 50 %, for every <span class="tex">r_L</span>. The highest voltage is therefore never a useful operating point. A good design stays far to the left: at <span class="tex">D=0.5</span> and <span class="tex">r_L/R=1\,\%</span> the efficiency is still 96 %.</p>
+    <p>There is a second danger. To the right of the maximum a larger <span class="tex">D</span> <em>lowers</em> the output. A controller that raises <span class="tex">D</span> to get more voltage would then run to <span class="tex">D=1</span>. Real controllers limit the duty cycle.</p>
+    <p>The model leaves out the voltage drops of switch and diode and the switching losses, which lower the curve further. <span class="tex">R</span> is the load resistance.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="USB Killer">
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>USB Killer</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/usb_killer.jpeg" alt="USB Killer" style="--w:1205px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/usb_killer.jpeg" alt="USB Killer" style="--w:1205px"></figure>
     </div>
     <div class="txt">
       <ul><li class="t2"> <a href="https://usbkill.com/" target="_blank" rel="noopener">USB Killer</a>, <a href="https://www.youtube.com/watch?v=zXMEeIRAa_g" target="_blank" rel="noopener">USB Killer Tests</a> </li>
@@ -277,7 +333,7 @@
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>USB Killer</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/usb_killer.jpeg" alt="USB Killer" style="--w:1205px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/usb_killer.jpeg" alt="USB Killer" style="--w:1205px"></figure>
     </div>
     <div class="txt">
       <p class="t2">Charges capacitors to about 200 V from 5 V USB, then discharges them into the data lines!</p>
@@ -288,7 +344,7 @@
   </div>
   <aside class="notes">
     <p><strong>Click 1.</strong> The ideal boost formula gives <span class="tex">D=1-\dfrac{5}{200}=0.975</span>. The voltage ratio is 40.</p>
-    <p><strong>Click 2.</strong> The last slide with the real curve tells you that this does not work: with ordinary parasitic resistances the ratio never reaches 40. The switch would be off for only 2.5 % of the period, the peak current would be high, and the switch would have to carry this current <em>and</em> block 200 V.</p>
+    <p><strong>Click 2.</strong> The formula for the winding resistance tells you that this does not work. A maximum of 40 needs <span class="tex">\frac12\sqrt{R/r_L}=40</span>, so <span class="tex">r_L</span> must be below <span class="tex">R/6400</span>, and even then half of the power is lost. The switch would be off for only 2.5 % of the period, the peak current would be high, and the switch would have to carry this current <em>and</em> block 200 V.</p>
     <p>Circuits with a transformer or coupled inductor solve the problem: the turns ratio provides most of the step, and the duty cycle stays in a comfortable range. EE463 treats them (flyback converter).</p>
   </aside>
 </section>

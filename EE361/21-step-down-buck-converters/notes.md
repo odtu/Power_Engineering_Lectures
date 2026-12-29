@@ -5,6 +5,8 @@ A transformer cannot change a DC voltage, because its flux must change with time
 - **Boost**: the output is higher, for example from a battery to a motor drive.
 - **Buck-boost**: the output can be lower or higher. This helps when a battery starts above the desired voltage and ends below it.
 
+The figure shows a phone. One lithium cell gives 4.2 V when it is full and about 2.8 V when it is empty. The processor needs 1 V, always below the battery: buck. A 5 V output is always above it: boost. The 3.3 V supply is the difficult one, because the battery starts above and ends below it: buck-boost.
+
 ## 3. Let's start with a simple Step down Converter
 The task: a source of 100 V must supply a 5 Ω load with 50 V. The load current is $I=50/5=10$ A and the load power is $50\times10=500$ W.
 
@@ -20,8 +22,8 @@ There is a second problem. If the load current changes, the voltage drop changes
 ## 5. Series Regulator (Transistor in linear mode)
 A transistor replaces the adjustable resistor. The circuit compares the output voltage with $V_{ref}$, amplifies the difference and drives the base. If the output is too low, the transistor conducts more. The output voltage stays constant without any manual adjustment.
 
-The loss has not changed. The transistor still carries 10 A with 50 V across it, so it burns about 500 W. In general the efficiency of a linear regulator is
-$$\eta=\frac{V_o I}{V_g I}=\frac{V_o}{V_g}$$
+The loss has not changed. The transistor still carries 10 A with 50 V across it, so it burns about 500 W. Source and load carry the same current, so in general the efficiency of a linear regulator is
+$$\eta=\frac{V I}{V_g I}=\frac{V}{V_g}$$
 
 Linear regulators are still used where the voltage difference or the current is small, because their output is very clean and they need no inductor.
 
@@ -81,6 +83,8 @@ $$V_o=\frac{1}{T_s}\int_0^{T_s}v_o\,dt=\frac{V_d\,t_{on}}{T_s}=D\,V_d$$
 For our task: $D=50/100=0.5$. The switch is closed half of the time.
 
 The frequency does not appear in the result. It decides only how small the filter can be. Changing $D$ at a constant frequency is called pulse width modulation (PWM).
+
+The figure has a 100 V input and three duty cycles. The period is the same, only the width of the pulse changes, and the average follows it exactly.
 
 ## 13. Let's make the output voltage smoother
 The voltage before the filter, $v_{oi}$, contains the wanted DC part and an AC part at the switching frequency and its multiples. A low-pass filter passes the first and stops the second. $L$ and $C$ do this without loss, a resistor would not.
@@ -147,6 +151,8 @@ The result agrees with the average of the chopped voltage. This is no surprise: 
 
 The formula holds as long as the inductor current never reaches zero (continuous conduction). At light load the diode stops the current for part of the period, and the output voltage becomes higher than $D\,V_d$.
 
+The figure is drawn for $D=0.4$. Area A is high and short, area B is low and long. The slope of the current is $v_L/L$ in each interval, so equal areas and equal rise and fall are the same statement.
+
 ## 21. Step-Down (Buck) Converter
 The ideal converter has no loss, so input and output power are equal:
 $$V_dI_d=V_oI_o \quad\Rightarrow\quad I_o=\frac{V_d}{V_o}I_d=\frac{I_d}{D}$$
@@ -155,7 +161,49 @@ For our example: 100 V and 5 A at the input, 50 V and 10 A at the output, 500 W 
 
 The step-down converter lowers the voltage and raises the current, like a transformer with the turns ratio $1:D$. Unlike a transformer it works with DC, its ratio can be changed at any time, and it gives no galvanic isolation.
 
-## 22. Try It: Buck Converter Basics
+The figure shows where the current ratio comes from. The inductor carries 10 A all the time. The source delivers it only while the switch is on, half of the period, so its average is 5 A. The diode carries it in the other half. The source therefore sees steps of 10 A, and a capacitor at the input must supply them.
+
+## 22. Current Ripple: How Large Must L Be?
+The volt-second balance gives the average values but not the size of the inductor. That follows from the ripple.
+
+**Click 1.** The voltage across the inductor is constant during $t_{on}$, so the current rises along a straight line: slope times time. $\Delta i_L$ is the peak-to-peak value.
+
+**Click 2.** The product $D(1-D)$ is largest at $D=0.5$, where it is 1/4. Our converter works in the worst case.
+
+**Click 3.** $\dfrac{100\cdot0.25}{250\cdot10^{-6}\cdot50\cdot10^3}=2$ A. A ripple of 20 to 40 % of the load current is a usual choice: a smaller one needs a large inductor, a larger one increases the losses. Twice the frequency allows half the inductance. This is why converters became small when the switches became fast.
+
+**Click 4.** The current swings 1 A above and below its average. If the load takes less than 1 A, the current would have to become negative, but the diode blocks. It stays at zero for a part of the period, and the output rises above $D\,V_d$. This is discontinuous conduction; EE463 treats it.
+
+## 23. Voltage Ripple: How Large Must C Be?
+Until now $V_o$ was constant because $C$ was *large*. This slide says how large.
+
+**Click 1.** Look at the upper curve. While $i_L$ is above $I_o$, the capacitor is charged. This lasts for half of a period, and the height of the triangle is half of the peak-to-peak ripple.
+
+**Click 2.** The voltage rises by $\Delta Q/C$, from its minimum at 5 µs to its maximum at 15 µs. Note the delay: the voltage is highest when the current crosses zero, not when the current is highest.
+
+**Click 3.** $\dfrac{2}{8\cdot100\cdot10^{-6}\cdot50\cdot10^3}=0.05$ V.
+
+**Click 4.** A real capacitor has a small series resistance $r_C$. The ripple current produces the voltage $2\,\text{A}\cdot30\,\text{m}\Omega=60$ mV across it, more than the capacitor itself. Both parts have their peaks at different times, so the total is 68 mV and not 110 mV. With electrolytic capacitors the resistance usually decides the ripple, and designers choose the capacitor by its resistance and its current rating.
+
+Assumption: the load current is constant, so the whole ripple flows into $C$.
+
+## 24. Real Buck Converter: Where Is the Loss?
+The purple elements make the converter real: the on-state resistance of the switch, the forward voltage of the diode, and the resistance of the winding.
+
+The formula comes from the same balance as before. During $DT_s$ the inductor sees $V_d-R_{DS}I_o-r_LI_o-V_o$, during $(1-D)T_s$ it sees $-V_F-r_LI_o-V_o$. Set the average to zero and solve for $V_o$.
+
+**Click 1.** Values: $V_F=0.9$ V, $r_L=30$ mΩ, $R_{DS}=50$ mΩ, 100 ns for the two switching transitions together, 50 kHz.
+
+- Diode: $V_FI_o(1-D)=4.5$ W
+- Inductor: $r_LI_o^2=3$ W
+- Switch, conducting: $R_{DS}I_o^2D=2.5$ W
+- Switching: $\frac12V_dI_o\cdot100\,\text{ns}\cdot f_s=2.5$ W (the orange bar; EE463 derives it)
+
+The bars use $D=0.5$. The controller corrects the small voltage drop by raising $D$ to 0.51.
+
+**Click 2.** At a low output voltage the diode conducts for most of the period, and its 0.5 V is half of the output voltage. With $D=1.5/12.5=0.12$ the diode loses $0.88\cdot0.5=0.44$ W for each ampere, while the load gets 1 W: $\eta=1/1.44=69\,\%$. For this reason the supplies of processors replace the diode by a second MOSFET. This is the synchronous buck converter.
+
+## 25. Try It: Buck Converter Basics
 The page uses the example of this lecture: 100 V input, 5 Ω load.
 
 - Press "Switch ON" and "Switch OFF" and follow the current path. The current through $R$ hardly changes.
@@ -164,7 +212,7 @@ The page uses the example of this lecture: 100 V input, 5 Ω load.
 
 Watch the slopes of $i_L$. With a small $D$ the current rises steeply for a short time and falls slowly for a long time.
 
-## 23. Summary
+## 26. Summary
 Four sentences to remember. A resistor or a linear transistor pays for the voltage difference with heat. A switch chops the voltage instead, and the average follows the duty cycle. The inductor and the capacitor make it smooth, and the diode gives the inductor current a path when the switch is open. The converter then behaves like an ideal DC transformer.
 
 The answer to the last question is yes. If the same parts are arranged in another order, so that the inductor sits at the input, the voltage rises.

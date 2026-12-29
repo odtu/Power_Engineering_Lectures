@@ -6,127 +6,106 @@
 <title>Thermal Network Explorer</title>
 
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --q:#2563eb; --d:#7c3aed; --ok:#047857; --blue:#2563eb; --sat:#dc2626; --tgt:#ea580c;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:980px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
-  header p{margin:0 0 4px;color:var(--muted)}
-  body.embed header, body.embed .quiz{display:none}
-  svg{width:100%;height:auto;display:block;user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .controls{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:4px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:150px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
-  .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .buttons .lbl{font-size:12px;color:var(--muted);margin-right:-2px}
-  .sep{width:1px;height:22px;background:var(--grid);margin:0 4px}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  button:hover{background:#f3f4f6}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
-  input[type=range]{height:28px;touch-action:pan-y}
-  .explain{margin-top:6px;padding:6px 11px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;min-height:3.2em}
-  .explain.bad{border-color:#fecaca;background:#fef2f2}
-  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3px 14px;
-    margin-top:6px;background:var(--panel);padding:7px 11px;border-radius:8px;border:1px solid var(--grid)}
-  .readout .k{color:var(--muted)}
-  .warn{color:var(--sat);font-weight:700}
-  .good{color:var(--ok);font-weight:700}
-  .quiz{margin-top:10px;background:var(--panel);border:1px solid var(--grid);border-radius:8px;padding:7px 11px}
-  .quiz h3{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  .quiz .q{font-weight:600}
-  .quiz .a{margin-top:6px;display:none;border-left:3px solid var(--ok);padding:2px 0 2px 10px}
-  .quiz .a .ans{color:var(--ok);font-weight:600}
-  .quiz .row{display:flex;gap:6px;margin-top:6px}
-  .nav{font-size:13px;margin:0 0 2px;color:var(--muted)}
-  .nav a{color:var(--blue);text-decoration:none;margin-right:10px}
-  .nav b{margin-right:10px;color:var(--fg)}
-  body.embed .wrap{padding:0 6px 4px}
-  body.embed #net{max-height:320px}
-  body.embed .controls{gap:3px 12px;margin-top:0}
-  body.embed .buttons{gap:4px}
-  body.embed button{font-size:12px;padding:2px 8px}
-  body.embed .slider input{height:22px}
-  body.embed .slider label{font-size:13px;min-width:140px}
-  body.embed .explain{font-size:12.5px;padding:3px 9px;margin-top:3px;min-height:0}
-  body.embed .readout{font-size:12px;margin-top:3px;padding:3px 9px;gap:0 10px;grid-template-columns:repeat(3,1fr)}
-  body.embed .xtra{display:none}
-  @media (max-height:500px){header{display:none}}
-  @media (max-width:640px){
-    .wrap{padding:4px 8px 12px}
-    header h1{font-size:26px}
-    .controls{gap:10px;margin-top:8px}
-    .slider{flex:1 1 100%}
-    .slider label{min-width:150px;font-size:15px}
-    input[type=range]{height:36px}
-    input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
-    input[type=range]::-moz-range-thumb{width:26px;height:26px}
-    .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:15px;padding:6px 4px}
-    .buttons .lbl{width:100%}
-    .sep{display:none}
-    .readout{grid-template-columns:1fr;font-size:13px}
-    body.embed .readout{grid-template-columns:1fr 1fr}
-  }
+  html,body{margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:12px 20px 24px}
+  header h1{margin:0} header p{margin:6px 0 10px;color:var(--muted)}
+  .by{font-size:15px;color:var(--muted);margin:2px 0}
+  .nav a{color:var(--v);text-decoration:none;margin-right:14px} .nav b{margin-right:14px}
+  body.embed header, body.embed .quiz, body.embed .page{display:none}
+  svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+  .slider{display:flex;align-items:center;gap:10px;flex:1 1 250px;min-width:0}
+  .slider label{white-space:nowrap} .slider input{flex:1;min-width:0;height:28px;touch-action:pan-y}
+  .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .buttons .lbl{color:var(--muted)}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap} button:disabled,input:disabled{opacity:.4}
+  .hide{display:none!important}
+  .info{display:flex;flex-direction:column;gap:10px} .explain{padding:8px 14px} body.embed .explain{line-height:1.3}
+  .warn{color:var(--sat);font-weight:700} .good{color:var(--ok);font-weight:700} .k{color:var(--muted)}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:3px 22px}
+  .quiz{background:var(--panel);padding:10px 16px} .quiz h3{margin:0 0 4px;color:var(--muted);font-weight:400} .quiz .q{font-weight:700}
+  .quiz .a{margin-top:8px;display:none;border-left:4px solid var(--ok);padding:2px 0 2px 12px} .quiz .ans{color:var(--ok);font-weight:700} .quiz .row{margin-top:8px}
+  @media (min-width:900px){ body:not(.embed) .pl{display:grid;gap:12px 28px;align-items:start;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:auto auto 1fr}
+    body:not(.embed) .pl > *{grid-column:1/-1} body:not(.embed) .pl > .vis{grid-area:2/1} body:not(.embed) .pl > .info{grid-area:3/1} body:not(.embed) .pl > .curves{grid-area:2/2/4/3} }
+  @media (max-width:899px){ .pl > *{margin-bottom:10px} }
+  @media (max-width:640px){ .wrap .key{gap:2px 10px} .wrap .key b{font-size:20px} .wrap .key small{font-size:13px} .wrap{padding:6px 10px 14px} .slider{flex:1 1 100%} input[type=range]{height:36px!important} .buttons button{min-height:42px} .readout{grid-template-columns:1fr} }
 </style>
+<link rel="stylesheet" href="powerlab.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
-    <h1>Thermal Network Explorer</h1>
+    <h1>Thermal Network Explorer</h1><div class="by">By Ozan Keysan, PowerLab layout</div>
     <div class="nav"><b>Steady state</b><a href="heatsink_explorer.html">Heat sink design →</a></div>
     <p>STGW40H120DF2: IGBT and diode chips in one TO-247 (R<sub>jc</sub> = 0.32 K/W and 1.3 K/W, T<sub>j,max</sub> = 175 °C). The height of each node is its temperature; each step up is ΔT = P·R. Identical devices can share one heat sink.</p>
   </header>
 
-  <svg id="net" viewBox="0 0 560 338" role="img" aria-label="Thermal ladder drawn as a temperature staircase from ambient to the junctions"></svg>
+  <div class="vis"><svg id="stack" role="img" aria-label="Chips, case, interface and heat sink, coloured by temperature, with the heat flowing down"></svg></div>
+  <div class="curves"><svg id="net" role="img" aria-label="Thermal ladder drawn as a temperature staircase from ambient to the junctions"></svg></div>
 
   <div class="controls">
-    <div class="buttons">
-      <span class="lbl">Interface:</span>
-      <button data-tim="dry">Dry contact</button><button data-tim="grease">Grease</button><button data-tim="pad">Insulating pad</button><button data-tim="mica">Mica + grease</button><button id="nohs">No heat sink</button>
-    </div>
-    <div class="buttons">
-      <span class="lbl">Ambient:</span>
-      <button data-ta="25">25 °C lab</button><button data-ta="40">40 °C cabinet</button><button data-ta="70">70 °C commercial</button><button data-ta="85">85 °C industrial</button>
-    </div>
-    <div class="slider"><label for="pq"><span id="pql">P<sub>IGBT</sub></span> = <span id="pqv"></span></label><input id="pq" type="range" min="0" max="100" step="1"></div>
-    <div class="slider"><label for="pd">P<sub>diode</sub> = <span id="pdv"></span></label><input id="pd" type="range" min="0" max="40" step="1"></div>
+    <div class="buttons"><button data-tim="grease">Grease</button><button data-tim="dry">Dry</button><button data-tim="pad">Pad</button><button data-tim="mica">Mica</button><button id="nohs">No heat sink</button></div>
+    <div class="slider"><label for="pq"><span id="pql" style="font-weight:400">P<sub>IGBT</sub></span> = <span id="pqv"></span></label><input id="pq" type="range" min="0" max="100" step="1"></div>
     <div class="slider" id="rsabox"><label for="rsa">R<sub>sa</sub> = <span id="rsav"></span></label><input id="rsa" type="range" min="-1" max="0.7" step="0.005"></div>
-    <div class="slider"><label for="nd">devices on sink = <span id="ndv"></span></label><input id="nd" type="range" min="1" max="6" step="1"></div>
-    <div class="slider"><label for="tt">target T<sub>j</sub> = <span id="ttv"></span></label><input id="tt" type="range" min="100" max="175" step="5"></div>
-    <div class="buttons">
-      <button id="tdep">IGBT loss rises with T<sub>j</sub>: off</button>
-      <button id="solve">Set R<sub>sa</sub> to the largest allowed</button>
-      <button id="reset">Slide example</button>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+      <div class="buttons"><span class="lbl">Ambient:</span><button data-ta="25">25 °C lab</button><button data-ta="40">40 °C cabinet</button><button data-ta="70">70 °C commercial</button><button data-ta="85">85 °C industrial</button></div>
+      <div class="slider"><label for="pd">P<sub>diode</sub> = <span id="pdv"></span></label><input id="pd" type="range" min="0" max="40" step="1"></div>
+      <div class="slider"><label for="nd">devices on sink = <span id="ndv"></span></label><input id="nd" type="range" min="1" max="6" step="1"></div>
+      <div class="slider"><label for="tt">target T<sub>j</sub> = <span id="ttv"></span></label><input id="tt" type="range" min="100" max="175" step="5"></div>
+      <div class="buttons"><button id="tdep">IGBT loss rises with T<sub>j</sub>: off</button><button id="solve">Set R<sub>sa</sub> to the largest allowed</button><button id="reset">Slide example</button></div>
     </div>
   </div>
 
-  <div class="explain" id="explain"></div>
-  <div class="readout" id="out"></div>
-
-  <div class="quiz">
-    <h3>Check yourself <span id="qn"></span></h3>
-    <div class="q" id="qq"></div>
-    <div class="a" id="qa"></div>
-    <div class="row buttons"><button id="qshow">Show answer</button><button id="qnext">Next ▶</button></div>
+  <div class="info">
+    <div class="key" id="key"></div>
+    <div class="explain" id="explain"></div>
   </div>
+  <div class="readout page" id="out"></div>
+  <div class="quiz"><h3>Check yourself <span id="qn"></span></h3><div class="q" id="qq"></div><div class="a" id="qa"></div>
+    <div class="row buttons"><button id="qshow">Show answer</button><button id="qnext">Next ▶</button></div></div>
 </div>
 
 <script>
 (() => {
+  // ---------- page helpers: drawing in pixels, current paths with moving dots, questions ----------
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), EMB = q.has('embed'); if (EMB) document.body.classList.add('embed');
+  const BL = '#1f4e9c', RD = '#cf0a2c', GN = '#2e7d32', OR = '#d97706', PU = '#7b3fa0', INK = '#222', MU = '#6b6b6b', GR = '#e2e2e2', ID = '#c4c4c4', LOAD = '#333';
+  const size = (svg, h) => { const b = svg.parentNode, W = Math.max(460, Math.round(b.clientWidth)), H = EMB && b.matches('.curves, .fill') ? Math.round(b.clientHeight) : h; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return [W, H]; };
+  const sb = (a, b, r = '') => `${a}<tspan dy="4" font-size=".76em">${b}</tspan>` + (r ? `<tspan dy="-4">${r}</tspan>` : '');
+  const T = (x, y, s, o = {}) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.fs || 16}" fill="${o.c || INK}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 400}"${o.id ? ` id="${o.id}"` : ''} class="halo"${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${s}</text>`;
+  const ln = (x1, y1, x2, y2, c = INK, w = 2, da = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${da ? ` stroke-dasharray="${da}"` : ''} stroke-linecap="round"/>`;
+  const pa = (d, c = INK, w = 2, da = '', f = 'none') => `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"${da ? ` stroke-dasharray="${da}"` : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
+  const rc = (x, y, w, h, f, c = 'none', o = '') => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${f}" stroke="${c}" ${o}/>`;
+  const ci = (x, y, r, f, c = 'none', w = 2, o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}" ${o}/>`;
+  const poly = pts => !pts.length ? 'M0 0' : 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+  const stepOf = (r, n = 4) => { const p = 10 ** Math.floor(Math.log10(r / n)); return [1, 2, 2.5, 5, 10].map(m => m * p).find(s => r / s <= n + 0.01); };
+  // axis box with grid lines; returns the drawing and the scale
+  const panel = (x0, x1, y0, y1, lo, hi, o = {}) => { const y = v => y1 - (v - lo) / (hi - lo) * (y1 - y0), st = o.step || stepOf(hi - lo, o.n || 4); let s = '';
+    for (let v = Math.ceil(lo / st - 1e-6) * st; v <= hi + st * 1e-6; v += st) s += ln(x0, y(v), x1, y(v), Math.abs(v) < st / 1e3 ? '#9a9a9a' : GR, 1) + T(x0 - 7, y(v) + 5, +v.toFixed(3), { a: 'end', fs: 15, c: MU });
+    if (o.title) s += T(x0, y0 - 8, o.title, { c: o.c, w: 700 }); if (o.right) s += T(x1, y0 - 8, o.right, { a: 'end', c: o.rc || MU }); return { s, y }; };
+  // circuit parts, centred on (x, y); the wire behind is covered
+  const zig = (x, y, c = INK, h = 44) => rc(x - 4, y - h / 2, 8, h, '#fff') + pa(`M${x} ${y - h / 2}` + [0, 1, 2, 3, 4, 5].map(k => `L${x + (k % 2 ? -8 : 8)} ${y - h / 2 + h * (k + .5) / 6}`).join('') + `L${x} ${y + h / 2}`, c, 2.4);
+  const coil = (x, y, c = OR, n = 4, r = 8) => rc(x - n * r, y - 4, 2 * n * r, 8, '#fff') + pa(`M${x - n * r} ${y}` + `a${r} ${r} 0 0 1 ${2 * r} 0`.repeat(n), c, 3);
+  const capa = (x, y, c = PU, w = 15) => rc(x - 5, y - 5, 10, 10, '#fff') + ln(x - w, y - 5, x + w, y - 5, c, 3.4) + ln(x - w, y + 5, x + w, y + 5, c, 3.4);
+  const diode = (x, y, up = true, id = '') => { const s = up ? 1 : -1; return `<g${id ? ` id="${id}"` : ''} fill="#fff" stroke="${INK}"><path d="M${x - 11} ${y + 9 * s}H${x + 11}L${x} ${y - 9 * s}Z" stroke-width="2" stroke-linejoin="round"/><path d="M${x - 12} ${y - 10 * s}H${x + 12}" stroke-width="3"/></g>`; };
+  const lit = (id, on, c = GN) => { const g = $(id); if (g) { g.setAttribute('fill', on ? c : '#fff'); g.setAttribute('stroke', on ? c : '#9a9a9a'); } };
+  const src = (x, y, r = 19, ac = false) => ci(x, y, r, '#fff', INK) + (ac ? pa(`M${x - 10} ${y}c4 -11 7 -11 10 0c3 11 6 11 10 0`, INK, 2) : T(x, y - 3, '+', { a: 'middle' }) + T(x, y + 14, '−', { a: 'middle' }));
+  const dot = (x, y) => ci(x, y, 3.6, INK);
+  // current paths: pale while idle, coloured with moving dots while they conduct; speed follows the current
+  const flow = { B: [], P: {}, start() { this.B = []; }, add(key, d, c, w = 2.6, dw = 7) { this.B.push([key, c]); return `<path data-f="${key}" d="${d}" fill="none" stroke="${ID}" stroke-width="${w}" stroke-linejoin="round"/><path data-fm="${key}" d="${d}" fill="none" stroke="${c}" stroke-width="${dw}" stroke-linecap="round" stroke-dasharray="0 17" opacity="0"/>`; },
+    move(I, full, dt) { for (const [key, c] of this.B) { const u = I[key] / full || 0, on = Math.abs(u) > 0.012; this.P[key] = ((this.P[key] || 0) - Math.sign(u) * Math.min(1, Math.abs(u)) ** .7 * 75 * dt) % 17; const a = document.querySelector(`[data-f="${key}"]`), b = document.querySelector(`[data-fm="${key}"]`); if (!a) continue; a.setAttribute('stroke', on ? c : ID); b.setAttribute('opacity', on ? 1 : 0); b.setAttribute('stroke-dashoffset', this.P[key].toFixed(2)); } } };
+  const key3 = a => $('key').innerHTML = a.map(([l, v, s, c]) => `<div><small>${l}</small><b style="color:${c || INK}">${v}</b><small>${s}</small></div>`).join('');
+  const say = h => $('explain').innerHTML = h.replace(/(\d) (?=(?:%|°C|V|A|W|K\/W|Ω|mH|µH|nH|nF|pF|µF|mm|m\/s|ns|µs|MHz|kHz|W\/)(?![a-z]))/g, '$1\u00a0');
+  if ($('more')) { $('more').onclick = () => $('morebox').classList.toggle('open'); document.addEventListener('pointerdown', e => { if (!e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); }); }
+  let play = !matchMedia('(prefers-reduced-motion: reduce)').matches; const setPlay = v => { play = v; if ($('play')) $('play').textContent = v ? '❚❚ Pause' : '▶ Play'; }; if ($('play')) { $('play').onclick = () => setPlay(!play); setPlay(play); }
+  const loop = fn => { let t0 = 0; const f = t => { const dt = Math.min(.05, (t - t0) / 1e3); t0 = t; fn(dt); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const quiz = QZ => { let k = 0; const show = () => { $('qn').textContent = `(${k + 1}/${QZ.length})`; $('qq').innerHTML = QZ[k][0]; $('qa').innerHTML = '<span class="ans">Answer: </span>' + QZ[k][1]; $('qa').style.display = 'none'; }; $('qshow').onclick = () => $('qa').style.display = 'block'; $('qnext').onclick = () => { k = (k + 1) % QZ.length; show(); }; show(); };
+  const refit = fn => { let w = innerWidth, h = innerHeight; addEventListener('resize', () => { if (innerWidth !== w || EMB && innerHeight !== h) { w = innerWidth; h = innerHeight; fn(); } }); };
   const RJQ = 0.32, RJD = 1.3, TJMAX = 175, RJA = 50, RCA = RJA - 0.5;
   // E_on+E_off: 2.32 mJ at 25 °C -> 4.27 mJ at 175 °C (datasheet): +0.56 %/K
   const ALPHA = 0.0056;
   const TIM = {dry: [1.0, 'dry contact'], grease: [0.2, 'grease'], pad: [0.6, 'insulating pad'], mica: [0.8, 'mica + grease']};
-  const $ = id => document.getElementById(id);
-  const q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
 
   const S = {};
   function preset() {
@@ -170,133 +149,91 @@
     const rsaMax = Pt > 0 ? (tsMax - S.ta) / (N * Pt) : Infinity;
     return {runaway: false, gain, rcs, tjq, tjd, tc, ts, PQ, P, rsaMax, limit};
   }
-
-  // ---------- drawing ----------
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = $('net');
-  function el(tag, at, txt) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.innerHTML = txt; svg.appendChild(e); return e; }
-  const tcol = T => { const u = Math.max(0, Math.min(1, (T - 25) / 150)); return `hsl(${220 - 220 * u},75%,${45 - 5 * u}%)`; };
   const f0 = x => x.toFixed(0), f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
+  // temperature colours: grey-blue 25 °C, yellow, orange, red, dark red 175 °C (the limit)
+  const SC = [[25, 205, 216, 228], [55, 246, 214, 122], [90, 240, 150, 50], [135, 214, 40, 40], [175, 115, 8, 30]];
+  const tcol = (T, k = 1) => { const t = Math.max(25, Math.min(175, T)); let j = 0; while (j < 3 && t > SC[j + 1][0]) j++; const a = SC[j], b = SC[j + 1], u = (t - a[0]) / (b[0] - a[0]); return 'rgb(' + [1, 2, 3].map(i => { const c = a[i] + (b[i] - a[i]) * u; return Math.round(k > 1 ? c + (255 - c) * (k - 1) : c * k); }).join() + ')'; };
 
+  // ---------- the parts on top of each other ----------
+  const fc = (p, f) => `<path d="M${p.map(v => v.map(z => z.toFixed(1)).join(' ')).join('L')}Z" fill="${f}" stroke="#4a3030" stroke-width="1" stroke-linejoin="round"/>`;
+  const block = (x, y, w, h, col, d = 1) => { const a = 46 * d, b = -26 * d, c = typeof col === 'number' ? [tcol(col), tcol(col, 1.35), tcol(col, .8)] : col; return fc([[x, y], [x + w, y], [x + w + a, y + b], [x + a, y + b]], c[1]) + fc([[x + w, y], [x + w + a, y + b], [x + w + a, y + h + b], [x + w, y + h]], c[2]) + fc([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], c[0]); };
+  const LAY = { dry: ['#fff', '#fff', '#eee'], grease: ['#efe9d8', '#f8f5ec', '#d5ccb2'], pad: ['#9db8d6', '#c4d5e8', '#7f9dbf'], mica: ['#d8c48c', '#eadfba', '#b9a56d'] }, LNAME = { dry: 'air gaps', grease: 'grease', pad: 'pad', mica: 'mica + grease' };
+  function stack(m) {
+    const svg = $('stack'), [W, H] = size(svg, 262), hot = m.runaway, tq = hot ? 250 : m.tjq, td = hot ? 250 : m.tjd, tc = hot ? 220 : m.tc, ts = hot ? 200 : m.ts, bx = 18, bw = W - 176, N = S.nohs ? 1 : S.n, yB = S.nohs ? 150 : 128; let g = ''; flow.start(); const F = (k, d) => flow.add(k + 'u', d, INK, 0, 9) + flow.add(k, d, '#fff', 0, 5.6);   // white dots with a dark edge: heat
+    const lx = W - 104, lab = (y, a, b, x1, y1) => T(lx, y, a, { fs: 15, c: MU }) + T(lx, y + 18, b, { w: 700 }) + ln(lx - 5, y - 4, x1, y1, '#8a8a8a', 1);
+    const len = S.nohs ? 0 : 26 + 58 * (0.7 - Math.log10(S.rsa)) / 1.7, nf = 13, fw = 9, dots = [];
+    if (!S.nohs) {
+      for (let k = 0; k < nf; k++) g += block(bx + k * (bw - fw) / (nf - 1), yB + 26, fw, len, ts);
+      g += block(bx, yB + 8, bw, 20, ts) + block(bx + bw * .03, yB, bw * .94, 8, LAY[S.tim], .94);
+      if (S.tim === 'dry') g += pa(`M${bx + bw * .03} ${yB + 4}` + 'l5 -3l5 6'.repeat(Math.floor(bw * .94 / 10)), '#999', 1.4);
+      for (let k = 1; k < nf; k += 2) { const x = bx + k * (bw - fw) / (nf - 1) + fw / 2; dots.push(F('f' + k, `M${x} ${yB + 14}V${yB + 26 + len}`)); }
+      g += lab(yB + 40, 'heat sink', hot ? '–' : f0(ts) + ' °C', bx + bw + 40, yB + 4) + lab(yB + 92, 'air', S.ta + ' °C', bx + bw + 30, yB + 60);
+      g += T(lx, yB - 8, LNAME[S.tim], { fs: 15, c: MU }) + T(lx, yB + 10, sb('R', 'cs', ' ' + m.rcs.toFixed(1)), {}) + ln(lx - 5, yB - 12, bx + bw + 32, yB - 18, '#8a8a8a', 1);
+    }
+    const pw = (bw * .9 + 8) / N - 8;
+    for (let k = 0; k < N; k++) {
+      const x = bx + bw * .05 + k * (pw + 8), cq = x + pw * .1, wq = pw * .42, cd = x + pw * .64, wd = pw * .24, h = 18, dd = .8;
+      g += block(x, yB - h, pw, h, tc, dd) + block(cq + 13, yB - h - 15, wq, 8, tq, .42) + block(cd + 13, yB - h - 15, wd, 8, td, .42);
+      dots.push(F('q' + k, `M${cq + 13 + wq / 2} ${yB - h - 11}V${yB + (S.nohs ? 0 : 14)}`), F('d' + k, `M${cd + 13 + wd / 2} ${yB - h - 11}V${yB + (S.nohs ? 0 : 14)}`));
+      if (N === 1) g += T(cq + 13 + wq / 2, yB - 74, 'IGBT chip', { a: 'middle', fs: 15, c: MU }) + T(cq + 13 + wq / 2, yB - 54, hot ? '–' : f0(tq) + ' °C', { a: 'middle', w: 700, fs: 18 }) + T(cd + 30 + wd / 2, yB - 74, 'diode chip', { a: 'middle', fs: 15, c: MU }) + T(cd + 30 + wd / 2, yB - 54, hot ? '–' : f0(td) + ' °C', { a: 'middle', w: 700, fs: 18 });
+    }
+    if (N > 1) g += T(bx, yB - 74, `${N} devices share the heat sink`, {}) + T(bx, yB - 54, `each ${hot ? S.pq : f0(m.PQ)} W + ${S.pd} W`, { w: 700, c: OR });
+    g += lab(yB - 64, 'case', hot ? '–' : f0(tc) + ' °C', bx + bw * .95 + 30, yB - 30);
+    if (S.nohs) g += T(bx, yB + 40, 'No heat sink: only the package gives heat to the air.', {}) + T(bx, yB + 62, sb('R', 'ja', ' = 50 K/W'), { w: 700 });
+    svg.innerHTML = g + dots.join('');
+  }
+
+  // ---------- the staircase ----------
   function draw(m) {
-    svg.innerHTML = '';
-    const k = svg.clientWidth && svg.clientWidth < 520 ? 1.5 : 1, F = x => x * k, small = k > 1;
-    const maxT = m.runaway ? 200 : Math.max(m.tjq, m.tjd, TJMAX);
-    const top = maxT > 200 ? Math.ceil(maxT / 50) * 50 : 200;
-    const y0 = 298, y1 = 18, Y = T => y0 - (T / top) * (y0 - y1);
-    // axis
-    for (let T = 0; T <= top; T += top > 300 ? 100 : 25) {
-      el('line', {x1: 46, x2: 552, y1: Y(T), y2: Y(T), stroke: 'var(--grid)', 'stroke-width': 1});
-      el('text', {x: 40, y: Y(T) + 4, 'text-anchor': 'end', 'font-size': F(11), fill: 'var(--muted)'}, T);
-    }
-    el('text', {x: 12, y: 160, transform: 'rotate(-90 12 160)', 'text-anchor': 'middle', 'font-size': F(12), fill: 'var(--muted)'}, 'temperature (°C)');
-    // limits
-    el('line', {x1: 46, x2: 552, y1: Y(TJMAX), y2: Y(TJMAX), stroke: 'var(--sat)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4'});
-    el('text', {x: 50, y: Y(TJMAX) - 4, 'text-anchor': 'start', 'font-size': F(11), fill: 'var(--sat)'}, 'T<tspan baseline-shift="sub" font-size="75%">j,max</tspan> 175 °C');
-    if (S.tt < TJMAX) {
-      el('line', {x1: 46, x2: 552, y1: Y(S.tt), y2: Y(S.tt), stroke: 'var(--tgt)', 'stroke-width': 1.5, 'stroke-dasharray': '3 3'});
-      el('text', {x: 50, y: Y(S.tt) + 12, 'text-anchor': 'start', 'font-size': F(11), fill: 'var(--tgt)'}, 'target ' + S.tt + ' °C');
-    }
-    if (m.runaway) {
-      el('text', {x: 300, y: 140, 'text-anchor': 'middle', 'font-size': F(20), 'font-weight': 700, fill: 'var(--sat)'}, 'Thermal runaway');
-      el('text', {x: 300, y: 164, 'text-anchor': 'middle', 'font-size': F(13), fill: 'var(--fg)'}, 'loop gain α·P·R = ' + f2(m.gain) + ' ≥ 1: no steady state');
-      return;
-    }
-    const plat = (xa, xb, T, name, xl) => {
-      xl = xl ?? (xa + xb) / 2;
-      el('line', {x1: xa, x2: xb, y1: Y(T), y2: Y(T), stroke: tcol(T), 'stroke-width': 5, 'stroke-linecap': 'round'});
-      el('circle', {cx: xl, cy: Y(T), r: 4.5, fill: '#fff', stroke: tcol(T), 'stroke-width': 2});
-      el('text', {x: xl, y: Y(T) - 9, 'text-anchor': 'middle', 'font-size': F(12), fill: tcol(T)}, small ? `${name.replace('ambient', 'amb').replace(/heat sink|sink \(×\d\)/, 'sink')} <tspan font-weight="700">${f0(T)}°</tspan>` : `${name} <tspan font-weight="700">${f0(T)} °C</tspan>`);
-    };
-    const riser = (x, Ta, Tb, rname, rval, p) => {
-      const ya = Y(Ta), yb = Y(Tb), h = ya - yb;
-      el('line', {x1: x, x2: x, y1: ya, y2: yb, stroke: '#374151', 'stroke-width': 1.6});
-      if (h > 16) { // resistor zigzag
-        const ym = (ya + yb) / 2, n = 6, z = Math.min(26, h - 6), s = z / n;
-        let d = `M${x},${ym + z / 2}`;
-        for (let i = 0; i < n; i++) d += ` L${x + (i % 2 ? -5 : 5)},${ym + z / 2 - (i + .5) * s}`;
-        d += ` L${x},${ym - z / 2}`;
-        el('line', {x1: x, x2: x, y1: ym + z / 2, y2: ym - z / 2, stroke: '#fff', 'stroke-width': 4});
-        el('path', {d, fill: 'none', stroke: '#374151', 'stroke-width': 1.6});
-      }
-      el('line', {x1: x, x2: x, y1: y0, y2: y0 + 6, stroke: '#9ca3af'});
-      el('text', {x, y: y0 + 7 + F(11), 'text-anchor': 'middle', 'font-size': F(10.5), fill: 'var(--fg)'}, small ? `${rname} ${rval}` : `${rname} = ${rval} K/W`);
-      el('text', {x, y: y0 + 19 + F(13), 'text-anchor': 'middle', 'font-size': F(10.5), fill: 'var(--muted)'}, small ? `+${f0(Tb - Ta)} °C` : `${f1(p)} W → +${f0(Tb - Ta)} °C`);
-    };
-    const N = S.n;
-    if (S.nohs) {
-      plat(54, 150, S.ta, 'ambient', 90);
-      riser(150, S.ta, m.tc, 'R<tspan baseline-shift="sub" font-size="75%">ca</tspan>', '≈ 49.5', m.P);
-      plat(150, 470, m.tc, 'case', 230);
-    } else {
-      plat(54, 135, S.ta, 'ambient', 92);
-      riser(135, S.ta, m.ts, 'R<tspan baseline-shift="sub" font-size="75%">sa</tspan>', f2(S.rsa), m.P * N);
-      plat(135, 235, m.ts, N > 1 ? `sink (×${N})` : 'heat sink', 185);
-      riser(235, m.ts, m.tc, 'R<tspan baseline-shift="sub" font-size="75%">cs</tspan>', f2(m.rcs), m.P);
-      plat(235, 470, m.tc, 'case', 280);
-    }
-    if (m.tc > 0) {
-      riser(340, m.tc, m.tjq, 'R<tspan baseline-shift="sub" font-size="75%">jc,IGBT</tspan>', '0.32', m.PQ);
-      plat(340, 425, m.tjq, 'IGBT', 382);
-      riser(470, m.tc, m.tjd, 'R<tspan baseline-shift="sub" font-size="75%">jc,D</tspan>', '1.3', S.pd);
-      plat(470, 548, m.tjd, 'diode', 509);
-    }
+    const svg = $('net'), [W, H] = size(svg, 460), x0 = 44, x1 = W - 6, y1 = 34, y0 = H - 66, X = u => x0 + (u - 46) / (552 - 46) * (x1 - x0), maxT = m.runaway ? 200 : Math.max(m.tjq, m.tjd, TJMAX), top = maxT > 200 ? 300 : 200, Y = t => y0 - Math.min(t, top) / top * (y0 - y1);
+    const pn = panel(x0, x1, y1, y0, 0, top, { step: top > 200 ? 50 : 25 }); let g = T(x0, 16, 'T (°C)', { w: 700 });
+    const lim = (t, c, s) => ln(x0, Y(t), x1, Y(t), c, 1.8, '7 5') + T(x0 + 6, Y(t) - 6, s, { c, w: 700 });
+    if (m.runaway) { svg.innerHTML = g + pn.s + lim(TJMAX, RD, sb('T', 'j,max', ' 175 °C')) + T((x0 + x1) / 2, H * .42, 'Thermal runaway', { a: 'middle', fs: 28, w: 700, c: RD }) + T((x0 + x1) / 2, H * .42 + 32, `loop gain α·P·R = ${f2(m.gain)}, above 1: no steady state`, { a: 'middle', fs: 17 }); return; }
+    const step = (a, b, t) => rc(X(a), Y(t), X(b) - X(a), y0 - Y(t), tcol(t, 1.84)), plats = [], ris = []; let L = '';
+    const plat = (a, b, t, name, at) => { g += step(a, b, t); plats.push(ln(X(a), Y(t), X(b), Y(t), INK, 9) + ln(X(a), Y(t), X(b), Y(t), tcol(t), 6)); L += T(X(at ?? (a + b) / 2), Y(t) - 11, `${name} <tspan font-weight="700" font-size="18">${f0(t)}°${t > top ? ' ↑' : ''}</tspan>`, { a: 'middle' }); };
+    const riser = (u, a, b, name, val, p) => { const x = X(u), ya = Y(a), yb = Y(b), h = ya - yb; let s = ln(x, ya, x, yb, INK, 2); if (h > 26) s += zig(x, (ya + yb) / 2, INK, Math.min(44, h - 8)); ris.push(s); L += ln(x, y0, x, y0 + 5, '#9a9a9a', 1) + T(x, y0 + 21, name, { a: 'middle', w: 700 }) + T(x, y0 + 40, val + ' K/W', { a: 'middle', fs: 15 }) + T(x, y0 + 59, `${f0(p)} W: +${f0(b - a)}°`, { a: 'middle', fs: 15, c: OR, w: 700 }); };
+    if (S.nohs) { plat(46, 150, S.ta, 'air', 92); riser(150, S.ta, m.tc, sb('R', 'ca'), '49.5', m.P); plat(150, 470, m.tc, 'case', 235); }
+    else { plat(46, 140, S.ta, 'air', 92); riser(140, S.ta, m.ts, sb('R', 'sa'), f2(S.rsa), m.P * S.n); plat(140, 245, m.ts, 'sink'); riser(245, m.ts, m.tc, sb('R', 'cs'), f2(m.rcs), m.P); plat(245, 470, m.tc, 'case', 292); }
+    riser(345, m.tc, m.tjq, sb('R', 'jc') + ' IGBT', '0.32', m.PQ); plat(345, 440, m.tjq, 'IGBT', 393); riser(462, m.tc, m.tjd, sb('R', 'jc') + ' diode', '1.3', S.pd); plat(462, 552, m.tjd, 'diode', 508);
+    svg.innerHTML = g + pn.s + lim(TJMAX, RD, sb('T', 'j,max', ' 175')) + (S.tt < TJMAX ? lim(S.tt, OR, 'target ' + S.tt) : '') + ris.join('') + plats.join('') + L;
   }
 
-  // ---------- UI ----------
-  function ui(m) {
-    document.querySelectorAll('[data-tim]').forEach(b => b.classList.toggle('on', b.dataset.tim === S.tim && !S.nohs));
-    document.querySelectorAll('[data-ta]').forEach(b => b.classList.toggle('on', +b.dataset.ta === S.ta));
-    $('nohs').classList.toggle('on', S.nohs);
-    $('tdep').innerHTML = 'IGBT loss rises with T<sub>j</sub>: ' + (S.tdep ? 'on' : 'off');
-    $('tdep').classList.toggle('on', S.tdep);
-    $('rsabox').style.opacity = S.nohs ? .4 : 1; $('rsa').disabled = S.nohs; $('solve').disabled = S.nohs;
-    $('pql').innerHTML = S.tdep ? 'P<sub>IGBT</sub> at 25 °C' : 'P<sub>IGBT</sub>';
-    $('pqv').textContent = S.pq + ' W'; $('pdv').textContent = S.pd + ' W';
-    $('rsav').textContent = f2(S.rsa) + ' K/W'; $('ndv').textContent = S.n; $('ttv').textContent = S.tt + ' °C';
+  function ui() {
+    document.querySelectorAll('[data-tim]').forEach(b => b.classList.toggle('on', b.dataset.tim === S.tim && !S.nohs)); document.querySelectorAll('[data-ta]').forEach(b => b.classList.toggle('on', +b.dataset.ta === S.ta));
+    $('nohs').classList.toggle('on', S.nohs); $('tdep').innerHTML = 'IGBT loss rises with T<sub>j</sub>: ' + (S.tdep ? 'on' : 'off'); $('tdep').classList.toggle('on', S.tdep);
+    $('rsabox').style.opacity = S.nohs ? .4 : 1; $('rsa').disabled = S.nohs; $('solve').disabled = S.nohs; $('pql').innerHTML = S.tdep ? 'P<sub>IGBT</sub> at 25 °C' : 'P<sub>IGBT</sub>';
+    $('pqv').textContent = S.pq + ' W'; $('pdv').textContent = S.pd + ' W'; $('rsav').textContent = f2(S.rsa) + ' K/W'; $('ndv').textContent = S.n; $('ttv').textContent = S.tt + ' °C';
   }
-
   function texts(m) {
-    const ex = $('explain'); ex.classList.remove('bad');
     let t;
-    if (m.runaway) {
-      ex.classList.add('bad');
-      t = `<b>Thermal runaway.</b> Hotter → more loss → hotter. The loop gain α·P<sub>IGBT</sub>·R (α = 0.56 %/K, R from junction to ambient) is ${f2(m.gain)}: every extra degree comes back as more than one degree. Use a bigger heat sink or reduce the losses.`;
-    } else if (Math.max(m.tjq, m.tjd) > TJMAX) {
-      ex.classList.add('bad');
-      t = `<b>Above T<sub>j,max</sub>:</b> the ${m.tjq > m.tjd ? 'IGBT' : 'diode'} reaches ${f0(Math.max(m.tjq, m.tjd))} °C. The device will fail.` + (S.nohs ? ` In free air (R<sub>ja</sub> = 50 K/W) the package can only dissipate (175 − ${S.ta})/50 = ${f1((175 - S.ta) / 50)} W.` : '');
-    } else if (S.nohs) {
-      t = `In free air, R<sub>ja</sub> = 50 K/W: the package dissipates only (175 − T<sub>a</sub>)/50 = ${f1((175 - S.ta) / 50)} W at T<sub>j,max</sub>.`;
-    } else if (m.gain > 0.3) {
-      t = `Losses feed back: at T<sub>j</sub> = ${f0(m.tjq)} °C the IGBT loses ${f1(m.PQ)} W instead of ${S.pq} W. Loop gain ${f2(m.gain)}: close to 1 means close to runaway.`;
-    } else if (S.tim === 'dry') {
-      t = `Dry contact: air (k = 0.026 W/(m·K)) fills the gaps between the rough surfaces, so R<sub>cs</sub> ≈ 1 K/W, five times grease. Never mount without a thermal interface.`;
-    } else if (S.n > 1) {
-      t = `${S.n} devices heat the same sink: it carries ${f0(m.P * S.n)} W, so the sink rise is ${S.n}× larger. For the same T<sub>j</sub>, R<sub>sa</sub> must be about ${S.n}× smaller.`;
-    } else if (m.limit === 'diode' && S.pd > 0) {
-      t = `The <b>diode</b> sets the limit: it has a smaller die, R<sub>jc</sub> = 1.3 K/W (4× the IGBT). Both chips sit on the same case, so the case must stay cool enough for the diode.`;
-    } else {
-      t = `Each step is ΔT = P·R. All the heat flows through R<sub>sa</sub> and R<sub>cs</sub>; only each chip's own loss flows through its R<sub>jc</sub>.`;
-    }
-    ex.innerHTML = t;
-
-    if (m.runaway) { $('out').innerHTML = `<div><span class="k">loop gain α·P·R:</span> <span class="warn">${f2(m.gain)}</span></div><div class="xtra"><span class="k">needed:</span> &lt; 1</div>`; return; }
-    const tmax = Math.max(m.tjq, m.tjd), cls = tmax > TJMAX ? 'warn' : tmax > S.tt ? 'warn' : 'good';
-    const rsaTxt = S.nohs ? '–' : (m.rsaMax <= 0 ? '<span class="warn">impossible: even an ideal heat sink is too hot</span>' : `<b>${f2(m.rsaMax)} K/W</b> (${m.limit} limits)`);
+    if (m.runaway) t = `<b>Thermal runaway.</b> Hotter → more loss → hotter. The loop gain α·P<sub>IGBT</sub>·R (α = 0.56 %/K, R from junction to ambient) is ${f2(m.gain)}: every extra degree comes back as more than one degree. Use a bigger heat sink or reduce the losses.`;
+    else if (Math.max(m.tjq, m.tjd) > TJMAX) t = `<b>Above T<sub>j,max</sub>:</b> the ${m.tjq > m.tjd ? 'IGBT' : 'diode'} reaches ${f0(Math.max(m.tjq, m.tjd))} °C. The device will fail.` + (S.nohs ? ` In free air (R<sub>ja</sub> = 50 K/W) the package can only dissipate (175 − ${S.ta})/50 = ${f1((175 - S.ta) / 50)} W.` : '');
+    else if (S.nohs) t = `In free air, R<sub>ja</sub> = 50 K/W: the package dissipates only (175 − T<sub>a</sub>)/50 = ${f1((175 - S.ta) / 50)} W at T<sub>j,max</sub>.`;
+    else if (m.gain > 0.3) t = `Losses feed back: at T<sub>j</sub> = ${f0(m.tjq)} °C the IGBT loses ${f1(m.PQ)} W instead of ${S.pq} W. Loop gain ${f2(m.gain)}: close to 1 means close to runaway.`;
+    else if (S.tim === 'dry') t = `Dry contact: air (k = 0.026 W/(m·K)) fills the gaps between the rough surfaces, so R<sub>cs</sub> ≈ 1 K/W, five times grease. Never mount without a thermal interface.`;
+    else if (S.n > 1) t = `${S.n} devices heat the same sink: it carries ${f0(m.P * S.n)} W, so the sink rise is ${S.n}× larger. For the same T<sub>j</sub>, R<sub>sa</sub> must be about ${S.n}× smaller.`;
+    else if (m.limit === 'diode' && S.pd > 0) t = `The <b>diode</b> sets the limit: it has a smaller die, R<sub>jc</sub> = 1.3 K/W (4× the IGBT). Both chips sit on the same case, so the case must stay cool enough for the diode.`;
+    else t = `Each step is ΔT = P·R. All the heat flows through R<sub>sa</sub> and R<sub>cs</sub>; only each chip's own loss flows through its R<sub>jc</sub>.`;
+    say(t);
+    if (m.runaway) { key3([['IGBT T<sub>j</sub>', '–', 'limit 175 °C', RD], ['Diode T<sub>j</sub>', '–', 'no steady state', RD], ['Loop gain α·P·R', f2(m.gain), 'must stay below 1', RD]]); $('out').innerHTML = `<div><span class="k">loop gain α·P·R:</span> <span class="warn">${f2(m.gain)}</span></div><div><span class="k">needed:</span> &lt; 1</div>`; return; }
+    const tmax = Math.max(m.tjq, m.tjd), cls = tmax > S.tt ? 'warn' : 'good', col = v => v > S.tt + .05 ? RD : GN, no = S.nohs || m.rsaMax <= 0, r3 = !S.nohs && isFinite(m.rsaMax);
+    key3([['IGBT T<sub>j</sub>', f0(m.tjq) + ' °C', `target ${S.tt}, limit 175`, col(m.tjq)], ['Diode T<sub>j</sub>', f0(m.tjd) + ' °C', `target ${S.tt}, limit 175`, col(m.tjd)], ['Largest R<sub>sa</sub>', !r3 ? '–' : no ? 'impossible' : f2(m.rsaMax) + ' K/W', !r3 ? S.nohs ? 'no heat sink' : 'no loss' : no ? 'even an ideal sink fails' : `${m.limit === 'IGBT' ? 'IGBT' : 'diode'} at ${S.tt} °C`]]);
+    const rsaTxt = !r3 ? '–' : m.rsaMax <= 0 ? '<span class="warn">impossible: even an ideal heat sink is too hot</span>' : `<b>${f2(m.rsaMax)} K/W</b> (${m.limit} limits)`;
     $('out').innerHTML =
       `<div><span class="k">T<sub>j</sub> IGBT / diode:</span> <span class="${cls}">${f0(m.tjq)} / ${f0(m.tjd)} °C</span></div>` +
       `<div><span class="k">T<sub>case</sub>${S.nohs ? '' : ' / T<sub>sink</sub>'}:</span> ${f0(m.tc)}${S.nohs ? '' : ' / ' + f0(m.ts)} °C</div>` +
       `<div><span class="k">max R<sub>sa</sub> for ${S.tt} °C:</span> ${rsaTxt}</div>` +
-      `<div class="xtra"><span class="k">loss per device:</span> ${f1(m.PQ)} + ${S.pd} = ${f1(m.P)} W${S.tdep ? ` (loss gain ${f2(m.gain)})` : ''}</div>` +
-      `<div class="xtra"><span class="k">heat into the ${S.nohs ? 'air' : 'heat sink'}:</span> ${f0(m.P * (S.nohs ? 1 : S.n))} W</div>` +
-      `<div class="xtra"><span class="k">margin to target:</span> <span class="${tmax > S.tt ? 'warn' : 'good'}">${f0(S.tt - tmax)} °C</span></div>`;
+      `<div><span class="k">loss per device:</span> ${f1(m.PQ)} + ${S.pd} = ${f1(m.P)} W${S.tdep ? ` (loss gain ${f2(m.gain)})` : ''}</div>` +
+      `<div><span class="k">heat into the ${S.nohs ? 'air' : 'heat sink'}:</span> ${f0(m.P * (S.nohs ? 1 : S.n))} W</div>` +
+      `<div><span class="k">margin to target:</span> <span class="${tmax > S.tt ? 'warn' : 'good'}">${f0(S.tt - tmax)} °C</span></div>`;
   }
 
+  let M;
   function compute() {
-    S.pq = +$('pq').value; S.pd = +$('pd').value; S.rsa = Math.pow(10, +$('rsa').value);
-    S.n = +$('nd').value; S.tt = +$('tt').value;
-    const m = model(); ui(m); draw(m); texts(m);
+    S.pq = +$('pq').value; S.pd = +$('pd').value; S.rsa = Math.pow(10, +$('rsa').value); S.n = +$('nd').value; S.tt = +$('tt').value;
+    M = model(); ui(); stack(M); draw(M); texts(M);
   }
+  function tick(dt) { const I = {}, pq = M.runaway ? 100 : M.PQ, tot = (pq + S.pd) * S.n; for (let k = 0; k < S.n; k++) { I['q' + k] = pq; I['d' + k] = S.pd; } for (let k = 1; k < 13; k += 2) I['f' + k] = tot / 2; for (const k in { ...I }) I[k + 'u'] = I[k]; flow.move(I, 110, dt); }
 
   ['pq', 'pd', 'rsa', 'nd', 'tt'].forEach(id => $(id).addEventListener('input', compute));
   document.querySelectorAll('[data-tim]').forEach(b => b.onclick = () => { S.tim = b.dataset.tim; S.nohs = false; compute(); });
@@ -320,15 +257,7 @@
     ['Change the ambient from 40 °C to 85 °C (industrial). What can you do if no heat sink is big enough?',
      'Every node shifts up by 45 °C, so the budget for the whole ladder shrinks. Options: reduce losses (lower f<sub>sw</sub>, a faster or larger device, paralleling), use a better interface, use forced air or liquid cooling, or derate the converter at high ambient.'],
   ];
-  let qi = 0;
-  function showQ() { $('qn').textContent = `(${qi + 1}/${QZ.length})`; $('qq').innerHTML = QZ[qi][0]; $('qa').innerHTML = '<span class="ans">Answer: </span>' + QZ[qi][1]; $('qa').style.display = 'none'; }
-  $('qshow').onclick = () => $('qa').style.display = 'block';
-  $('qnext').onclick = () => { qi = (qi + 1) % QZ.length; showQ(); };
-  showQ();
-
-  toInputs();
-  compute();
-  let rw = 0; addEventListener('resize', () => { if (Math.abs(svg.clientWidth - rw) > 30) { rw = svg.clientWidth; compute(); } });
+  quiz(QZ); toInputs(); compute(); refit(compute); loop(tick);
 })();
 </script>
 </body>

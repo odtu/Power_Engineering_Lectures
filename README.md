@@ -9,6 +9,8 @@ Open `index.html` in Chrome or Edge, or any lecture below. Nothing has to be ins
 | Key | |
 |---|---|
 | `→` `Space` / `←` | next / previous step |
+| `M` | all lectures, with the slide where you stopped |
+| `Shift` + `→` / `←` | next / previous lecture |
 | `O` | slide index |
 | `L` | lecture notes: the explanation of the slide, beside it |
 | `N` | the same notes below the slide, with a timer (`T` restarts it) |
@@ -168,11 +170,13 @@ Each lecture is one `index.html`, meant to be edited by hand. A slide looks like
 - Layouts: `l-text`, `l-text2` (two columns), `l-split` (text beside the figure; add `even` or `wide` for more text), `l-stack` (text above or below the figure), `l-fig` (figure only).
 - `--fs` scales all text of one slide.
 
+Slides marked `data-added` were added to the original lectures.
+
 ## Lecture notes, figures and animations
 
 - **Notes:** edit `notes.md` in the lecture folder (`## 12. Slide title`, then markdown with formulas between `$` signs), then run `node tools/notes.mjs EE361/04`. After adding or removing a slide, correct the numbers in `notes.md`; the script reports any that do not match.
 - **Figures:** drawn with Python in [`figures`](figures/README.md).
-- **Animations:** `shared/interactive` holds Ozan Keysan's pages, `shared/animations` the new ones; `anim.js` there explains how to write one. In a slide: `<div class="embed live"><iframe data-src="../../shared/animations/rotating_mmf.html?embed"></iframe></div>`.
+- **Animations:** `shared/interactive` holds Ozan Keysan's pages in the PowerLab layout (`powerlab.css`, `powerlab.js`), `shared/animations` the new ones; `anim.js` there explains how to write one. In a slide: `<div class="embed live"><iframe data-src="../../shared/animations/rotating_mmf.html?embed"></iframe></div>`.
 
 ## Folders
 
@@ -182,7 +186,7 @@ Each lecture is one `index.html`, meant to be edited by hand. A slide looks like
 - `tools`: after `npm install` in `tools`,
   - `node check.mjs` opens every slide and reports text that does not fit, broken images and math errors;
   - `node notes.mjs` puts the notes into the slides;
-  - `node pages.mjs` rewrites the home page, the course pages and the tables above;
+  - `node pages.mjs` rewrites the home page, the course pages, the lecture menu and the tables above;
   - `node convert.mjs <clone of ozank.github.io>` converts a lecture that does not exist here yet. Do not use `--force`: it replaces finished lectures by a fresh conversion, without the new figures, animations and notes.
 
-Images with a site name under them are loaded from that site, as in the original slides, so they need an internet connection. The rest works offline, except embedded videos. Pictures that have disappeared from the web are listed in [`missing-images.md`](missing-images.md).
+Images with a site name under them are loaded from that site, as in the original slides, so they need an internet connection. The rest works offline, except embedded videos. The authors and licences of the photos stored here are in [`image-credits.md`](image-credits.md).

@@ -23,14 +23,13 @@ html, body { margin: 0; height: 100%; background: var(--outer); overflow: hidden
   position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px;
   transform-origin: 50% 50%; background: var(--paper); overflow: hidden; box-shadow: 0 6px 40px rgba(0, 0, 0, .18);
 }
-#progress { position: absolute; left: 0; top: 0; height: 3px; background: var(--accent); z-index: 5; transition: width .3s ease; }
+#progress { position: absolute; left: 0; top: 0; height: 3px; background: var(--accent); z-index: 5; }
 
-/* ---------- slides ---------- */
-.slide {
-  position: absolute; inset: 0; padding: 34px 64px 54px; display: flex; flex-direction: column;
-  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s;
-}
-.slide.active { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+/* ---------- slides ----------
+   Only the current slide is painted. Its neighbours (.near) are laid out unseen, so that the next click is instant; all others cost nothing. */
+.slide { position: absolute; inset: 0; padding: 34px 64px 54px; display: none; flex-direction: column; }
+.slide.near { display: flex; visibility: hidden; }
+.slide.active { display: flex; visibility: visible; }
 .slide > aside.notes { display: none; }
 .static *, .static *::before { transition: none !important; }
 
@@ -106,7 +105,7 @@ table.tb { border-collapse: collapse; width: 100%; font-size: calc(26px * var(--
 .embed.video { aspect-ratio: 16 / 9; height: 100%; max-width: 100%; justify-self: center; background: #000; }
 
 /* build steps */
-[data-step] { transition: opacity .3s ease; }
+[data-step] { transition: opacity .12s ease; }
 [data-step]:not(.shown) { opacity: 0; pointer-events: none; }
 
 /* footer */
@@ -140,10 +139,38 @@ table.tb { border-collapse: collapse; width: 100%; font-size: calc(26px * var(--
 #toc .help kbd { font: 600 13px var(--mono); background: #2a2a2a; border-radius: 4px; padding: 2px 6px; color: #fff; }
 #black { position: fixed; inset: 0; background: #000; z-index: 50; display: none; }
 #black.on { display: block; }
-#navbtns { position: fixed; right: 14px; bottom: 12px; z-index: 25; display: flex; gap: 6px; opacity: 0; transition: opacity .2s; }
-#navbtns:hover, #navbtns:focus-within, body.mouse #navbtns { opacity: .85; }
-@media (hover: none) { #navbtns { opacity: .85; } }
-#navbtns button, #navbtns a { font: 600 14px var(--font); border: 0; border-radius: 4px; padding: 8px 12px; background: rgba(30, 30, 30, .85); color: #fff; cursor: pointer; text-decoration: none; }
+#navbtns { position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 25; display: flex; gap: 4px; opacity: .45; transition: opacity .15s; }
+#navbtns:hover, #navbtns:focus-within, body.mouse #navbtns { opacity: 1; }
+:fullscreen #navbtns { opacity: 0; } :fullscreen body.mouse #navbtns { opacity: 1; }
+.static #navbtns, .static #msg { display: none; }
+#navbtns button { font: 600 14px/1 var(--font); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; background: var(--panel); color: var(--ink2); cursor: pointer; white-space: nowrap; }
+#navbtns button:hover { border-color: var(--accent); color: var(--accent); }
+#navbtns .main { background: var(--ink); color: var(--paper); border-color: var(--ink); } #navbtns .main:hover { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+.sf .to { cursor: pointer; } .sf .to:hover { color: var(--accent); }
+/* menu of all lectures (M) */
+#menu { position: fixed; inset: 0; z-index: 45; display: none; background: rgba(0, 0, 0, .45); font-family: var(--font); }
+#menu.open { display: block; }
+#menu .box { position: absolute; left: 0; top: 0; bottom: 0; width: min(640px, 100vw); background: var(--panel); color: var(--ink); display: grid; grid-template-rows: auto auto minmax(0, 1fr); box-shadow: 0 0 40px rgba(0, 0, 0, .3); }
+#menu .mh { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px 10px; }
+#menu .mh b { font: 700 20px/1.2 var(--font); } #menu .mh a { font-size: 16px; margin-left: 16px; }
+#menu .tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 12px; }
+#menu .tabs button { flex: 1; font: 700 17px/1 var(--font); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; padding: 11px 4px; cursor: pointer; }
+#menu .tabs button.on { color: var(--accent); border-color: var(--accent); }
+#menu .rows { overflow: auto; padding: 8px 12px 24px; }
+#menu .cn { font: 400 16px/1.3 var(--font); color: var(--muted); padding: 6px 10px 8px; }
+#menu h4 { font: 700 15px/1.2 var(--font); color: var(--muted); margin: 16px 10px 4px; }
+#menu .rw { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: baseline; border-radius: 4px; }
+#menu .rw:hover, #menu .rw:focus-within { background: var(--accent-soft); }
+#menu .rw a { color: var(--ink); text-decoration: none; font-size: 18px; line-height: 1.25; padding: 7px 10px; }
+#menu .rw .wk { color: var(--muted); font-size: 14px; padding-left: 10px; }
+#menu .rw .at { color: var(--link); font-size: 14px; white-space: nowrap; }
+#menu .rw.cur { box-shadow: inset 3px 0 0 var(--accent); } #menu .rw.cur a:not(.at) { font-weight: 700; }
+#menu a:focus-visible, #menu button:focus-visible, #navbtns button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* short message with an action */
+#msg { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 26; display: none; align-items: center; gap: 12px; background: var(--ink); color: var(--paper); font: 400 17px/1.2 var(--font); border-radius: 6px; padding: 10px 12px 10px 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, .3); }
+#msg.open { display: flex; } #msg button { font: 700 16px/1 var(--font); border: 0; border-radius: 4px; padding: 8px 12px; background: var(--accent); color: #fff; cursor: pointer; }
+.golinks { display: flex; gap: 14px; justify-content: center; margin-top: 26px; }
+.golinks a { font: 700 22px/1.2 var(--font); text-decoration: none; border: 1.5px solid var(--line); border-radius: 6px; padding: 13px 20px; color: var(--ink); } .golinks a.next { background: var(--ink); color: var(--paper); border-color: var(--ink); } .golinks a:hover { border-color: var(--accent); }
 
 /* lecture notes: a reading panel beside the slide (L). Speaker notes with a timer: a strip below it (N).
    The text of both comes from <aside class="notes"> of the slide. The reading panel is hidden in fullscreen. */
@@ -182,7 +209,7 @@ body.mouse #lecturebtn, #lecturebtn:hover, #lecturebtn:focus-visible { opacity: 
   @page { size: 1600px 900px; margin: 0; }
   html, body { height: auto; overflow: visible; background: #fff; }
   #deck { position: static; transform: none !important; height: auto; box-shadow: none; overflow: visible; }
-  .slide { position: relative; inset: auto; width: 1600px; height: 900px; opacity: 1; visibility: visible; break-after: page; overflow: hidden; }
+  .slide, .slide.near, .slide.active { display: flex; position: relative; inset: auto; width: 1600px; height: 900px; visibility: visible; break-after: page; overflow: hidden; }
   [data-step]:not(.shown) { opacity: 1; }
-  #progress, #toc, #black, #navbtns, #lecture, #lecturebtn, #notes, .sf .dots { display: none !important; }
+  #progress, #toc, #menu, #msg, #black, #navbtns, #lecture, #lecturebtn, #notes, .sf .dots { display: none !important; }
 }

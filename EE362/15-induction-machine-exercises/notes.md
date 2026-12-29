@@ -34,10 +34,22 @@ The maximum is where $R_2'/s_m = X$, so $R_2' = 0.2X$. The starting torque follo
 
 **e)** Click 2: stator copper and core losses are neglected, so the input equals the air-gap power: $\eta = 20.03/22.68 = 88.3\ \%$.
 
-## 6. Solutions
+## 6. Induction Machine Exercises: Solution
+Show this slide after the students have solved the problem.
+
+- Click 1: the slip of the maximum is $s_m = 0.2$. The maximum of the function lies where resistance and reactance are equal.
+- Click 2: at start $s=1$, and with $X = 5R_2'$ the fraction becomes $1/(26R_2')$. With $3V_{ph}^2 = 380^2$ and $\omega_s = 78.54$ rad/s this gives $R_2' = 0.30\ \Omega$.
+- Click 3: the curve is calculated from these two values. It passes through both observations: 236 Nm at standstill, and the maximum of 614 Nm at 600 rpm. If the load rises above 614 Nm, the motor leaves the stable part and stalls.
+- Click 4: at 712.5 rpm the torque in the air gap is $22\,680/78.54 = 289$ Nm. The motor works at less than half of its maximum torque. The detailed calculation is in the notes of the previous slide.
+
+The motor starts with any load torque below 236 Nm. A load that needs 289 Nm at standstill cannot be started directly, although the motor can drive it at 712.5 rpm.
+
+Stator resistance and magnetizing current are neglected, as in the exercise.
+
+## 7. Solutions
 The linked file contains the solutions of the instructor. The results in the notes of the previous slide use the exact slip of the maximum torque and neglect the magnetising branch. Small differences come from rounding.
 
-## 7. Exercise-2
+## 8. Exercise-2
 The synchronous speed is $120\cdot60/6 = 1200$ rpm, $\omega_s = 125.7$ rad/s. The rotor turns at $0.97\cdot1200 = 1164$ rpm.
 
 - Load torque: $67.4\cdot0.97^3 = 61.5$ Nm
@@ -49,7 +61,7 @@ The output is $61.5\cdot121.9 = 7.50$ kW, about 10 hp, so the motor runs at its 
 
 Usual mistake: using the rotor speed in the air-gap power. $P_g$ always goes with the synchronous speed, because the torque acts on a field that turns with $\omega_s$.
 
-## 8. Exercise-3
+## 9. Exercise-3
 Input: $P_{in} = \sqrt3\cdot480\cdot60\cdot0.85 = 42.4$ kW. Subtract the losses in the order of the power flow.
 
 - Air-gap power: $42.4-2.0-1.8 = 38.6$ kW
@@ -58,3 +70,13 @@ Input: $P_{in} = \sqrt3\cdot480\cdot60\cdot0.85 = 42.4$ kW. Subtract the losses 
 - Efficiency: $37.3/42.4 = 88.0\ \%$
 
 Slip: $s = P_{cu2}/P_{ag} = 0.7/38.6 = 1.81\ \%$. Torque and speed also need the frequency and the number of poles, which are not given. For 60 Hz and 4 poles, as an assumption: $n = 1800\cdot(1-0.0181) = 1767$ rpm and $T = 37\,300/185.1 = 201.5$ Nm at the shaft.
+
+## 10. Exercise-3: Solution
+The flow goes from left to right, and each loss leaves the main stream at its place in the machine.
+
+- Stator: 2.0 kW copper loss and 1.8 kW core loss. What remains crosses the air gap: 38.6 kW.
+- Rotor: 0.7 kW copper loss, and 37.9 kW are converted into mechanical power. Friction and windage take 0.6 kW. The shaft gets 37.3 kW or 50 hp.
+
+Click 1: the efficiency. Click 2: the slip follows from the two rotor powers alone, because $P_{cu2} = sP_{ag}$.
+
+Torque and speed need the frequency and the number of poles, which the exercise does not give. The notes of the previous slide continue with 60 Hz and 4 poles as an assumption. The main stream is to scale. The arrows of the losses are drawn three times wider.

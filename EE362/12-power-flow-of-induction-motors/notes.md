@@ -17,6 +17,8 @@ Follow the power from the grid into the machine.
 
 The rotor core loss is neglected, because the rotor frequency is only a few hertz in normal operation.
 
+**The figure** uses the 30 kW motor of the last exercise at 3 % slip. The input is 25.4 kW, 0.59 kW become heat in the stator winding and 0.50 kW in the core. The parallel branch is taken at the terminals, as in that exercise. The loss arrows are drawn three times too wide, otherwise they would be thin lines.
+
 ## 5. Power Flow in Induction Motors
 What is left after the stator losses crosses the air gap through the rotating field. There is no wire to the rotor. The field transfers the power like a clutch.
 
@@ -25,6 +27,8 @@ The second formula comes from the circuit. Behind the air gap there is only one 
 $$P_{ag} = 3I_2'^2\frac{r'_2}{s}$$
 
 Use the first formula if you have measured the input, the second if you know the circuit and the slip. Both must agree, which is a good check of a calculation.
+
+**The figure** adds the result for the same motor. Both formulas give 24.4 kW: $25.45 - 0.59 - 0.50 = 24.35$ kW, and with $I'_2 = 20.2$ A and $r'_2/s = 19.9\ \Omega$ also $3\cdot 20.2^2\cdot 19.9 = 24.35$ kW.
 
 ## 6. Power Flow in Induction Motors
 The real rotor has only the resistance $r'_2$, so only $3I_2'^2r'_2$ becomes heat. The rest of $r'_2/s$ does not exist as a resistor. It represents the mechanical power:
@@ -56,6 +60,8 @@ So the slip is the share of the air-gap power that heats the rotor. A motor with
 
 The rotor copper loss has to be calculated with the rotor current $I'_2$. The slide shows $I_1$ in this line, which would only be correct if the excitation current were zero.
 
+**The figure** shows this share against the speed. The height of the red area is $s$. A motor that runs at half speed loses half of its air-gap power in the rotor, whatever its size and its load.
+
 ## 10. Mechanical Power
 What the rotor does not lose as heat becomes mechanical power:
 
@@ -65,12 +71,16 @@ Remember the ratio $P_{ag} : P_{cu2} : P_{mech} = 1 : s : (1-s)$. If you know on
 
 It also explains why an induction motor should not run at a high slip. At half speed at least half of the air-gap power is lost in the rotor. Lowering the speed by raising the slip is a wasteful method.
 
+**The figure** completes the previous one. The green height is $1 - s$, the same number as the relative speed $n_r/n_s$. At standstill there is torque but no mechanical power. The figure shows shares of $P_{ag}$. The size of $P_{ag}$ itself also changes with the slip.
+
 ## 11. Mechanical Power
 The gross power $P_{mech}$ is developed by the magnetic forces on the rotor. On the way to the load it loses the rotational losses: bearing friction, the cooling fan and air resistance.
 
 $$P_{net} = P_{mech} - P_{rot}$$
 
 The rating plate of a motor gives the net power at the shaft, not the electrical input. The same distinction holds for the torque: the electromagnetic torque is $P_{mech}/\omega_r$, the shaft torque is $P_{net}/\omega_r$.
+
+**The figure** continues the example from the air gap to the shaft. $P_{cu2} = 0.03\cdot 24.35 = 0.73$ kW, $P_{mech} = 23.6$ kW, and 1.15 kW of friction and windage leave $P_{net} = 22.5$ kW. From the input of 25.4 kW this is an efficiency of 88.3 %.
 
 ## 12. Power Flow in Induction Motors
 The drawing takes the motor apart to show where each loss happens.
@@ -99,7 +109,20 @@ $P_{out}$ is the net power after the rotational losses. If you use $P_{mech}$ in
 
 For a quick check use the limit $\eta < 1 - s$. A motor with 5 % slip cannot reach 95 % efficiency. High efficiency motors therefore run at a very small slip, with copper cages and more active material.
 
-## 15. Example
+## 15. Where Is the Efficiency Highest?
+The efficiency depends on the load. At no load it is zero, because the losses are there and the output is not.
+
+**The model:** core loss and friction hardly change between no load and rated load. The copper losses grow with the square of the current. The load current grows almost in proportion to the output, so $P_{cu} \approx kP_{out}^2$.
+
+**Click 1:** divide the input $P_{out} + P_0 + kP_{out}^2$ by the output. The figure is calculated with the equivalent circuit and not with this approximation.
+
+**Click 2:** set the derivative of $1/\eta$ with respect to $P_{out}$ to zero. The result is the same as for a transformer: the efficiency is highest where the copper losses equal the constant losses.
+
+**Click 3:** the calculated maximum lies at 24 kW, 80 % of the rated power. There the copper losses are 1.53 kW, close to the 1.65 kW of the constant losses. The small difference comes from the approximation.
+
+Practical meaning: the curve is flat between 50 % and 100 % load, but below 25 % it falls quickly. A motor that is much too large for its load wastes energy all the time, and it also has a poor power factor.
+
+## 16. Example
 Values from the last exercise, per phase: $V = 415$ V, $r_1 = 0.483\ \Omega$, $r'_2 = 0.596\ \Omega$, $X_1 + X'_2 = 2.718\ \Omega$, $R_c = 1033\ \Omega$, $P_{rot} = 1.15$ kW.
 
 - $r'_2/s = 11.92\ \Omega$, so $I'_2 = 415/\sqrt{(0.483 + 11.92)^2 + 2.718^2} = 32.7$ A

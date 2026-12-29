@@ -176,7 +176,7 @@ export async function buildSlides({ topic, slides, media, frames, root }) {
     }
     if (m.gone) return `<figure class="fig gone"${st}>Image no longer online<br><a class="credit" href="${esc(m.href)}" target="_blank" rel="noopener">${esc(m.credit)}</a></figure>`;
     const cap = maxW(m);
-    const img = `<img src="${esc(m.src)}" alt="${esc(title)}" style="--w:${cap > 1472 ? '100%' : Math.round(cap) + 'px'}">`;
+    const img = `<img loading="lazy" src="${esc(m.src)}" alt="${esc(title)}" style="--w:${cap > 1472 ? '100%' : Math.round(cap) + 'px'}">`;
     const credit = m.credit ? `<a class="credit" href="${esc(m.href)}" target="_blank" rel="noopener">${esc(m.credit)}</a>` : '';
     return `<figure class="fig"${st}>${img}${credit}</figure>`;
   }

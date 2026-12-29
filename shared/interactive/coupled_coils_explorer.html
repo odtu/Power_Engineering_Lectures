@@ -4,106 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coupled Coils Explorer</title>
-
+<link rel="stylesheet" href="powerlab.css">
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --c1:#2563eb; --c2:#dc2626; --m:#7c3aed; --cu:#b45309; --neg:#dc2626; --ok:#047857;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:940px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
+  html,body{margin:0}
+  .wrap{max-width:1160px;margin:0 auto;padding:6px 14px 10px}
+  header h1{margin:2px 0 0}
   header p{margin:0 0 4px;color:var(--muted)}
-  svg{width:100%;height:auto;display:block;user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .figs{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"coils right";gap:4px 16px;align-items:start}
-  #coils{grid-area:coils} #right{grid-area:right}
-  .panel-t{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:2px 0 0}
-  .controls{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-top:6px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:118px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
+  svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:8px;border-top:1px solid var(--grid)}
+  .slider{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0}
+  .slider label{white-space:nowrap}
+  .slider input{flex:1;min-width:0;height:28px;touch-action:pan-y}
   .slider input:disabled{opacity:.35}
   .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .buttons .lbl{font-size:12px;color:var(--muted);margin-right:-2px}
-  .sep{width:1px;height:22px;background:var(--grid);margin:0 4px}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  button:hover{background:#f3f4f6}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
-  input[type=range]{height:28px;touch-action:pan-y}
-  .readout{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:13px;margin-top:6px;
-    background:var(--panel);padding:7px 11px;border-radius:8px;border:1px solid var(--grid)}
+  .buttons .lbl{color:var(--muted)}
+  .sep{width:1px;height:24px;background:var(--grid);margin:0 4px}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .explain{padding:8px 12px}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:6px}
   .readout .k{color:var(--muted)}
   .readout .full{grid-column:1/-1}
-  .hl{background:#ede9fe;border-radius:4px;padding:0 4px}
-  .quiz{margin-top:10px;background:var(--panel);border:1px solid var(--grid);border-radius:8px;padding:7px 11px}
-  .quiz h3{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .warn{color:var(--on)}
+  .hidden{display:none !important}
+  .quiz{margin-top:10px;background:var(--panel);padding:9px 13px}
+  .quiz h3{margin:0 0 3px;color:var(--muted)}
   .quiz .q{font-weight:600}
   .quiz .a{margin-top:4px;color:var(--ok);display:none}
   .quiz .row{display:flex;gap:6px;margin-top:6px}
-
-  /* embedded in a slide (iframe ~800 × 480) */
-  body.embed header, body.embed .quiz, body.embed .panel-t, body.embed .hide-embed{display:none}
-  body.embed .wrap{padding:0 6px 2px}
-  body.embed .figs{gap:0 10px}
-  body.embed .controls{gap:0 16px;margin-top:0}
-  body.embed .slider label{font-size:13px;min-width:100px}
-  body.embed .slider input{height:22px}
-  body.embed .buttons{gap:4px}
-  body.embed button{font-size:12px;padding:2px 8px}
-  body.embed .readout{margin-top:2px;padding:4px 9px;font-size:12.5px}
-
-  @media (max-width:700px){
-    .wrap{display:flex;flex-direction:column;padding:4px 8px 14px}
-    .figs{display:contents}
-    header{order:0} #coils{order:1} .controls{order:2} #right{order:3} .quiz{order:4}
-    header h1{font-size:26px}
-    .panel-t{margin-top:10px}
-    .controls{gap:6px;margin-top:4px}
+  .wrap.pl{display:grid;gap:8px 22px;grid-template:"head head" auto "vis wf" auto "info wf" 1fr "ctl ctl" auto "quiz quiz" auto / minmax(0,45fr) minmax(0,55fr)}
+  .pl header{grid-area:head} .pl .vis{grid-area:vis} .pl .info{grid-area:info} .pl .curves{grid-area:wf} .pl .controls{grid-area:ctl} .pl .quiz{grid-area:quiz}
+  .key{margin-bottom:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.embed header, body.embed .quiz, body.embed #out{display:none}
+  body.embed .buttons{flex-wrap:nowrap}
+  body.embed .key{margin-bottom:0}
+  body.embed .more .buttons{flex-wrap:wrap}
+  @media (max-width:760px){
+    body:not(.embed) .wrap.pl{display:flex;flex-direction:column}
+    .pl .vis{order:1} .pl .controls{order:2} .pl .info{order:3} .pl .curves{order:4} .pl .quiz{order:5}
     .slider{flex:1 1 100%}
-    .slider label{min-width:112px;font-size:15px}
-    input[type=range]{height:36px}
+    .slider input{height:36px}
     input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
     input[type=range]::-moz-range-thumb{width:26px;height:26px}
-    .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:14px;padding:6px 4px}
-    .buttons .lbl{width:100%}
-    .sep{display:none}
+    .buttons button{min-height:42px}
   }
+  .wrap.pl{grid-template:"head head" auto "vis wf" auto "vis info" 1fr "ctl ctl" auto "quiz quiz" auto / minmax(0,54fr) minmax(0,46fr)}
+  body.embed .wrap.pl{grid-template:"vis wf" auto "vis info" minmax(0,1fr) "ctl ctl" auto / minmax(0,54fr) minmax(0,46fr)}
+  body.embed .pl > .curves svg{height:auto}
+  .slider label span{display:inline-block;min-width:2.4em}
+  .hl{background:#fbe9d2;border-radius:4px;padding:0 4px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
     <h1>Coupled Coils Explorer</h1>
-    <p>Two coils share part of their flux. The coupling coefficient k sets how much: M = k√(L<sub>1</sub>L<sub>2</sub>). Positive currents enter the dots and push flux the same way around the core.</p>
+    <p>Two coils share part of their flux. The coupling coefficient k sets how much: M = k√(L<sub>1</sub>L<sub>2</sub>). Positive currents enter the dots and push flux the same way around the core. By Ozan Keysan, PowerLab layout</p>
   </header>
 
-  <div class="figs">
-    <div id="coils">
-      <div class="panel-t">Circuit, mutual flux (purple) and leakage flux; yellow dots = current</div>
-      <svg id="svgC" viewBox="0 0 400 314" role="img" aria-label="Two coils on a shared core with flux lines"></svg>
+  <div class="vis"><svg id="svgC" viewBox="0 0 586 474" role="img" aria-label="Two coils on a shared core with flux lines and the external circuit"></svg></div>
+  <div class="curves"><svg id="svgE" viewBox="0 0 499 262" role="img" aria-label="Energy terms bar chart"></svg></div>
+
+  <div class="controls">
+    <div class="buttons">
+      <button id="cInd">Separate</button><button id="cAid">Series aiding</button><button id="cOpp">Series opposing</button>
     </div>
-    <div id="right">
-      <div class="panel-t">Stored energy W = ½L₁i₁² + ½L₂i₂² + M i₁i₂</div>
-      <svg id="svgE" viewBox="0 0 400 178" role="img" aria-label="Energy terms bar chart"></svg>
-      <div class="readout" id="out"></div>
+    <div class="slider"><label for="iK">k = <span id="vK"></span></label><input id="iK" type="range" min="0" max="1" step="0.01"></div>
+    <div class="slider"><label for="iI1"><i id="nI1">i₁</i> = <span id="vI1"></span></label><input id="iI1" type="range" min="-10" max="10" step="0.5"></div>
+    <div class="slider" id="sI2"><label for="iI2"><i>i₂</i> = <span id="vI2"></span></label><input id="iI2" type="range" min="-10" max="10" step="0.5"></div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+      <div class="slider"><label for="iL1">L₁ = <span id="vL1"></span></label><input id="iL1" type="range" min="1" max="20" step="1"></div>
+      <div class="slider"><label for="iL2">L₂ = <span id="vL2"></span></label><input id="iL2" type="range" min="1" max="20" step="1"></div>
     </div>
   </div>
 
-  <div class="controls">
-    <div class="slider"><label for="iL1">L₁ = <span id="vL1"></span></label><input id="iL1" type="range" min="1" max="20" step="1"></div>
-    <div class="slider"><label for="iL2">L₂ = <span id="vL2"></span></label><input id="iL2" type="range" min="1" max="20" step="1"></div>
-    <div class="slider"><label for="iK">k = <span id="vK"></span></label><input id="iK" type="range" min="0" max="1" step="0.01"></div>
-    <div class="slider"><label for="iI1">i₁ = <span id="vI1"></span></label><input id="iI1" type="range" min="-10" max="10" step="0.5"></div>
-    <div class="slider"><label for="iI2">i₂ = <span id="vI2"></span></label><input id="iI2" type="range" min="-10" max="10" step="0.5"></div>
-    <div class="buttons">
-      <span class="lbl">Connection:</span>
-      <button id="cInd">Separate</button><button id="cAid">Series aiding</button><button id="cOpp">Series opposing</button>
-    </div>
+  <div class="info">
+    <div class="key" id="key"></div>
+    <div class="explain" id="explain"></div>
+    <div class="readout" id="out"></div>
   </div>
 
   <div class="quiz">
@@ -114,12 +93,24 @@
   </div>
 </div>
 
+<script src="powerlab.js"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
-  const q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
-  const C = {c1:'#2563eb', c2:'#dc2626', m:'#7c3aed', cu:'#b45309', grid:'#e5e7eb', mut:'#6b7280', fg:'#1f2937'};
+  const q = new URLSearchParams(location.search), EMB = q.has('embed');
+  if (EMB) document.body.classList.add('embed');
+  if ($('more')) $('more').onclick = () => $('morebox').classList.toggle('open');
+  document.addEventListener('pointerdown', e => { if ($('more') && !e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
+  // SVG as text; sizes in px. sb: subscript, and the text after it returns to the baseline
+  const T = (x, y, s, o = {}) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.fs || 16}" fill="${o.c || 'var(--fg)'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 400}"${o.halo ? ' class="halo"' : ''}>${s}</text>`;
+  const sb = (m, x, rest = '') => `${m}<tspan dy="4" font-size="72%">${x}</tspan><tspan dy="-4">&#8203;${rest}</tspan>`;
+  const ln = (x1, y1, x2, y2, c, w = 1.5, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+  const pts = p => p.map(a => a[0].toFixed(1) + ',' + a[1].toFixed(1)).join(' ');
+  const poly = (p, c, w = 2, d = '') => `<polyline points="${pts(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="${d ? 'butt' : 'round'}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+  const head = (x, y, ang, c, s = 11) => `<polygon points="${pts([[x, y], [x + s * Math.cos(ang + 2.7), y + s * Math.sin(ang + 2.7)], [x + s * Math.cos(ang - 2.7), y + s * Math.sin(ang - 2.7)]])}" fill="${c}"/>`;
+  // white dots that run along a wire: class "cur", moved by the page through stroke-dashoffset
+  const dots = p => `<polyline class="cur" points="${pts(p)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 13"/>`;
+  const C = {coil: 'var(--cu)', m: 'var(--phi)', leak: 'var(--cap)', i: 'var(--on)', mut: 'var(--muted)', fg: 'var(--fg)'};
 
   const iL1 = $('iL1'), iL2 = $('iL2'), iK = $('iK'), iI1 = $('iI1'), iI2 = $('iI2');
   iL1.value = +q.get('L1') || 10; iL2.value = +q.get('L2') || 10;
@@ -127,223 +118,149 @@
   iI1.value = q.has('i1') ? +q.get('i1') : 5; iI2.value = q.has('i2') ? +q.get('i2') : 5;
   let conn = ({sep:'ind', aid:'aid', opp:'opp'})[q.get('conn')] || 'ind';
 
-  const svgNS = 'http://www.w3.org/2000/svg';
-  function el(tag, attrs, parent) {
-    const e = document.createElementNS(svgNS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-  function txt(parent, x, y, s, attrs = {}) {
-    const t = el('text', Object.assign({x, y, 'font-size': 11, fill: C.mut}, attrs), parent);
-    t.innerHTML = s; return t;
-  }
   function fmt(x, d = 3) {
     if (!isFinite(x)) return '—';
     if (Math.abs(x) < 1e-9) return '0';
     if (Math.abs(x) >= 1000) return x.toFixed(0);
     return (+x.toPrecision(d)).toString();
   }
-  function nice(x) {
-    if (!(x > 0)) return 1;
-    const p = Math.pow(10, Math.floor(Math.log10(x)));
-    for (const m of [1, 1.5, 2, 3, 4, 5, 6, 8, 10]) if (m * p >= x * 0.999) return m * p;
-    return 10 * p;
-  }
 
-  // ---------- static coil drawing ----------
-  // core: outer 90..310 × 40..225, inner window 140..260 × 90..175, centreline 115..285 × 65..200
-  const svgC = $('svgC');
-  const core = el('path', {d: 'M98,40H302a8,8 0 0 1 8,8V217a8,8 0 0 1 -8,8H98a8,8 0 0 1 -8,-8V48a8,8 0 0 1 8,-8Z M140,90V175H260V90Z',
-    fill: '#94a3b8', 'fill-rule': 'evenodd'}, svgC);
-  const coreLbl = txt(svgC, 200, 152, '', {'text-anchor': 'middle'});
-  // ---------- flux lines ----------
-  // Each family is a set of nested closed lines, drawn from the innermost out; the number shown ∝ flux.
-  // Positive direction: clockwise around the core (up the left limb, down the right limb).
-  const gFlux = el('g', {}, svgC);
-  function coreLoop(o) {                       // loop around the core centreline, offset o (outward +)
-    const x0 = 115 - o, x1 = 285 + o, y0 = 65 - o, y1 = 200 + o, r = Math.max(4, 15 + o);
-    return `M${x0},${y1 - r}V${y0 + r}Q${x0},${y0} ${x0 + r},${y0}H${x1 - r}Q${x1},${y0} ${x1},${y0 + r}V${y1 - r}Q${x1},${y1} ${x1 - r},${y1}H${x0 + r}Q${x0},${y1} ${x0},${y1 - r}Z`;
+  const mn = s => String(s).replace(/-/g, '−');
+
+  // ---------- picture: solid core, coil 1 around the left limb, coil 2 around the right limb ----------
+  // Positive currents enter the dots. Coil 1: across the front to the right, flux up the left limb.
+  // Coil 2: across the front to the left, flux down the right limb. Both push the flux clockwise.
+  const svgC = $('svgC'), X0 = 165, X1 = 395, Y0 = 50, Y1 = 310, TH = 56, DX = 26, DY = -18, NT = 7;
+  const ys = Array.from({length: NT}, (_, k) => 130 + 15 * k), Yin1 = ys[0] - 1, Yout1 = ys[NT - 1] + 14, Yin2 = ys[0] + DY, Yout2 = ys[NT - 1] + 14 + DY;
+  const FL = 8;                                     // √(mH)·A per drawn flux line
+  let fluxEls = [], S = {};
+  function mutualLine(xl, xr, o) {                  // clockwise; insets in the left limb, right limb and yokes
+    const a = X0 + xl, b = X1 - xr, u = Y0 + o, v = Y1 - o, r = (TH - o) * 0.6 + 2;
+    return `M${a} ${v - r}V${u + r}A${r} ${r} 0 0 1 ${a + r} ${u}H${b - r}A${r} ${r} 0 0 1 ${b} ${u + r}V${v - r}A${r} ${r} 0 0 1 ${b - r} ${v}H${a + r}A${r} ${r} 0 0 1 ${a} ${v - r}Z`;
   }
-  // leakage line of coil 1: up inside the limb (x = xs), out into the air, back down at x = xr
-  function leakLoop(xs, xr, yt, yb, mirror) {
-    const X = x => mirror ? 400 - x : x, b = Math.abs(xr - xs) * 0.55 + 10;
-    return `M${X(xs)},${yb}V${yt}C${X(xs)},${yt - b} ${X(xr)},${yt - b * 0.6} ${X(xr)},${yt + 12}` +
-           `V${yb - 12}C${X(xr)},${yb + b * 0.6} ${X(xs)},${yb + b} ${X(xs)},${yb}Z`;
+  function leakLine(limb, o, k, inner) {            // up (coil 1) or down (coil 2) in the limb, back through the air
+    const edge = limb === 1 ? (inner ? X0 + TH : X0) : (inner ? X1 - TH : X1), s = (limb === 1) === inner ? 1 : -1;
+    const xs = limb === 1 ? X0 + o : X1 - o, xr = edge + s * (24 + 15 * k), b = Math.abs(xr - xs) * 0.55 + 10, yt = 124 - 4 * k, yb = 244 + 4 * k;
+    return limb === 1 ? `M${xs},${yb}V${yt}C${xs},${yt - b} ${xr},${yt - b * 0.6} ${xr},${yt + 14}V${yb - 14}C${xr},${yb + b * 0.6} ${xs},${yb + b} ${xs},${yb}Z`
+      : `M${xs},${yt}V${yb}C${xs},${yb + b} ${xr},${yb + b * 0.6} ${xr},${yb - 14}V${yt + 14}C${xr},${yt - b * 0.6} ${xs},${yt - b} ${xs},${yt}Z`;
   }
-  const LEAK = [[104, 66, 96, 172], [126, 160, 104, 164], [97, 52, 90, 178], [133, 176, 100, 168]];  // [xs, xr, yt, yb], inner first
-  const FAMILIES = [
-    {col: C.m, max: 5, lines: [0, -8, 8, -15, 15].map(coreLoop)},
-    {col: C.c1, max: 4, lines: LEAK.map(([xs, xr, yt, yb]) => leakLoop(xs, xr, yt, yb, false))},
-    {col: C.c2, max: 4, lines: LEAK.map(([xs, xr, yt, yb]) => leakLoop(xs, xr, yt, yb, true)), dir: -1},
-  ];
-  FAMILIES.forEach(F => {
-    F.els = F.lines.map(d => {
-      const p = el('path', {d, fill: 'none', stroke: F.col, 'stroke-width': 1.6, 'stroke-opacity': 0.8}, gFlux);
-      const L = p.getTotalLength(), n = Math.max(2, Math.round(L / 75));
-      const arrows = Array.from({length: n}, () => el('path', {d: 'M-4,-3.5L4,0L-4,3.5Z', fill: F.col}, gFlux));
-      return {p, L, arrows, phase: 0};
+  function fluxLines() {
+    const cnt = (f, max) => Math.abs(f) < 0.01 ? 0 : Math.min(max, Math.ceil(Math.abs(f) / FL)), m = cnt(S.fm, 11), l1 = cnt(S.f1, 6), l2 = cnt(S.f2, 6), out = [];
+    const place = l => { const o = Math.ceil(l / 2), n = m + l, at = k => TH * (k + 0.5) / n; return {o, mid: k => at(o + k), outer: k => at(k), inner: k => at(n - 1 - k), i: l - o}; };   // leakage near the surfaces
+    const p1 = place(l1), p2 = place(l2), v = f => Math.sign(f) * (22 + 1.3 * Math.min(40, Math.abs(f)));
+    for (let k = 0; k < m; k++) out.push({d: mutualLine(p1.mid(k), p2.mid(k), TH * (k + 0.5) / m), c: C.m, v: v(S.fm)});
+    [[1, p1, S.f1], [2, p2, S.f2]].forEach(([n, p, f]) => {
+      for (let k = 0; k < p.o && l1 + l2 && (n === 1 ? l1 : l2); k++) out.push({d: leakLine(n, p.outer(k), k, false), c: C.leak, v: v(f)});
+      for (let k = 0; k < p.i; k++) out.push({d: leakLine(n, p.inner(k), k, true), c: C.leak, v: v(f)});
     });
-    F.speed = 0;
-  });
-  function setFlux(F, f) {                     // f: relative flux, sign = direction
-    const n = Math.abs(f) < 0.01 ? 0 : Math.min(F.max, Math.ceil(Math.abs(f) * (F.max === 5 ? 8 : 14)));
-    F.els.forEach((e, k) => { const on = k < n; e.p.style.display = on ? '' : 'none'; e.arrows.forEach(a => a.style.display = on ? '' : 'none'); });
-    F.speed = (F.dir || 1) * Math.sign(f) * (18 + 50 * Math.min(1, Math.abs(f) * 1.5));
+    return out;
   }
-  function moveArrows(dt) {
-    FAMILIES.forEach(F => F.els.forEach(e => {
-      if (e.p.style.display === 'none') return;
-      e.phase = ((e.phase + F.speed * dt) % e.L + e.L) % e.L;
-      const n = e.arrows.length;
-      e.arrows.forEach((a, k) => {
-        const s = (e.phase + k * e.L / n) % e.L;
-        const p0 = e.p.getPointAtLength(s), p1 = e.p.getPointAtLength((s + 1) % e.L);
-        let ang = Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI;
-        if (F.speed < 0) ang += 180;
-        a.setAttribute('transform', `translate(${p0.x.toFixed(1)},${p0.y.toFixed(1)}) rotate(${ang.toFixed(0)})`);
-      });
+  const turnL = (y, first) => [...(first ? [[X0 - 9, y - 1]] : [[X0 + 1, y - 6], [X0 - 4, y - 4], [X0 - 5, y - 1]]), [X0, y], [X0 + TH, y + 5], [X0 + TH + 4, y + 3], [X0 + TH + DX + 2, y + 5 + DY], [X0 + TH + DX + 4, y + 8 + DY], [X0 + TH + DX + 1, y + 11 + DY]];
+  const turnR = (y, first) => [...(first ? [[X1 + DX + 8, y + DY]] : [[X1 + DX + 1, y - 6 + DY], [X1 + DX + 4, y - 3 + DY]]), [X1 + DX + 2, y + DY], [X1 + 4, y - 2], [X1, y], [X1 - TH, y + 5], [X1 - TH - 5, y + 6], [X1 - TH - 4, y + 9], [X1 - TH + 1, y + 11]];
+  // external circuit: the wire in the direction of positive current, first coil 1's side
+  const EL = X0 - 9, ER = X1 + DX + 8, xA = 34, xB = 88, xC = 498, xD = 552, yLink = 352, ySrc = 402, xm = 293;
+  const end1 = [[X0 + 1, Yout1 - 4], [X0 - 4, Yout1 - 2], [EL, Yout1]], end2 = [[X1 + DX + 1, Yout2 - 5], [X1 + DX + 4, Yout2 - 2], [ER, Yout2]];
+  function wires() {                                // [points, which current]
+    if (conn === 'ind') return [[[[xA, Yout1], [xA, Yin1], [EL, Yin1]], 1], [[...end1, [xA, Yout1]], 1], [[[xD, Yout2], [xD, Yin2], [ER, Yin2]], 2], [[...end2, [xD, Yout2]], 2]];
+    const bridge = Array.from({length: 9}, (_, k) => [xC + 9 * Math.sin(Math.PI * k / 8), yLink - 9 + 18 * k / 8]);
+    const src = [[xm, ySrc], [xA, ySrc], [xA, Yin1], [EL, Yin1]];
+    return conn === 'aid' ? [[src, 1], [[...end1, [xB, Yout1], [xB, yLink], [xD, yLink], [xD, Yin2], [ER, Yin2]], 1], [[...end2, [xC, Yout2], ...bridge, [xC, ySrc], [xm, ySrc]], 1]]
+      : [[src, 1], [[...end1, [xB, Yout1], [xB, yLink], [xC, yLink], [xC, Yout2], [ER, Yout2], ...end2.slice(0, 2).reverse()], 1], [[[ER, Yin2], [xD, Yin2], [xD, ySrc], [xm, ySrc]], 1]];
+  }
+  function source(x, y, ang) {                      // current source; the arrow shows the positive direction
+    const c = Math.cos(ang), s = Math.sin(ang);
+    return `<circle cx="${x}" cy="${y}" r="21" fill="#fff" stroke="var(--fg)" stroke-width="2"/>` + ln(x - 12 * c, y - 12 * s, x + 4 * c, y + 4 * s, C.i, 3) + head(x + 14 * c, y + 14 * s, ang, C.i, 15);
+  }
+  function drawPicture() {
+    const {i1, i2, k} = S, series = conn !== 'ind';
+    let h = `<g opacity="${(0.35 + 0.65 * k).toFixed(2)}">${PL.core(X0, Y0, X1 - X0, Y1 - Y0, TH)}</g>`;
+    const F = fluxLines();
+    h += F.map(f => `<path class="fl" d="${f.d}" fill="none" stroke="${f.c}" stroke-width="1.8"/>`).join('') + '<g id="heads"></g>';
+    // windings and wires; the white dots move with the current: s = +1 if the list runs along the positive current
+    const wire = (p, i, s, w) => PL.tube(p, undefined, w) + (i ? `<g data-v="${(s * i).toFixed(1)}">${dots(p)}</g>` : '');
+    wires().forEach(([p, n]) => { h += wire(p, n === 1 ? i1 : i2, 1); });
+    ys.forEach((y, n) => { h += wire(turnL(y, n === 0), i1, 1) + wire(turnR(y, n === 0), i2, 1); });
+    if (series) h += source(xm, ySrc, Math.PI); else h += source(xA, (Yin1 + Yout1) / 2, -Math.PI / 2) + source(xD, (Yin2 + Yout2) / 2, -Math.PI / 2);
+    // current arrows on the top leads, dots, labels
+    if (i1) h += head(i1 > 0 ? 126 : 104, Yin1, i1 > 0 ? 0 : Math.PI, C.i, 15);
+    if (i2) h += head(i2 > 0 ? 452 : 474, Yin2, i2 > 0 ? Math.PI : 0, C.i, 15);
+    h += `<circle cx="${X0 - 18}" cy="${Yin1 - 19}" r="6" fill="var(--fg)"/><circle cx="${X1 + DX + 18}" cy="${Yin2 - 19}" r="6" fill="var(--fg)"/>`;
+    h += T(70, Yin1 - 14, mn(`i₁ = ${i1} A`), {fs: 18, w: 700, c: C.i, a: 'middle', halo: 1}) + T(516, Yin2 - 14, mn(`i₂ = ${i2} A`), {fs: 18, w: 700, c: C.i, a: 'middle', halo: 1});
+    h += T(X0 + TH / 2, Y1 + 24, 'L₁', {fs: 20, w: 700, a: 'middle', c: C.coil}) + T(X1 - TH / 2, Y1 + 24, 'L₂', {fs: 20, w: 700, a: 'middle', c: C.coil});
+    h += T((X0 + X1) / 2 + 13, 24, k === 0 ? 'k = 0: no common flux' : k === 1 ? 'k = 1: all flux is common' : `k = ${k.toFixed(2)}`, {fs: 19, w: 700, a: 'middle'});
+    const lam = (n, a, b) => T(300, n, a + b, {fs: 18, a: 'middle'}), f1 = v => mn(fmt(v * 1000));
+    if (!series) h += lam(376, 'λ₁ = L₁i₁ + M i₂ = ', `<tspan font-weight="700">${f1(S.lam1)} mWb·t</tspan>`) + lam(404, 'λ₂ = M i₁ + L₂i₂ = ', `<tspan font-weight="700">${f1(S.lam2)} mWb·t</tspan>`);
+    h += T(180, 456, 'common flux', {w: 700, c: C.m}) + ln(136, 451, 172, 451, C.m, 3) + T(352, 456, 'leakage flux', {w: 700, c: C.leak}) + ln(308, 451, 344, 451, C.leak, 3);
+    svgC.innerHTML = h;
+    const g = svgC.querySelector('#heads');
+    fluxEls = [...svgC.querySelectorAll('.fl')].map((p, n) => {
+      const L = p.getTotalLength(), N = Math.max(2, Math.round(L / 100)), arrows = Array.from({length: N}, () => { const a = document.createElementNS('http://www.w3.org/2000/svg', 'path'); a.setAttribute('d', 'M-5,-4.5L5,0L-5,4.5Z'); a.style.fill = F[n].c; g.appendChild(a); return a; });
+      return {p, L, arrows, v: F[n].v, ph: 30 * n};
+    });
+    move(0);
+  }
+  let dist = 0;
+  function move(dt) {
+    dist += dt;
+    fluxEls.forEach(e => e.arrows.forEach((a, k) => {
+      const s = (((e.ph + e.v * dist + k * e.L / e.arrows.length) % e.L) + e.L) % e.L, p0 = e.p.getPointAtLength(s), p1 = e.p.getPointAtLength((s + 1) % e.L);
+      a.setAttribute('transform', `translate(${p0.x.toFixed(1)},${p0.y.toFixed(1)}) rotate(${(Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI + (e.v < 0 ? 180 : 0)).toFixed(0)})`);
     }));
+    svgC.querySelectorAll('[data-v]').forEach(g => g.firstChild.setAttribute('stroke-dashoffset', (-9 * g.dataset.v * dist).toFixed(1)));
   }
-  // windings
-  function coil(x0, col, label, dotX) {
-    const g = el('g', {}, svgC);
-    for (let k = 0; k < 7; k++) {
-      const y = 100 + k * 11;
-      el('path', {d: `M${x0 - 8},${y + 4}L${x0 + 58},${y - 3}`, stroke: C.cu, 'stroke-width': 5, 'stroke-linecap': 'round'}, g);
-    }
-    el('circle', {cx: dotX, cy: 90, r: 4, fill: C.fg}, g);
-    txt(g, x0 < 200 ? 182 : 218, 114, label, {'text-anchor': x0 < 200 ? 'start' : 'end', fill: col, 'font-weight': 700, 'font-size': 13});
-    return g;
-  }
-  coil(90, C.c1, 'L₁', 80);
-  coil(260, C.c2, 'L₂', 320);
-  // ---------- external circuit ----------
-  // terminals: coil 1 dot (82,104) / end (82,170); coil 2 dot (318,97) / end (318,163)
-  const WIRES = {
-    ind: ['M22,193V104H82 M82,170H40V236H22V217', 'M378,193V97H318 M318,163H360V236H378V217'],
-    aid: ['M186,282H22V104H82 M82,170H40V248H360V97H318 M318,163H354A6,6 0 0 1 366,163H378V282H214'],
-    opp: ['M186,282H22V104H82 M82,170H40V248H360V163H318 M318,97H378V282H214'],
-  };
-  // arrowheads [x, y, direction of positive current]
-  const ARROWS = {
-    ind: [[56, 104, 'R', 1], [344, 97, 'L', 2]],
-    aid: [[56, 104, 'R', 1], [200, 248, 'R', 1], [340, 97, 'L', 1], [300, 282, 'L', 1]],
-    opp: [[56, 104, 'R', 1], [200, 248, 'R', 1], [340, 163, 'L', 1], [300, 282, 'L', 1]],
-  };
-  const gWire = el('g', {}, svgC);
-  const caption = txt(svgC, 200, 308, '', {'text-anchor': 'middle', 'font-size': 11, fill: C.fg});
-  [[82, 104], [82, 170], [318, 97], [318, 163]].forEach(([x, y]) => el('circle', {cx: x, cy: y, r: 2.6, fill: '#fff', stroke: C.cu, 'stroke-width': 1.5}, svgC));
-  const i1t = txt(svgC, 6, 60, '', {fill: C.c1, 'font-weight': 600, 'font-size': 12});
-  const i2t = txt(svgC, 394, 60, '', {fill: C.c2, 'font-weight': 600, 'font-size': 12, 'text-anchor': 'end'});
-  let currentPaths = [];
-  function source(g, cx, cy, dir, col) {        // current source; arrow = positive direction
-    el('circle', {cx, cy, r: 12, fill: '#fff', stroke: col, 'stroke-width': 2}, g);
-    const d = dir === 'U' ? `M${cx},${cy + 7}V${cy - 5}M${cx - 4},${cy - 1}L${cx},${cy - 6}L${cx + 4},${cy - 1}`
-                          : `M${cx + 7},${cy}H${cx - 5}M${cx - 1},${cy - 4}L${cx - 6},${cy}L${cx - 1},${cy + 4}`;
-    el('path', {d, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
-  }
-  function arrowHead(g, x, y, dir, i, col) {
-    if (i === 0) return;
-    const flip = {R: 'L', L: 'R', U: 'D', D: 'U'};
-    const d = i > 0 ? dir : flip[dir];
-    const pts = {R: [[-5, -5], [5, 0], [-5, 5]], L: [[5, -5], [-5, 0], [5, 5]], U: [[-5, 5], [0, -5], [5, 5]], D: [[-5, -5], [0, 5], [5, -5]]}[d];
-    el('path', {d: 'M' + pts.map(([a, b]) => `${x + a},${y + b}`).join('L') + 'Z', fill: col}, g);
-  }
-  function drawCircuit(i1, i2) {
-    gWire.innerHTML = ''; currentPaths = [];
-    const series = conn !== 'ind';
-    WIRES[conn].forEach((d, n) => {
-      el('path', {d, fill: 'none', stroke: C.cu, 'stroke-width': 2.2, 'stroke-linejoin': 'round'}, gWire);
-      const i = series || n === 0 ? i1 : i2;
-      const cp = el('path', {d, fill: 'none', stroke: '#f59e0b', 'stroke-width': 4, 'stroke-dasharray': '0.1 14', 'stroke-linecap': 'round'}, gWire);
-      cp.style.opacity = i === 0 ? 0 : 1;
-      currentPaths.push({p: cp, v: 12 * i, off: 0});
-    });
-    if (series) source(gWire, 200, 282, 'L', C.fg);
-    else { source(gWire, 22, 205, 'U', C.c1); source(gWire, 378, 205, 'U', C.c2); }
-    ARROWS[conn].forEach(([x, y, dir, w]) => arrowHead(gWire, x, y, dir, w === 1 ? i1 : i2, series ? C.fg : (w === 1 ? C.c1 : C.c2)));
-    caption.innerHTML = conn === 'aid' ? '<tspan font-weight="700">Series aiding</tspan>: coil 1 end → coil 2 <tspan font-weight="700">dot</tspan>, so i enters both dots'
-      : conn === 'opp' ? '<tspan font-weight="700">Series opposing</tspan>: coil 1 end → coil 2 <tspan font-weight="700">end</tspan>, so i₂ = −i₁'
-      : '<tspan font-weight="700">Separate</tspan>: each coil has its own source';
-  }
-  const lamTxt = txt(svgC, 200, 32, '', {'text-anchor': 'middle', 'font-size': 11, fill: C.fg});
 
   // ---------- compute ----------
-  let S = {};
   function compute() {
     if (conn === 'aid') iI2.value = iI1.value;
     if (conn === 'opp') iI2.value = -iI1.value;
-    iI2.disabled = conn !== 'ind';
+    $('sI2').classList.toggle('hidden', conn !== 'ind'); $('nI1').textContent = conn === 'ind' ? 'i₁' : 'i';
     const L1 = +iL1.value * 1e-3, L2 = +iL2.value * 1e-3, k = +iK.value, i1 = +iI1.value, i2 = +iI2.value;
     const M = k * Math.sqrt(L1 * L2);
     const W1 = 0.5 * L1 * i1 * i1, W2 = 0.5 * L2 * i2 * i2, Wm = M * i1 * i2, W = W1 + W2 + Wm;
-    const lam1 = L1 * i1 + M * i2, lam2 = L2 * i2 + M * i1;
-    S = {L1, L2, k, i1, i2, M, W1, W2, Wm, W, Laid: L1 + L2 + 2 * M, Lopp: L1 + L2 - 2 * M};
-
+    const r1 = Math.sqrt(iL1.value) * i1, r2 = Math.sqrt(iL2.value) * i2;       // MMF of each coil (N ∝ √L)
+    // flux of each coil: the share k is common to both coils, 1 − k is leakage (this gives λ₁ = L₁i₁ + M i₂)
+    S = {L1, L2, k, i1, i2, M, W1, W2, Wm, W, Laid: L1 + L2 + 2 * M, Lopp: L1 + L2 - 2 * M, lam1: L1 * i1 + M * i2, lam2: L2 * i2 + M * i1, fm: k * (r1 + r2), f1: (1 - k) * r1, f2: (1 - k) * r2};
     $('vL1').textContent = iL1.value + ' mH'; $('vL2').textContent = iL2.value + ' mH';
-    $('vK').textContent = k.toFixed(2); $('vI1').textContent = i1 + ' A'; $('vI2').textContent = i2 + ' A';
+    $('vK').textContent = k.toFixed(2); $('vI1').textContent = mn(i1) + ' A'; $('vI2').textContent = mn(i2) + ' A';
     ['cInd', 'cAid', 'cOpp'].forEach((id, n) => $(id).classList.toggle('on', ['ind', 'aid', 'opp'][n] === conn));
-
-    // flux visual (relative): mutual ∝ √k(√L1 i1 + √L2 i2), leakage ∝ √(1−k)√L i
-    const norm = Math.sqrt(0.02) * 10 * 2;
-    const fm = Math.sqrt(k) * (Math.sqrt(L1) * i1 + Math.sqrt(L2) * i2) / norm;
-    const f1 = Math.sqrt(1 - k) * Math.sqrt(L1) * i1 / norm, f2 = Math.sqrt(1 - k) * Math.sqrt(L2) * i2 / norm;
-    setFlux(FAMILIES[0], fm); setFlux(FAMILIES[1], f1); setFlux(FAMILIES[2], f2);
-    core.setAttribute('fill-opacity', (0.08 + 0.6 * k).toFixed(2));
-    coreLbl.textContent = k === 0 ? 'k = 0: no coupling' : k >= 0.99 ? 'k = 1: ideal' : `k = ${k.toFixed(2)}`;
-
-    drawCircuit(i1, i2);
-    i1t.textContent = `i₁ = ${i1} A`; i2t.textContent = `i₂ = ${i2} A`;
-    lamTxt.innerHTML = `λ₁ = <tspan fill="${C.c1}">${fmt(lam1 * 1000)}</tspan> mWb·t   λ₂ = <tspan fill="${C.c2}">${fmt(lam2 * 1000)}</tspan> mWb·t`;
-
-    drawEnergy(); readout();
+    drawPicture(); drawEnergy(); readout();
   }
 
   function drawEnergy() {
-    const svg = $('svgE'); svg.innerHTML = '';
-    const items = [['½L₁i₁²', S.W1, C.c1], ['½L₂i₂²', S.W2, C.c2], ['M i₁i₂', S.Wm, C.m], ['W total', S.W, C.fg]];
-    const mx = nice(1.2 * Math.max(...items.map(t => Math.abs(t[1] * 1000)), 1e-6));
-    const y0 = 102, h = 72, x0 = 52;
-    const Y = v => y0 - v * 1000 / mx * h;
-    el('line', {x1: x0, x2: 396, y1: y0, y2: y0, stroke: '#9ca3af'}, svg);
-    el('line', {x1: x0, x2: x0, y1: Y(mx / 1000), y2: Y(-mx / 1000), stroke: C.grid}, svg);
-    txt(svg, x0 - 4, Y(mx / 1000) + 8, fmt(mx) + ' mJ', {'text-anchor': 'end', 'font-size': 9.5});
-    txt(svg, x0 - 4, y0 + 4, '0', {'text-anchor': 'end', 'font-size': 9.5});
-    txt(svg, x0 - 4, Y(-mx / 1000), '−' + fmt(mx), {'text-anchor': 'end', 'font-size': 9.5});
-    items.forEach(([lab, v, col], n) => {
-      const x = x0 + 18 + n * 86, w = 50, y = Math.min(Y(v), y0), hh = Math.abs(Y(v) - y0);
-      el('rect', {x, y, width: w, height: Math.max(hh, 0.8), fill: col, 'fill-opacity': n === 3 ? 0.85 : 0.75, rx: 2}, svg);
-      const ly = v >= 0 ? y - 4 : y + hh + 12;
-      txt(svg, x + w / 2, ly, fmt(v * 1000) + ' mJ', {'text-anchor': 'middle', 'font-size': 10.5, fill: C.fg, 'font-weight': n === 3 ? 700 : 400});
-      txt(svg, x + w / 2, 14, lab, {'text-anchor': 'middle', 'font-size': 12, fill: col, 'font-weight': 600});
+    const it = [['½L₁i₁²', S.W1, '#d97706'], ['½L₂i₂²', S.W2, '#d97706'], ['M i₁i₂', S.Wm, '#1f4e9c'], ['W', S.W, '#222222']], v = it.map(t => t[1] * 1000);
+    const up = Math.max(...v, 1e-6), dn = Math.max(...v.map(x => -x), 0), z = dn > 0 ? Math.max(130, 226 - Math.min(72, 118 * dn / up)) : 226, sc = Math.min((z - 66) / up, dn > 0 ? (226 - z) / dn : 1e9);
+    let h = ln(4, z, 495, z, 'var(--fg)', 1.4);
+    it.forEach(([lab, , col], n) => {
+      const xc = 58 + 127 * n, hh = Math.abs(v[n]) * sc, y = v[n] >= 0 ? z - hh : z;
+      h += T(xc, 22, lab, {a: 'middle', fs: 20, w: 700, c: col}) + (n < 3 ? T(xc + 63, 22, n === 2 ? '=' : '+', {a: 'middle', fs: 20}) : '');
+      h += `<rect x="${xc - 34}" y="${y.toFixed(1)}" width="68" height="${Math.max(hh, 1).toFixed(1)}" fill="${col}" fill-opacity="${n === 3 ? 1 : 0.8}"/>`;
+      h += T(xc, v[n] >= 0 ? y - 8 : z + hh + 19, mn(fmt(v[n])) + ' mJ', {a: 'middle', fs: 17, w: 700});
     });
+    $('svgE').innerHTML = h;
   }
 
   function readout() {
-    let note = '';
-    if (S.Wm < 0) note = 'The mutual term is negative: the coils’ fluxes oppose. W itself never goes below zero while k ≤ 1.';
-    else if (S.k === 0) note = 'No coupling: the coils behave like two separate inductors.';
-    else if (S.Wm > 0) note = 'The mutual term is positive: the coils’ fluxes add.';
-    if (conn === 'opp' && S.k >= 0.99 && S.L1 === S.L2) note = 'L<sub>eq</sub> = 0: the fluxes cancel completely (bifilar, non-inductive winding).';
-    const leq = conn === 'aid' ? S.Laid : conn === 'opp' ? S.Lopp : null;
+    const mH = x => fmt(x * 1000) + ' mH', leq = conn === 'aid' ? S.Laid : conn === 'opp' ? S.Lopp : null;
+    $('key').innerHTML = `<div><small>Mutual inductance M</small><b>${mH(S.M)}</b><small>= k√(L₁L₂)</small></div>` + (leq === null
+      ? `<div><small>In series aiding</small><b>${mH(S.Laid)}</b><small>L₁ + L₂ + 2M</small></div><div><small>In series opposing</small><b>${mH(S.Lopp)}</b><small>L₁ + L₂ − 2M</small></div>`
+      : `<div><small>Series inductance</small><b>${mH(leq)}</b><small>L₁ + L₂ ${conn === 'aid' ? '+' : '−'} 2M</small></div><div><small>Check: ½L<sub>eq</sub>i²</small><b>${fmt(0.5 * leq * S.i1 * S.i1 * 1000)} mJ</b><small>= W</small></div>`);
+    $('explain').innerHTML = (!S.i1 && !S.i2) ? 'No current: no flux and no stored energy.'
+      : conn === 'opp' && S.k >= 0.99 && S.L1 === S.L2 ? '<b>L<sub>eq</sub> ≈ 0:</b> the fluxes cancel completely. This is the bifilar, non-inductive winding.'
+      : S.k === 0 ? '<b>No coupling:</b> the coils behave like two separate inductors.'
+      : conn === 'aid' ? '<b>Aiding:</b> the end of coil 1 goes to the <b>dot</b> of coil 2. The current enters both dots and the fluxes add.'
+      : conn === 'opp' ? '<b>Opposing:</b> the end of coil 1 goes to the <b>end</b> of coil 2. The current enters one dot and leaves the other, so the fluxes oppose.'
+      : S.Wm > 0 ? `Both currents ${S.i1 > 0 ? 'enter' : 'leave'} the dots: the fluxes add, and the mutual energy is positive.`
+      : S.Wm < 0 ? 'One current enters its dot, the other leaves: the fluxes oppose. The mutual energy is negative, but W is never below zero.'
+      : `Only coil ${S.i1 ? 1 : 2} carries current, but coil ${S.i1 ? 2 : 1} links the common flux: λ${S.i1 ? '₂' : '₁'} = M i${S.i1 ? '₁' : '₂'}.`;
     $('out').innerHTML =
-      `<div><span class="k">M = k√(L₁L₂)</span> <b>${fmt(S.M * 1000)} mH</b></div>` +
-      `<div><span class="k">W</span> <b>${fmt(S.W * 1000)} mJ</b></div>` +
-      `<div class="${conn === 'aid' ? 'hl' : ''}"><span class="k">Aiding: L₁+L₂+2M</span> <b>${fmt(S.Laid * 1000)} mH</b></div>` +
-      `<div class="${conn === 'opp' ? 'hl' : ''}"><span class="k">Opposing: L₁+L₂−2M</span> <b>${fmt(S.Lopp * 1000)} mH</b></div>` +
-      (leq !== null && S.i1 !== 0 ? `<div class="full hide-embed"><span class="k">Check: ½L<sub>eq</sub>i² =</span> ${fmt(0.5 * leq * S.i1 * S.i1 * 1000)} mJ = W ✓</div>` : '') +
-      (note ? `<div class="full">${note}</div>` : '');
+      `<div><span class="k">λ₁ = L₁i₁ + M i₂ =</span> <b>${fmt(S.lam1 * 1000)} mWb·t</b></div><div><span class="k">λ₂ = M i₁ + L₂i₂ =</span> <b>${fmt(S.lam2 * 1000)} mWb·t</b></div>` +
+      `<div class="${conn === 'aid' ? 'hl' : ''}"><span class="k">Aiding: L₁ + L₂ + 2M =</span> <b>${mH(S.Laid)}</b></div><div class="${conn === 'opp' ? 'hl' : ''}"><span class="k">Opposing: L₁ + L₂ − 2M =</span> <b>${mH(S.Lopp)}</b></div>`;
   }
 
   // ---------- animation ----------
   let last = null;
   function tick(ts) {
-    if (last !== null) {
-      const dt = Math.min(0.05, (ts - last) / 1000);
-      moveArrows(dt);
-      currentPaths.forEach(c => { c.off -= c.v * dt; c.p.setAttribute('stroke-dashoffset', c.off.toFixed(1)); });
-    }
+    if (last !== null) move(Math.min(0.05, (ts - last) / 1000));
     last = ts; requestAnimationFrame(tick);
   }
 

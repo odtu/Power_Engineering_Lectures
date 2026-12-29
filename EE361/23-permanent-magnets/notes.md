@@ -87,29 +87,71 @@ The case to fear in a motor is a combination: hot magnets and the large opposing
 ## 13. Magnets with Temperature
 Heat acts in two ways. $B_r$ falls slowly, a reversible effect: the magnet recovers when it cools. $H_{ci}$ falls faster, and the knee moves towards the working point. If the point passes the knee, the loss is permanent until the next magnetization.
 
+The curves on the slide are drawn from typical values of Sm₂Co₁₇, not copied from a data sheet. For a design, use the data sheet of the chosen grade.
+
 Typical values: for NdFeB $B_r$ falls by about 0.11 % per kelvin and $H_{ci}$ by about 0.6 % per kelvin. For Sm₂Co₁₇ it is only about 0.03 % and 0.2 to 0.3 % per kelvin.
 
 This is why samarium-cobalt is used in hot places, up to about 300 °C, although it is weaker at room temperature, brittle and more expensive. Above the Curie temperature, roughly 310 °C for NdFeB and 800 °C for Sm₂Co₁₇, the magnetization disappears completely.
 
-## 14. What is Magnetic Force?
+## 14. Magnets with Temperature: Numbers
+Between room temperature and the usual working temperatures both quantities fall almost linearly. $\alpha$ and $\beta$ are the temperature coefficients of the data sheet.
+
+**Click 1.** Typical values. $\beta$ is about five times $\alpha$ or more. For NdFeB it depends strongly on the grade.
+
+**Click 2.** A motor magnet at 120 °C. The remanence is down by 11 %, so the motor needs about 12 % more current for the same torque and has more copper loss, which heats the magnet further. This loss of flux comes back on cooling. The coercivity is down to 40 %. If the grade has $H_{ci} = 1600$ kA/m at 20 °C, only 640 kA/m are left, and the knee moves into the working range of the last slides. That damage is permanent.
+
+Samarium-cobalt loses 3 % and 25 % over the same 100 K. The straight lines are an approximation; the data sheet gives measured curves.
+
+## 15. What is Magnetic Force?
 Feynman is asked why magnets attract each other, and he explains why a short honest answer is hard: a "why" always rests on something the listener already accepts.
 
 **Click 1.** The second video shows one deeper answer. The magnetic force between a current and a moving charge can be derived from the electric force and special relativity. For an engineer the useful answer is another one. The field stores energy, and the force acts in the direction in which the system can change this energy. That is the way to the force formulas later in this course.
 
-## 15. Magnetic Circuits with Magnets, Load Line
-A solved example. Magnet: length $l_m = 10$ mm, $B_r = 1.2$ T, $\mu_{rec} = 1.05$. Air gap $g = 2$ mm with the same area, ideal iron, no current.
+## 16. Magnetic Circuits with Magnets, Load Line
+A magnet and an air gap in a ring of ideal iron. There is no coil and no current. The magnet has the length $l_m = 10$ mm in the direction of magnetization, $B_r = 1.2$ T and $\mu_{rec} = 1.05$. The gap is $g = 2$ mm with the same area.
 
-Ampere's law: $H_ml_m + H_gg = 0$. Flux: $B_m = B_g = \mu_0H_g$. This gives the load line
+Is the flux density in the gap 1.2 T? No. $B_r$ is the value of a magnet whose poles are connected by ideal iron. Here the flux must also cross the gap, and the next slide calculates how much this costs.
 
-$$B_m = -\mu_0\frac{l_m}{g}H_m$$
+## 17. Load Line: Derivation
+**The first line.** Go once around the circuit. The iron needs no $H$, and no current is enclosed. So the $H$ in the magnet and the $H$ in the gap have opposite signs. $H_m$ is negative although nobody applies an opposing field: the gap alone demagnetizes the magnet.
 
-The magnet: $B_m = B_r + \mu_0\mu_{rec}H_m$. Solve both:
+**Click 1.** The same flux passes through magnet and gap, and the areas are equal. Leakage is neglected.
 
-$$B_m = \frac{B_r}{1+\mu_{rec}\,g/l_m} = \frac{1.2}{1.21} = 0.99\ \text{T}, \qquad H_m = -158\ \text{kA/m}$$
+**Click 2.** Eliminate $H_g$. This is a straight line through the origin, and it depends only on the geometry.
 
-$H_m$ is negative although no current flows: the gap alone demagnetizes the magnet. With $g = 5$ mm you get 0.79 T. The magnet can be replaced by an MMF $B_rl_m/(\mu_0\mu_{rec})$ in series with its own reluctance, and then all rules for magnetic circuits apply.
+**Click 3.** The second equation belongs to the material: the straight part of its demagnetization curve.
 
-## 16. Magnetic Levitation
+**Click 4.** The magnet works where both lines cross.
+
+**Click 5.** For the example $B_m = 0.99$ T and $H_m = -158$ kA/m. The figure adds two longer gaps: 5 mm gives 0.79 T, 10 mm gives 0.59 T. Even with a gap as long as the magnet, half of $B_r$ is left. With a gap area larger than the magnet area, or with leakage, the slope changes by the ratio of the areas.
+
+The result holds only while the working point stays on the straight part, above the knee.
+
+## 18. The Magnet as a Circuit Element
+A real battery is a voltage source with a series resistance. In the same way a magnet is an MMF source $\mathcal{F}_m$ with a series reluctance $\mathcal{R}_m$.
+
+**Click 1.** Multiply the material equation by $l_m/(\mu_0\mu_{rec})$ and write $B_m = \Phi/A$. The left side is the MMF that the magnet offers to the rest of the circuit. At $\Phi = 0$ it is $\mathcal{F}_m$, the open-circuit value. With iron across the poles it is zero and the flux is $B_rA$, the short-circuit value.
+
+Check it with the example: $\Phi = \mathcal{F}_m/(\mathcal{R}_m+\mathcal{R}_g)$ gives again $B = B_r/(1+\mu_{rec}g/l_m)$.
+
+Note that $\mathcal{R}_m$ is large. For all other coils in the circuit the magnet is almost an air gap of 10 mm.
+
+**Clicks 2 and 3.** A coil with the same effect needs 9100 ampere-turns. At 5 A/mm² and with half of the winding area filled by copper, this is 36 cm², drawn here to the same scale as the thickness of the magnet. The coil loses about 0.26 W in every cubic centimetre of winding. This is the best answer to the question at the beginning, why we use permanent magnets. The advantage is greatest in small machines, because $\mathcal{F}_m$ shrinks only with $l_m$, while the winding area shrinks with the square of the size.
+
+## 19. How Much Magnet Do I Need?
+The first line repeats the two laws of the load line, now with different areas $A_m$ and $A_g$ for magnet and gap.
+
+**Click 1.** Multiply them. $l_mA_m$ is the volume of the magnet and $g\,A_g$ the volume of the gap, and $H_g = B_g/\mu_0$.
+
+**Click 2.** The task of the design fixes $B_g$ and $V_g$. The magnet volume is smallest where the product $|B_mH_m|$ is largest. This is the meaning of the energy product in the data sheets.
+
+**Click 3.** On the straight line the product is the area of the rectangle in the figure, a parabola in $B_m$ with its maximum in the middle. For $B_r = 1.2$ T and $\mu_{rec} = 1.05$ it is 273 kJ/m³ or 34 MGOe.
+
+**Click 4.** $0.8^2\cdot2\cdot10^{-6}/(4\pi10^{-7}\cdot273\cdot10^3) = 3.7\cdot10^{-6}$ m³. Leakage and the MMF of the iron come on top.
+
+In practice one uses a longer magnet and works above $B_r/2$, further away from the knee. Motors with NdFeB often have $B_m$ of 0.6 to 0.9 $B_r$. The extra magnet volume is the insurance against heat and short-circuit currents.
+
+## 20. Magnetic Levitation
 You cannot float one magnet freely above another. The position is always unstable in at least one direction (Earnshaw's theorem). There are three ways around it.
 
 - **Moving conductor:** a magnet that moves over a metal sheet induces eddy currents, and these repel it. The hoverboard turns its magnets with motors to get this effect at standstill. It works only above metal.

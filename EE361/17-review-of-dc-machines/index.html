@@ -26,7 +26,7 @@
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Model of DC Motors</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://miro.medium.com/max/700/1*5Trg0JjdKROU8tEbqWqS2w.png" alt="Model of DC Motors" style="--w:1330px"><a class="credit" href="https://miro.medium.com/max/700/1*5Trg0JjdKROU8tEbqWqS2w.png" target="_blank" rel="noopener">miro.medium.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://miro.medium.com/max/700/1*5Trg0JjdKROU8tEbqWqS2w.png" alt="Model of DC Motors" style="--w:1330px"><a class="credit" href="https://miro.medium.com/max/700/1*5Trg0JjdKROU8tEbqWqS2w.png" target="_blank" rel="noopener">miro.medium.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -43,7 +43,7 @@
       <p class="t2" data-step="1">Under constant flux (as in permanent magnet DC machine)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/dc_pm_equivalent_circuit.svg" alt="Simplest Equivalent Circuit of a DC Machine" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/dc_pm_equivalent_circuit.svg" alt="Simplest Equivalent Circuit of a DC Machine" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -53,15 +53,46 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Simplest Equivalent Circuit: What It Leaves Out">
+  <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Simplest Equivalent Circuit: What It Leaves Out</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <ul><li class="t2"><b>Temperature:</b> copper +0.39 % per °C. 75 °C warmer: <span class="tex">R_a = 0.20 \rightarrow 0.26\ \Omega</span></li>
+        <li class="t2" data-step="1"><b>Brushes:</b> a drop <span class="tex">V_b \approx 2</span> V, nearly independent of the current</li>
+        <li class="t2" data-step="2"><b>Core loss, friction:</b> some current even without load</li>
+        <li class="t2" data-step="3"><b>Inductance:</b> <span class="tex">L_a \dfrac{di_a}{dt}</span>, only when the current changes</li></ul>
+      <div class="callout" data-step="4"><span class="tex">E_a = V_a - V_b - I_a R_a</span></div>
+      <p class="t3" data-step="4">200 V, 50 A, warm: 185 V, not 190 V. Speed <b>2.6 % lower</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B04_real_model.svg" alt="Armature circuit with inductance, brush drop, temperature-dependent resistance and loss resistance" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The black parts are the simple model. The purple parts are always there, and you add them only when your question needs them.</p>
+    <ul>
+    <li><strong>Temperature.</strong> Copper has <span class="tex">R = R_0(1 + 0.0039\,\Delta\vartheta)</span>. A winding that is 75 °C warmer than at the measurement has 30 % more resistance. Data sheets often give the cold value.</li>
+    <li><strong>Click 1, brushes.</strong> The two carbon contacts together drop about 2 V. At 200 V this is 1 %. In a 12 V motor it is a sixth of the supply, so small motors use brushes with metal.</li>
+    <li><strong>Click 2, losses.</strong> Core loss and friction need power, so a current flows even without load. <span class="tex">R_c</span> represents this power on the electrical side. For 250 W at 200 V it is about 1.3 A.</li>
+    <li><strong>Click 3, inductance.</strong> It has no effect on the steady state. It decides how fast the current can change, with <span class="tex">\tau = L_a/R_a</span>, for example <span class="tex">2\,\text{mH}/0.2\,\Omega = 10</span> ms.</li>
+    </ul>
+    <p><strong>Click 4.</strong> <span class="tex">E_a = 200 - 2 - 50\cdot0.259 = 185.1</span> V, while the simple cold model gives 190 V. With constant flux the speed is 1461 rpm and not 1500 rpm. So the simple model is good to a few per cent.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Induced Voltage in Armature">
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Induced Voltage in Armature</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.98">
     <div class="txt">
       <div class="callout" data-step="1"><span class="tex">E_a = K_a \omega_m \Phi_{pp}</span></div>
       <ul><li class="t2" data-step="2"> <span class="tex">E_a</span>: Induced armature voltage </li>
         <li class="t2" data-step="2"> <span class="tex">K_a</span>: Armature Constant </li>
         <li class="t2" data-step="2"> <span class="tex">\omega_m</span>: Mechanical Speed (rad/s) </li>
         <li class="t2" data-step="2"> <span class="tex">\Phi_{pp}</span>: Flux per-pole </li></ul>
+      <p class="t3" data-step="3">Measured, open armature: <span class="tex">K_a\Phi_{pp} = \dfrac{190\ \text{V}}{157.1\ \text{rad/s}}</span> = <b>1.21 V·s/rad</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B04_open_circuit.svg" alt="Open-circuit test: the machine is driven and the voltmeter shows the induced voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -71,22 +102,27 @@
     <li><span class="tex">\Phi_{pp}</span> is the flux of one pole, not the flux density.</li>
     </ul>
     <p>Example: a machine with <span class="tex">K_a\Phi = 1.4</span> V·s/rad at 1500 rpm has <span class="tex">E_a = 1.4\cdot157.1 = 220</span> V.</p>
+    <p><strong>Click 3</strong> shows how to measure the constant. Another motor drives the machine at a known speed, and only a voltmeter is connected to the armature. No current flows, so <span class="tex">R_a</span> has no drop and the voltmeter shows <span class="tex">E_a</span> itself. For a motor with a field winding the field current must have the value that is used later. The numbers belong to the example motor of this lecture: 200 V, 50 A, 1500 rpm, <span class="tex">R_a = 0.2\ \Omega</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="DC Machines">
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>DC Machines</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t1" data-step="1">Motor Action: Electrical Energy is converted to Mechanical Energy</p>
       <p class="t1" data-step="2">Generator Action: Mechanical Energy is converted to Electrical Energy</p>
       <p class="t1" data-step="3">No difference between a <a href="http://www.youtube.com/watch?v=6kgzrXFSDwA" target="_blank" rel="noopener">DC motor and generator</a></p>
       <p class="t1" data-step="3">Just a mode of operating point</p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B04_mode_line.svg" alt="Induced voltage over armature current at constant terminal voltage: motor and generator side" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Every DC machine can do both. The direction of the power depends on the operating point: if the terminal voltage is above <span class="tex">E_a</span>, current flows in and the machine is a motor. If you drive the shaft until <span class="tex">E_a</span> is above the terminal voltage, the current reverses and the machine is a generator.</p>
     <p>The direction of rotation stays the same in this change. Only the current and the torque reverse.</p>
+    <p><strong>The figure</strong> is the equation <span class="tex">E_a = V_a - I_aR_a</span> for the example motor at a constant supply of 200 V. At 1500 rpm it takes 50 A. Without load it runs at 1579 rpm. Drive it to 1658 rpm and it returns 50 A. A change of only 10 % in speed leads from full motor load to full generator load.</p>
   </aside>
 </section>
 
@@ -97,7 +133,7 @@
       <p class="t1">If the flux is generated by another coil (Field Winding)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent Circuit of a DC Motor" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent Circuit of a DC Motor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -110,7 +146,7 @@
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Equivalent Circuit of a DC Motor</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent Circuit of a DC Motor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent Circuit of a DC Motor" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">If <span class="tex">V_a &gt; E_a</span> motoring action</p>
@@ -131,7 +167,7 @@
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Electromechanical Power</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Electromechanical Power" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/dc_machine_equivalent_circuit.svg" alt="Electromechanical Power" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Electromechanical Power = Armature Power - Armature Losses</p>
@@ -151,7 +187,7 @@
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Torque Relations</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Torque Relations" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/dc_machine_equivalent_circuit.svg" alt="Torque Relations" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1"><span class="tex">P_{mech} =</span> <span data-step="1"><span class="tex">T \omega = E_a I_a</span></span></p>
@@ -167,30 +203,40 @@
 
 <section class="slide" data-title="Torque is Proportional to Current">
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Torque is Proportional to Current</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <div class="callout"><span class="tex">T =K_a  \Phi_{pp} I_a</span></div>
+      <p class="t3" data-step="1">Overload: the armature field weakens the saturated main field, so the torque grows more slowly</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_torque_current.svg" alt="Torque over armature current, ideal and with armature reaction" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>At constant flux the torque follows the armature current and nothing else. In steady state the load sets the torque, so <strong>the load sets the current</strong>. The supply voltage sets the speed.</p>
     <p>This is why torque control of a DC motor is so simple: control the armature current. AC drives use complicated transformations to get the same behaviour.</p>
+    <p><strong>Click 1.</strong> The straight line is the equation. The purple curve shows what happens in a real machine at overload: a large armature current distorts the field, one pole tip saturates, and the flux per pole falls. The curve assumes a loss of 2 % of the flux at rated current that grows with the square of the current. The size differs from machine to machine, and a compensating winding avoids it. Up to rated current the straight line is good enough.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="What happens to DC motor at start-up?">
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>What happens to DC motor at start-up?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.98">
     <div class="txt">
       <p class="t1" data-step="1">Rotor speed is zero: <span class="tex">\omega =0</span></p>
       <p class="t2" data-step="1"><b>Induced armature voltage:</b> <span data-step="2"><span class="tex">E_a = K_a \omega_m \Phi_{pp}=0</span></span> </p>
       <p class="t1" data-step="3">Armature Current: <span class="tex">I_a = (V_t -E_a)/R_a</span></p>
       <p class="t1" data-step="4">Maximum Current and Torque at Startup</p>
+      <p class="t3" data-step="4">With a converter: raise <span class="tex">V_t</span> with the speed and keep 100 A</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="4"><img loading="lazy" src="../img/B04_current_speed.svg" alt="Current and terminal voltage over speed, at full voltage and with current limit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Click through the chain: speed zero, so <span class="tex">E_a</span> zero, so the whole voltage is across <span class="tex">R_a</span>, so the current is largest, so the torque is largest.</p>
     <p>With <span class="tex">V_t = 200</span> V and <span class="tex">R_a = 0.24\ \Omega</span> the starting current would be 833 A, although the rated current may be 55 A. Large motors must not be connected directly. Reduce the voltage at start with a converter, or add a resistor, and raise the voltage as <span class="tex">E_a</span> grows. Keep the full field during the start, because it gives more torque per ampere.</p>
+    <p><strong>The figure</strong> is for the example motor (200 V, 0.2 Ω, rated 50 A). At full voltage the current starts at 1000 A and falls in proportion to the speed (dashed). A converter holds it at 100 A instead. For this it starts with only <span class="tex">100\cdot0.2 = 20</span> V and raises the voltage as <span class="tex">V_t = K_a\Phi\,\omega + 20</span> V. At 1421 rpm the full voltage is reached, and from there on the current falls along the dashed line.</p>
   </aside>
 </section>
 
@@ -207,6 +253,30 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Speed-Torque Characteristic: Derivation">
+  <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Speed-Torque Characteristic: Derivation</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">Start with the circuit: <span class="tex">V_a = E_a + I_a R_a</span></p>
+      <p class="t2" data-step="1">Insert <span class="tex">E_a = K_a\Phi\,\omega_m</span> and <span class="tex">I_a = \dfrac{T}{K_a\Phi}</span></p>
+      <div class="callout" data-step="2"><span class="tex">\omega_m = \dfrac{V_a}{K_a\Phi} - \dfrac{R_a}{(K_a\Phi)^2}\,T</span></div>
+      <p class="t2" data-step="3">No load: <span class="tex">\omega_0 = \dfrac{V_a}{K_a\Phi}</span> &nbsp; <b>1579 rpm</b></p>
+      <p class="t2" data-step="3">Standstill: <span class="tex">T_{st} = K_a\Phi\,\dfrac{V_a}{R_a}</span> &nbsp; <b>1210 Nm</b></p>
+      <p class="t3" data-step="4">Full load, 60.5 Nm: only 79 rpm less</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B04_speed_torque.svg" alt="Speed over torque: the whole line and its working range" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now combine the three equations of this lecture into one. The motor has a constant supply voltage and a constant flux.</p>
+    <p><strong>Clicks 1 and 2.</strong> Replace the two electrical quantities <span class="tex">E_a</span> and <span class="tex">I_a</span> by the mechanical ones <span class="tex">\omega_m</span> and <span class="tex">T</span>, and solve for the speed. The result is a straight line. The first term is the speed without load. The second is the speed drop, proportional to the torque.</p>
+    <p><strong>Click 3.</strong> The two ends of the line. At no load <span class="tex">T = 0</span>. At standstill <span class="tex">\omega_m = 0</span>, and the torque is the start-up torque of the last slides. With <span class="tex">K_a\Phi = 1.21</span>: <span class="tex">200/1.21 = 165.3</span> rad/s, which is 1579 rpm, and <span class="tex">1.21\cdot200/0.2 = 1210</span> N·m.</p>
+    <p><strong>Click 4.</strong> The upper figure shows the whole line. The normal range is only the small red strip at its left end, because the current at standstill is twenty times the rated current. The lower figure enlarges this strip: from no load to full load the speed falls by 5 %. A small <span class="tex">R_a</span> makes the line flat, and the motor holds its speed almost by itself.</p>
+    <p>The next lecture uses this equation: every method of speed control changes one of its symbols.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Maximum Torque at Startup">
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2>Maximum Torque at Startup</h2></div></div>
   <div class="body l-stack" style="--fs:1.2">
@@ -217,7 +287,7 @@
         <li data-step="1"><a href="https://youtu.be/OfbPf3WExwU?t=1m25s" target="_blank" rel="noopener">White zombie inside</a></li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://web.archive.org/web/20250823022035id_/http://www.bangshift.com/forum/filedata/fetch?id=1042213&amp;d=1435554776&amp;type=full" alt="Maximum Torque at Startup" style="--w:654px"><a class="credit" href="http://www.bangshift.com/forum/filedata/fetch?id=1042213&amp;d=1435554776&amp;type=full" target="_blank" rel="noopener">bangshift.com (Internet Archive)</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/P00_start_torque.svg" alt="Torque of an electric motor and of a combustion engine over speed" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -233,7 +303,7 @@
       <p class="t1">Electric Cars: <a href="https://www.youtube.com/watch?v=4lGVimLK58g&amp;t=737s" target="_blank" rel="noopener">Tesla Plaid Motor</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.topgear.com/sites/default/files/2023/09/1%20Tesla%20Model%20S%20Plaid%20-%20DSC09079.jpg" alt="You need to wait until EE362, but" style="--w:100%"><a class="credit" href="https://www.topgear.com/sites/default/files/2023/09/1%20Tesla%20Model%20S%20Plaid%20-%20DSC09079.jpg" target="_blank" rel="noopener">topgear.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.topgear.com/sites/default/files/2023/09/1%20Tesla%20Model%20S%20Plaid%20-%20DSC09079.jpg" alt="You need to wait until EE362, but" style="--w:100%"><a class="credit" href="https://www.topgear.com/sites/default/files/2023/09/1%20Tesla%20Model%20S%20Plaid%20-%20DSC09079.jpg" target="_blank" rel="noopener">topgear.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -245,7 +315,7 @@
   <div class="sh"><div><div class="kicker"><b>Review of DC Machines</b></div><h2><a href="https://www.youtube.com/watch?v=0IgiFcVZOuY" target="_blank" rel="noopener">Tesla vs Bugatti Veyron</a></h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://cdn.motor1.com/images/mgl/10lmw/s1/veyron-vs-teslas.jpg" alt="Tesla vs Bugatti Veyron" style="--w:100%"><a class="credit" href="https://cdn.motor1.com/images/mgl/10lmw/s1/veyron-vs-teslas.jpg" target="_blank" rel="noopener">cdn.motor1.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://cdn.motor1.com/images/mgl/10lmw/s1/veyron-vs-teslas.jpg" alt="Tesla vs Bugatti Veyron" style="--w:100%"><a class="credit" href="https://cdn.motor1.com/images/mgl/10lmw/s1/veyron-vs-teslas.jpg" target="_blank" rel="noopener">cdn.motor1.com</a></figure>
     </div>
     <div class="txt">
       <p class="t3"><a href="https://www.youtube.com/watch?v=I5mZ1IK7SuU" target="_blank" rel="noopener">Tesla Acceleration Reactions</a>,  <a href="https://www.youtube.com/watch?v=4FCb70blEMw" target="_blank" rel="noopener">Tesla trolls muscle cars</a></p>
@@ -274,7 +344,7 @@
     <li>Torque goes with armature current: <span class="tex">T = K_a\Phi_{pp}I_a</span>.</li>
     <li>The circuit connects them: <span class="tex">V_a = E_a + I_aR_a</span>.</li>
     </ul>
-    <p>Combine all three and you get the speed-torque line of the next lecture:</p>
+    <p>Combined they give the speed-torque line, which is the starting point of the next lecture:</p>
     <p><span class="tex d">\omega_m = \frac{V_a}{K_a\Phi} - \frac{R_a}{(K_a\Phi)^2}\,T</span></p>
   </aside>
 </section>

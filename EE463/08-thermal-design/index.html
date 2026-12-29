@@ -30,7 +30,7 @@
       <p class="t1" data-step="2">Power Density (kW/l)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="../img/A12_charger_density.svg" alt="Three laptop chargers of similar power: 312 g, 193 g and 145 g" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/A12_charger_density.svg" alt="Three laptop chargers of similar power: 312 g, 193 g and 145 g" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -43,7 +43,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Survivability</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig gone">Image no longer online<br><a class="credit" href="https://maker.pro/forums/proxy.php?image=http%3A%2F%2Fi57.tinypic.com%2F15zl8nt.jpg&amp;hash=1a7d22528446335e63a65fa3d1175b6b" target="_blank" rel="noopener">maker.pro</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/photo_blown_capacitor.jpg" alt="Blown capacitor on a circuit board" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Blown_capacitor_on_video_card.jpg" target="_blank" rel="noopener">Phillip Stewart from Colorado Springs, Colorado, USA, CC BY-SA 2.0</a></figure>
     </div>
     <div class="txt">
       <p class="t1">Temperature shouldn't exceed max. junction temperature</p>
@@ -59,7 +59,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Expected Life</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://watergreat.com/images/capacitor_life.JPG" alt="Expected Life" style="--w:1402px"><a class="credit" href="https://watergreat.com/images/capacitor_life.JPG" target="_blank" rel="noopener">watergreat.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://watergreat.com/images/capacitor_life.JPG" alt="Expected Life" style="--w:1402px"><a class="credit" href="https://watergreat.com/images/capacitor_life.JPG" target="_blank" rel="noopener">watergreat.com</a></figure>
     </div>
     <div class="txt">
       <p class="t2">Expected life of electrolytic capacitors halves for every 10 °C temp. rise</p>
@@ -75,7 +75,7 @@
 
 <section class="slide" data-title="Copper Losses propto Resistance">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Copper Losses <span class="tex">\propto</span> Resistance</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t2">Losses are dependent on temperature and temperature on losses</p>
       <p class="t2" data-step="1"><span class="tex d">R(T) = R(T_0)(1 + \alpha\Delta T)</span></p>
@@ -85,6 +85,9 @@
       <p class="t2" data-step="1">MOSFET <span class="tex">R_{DS(on)}</span> at 125 °C: typically 1.5–2 × the 25 °C value</p>
       <p class="t2" data-step="1">More loss → hotter → more loss: does the loop converge? (thermal runaway)</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_resistance_temperature.svg" alt="Relative resistance of copper and of a MOSFET against temperature" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Resistance rises with temperature, so the loss <span class="tex">I^2R</span> rises too, and this heats the part further. The two problems cannot be solved separately.</p>
@@ -93,6 +96,31 @@
     <li><strong>MOSFET:</strong> <span class="tex">R_{DS(on)}</span> at 125 °C is 1.5 to 2 times the 25 °C value on the front page of the datasheet. Always use the hot value.</li>
     </ul>
     <p><strong>Does the loop converge?</strong> Yes, as long as one extra degree creates less extra heat than the cooling can remove for one degree: <span class="tex">\dfrac{dP}{dT} \cdot R_{th} &lt; 1</span>. If not, the temperature runs away until the part fails. In practice you iterate: guess <span class="tex">T_j</span>, find the loss, calculate <span class="tex">T_j</span> again. Three or four rounds are usually enough.</p>
+    <p><strong>The graph</strong> compares the two. Copper follows the straight line of the formula. The MOSFET rises faster, because the electrons in hot silicon are slowed down more by the vibrating crystal. The curve is <span class="tex">(T/T_{25})^{2.3}</span> with absolute temperatures, a typical fit for silicon MOSFETs.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Does the Loop Converge?">
+  <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Does the Loop Converge?</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2">The device makes: <span class="tex">P = I^2 R(T_j)</span></p>
+      <p class="t2" data-step="1">The cooling removes: <span class="tex">P = \dfrac{T_j - T_a}{R_{th}}</span></p>
+      <p class="t3" data-step="1">They are equal at the operating point</p>
+      <div class="callout" data-step="2">Stable if <span class="tex">\dfrac{dP}{dT_j}\,R_{th} &lt; 1</span></div>
+      <p class="t3" data-step="3">50 mΩ, 20 A, 40 °C ambient, 1.5 K/W:<br><b>86 °C and 31 W</b>, not 20 W</p>
+      <p class="t3" data-step="3">With 3 K/W the lines never meet: <b>thermal runaway</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_thermal_runaway.svg" alt="Loss curve of a MOSFET and two cooling lines: one crosses it, one does not" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The red curve is the loss of a MOSFET with 50 mΩ at 25 °C and a constant 20 A. The blue line is the heat that the cooling carries away at each junction temperature. Its slope is <span class="tex">1/R_{th}</span>, and it starts at the ambient temperature.</p>
+    <p><strong>Where they cross,</strong> the temperature is steady. To the left the device makes more heat than the cooling removes and warms up. To the right it cools down.</p>
+    <p><strong>Click 2, the condition.</strong> Assume a disturbance of <span class="tex">\delta T</span>. The loss rises by <span class="tex">\dfrac{dP}{dT}\,\delta T</span>, and this extra loss heats the junction by <span class="tex">R_{th}\,\dfrac{dP}{dT}\,\delta T</span>. If that is less than <span class="tex">\delta T</span>, the disturbance dies out. In the graph it means that the blue line is steeper than the red curve. At 86 °C the product is 0.30.</p>
+    <p><strong>Click 3.</strong> Calculated with the 25 °C resistance the loss would be 20 W and <span class="tex">T_j = 70</span> °C. The real point is 86 °C with 31 W. The iteration 25, 70, 81, 85, 86 °C gets there in four rounds.</p>
+    <p>With 3 K/W the grey line stays below the red curve, so there is no operating point and the device destroys itself. In this example the crossing disappears at 2.9 K/W, while 150 °C is already reached at 2.5 K/W. The two limits are close together, so a design near the temperature limit has little margin against runaway. The current is assumed constant, and switching loss is left out.</p>
   </aside>
 </section>
 
@@ -126,7 +154,7 @@
       <p class="t1">Requires intense computation</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://laurencemarks.files.wordpress.com/2013/06/heatsink.jpg" alt="Thermal CFD" style="--w:1336px"><a class="credit" href="https://laurencemarks.files.wordpress.com/2013/06/heatsink.jpg" target="_blank" rel="noopener">laurencemarks.files.wordpress.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://laurencemarks.files.wordpress.com/2013/06/heatsink.jpg" alt="Thermal CFD" style="--w:1336px"><a class="credit" href="https://laurencemarks.files.wordpress.com/2013/06/heatsink.jpg" target="_blank" rel="noopener">laurencemarks.files.wordpress.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -142,7 +170,7 @@
       <p class="t1">No air-flow</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://quickfield.com/advanced/pcb_temperature.png" alt="Thermal FEA" style="--w:1237px"><a class="credit" href="https://quickfield.com/advanced/pcb_temperature.png" target="_blank" rel="noopener">quickfield.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://quickfield.com/advanced/pcb_temperature.png" alt="Thermal FEA" style="--w:1237px"><a class="credit" href="https://quickfield.com/advanced/pcb_temperature.png" target="_blank" rel="noopener">quickfield.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -155,7 +183,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Lumped Parameter Network</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.electronics-cooling.com/wp-content/uploads/2017/08/Figure2-1024x582.jpg" alt="Thermal Lumped Parameter Network" style="--w:100%"><a class="credit" href="https://www.electronics-cooling.com/wp-content/uploads/2017/08/Figure2-1024x582.jpg" target="_blank" rel="noopener">electronics-cooling.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.electronics-cooling.com/wp-content/uploads/2017/08/Figure2-1024x582.jpg" alt="Thermal Lumped Parameter Network" style="--w:100%"><a class="credit" href="https://www.electronics-cooling.com/wp-content/uploads/2017/08/Figure2-1024x582.jpg" target="_blank" rel="noopener">electronics-cooling.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -169,7 +197,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Basics of Heat Transfer</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/heat-transmittance-means.jpg" alt="Basics of Heat Transfer" style="--w:1280px"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/heat-transmittance-means.jpg" alt="Basics of Heat Transfer" style="--w:1280px"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -185,13 +213,16 @@
 
 <section class="slide" data-title="Lumped Thermal Network">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Lumped Thermal Network</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t2">Thermal systems can be represented as electric circuits</p>
       <p class="t1" data-step="1">Temperature = Voltage</p>
       <p class="t1" data-step="2">Heat Input (W) = Current Source</p>
       <p class="t1" data-step="3">Thermal Resistance (K/W) = Electrical Resistance</p>
       <p class="t1" data-step="4">Heat Capacity (J/K) = Capacitance</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_thermal_circuit.svg" alt="A heated body and its electrical equivalent circuit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -224,6 +255,9 @@
     </table>
     <p><span class="tex">\Delta T = P\,R_{th}</span> is Ohm's law. The loss is a <strong>current source</strong>, because the device produces its loss whatever the temperature is (to first order). The ambient is a voltage source, usually drawn as the reference node.</p>
     <p>One difference: the &quot;current&quot; here is already a power. Never multiply <span class="tex">T</span> and <span class="tex">P</span> to get power.</p>
+    <p><strong>The figure</strong> shows the smallest possible model. The body receives the heat <span class="tex">P</span>, stores some of it in its mass, and gives the rest to the ambient. Below is the same as a circuit. The balance at the node is Kirchhoff's current law:</p>
+    <p><span class="tex d">P = C_{th}\,\frac{dT}{dt} + \frac{T - T_a}{R_{th}}</span></p>
+    <p>In steady state <span class="tex">dT/dt = 0</span> and only the resistance remains.</p>
   </aside>
 </section>
 
@@ -231,7 +265,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Conductivity</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://ecx.images-amazon.com/images/I/61oA4gophKL._SL1001_.jpg" alt="Thermal Conductivity" style="--w:100%"><a class="credit" href="http://ecx.images-amazon.com/images/I/61oA4gophKL._SL1001_.jpg" target="_blank" rel="noopener">ecx.images-amazon.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://ecx.images-amazon.com/images/I/61oA4gophKL._SL1001_.jpg" alt="Thermal Conductivity" style="--w:100%"><a class="credit" href="http://ecx.images-amazon.com/images/I/61oA4gophKL._SL1001_.jpg" target="_blank" rel="noopener">ecx.images-amazon.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -243,7 +277,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Conductivity</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.kisinambalaj.com/image/cache/catalog/kap-grubu/bar1-800x600.JPG" alt="Thermal Conductivity" style="--w:100%"><a class="credit" href="http://www.kisinambalaj.com/image/cache/catalog/kap-grubu/bar1-800x600.JPG" target="_blank" rel="noopener">kisinambalaj.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.kisinambalaj.com/image/cache/catalog/kap-grubu/bar1-800x600.JPG" alt="Thermal Conductivity" style="--w:100%"><a class="credit" href="http://www.kisinambalaj.com/image/cache/catalog/kap-grubu/bar1-800x600.JPG" target="_blank" rel="noopener">kisinambalaj.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -256,7 +290,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Resistance</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A12_thermal_resistance.svg" alt="Heat flow P through a thermal resistance from the winding to the ambient" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A12_thermal_resistance.svg" alt="Heat flow P through a thermal resistance from the winding to the ambient" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -268,11 +302,16 @@
 
 <section class="slide" data-title="Thermal Resistance">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Resistance</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <p class="t2">Similar to electrical resistance</p>
       <div class="callout"><span class="tex">R= \dfrac{l}{kA}</span></div>
       <ul><li class="t1" data-step="1"> <span class="tex">k</span>: thermal conductivity </li></ul>
+      <p class="t2" data-step="2">From Fourier's law:</p>
+      <p class="t2" data-step="2"><span class="tex">P = kA\,\dfrac{T_2 - T_1}{l}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_conduction_block.svg" alt="Bar of length l and cross-section A with heat flowing along it" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -282,12 +321,13 @@
     <li><span class="tex">A</span> is the area the heat passes through.</li>
     </ul>
     <p>Example: a 0.1 mm insulating sheet with <span class="tex">k = 0.5</span> W/(m·K) under a package of 2.5 cm² has <span class="tex">R = \dfrac{10^{-4}}{0.5 \cdot 2.5 \cdot 10^{-4}} = 0.8</span> K/W. A 1 cm aluminium path of the same area has only 0.2 K/W, although it is 100 times longer. Thin layers of poor material matter more than thick metal.</p>
+    <p><strong>Click 2, where the formula comes from.</strong> Fourier's law says that the heat flow per area is <span class="tex">k</span> times the temperature gradient. In a bar with insulated sides the same <span class="tex">P</span> passes through every cross-section, so the gradient is constant and equals <span class="tex">(T_2-T_1)/l</span>. Divide the temperature difference by <span class="tex">P</span> and you get <span class="tex">R = l/(kA)</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Thermal Conductivity of Some Materials">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Conductivity of Some Materials</h2></div></div>
-  <div class="body l-text" style="--fs:1.2">
+  <div class="body l-split" style="--fs:1">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Water: </li></ul>
       <p data-step="2">0.58 W/(mK)</p>
@@ -300,6 +340,9 @@
       <ul><li class="t1" data-step="9"> Asbestos: </li></ul>
       <p data-step="10">0.08 W/(mK)</p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="10"><img loading="lazy" src="../img/B12_conductivity_nonmetals.svg" alt="Thermal conductivity of ice, concrete, water, wood, asbestos and still air" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Guess each value before you click. Non-metals conduct heat mainly by vibrations of their atoms, so ordered, dense materials conduct better.</p>
@@ -308,12 +351,13 @@
     <li>Wood and asbestos contain a lot of trapped air and insulate well.</li>
     <li>Still air has only about 0.026 W/(m·K), far below everything in this list. That is why a thin air gap under a package is so harmful.</li>
     </ul>
+    <p>The last click also shows all values on a logarithmic scale, with still air for comparison. Each vertical line is a factor of 10.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Thermal Conductivity of Metals">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Conductivity of Metals</h2></div></div>
-  <div class="body l-text" style="--fs:1.2">
+  <div class="body l-split" style="--fs:1">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Aluminum: </li></ul>
       <p data-step="2">200 W/(mK)</p>
@@ -326,6 +370,9 @@
       <ul><li class="t1" data-step="9"> Epoxy: 0.35 W/(mK) </li></ul>
       <p class="t2" data-step="10"><a href="http://en.wikipedia.org/wiki/List_of_thermal_conductivities" target="_blank" rel="noopener">Ref</a></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="10"><img loading="lazy" src="../img/B12_conductivity_all.svg" alt="Thermal conductivity of metals and non-metals on a logarithmic scale" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>In metals the free electrons carry the heat as well as the current, so good electrical conductors are good thermal conductors.</p>
@@ -334,44 +381,112 @@
     <li><strong>Iron</strong> conducts five times worse than copper. A steel screw or case is a poor heat path.</li>
     <li><strong>Epoxy</strong> (0.35) is about 1000 times worse than copper. The plastic body of a package blocks heat; the way out is through its metal tab. FR4 circuit board is similar, so boards use copper planes and vias.</li>
     </ul>
+    <p>The chart of the last click puts both lists together: this slide in orange, the previous one in blue. From copper to still air it is a factor of 15 000. In a thermal path the poor layers decide, as the slide after next shows.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Conduction Heat Loss">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Conduction Heat Loss</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <div class="callout"><span class="tex">P = \dfrac{\Delta T}{R}</span></div>
       <div class="callout"><span class="tex">P = \dfrac{T_2 - T_1}{R}</span></div>
+      <p class="t2" data-step="1">100 K across 2 K/W: <b>50 W</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_conduction_profile.svg" alt="Temperature falls linearly along a conducting bar" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>This is Ohm's law for heat. The temperature difference drives the heat flow, and the thermal resistance limits it.</p>
     <p>Turned around it answers two design questions. How much can I dissipate for an allowed temperature rise? <span class="tex">P = \Delta T / R</span>. How hot does it get for a given loss? <span class="tex">\Delta T = P R</span>. With <span class="tex">\Delta T = 100</span> K and <span class="tex">R = 2</span> K/W you can remove 50 W.</p>
+    <p><strong>The figure:</strong> inside the bar the temperature falls along a straight line. Its slope is <span class="tex">-P/(kA)</span>: more heat, a poorer material or a smaller area make it steeper. Over the length <span class="tex">l</span> this adds up to <span class="tex">\Delta T = P\,l/(kA) = P R</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Conduction: Layers in Series">
+  <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Conduction: Layers in Series</h2></div></div>
+  <div class="body l-stack" style="--fs:1">
+    <div class="txt">
+      <p class="t2">The same heat crosses every layer, so the resistances add: <span class="tex">R = \dfrac{l_1}{k_1 A_1} + \dfrac{l_2}{k_2 A_2} + \dots</span></p>
+      <p class="t2" data-step="1">0.1 mm of mica resists more than all other layers together: <b>0.80</b> against 0.23 K/W</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_layers.svg" alt="Cut through chip, solder, copper, grease and mica with the thermal resistance of each layer" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The cut shows what lies between the chip of a TO-247 and the heat sink. The thicknesses are not to scale. The numbers follow from <span class="tex">R = l/(kA)</span> for a chip of 40 mm² and a package area of 2.5 cm²:</p>
+    <table>
+    <thead>
+    <tr>
+    <th>Layer</th>
+    <th><span class="tex">k</span> in W/(m·K)</th>
+    <th><span class="tex">R</span> in K/W</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>silicon, 0.12 mm</td>
+    <td>110 (hot)</td>
+    <td>0.03</td>
+    </tr>
+    <tr>
+    <td>solder, 0.05 mm</td>
+    <td>50</td>
+    <td>0.03</td>
+    </tr>
+    <tr>
+    <td>copper, 2 mm</td>
+    <td>390</td>
+    <td>0.08</td>
+    </tr>
+    <tr>
+    <td>grease, 0.05 mm</td>
+    <td>2</td>
+    <td>0.10</td>
+    </tr>
+    <tr>
+    <td>mica, 0.1 mm</td>
+    <td>0.5</td>
+    <td>0.80</td>
+    </tr>
+    </tbody>
+    </table>
+    <p><strong>Heat spreads.</strong> In the copper the heat flows outwards as well as down. The usual estimate is an angle of 45°, so a square of edge <span class="tex">a</span> grows to <span class="tex">a + 2l</span>. This gives <span class="tex">R = \dfrac{l}{k\,a\,(a+2l)}</span>, about 40 % less than without spreading. The thick copper is there for this reason: it offers the poor layers below a larger area.</p>
+    <p><strong>Click 1:</strong> the thinnest layers matter most, because their material is poor. The copper is 20 times thicker than the mica and has a tenth of its resistance.</p>
+    <p>The first three layers add up to 0.13 K/W. A datasheet gives more, for example 0.32 K/W for the IGBT of the design exercise, because it guarantees a maximum that includes voids in the solder and tolerances. The table also assumes that the heat reaches the whole package area in grease and mica, which is optimistic.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Convection">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Convection</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <div class="callout">Heat transfer between a solid surface and a moving fluid (liquid or gas)</div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_boundary_layer.svg" alt="Air flowing over a hot surface: velocity profiles and warm boundary layer" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>At the surface of the heat sink the solid meets a fluid. A thin layer of fluid sticks to the surface and conducts the heat; then the moving fluid carries it away and brings fresh, cool fluid. Faster flow makes the sticking layer thinner, so more heat passes.</p>
     <p>Convection is usually the largest resistance of the whole path, which is why heat sinks have so much surface.</p>
+    <p><strong>The figure</strong> is the exact solution for laminar flow along a flat plate. The blue arrows are the air speed. At the surface it is zero; far away it is <span class="tex">v</span>. The red shade is the temperature. The dashed line is the edge of the slow layer. The layer grows with the square root of the distance, so the front edge of a fin is cooled best and the far end worst. This is one reason why several short fins cool better than one long fin.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Convection">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Convection</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <p class="t1">Difficult to analyze accurately</p>
       <h3 data-step="1">Two types of Convection:</h3>
       <ul><li class="t1" data-step="2"> Natural Convection </li>
         <li class="t1" data-step="3"> Forced Convection </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_natural_forced.svg" alt="Vertical heat sink in natural convection and heat sink with a fan" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -380,16 +495,20 @@
     <li><strong>Natural convection:</strong> the hot air expands, becomes lighter and rises by itself. Silent and reliable, but weak. It needs vertical channels.</li>
     <li><strong>Forced convection:</strong> a fan or pump moves the fluid. Several times to ten times better, but it adds noise, power, dust and a part that can fail.</li>
     </ul>
+    <p><strong>Left in the figure:</strong> cool air enters at the bottom and leaves warm at the top, driven only by its buoyancy. The fins must stand vertically. <strong>Right:</strong> the fan pushes the air through the channels, so the direction of gravity does not matter.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Types of Flow">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Types of Flow</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Laminar Flow </li>
         <li class="t1" data-step="2"> Turbulent Flow </li></ul>
       <p class="t2" data-step="2">Enhanced heat transfer</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_flow_types.svg" alt="Streamlines and velocity profile of laminar and turbulent flow between two walls" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -398,6 +517,8 @@
     <li><strong>Turbulent flow:</strong> eddies mix the fluid. Hot fluid leaves the wall and cold fluid reaches it, so the heat transfer improves.</li>
     </ul>
     <p>Turbulence costs more pressure, so the fan works harder. Some heat sinks have cut or wavy fins to disturb the flow on purpose. The <strong>Reynolds number</strong>, the ratio of inertia to friction, tells which kind of flow you get.</p>
+    <p><strong>The figure</strong> shows the flow between two fins. Laminar flow in a narrow channel has a parabolic velocity profile. In turbulent flow the eddies exchange fast and slow air, so the mean velocity is nearly the same everywhere, and it changes only in a very thin layer at the wall. Heat has to cross only this thin layer by conduction.</p>
+    <p>Between fins the flow is usually laminar. With 2 m/s and a gap of 5 mm the hydraulic diameter is 10 mm, and <span class="tex">Re = \dfrac{2 \cdot 0.01}{1.6 \cdot 10^{-5}} = 1250</span>. Turbulence starts at about 2300.</p>
   </aside>
 </section>
 
@@ -405,7 +526,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Turbulence</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://nanosync.files.wordpress.com/2011/03/offshore_hdt_019op.jpg" alt="Turbulence" style="--w:100%"><a class="credit" href="https://nanosync.files.wordpress.com/2011/03/offshore_hdt_019op.jpg" target="_blank" rel="noopener">nanosync.files.wordpress.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://nanosync.files.wordpress.com/2011/03/offshore_hdt_019op.jpg" alt="Turbulence" style="--w:100%"><a class="credit" href="https://nanosync.files.wordpress.com/2011/03/offshore_hdt_019op.jpg" target="_blank" rel="noopener">nanosync.files.wordpress.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -418,7 +539,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Heisenberg</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://i0.wp.com/ares.shiftdelete.net/580x330/original/16-12/13/heisenberg-breaking-bad-walter-white-gq.jpg" alt="Heisenberg" style="--w:1102px"><a class="credit" href="https://i0.wp.com/ares.shiftdelete.net/580x330/original/16-12/13/heisenberg-breaking-bad-walter-white-gq.jpg" target="_blank" rel="noopener">i0.wp.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://i0.wp.com/ares.shiftdelete.net/580x330/original/16-12/13/heisenberg-breaking-bad-walter-white-gq.jpg" alt="Heisenberg" style="--w:1102px"><a class="credit" href="https://i0.wp.com/ares.shiftdelete.net/580x330/original/16-12/13/heisenberg-breaking-bad-walter-white-gq.jpg" target="_blank" rel="noopener">i0.wp.com</a></figure>
     </div>
     <div class="txt">
       <p class="t1" data-step="1">Not Walter White</p>
@@ -433,7 +554,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Heisenberg</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://web.archive.org/web/20160218130001id_/http://www.nature.com/polopoly_fs/7.11207.1372177498!/image/1.13270_Heisenberg-ALAMY-B3YK1N.jpg_gen/derivatives/landscape_630/1.13270_Heisenberg-ALAMY-B3YK1N.jpg" alt="Heisenberg" style="--w:1197px"><a class="credit" href="http://www.nature.com/polopoly_fs/7.11207.1372177498!/image/1.13270_Heisenberg-ALAMY-B3YK1N.jpg_gen/derivatives/landscape_630/1.13270_Heisenberg-ALAMY-B3YK1N.jpg" target="_blank" rel="noopener">nature.com (Internet Archive)</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/photo_heisenberg.jpg" alt="Werner Heisenberg" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Heisenberg_10.jpg" target="_blank" rel="noopener">Unknown authorUnknown author, Public domain</a></figure>
     </div>
     <div class="txt">
       <p class="t2">Werner Heisenberg: Key creator of quantum mechanics, uncertainty principle</p>
@@ -460,11 +581,14 @@
 
 <section class="slide" data-title="Convection Thermal Resistance">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Convection Thermal Resistance</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <div class="callout" data-step="1"><span class="tex">R_c = \dfrac{1}{A h}</span></div>
       <p class="t1" data-step="2">A: Area</p>
       <p class="t1" data-step="3">h: Convection heat transfer coefficient (W/m2/K)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_fins_area.svg" alt="Flat plate and plate with ten fins: area and thermal resistance" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -472,6 +596,7 @@
     <p><span class="tex d">R_c = \frac{1}{hA}</span></p>
     <p>Only two things reduce it: more <strong>area</strong> (fins) or a larger <strong>h</strong> (fan, liquid, turbulence).</p>
     <p>Example: a flat plate of 10 cm × 10 cm, cooled on one side with <span class="tex">h = 7</span> W/(m²·K), has <span class="tex">R_c = \dfrac{1}{7 \cdot 0.01} = 14</span> K/W. With 5 W it is already 71 K above ambient. This is why a heat sink needs fins.</p>
+    <p><strong>The figure</strong> compares this plate with the same plate carrying 10 fins of 30 mm height. Each fin adds two faces of <span class="tex">0.03 \cdot 0.1</span> m², together 0.06 m². The area is 7 times larger and the resistance falls from 14 to 2 K/W. This assumes the same <span class="tex">h</span> and the same temperature everywhere on the fins. The slide about fin height checks the second assumption.</p>
   </aside>
 </section>
 
@@ -492,13 +617,39 @@
     <li><strong>Prandtl number:</strong> how the fluid spreads momentum compared with heat. About 0.7 for air.</li>
     <li><strong>Nusselt number:</strong> convection compared with pure conduction, <span class="tex">Nu = \dfrac{hL}{k}</span>. Correlations give <span class="tex">Nu</span> from the other two, and then <span class="tex">h = Nu\,k/L</span>.</li>
     </ul>
-    <p>For a first design you do not need them. Use the ranges on the next slide.</p>
+    <p>For a first design you do not need them. Use the estimate on the next slide or the ranges on the one after it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="h: A First Estimate">
+  <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>h: A First Estimate</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t3">Air along a flat surface of length <span class="tex">L</span>, laminar:</p>
+      <p class="t2"><span class="tex">Re = \dfrac{vL}{\nu}</span></p>
+      <p class="t2" data-step="1"><span class="tex">Nu = 0.664\,Re^{1/2}\,Pr^{1/3}, \quad h = \dfrac{Nu\;k}{L}</span></p>
+      <div class="callout" data-step="2"><span class="tex">h \approx 3.9\,\sqrt{\dfrac{v}{L}}</span> <span class="t3" style="font-size:.7em">&nbsp;W/(m²·K), <span class="tex">v</span> in m/s, <span class="tex">L</span> in m</span></div>
+      <p class="t3" data-step="3">2 m/s along 100 mm: <span class="tex">Re</span> = 12 500, <b><span class="tex">h</span> = 17</b> W/(m²·K)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_h_speed.svg" alt="Heat transfer coefficient against air speed for three plate lengths" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the simplest useful correlation, for air that flows along a flat plate or a fin.</p>
+    <ul>
+    <li><strong>Reynolds number:</strong> speed times length divided by the kinematic viscosity, <span class="tex">\nu = 1.6 \cdot 10^{-5}</span> m²/s for warm air. Below about <span class="tex">5 \cdot 10^5</span> the layer on a plate is laminar.</li>
+    <li><strong>Click 1, Nusselt number:</strong> the factor 0.664 is the mean value over the length <span class="tex">L</span>, from the exact solution of the boundary layer. For air <span class="tex">Pr = 0.71</span>.</li>
+    <li><strong>Click 2:</strong> insert <span class="tex">k = 0.026</span> W/(m·K): <span class="tex">0.664 \cdot 0.026 \cdot 0.89 / \sqrt{1.6 \cdot 10^{-5}} = 3.9</span>.</li>
+    </ul>
+    <p>Two results to remember. Twice the air speed gives only <span class="tex">\sqrt2 = 1.41</span> times the cooling. And short surfaces have a higher <span class="tex">h</span> than long ones, because the slow layer has less length to grow.</p>
+    <p><strong>Click 3:</strong> <span class="tex">Re = 2 \cdot 0.1/1.6 \cdot 10^{-5} = 12\,500</span> and <span class="tex">h = 3.9\sqrt{20} = 17</span>. The grey band is natural convection, so a slow fan already doubles the cooling. Below about 0.5 m/s the formula loses its meaning, because natural convection takes over. In narrow channels between fins the two layers meet, and <span class="tex">h</span> is different.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Rules of Thumb">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Rules of Thumb</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1">
     <div class="txt">
       <p class="t2">Not very accurate but useful for initial calculations</p>
       <h3 data-step="1">Heat Transfer Coefficient</h3>
@@ -506,6 +657,9 @@
         <li class="t1" data-step="3"> Air-Forced Convection: 10-300 W/(m2.K) </li>
         <li class="t1" data-step="4"> Liquid-Forced Convection: 50-20.000 W/(m2.L) </li></ul>
       <p class="t3" data-step="4">More info: <a href="https://www.electronics-cooling.com/2003/02/estimating-parallel-plate-fin-heat-sink-thermal-resistance/" target="_blank" rel="noopener">Estimating Parallel Plate-Fin Heat Sink Thermal Resistance</a>, <a href="https://lisafea.com/pdf/Convection_heat_transfer_coefficient.pdf" target="_blank" rel="noopener">Iterative calculation of the heat transfer coefficient</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_h_ranges.svg" alt="Ranges of the heat transfer coefficient for air and liquid on a logarithmic scale" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -520,6 +674,30 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="How High Should a Fin Be?">
+  <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>How High Should a Fin Be?</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t3">Heat enters at the base and leaves on the way, so the tip is cooler:</p>
+      <p class="t2" data-step="1"><span class="tex">m = \sqrt{\dfrac{2h}{k\,t}}</span> <span class="t3">&nbsp; (<span class="tex">t</span>: fin thickness)</span></p>
+      <div class="callout" data-step="2"><span class="tex">\eta = \dfrac{\tanh(mH)}{mH}, \quad P = \eta\,h A\,\Delta T</span></div>
+      <p class="t3" data-step="3">1 mm aluminium, 30 mm high, <span class="tex">h</span> = 50: <b>87 %</b></p>
+      <p class="t3" data-step="3">Little gain beyond <span class="tex">H = 1/m</span> = 45 mm</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_fin_efficiency.svg" alt="Temperature along a fin and fin efficiency against fin height" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>More fin area helps only as long as the heat reaches it.</p>
+    <p><strong>Where <span class="tex">m</span> comes from.</strong> Take a thin slice of the fin with the length <span class="tex">dx</span> and the width 1. Conduction brings heat in and carries it on; both faces lose <span class="tex">2h\,\Delta T\,dx</span> to the air:</p>
+    <p><span class="tex d">k\,t\,\frac{d^2\Delta T}{dx^2} = 2h\,\Delta T</span></p>
+    <p>The solution with an insulated tip is <span class="tex">\Delta T(x) = \Delta T_{base}\,\dfrac{\cosh m(H-x)}{\cosh mH}</span>, with <span class="tex">m^2 = 2h/(kt)</span>. This is the upper graph.</p>
+    <p><strong>The efficiency</strong> <span class="tex">\eta</span> compares the real heat with that of a fin that has the base temperature everywhere. Integrate <span class="tex">\Delta T(x)</span> over the height and you get <span class="tex">\tanh(mH)/(mH)</span>, the lower graph.</p>
+    <p><strong>Numbers</strong> for <span class="tex">k = 200</span> W/(m·K) and <span class="tex">t = 1</span> mm: with <span class="tex">h = 7</span>, <span class="tex">m = 8.4</span> 1/m and a 30 mm fin has 98 %. With a fan and <span class="tex">h = 50</span>, <span class="tex">m = 22</span> 1/m and the same fin has 87 %, a 100 mm fin only 44 %. So heat sinks for fans have shorter or thicker fins. At <span class="tex">H = 1/m</span> the efficiency is 76 %.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Radiation">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Radiation</h2></div></div>
   <div class="body l-stack" style="--fs:1.1">
@@ -527,7 +705,7 @@
       <p class="t1" data-step="1">Radiant Heaters</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://heatershop.net/cdn/shop/files/ambirad-borulu-radyant-isitici-25-kw-u-tipi-430672.jpg" alt="Radiation" style="--w:100%"><a class="credit" href="https://heatershop.net/cdn/shop/files/ambirad-borulu-radyant-isitici-25-kw-u-tipi-430672.jpg" target="_blank" rel="noopener">heatershop.net</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://heatershop.net/cdn/shop/files/ambirad-borulu-radyant-isitici-25-kw-u-tipi-430672.jpg" alt="Radiation" style="--w:100%"><a class="credit" href="https://heatershop.net/cdn/shop/files/ambirad-borulu-radyant-isitici-25-kw-u-tipi-430672.jpg" target="_blank" rel="noopener">heatershop.net</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -540,7 +718,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Radiant Heaters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.gardenista.com/wp-content/uploads/2015/04/img/sub/uimg/05-2012/700_endless-summer-and-dcs-patio-heaters-700x516.jpg" alt="Radiant Heaters" style="--w:1330px"><a class="credit" href="http://www.gardenista.com/wp-content/uploads/2015/04/img/sub/uimg/05-2012/700_endless-summer-and-dcs-patio-heaters-700x516.jpg" target="_blank" rel="noopener">gardenista.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.gardenista.com/wp-content/uploads/2015/04/img/sub/uimg/05-2012/700_endless-summer-and-dcs-patio-heaters-700x516.jpg" alt="Radiant Heaters" style="--w:1330px"><a class="credit" href="http://www.gardenista.com/wp-content/uploads/2015/04/img/sub/uimg/05-2012/700_endless-summer-and-dcs-patio-heaters-700x516.jpg" target="_blank" rel="noopener">gardenista.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -552,7 +730,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Reflective Blankets</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://images.tokopedia.net/img/cache/900/VqbcmM/2021/3/9/50961c99-b028-4775-8212-085ee86dcf7d.jpg" alt="Reflective Blankets" style="--w:100%"><a class="credit" href="https://images.tokopedia.net/img/cache/900/VqbcmM/2021/3/9/50961c99-b028-4775-8212-085ee86dcf7d.jpg" target="_blank" rel="noopener">images.tokopedia.net</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://images.tokopedia.net/img/cache/900/VqbcmM/2021/3/9/50961c99-b028-4775-8212-085ee86dcf7d.jpg" alt="Reflective Blankets" style="--w:100%"><a class="credit" href="https://images.tokopedia.net/img/cache/900/VqbcmM/2021/3/9/50961c99-b028-4775-8212-085ee86dcf7d.jpg" target="_blank" rel="noopener">images.tokopedia.net</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -563,7 +741,7 @@
 
 <section class="slide" data-title="Radiation Heat Loss (Black body radiation)">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Radiation Heat Loss (Black body radiation)</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t2"><span class="tex">q_R</span>: radiation heat flow (W/m2)</p>
       <p class="t1"><span class="tex">q_R = \sigma \epsilon F (T_1^4-T_2^4)</span></p>
@@ -571,6 +749,9 @@
       <p class="t2" data-step="2"><span class="tex">\epsilon</span>: emissivity of radiating surface (ε ≤ 1)</p>
       <p class="t2" data-step="3"><span class="tex">F</span>: view factor (≤ 1) – calculated from geometry</p>
       <p class="t2" data-step="4"><span class="tex">T_1, T_2</span> absolute temperature of radiant and ambient (K)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_radiation_exchange.svg" alt="Radiation from the hot surface to the cold one and back" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -581,25 +762,32 @@
     <li><span class="tex">F</span> is the share of the radiation that really reaches the colder surroundings. Between two fins it is small.</li>
     <li>Temperatures must be in <strong>kelvin</strong>. Using °C here is the usual mistake.</li>
     </ul>
-    <p>Example: 80 °C is 353 K and 25 °C is 298 K. A black surface gives <span class="tex">5.67 \cdot 10^{-8}\,(353^4 - 298^4) \approx 434</span> W/m².</p>
+    <p>Example: 80 °C is 353 K and 25 °C is 298 K. A black surface gives <span class="tex">5.67 \cdot 10^{-8}\,(353^4 - 298^4) = 433</span> W/m².</p>
+    <p><strong>The figure</strong> shows this example for a black surface. The hot surface emits 880 W/m², but it also receives 447 W/m² from the room. Only the difference cools it. Multiply it by <span class="tex">\epsilon F</span> for a real surface.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Radiation Heat Transfer">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Radiation Heat Transfer</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t2"><span class="tex">h_R</span>: heat transfer coefficient for radiation (for lumped parameter network)</p>
       <p class="t1"><span class="tex">h_R = \dfrac{\rho \epsilon F (T_1^4-T_2^4)}{T_1 - T_2}</span></p>
       <p class="t2" data-step="1"><span class="tex">\rho</span>: Stefan-Boltzmann constant=<span class="tex">5.67\:10^{-8}  W/m^2/K^4</span></p>
       <p class="t2" data-step="2"><span class="tex">\epsilon</span>: emissivity of radiating surface (ε ≤ 1)</p>
       <p class="t2" data-step="3"><span class="tex">F</span>: view factor (≤ 1) – calculated from geometry</p>
+      <p class="t2" data-step="4"><span class="tex">h_R \approx 4\,\sigma\epsilon F\,T_m^3</span>, &nbsp;<span class="tex">T_m</span>: mean of <span class="tex">T_1</span> and <span class="tex">T_2</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_radiation_linear.svg" alt="Radiated heat against temperature difference with the chord whose slope is h_R" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The fourth power does not fit into a linear network. So we divide the heat flow by the temperature difference and get an equivalent coefficient <span class="tex">h_R</span>, which can be added to the convection coefficient:</p>
     <p><span class="tex d">R_{surface} = \frac{1}{(h_c + h_R)\,A}</span></p>
     <p><span class="tex">h_R</span> itself depends on temperature, so calculate it for the expected surface temperature and correct it once. The slide writes the Stefan-Boltzmann constant as <span class="tex">\rho</span> here; it is the same constant as <span class="tex">\sigma</span> on the previous slide.</p>
+    <p><strong>The figure:</strong> the red curve is the radiated heat for <span class="tex">\epsilon = 0.86</span>. <span class="tex">h_R</span> is the slope of the dashed line from the origin to the operating point: <span class="tex">373/55 = 6.8</span> W/(m²·K). For a surface only 20 K above ambient it is 5.7, for 100 K it is 8.4.</p>
+    <p><strong>Click 4, a short form.</strong> Factor the difference of the fourth powers: <span class="tex">T_1^4 - T_2^4 = (T_1 - T_2)(T_1+T_2)(T_1^2+T_2^2)</span>. The first factor cancels. For two temperatures that are not far apart, the rest is about <span class="tex">2T_m \cdot 2T_m^2 = 4T_m^3</span>. With <span class="tex">T_m = 325.5</span> K this gives 6.7 instead of 6.8.</p>
   </aside>
 </section>
 
@@ -610,7 +798,7 @@
       <p class="t2" data-step="1">Have you ever wondered why most heat sinks are black?</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="https://www.fischerelektronik.de/fileadmin/_migrated/pics/fk252gr.jpg" alt="Emissivity of Materials" style="--w:960px"><a class="credit" href="https://www.fischerelektronik.de/fileadmin/_migrated/pics/fk252gr.jpg" target="_blank" rel="noopener">fischerelektronik.de</a></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="https://www.fischerelektronik.de/fileadmin/_migrated/pics/fk252gr.jpg" alt="Emissivity of Materials" style="--w:960px"><a class="credit" href="https://www.fischerelektronik.de/fileadmin/_migrated/pics/fk252gr.jpg" target="_blank" rel="noopener">fischerelektronik.de</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -640,7 +828,7 @@
 
 <section class="slide" data-title="Radiation vs Natural Convection: Numbers">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Radiation vs Natural Convection: Numbers</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t2">Heat sink surface at 80 °C, ambient 25 °C, <span class="tex">F = 1</span></p>
       <p class="t2" data-step="1">Black anodized (<span class="tex">\epsilon = 0.86</span>): <span class="tex">h_R \approx 6.8</span> W/(m²·K)</p>
@@ -649,14 +837,18 @@
       <p class="t2" data-step="2">Radiation can carry up to half the heat!</p>
       <p class="t2" data-step="2">(Less between closely spaced fins: they mostly see each other, <span class="tex">F \ll 1</span>)</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_radiation_share.svg" alt="Share of radiation in the heat transfer of a black and a polished surface" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Check the numbers with <span class="tex">h_R = \epsilon\,\sigma\,(T_1^4-T_2^4)/(T_1-T_2)</span>, with 353 K and 298 K:</p>
     <ul>
-    <li><span class="tex">\epsilon = 0.86</span>: <span class="tex">h_R = 0.86 \cdot 434/55 = 6.8</span> W/(m²·K)</li>
-    <li><span class="tex">\epsilon = 0.05</span>: <span class="tex">h_R = 0.05 \cdot 434/55 = 0.4</span> W/(m²·K)</li>
+    <li><span class="tex">\epsilon = 0.86</span>: <span class="tex">h_R = 0.86 \cdot 433/55 = 6.8</span> W/(m²·K)</li>
+    <li><span class="tex">\epsilon = 0.05</span>: <span class="tex">h_R = 0.05 \cdot 433/55 = 0.4</span> W/(m²·K)</li>
     </ul>
     <p>Against <span class="tex">h_c = 5</span> to 10, the black surface gives off 40 to 58 % of its heat by radiation. This holds for a surface with a free view. Neighbouring fins radiate mostly to each other, so only the outer envelope counts, and the share of a real finned heat sink is smaller.</p>
+    <p><strong>The bars</strong> add the two coefficients for weak (<span class="tex">h_c = 5</span>) and good (<span class="tex">h_c = 10</span>) natural convection. The percentage is the share of radiation. For the polished surface it is only 4 to 7 %.</p>
   </aside>
 </section>
 
@@ -677,7 +869,7 @@
     <li>Switch from <strong>black anodized</strong> to <strong>polished</strong> and see how much radiation contributed.</li>
     <li>Switch to <strong>forced</strong> air. The best fin count goes up, because the fan pushes air through narrow gaps, and the surface colour stops to matter.</li>
     </ul>
-    <p>The page is a first-cut tool with about ±25 % accuracy. The dashed target of 1.45 K/W belongs to the design exercise later in this lecture.</p>
+    <p>The page is a first-cut tool with about ±25 % accuracy. The green target of 1.45 K/W belongs to the design exercise later in this lecture.</p>
   </aside>
 </section>
 
@@ -685,7 +877,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Size vs Thermal Performance</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://blog.sciencescore.com/media/elephant-ears1.jpg" alt="Size vs Thermal Performance" style="--w:1425px"><a class="credit" href="http://blog.sciencescore.com/media/elephant-ears1.jpg" target="_blank" rel="noopener">blog.sciencescore.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://blog.sciencescore.com/media/elephant-ears1.jpg" alt="Size vs Thermal Performance" style="--w:1425px"><a class="credit" href="http://blog.sciencescore.com/media/elephant-ears1.jpg" target="_blank" rel="noopener">blog.sciencescore.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -698,7 +890,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2><a href="https://web.archive.org/web/20230322002139/https://noticing.co/on-size-and-warmth/" target="_blank" rel="noopener">Who’ll Freeze First? A Puzzle About Size and Staying Warm</a></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/two-mice-shivering.png" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/two-mice-shivering.png" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -710,7 +902,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2><a href="https://web.archive.org/web/20230322002139/https://noticing.co/on-size-and-warmth/" target="_blank" rel="noopener">Who’ll Freeze First? A Puzzle About Size and Staying Warm</a></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/mouse-equals-cube.jpg" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/mouse-equals-cube.jpg" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -722,7 +914,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2><a href="https://web.archive.org/web/20230322002139/https://noticing.co/on-size-and-warmth/" target="_blank" rel="noopener">Who’ll Freeze First? A Puzzle About Size and Staying Warm</a></h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/mouse-with-ruler-drawing1.png" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/mouse-with-ruler-drawing1.png" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -761,7 +953,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2><a href="https://web.archive.org/web/20230322002139/https://noticing.co/on-size-and-warmth/" target="_blank" rel="noopener">Who’ll Freeze First? A Puzzle About Size and Staying Warm</a></h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/mouse-cubing-the-cube.jpg" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/mouse-cubing-the-cube.jpg" alt="Who’ll Freeze First? A Puzzle About Size and Staying Warm" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><a href="https://web.archive.org/web/20230322003742/https://noticing.co/on-size-and-metabolism/" target="_blank" rel="noopener">Size and Metabolism</a></p>
@@ -777,7 +969,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>(Heat <span class="tex">\propto</span> Volume, but Heat Dissipation <span class="tex">\propto</span> Area)</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Angry_elephant_ears.jpg" alt="(Heat propto Volume, but Heat Dissipation propto Area)" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/4/43/Angry_elephant_ears.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/43/Angry_elephant_ears.jpg" alt="(Heat propto Volume, but Heat Dissipation propto Area)" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/4/43/Angry_elephant_ears.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
     </div>
     <div class="txt">
       <p class="t2"><a href="http://www.youtube.com/watch?v=qoM17ikreio" target="_blank" rel="noopener">Square-Cube Law by Prof. Walter Lewin</a></p>
@@ -792,13 +984,16 @@
 
 <section class="slide" data-title="What Does It Mean for Power Electronics?">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>What Does It Mean for Power Electronics?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t2" data-step="1">Scale a converter by <span class="tex">k</span> at the same loss density (W/cm³)</p>
       <p class="t1" data-step="1">Loss <span class="tex">\propto k^3</span>, surface <span class="tex">\propto k^2</span> → <span class="tex">\Delta T \propto k</span></p>
       <p class="t2" data-step="2">Small parts cool well, but we shrink converters by raising W/cm³, so the heat per unit area goes up anyway</p>
       <p class="t1" data-step="3">The best cooling: don't <a href="https://www.youtube.com/watch?v=kwhAjbuWC7A" target="_blank" rel="noopener">generate the heat</a></p>
       <p class="t2" data-step="3">10 kW at 98 % → 204 W of loss; at 99 % → 101 W. Half the heat sink!</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_scaling.svg" alt="Temperature rise against size for the same loss density and for the same loss" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -810,12 +1005,13 @@
     <li>99 %: <span class="tex">10\,000/0.99 - 10\,000 = 101</span> W</li>
     </ul>
     <p>One percent more efficiency halves the heat sink.</p>
+    <p><strong>The graph</strong> shows both cases of the slide. Blue: the same loss density, so <span class="tex">\Delta T \propto k^3/k^2 = k</span>. Red: the same loss in watts in a smaller box, so <span class="tex">\Delta T \propto 1/k^2</span>. This is the usual case in design. Half the edge length, which is an eighth of the volume, gives four times the temperature rise. Both curves assume the same <span class="tex">h</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Thermal Design in Power Electronics">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Design in Power Electronics</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1">
     <div class="txt">
       <ul><li class="t2" data-step="1"> Determine your components </li>
         <li class="t2" data-step="2"> Calculate the losses </li>
@@ -823,6 +1019,9 @@
         <li class="t2" data-step="4"> Determine the max. Heat sink thermal resistance </li>
         <li class="t2" data-step="5"> Find a heat sink, decide on cooling type (natural, forced) </li>
         <li class="t2" data-step="6"> Iterate until you get a reasonable operating temp. </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_design_loop.svg" alt="Flow chart of the thermal design with the loop over the junction temperature" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -836,6 +1035,7 @@
     <li>Calculate <span class="tex">T_j</span> again. The losses change with temperature, so repeat until the values settle.</li>
     </ol>
     <p>If step 4 gives a negative or tiny number, the heat sink cannot save you. Take a better device or share the loss between two.</p>
+    <p>The flow chart shows the loop of the last step. The arrow returns to the losses because they depend on <span class="tex">T_j</span>. If <span class="tex">T_j</span> is too high, go back further, to another heat sink or another device.</p>
   </aside>
 </section>
 
@@ -843,7 +1043,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Typical Thermal Circuit</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/thermal.svg" alt="Typical Thermal Circuit" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal.svg" alt="Typical Thermal Circuit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -858,7 +1058,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Typical Thermal Circuit</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/thermal2.svg" alt="Typical Thermal Circuit" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal2.svg" alt="Typical Thermal Circuit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -871,7 +1071,7 @@
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Typical Thermal Circuit</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/A12_thermal_rc.svg" alt="Thermal network with heat source, thermal resistances and heat capacities" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A12_thermal_rc.svg" alt="Thermal network with heat source, thermal resistances and heat capacities" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2" data-step="1">Capacitances can be neglected for steady state analysis.</p>
@@ -885,9 +1085,32 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Typical Thermal Circuit: Time Constants">
+  <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Typical Thermal Circuit: Time Constants</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2"><span class="tex">C_{th} = m\,c, \qquad \tau = R_{th}\,C_{th}</span></p>
+      <p class="t3" data-step="1">Chip: 0.08 K/W × 0.015 J/K = <b>1.2 ms</b></p>
+      <p class="t3" data-step="2">Heat sink: 0.2 kg × 900 J/(kg·K) = 180 J/K<br>1.45 K/W × 180 J/K = <b>260 s</b></p>
+      <div class="callout" data-step="3">One stage: <span class="tex">\Delta T(t) = P R_{th}\left(1 - e^{-t/\tau}\right)</span></div>
+      <p class="t3" data-step="3">After 1 s the junction is 24 K hotter, the heat sink 0.2 K</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_time_constants.svg" alt="Temperature rise of junction, case and heat sink after a step of 50 W on a logarithmic time axis" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The graph is the solution of the circuit on the previous slide for a loss of 50 W that starts at <span class="tex">t = 0</span>. The time axis is logarithmic and covers seven decades.</p>
+    <p><strong>Heat capacity.</strong> One kilogram of aluminium needs 900 J for each degree. A heat sink of 200 g therefore stores 180 J/K. A chip has a few milligrams to tens of milligrams of silicon, so it stores about ten thousand times less.</p>
+    <p><strong>Click 3</strong> solves <span class="tex">P = C_{th}\,\dfrac{d\Delta T}{dt} + \dfrac{\Delta T}{R_{th}}</span>, the same equation as for charging an RC circuit. After one <span class="tex">\tau</span> the temperature has 63 % of its final value, after <span class="tex">5\tau</span> it is steady. For this heat sink that takes more than 20 minutes, so wait before you read the thermometer in the laboratory.</p>
+    <p><strong>Read the red curve in steps.</strong> The first rise is the chip and the copper below it. Between about 1 and 10 s there is a shelf: everything up to the case is steady, but the heat sink is still cold. Then the heat sink warms up and carries the junction with it.</p>
+    <p>Values: 0.32 K/W from junction to case in three stages (as in the live page later), 0.2 K/W interface, 1.45 K/W and 180 J/K for the heat sink.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Thermal resistances in series, like a voltage divider">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal resistances in series, like a voltage divider</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t2"><span class="tex">T_j = T_a + P\,(R_{jc} + R_{cs} + R_{sa})</span></p>
       <ul><li class="t2" data-step="1"> <span class="tex">R_{jc}</span>: device datasheet (junction → case) </li>
@@ -895,6 +1118,9 @@
         <li class="t2" data-step="1"> <span class="tex">R_{sa}</span>: heat sink datasheet (depends on air flow!) </li></ul>
       <p class="t2" data-step="2"><span class="tex">R_{sa,max} = \dfrac{T_{j,max} - T_a}{P} - R_{jc} - R_{cs}</span></p>
       <p class="t2" data-step="2">Leave margin: design for <span class="tex">T_j</span> ≈ 125–150 °C, not 175 °C</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_staircase.svg" alt="Temperature staircase from junction to ambient for 50 W" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -906,6 +1132,7 @@
     </ul>
     <p>Click 2 solves for the heat sink. If the result is negative, no heat sink in the world is enough.</p>
     <p>Design for 125 to 150 °C. Datasheet values, losses and air flow are uncertain, and a cooler junction lives longer.</p>
+    <p><strong>The staircase</strong> is an example with 50 W and <span class="tex">0.3 + 0.2 + 1.5 = 2.0</span> K/W. The total rise is 100 K, and the heat sink takes three quarters of it, because it has three quarters of the resistance. Start at the ambient temperature and climb from right to left.</p>
   </aside>
 </section>
 
@@ -957,7 +1184,7 @@
       <p class="t2">Don't forget the freewheeling diode</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.ni.com/cms/images/devzone/tut/image458298215476905931.jpg" alt="Design Exercise" style="--w:1368px"><a class="credit" href="http://www.ni.com/cms/images/devzone/tut/image458298215476905931.jpg" target="_blank" rel="noopener">ni.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.ni.com/cms/images/devzone/tut/image458298215476905931.jpg" alt="Design Exercise" style="--w:1368px"><a class="credit" href="http://www.ni.com/cms/images/devzone/tut/image458298215476905931.jpg" target="_blank" rel="noopener">ni.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -968,7 +1195,7 @@
 
 <section class="slide" data-title="Design Exercise: Numbers">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Design Exercise: Numbers</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.92">
     <div class="txt">
       <p class="t2">STGW40H120DF2: IGBT + diode in one TO-247</p>
       <p class="t2"><span class="tex">R_{jc,IGBT}</span> = 0.32 K/W, <span class="tex">R_{jc,D}</span> = 1.3 K/W, <span class="tex">T_{j,max}</span> = 175 °C</p>
@@ -977,6 +1204,9 @@
       <p class="t1" data-step="2">Both chips share one case: <span class="tex">T_c = T_s + (P_{IGBT}+P_D)\, R_{cs}</span></p>
       <p class="t2" data-step="3">IGBT: <span class="tex">T_c \le 150 - 40 \times 0.32 = 137.2</span> °C</p>
       <p class="t2" data-step="3">Diode: <span class="tex">T_c \le 150 - 15 \times 1.3 = 130.5</span> °C ← <strong>the diode sets the limit!</strong></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_two_chips.svg" alt="Thermal circuit of IGBT and diode in one case" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -988,12 +1218,13 @@
     <li>Diode: <span class="tex">150 - 15 \cdot 1.3 = 130.5</span> °C</li>
     </ul>
     <p>The case must satisfy both, so take the <strong>lower</strong> one. The diode has less than half of the loss, but four times the thermal resistance, and it sets the limit.</p>
+    <p><strong>The circuit</strong> shows why the two chips cannot be calculated separately. Each has its own resistance to the case, but <span class="tex">R_{cs}</span> and <span class="tex">R_{sa}</span> carry the sum of both losses.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Design Exercise: Heat Sink">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Design Exercise: Heat Sink</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.05">
     <div class="txt">
       <p class="t1"><span class="tex">T_s \le 130.5 - 55 \times 0.2 = 119.5</span> °C</p>
       <p class="t1" data-step="1"><span class="tex">R_{sa} \le \dfrac{119.5 - 40}{55} = 1.45</span> K/W</p>
@@ -1001,12 +1232,16 @@
       <p class="t2" data-step="3">With a mica insulator (<span class="tex">R_{cs}</span> ≈ 0.8 K/W): <span class="tex">R_{sa} \le</span> 0.85 K/W</p>
       <p class="t2" data-step="3">Electrical isolation costs a bigger heat sink</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_two_chips_result.svg" alt="Thermal circuit of IGBT and diode with the calculated temperatures" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Continue outwards from the case.</p>
     <p><span class="tex d">T_s \le 130.5 - 55 \cdot 0.2 = 119.5 \text{ °C}, \qquad R_{sa} \le \frac{119.5 - 40}{55} = 1.45 \text{ K/W}</span></p>
     <p>Click 2 checks the other chip: <span class="tex">T_j = 130.5 + 12.8 = 143</span> °C, below 150 °C.</p>
     <p>Click 3: a mica sheet raises <span class="tex">R_{cs}</span> to 0.8 K/W. Then <span class="tex">T_s \le 130.5 - 44 = 86.5</span> °C and <span class="tex">R_{sa} \le 46.5/55 = 0.85</span> K/W. The heat sink has to be about 1.7 times better. The alternative is to leave the heat sink at the collector potential, and insulate the heat sink from the housing.</p>
+    <p>The circuit now carries the result: 40 °C at the bottom, then up by <span class="tex">55 \cdot 1.45 = 79.5</span> K, by 11 K, and by 12.8 K or 19.5 K into the two chips. The diode reaches exactly 150 °C.</p>
   </aside>
 </section>
 
@@ -1024,7 +1259,7 @@
     <p>The page draws the network as a staircase: the height of each node is its temperature, each step is <span class="tex">P \cdot R</span>. It starts with the design exercise, so you should find 143 °C and 150 °C again.</p>
     <p>Try this:</p>
     <ul>
-    <li>Change <strong>Grease</strong> to <strong>Mica + grease</strong> and press &quot;Set <span class="tex">R_{sa}</span> to the largest allowed&quot;.</li>
+    <li>Change <strong>Grease</strong> to <strong>Mica</strong> and press &quot;Set <span class="tex">R_{sa}</span> to the largest allowed&quot;.</li>
     <li>Set the ambient to 70 °C. How much smaller must <span class="tex">R_{sa}</span> be?</li>
     <li>Put a second device on the same sink. All the heat sink steps double.</li>
     <li>Switch on &quot;IGBT loss rises with <span class="tex">T_j</span>&quot; and increase <span class="tex">R_{sa}</span> until the temperature runs away.</li>
@@ -1040,7 +1275,7 @@
       <p class="t3">Useful links:<a href="https://www.heatsinkcalculator.com" target="_blank" rel="noopener">Online Heat Sink Calculator</a>, <a href="https://www.allaboutcircuits.com/tools/heat-sink-calculator/" target="_blank" rel="noopener">Heat Sink Calculator</a>,  <a href="http://www.giangrandi.ch/electronics/thcalc/thcalc.shtml" target="_blank" rel="noopener">Characteristics of common packages</a>, <a href="https://heatscapecal.com/" target="_blank" rel="noopener">Heat Sink Calculator, Forced Cooling</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://5.imimg.com/data5/SELLER/Default/2021/3/RB/YV/OV/107897268/pcb-heat-shink-1000x1000.jpg" alt="Choose a Heatsink" style="--w:100%"><a class="credit" href="https://5.imimg.com/data5/SELLER/Default/2021/3/RB/YV/OV/107897268/pcb-heat-shink-1000x1000.jpg" target="_blank" rel="noopener">5.imimg.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://5.imimg.com/data5/SELLER/Default/2021/3/RB/YV/OV/107897268/pcb-heat-shink-1000x1000.jpg" alt="Choose a Heatsink" style="--w:100%"><a class="credit" href="https://5.imimg.com/data5/SELLER/Default/2021/3/RB/YV/OV/107897268/pcb-heat-shink-1000x1000.jpg" target="_blank" rel="noopener">5.imimg.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1064,7 +1299,7 @@
       <ul><li class="t2" data-step="2"> <a href="https://www.farnell.com/datasheets/3759660.pdf" target="_blank" rel="noopener">R2A-CT4-38E -  Heat Sink</a> </li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://www.fischerelektronik.de/fileadmin/_migrated/pics/leiterplattenkuehlkoerper_20_2.jpg" alt="Choose a Heatsink" style="--w:692px"><a class="credit" href="https://www.fischerelektronik.de/fileadmin/_migrated/pics/leiterplattenkuehlkoerper_20_2.jpg" target="_blank" rel="noopener">fischerelektronik.de</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://www.fischerelektronik.de/fileadmin/_migrated/pics/leiterplattenkuehlkoerper_20_2.jpg" alt="Choose a Heatsink" style="--w:692px"><a class="credit" href="https://www.fischerelektronik.de/fileadmin/_migrated/pics/leiterplattenkuehlkoerper_20_2.jpg" target="_blank" rel="noopener">fischerelektronik.de</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1090,6 +1325,26 @@
     <li><strong><span class="tex">R_{sa}</span> against air speed.</strong> The curve falls steeply at first and then flattens. Going from 0 to 2 m/s helps a lot, from 4 to 6 m/s only a little.</li>
     </ul>
     <p>Compare them with your requirement, for example 1.45 K/W. If a small heat sink needs 5 m/s to reach it, take a larger one: a quiet and slow fan lives longer.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Choose a Heatsink: Worked Example">
+  <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Choose a Heatsink: Worked Example</h2></div></div>
+  <div class="body l-stack" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">From the design exercise: 55 W, <span class="tex">R_{sa} \leq</span> 1.45 K/W, so <span class="tex">T_s - T_a \leq</span> 79.5 K</p>
+      <p class="t2" data-step="1"><b style="color:#cf0a2c">A</b>, 50 × 50 × 30 mm: only with more than 5 m/s between the fins</p>
+      <p class="t2" data-step="2"><b style="color:#1f4e9c">B</b>, 100 × 100 × 40 mm: 72 K <b>without a fan</b>. Take B</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_heatsink_choice.svg" alt="Temperature rise against loss and thermal resistance against air speed for two heat sinks" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A heat sink datasheet has these two graphs: the temperature rise against the loss in natural convection, and the thermal resistance against the air speed.</p>
+    <p><strong>Left graph.</strong> Go up from 55 W. The curve must pass below the black point, 79.5 K. For A it is far above; at 55 W it would be almost 190 K. B reaches 72 K, which is <span class="tex">72/55 = 1.3</span> K/W. The curves are bent: at 20 W, B has 1.6 K/W, because a cooler heat sink drives less air. So never read <span class="tex">R_{sa}</span> at another loss than your own.</p>
+    <p><strong>Right graph.</strong> The curve must be below the dashed line. A needs 5.3 m/s between its fins, which means a loud fan. B is below the line at any speed. With 1 m/s it has 0.9 K/W and would leave room for the mica insulator of the design exercise, which needs 0.85 K/W, at slightly more speed.</p>
+    <p>The two heat sinks are calculated examples and not products: aluminium, fins of 1.5 mm, 7 fins for A and 11 for B, black anodized, vertical, 40 °C ambient. Usual correlations for channels between plates are used, with radiation from the outer surfaces in the left graph and without it in the right one. Expect an error of about 20 %. The real datasheet decides.</p>
   </aside>
 </section>
 
@@ -1119,7 +1374,7 @@
       <p class="t1" data-step="1">Beware of hot spot and other heat sources!</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://arshon.com/blog/wp-content/uploads/2024/09/image1-768x451.png" alt="Tips &amp; Things to consider" style="--w:1459px"><a class="credit" href="https://arshon.com/blog/wp-content/uploads/2024/09/image1-768x451.png" target="_blank" rel="noopener">arshon.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://arshon.com/blog/wp-content/uploads/2024/09/image1-768x451.png" alt="Tips &amp; Things to consider" style="--w:1459px"><a class="credit" href="https://arshon.com/blog/wp-content/uploads/2024/09/image1-768x451.png" target="_blank" rel="noopener">arshon.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1136,7 +1391,7 @@
       <p class="t1">Beware of hot spot and other heat sources!</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/thermal_tips1.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal_tips1.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1155,12 +1410,35 @@
       <p class="t2" data-step="1">Can be dominant for small (low heat capacity) components</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://www.electronics-cooling.com/wp-content/uploads/2016/09/graph-1-1024x1024.jpg" alt="Tips &amp; Things to consider" style="--w:100%"><a class="credit" href="https://www.electronics-cooling.com/wp-content/uploads/2016/09/graph-1-1024x1024.jpg" target="_blank" rel="noopener">electronics-cooling.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://www.electronics-cooling.com/wp-content/uploads/2016/09/graph-1-1024x1024.jpg" alt="Tips &amp; Things to consider" style="--w:100%"><a class="credit" href="https://www.electronics-cooling.com/wp-content/uploads/2016/09/graph-1-1024x1024.jpg" target="_blank" rel="noopener">electronics-cooling.com</a></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The curves show the temperatures of several points under a repeated load. Each load pulse gives a peak, and the whole pattern climbs until it settles after several cycles.</p>
     <p>A steady-state calculation with the average loss gives only the final mean value and misses the peaks. The peaks are large for parts with a small heat capacity, such as the chip or a thin wire. Start-up, short circuits, motor acceleration and the 50 Hz variation of the loss in an inverter are typical cases. Use the transient thermal impedance <span class="tex">Z_{th}(t)</span> from the datasheet.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Transient Thermal Impedance">
+  <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Transient Thermal Impedance</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t3">The datasheet replaces <span class="tex">R_{th}</span> by a curve:</p>
+      <div class="callout"><span class="tex">\Delta T_{j,peak} = P\;Z_{th}(t_p)</span></div>
+      <p class="t3" data-step="1">One pulse, 400 W for 1 ms: 400 × 0.046 = <b>18 K</b><br>400 W for ever: 400 × 0.32 = <b>128 K</b></p>
+      <p class="t3" data-step="2">Repeated, with the duty cycle <span class="tex">D</span>:</p>
+      <p class="t2" data-step="2"><span class="tex">Z_{th}(t_p,D) \approx D\,R_{th} + (1-D)\,Z_{th}(t_p)</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_zth.svg" alt="Transient thermal impedance against pulse length for a single pulse and three duty cycles" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">Z_{th}(t)</span> is the temperature rise of the junction above the case, for 1 W, at the time <span class="tex">t</span> after the loss has started. It is the step response of the thermal network. After about 1 s all heat capacities are full and <span class="tex">Z_{th}</span> has reached <span class="tex">R_{th}</span>.</p>
+    <p><strong>Click 1.</strong> During 1 ms the heat has hardly left the chip, and its heat capacity limits the temperature. The device survives a pulse of a power that would destroy it in continuous operation. Look at the slope: ten times shorter means almost ten times cooler in this range.</p>
+    <p><strong>Click 2.</strong> For a pulse train read the curve of your duty cycle. If it is missing, use the approximation. The first term is the mean value of the temperature. The second is the ripple of one pulse on top of it. For very short pulses only <span class="tex">D\,R_{th}</span> remains, the flat part at the left. For long pulses each pulse reaches the full <span class="tex">R_{th}</span>.</p>
+    <p>Check with the live page that follows: 400 W, <span class="tex">D = 0.25</span> and a period of 0.1 s mean <span class="tex">t_p = 25</span> ms and <span class="tex">Z_{th}(t_p) = 0.17</span>. The approximation gives <span class="tex">0.08 + 0.75 \cdot 0.17 = 0.21</span> K/W, the exact value is 0.19. It is a little too high, so it is on the safe side.</p>
+    <p>The curves are calculated for the network of the live page: 0.08, 0.14 and 0.10 K/W with 0.015, 0.15 and 1.4 J/K, the case at constant temperature.</p>
   </aside>
 </section>
 
@@ -1189,7 +1467,7 @@
       <p class="t1">Consider air flow  (both for forced and natural cooling)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/thermal_tips2.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal_tips2.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1207,7 +1485,7 @@
       <p class="t1">Consider air flow  (both for forced and natural cooling)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/thermal_tips3.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal_tips3.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1220,13 +1498,16 @@
 
 <section class="slide" data-title="Tips &amp; Things to consider">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Tips &amp; Things to consider</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1">
     <div class="txt">
       <h3 data-step="1">Ambient Temperature</h3>
       <h3 class="t2" data-step="1">Not always at 25 C. Check the standards</h3>
       <ul><li class="t1" data-step="2"> Commercial: 0 ° to 70 °C </li>
         <li class="t1" data-step="2"> Industrial: -40 ° to 85 °C </li>
         <li class="t1" data-step="2"> Military: -55 ° to 125 °C </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_derating.svg" alt="Allowed loss against ambient temperature with the temperature classes" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1238,6 +1519,7 @@
     <li>85 °C ambient: 20 W</li>
     </ul>
     <p>The same hardware can only handle 40 % of the loss in the industrial range. Remember that the ambient inside the box is hotter than outside.</p>
+    <p><strong>The graph</strong> is the line <span class="tex">P = (125 - T_a)/2</span>. It reaches zero at 125 °C: this design cannot be used in the military range at all, because there is no temperature difference left to drive the heat out. It needs devices for a higher <span class="tex">T_j</span>, or liquid cooling with a colder reference.</p>
   </aside>
 </section>
 
@@ -1248,7 +1530,7 @@
       <p class="t1" data-step="1">Non-idealities in contact surface</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="https://cdn.comsol.com/wordpress/2014/08/Thermal-contact-resistance.jpg" alt="Tips &amp; Things to consider" style="--w:1463px"><a class="credit" href="https://cdn.comsol.com/wordpress/2014/08/Thermal-contact-resistance.jpg" target="_blank" rel="noopener">cdn.comsol.com</a></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="https://cdn.comsol.com/wordpress/2014/08/Thermal-contact-resistance.jpg" alt="Tips &amp; Things to consider" style="--w:1463px"><a class="credit" href="https://cdn.comsol.com/wordpress/2014/08/Thermal-contact-resistance.jpg" target="_blank" rel="noopener">cdn.comsol.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1265,7 +1547,7 @@
       <p class="t1" data-step="2">That's why we use TIM ( Thermal Interface Material)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="https://matrixtechnology.ca/wp-content/uploads/2024/10/11-8.png" alt="Tips &amp; Things to consider" style="--w:1452px"><a class="credit" href="https://matrixtechnology.ca/wp-content/uploads/2024/10/11-8.png" target="_blank" rel="noopener">matrixtechnology.ca</a></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="https://matrixtechnology.ca/wp-content/uploads/2024/10/11-8.png" alt="Tips &amp; Things to consider" style="--w:1452px"><a class="credit" href="https://matrixtechnology.ca/wp-content/uploads/2024/10/11-8.png" target="_blank" rel="noopener">matrixtechnology.ca</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1276,13 +1558,16 @@
 
 <section class="slide" data-title="Tips &amp; Things to consider">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Tips &amp; Things to consider</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <h3>Thermal Interface Materials</h3>
       <ul><li class="t1"> Greases, Putties </li>
         <li class="t1"> (Adhesive) Thermal Pads </li>
         <li class="t1"> Epoxy, Potting compounds </li>
         <li class="t1"> <a href="https://www.digikey.com/eewiki/display/Motley/Thermal+Interface+Materials" target="_blank" rel="noopener">and others</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_tim.svg" alt="Thermal resistance of six interface materials under a TO-247" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1293,6 +1578,7 @@
     <li>Others are phase change materials, mica or ceramic sheets with grease, and graphite foils.</li>
     </ul>
     <p>Decide first if you need electrical insulation, then compare the K/W for your package.</p>
+    <p><strong>The bars</strong> give <span class="tex">R = t/(kA)</span> for 2.5 cm². The assumed conductivities are 2 W/(m·K) for grease, 1.5 for the pad, 0.5 for mica, 25 for alumina with grease on both sides, 1 for the epoxy and 0.026 for air. Green materials insulate electrically. The best insulator here is a ceramic plate: thick, but its conductivity is 50 times that of mica. The air gap is what you get without any material, if the surfaces are 0.05 mm apart.</p>
   </aside>
 </section>
 
@@ -1304,7 +1590,7 @@
       <p class="t1">Insufficient thermal paste</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/thermal_tips4.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal_tips4.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1320,7 +1606,7 @@
       <p class="t1">Ideal thickness</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/thermal_tips5.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal_tips5.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1337,7 +1623,7 @@
       <p class="t1">Excessive thermal paste</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/thermal_tips6.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal_tips6.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1353,7 +1639,7 @@
       <p class="t1">Avoid excessive mounting torque</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/thermal_tips7.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/thermal_tips7.svg" alt="Tips &amp; Things to consider" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1375,7 +1661,7 @@
       <p class="t2" data-step="1">Especially on stacked components on single heatsink</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://i.stack.imgur.com/AUsWM.jpg" alt="Tips &amp; Things to consider" style="--w:1174px"><a class="credit" href="https://i.stack.imgur.com/AUsWM.jpg" target="_blank" rel="noopener">i.stack.imgur.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://i.stack.imgur.com/AUsWM.jpg" alt="Tips &amp; Things to consider" style="--w:1174px"><a class="credit" href="https://i.stack.imgur.com/AUsWM.jpg" target="_blank" rel="noopener">i.stack.imgur.com</a></figure>
     </div>
   </div>
   <aside class="notes">

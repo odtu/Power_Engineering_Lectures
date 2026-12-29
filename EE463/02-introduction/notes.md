@@ -12,6 +12,8 @@ The source decides the first stage of a converter.
 
 Always design for the range of the source, not for its nominal value.
 
+The two AC plots have the same scale. A supply for 230 V sees a peak of 325 V, a supply for 110 V only 156 V, and the period changes from 20 ms to 16.7 ms.
+
 ## 4. Different Requirements at the Output
 The load decides the last stage.
 
@@ -19,6 +21,8 @@ The load decides the last stage.
 - **Adjustable DC** feeds battery chargers and DC motors.
 - **AC with constant frequency and variable magnitude** suits heaters, dimmers and soft starters.
 - **AC with variable frequency and magnitude** feeds AC motors. The speed follows the frequency, and the voltage must change with it to keep the flux constant.
+
+The plots follow the clicks. The first output does not move although the load current steps. The third is a soft start: only the height changes. The fourth is the start of an AC motor: the peak grows in proportion to the frequency, from about a fifth to the full value.
 
 ## 5. Control is almost always needed
 A converter without control gives an output that moves with the input voltage and the load. Control measures the output and corrects the switching.
@@ -42,6 +46,14 @@ The question is what turns the switch off.
 - **Switching converters:** a transistor is turned off by its gate signal while current flows. This is forced commutation. It allows tens or hundreds of kHz and small filters, but each switching costs energy.
 - **Resonant converters:** an LC circuit brings the voltage or the current to zero just before the switching instant, so the switching loss almost disappears.
 
+The plots show the voltage and the current of one switch.
+
+- **Top:** a diode with a resistive load. The current falls to zero together with the grid voltage, and then the diode blocks.
+- **Middle:** at each transition the switch has voltage and current at the same time. The orange area is the lost energy. The lecture on basics calculates it.
+- **Bottom:** an LC circuit shapes the current into a half sine. The switch closes and opens at zero current, so there is no overlap. The price is a higher peak current for the same average.
+
+The times on the right are typical values.
+
 ## 8. Basic Building Blocks
 Two letters describe a converter: input form and output form.
 
@@ -51,6 +63,8 @@ Two letters describe a converter: input form and output form.
 - **AC/AC:** a cycloconverter makes a lower frequency directly from the grid. Most drives today use rectifier and inverter with a DC link between them instead.
 
 Large systems are chains of these blocks. Look for them in the examples at the end of this lecture.
+
+Each picture shows the input wave, the symbol of the converter, and the output wave before any filter. The rectifier turns the negative half cycles up. The inverter output jumps between two levels, and its local average, the black curve, is a sine. The cycloconverter connects its output to one of three input phases at a time, so that the average follows a slow sine. You can see that a power electronic output is never perfect. A filter or the inductance of the load does the rest.
 
 ## 9. What are the desired factors?
 Efficiency is output power divided by input power. The curves compare the same AC/DC converter with a silicon and with a silicon carbide MOSFET.

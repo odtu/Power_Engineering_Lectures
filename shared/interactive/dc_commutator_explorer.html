@@ -6,115 +6,78 @@
 <title>DC Commutator Explorer</title>
 
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --c1:#c0392b; --c2:#1f5fa8; --ok:#047857;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:960px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
-  header p{margin:0 0 4px;color:var(--muted)}
+  html,body{margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:6px 14px 10px}
+  header h1{margin:2px 0 0} header p{margin:0 0 4px;color:var(--muted)} .by{font-size:15px}
   svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .figs{display:grid;grid-template-columns:44fr 56fr;gap:4px 16px;align-items:start}
-  .panel-t{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:2px 0 0}
-  .controls{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center;margin-top:6px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:112px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
-  .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .buttons .lbl{font-size:12px;color:var(--muted);margin-right:-2px}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  button:hover{background:#f3f4f6}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
-  button.go{background:#047857;color:#fff;border-color:#047857}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+  .slider{display:flex;align-items:center;gap:8px;flex:1 1 240px;min-width:0} .slider label{white-space:nowrap} .slider input{flex:1;min-width:0}
+  .buttons,.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .buttons .lbl{color:var(--muted)}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap} button:disabled{opacity:.4;cursor:default}
   input[type=range]{height:28px;touch-action:pan-y}
-  .readout{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;font-size:13px;margin-top:4px;
-    background:var(--panel);padding:6px 11px;border-radius:8px;border:1px solid var(--grid)}
-  .readout .k{color:var(--muted)}
-  .readout .full{grid-column:1/-1}
-  .tabs{display:flex;gap:4px;margin:2px 0 0}
-  .tabs button{font-size:12px;padding:2px 9px}
-  .quiz{margin-top:10px;background:var(--panel);border:1px solid var(--grid);border-radius:8px;padding:7px 11px}
-  .quiz h3{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  .quiz .q{font-weight:600}
-  .quiz .a{margin-top:4px;color:var(--ok);display:none}
-  .quiz .row{display:flex;gap:6px;margin-top:6px}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:3px 18px;margin-top:8px} .readout .k{color:var(--muted)} .readout .full{grid-column:1/-1}
+  .warn{color:var(--on);font-weight:700} .good{color:var(--ok);font-weight:700}
+  .quiz{margin-top:10px;background:var(--panel);padding:9px 13px} .quiz h3{margin:0 0 3px;color:var(--muted)} .quiz .q{font-weight:700}
+  .quiz .a{margin-top:4px;color:var(--ok);display:none} .quiz .row{display:flex;gap:6px;margin-top:8px}
+  .curves{display:flex;flex-direction:column;gap:6px;min-width:0} .plot{flex:1 1 0;min-height:0;min-width:0} .plot svg{height:100%} .explain{padding:8px 12px}
+  /* page itself: picture and numbers left, curves right, settings, all values, questions below */
+  .wrap.pl{display:grid;gap:10px 22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "vis wf" "info wf" "ctl ctl" "out out" "quiz quiz"}
+  .pl>header{grid-area:head} .pl>.vis{grid-area:vis;min-width:0} .pl>.info{grid-area:info;display:flex;flex-direction:column;gap:10px;min-width:0} .pl>.curves{grid-area:wf} .pl>.controls{grid-area:ctl} .pl>.readout{grid-area:out} .pl>.quiz{grid-area:quiz}
+  body:not(.embed) .plot{min-height:380px}
+  body.embed header,body.embed .quiz,body.embed .wrap>.readout{display:none}
+  @media (max-width:760px){ body:not(.embed) .wrap.pl{display:flex;flex-direction:column} .slider{flex:1 1 100%} input[type=range]{height:36px} .buttons button{min-height:42px} body:not(.embed) .plot{flex:none;height:380px} }
   #svgM{cursor:grab;touch-action:none}
-
-  body.embed header, body.embed .quiz, body.embed .panel-t, body.embed .hide-embed{display:none}
-  body.embed .wrap{padding:0 6px 2px}
-  body.embed .figs{gap:0 10px}
-  body.embed #svgM{max-height:300px}
-  body.embed #svgT{max-height:215px}
-  body.embed .tabs{margin:0}
-  body.embed .controls{gap:0 16px;margin-top:0}
-  body.embed .slider{flex:1 1 230px}
-  body.embed .slider label{font-size:13px;min-width:96px}
-  body.embed input[type=range]{height:22px}
-  body.embed .buttons{gap:4px}
-  body.embed button{font-size:12px;padding:2px 8px}
-  body.embed .readout{margin-top:2px;padding:3px 9px;font-size:12px}
-
-  @media (max-width:700px){
-    .wrap{display:flex;flex-direction:column;padding:4px 8px 14px}
-    .figs{display:contents}
-    header{order:0} #left{order:1} .controls{order:2} #right{order:3} .quiz{order:4}
-    header h1{font-size:26px}
-    #svgM{max-width:400px;margin:0 auto}
-    .controls{gap:4px;margin-top:4px}
-    .slider{flex:1 1 100%}
-    .slider label{min-width:110px;font-size:15px}
-    input[type=range]{height:36px}
-    input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
-    input[type=range]::-moz-range-thumb{width:26px;height:26px}
-    .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:14px;padding:6px 4px}
-    .buttons .lbl{width:100%}
-    .panel-t{margin-top:10px}
-    .tabs button{min-height:34px}
-  }
+</style>
+<link rel="stylesheet" href="powerlab.css">
+<style>
+  html body.embed .wrap.pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body.embed .plot svg,body:not(.embed) .plot svg{height:100%}
+  body.embed .controls .buttons{flex-wrap:nowrap} body.embed .more .buttons{flex-wrap:wrap}
+  .wrap.pl{grid-template-areas:"head head" "vis wf" "vis info" "ctl ctl" "out out" "quiz quiz"}
+  html body.embed .wrap.pl{grid-template:"vis wf" minmax(0,1fr) "vis info" auto "ctl ctl" auto / minmax(0,1fr) minmax(0,1fr)}
+  body.embed .vis{min-height:0} body.embed #svgM{height:100%} body:not(.embed) .plot{min-height:260px}
+  .explain{min-height:62px} #nBtns button{padding-left:10px;padding-right:10px}
+  body.embed.tabT #sSpeed,body.embed:not(.tabT) #sCur{display:none}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
     <h1>DC Commutator Explorer</h1>
     <p>A two-pole DC machine. The brushes connect the coil that is under the poles; the commutator swaps
-      the connection every time a coil passes the neutral axis. Add coils and watch the output smooth out.</p>
+      the connection every time a coil passes the neutral axis. Add coils and watch the output smooth out. Drag the rotor to turn it by hand.
+      <span class="by">By Ozan Keysan, PowerLab layout</span></p>
   </header>
 
-  <div class="figs">
-    <div id="left">
-      <div class="panel-t">End view: connected coil in colour (⊙ out, ⊗ into page). Drag the rotor.</div>
-      <svg id="svgM" viewBox="0 0 400 370" role="img" aria-label="Rotor with coils, commutator and brushes between two poles"></svg>
-      <div class="buttons" id="fieldBtns" style="justify-content:center;margin-top:2px">
-        <span class="lbl">Field:</span><button data-f="u">Uniform (slide figure)</button><button data-f="s">Pole shoes (radial)</button>
-      </div>
-    </div>
-    <div id="right">
-      <div class="tabs"><button id="tabE">Voltage at the brushes</button><button id="tabT">Torque</button></div>
-      <svg id="svgT" viewBox="0 0 400 236" role="img" aria-label="Coil and brush waveforms versus rotor angle"></svg>
-      <div class="readout" id="out"></div>
-    </div>
+  <div class="vis"><svg id="svgM" viewBox="0 0 540 470" role="img" aria-label="Rotor with coils, commutator and brushes between two poles"></svg></div>
+  <div class="curves">
+    <div class="tabs"><button id="tabE">Voltage at the brushes</button><button id="tabT">Torque</button></div>
+    <div class="plot"><svg id="svgT" role="img" aria-label="Coil and brush waveforms versus rotor angle"></svg></div>
+  </div>
+  <div class="info">
+    <div class="key" id="key"></div>
+    <div class="explain" id="explain"></div>
   </div>
 
   <div class="controls">
+    <button id="bGo" class="main">▶ Rotate</button>
     <div class="buttons" id="nBtns">
-      <span class="lbl">Coils:</span>
+      <span class="lbl">Coils</span>
       <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
       <button data-n="4">4</button><button data-n="6">6</button><button data-n="12">12</button>
     </div>
-    <div class="buttons">
-      <span class="lbl">Rotor:</span><button id="bGo" class="go">▶ Rotate</button>
+    <div class="buttons" id="fieldBtns">
+      <span class="lbl">Field</span><button data-f="u">Uniform</button><button data-f="s">Pole shoes</button>
     </div>
-    <div class="slider"><label for="iN">Speed = <span id="vN"></span></label><input id="iN" type="range" min="0" max="3000" step="50"></div>
-    <div class="slider"><label for="iI">Current = <span id="vI"></span></label><input id="iI" type="range" min="0" max="5" step="0.1"></div>
-    <div class="slider"><label for="iTh">θ = <span id="vTh"></span></label><input id="iTh" type="range" min="0" max="359" step="1"></div>
+    <div class="slider" id="sSpeed"><label for="iN">Speed = <span id="vN"></span></label><input id="iN" type="range" min="0" max="3000" step="50"></div>
+    <div class="slider" id="sCur"><label for="iI">Current = <span id="vI"></span></label><input id="iI" type="range" min="0" max="5" step="0.1"></div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+      <div class="slider"><label for="iTh">Rotor angle θ = <span id="vTh"></span></label><input id="iTh" type="range" min="0" max="359" step="1"></div>
+    </div>
   </div>
+  <div class="readout" id="out"></div>
 
   <div class="quiz">
     <h3>Check yourself <span id="qn"></span></h3>
@@ -126,12 +89,38 @@
 
 <script>
 (function () {
-  const $ = id => document.getElementById(id);
-  const q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
-  const C = {c1:'#c0392b', c2:'#1f5fa8', fg:'#1f2937', mut:'#6b7280', grid:'#e5e7eb', iron:'#d9dde3',
-             iron2:'#c4cad3', ok:'#047857', cu:'#c98a3c', cu2:'#8a5a1f', flux:'#e0a800', N:'#c0392b', S:'#1f5fa8'};
-  const D2R = Math.PI / 180, TAU = 2 * Math.PI;
+  // ---------- page and drawing helpers (SVG as text, one unit = one pixel in the slide) ----------
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), EMB = q.has('embed');
+  if (EMB) document.body.classList.add('embed');
+  $('more').onclick = () => $('more').classList.toggle('on', $('morebox').classList.toggle('open'));
+  const D2R = Math.PI / 180, r1 = v => Math.round(v * 10) / 10;
+  const sb = (a, b, c = '') => `${a}<tspan dy="4" font-size="80%">${b}</tspan><tspan dy="-4">${c || '&#8203;'}</tspan>`;
+  const T = (x, y, s, {a = 'start', fs = 16, c = 'var(--fg)', w = 400, halo = 0, x: more = ''} = {}) => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${c}"${halo ? ' class="halo"' : ''}${more}>${s}</text>`;
+  const L = (x1, y1, x2, y2, c, w = 1, d = '') => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="${d ? 'butt' : 'round'}"/>`;
+  const PL_ = (p, c, w = 2, d = '', o = '') => `<polyline points="${p.map(a => r1(a[0]) + ',' + r1(a[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="${d ? 'butt' : 'round'}"${d ? ` stroke-dasharray="${d}"` : ''} ${o}/>`;
+  const R_ = (x, y, w, h, f, o = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(0, w))}" height="${r1(Math.max(0, h))}" fill="${f}" ${o}/>`;
+  const O_ = (x, y, r, f, s = 'none', w = 0) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+  const pol = (cx, cy, r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];                 // angle counterclockwise from +x, rad
+  const head = (x, y, ang, c, s = 8) => `<polygon points="${[[s, 0], [-s, s * .72], [-s, -s * .72]].map(p => r1(x + p[0] * Math.cos(ang) + p[1] * Math.sin(ang)) + ',' + r1(y - p[0] * Math.sin(ang) + p[1] * Math.cos(ang))).join(' ')}" fill="${c}"/>`;
+  const arrow = (x1, y1, x2, y2, c, w = 3, s = 8) => { const a = Math.atan2(y1 - y2, x2 - x1), k = Math.hypot(x2 - x1, y2 - y1); if (k < 2 * s) return head(x2, y2, a, c, Math.max(3, k / 2)); return L(x1, y1, x2 - 1.4 * s * Math.cos(a), y2 + 1.4 * s * Math.sin(a), c, w) + head(x2 - s * Math.cos(a), y2 + s * Math.sin(a), a, c, s); };
+  function arc(cx, cy, r, a0, a1, c, w = 3, s = 8) {                                            // arc with arrow head at a1 (degrees, counterclockwise)
+    const d = Math.sign(a1 - a0), e = a1 - d * s * 1.5 / r / D2R, p = pol(cx, cy, r, a0 * D2R), t = pol(cx, cy, r, e * D2R), h = pol(cx, cy, r, (a1 - d * s / r / D2R) * D2R);
+    return `<path d="M${r1(p[0])},${r1(p[1])}A${r},${r} 0 ${Math.abs(e - a0) > 180 ? 1 : 0} ${d > 0 ? 0 : 1} ${r1(t[0])},${r1(t[1])}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>` + head(h[0], h[1], a1 * D2R + d * Math.PI / 2 - d * s / r * .6, c, s);
+  }
+  // conductor seen from the front: s > 0 current out of the page (dot), s < 0 into the page (cross), 0 no current
+  const cond = (x, y, r, s, c, f = '#fff') => O_(x, y, r, f, c, 2) + (s > 0 ? O_(x, y, r * .36, c) : s < 0 ? L(x - r * .5, y - r * .5, x + r * .5, y + r * .5, c, 2) + L(x - r * .5, y + r * .5, x + r * .5, y - r * .5, c, 2) : '');
+  const zig = (x1, y1, x2, y2, n = 6, a = 8) => { const dx = (x2 - x1) / n, dy = (y2 - y1) / n, k = Math.hypot(x2 - x1, y2 - y1), u = -(y2 - y1) / k * a, v = (x2 - x1) / k * a, p = [[x1, y1]]; for (let i = 0; i < n; i++) p.push([x1 + dx * (i + .25) + u, y1 + dy * (i + .25) + v], [x1 + dx * (i + .75) - u, y1 + dy * (i + .75) - v]); p.push([x2, y2]); return p; };
+  // moving dots along a path: ph = distance already travelled
+  function dots(p, ph, c, gap = 20, r = 3.4) {
+    let o = '', d = ((ph % gap) + gap) % gap;
+    for (let i = 1; i < p.length; i++) { const k = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (; d < k; d += gap) o += O_(p[i - 1][0] + (p[i][0] - p[i - 1][0]) * d / k, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * d / k, r, c, '#fff', .8); d -= k; }
+    return o;
+  }
+  const niceStep = x => { const e = 10 ** Math.floor(Math.log10(x)), m = x / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e; };
+  const niceCeil = (x, step) => Math.ceil(x / step - 1e-9) * step;
+  // drawing area of a plot: as many units as pixels
+  const size = svg => { const b = svg.parentNode, W = Math.max(380, Math.round(b.clientWidth)), H = Math.max(120, Math.round(b.clientHeight)); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return [W, H]; };
+  const TAU = 2 * Math.PI, CI = 'var(--on)', CV = 'var(--vx)';
 
   // ---------- model ----------
   // Two-pole machine, N turns per coil, rotor radius R, length L, gap field B0.
@@ -167,155 +156,132 @@
     for (let i = 0; i < M; i++) { const v = brush(i * TAU / M); s += v; mn = Math.min(mn, v); mx = Math.max(mx, v); }
     return {avg: s / M, min: mn, max: mx};
   }
-
-  // ---------- svg helpers ----------
-  const svgNS = 'http://www.w3.org/2000/svg';
-  function el(tag, attrs, parent) {
-    const e = document.createElementNS(svgNS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-  function txt(parent, x, y, s, attrs = {}) {
-    const t = el('text', Object.assign({x, y, 'font-size': 11, fill: C.mut}, attrs), parent);
-    t.innerHTML = s; return t;
-  }
   function fmt(x, d = 3) {
     if (!isFinite(x)) return '—';
     if (Math.abs(x) < 5e-4) return '0';
-    return (+x.toPrecision(d)).toString();
+    return (+x.toPrecision(d)).toString().replace('-', '−');
   }
-  const pol = (cx, cy, r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
   function sector(cx, cy, r1, r2, a1, a2) {          // annular sector, angles CCW from +x
-    const [x1, y1] = pol(cx, cy, r2, a1), [x2, y2] = pol(cx, cy, r2, a2);
-    const [x3, y3] = pol(cx, cy, r1, a2), [x4, y4] = pol(cx, cy, r1, a1);
-    const lg = (a2 - a1) > Math.PI ? 1 : 0;
-    return `M${x1},${y1} A${r2},${r2} 0 ${lg} 0 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 ${lg} 1 ${x4},${y4} Z`;
+    const [x1, y1] = pol(cx, cy, r2, a1), [x2, y2] = pol(cx, cy, r2, a2), [x3, y3] = pol(cx, cy, r1, a2), [x4, y4] = pol(cx, cy, r1, a1), lg = (a2 - a1) > Math.PI ? 1 : 0;
+    return `M${r1_(x1)},${r1_(y1)} A${r2},${r2} 0 ${lg} 0 ${r1_(x2)},${r1_(y2)} L${r1_(x3)},${r1_(y3)} A${r1},${r1} 0 ${lg} 1 ${r1_(x4)},${r1_(y4)} Z`;
   }
+  const r1_ = v => Math.round(v * 10) / 10;
 
   // ---------- machine drawing ----------
-  const CX = 200, CY = 178, RR = 112;
+  // Seen from the commutator side. Field from N (left) to S (right), rotor turns counterclockwise as a motor:
+  // F = I × B, so the current comes out of the page on the right (force up) and goes into the page on the left (force down).
+  // The current enters the conductor on the left at its front end, from the left brush: this brush is +.
+  // The induced voltage v × B points into the page on the right, against the current, and gives the same polarity.
+  const CX = 262, CY = 214, RR = 120, DX = 22, DY = -16;
+  const solid = (d, front, side, o = '') => { let g = ''; for (let i = 11; i >= 1; i--) g += `<path d="${d}" fill="${side}" fill-rule="evenodd" transform="translate(${r1_(DX * i / 11)} ${r1_(DY * i / 11)})"${i === 11 ? ' stroke="#222" stroke-width="1.4"' : ''}/>`; return [g, `<path d="${d}" fill="${front}" fill-rule="evenodd" stroke="#222" stroke-width="1.6" stroke-linejoin="round" ${o}/>`]; };   // [sides, front face]
+  const ring = (a, b) => `M${CX - b},${CY}a${b},${b} 0 1 0 ${2 * b},0a${b},${b} 0 1 0 ${-2 * b},0Z M${CX - a},${CY}a${a},${a} 0 1 0 ${2 * a},0a${a},${a} 0 1 0 ${-2 * a},0Z`;
+  const disc = r => `M${CX - r},${CY}a${r},${r} 0 1 0 ${2 * r},0a${r},${r} 0 1 0 ${-2 * r},0Z`;
+  const backs = {};
+  function back() {                                   // everything that does not move
+    if (backs[S.field]) return backs[S.field];
+    const NF = '#f0b3bd', NS = '#d98a97', SF = '#b5c6e6', SS = '#8ea6d2', FL = 'var(--vx)';
+    const P3 = [];
+    if (S.field === 'u') P3.push(solid(`M12,${CY - 135}h64v270h-64Z`, NF, NS), solid(`M448,${CY - 135}h64v270h-64Z`, SF, SS));
+    else P3.push(solid(ring(178, 194), '#d9dde3', '#b4bac4'), solid(sector(CX, CY, RR + 8, 178, 110 * D2R, 250 * D2R), NF, NS), solid(sector(CX, CY, RR + 8, 178, -70 * D2R, 70 * D2R), SF, SS));
+    P3.push(solid(disc(RR), '#eceef2', '#b4bac4'));
+    let g = P3.map(a => a[0]).join('') + P3.map(a => a[1]).join('');        // all sides first, then the fronts, which lie in one plane
+    const px = S.field === 'u' ? 218 : 154;
+    g += T(CX - px, CY + 10, 'N', {a: 'middle', fs: 28, w: 700}) + T(CX + px, CY + 10, 'S', {a: 'middle', fs: 28, w: 700});
+    if (S.field === 'u') for (let y = CY - 110; y <= CY + 111; y += 44) g += `<g opacity=".55">${L(80, y, 444, y, FL, 1.4)}${head(104, y, 0, FL, 7)}${head(436, y, 0, FL, 7)}</g>`;
+    else for (let d = -60; d <= 60; d += 20) for (const c of [0, 180]) {            // radial field: outwards from N into the rotor, from the rotor into S
+      const a = (c + d) * D2R, o = pol(CX, CY, RR + 10, a), i = pol(CX, CY, RR - 34, a), s = c ? [o, i] : [i, o];
+      g += `<g opacity=".7">${arrow(s[0][0], s[0][1], s[1][0], s[1][1], FL, 1.6, 5)}</g>`;
+    }
+    g += L(CX, CY - 196, CX, CY + 204, '#6b6b6b', 1.4, '6 5') + T(CX, CY + 223, 'neutral axis', {a: 'middle', c: 'var(--muted)', halo: 1});
+    return backs[S.field] = g;
+  }
+  let ph = 0;
   function drawMachine() {
-    const g = $('svgM'); g.innerHTML = '';
-    if (S.field === 'u') {
-      // flat magnet blocks and straight field lines (as in the slide figure)
-      el('rect', {x: 8, y: 52, width: 46, height: 252, rx: 4, fill: C.N, opacity: .85}, g);
-      el('rect', {x: 346, y: 52, width: 46, height: 252, rx: 4, fill: C.S, opacity: .85}, g);
-      txt(g, 31, 186, 'N', {'font-size': 22, fill: '#fff', 'text-anchor': 'middle', 'font-weight': 700});
-      txt(g, 369, 186, 'S', {'font-size': 22, fill: '#fff', 'text-anchor': 'middle', 'font-weight': 700});
-    } else {
-      el('circle', {cx: CX, cy: CY, r: 168, fill: 'none', stroke: C.iron2, 'stroke-width': 18}, g);
-      el('path', {d: sector(CX, CY, RR + 8, 160, 110 * D2R, 250 * D2R), fill: C.N, opacity: .85}, g);
-      el('path', {d: sector(CX, CY, RR + 8, 160, -70 * D2R, 70 * D2R), fill: C.S, opacity: .85}, g);
-      txt(g, CX - 140, CY + 7, 'N', {'font-size': 22, fill: '#fff', 'text-anchor': 'middle', 'font-weight': 700});
-      txt(g, CX + 140, CY + 7, 'S', {'font-size': 22, fill: '#fff', 'text-anchor': 'middle', 'font-weight': 700});
+    let g = back();
+    const ks = selected(S.th), many = S.n > 6, rc = RR - 16, cr = many ? 9 : 11.5, on = S.I > 0.02;
+    const side = [];                                  // all coil sides, the connected coil last
+    for (let k = 0; k < S.n; k++) if (k !== ks) for (const s of [0, 1]) side.push([k, alpha(S.th, k) + s * Math.PI, 0]);
+    for (const s of [0, 1]) side.push([ks, alpha(S.th, ks) + s * Math.PI, 1]);
+    // the back ends of the connected coil are joined behind the rotor
+    const as = alpha(S.th, ks), b1 = pol(CX, CY, rc, as), b2 = pol(CX, CY, rc, as + Math.PI);
+    g += L(b1[0] + 9, b1[1] - 7, b2[0] + 9, b2[1] - 7, '#e08a99', 2, '3 6');
+    for (const [k, a, act] of side) {
+      const fv = f(a), c = pol(CX, CY, rc, a), i = pol(CX, CY, 48, a), sg = Math.abs(fv) < 1e-6 ? 0 : Math.sign(Math.cos(a)), col = act ? CI : '#a9a9a9';
+      g += L(i[0], i[1], c[0], c[1], col, act ? 4 : 2);
+      if (act && on) g += dots(sg > 0 ? [c, i] : [i, c], ph, '#8d0620', 18, 3);
+      g += cond(c[0], c[1], cr, act ? sg : 0, col);
+      if (!many && Math.abs((((a - S.th) % TAU) + TAU) % TAU) < Math.PI - 1e-6) { const l = pol(CX, CY, rc - 26, a + .16); g += T(l[0], l[1] + 5, k + 1, {a: 'middle', w: 700, c: act ? CI : 'var(--muted)', halo: 1}); }
     }
-    // rotor
-    el('circle', {cx: CX, cy: CY, r: RR, fill: C.iron, stroke: C.iron2, 'stroke-width': 2}, g);
-    // field lines
-    if (S.field === 'u') {
-      for (let y = 66; y <= 290; y += 22)
-        el('line', {x1: 56, y1: y, x2: 344, y2: y, stroke: C.flux, 'stroke-width': 1.2, opacity: .7, 'marker-end': ''}, g);
-      for (let y = 66; y <= 290; y += 44) el('path', {d: `M${292},${y} l-8,-4 v8 z`, fill: C.flux}, g);
-    } else {
-      for (let d = -60; d <= 60; d += 15) for (const c of [0, 180]) {
-        const a = (c + d) * D2R, [x1, y1] = pol(CX, CY, RR + 8, a), [x2, y2] = pol(CX, CY, RR - 2, a);
-        el('line', {x1, y1, x2, y2, stroke: C.flux, 'stroke-width': 1.6}, g);
-      }
-    }
-    // neutral axis
-    el('line', {x1: CX, y1: CY - RR - 22, x2: CX, y2: CY + RR + 22, stroke: C.mut, 'stroke-dasharray': '4 4', 'stroke-width': 1}, g);
-    txt(g, CX + 4, CY + RR + 18, 'neutral axis', {'font-size': 10});
-
-    const ks = selected(S.th);
-    // active coil connection (end connection, behind commutator)
-    const as = alpha(S.th, ks);
-    const [ax, ay] = pol(CX, CY, RR - 14, as), [bx, by] = pol(CX, CY, RR - 14, as + Math.PI);
-    el('line', {x1: ax, y1: ay, x2: bx, y2: by, stroke: C.c1, 'stroke-width': 2, opacity: .45}, g);
-    // conductors
-    for (let k = 0; k < S.n; k++) for (const side of [0, 1]) {
-      const a = alpha(S.th, k) + side * Math.PI, [x, y] = pol(CX, CY, RR - 14, a);
-      const act = k === ks;
-      const fv = f(a);
-      el('circle', {cx: x, cy: y, r: S.n > 6 ? 6.5 : 8, fill: act ? '#fff' : '#eef0f3',
-        stroke: act ? C.c1 : '#9ca3af', 'stroke-width': act ? 2.2 : 1.2}, g);
-      if (act && Math.abs(fv) > 1e-6) {
-        const r = S.n > 6 ? 3.6 : 4.6;
-        if (fv > 0) el('circle', {cx: x, cy: y, r: 2.2, fill: C.c1}, g);       // ⊙ out of page
-        else { el('line', {x1: x - r, y1: y - r, x2: x + r, y2: y + r, stroke: C.c1, 'stroke-width': 1.8}, g);
-               el('line', {x1: x - r, y1: y + r, x2: x + r, y2: y - r, stroke: C.c1, 'stroke-width': 1.8}, g); }
-      }
-      if (side === 0 && S.n <= 6) {
-        const [lx, ly] = pol(CX, CY, RR - 32, a);
-        txt(g, lx, ly + 4, String(k + 1), {'text-anchor': 'middle', 'font-size': 10, fill: act ? C.c1 : C.mut, 'font-weight': act ? 700 : 400});
-      }
-    }
-    // commutator: 2n segments, rotating with the rotor; brushes fixed on the pole axis
+    // commutator: 2n segments turn with the rotor; brushes fixed on the pole axis
     const half = Math.PI / (2 * S.n), gap = Math.min(0.06, half * 0.25);
-    for (let k = 0; k < S.n; k++) for (const side of [0, 1]) {
-      const a = alpha(S.th, k) + side * Math.PI;
-      el('path', {d: sector(CX, CY, 22, 40, a - half + gap, a + half - gap), fill: k === ks ? C.cu : '#e8d3b4',
-        stroke: C.cu2, 'stroke-width': .8}, g);
+    for (let k = 0; k < S.n; k++) for (const s of [0, 1]) { const a = alpha(S.th, k) + s * Math.PI; g += `<path d="${sector(CX, CY, 24, 50, a - half + gap, a + half - gap)}" fill="${k === ks ? '#e09a3c' : '#f3dfc2'}" stroke="#7a4a00" stroke-width="1"/>`; }
+    g += O_(CX, CY, 13, '#8a94a3', '#222', 1.6);
+    for (const s of [-1, 1]) {
+      const lead = [[CX + s * 63, CY + 226], [CX + s * 63, CY + 8]];
+      g += PL_(lead, '#fff', 7) + PL_(lead, on ? CI : '#222', 3) + (on ? dots(s < 0 ? lead : lead.slice().reverse(), ph, '#8d0620', 18, 3) : '');
+      g += R_(CX + s * 63 - 12, CY - 11, 24, 22, '#222', 'rx="2"') + O_(lead[0][0], lead[0][1] + 5, 5, '#fff', '#222', 2) + T(lead[0][0] + s * 13, lead[0][1] + 12, s < 0 ? '+' : '−', {a: s < 0 ? 'end' : 'start', fs: 22, w: 700});
     }
-    el('circle', {cx: CX, cy: CY, r: 8, fill: '#6b7280'}, g);
-    el('rect', {x: CX + 40, y: CY - 7, width: 18, height: 14, fill: '#111827', rx: 2}, g);
-    el('rect', {x: CX - 58, y: CY - 7, width: 18, height: 14, fill: '#111827', rx: 2}, g);
-    txt(g, CX + 49, CY + 22, '+', {'text-anchor': 'middle', 'font-size': 14, fill: C.fg, 'font-weight': 700});
-    txt(g, CX - 49, CY + 22, '−', {'text-anchor': 'middle', 'font-size': 14, fill: C.fg, 'font-weight': 700});
-    // torque / rotation arrow
-    const a1 = 35 * D2R, a2 = 70 * D2R, r = RR + 12;
-    const [p1x, p1y] = pol(CX, CY, r, a1), [p2x, p2y] = pol(CX, CY, r, a2);
-    el('path', {d: `M${p1x},${p1y} A${r},${r} 0 0 0 ${p2x},${p2y}`, fill: 'none', stroke: C.fg, 'stroke-width': 1.6}, g);
-    el('path', {d: `M${p2x},${p2y} l2,9 l7,-7 z`, fill: C.fg}, g);
-    txt(g, p2x + 6, p2y - 4, 'ω', {'font-size': 13, fill: C.fg});
-    txt(g, 200, 366, `θ = ${Math.round(((S.th / D2R) % 360 + 360) % 360)}°  ·  coil ${ks + 1} connected`, {'text-anchor': 'middle', 'font-size': 12, fill: C.fg});
+    g += T(CX + 96, CY + 238, `v = ${fmt(Epk() * brush(S.th), 3)} V`, {fs: 18, w: 700, c: CV, halo: 1});
+    // force on the two conductors
+    if (on) for (const s of [0, 1]) {
+      const a = as + s * Math.PI, fv = f(a), c = pol(CX, CY, rc, a), k = 13 + 11 * S.I;
+      if (Math.abs(fv) < 0.03) continue;
+      const d = S.field === 'u' ? [0, -Math.sign(fv)] : [-Math.sin(a) * Math.abs(fv), -Math.cos(a) * Math.abs(fv)], m = Math.hypot(...d), q0 = cr + 2;
+      const e = [c[0] + d[0] * (q0 + k), c[1] + d[1] * (q0 + k)];
+      g += arrow(c[0] + d[0] / m * q0, c[1] + d[1] / m * q0, e[0], e[1], '#222', 4, 9) + T(e[0] + (Math.cos(a) > 0 ? 9 : -9), e[1] + 6, 'F', {a: Math.cos(a) > 0 ? 'start' : 'end', fs: 18, w: 700, halo: 1});
+    }
+    g += arc(CX, CY, RR + 28, 76, 106, '#222', 3, 9) + T(CX + 15, CY - RR - 11, 'ω', {a: 'middle', fs: 19, w: 700, halo: 1});
+    $('svgM').innerHTML = g;
   }
 
   // ---------- waveform plot ----------
+  let plot = null;
   function drawPlot(st) {
-    const g = $('svgT'); g.innerHTML = '';
-    const X0 = 40, X1 = 390, Y0 = 14, Y1 = 206;
-    const pk = peak(), ymax = pk > 0 ? pk * 1.12 : 1, ymin = -ymax;
-    const X = d => X0 + (X1 - X0) * d / 360, Y = v => Y1 - (Y1 - Y0) * (v - ymin) / (ymax - ymin);
-    for (let d = 0; d <= 360; d += 90) {
-      el('line', {x1: X(d), y1: Y0, x2: X(d), y2: Y1, stroke: C.grid}, g);
-      txt(g, X(d), Y1 + 13, d + '°', {'text-anchor': 'middle'});
-    }
-    el('line', {x1: X0, y1: Y(0), x2: X1, y2: Y(0), stroke: '#9ca3af'}, g);
-    const unit = S.tab === 'E' ? 'V' : 'N·m';
-    for (const v of [pk, -pk]) if (pk > 0) {
-      el('line', {x1: X0, y1: Y(v), x2: X1, y2: Y(v), stroke: C.grid, 'stroke-dasharray': '2 3'}, g);
-      txt(g, X0 - 4, Y(v) + 4, fmt(v, 3), {'text-anchor': 'end'});
-    }
-    txt(g, X0 - 4, Y(0) + 4, '0', {'text-anchor': 'end'});
-    txt(g, X1, Y1 + 26, 'θ', {'text-anchor': 'end', 'font-size': 12});
-    txt(g, 4, 10, S.tab === 'E' ? 'e (V)' : 'T (N·m)', {'font-size': 11});
-    if (pk <= 0) { txt(g, 215, 110, S.tab === 'E' ? 'Speed is zero: no EMF' : 'Current is zero: no torque', {'text-anchor': 'middle', 'font-size': 13, fill: C.fg}); return; }
-    // individual coils
-    const many = S.n > 4;
-    for (let k = 0; k < S.n; k++) {
-      let d = '';
-      for (let i = 0; i <= 360; i += 2) d += (i ? 'L' : 'M') + X(i) + ',' + Y(pk * f(i * D2R + k * Math.PI / S.n));
-      el('path', {d, fill: 'none', stroke: many ? '#cbd5e1' : `hsl(${210 + k * 40},55%,65%)`, 'stroke-width': 1.1}, g);
-    }
-    // brush output
-    let d = '';
-    for (let i = 0; i <= 720; i++) { const th = i * TAU / 720; d += (i ? 'L' : 'M') + X(i / 2) + ',' + Y(pk * brush(th)); }
-    el('path', {d, fill: 'none', stroke: S.tab === 'E' ? C.c1 : C.c2, 'stroke-width': 2.6}, g);
-    // average
-    el('line', {x1: X0, y1: Y(pk * st.avg), x2: X1, y2: Y(pk * st.avg), stroke: C.ok, 'stroke-width': 1.5, 'stroke-dasharray': '6 4'}, g);
-    txt(g, X1 - 2, Y(pk * st.avg) + 13, 'average ' + fmt(pk * st.avg, 3) + ' ' + unit, {'text-anchor': 'end', fill: C.ok, 'font-weight': 600});
-    // cursor
-    const deg = ((S.th / D2R) % 360 + 360) % 360;
-    el('line', {x1: X(deg), y1: Y0, x2: X(deg), y2: Y1, stroke: C.fg, 'stroke-width': 1}, g);
-    el('circle', {cx: X(deg), cy: Y(pk * brush(S.th)), r: 4.5, fill: S.tab === 'E' ? C.c1 : C.c2}, g);
-    txt(g, X0 + 4, Y0 + 10, 'thin: each coil · thick: at the brushes', {'font-size': 10});
+    const [W, H] = size($('svgT')), X0 = 50, X1 = W - 12, Y0 = 26, Y1 = H - 26, pk = peak(), ymax = pk > 0 ? pk * 1.1 : 1, E = S.tab === 'E', unit = E ? 'V' : 'N·m', c = E ? CV : CI;
+    const X = d => X0 + (X1 - X0) * d / 360, Y = v => Y1 - (Y1 - Y0) * (v + ymax) / (2 * ymax);
+    let g = '';
+    for (let d = 0; d <= 360; d += 90) g += L(X(d), Y0, X(d), Y1, 'var(--grid)') + T(X(d), Y1 + 19, d + '°', {a: d === 360 ? 'end' : 'middle', fs: 15, c: 'var(--muted)'});
+    g += T(X(315), Y1 + 19, 'θ', {a: 'middle', c: 'var(--muted)'}) + T(4, 14, E ? 'v (V)' : 'T (N·m)', {w: 700, c}) + T(X1, 14, 'thin: each coil, thick: at the brushes', {a: 'end', fs: 15, c: 'var(--muted)'});
+    if (pk <= 0) { $('svgT').innerHTML = g + L(X0, Y(0), X1, Y(0), '#8a8a8a') + T((X0 + X1) / 2, Y(0) - 14, E ? 'Speed is zero: no voltage' : 'Current is zero: no torque', {a: 'middle', fs: 18}); plot = null; return; }
+    if (st.max - st.min > 0.004) g += R_(X0, Y(pk * st.max), X1 - X0, Y(pk * st.min) - Y(pk * st.max), E ? '#eef2f9' : '#fdf1f2');
+    for (const v of [pk, 0, -pk]) g += L(X0, Y(v), X1, Y(v), v ? 'var(--grid)' : '#8a8a8a') + T(X0 - 6, Y(v) + 5, fmt(v, 3), {a: 'end', fs: 15, c: 'var(--muted)'});
+    for (let k = 0; k < S.n; k++) { const p = []; for (let i = 0; i <= 360; i += 2) p.push([X(i), Y(pk * f(i * D2R + k * Math.PI / S.n))]); g += PL_(p, S.n > 4 ? '#cfcfcf' : '#9a9a9a', 1.4); }
+    const p = []; for (let i = 0; i <= 720; i++) p.push([X(i / 2), Y(pk * brush(i * TAU / 720))]); g += PL_(p, c, 3.4);
+    g += L(X0, Y(pk * st.avg), X1, Y(pk * st.avg), '#222', 1.8, '8 5') + T(X(180), Y(pk * (st.min > .5 ? st.min : st.avg)) + 21, `average ${fmt(pk * st.avg, 3)} ${unit}`, {a: 'middle', w: 700});
+    plot = {X, Y, pk, c, Y0, Y1};
+    $('svgT').innerHTML = g + '<g id="cur"></g>'; cursor();
+  }
+  function cursor() {
+    if (!plot || !$('cur')) return;
+    const d = ((S.th / D2R) % 360 + 360) % 360, x = plot.X(d), ks = selected(S.th);
+    $('cur').innerHTML = L(x, plot.Y0, x, plot.Y1, '#222', 1.4) + O_(x, plot.Y(plot.pk * f(alpha(S.th, ks))), 4.5, '#fff', '#6b6b6b', 2) + O_(x, plot.Y(plot.pk * brush(S.th)), 6.5, plot.c, '#fff', 2);
   }
 
+  // ---------- numbers and one sentence ----------
+  let st = null, lastWords = '';
+  function words() {
+    let near = 9; for (let k = 0; k < S.n; k++) { let a = alpha(S.th, k) % Math.PI; if (a < 0) a += Math.PI; near = Math.min(near, a, Math.PI - a); }
+    const ks = selected(S.th), sw = Math.PI / (2 * S.n) - near < 5 * D2R;            // close to the moment of switching
+    if (S.n === 1 && !sw && brush(S.th) < .05) return `<b>Between the poles.</b> There is no field at the coil sides, so the voltage is zero and the commutator can swap the coil ends.`;
+    if (S.n === 1 && sw) return `<b>On the neutral axis.</b> The coil voltage is zero. Here the commutator swaps the two ends of the coil.`;
+    if (S.n < 6 && sw) return `<b>Switching.</b> The brushes pass from one coil to the next, before the voltage of the old one falls to zero.`;
+    if (S.n >= 6) return `<b>${2 * S.n} segments.</b> The brushes always touch a coil close to the pole axis, so the output hardly changes.`;
+    return `<b>Coil ${ks + 1} is connected.</b> On the N side the current always goes in (⊗), on the S side it comes out (⊙): F turns the rotor the same way.`;
+  }
+  function live() {                                     // what changes while the rotor turns
+    drawMachine(); cursor();
+    const n = $('now'); if (n) n.textContent = fmt(peak() * brush(S.th), 3) + (S.tab === 'E' ? ' V' : ' N·m');
+    const t = words(); if (t !== lastWords) $('explain').innerHTML = lastWords = t;
+    const d = Math.round(((S.th / D2R) % 360 + 360) % 360) % 360; $('vTh').textContent = d + '°'; $('iTh').value = d;
+  }
   function update() {
-    const st = stats(), pk = peak(), unit = S.tab === 'E' ? 'V' : 'N·m';
-    drawMachine(); drawPlot(st);
-    const rip = st.max > 0 ? (st.max - st.min) / st.max * 100 : 0;
+    st = stats(); const pk = peak(), unit = S.tab === 'E' ? 'V' : 'N·m';
+    document.body.classList.toggle('tabT', S.tab === 'T');
+    drawPlot(st);
+    const rip = st.max > 0 ? (st.max - st.min) / st.max * 100 : 0, c = S.tab === 'E' ? CV : CI;
+    $('key').innerHTML = `<div><small>Average</small><b style="color:${c}">${fmt(pk * st.avg, 3)} ${unit}</b><small>${fmt(st.avg, 3)} × peak</small></div>
+      <div><small>Ripple</small><b>${rip < 0.05 ? '0' : fmt(rip, 3)} %</b><small>(max − min)/max</small></div>
+      <div style="min-width:120px"><small>At this moment</small><b id="now" style="color:${c}"></b><small>peak ${fmt(pk, 3)} ${unit}</small></div>`;
     $('out').innerHTML =
       `<div><span class="k">Single-coil peak:</span> ${fmt(pk, 3)} ${unit}</div>` +
       `<div><span class="k">Now:</span> ${fmt(pk * brush(S.th), 3)} ${unit}</div>` +
@@ -326,14 +292,12 @@
       `<div class="full hide-embed"><span class="k">${S.tab === 'E'
         ? `e = N ω Φ<sub>max</sub> f(θ), N = ${P.N}, Φ<sub>max</sub> = 2B<sub>0</sub>RL = ${fmt(PHI * 1e3, 3)} mWb, ω = ${fmt(w(), 3)} rad/s`
         : `T = N Φ<sub>max</sub> I f(θ), I = ${fmt(S.I, 2)} A. Torque does not depend on speed.`}</span></div>`;
-    syncLabels();
+    syncLabels(); live();
   }
 
   // ---------- inputs ----------
   function syncLabels() {
     $('vN').textContent = S.rpm + ' rpm'; $('vI').textContent = fmt(S.I, 2) + ' A';
-    $('vTh').textContent = Math.round(((S.th / D2R) % 360 + 360) % 360) + '°';
-    $('iTh').value = Math.round(((S.th / D2R) % 360 + 360) % 360);
     document.querySelectorAll('#nBtns button').forEach(b => b.classList.toggle('on', +b.dataset.n === S.n));
     document.querySelectorAll('#fieldBtns button').forEach(b => b.classList.toggle('on', b.dataset.f === S.field));
     $('tabE').classList.toggle('on', S.tab === 'E'); $('tabT').classList.toggle('on', S.tab === 'T');
@@ -342,7 +306,7 @@
   function syncInputs() { $('iN').value = S.rpm; $('iI').value = S.I; syncLabels(); }
   $('iN').addEventListener('input', e => { S.rpm = +e.target.value; update(); });
   $('iI').addEventListener('input', e => { S.I = +e.target.value; update(); });
-  $('iTh').addEventListener('input', e => { S.th = +e.target.value * D2R; update(); });
+  $('iTh').addEventListener('input', e => { hold(); S.th = +e.target.value * D2R; live(); });
   document.querySelectorAll('#nBtns button').forEach(b => b.addEventListener('click', () => { S.n = +b.dataset.n; update(); }));
   document.querySelectorAll('#fieldBtns button').forEach(b => b.addEventListener('click', () => { S.field = b.dataset.f; update(); }));
   $('tabE').addEventListener('click', () => { S.tab = 'E'; update(); });
@@ -352,8 +316,8 @@
   let last = 0;
   function tick(t) {
     if (!S.run) return;
-    if (last) S.th = (S.th + (t - last) / 1000 * 60 * D2R) % TAU;
-    last = t; update(); requestAnimationFrame(tick);
+    const dt = last ? Math.min(.1, (t - last) / 1000) : 0; S.th = (S.th + dt * 40 * D2R) % TAU; ph += Math.min(120, 26 * S.I) * dt;
+    last = t; live(); requestAnimationFrame(tick);
   }
   function go() { if (S.run) return; S.run = true; last = 0; syncLabels(); requestAnimationFrame(tick); }
   function hold() { S.run = false; syncLabels(); }
@@ -361,10 +325,7 @@
 
   // drag the rotor
   const svgM = $('svgM'); let drag = null;
-  function ang(ev) {
-    const r = svgM.getBoundingClientRect(), sx = 400 / r.width, sy = 370 / r.height;
-    return Math.atan2(-((ev.clientY - r.top) * sy - CY), (ev.clientX - r.left) * sx - CX);
-  }
+  function ang(ev) { const m = svgM.getScreenCTM().inverse(), x = ev.clientX * m.a + m.e, y = ev.clientY * m.d + m.f; return Math.atan2(-(y - CY), x - CX); }
   svgM.addEventListener('pointerdown', ev => { hold(); drag = {a: ang(ev), th: S.th}; svgM.setPointerCapture(ev.pointerId); });
   svgM.addEventListener('pointermove', ev => {
     if (!drag) return; const a = ang(ev);
@@ -415,7 +376,8 @@
   if (q.has('th')) S.th = +q.get('th') * D2R;
   if (q.get('tab') === 'T') S.tab = 'T';
   syncInputs(); showQ(); update();
-  if (q.has('go')) go();
+  if (q.has('go') || (EMB && !q.has('th'))) go();
+  new ResizeObserver(() => update()).observe($('svgT').parentNode);
 })();
 </script>
 </body>

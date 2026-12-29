@@ -19,12 +19,16 @@ $V = e$ holds because the ideal winding has no resistance. Note what is not in t
 
 Example: 230 V on 460 turns is 0.5 V per turn. For 12 V you need 24 turns. The same transformer turned around, with 12 V on the 24 turns, gives 230 V on the other side.
 
+**The figure** is this example. All turns lie on one line through the origin, whichever winding they belong to. The slope is $d\Phi/dt$, here as an rms value of 0.5 V per turn. To get another voltage you only choose another number of turns.
+
 ## 5. What about current?
 **Click 1.** An ideal transformer has no loss, and it stores no energy, because its core needs no MMF. At every moment the power that goes in comes out.
 
 **Clicks 2 and 3.** From $V_1I_1 = V_2I_2$ the current ratio is the inverse of the voltage ratio. The high-voltage side carries the small current.
 
 Example: 230 V to 23 V with a load of 10 A. The primary takes 1 A, and both sides have 230 VA. This is why power is transmitted at high voltage: the same power needs less current, and the line loss falls with the square of the current.
+
+**The figure** draws the example to scale: voltage up, current to the right. The area is the apparent power, and it is the same on both sides. The transformer changes the shape of the rectangle, never its area.
 
 ## 6. Current is Inversely Proportional to Turns Ratio
 **Click 1.** $N_1/N_2 = I_2/I_1$, or simpler to remember: $N_1I_1 = N_2I_2$.
@@ -34,6 +38,8 @@ Example: 230 V to 23 V with a load of 10 A. The primary takes 1 A, and both side
 $$N_1i_1 - N_2i_2 = \Phi\mathcal{R}$$
 
 In the ideal core $\mu$ is infinite, so $\mathcal{R} = 0$ and the two MMFs must balance. When the load takes more current, its MMF tries to reduce the flux. The source voltage requires the same flux, so exactly as much additional primary current flows. In a real transformer a small difference remains, the magnetizing current.
+
+**The figure** is the magnetic circuit of the core: two MMF sources that push against each other, and the reluctance between them. If $\mathcal{R}$ goes to zero, the flux stays finite only if the two sources are equal. This is the same argument as for two equal voltage sources connected by a wire.
 
 ## 7. Ideal transformer, live
 A 230 V, 50 Hz source feeds $N_1 = 200$ turns. With $N_2 = 100$ and 10 Ω the secondary has 115 V and 11.5 A, and the primary 5.75 A.
@@ -73,6 +79,8 @@ We want to calculate without the transformer in the middle. So we ask: what does
 
 Example: $a = 10$ and a load of 2 Ω. The source sees $100\cdot2 = 200$ Ω. The square is the part that is most often forgotten.
 
+**The figure** shows the two circuits. From the primary terminals no measurement can tell them apart. This is what "referred to the primary" means.
+
 ## 12. Transformations between primary and secondary
 In the other direction, from primary to secondary, all rules are inverted: divide the voltage by $a$, multiply the current by $a$, divide the impedance by $a^2$.
 
@@ -80,7 +88,24 @@ A quick check avoids mistakes: on the side with the higher voltage every impedan
 
 You may choose either side for a calculation. Choose one, move everything there, and only then add impedances. Never add a primary and a secondary impedance without moving one of them.
 
-## 13. Properties of an Ideal Transformer
+**The figure** is a source with a series impedance on the primary. From the secondary terminals it looks like a source $V_1/a$ with the series impedance $Z_1/a^2$: the Thevenin equivalent of source, impedance and transformer.
+
+## 13. Transformations: Why the Square, and an Example
+**Click 1.** Referring multiplies the voltage by $a$ and divides the current by $a$. The impedance is their ratio, so $a$ appears twice.
+
+**The example.** A 230 V source feeds a 2 Ω heater over a line of 4 Ω and a 10:1 transformer. In the upper circuit two loops are coupled. In the lower one there is only one loop.
+
+**Click 2.** The heater seen from the primary is $10^2\cdot2 = 200$ Ω.
+
+**Click 3.** One division gives the primary current, $230/204 = 1.127$ A.
+
+**Click 4.** Return to the real values: $I_2 = aI_1 = 11.27$ A and $V_2 = 22.5$ V, not the 23 V of the ideal ratio, because the line takes 4.5 V.
+
+**Click 5.** The power in the referred resistor equals the real one. This must always be so, since the ideal transformer has no loss. It is the best check of a referred circuit.
+
+Forget the square, and the heater would look like 20 Ω, and the current would be 9.6 A instead of 1.13 A.
+
+## 14. Properties of an Ideal Transformer
 Each assumption removes one element of the real circuit that follows in the next lecture:
 
 - No winding resistance: no copper loss, no $R_1$ and $R_2$.
@@ -91,43 +116,60 @@ Each assumption removes one element of the real circuit that follows in the next
 
 The first four are good approximations for large transformers.
 
-## 14. Unfortunately ideal transformers do not exist
+**The figure.** The black part is the ideal transformer. Each purple element belongs to one line of the list. The next lecture puts them back one by one. The capacitance is drawn between the windings; there is also some within each winding and to ground.
+
+## 15. Unfortunately ideal transformers do not exist
 The rainbow cat is the ideal transformer: nice to look at, and nobody has met one. Still, the model is good. Large power transformers have efficiencies above 99 %, and the ideal equations predict their voltages and currents at full load within a few percent. We will keep the ideal transformer and add its imperfections around it.
 
-## 15. Real Transformers
+## 16. Real Transformers
 **Click 1.** Small transformers for mains frequency. You can recognize the parts: a stack of laminated iron, copper windings under insulating tape, and flexible leads for the taps. The largest one here handles perhaps some tens of watts.
 
 At 50 Hz even low power needs a lot of iron. From $V = 4.44fN\Phi_{max}$, a higher frequency needs less flux and a smaller core. This is why modern chargers first make a high frequency and then use a tiny transformer.
 
-## 16. Real Transformers
+## 17. Real Transformers
 The transformer in a phone charger weighs a few grams and handles some watts. The units in the grid are millions of times larger, but the equations are the same. What changes with size is the engineering around them: insulation for hundreds of kilovolts, cooling with oil, and the forces between the windings during a short circuit.
 
-## 17. Real Transformers
+## 18. Real Transformers
 A large power transformer in a factory hall. The person in front shows the size. On top are the bushings, the long insulators that lead the high-voltage conductors out of the grounded tank. The cylinder above the tank is the oil conservator, which gives the oil room to expand when it warms up. At the sides are the radiators for cooling.
 
 What does 320 MVA mean? At 400 kV it is a line current of $320\cdot10^6/(\sqrt3\cdot400\cdot10^3) = 462$ A. With 0.5 % losses at full load, 1.6 MW of heat must still be removed.
 
-## 18. Different Applications
+## 19. Real Transformers: What Sets the Size?
+Two areas set the size of a transformer: iron for the flux and a window for the copper.
+
+The first line is the formula of the lecture on AC excitation, with $\Phi_{max} = B A_c$.
+
+**Click 1.** Both windings have the same ampere-turns, $N_1I_1 = N_2I_2$, so together they need $2N_1I_1$. $J$ is the current density in the copper. $k_w$ is the part of the window that is really copper; insulation and gaps between round wires take the rest.
+
+**Click 2.** Multiply $V_1$ and $I_1$. The turns cancel. The product of the two areas follows from the power, the frequency and the material limits $B$ and $J$.
+
+**Click 3.** For 1 kVA with $J = 3$ A/mm² and $k_w = 0.3$. The two drawings have the same scale and the usual proportions of E-I cores, with a square centre leg: 17 cm and 5 cm wide. The volume of the core is about 40 times smaller.
+
+The frequency is 2000 times higher, but the size shrinks much less. At 100 kHz the core loss allows only about 0.1 T, and all lengths grow only with the fourth root of $A_cA_w$. The small transformer also has less surface to give off its heat.
+
+A phone charger rectifies the mains first and then makes 100 kHz for this reason.
+
+## 20. Different Applications
 Wireless charging of a car is a transformer whose primary lies on the ground (ground assembly) and whose secondary is under the car (vehicle assembly). Between them there is only air, usually 10 to 25 cm.
 
 Without a common iron core the coupling is weak, with $k$ far below 1, and the magnetizing current is large. Two measures help: a high frequency, 85 kHz in the SAE J2954 standard, because the induced voltage grows with $\omega$; and capacitors in resonance with the leakage inductance, which cancel its reactance.
 
-## 19. Different Applications
-The picture that belongs here showed a car in front of its charging pad. The driver parks over the pad, and charging starts without a plug.
+## 21. Different Applications
+The photo shows a charging pad on the ground under an electric car. The driver parks over the pad, and charging starts without a plug.
 
 Position matters. If the coils are not aligned, less flux of the ground coil passes through the car coil, $M$ falls, and with it the power that can be transferred at good efficiency. The car therefore guides the driver to the right position, or the system must be designed with a tolerance of some centimetres.
 
-## 20. Different Applications
+## 22. Different Applications
 The next step is charging while driving. Coils under the road are switched on one after the other when a car passes over them. The car then needs a smaller battery.
 
 The physics is the same as in the parking space. The difficulties are practical: many coils and converters per kilometre, short contact time, changing alignment, and the cost of the road.
 
-## 21. Wireless Phone Chargers
+## 23. Wireless Phone Chargers
 In the opened phone you see the flat receiving coil on the back. The charger has a similar coil. When the phone lies on the pad, the two are a few millimetres apart and form a transformer with moderate coupling.
 
 A thin ferrite sheet behind each coil guides the flux and keeps it out of the battery and the metal parts, where it would only cause eddy currents. The systems work at 100 kHz and above, and the power is some watts to some tens of watts.
 
-## 22. Transformers, same logic behind
+## 24. Transformers, same logic behind
 **Click 1.** This is the picture from the lecture on mutual inductance. The transformer adds nothing new to it. It is a pair of coils with $k$ as close to 1 as possible.
 
 From the coupled-coil equations with $k = 1$ and no resistance,
@@ -136,15 +178,17 @@ $$\frac{V_2}{V_1} = \frac{M}{L_1} = \frac{N_1N_2/\mathcal{R}}{N_1^2/\mathcal{R}}
 
 and the turns ratio comes out by itself.
 
-## 23. Coupled coils, live
+## 25. Coupled coils, live
 Now the coupling is 0.98, close to that of a transformer. Nearly all flux lines run through both coils. Lower $k$ and watch the leakage lines around each coil grow.
 
-With separate coils the page shows the flux linkage of each coil and the energy. Reverse one of the currents: the fluxes nearly cancel, and the energy falls to almost zero. This is the state of a loaded transformer, where the two MMFs balance and only a small magnetizing flux remains.
+With separate coils the page shows the energy of each part. Reverse one of the currents: the fluxes nearly cancel, and the energy falls to almost zero. This is the state of a loaded transformer, where the two MMFs balance and only a small magnetizing flux remains.
 
-## 24. Transformers
+## 26. Transformers
 Why the highly permeable core? For three reasons. It guides the flux through both coils, so that $k$ is close to 1. It lowers the reluctance, so that a small magnetizing current is enough to make the flux. And it lets you use a flux density of 1.5 T and more with few ampere-turns, which keeps the machine small.
 
 The price are the core losses and saturation. At very high frequencies, where the losses in iron and even in ferrite become too large, transformers without a core are used.
 
-## 25. keysan.me/ee361
+**Click 1** answers the question with numbers. A coil of 300 turns at 230 V and 50 Hz needs a peak flux of 3.45 mWb, whatever is inside. On the core of our lectures ($l = 0.5$ m, 25 cm², $\mu_r = 4000$) the magnetizing current is 0.32 A. With air in the same path it would be 4000 times larger, about 1300 A. The iron saves this current. (The calculation assumes the same path for the flux in air. In reality the flux would spread out, and the current would be somewhat smaller, but still far too large.)
+
+## 27. keysan.me/ee361
 The page of the course, with the lecture notes, exercises and old exams. The next lecture leaves the ideal transformer and adds losses, leakage and the magnetizing current.

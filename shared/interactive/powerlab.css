@@ -1,0 +1,41 @@
+/* PowerLab look for Ozan Keysan's interactive pages. Linked after the style of the page, so it only overrides.
+   Colours as in the slides: voltage blue, current and "on" red, diode / "off" green, power and windings orange, parasitics and capacitor purple.
+   In a slide (body.embed) a page has about 1131 × 550 px and must fit without scrolling; text is 15 px or larger. */
+:root {
+  --bg: #fff; --fg: #222; --muted: #6b6b6b; --grid: #e2e2e2; --panel: #f6f6f6; --idle: #c4c4c4; --load: #333;
+  --on: #cf0a2c; --off: #2e7d32; --vx: #1f4e9c; --vl: #0b7285; --cap: #7b3fa0; --vo: #1f4e9c; --ok: #2e7d32; --sat: #cf0a2c; --neg: #cf0a2c;
+  --flux: #1f4e9c; --phi: #1f4e9c; --en: #d97706; --cu: #d97706; --gap: #d97706; --core: #8a94a3; --ind: #7b3fa0; --op: #cf0a2c; --air: #0b7285; --v: #1f4e9c;
+  --pl-font: Calibri, Carlito, "Segoe UI", system-ui, sans-serif;
+}
+html, body { font: 17px/1.35 var(--pl-font); color: var(--fg); background: #fff; }
+svg text { font-family: var(--pl-font) !important; }
+header h1 { font: 400 30px/1.15 "Calibri Light", Calibri, Carlito, "Segoe UI", sans-serif; }
+button { font: 400 16px/1.2 var(--pl-font); padding: 5px 13px; border: 1px solid #c9c9c9; border-radius: 4px; background: #fff; color: var(--fg); }
+button:hover { background: #fff; border-color: #222; } button.on { background: #222; border-color: #222; color: #fff; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+button.main { background: var(--on); border-color: var(--on); color: #fff; }
+.slider label { font-weight: 400; font-size: 17px; font-variant-numeric: tabular-nums; } .slider label span { font-weight: 700; } .slider input, input[type=range] { accent-color: var(--on); }
+.buttons .lbl, .legend, .panel-t { font-size: 15px; } .panel-t, .quiz h3, .readout .hd { text-transform: none; letter-spacing: 0; font-size: 16px; }
+.explain, .readout, .quiz { border-radius: 4px; }
+.explain { background: #f6f6f6; border: 0; border-left: 4px solid var(--on); font-size: 17px; }
+.readout { background: none; border: 0; padding-left: 0; padding-right: 0; font-size: 17px; }
+
+/* ---------- in a slide ---------- */
+body.embed { overflow: hidden; } body.embed .wrap { max-width: none; padding: 8px 12px 6px; }
+body.embed button { font-size: 16px; padding: 4px 12px; } body.embed .slider label { font-size: 17px; } body.embed .slider input { height: 24px; }
+body.embed .explain { font-size: 17px; padding: 6px 12px; margin: 0; } body.embed .readout { font-size: 17px; margin: 0; padding: 0; } body.embed .legend { font-size: 15px; }
+/* the standard arrangement: picture and numbers left, curves right, controls along the bottom */
+body.embed .wrap.pl { display: grid; height: 100vh; gap: 6px 22px; grid-template: "vis wf" auto "info wf" minmax(0, 1fr) "ctl ctl" auto / minmax(0, 45fr) minmax(0, 55fr); }
+body.embed .pl > .vis { grid-area: vis; } body.embed .pl > .info { grid-area: info; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+body.embed .pl > .curves { grid-area: wf; min-height: 0; min-width: 0; } body.embed .pl > .curves svg { height: 100%; }
+body.embed .pl > .controls { grid-area: ctl; margin: 0; padding-top: 6px; border-top: 1px solid var(--grid); flex-wrap: nowrap; gap: 6px 22px; }
+body.embed .pl .slider { flex: 1 1 0; } body.embed .pl .slider label { min-width: 0; }
+/* three key numbers */
+.key { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2px 18px; } .key div { white-space: nowrap; }
+.key b { display: block; font-size: 25px; line-height: 1.15; } .key small { font-size: 15px; color: var(--muted); }
+/* settings that are needed less often: a panel opened by "More" */
+.more { display: contents; } body.embed .more { display: none; } body.embed .more.open { display: grid; gap: 8px; position: fixed; right: 12px; bottom: 50px; width: 430px; background: #fff; border: 1px solid #222; border-radius: 6px; padding: 14px 16px; box-shadow: 0 6px 30px rgba(0, 0, 0, .2); z-index: 5; }
+body.embed .more .slider label { min-width: 120px; } #more { display: none; } body.embed #more { display: inline-block; }
+@media (max-width: 640px) { .wrap .slider label { font-size: 17px; } }
+/* a white edge keeps labels readable where a curve passes behind them */
+.curves svg text, svg text.halo { paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }

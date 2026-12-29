@@ -89,12 +89,16 @@ The laminations are thin and insulated from each other to reduce eddy currents i
 
 At 50 Hz: 2 poles 3000 rpm, 4 poles 1500 rpm, 6 poles 1000 rpm, 8 poles 750 rpm. A mistake to avoid: here $p$ is the number of poles and not of pole pairs.
 
+**The figure** compares two windings on the same supply. The field moves by one pole pair per period. With two poles this is a full turn, with four poles only half a turn. In both cases a point on the rotor sees one north and one south pole per period, if the rotor stands still.
+
 ## 17. Slip
 Slip is the speed difference between the field and the rotor, divided by the speed of the field. Use mechanical speeds for both or electrical speeds for both. The ratio is the same.
 
 Example: a four-pole motor at 50 Hz turns at 1455 rpm. $s = (1500 - 1455)/1500 = 0.03$, or 3 %.
 
 The reference is always the synchronous speed and not the rotor speed.
+
+**The figure** shows this example after one second. The field has made 25 turns and the rotor 24.25. The rotor is 0.75 turns behind, which is 3 % of 25. After four seconds the field has overtaken the rotor three times.
 
 ## 18. Slip
 Two limits to remember:
@@ -104,10 +108,14 @@ Two limits to remember:
 
 The normal motor range is between 0 and 1, and at rated load the slip is a few percent. Two other ranges exist. A negative slip means that the rotor is driven faster than the field and the machine is a generator. A slip above 1 means that the rotor turns against the field, which is braking.
 
+**The figure** puts slip and speed on one axis for a four-pole machine. The scales run in opposite directions: more speed means less slip. The rated point lies very close to synchronous speed.
+
 ## 19. omega_r = (1-s) omega_s
 This is the definition of slip, solved for the rotor speed. From $s = (n_s - n_r)/n_s$ follows $n_r = n_s - sn_s = (1-s)n_s$.
 
 Think of $n_s$ as divided into two parts: the rotor turns with $(1-s)n_s$, and the field passes the rotor bars with the remaining $sn_s$. The first part belongs to the mechanical power, the second to the induced voltage and the rotor losses. You will meet the factors $s$ and $1-s$ again in the power flow.
+
+**The figure** shows these two parts for 1500 rpm and 3 % slip.
 
 ## 20. Frequency of the induced rotor currents: f_r
 The rotor sees the field only through relative motion. The frequency in the rotor is the number of pole pairs that pass a bar per second.
@@ -126,7 +134,20 @@ At 50 Hz and 3 % slip the rotor currents have only 1.5 Hz. That is why the core 
 
 The rotor currents also create a field. It turns with $sn_s$ relative to the rotor. The rotor itself turns with $(1-s)n_s$, so together the rotor field turns with $n_s$. Both fields move together, and the torque is steady at any speed.
 
-## 22. Slip and Rotor Currents, live
+**The figure** shows the induced voltage in one rotor phase at $s = 1$, $0.3$ and $0.1$. The frequency and the amplitude fall together, because both are proportional to the speed with which the field passes the bars. At rated slip the voltage would be too small to see in this scale.
+
+## 22. How Fast Does the Rotor Field Turn?
+Two fields can only produce a steady torque if the angle between them is constant. In a synchronous machine the rotor field is fixed to the rotor, so the rotor has to turn with $n_s$. In an induction machine the rotor field moves over the rotor and closes the gap by itself.
+
+**Click 1:** the currents in the bars are a polyphase system with the frequency $f_r = sf_s$. They create a rotating field with the speed $120f_r/p$ relative to the rotor.
+
+**Clicks 2 and 3:** add the speed of the rotor. The slip cancels.
+
+**Numbers** for four poles and 50 Hz: at $s = 0.03$ the rotor turns with 1455 rpm, and its field moves over it with 45 rpm. At standstill the rotor field does all the work: 1500 rpm on a rotor that does not turn.
+
+This explains why the induction motor starts by itself, and the synchronous motor on a fixed frequency does not.
+
+## 23. Slip and Rotor Currents, live
 The green arrow is the rotating flux, the black mark shows the rotor turning. A dot is a current out of the page, a cross into it, and the size shows the strength.
 
 - Watch the field overtake the rotor. The current pattern turns with the field and not with the rotor.
@@ -135,14 +156,27 @@ The green arrow is the rotating flux, the black mark shows the rotor turning. A 
 - Set $s = 0$: all currents vanish. With negative slip they reverse.
 - Choose **the rotor** as viewpoint: the field now turns slowly with the slip speed.
 
-## 23. Induction motors can't run at synchronous speed
+## 24. Force on One Rotor Bar
+The figure shows the machine rolled out flat. The green field moves to the right with $v_s$, and the rotor follows more slowly. A dot is a current out of the page, a cross a current into the page.
+
+**Click 1:** seen from the bar, the field moves with $v_s - v_r = sv_s$. The induced voltage is $Blv$ with this relative speed.
+
+**Click 2:** the cage is a closed circuit, so a current flows. At small slip the rotor frequency is only a few hertz and the reactance can be neglected.
+
+**Click 3:** below the north pole the current flows out of the page, below the south pole into it. Field and current change their sign together, so the force points to the right everywhere: in the direction of the field. This is Lenz's law, the rotor tries to follow. The force is proportional to the slip and vanishes at $s = 0$, which leads to the next slide.
+
+**Click 4:** the values are typical for a four-pole motor of about 10 kW with a rotor radius of 75 mm: $v_s = 157\cdot 0.075 = 11.8$ m/s. $e = 0.8\cdot 0.15\cdot 0.03\cdot 11.8 = 42$ mV. $R_{bar}$ includes the share of the end rings. These are peak values below the middle of a pole. The average over a sine is half of it. With 40 bars and 25 N each the torque is $40\cdot 25\cdot 0.075 = 76$ Nm.
+
+A few hundredths of a volt drive hundreds of amperes. That is why the bars need no insulation. In a real motor most of the force acts on the iron teeth and not on the bar in its slot, but the sum is the same.
+
+## 25. Induction motors can't run at synchronous speed
 Even without load, bearing friction and air resistance need a small torque. A torque needs rotor current, current needs an induced voltage, and voltage needs relative motion. So the rotor settles at a speed slightly below the field, for example 1498 rpm instead of 1500 rpm.
 
 The word asynchronous describes the rotor speed. The magnetic fields of the stator and the rotor always turn synchronously with each other.
 
 An external motor can drive the rotor to synchronous speed or above. Then the machine produces no torque or works as a generator.
 
-## 24. Exercise
+## 26. Exercise
 **a)** Electrical synchronous speed: $\omega_e = 2\pi\cdot 50 = 314.2$ rad/s.
 
 **b)** Mechanical synchronous speed: $n_s = 120\cdot 50/6 = 1000$ rpm (104.7 rad/s).

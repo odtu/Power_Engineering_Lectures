@@ -26,7 +26,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge Isolating Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/full_bridge.svg" alt="Full Bridge Isolating Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/full_bridge.svg" alt="Full Bridge Isolating Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Compact solution for high power levels (&gt;500W)</p>
@@ -43,7 +43,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge Converter: Operating Modes</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/full_bridge_operating.svg" alt="Full Bridge Converter: Operating Modes" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/full_bridge_operating.svg" alt="Full Bridge Converter: Operating Modes" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2" data-step="1">S1 &amp; S2, S3 &amp; S4 operate alternatively</p>
@@ -59,7 +59,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge Converter: Operating Modes</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/full_bridge2.svg" alt="Full Bridge Converter: Operating Modes" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/full_bridge2.svg" alt="Full Bridge Converter: Operating Modes" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -72,28 +72,57 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge Converter, live</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <div class="embed live"><iframe data-src="../../shared/interactive/isolated_bridge_converter_explorer.html?embed&amp;topo=full&amp;view=wf" title="Isolated bridge converter explorer, full bridge" allowfullscreen style="--z:1.1"></iframe></div>
+      <div class="embed live"><iframe data-src="../../shared/interactive/isolated_bridge_converter_explorer.html?embed&amp;topo=full&amp;view=wf" title="Isolated bridge converter explorer, full bridge" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>With <span class="tex">V_s=100</span> V, <span class="tex">N_P:N_S=20:10</span> and <span class="tex">D=0.35</span> the pulses of <span class="tex">v_x</span> are 50 V high and the output is <span class="tex">2\cdot0.35\cdot50=35</span> V.</p>
-    <p>Look at the interval <span class="tex">\Delta</span>: the inductor current divides between <span class="tex">D_1</span> and <span class="tex">D_2</span>, and the ampere-turns cancel. Scroll down for the switch voltages: they reach <span class="tex">V_s</span>, not <span class="tex">2V_s</span>. Then switch the topology to <em>Half bridge</em> without changing the other values and see the output fall to one half.</p>
+    <p>Look at the interval <span class="tex">\Delta</span>: the inductor current divides between <span class="tex">D_1</span> and <span class="tex">D_2</span>, and the ampere-turns cancel. Each switch blocks <span class="tex">V_s</span>, not <span class="tex">2V_s</span>. Then switch the topology to <em>Half bridge</em> without changing the other values and see the output fall to one half.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Full Bridge Converter">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <div class="callout"><span class="tex">V_o = 2 V_s  (\dfrac{N_s}{N_p})D</span></div>
       <p class="t1"><span class="tex">D &lt; 0.5</span></p>
       <p class="t1">Same with the push-pull converter</p>
+      <p class="t2" data-step="1">But each switch blocks only <span class="tex">V_s</span>, not <span class="tex">2V_s</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B13_bridge_vsw.svg" alt="Voltage of one switch in the push-pull and in the full bridge converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The average of <span class="tex">v_x</span>: two pulses per period, each with the height <span class="tex">V_s\frac{N_S}{N_P}</span> and the width <span class="tex">DT</span>. Therefore</p>
     <p><span class="tex d">V_o=2V_s\frac{N_S}{N_P}D,\qquad D&lt;0.5</span></p>
     <p>It is the same formula as for the push-pull converter, because the voltage per primary turn is the same. The highest possible output is <span class="tex">V_sN_S/N_P</span> at <span class="tex">D=0.5</span>. Choose the turns ratio so that this value, minus the diode drops, is still enough at the lowest input voltage.</p>
+    <p><strong>Click 1:</strong> the figure compares the voltage of one switch. In the push-pull converter the open switch sees the source and the induced voltage of the other half winding, together <span class="tex">2V_s</span>. In the full bridge the other switch of the same leg connects the middle of the leg to a rail, so the open switch sees <span class="tex">V_s</span>. While all four switches are off, the two switches of a leg share <span class="tex">V_s</span>. The curves are ideal, without ringing.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Full Bridge Converter: Leakage Inductance">
+  <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge Converter: Leakage Inductance</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t3">At turn-on the current of <span class="tex">L_{lk}</span> must first rise from 0 to <span class="tex">\frac{N_S}{N_P}I_o</span>:</p>
+      <p class="t2"><span class="tex">\Delta t=\dfrac{L_{lk}}{V_s}\,\dfrac{N_S}{N_P}\,I_o</span></p>
+      <p class="t3" data-step="1">Until then both diodes conduct and <span class="tex">v_x=0</span>. Two pulses per period lose this area:</p>
+      <div class="callout" data-step="2"><span class="tex">\Delta V_o=2\left(\dfrac{N_S}{N_P}\right)^2 L_{lk}\,f_s\,I_o</span></div>
+      <p class="t3" data-step="3">400 V, 8:1, 20 µH, 100 kHz, 40 A: <span class="tex">\Delta t=</span> <b>250 ns</b>, 40 V falls to <b>37.5 V</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_bridge_leakage.svg" alt="Primary voltage and current and the rectified voltage with the part lost to the leakage inductance" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The formula of the last slide assumes an ideal transformer. A real one has a leakage inductance <span class="tex">L_{lk}</span> in series with the primary, and its current cannot jump.</p>
+    <p>During <span class="tex">\Delta</span> the load current circulates in both secondary diodes and the primary current is zero. When a pair of switches closes, the primary current rises with the slope <span class="tex">V_s/L_{lk}</span>. As long as it is smaller than <span class="tex">\frac{N_S}{N_P}I_o</span>, the second diode still conducts and short-circuits the secondary.</p>
+    <p><strong>Click 1:</strong> the source voltage is applied, but it lies completely across <span class="tex">L_{lk}</span>. The output sees nothing of it.</p>
+    <p><strong>Click 2:</strong> the lost area is <span class="tex">\frac{N_S}{N_P}V_s\,\Delta t</span>, twice per period. <span class="tex">V_s</span> cancels. The voltage drop is proportional to the load current, like the drop across a resistor, but it causes no loss. It is the same effect as the commutation of a diode rectifier with source inductance.</p>
+    <p><strong>Click 3:</strong> <span class="tex">D=0.4</span>. The ideal output is 40 V, the loss is 2.5 V or 6%. The controller corrects it with a larger <span class="tex">D</span>, so the turns ratio needs a reserve. A higher frequency makes the effect stronger.</p>
+    <p>After turn-off the current of <span class="tex">L_{lk}</span> flows through the antiparallel diodes back into the source. That is the short pulse of opposite sign in <span class="tex">v_P</span>. The figure assumes a constant <span class="tex">I_o</span> and neglects the magnetizing current.</p>
   </aside>
 </section>
 
@@ -101,7 +130,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Half Bridge Isolating Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/half_bridge.svg" alt="Half Bridge Isolating Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/half_bridge.svg" alt="Half Bridge Isolating Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Derived from the Buck Converter</p>
@@ -118,7 +147,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Half Bridge Converter: Operating Modes</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/half_bridge_operating.svg" alt="Half Bridge Converter: Operating Modes" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/half_bridge_operating.svg" alt="Half Bridge Converter: Operating Modes" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -131,7 +160,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Half Bridge Converter: Operating Modes</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/half_bridge_operating2.svg" alt="Half Bridge Converter: Operating Modes" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/half_bridge_operating2.svg" alt="Half Bridge Converter: Operating Modes" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -155,17 +184,52 @@
 
 <section class="slide" data-title="Half Bridge Converter">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Half Bridge Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <div class="callout"><span class="tex">V_o = V_s  (\dfrac{N_s}{N_p})D</span></div>
       <p class="t1"><span class="tex">D &lt; 0.5</span></p>
       <p class="t1">Half of the push-pull converter</p>
+      <p class="t2" data-step="1">1 kW from 400 V, <span class="tex">D=0.4</span>: 3.1 A or <b>6.3 A</b> in the switches</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B13_half_full.svg" alt="Primary voltage and current of full bridge and half bridge for the same power" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Same average as before with <span class="tex">V_s/2</span> in place of <span class="tex">V_s</span>:</p>
     <p><span class="tex d">V_o=2\cdot\frac{V_s}{2}\cdot\frac{N_S}{N_P}D=V_s\frac{N_S}{N_P}D,\qquad D&lt;0.5</span></p>
     <p>The formula looks like that of the forward converter, but the circuit is different: here the core works in both flux directions and the ripple frequency is <span class="tex">2f_s</span>. A comparison at equal <span class="tex">V_s</span> and power: the full bridge has four switches with current <span class="tex">I</span>, the half bridge two switches with current <span class="tex">2I</span>. The total silicon is similar.</p>
+    <p><strong>Click 1:</strong> the figure shows the primary side of both circuits for 1 kW, with rectangular currents. During the pulses, 80% of the time, the full bridge applies 400 V, so the current is <span class="tex">1000/(0.8\cdot400)=3.1</span> A. The half bridge applies 200 V and needs 6.3 A.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Isolated Converters: Comparison">
+  <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Isolated Converters: Comparison</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <table class="tb">
+        <tr><th></th><th><span class="tex">V_o/V_d</span></th><th>Flux</th><th>Usual power</th></tr>
+        <tr><td><b>Flyback</b></td><td><span class="tex">n\frac{D}{1-D}</span></td><td>one direction, stores energy</td><td>below 150 W</td></tr>
+        <tr><td><b>Forward</b></td><td><span class="tex">nD</span></td><td>one direction</td><td>100 to 500 W</td></tr>
+        <tr><td><b>Push-pull</b></td><td><span class="tex">2nD</span></td><td>both directions</td><td>up to 1 kW, low <span class="tex">V_d</span></td></tr>
+        <tr><td><b>Half bridge</b></td><td><span class="tex">nD</span></td><td>both directions</td><td>150 W to 1 kW</td></tr>
+        <tr><td><b>Full bridge</b></td><td><span class="tex">2nD</span></td><td>both directions</td><td>above 500 W</td></tr>
+      </table>
+      <p class="t3"><span class="tex">n=N_2/N_1</span>, continuous conduction</p>
+      <p class="t3" data-step="1">Behind a 400 V dc link the bridges can use 600 V transistors, the others need 900 V or more</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B13_switch_stress.svg" alt="Blocking voltage of the switch in five isolated converters from a 400 V dc link" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This slide collects the isolated converters of this lecture and the lecture on regulated power supplies.</p>
+    <ul>
+    <li><strong>Flux:</strong> flyback and forward converter magnetize the core in one direction only. The other three use both directions and need a smaller core for the same volt-seconds. At high frequency the core loss limits the swing, and the advantage becomes smaller.</li>
+    <li><strong>Power:</strong> the ranges are rules of thumb, not limits. Low power favours few parts, high power favours low stress.</li>
+    </ul>
+    <p><strong>Click 1:</strong> the bars show the ideal blocking voltage from a 400 V dc link, <span class="tex">V_d/(1-D)</span> for the flyback and <span class="tex">2V_d</span> for forward and push-pull converter. A margin for the leakage spike comes on top. In the bridges the switches are clamped to the dc link, so transistors for 600 or 650 V are enough. This is why offline supplies above a few hundred watts use bridges, while the push-pull converter is found behind batteries of 12 to 48 V. There it has another advantage: only one switch lies in the current path.</p>
+    <p>The two-switch versions of flyback and forward converter also block only <span class="tex">V_d</span>.</p>
   </aside>
 </section>
 
@@ -173,7 +237,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Dual Active Full Bridge (DAB) Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/DAB-converter.svg" alt="Dual Active Full Bridge (DAB) Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/DAB-converter.svg" alt="Dual Active Full Bridge (DAB) Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t2" data-step="1"> Bi-directional poser transfer </li>
@@ -209,7 +273,7 @@
       <p class="t2">Example Design</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/semiconductor/design-development/referencedesign/en_gb/block_img/RD170/01/RD170_Block_Diagram.png" alt="Dual Active Full Bridge (DAB) Converter" style="--w:1120px"><a class="credit" href="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/semiconductor/design-development/referencedesign/en_gb/block_img/RD170/01/RD170_Block_Diagram.png" target="_blank" rel="noopener">toshiba.semicon-storage.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/semiconductor/design-development/referencedesign/en_gb/block_img/RD170/01/RD170_Block_Diagram.png" alt="Dual Active Full Bridge (DAB) Converter" style="--w:1120px"><a class="credit" href="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/semiconductor/design-development/referencedesign/en_gb/block_img/RD170/01/RD170_Block_Diagram.png" target="_blank" rel="noopener">toshiba.semicon-storage.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -225,7 +289,7 @@
       <p class="t1">Example Design</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/semiconductor/design-development/referencedesign/en_gb/board_img/RD170/01/RD170_photo.jpg" alt="Dual Active Full Bridge (DAB) Converter" style="--w:1280px"><a class="credit" href="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/semiconductor/design-development/referencedesign/en_gb/board_img/RD170/01/RD170_photo.jpg" target="_blank" rel="noopener">toshiba.semicon-storage.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/semiconductor/design-development/referencedesign/en_gb/board_img/RD170/01/RD170_photo.jpg" alt="Dual Active Full Bridge (DAB) Converter" style="--w:1280px"><a class="credit" href="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v3/master/en/semiconductor/design-development/referencedesign/en_gb/board_img/RD170/01/RD170_photo.jpg" target="_blank" rel="noopener">toshiba.semicon-storage.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -236,15 +300,19 @@
 
 <section class="slide" data-title="Current Source Converter">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Current Source Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.05">
     <div class="txt">
-      <ul><li class="t1" data-step="1"> Voltage Source Inverter (VSI): Fed by a voltage source (i.e. a capacitor large enough) </li>
-        <li class="t1" data-step="2"> Current Source Inverter (VCI): Fed by a current source (i.e. an inductor large enough) </li></ul>
+      <ul><li class="t2" data-step="1"> Voltage Source Inverter (VSI): Fed by a voltage source (i.e. a capacitor large enough) </li>
+        <li class="t2" data-step="2"> Current Source Inverter (VCI): Fed by a current source (i.e. an inductor large enough) </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B13_source_types.svg" alt="Converter fed by a large capacitor and converter fed by a large inductor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>All converters so far were <strong>voltage-fed</strong>: a large capacitor holds the input voltage constant, and the current takes whatever value the circuit asks for.</p>
     <p>In a <strong>current-fed</strong> converter a large inductor holds the input current constant, and the voltage across the switches takes whatever value results. The two are duals: exchange voltage with current, capacitor with inductor, series with parallel, open with closed. The abbreviation on the slide should read CSI (current source inverter).</p>
+    <p><strong>The figure</strong> shows both inputs. On the left the capacitor holds the voltage, and the current of the switches may jump. On the right the inductor holds the current, and the voltage of the switches may jump. &quot;Large enough&quot; means that the value changes only by a few percent during one switching period.</p>
   </aside>
 </section>
 
@@ -252,7 +320,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Current Source Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/current_source_converter.svg" alt="Current Source Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/current_source_converter.svg" alt="Current Source Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">Fed with constant source current (due to large source inductance)</p>
@@ -268,7 +336,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Current Source Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/current_source_converter.svg" alt="Current Source Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/current_source_converter.svg" alt="Current Source Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">Same with push-pull, but the inductance moved to the source side</p>
@@ -282,11 +350,15 @@
 
 <section class="slide" data-title="Voltage Source Converter">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Voltage Source Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
-      <p class="t1">Do not turn both switches ON (to prevent short-circuit)</p>
-      <h3 data-step="1">Current Source Converter</h3>
-      <p class="t1" data-step="1">Do not turn both switches OFF (to prevent open-circuit)</p>
+      <p class="t2">Do not turn both switches ON (to prevent short-circuit)</p>
+      <h3 class="t2" data-step="1">Current Source Converter</h3>
+      <p class="t2" data-step="1">Do not turn both switches OFF (to prevent open-circuit)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_both_on.svg" alt="Both switches of a leg closed: the capacitor is short-circuited" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B13_both_off.svg" alt="Both switches open: the inductor current charges the output capacitance of the switches" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -296,6 +368,8 @@
     <li><strong>Click 1, current-fed:</strong> two open switches interrupt the inductor current. The inductor drives the voltage up until something breaks down. Therefore an <strong>overlap time</strong> with both switches on is inserted.</li>
     </ul>
     <p>A current-fed converter also needs a safe way to switch off: the energy of <span class="tex">L_x</span> has to go somewhere, for example into a clamp circuit.</p>
+    <p><strong>The figures</strong> put numbers on both rules. With a stray inductance of 40 nH and 400 V the short-circuit current rises by <span class="tex">400/40\,\text{n}=10</span> A in every nanosecond. After 100 ns it is 1000 A, or less if the transistor limits it by itself.</p>
+    <p>In the current-fed case only the output capacitance of the switches is left as a path. With 20 A and 500 pF the voltage rises by <span class="tex">20/500\,\text{p}=40</span> V per nanosecond and passes the rating of the switches after some ten nanoseconds.</p>
   </aside>
 </section>
 
@@ -303,7 +377,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Current Source Converter: Operating Modes</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/current_source2.svg" alt="Current Source Converter: Operating Modes" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/current_source2.svg" alt="Current Source Converter: Operating Modes" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">Notice the overlapping periods between switches</p>
@@ -319,7 +393,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Current Source Converter: Operating Modes</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/current_source3.svg" alt="Current Source Converter: Operating Modes" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/current_source3.svg" alt="Current Source Converter: Operating Modes" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">Diode currents are added at the output</p>
@@ -348,17 +422,24 @@
 
 <section class="slide" data-title="Current Source Converter">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Current Source Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.0">
     <div class="txt">
-      <div class="callout" data-step="1"><span class="tex">V_o = V_s  (\dfrac{N_s}{N_p})(\dfrac{1}{2(1-D)})</span></div>
-      <p class="t1" data-step="1"><span class="tex">D &gt; 0.5</span></p>
-      <div class="callout" data-step="1">Operates as a: Boost Converter</div>
+      <p class="t3" data-step="1"><span class="tex">V_s\left(D-\tfrac12\right)=\left(V_o\dfrac{N_p}{N_s}-V_s\right)(1-D)</span></p>
+      <div class="callout" data-step="2"><span class="tex">V_o = V_s  (\dfrac{N_s}{N_p})(\dfrac{1}{2(1-D)})</span></div>
+      <p class="t1" data-step="2"><span class="tex">D > 0.5</span></p>
+      <div class="callout" data-step="2">Operates as a: Boost Converter</div>
+      <p class="t3" data-step="3">100 V, 20:10, <span class="tex">D=0.65</span>: <b>71 V</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B13_currentfed_gain.svg" alt="Inductor voltage over one period and the gain against the duty cycle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Volt-second balance of <span class="tex">L_x</span> over half a period. During the overlap <span class="tex">(D-\frac12)T</span> the inductor has <span class="tex">+V_s</span>; during <span class="tex">(1-D)T</span> it has <span class="tex">V_s-V_oN_P/N_S</span>:</p>
     <p><span class="tex d">V_s\left(D-\tfrac12\right)+\left(V_s-V_o\tfrac{N_P}{N_S}\right)(1-D)=0\;\Rightarrow\;V_o=V_s\frac{N_S}{N_P}\cdot\frac{1}{2(1-D)}</span></p>
     <p>At <span class="tex">D=0.5</span> the gain is just the turns ratio; above that it rises like that of a boost converter. With the duty ratio of the inductor charging, <span class="tex">D'=2D-1</span>, the factor becomes <span class="tex">\frac{1}{1-D'}</span>, exactly the boost formula.</p>
+    <p><strong>Click 1:</strong> the two areas A in the upper plot are equal. <strong>Click 2:</strong> solve for <span class="tex">V_o</span>. <strong>Click 3:</strong> the example of the live page.</p>
+    <p><strong>The lower plot</strong> joins both converters. The voltage-fed push-pull converter works below <span class="tex">D=0.5</span>, the current-fed one above. At <span class="tex">D=0.5</span> both have the gain <span class="tex">N_S/N_P</span>, because then exactly one switch is closed at any time.</p>
   </aside>
 </section>
 
@@ -370,7 +451,7 @@
       <p class="t1" data-step="2">Power Factor of a 1Ph Diode Rectifier?</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="3"><img src="../img/pfc_diode_rectifier.svg" alt="PFC?" style="--w:100%"></figure>
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/pfc_diode_rectifier.svg" alt="PFC?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -386,7 +467,7 @@
       <p class="t2">Source current</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/pfc_diode_waveform.svg" alt="Diode Rectifier" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/pfc_diode_waveform.svg" alt="Diode Rectifier" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -404,7 +485,7 @@
   </div>
   <aside class="notes">
     <p>At 300 W and 230 V the rms current is 2.25 A although a resistive load would need only <span class="tex">300/230=1.30</span> A. The power factor is <span class="tex">1.30/2.25=0.58</span>.</p>
-    <p>The bars show the harmonics of the current, the black marks the limits of the standard IEC 61000-3-2 for class D equipment. The plain rectifier exceeds them. Then press one of the <em>Boost PFC</em> buttons: the pulses turn into a sine and the harmonics fall below the limits.</p>
+    <p>The bars show the harmonics of the current, the black marks the limits of the standard IEC 61000-3-2 for class D equipment. The plain rectifier exceeds them. Then press one of the <em>PFC</em> buttons: the pulses turn into a sine and the harmonics fall below the limits.</p>
   </aside>
 </section>
 
@@ -417,7 +498,7 @@
         <li class="t2" data-step="3"> Welding </li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="3"><img src="https://cdn11.bigcommerce.com/s-x3ki4mm/images/stencil/1280x1280/products/879/1198/Askaynak-inverter-405-welding-inverter__42671.1477329188.jpg" alt="PFC required for many applications" style="--w:1140px"><a class="credit" href="https://cdn11.bigcommerce.com/s-x3ki4mm/images/stencil/1280x1280/products/879/1198/Askaynak-inverter-405-welding-inverter__42671.1477329188.jpg" target="_blank" rel="noopener">cdn11.bigcommerce.com</a></figure>
+      <figure class="fig" data-step="3"><img loading="lazy" src="https://cdn11.bigcommerce.com/s-x3ki4mm/images/stencil/1280x1280/products/879/1198/Askaynak-inverter-405-welding-inverter__42671.1477329188.jpg" alt="PFC required for many applications" style="--w:1140px"><a class="credit" href="https://cdn11.bigcommerce.com/s-x3ki4mm/images/stencil/1280x1280/products/879/1198/Askaynak-inverter-405-welding-inverter__42671.1477329188.jpg" target="_blank" rel="noopener">cdn11.bigcommerce.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -430,7 +511,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>PFC Circuit</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/pfc.svg" alt="PFC Circuit" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/pfc.svg" alt="PFC Circuit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -443,12 +524,36 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>PFC Current</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/pfc_current.svg" alt="PFC Current" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/pfc_current.svg" alt="PFC Current" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p><strong>Upper plot:</strong> the inductor current follows a rectified sine, with a high-frequency ripple around it. <strong>Lower plot:</strong> the bridge folds it out again, and the line current is a sine proportional to <span class="tex">v_s</span>. A small filter at the input removes the ripple.</p>
     <p>This is continuous conduction mode with a fast current loop and a reference <span class="tex">k|v_s|</span>. A second, slow loop adjusts <span class="tex">k</span> so that <span class="tex">V_o</span> stays constant. It must be slow, below about 20 Hz: the output voltage has a ripple of 100 Hz, and a fast loop would react to it and distort the current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="PFC Current: Duty Cycle and Ripple">
+  <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>PFC Current: Duty Cycle and Ripple</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t3">Boost converter with a slowly changing input:</p>
+      <p class="t2"><span class="tex">D(t)=1-\dfrac{|v_s|}{V_o}</span></p>
+      <p class="t3" data-step="1">Ripple of the inductor current:</p>
+      <p class="t2" data-step="1"><span class="tex">\Delta i_L=\dfrac{|v_s|\,D}{Lf_s}=\dfrac{|v_s|}{Lf_s}\left(1-\dfrac{|v_s|}{V_o}\right)</span></p>
+      <p class="t3" data-step="2">Largest at <span class="tex">|v_s|=V_o/2</span>, not at the peak:</p>
+      <div class="callout" data-step="2"><span class="tex">\Delta i_{L,max}=\dfrac{V_o}{4Lf_s}</span></div>
+      <p class="t3" data-step="3">400 V, 500 µH, 100 kHz: <b>2 A</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_pfc_duty.svg" alt="Rectified mains voltage, duty cycle and inductor current with its ripple band over half a period" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The mains voltage changes slowly compared with the switching frequency. In each switching period the converter is an ordinary boost converter with the input voltage <span class="tex">|v_s|</span>, so <span class="tex">V_o/|v_s|=1/(1-D)</span>.</p>
+    <p>The duty ratio starts near 1 at the zero crossing and has its minimum at the peak: <span class="tex">1-325/400=0.19</span>.</p>
+    <p><strong>Click 1:</strong> during the on time <span class="tex">|v_s|</span> lies across <span class="tex">L</span> for <span class="tex">D/f_s</span>. <strong>Click 2:</strong> the product <span class="tex">|v_s|(V_o-|v_s|)</span> is largest when both factors are equal, at 200 V. This value is used to choose the inductor.</p>
+    <p><strong>Click 3:</strong> the figure is for 230 V, 1 kW, so the peak of the average current is 6.1 A. The ripple is 2 A at 200 V but only 1.2 A at the peak of the voltage. Near the zero crossing the average current is smaller than half of the ripple. There the converter enters DCM, and a small distortion remains in the line current.</p>
   </aside>
 </section>
 
@@ -459,7 +564,7 @@
       <p class="t1">Critical Current Mode (Discontinuous Current Mode)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/pfc_crm.svg" alt="PFC Current" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/pfc_crm.svg" alt="PFC Current" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -482,11 +587,35 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="PFC: Output Capacitor">
+  <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>PFC: Output Capacitor</h2></div></div>
+  <div class="body l-split even" style="--fs:1.05">
+    <div class="txt">
+      <p class="t3">Line voltage and current are in phase:</p>
+      <p class="t2"><span class="tex">p_s=2P_o\sin^2\omega t=P_o(1-\cos 2\omega t)</span></p>
+      <p class="t3" data-step="1">The capacitor takes the difference, <span class="tex">V_o\,C\dfrac{dv_o}{dt}\approx p_s-P_o</span>:</p>
+      <div class="callout" data-step="2"><span class="tex">\Delta V_{o}=\dfrac{P_o}{\omega\,C\,V_o}</span></div>
+      <p class="t3" data-step="3">1 kW, 50 Hz, 470 µF, 400 V: <b>17 V</b> peak to peak</p>
+      <p class="t3" data-step="3">A higher switching frequency does not help</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_pfc_capacitor.svg" alt="Pulsating input power against constant load power, and the voltage of the output capacitor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A perfect power factor has a price. Sinusoidal voltage times sinusoidal current gives a power that pulsates between zero and <span class="tex">2P_o</span> with twice the mains frequency. The load wants constant power.</p>
+    <p><strong>Click 1:</strong> the capacitor stores the difference. In the figure it charges in the blue areas and discharges in the red ones.</p>
+    <p><strong>Click 2:</strong> integrate <span class="tex">-P_o\cos2\omega t</span>. The voltage ripple has the amplitude <span class="tex">\frac{P_o}{2\omega CV_o}</span>, and the peak-to-peak value is twice that. The approximation is that <span class="tex">v_o</span> stays close to <span class="tex">V_o</span>. The figure is solved without it, and the difference cannot be seen.</p>
+    <p><strong>Click 3:</strong> <span class="tex">\frac{1000}{314\cdot470\,\mu\cdot400}=17</span> V. Neither the switching frequency nor the inductor appears in the formula. That is why the electrolytic capacitor stays the largest part of a single-phase supply. A three-phase PFC does not have this problem, because the total power of three phases is constant.</p>
+    <p>The ripple also explains the slow voltage loop: a controller that reacts to 100 Hz would distort the current.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="PFC Effect">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>PFC Effect</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v2/master/en/semiconductor/product/power-management-ics/a3.gif" alt="PFC Effect" style="--w:1280px"><a class="credit" href="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v2/master/en/semiconductor/product/power-management-ics/a3.gif" target="_blank" rel="noopener">toshiba.semicon-storage.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v2/master/en/semiconductor/product/power-management-ics/a3.gif" alt="PFC Effect" style="--w:1280px"><a class="credit" href="https://toshiba.semicon-storage.com/content/dam/toshiba-ss-v2/master/en/semiconductor/product/power-management-ics/a3.gif" target="_blank" rel="noopener">toshiba.semicon-storage.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -502,7 +631,7 @@
       <p class="t3">Replaces diode bridge rectifier with 2 MOSFETS + 2 diodes</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/bridgeless_PFC.svg" alt="PFC Alternatives: Bridgeless PFC" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bridgeless_PFC.svg" alt="PFC Alternatives: Bridgeless PFC" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -519,7 +648,7 @@
       <p class="t2"><a href="https://toshiba.semicon-storage.com/info/docget.jsp?did=68570" target="_blank" rel="noopener">PFC Circuits</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/bridgeless_PFC_operation.svg" alt="PFC Alternatives: Bridgeless PFC" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bridgeless_PFC_operation.svg" alt="PFC Alternatives: Bridgeless PFC" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -536,7 +665,7 @@
       <p class="t3">2 MOSFETs in series (or 4 MOSFETS configuration)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/totem_pole_PFC.svg" alt="PFC Alternatives: Totem-Pole Bridgeless PFC" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/totem_pole_PFC.svg" alt="PFC Alternatives: Totem-Pole Bridgeless PFC" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -549,7 +678,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>PFC Alternatives: Totem-Pole Bridgeless PFC</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/totem_pole_PFC_operation.svg" alt="PFC Alternatives: Totem-Pole Bridgeless PFC" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/totem_pole_PFC_operation.svg" alt="PFC Alternatives: Totem-Pole Bridgeless PFC" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><a href="https://www.ti.com/lit/ug/tidue54b/tidue54b.pdf" target="_blank" rel="noopener">6.6-kW Totem-Pole PFC Reference</a></p>
@@ -566,7 +695,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>PFC Alternatives: Totem-Pole Bridgeless PFC</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/totem_pole_PFC_operation2.svg" alt="PFC Alternatives: Totem-Pole Bridgeless PFC" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/totem_pole_PFC_operation2.svg" alt="PFC Alternatives: Totem-Pole Bridgeless PFC" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><a href="https://www.ti.com/lit/ug/tidue54b/tidue54b.pdf" target="_blank" rel="noopener">6.6-kW Totem-Pole PFC Reference</a></p>
@@ -594,17 +723,21 @@
 
 <section class="slide" data-title="Commercial PFC Controllers">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Commercial PFC Controllers</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <ul><li class="t2" data-step="1"> <a href="https://toshiba.semicon-storage.com/eu/semiconductor/product/power-management-ics/detail.TB6819AFG.html" target="_blank" rel="noopener">Toshiba-TB6819AFG</a> </li>
-        <li class="t2" data-step="1"> <a href="http://www.onsemi.com/PowerSolutions/parametrics.do?id=981" target="_blank" rel="noopener">OnSemi PFC Controllers</a> </li>
-        <li class="t2" data-step="1"> <a href="https://www.ti.com/en-us/product-category/power-management/pfc-llc" target="_blank" rel="noopener">TI PFC Controllers</a> </li>
-        <li class="t2" data-step="1"> <a href="http://www.ti.com/product/UCC28180/datasheet/abstract#SLUSBQ56054" target="_blank" rel="noopener">TI UCC28180</a> </li></ul>
+              <li class="t2" data-step="1"> <a href="http://www.onsemi.com/PowerSolutions/parametrics.do?id=981" target="_blank" rel="noopener">OnSemi PFC Controllers</a> </li>
+              <li class="t2" data-step="1"> <a href="https://www.ti.com/en-us/product-category/power-management/pfc-llc" target="_blank" rel="noopener">TI PFC Controllers</a> </li>
+              <li class="t2" data-step="1"> <a href="http://www.ti.com/product/UCC28180/datasheet/abstract#SLUSBQ56054" target="_blank" rel="noopener">TI UCC28180</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_pfc_control.svg" alt="Control of a boost PFC: slow voltage loop, multiplier, fast current loop" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>A PFC controller contains the voltage loop, the current loop or the zero-current detection, the gate driver and the protection. When you choose one, look first at the operating mode: CrM controllers for small power, CCM controllers for a few hundred watts and more.</p>
-    <p>Then open the data sheet and find the blocks of the control diagram on the next slide: voltage error amplifier, multiplier (or its replacement), current amplifier and PWM comparator.</p>
+    <p>Then open the data sheet and find the blocks of the control diagram on the right: voltage error amplifier, multiplier (or its replacement), current amplifier and PWM comparator.</p>
+    <p><strong>The figure</strong> shows the blocks of a CCM controller. The voltage controller compares <span class="tex">V_o</span> with its reference and gives the size <span class="tex">k</span> of the current. The multiplier gives it the shape of <span class="tex">|v_s|</span>. The current controller makes <span class="tex">i_L</span> follow the product <span class="tex">i_L^*=k\,|v_s|</span> and drives the PWM. The two loops are far apart in speed: the current loop must follow the 100 Hz half waves with their sharp corners, the voltage loop must ignore them. The frequencies are typical values for a switching frequency near 100 kHz. In a CrM controller a comparator for the zero of the current replaces the current controller.</p>
   </aside>
 </section>
 
@@ -612,7 +745,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>PFC Application Study: Welding Circuit</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/pfc_welding.svg" alt="PFC Application Study: Welding Circuit" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/pfc_welding.svg" alt="PFC Application Study: Welding Circuit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -627,7 +760,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Multi-Quadrant DC Converters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.kepcopower.com/hdbfig09.gif" alt="Multi-Quadrant DC Converters" style="--w:1041px"><a class="credit" href="https://www.kepcopower.com/hdbfig09.gif" target="_blank" rel="noopener">kepcopower.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.kepcopower.com/hdbfig09.gif" alt="Multi-Quadrant DC Converters" style="--w:1041px"><a class="credit" href="https://www.kepcopower.com/hdbfig09.gif" target="_blank" rel="noopener">kepcopower.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -643,7 +776,7 @@
       <p class="t2">(Type A Chopper)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A13_chopper_a.svg" alt="First-quadrant (type A) chopper" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A13_chopper_a.svg" alt="First-quadrant (type A) chopper" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -660,7 +793,7 @@
       <p class="t2">Io:negative</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A13_chopper_b.svg" alt="Second-quadrant (type B) chopper" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A13_chopper_b.svg" alt="Second-quadrant (type B) chopper" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -677,7 +810,7 @@
       <p class="t2">Io:negative</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A13_chopper_c.svg" alt="Two-quadrant (type C) chopper" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A13_chopper_c.svg" alt="Two-quadrant (type C) chopper" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -690,7 +823,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>First and Fourth Quadrant Converter</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/first_fourth_quadrant.svg" alt="First and Fourth Quadrant Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/first_fourth_quadrant.svg" alt="First and Fourth Quadrant Converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -708,7 +841,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full-Bridge (Four Quadrant) DC-DC Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/four_quadrant.svg" alt="Full-Bridge (Four Quadrant) DC-DC Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/four_quadrant.svg" alt="Full-Bridge (Four Quadrant) DC-DC Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">Simplified Circuit</p>
@@ -729,7 +862,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full-Bridge (Four Quadrant) DC-DC Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/full_bridge_dc_dc.svg" alt="Full-Bridge (Four Quadrant) DC-DC Converter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/full_bridge_dc_dc.svg" alt="Full-Bridge (Four Quadrant) DC-DC Converter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">Suitable for four quadrant operation</p>
@@ -739,7 +872,7 @@
     <p>Each switch is a transistor with a diode across it. The bridge consists of two legs A and B, and each leg is a two-quadrant converter. The output is the difference of the leg voltages:</p>
     <p><span class="tex d">v_o=v_{AN}-v_{BN}</span></p>
     <p>The state of a leg fixes its voltage, whatever the current direction is. If <span class="tex">T_{A+}</span> is on, <span class="tex">v_{AN}=V_d</span>: a positive <span class="tex">i_o</span> flows through <span class="tex">T_{A+}</span>, a negative one through <span class="tex">D_{A+}</span>.</p>
-    <p>The small plot shows that all four quadrants are possible. Note its axes: here <span class="tex">v_o</span> is horizontal and <span class="tex">i_o</span> vertical, the opposite of slide 41, so the numbers of quadrants 2 and 4 change places.</p>
+    <p>The small plot shows that all four quadrants are possible. Note its axes: here <span class="tex">v_o</span> is horizontal and <span class="tex">i_o</span> vertical, the opposite of slide 45, so the numbers of quadrants 2 and 4 change places.</p>
   </aside>
 </section>
 
@@ -759,16 +892,20 @@
 
 <section class="slide" data-title="Bi-polar Voltage Switching">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Bi-polar Voltage Switching</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:0.95">
     <div class="txt">
       <p class="t2"><span class="tex">T_{A+}</span> and <span class="tex">T_{B-}</span> are turn on and off together</p>
       <p class="t2"><span class="tex">T_{A-}</span> and <span class="tex">T_{B+}</span> are complimentary of <span class="tex">T_{A+}</span> and <span class="tex">T_{B-}</span></p>
       <p class="t1">Output can be <span class="tex">+V_d</span> or <span class="tex">-V_d</span></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_bipolar_states.svg" alt="The two states of bipolar switching with the current path for positive load current" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>The switches work in diagonal pairs: <span class="tex">(T_{A+},T_{B-})</span> and <span class="tex">(T_{A-},T_{B+})</span>. The two pairs are complementary, so one of them is always on (apart from the dead time).</p>
     <p>There is no state with zero voltage. The load sees the full <span class="tex">+V_d</span> or the full <span class="tex">-V_d</span> even if the wanted average is zero. Then both intervals have the same length, and the ripple current is at its maximum.</p>
+    <p><strong>The figure</strong> shows both states with the path of a positive load current. In state 1 the source feeds the load through <span class="tex">T_{A+}</span> and <span class="tex">T_{B-}</span>. In state 2 the current keeps its direction, because the load is inductive. It now flows through the antiparallel diodes of <span class="tex">T_{A-}</span> and <span class="tex">T_{B+}</span> back into the source. In both states the source current equals <span class="tex">\pm i_o</span>; it is never zero.</p>
   </aside>
 </section>
 
@@ -776,7 +913,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Bi-polar Voltage Switching</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/bipolar1.svg" alt="Bi-polar Voltage Switching" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bipolar1.svg" alt="Bi-polar Voltage Switching" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -791,7 +928,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Bi-polar Voltage Switching</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/bipolar2.svg" alt="Bi-polar Voltage Switching" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bipolar2.svg" alt="Bi-polar Voltage Switching" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -805,7 +942,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Bi-polar Voltage Switching, live</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <div class="embed live"><iframe data-src="../../shared/interactive/full_bridge_pwm_explorer.html?embed&amp;mode=bi&amp;view=wf" title="Full-bridge PWM explorer, bipolar" allowfullscreen style="--z:1.2"></iframe></div>
+      <div class="embed live"><iframe data-src="../../shared/interactive/full_bridge_pwm_explorer.html?embed&amp;mode=bi&amp;view=wf" title="Full-bridge PWM explorer, bipolar" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
@@ -816,32 +953,44 @@
 
 <section class="slide" data-title="Bi-polar Voltage Switching">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Bi-polar Voltage Switching</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
-      <div class="callout"><span class="tex">V_o = V_d \dfrac{v_{control}}{\hat{V}_{tri}}</span></div>
+      <p class="t3">On time of <span class="tex">(T_{A+},T_{B-})</span>: <span class="tex">\;D_1=\tfrac12\left(1+\dfrac{v_{control}}{\hat{V}_{tri}}\right)</span></p>
+      <p class="t3" data-step="1">Average: <span class="tex">\;V_o=D_1V_d-(1-D_1)V_d=(2D_1-1)V_d</span></p>
+      <div class="callout" data-step="2"><span class="tex">V_o = V_d \dfrac{v_{control}}{\hat{V}_{tri}}</span></div>
+      <p class="t3" data-step="3"><span class="tex">V_d=100</span> V, <span class="tex">v_{control}=0.6\,\hat V_{tri}</span>: <span class="tex">D_1=0.8</span>, <b>60 V</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B13_pwm_transfer.svg" alt="Average output voltage against control voltage: a straight line with limits" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Insert <span class="tex">D_1</span> into <span class="tex">V_o=(2D_1-1)V_d</span>:</p>
     <p><span class="tex d">V_o=V_d\,\frac{v_{control}}{\hat V_{tri}}</span></p>
     <p>The bridge is a linear amplifier with the gain <span class="tex">V_d/\hat V_{tri}</span>. The output follows the control voltage from <span class="tex">-V_d</span> to <span class="tex">+V_d</span> and does not depend on the load current, because in every instant the state of the switches defines the voltage. A dc converter without this property, such as a buck converter in DCM, would need a different formula.</p>
+    <p><strong>Clicks 1 and 2</strong> combine the duty ratio of slide 54 with the average of slide 55. <strong>The figure</strong> shows the result as a characteristic. The line passes through zero, where <span class="tex">D_1=0.5</span>: the output still switches, but its average is zero. Beyond <span class="tex">\pm\hat V_{tri}</span> the triangle no longer crosses the control voltage, the switching stops and the output stays at <span class="tex">\pm V_d</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Uni-polar Voltage Switching">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Uni-polar Voltage Switching</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
-      <p class="t2"><span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span> are controlled seperately</p>
-      <p class="t2"><span class="tex">T_{A-}</span> and <span class="tex">T_{B-}</span> are complimetary of <span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span></p>
-      <p class="t1" data-step="1">Output can be <span class="tex">+V_d</span> or <span class="tex">0</span> or <span class="tex">-V_d</span></p>
-      <p class="t1" data-step="1"><span class="tex">V_o = 0</span> if <span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span> are ON</p>
-      <p class="t1" data-step="1"><span class="tex">V_o = 0</span> if <span class="tex">T_{A-}</span> and <span class="tex">T_{B-}</span> are ON</p>
+      <p class="t3"><span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span> are controlled seperately</p>
+      <p class="t3"><span class="tex">T_{A-}</span> and <span class="tex">T_{B-}</span> are complimetary of <span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span></p>
+      <p class="t2" data-step="1">Output can be <span class="tex">+V_d</span> or <span class="tex">0</span> or <span class="tex">-V_d</span></p>
+      <p class="t2" data-step="1"><span class="tex">V_o = 0</span> if <span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span> are ON</p>
+      <p class="t2" data-step="1"><span class="tex">V_o = 0</span> if <span class="tex">T_{A-}</span> and <span class="tex">T_{B-}</span> are ON</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_unipolar_active.svg" alt="The two states with output voltage plus and minus Vd" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B13_unipolar_zero.svg" alt="The two states with zero output voltage: the load current circulates in the upper or lower half" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Leg A compares the triangle with <span class="tex">+v_{control}</span>, leg B with <span class="tex">-v_{control}</span>. Within each leg the switches are still complementary.</p>
     <p><strong>Click 1:</strong> four combinations are possible. If both upper or both lower switches are on, the load is short-circuited through one rail and <span class="tex">v_o=0</span>. The load current circulates there and the source current is zero. These two zero states are the difference to bipolar switching.</p>
+    <p><strong>The figure:</strong> the upper two states are those of bipolar switching. In the lower two the red path does not pass the source. For positive <span class="tex">i_o</span> the current circulates through one transistor and one diode: <span class="tex">T_{A+}</span> and the diode of <span class="tex">T_{B+}</span>, or <span class="tex">T_{B-}</span> and the diode of <span class="tex">T_{A-}</span>.</p>
   </aside>
 </section>
 
@@ -849,7 +998,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Uni-polar Voltage Switching</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/unipolar1.svg" alt="Uni-polar Voltage Switching" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/unipolar1.svg" alt="Uni-polar Voltage Switching" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -862,7 +1011,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Uni-polar Voltage Switching</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/unipolar2.svg" alt="Uni-polar Voltage Switching" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/unipolar2.svg" alt="Uni-polar Voltage Switching" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -875,7 +1024,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Uni-polar Voltage Switching, live</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <div class="embed live"><iframe data-src="../../shared/interactive/full_bridge_pwm_explorer.html?embed&amp;mode=uni&amp;view=wf" title="Full-bridge PWM explorer, unipolar" allowfullscreen style="--z:1.2"></iframe></div>
+      <div class="embed live"><iframe data-src="../../shared/interactive/full_bridge_pwm_explorer.html?embed&amp;mode=uni&amp;view=wf" title="Full-bridge PWM explorer, unipolar" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
@@ -886,20 +1035,26 @@
 
 <section class="slide" data-title="Uni-polar Voltage Switching">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Uni-polar Voltage Switching</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <div class="callout"><span class="tex">V_o = V_d \dfrac{v_{control}}{\hat{V}_{tri}}</span></div>
       <div class="callout" data-step="1">So, what's the point?</div>
+      <p class="t2" data-step="2">Same average, same <span class="tex">f_s</span> of each switch</p>
+      <p class="t2" data-step="2">Ripple: twice the frequency, <b>3.5 times</b> smaller</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B13_ripple_waves.svg" alt="Output voltage and current ripple of bipolar and unipolar switching at the same average voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The average is the same as for bipolar switching: <span class="tex">V_o=(D_A-D_B)V_d=V_d\frac{v_{control}}{\hat V_{tri}}</span>.</p>
-    <p><strong>Answer to click 1:</strong> the point is the ripple.</p>
+    <p><strong>Click 1</strong> asks the class. <strong>Click 2</strong> gives the answer: the point is the ripple.</p>
     <ul>
     <li>The effective switching frequency at the output is <span class="tex">2f_s</span>, without additional switching loss.</li>
     <li>The voltage steps are <span class="tex">V_d</span> instead of <span class="tex">2V_d</span>.</li>
     </ul>
     <p>Both make the current ripple smaller, so the filter can be smaller as well. The disadvantage is a common-mode voltage: in the zero states both output terminals jump together between the rails, which can disturb the environment and stress the motor bearings.</p>
+    <p><strong>The figure</strong> is calculated for the data of the live pages: 100 V, 5 kHz, 1 mH, average 40 V. The load is an inductance with a constant back-emf, and its resistance is neglected. The current ripple is 8.4 A with bipolar and 2.4 A with unipolar switching.</p>
   </aside>
 </section>
 
@@ -911,7 +1066,7 @@
       <p class="t2">a) Bipolar PWM, b) Unipolar PWM</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/bipolar_unipolar_ripple.svg" alt="Ripple Comparison" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bipolar_unipolar_ripple.svg" alt="Ripple Comparison" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -922,11 +1077,37 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Ripple Comparison: Current Ripple">
+  <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Ripple Comparison: Current Ripple</h2></div></div>
+  <div class="body l-split even" style="--fs:1.0">
+    <div class="txt">
+      <p class="t3">With <span class="tex">x=V_o/V_d</span>, and <span class="tex">v_o-V_o=V_d(1-x)</span> during the positive pulse:</p>
+      <p class="t3" data-step="1">Bipolar, pulse of <span class="tex">\dfrac{1+x}{2}\,T_s</span>:</p>
+      <p class="t2" data-step="1"><span class="tex">\Delta i_o=\dfrac{V_d}{2Lf_s}\,(1-x^2)</span></p>
+      <p class="t3" data-step="2">Unipolar, pulse of <span class="tex">\dfrac{|x|}{2}\,T_s</span>:</p>
+      <p class="t2" data-step="2"><span class="tex">\Delta i_o=\dfrac{V_d}{2Lf_s}\,|x|\,(1-|x|)</span></p>
+      <div class="callout" data-step="3">Worst case: 1 against ¼</div>
+      <p class="t3" data-step="4">100 V, 1 mH, 5 kHz, <span class="tex">x=0.4</span>: <b>8.4 A</b> and <b>2.4 A</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_ripple_pp.svg" alt="Peak-to-peak current ripple of bipolar and unipolar switching against the output voltage" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The last slide gives the ripple of the <em>voltage</em>. For the load the ripple of the <em>current</em> counts, and there the higher frequency helps as well.</p>
+    <p>The load is an inductance <span class="tex">L</span> with a constant back-emf, its resistance is neglected. Then <span class="tex">\Delta i_o</span> is the voltage across <span class="tex">L</span> during one pulse, times the length of the pulse, divided by <span class="tex">L</span>.</p>
+    <p><strong>Click 1:</strong> in bipolar switching there is one positive pulse per period with the length <span class="tex">D_1T_s=\frac{1+x}{2}T_s</span>. The product <span class="tex">(1-x)(1+x)</span> gives <span class="tex">1-x^2</span>.</p>
+    <p><strong>Click 2:</strong> in unipolar switching there are two pulses per period, each with half of the total on time <span class="tex">|x|T_s</span>. The formula is written for both signs of the output.</p>
+    <p><strong>Click 3:</strong> the largest bipolar ripple appears at <span class="tex">x=0</span> and is <span class="tex">\frac{V_d}{2Lf_s}</span>. The largest unipolar ripple appears at <span class="tex">|x|=0.5</span> and is <span class="tex">\frac{V_d}{8Lf_s}</span>. A filter inductor for unipolar switching can be four times smaller.</p>
+    <p><strong>Click 4:</strong> here <span class="tex">\frac{V_d}{2Lf_s}=10</span> A, so the factors are <span class="tex">0.84</span> and <span class="tex">0.24</span>. The dots are results of the time simulation and lie on the curves.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Dead Time (Blanking Time)">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Dead Time (Blanking Time)</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://cdn.hackaday.io/images/1427301433803767342.png" alt="Dead Time (Blanking Time)" style="--w:1040px"><a class="credit" href="https://cdn.hackaday.io/images/1427301433803767342.png" target="_blank" rel="noopener">cdn.hackaday.io</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://cdn.hackaday.io/images/1427301433803767342.png" alt="Dead Time (Blanking Time)" style="--w:1040px"><a class="credit" href="https://cdn.hackaday.io/images/1427301433803767342.png" target="_blank" rel="noopener">cdn.hackaday.io</a></figure>
     </div>
     <div class="txt">
       <p class="t2">Off periods are added to compensate with non-zero turn-off time</p>
@@ -940,11 +1121,16 @@
 
 <section class="slide" data-title="Dead Time">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Dead Time</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.05">
     <div class="txt">
-      <p class="t1">Introduces non-linearity between Vref and Vo.</p>
-      <p class="t1">Pulses shorter than dead-time will be omitted (introduce harmonics)</p>
-      <p class="t1">Vref can be increased to compensate for the off period.</p>
+      <p class="t2">Introduces non-linearity between Vref and Vo.</p>
+      <p class="t2">Pulses shorter than dead-time will be omitted (introduce harmonics)</p>
+      <p class="t2">Vref can be increased to compensate for the off period.</p>
+      <div class="callout" data-step="1"><span class="tex">\Delta V_o=\dfrac{2t_\Delta}{T_s}V_d</span></div>
+      <p class="t3" data-step="1">1 µs, 20 kHz, 400 V: <b>16 V</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B13_dead_time_pulses.svg" alt="Ideal pulses, gate signals with dead time and the leg voltage for positive load current" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -952,6 +1138,8 @@
     <p><span class="tex d">\Delta V_o=\frac{2t_\Delta}{T_s}V_d</span></p>
     <p>with a sign opposite to <span class="tex">i_o</span>. Example: 1 µs at 20 kHz gives <span class="tex">2\cdot0.02=4\%</span> of <span class="tex">V_d</span>.</p>
     <p>The error jumps when the current changes its sign. In an inverter this produces low-order harmonics (5th, 7th) near the zero crossings of the current. Controllers measure the current and correct <span class="tex">v_{ref}</span> by the known error. Pulses shorter than the dead time vanish completely.</p>
+    <p><strong>The figure</strong> shows one leg with positive load current. The violet bands are the dead times: both transistors are off. The current flows through the lower diode, and <span class="tex">v_{AN}</span> stays zero. So each pulse starts later by <span class="tex">t_\Delta</span> and ends in time. The third pulse is shorter than <span class="tex">t_\Delta</span> and disappears completely.</p>
+    <p>With negative load current the upper diode conducts in the dead time, and each pulse becomes <em>longer</em> by <span class="tex">t_\Delta</span>. <strong>Click 1:</strong> in the full bridge one leg loses and the other one gains, therefore the factor 2: <span class="tex">2\cdot0.02\cdot400=16</span> V.</p>
   </aside>
 </section>
 
@@ -959,7 +1147,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge as a DC Converter</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/A13_pwm_generator.svg" alt="Comparator of a constant reference and a triangular carrier gives the PWM output" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A13_pwm_generator.svg" alt="Comparator of a constant reference and a triangular carrier gives the PWM output" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Operate it with Constant Reference Voltage</p>
@@ -978,7 +1166,7 @@
       <p class="t1" data-step="1">Just change the reference voltage with a sinusoid</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://i.stack.imgur.com/KLyAy.png" alt="Full Bridge as an Inverter" style="--w:1280px"><a class="credit" href="https://i.stack.imgur.com/KLyAy.png" target="_blank" rel="noopener">i.stack.imgur.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://i.stack.imgur.com/KLyAy.png" alt="Full Bridge as an Inverter" style="--w:1280px"><a class="credit" href="https://i.stack.imgur.com/KLyAy.png" target="_blank" rel="noopener">i.stack.imgur.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -991,7 +1179,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge as an Inverter, live</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <div class="embed live"><iframe data-src="../../shared/interactive/full_bridge_pwm_explorer.html?embed&amp;mode=uni&amp;ref=sine&amp;view=wf" title="Full-bridge PWM explorer, sine reference" allowfullscreen style="--z:1.2"></iframe></div>
+      <div class="embed live"><iframe data-src="../../shared/interactive/full_bridge_pwm_explorer.html?embed&amp;mode=uni&amp;ref=sine&amp;view=wf" title="Full-bridge PWM explorer, sine reference" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
@@ -1004,7 +1192,7 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Full Bridge as an Inverter</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/A13_sine_pwm.svg" alt="Sinusoidal reference and PWM output" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A13_sine_pwm.svg" alt="Sinusoidal reference and PWM output" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Will be covered in detail in the following weeks</p>

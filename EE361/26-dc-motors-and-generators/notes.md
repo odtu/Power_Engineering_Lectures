@@ -42,12 +42,18 @@ $V_tI_a$ is the input of the armature only. If the field is supplied from the sa
 
 The efficiency is low at light load, because the constant losses dominate, and highest where the variable loss $I_a^2R_a$ equals the constant losses.
 
+**The curves** belong to the 10 kW shunt motor of the example at the end of this lecture: 200 V, $R_a = 0.24\ \Omega$, 5 A of field current, 250 W of friction. The constant losses are $1000 + 250 = 1250$ W.
+
+**Click 3, why this point?** The loss per watt of input is roughly $\frac{P_{constant}}{V_tI_a} + \frac{I_aR_a}{V_t}$. The first part falls with the current, the second one grows, and their sum is smallest where they are equal. That gives $I_a = \sqrt{1250/0.24} = 72$ A. The exact maximum is a little earlier, at 67 A, because the input also contains the constant field power. The maximum is very flat: 83.5 % at the rated 54.9 A, 83.8 % at the peak.
+
 ## 8. Efficiency
 For a generator the output is electrical and the input is the shaft power. The second form is the practical one: the electrical output is easy to measure, the shaft torque is not. So you determine the losses and add them.
 
 Example: a generator delivers 10 kW with 1.2 kW of losses. The shaft must supply 11.2 kW, and $\eta = 10/11.2 = 89.3$ %.
 
 Do not subtract the losses from the electrical output. For a generator they come on top of it.
+
+**The figure** is the answer to the question on the power flow slide. It shows this example for a shunt generator, with powers in kW: rotational loss 0.3, armature copper 0.5, field copper 0.4. The rotational loss is now the **first** to be subtracted, because the power enters at the shaft. $E_aI_a = 10.9$ kW is again the point where mechanical power becomes electrical power. The widths of the losses are enlarged.
 
 ## 9. DC Machine Types
 The armature is the same in all four; only the field connection differs. As a result the flux depends on something else in each case: on the armature current in the series machine, on the terminal voltage in the shunt machine, on both in the compound machine, and on nothing but its own supply in the separately excited one.
@@ -85,6 +91,8 @@ $$E_a = K_aK_f\,\omega_mI_f,\qquad T = K_aK_f\,I_aI_f$$
 
 The torque has the form $i_1i_2\,dM/d\theta$ from the lecture on multiply excited systems, with $K_aK_f$ in place of $dM/d\theta$. Above the knee these formulas give too much flux. Use the measured curve there.
 
+**The figure** compares the measured curve of the last slide with the linear formula. Up to 1 A the two agree within a few volts. At 2 A the formula gives 400 V, but the machine has only 267 V. The torque per ampere is too high by the same factor of 1.5. Near zero the formula fails too, because it leaves out the remanent flux, which alone gives 14 V.
+
 ## 14. We have a motor running at constant speed under constant load.
 **Click 1: the load increases suddenly.** Follow the chain:
 
@@ -94,6 +102,8 @@ The torque has the form $i_1i_2\,dM/d\theta$ from the lecture on multiply excite
 4. The speed settles where the torques are equal again.
 
 The motor finds the new operating point by itself, without a controller. Example: $V_t = 200$ V, $R_a = 0.2\ \Omega$. If the torque doubles and the current goes from 25 to 50 A, $E_a$ falls from 195 to 190 V, so the speed drops by only 2.6 %.
+
+**Click 2** shows the chain as curves, for the example motor of this course (200 V, 0.2 Ω, $K_a\Phi = 1.21$, $J = 0.4$ kg·m²). At $t = 0$ the load torque doubles from 30 to 60 N·m. The gap between the dashed line and the motor torque is what slows the rotor. As $E_a$ falls from 195 to 190 V, the current rises from 25 to 50 A and closes the gap. All curves have the time constant $JR_a/(K_a\Phi)^2 = 55$ ms. The inductance is neglected.
 
 ## 15. Load change, live
 Increase the load torque and watch the four quantities of the last slide: speed falls slightly, $E_a$ falls, $I_a$ rises, and the power taken from the supply rises.
@@ -108,6 +118,8 @@ For a motor with constant flux the speeds are proportional to the induced voltag
 $$\frac{\omega_0-\omega_{rated}}{\omega_{rated}} \approx \frac{I_aR_a}{V_t - I_aR_a}$$
 
 With 200 V and a drop of 12 V this is $12/188 = 6.4$ %. The definition has the same form as the voltage regulation of a transformer: no load minus full load, divided by full load.
+
+**Click 2.** With constant flux the speed is proportional to $E_a$. Without load $E_a = V_t$, at full load $E_a = V_t - I_aR_a$, so the speeds can be replaced by voltages. For the example motor $I_aR_a = 50\cdot0.2 = 10$ V. The result is the same as from the speeds in the figure: $(1579-1500)/1500 = 5.3$ %. A small armature resistance means a small speed regulation. Note that the speed axis does not start at zero.
 
 ## 17. Now let's operate as a generator
 **Click 1.** The speed is constant, so $E_a$ is constant as long as the flux is. More armature current gives a larger drop:
@@ -131,12 +143,18 @@ Voltage regulation compares the terminal voltage without load to the one at full
 
 Example: 230 V at no load and 215 V at full load give $(230-215)/215 = 7.0$ %. The divisor is the full-load value. Dividing by the no-load voltage is a common mistake.
 
+**The figure** shows the example. The curve bends down because of armature reaction. In this example 10 V are lost in $R_a$ and 5 V by the weaker flux. The voltage axis does not start at zero.
+
 ## 20. Armature Reaction
 The armature winding is a coil too, and its current makes its own field. Its axis is perpendicular to the main field, along the brush axis.
 
 Under each pole this field adds on one side and subtracts on the other. For the N pole of the next figure the flux density increases in the upper half and decreases in the lower half. At the S pole it is the other way round. So the distribution is not uniform any more: the flux crowds at one pole tip.
 
 If the iron were linear, the gain and the loss would be equal and the total flux would not change.
+
+**The figure** looks at the N pole and draws the flux density along the height of its face. The main field is uniform. The armature field grows from the middle to the tips, because a line that is further out encloses more armature conductors. It has one direction in the upper half and the other in the lower half. The sum is large at the upper tip and small at the lower tip.
+
+The red area is lost by saturation: the iron of the upper tip cannot carry the additional flux. In this example the armature field is half of the main field at the tips, and the flux per pole falls by 5 %. The saturation curve is an assumption with a realistic shape. For the opposite current direction upper and lower are exchanged.
 
 ## 21. Armature Reaction
 **Lower figure:** main field to the right, armature field downward, and the sum is tilted. The magnetic neutral axis (MNA), where a conductor sees no flux, turns away from the geometrical one (GNA). In a generator it moves with the rotation, here clockwise.
@@ -154,21 +172,32 @@ The field on the left is a computed one. Raise the armature current and watch th
 
 At zero current the neutral axis is exactly between the poles.
 
-## 23. Shunt Wound DC Machine
+## 23. Armature Reaction: Interpoles and Compensating Winding
+Shifting the brushes helps only for one load and one direction of the current. Larger machines remove the cause.
+
+The figure shows a motor that turns anticlockwise. Its armature conductors carry current into the page on the left and out of the page on the right. By the right-hand rule their field points **down**.
+
+**Click 1, interpoles.** They stand exactly where the brushes switch the coils. Their field points up. It is made a little stronger than the armature field at this place, and the rest induces a voltage in the switched coil that helps its current to reverse. So the brushes do not spark. In a motor the interpole has the polarity of the main pole that the conductors have just left: at the top they come from S, so the interpole is S.
+
+**Click 2, compensating winding.** The green conductors lie in slots of the pole faces. Compare each with the red conductor beside it: the signs are opposite. The two fields cancel under the pole, and the flux density there stays uniform.
+
+**Click 3.** Both windings carry $I_a$ itself. The correction grows with the load and reverses with the current, without any control. Interpoles are found in most machines above about 1 kW. The compensating winding is expensive and used only in large machines or in drives with fast and heavy load changes, such as rolling mills.
+
+## 24. Shunt Wound DC Machine
 In the shunt machine the field winding is parallel to the armature, so it sees the terminal voltage: $V_f = V_t$ and $I_f = V_t/R_f$.
 
 The currents add at the node. For a motor $I_t = I_a + I_f$. For a generator the armature supplies both: $I_a = I_L + I_f$. The field current is small, usually a few per cent of the rated current.
 
 At constant supply voltage the flux is constant, and the machine behaves like a separately excited one.
 
-## 24. Shunt Motor
+## 25. Shunt Motor
 With a constant $V_t$ the field current is constant, so only the small drop $I_aR_a$ changes the speed. From no load to full load it falls by 5 to 15 %. This suits machine tools, fans and pumps, where the speed should not depend much on the load.
 
 Armature reaction weakens the flux slightly at high load, which raises the speed and makes the curve even flatter.
 
 Never open the field circuit while the motor runs. The flux falls to the residual value, and a lightly loaded motor accelerates to a dangerous speed.
 
-## 25. Shunt DC Generator
+## 26. Shunt DC Generator
 **Yes**, if the iron has some remanent flux.
 
 1. The rotor turns, and the residual flux gives a small voltage $E_{ar}$.
@@ -177,7 +206,7 @@ Never open the field circuit while the motor runs. The flux falls to the residua
 
 The staircase climbs between curve and line until they cross at **P**. There the voltage is just enough for its own field current. In reality it is a smooth process: the distance between curve and line is the voltage $L_f\,di_f/dt$ that increases the current. Saturation is necessary. Without it, there would be no stable point.
 
-## 26. Shunt DC Generator
+## 27. Shunt DC Generator
 The slope of the field line is the field resistance $R_f$.
 
 - $R_{f1}$, $R_{f2}$: the lines cross the curve high up, and the generator builds up to $V_{t1}$ or $V_{t2}$.
@@ -186,14 +215,14 @@ The slope of the field line is the field resistance $R_f$.
 
 If a shunt generator does not build up, there are four things to check: residual flux, polarity of the field connection, field resistance, and speed. A lower speed lowers the whole curve, so for each resistance there is also a critical speed.
 
-## 27. Voltage build-up, live
+## 28. Voltage build-up, live
 Let it run once with 100 %. The rise is slow at first, then fast, then slow again, exactly like the distance between the curve and the line (green arrow).
 
 - Raise the field resistance above the critical value: the voltage stays near the residual value.
 - Go back to 100 % and lower the speed: the curve sinks, and below some speed there is no build-up either.
 - Reverse the field connection: the first small current makes a flux against the residual one, and the voltage goes down instead of up. In practice you exchange the two field wires.
 
-## 28. Shunt DC Generator
+## 29. Shunt DC Generator
 The terminal voltage of a shunt generator has a third reason to fall. Click 1 shows the curve.
 
 - Armature resistance drop $I_aR_a$.
@@ -202,38 +231,38 @@ The terminal voltage of a shunt generator has a third reason to fall. Click 1 sh
 
 The third effect gets stronger with load, and the current reaches a maximum. If you reduce the load resistance further, both voltage **and** current fall. At a short circuit there is no field voltage, and only the residual flux drives a current. So a shunt generator protects itself in a slow short circuit, but a sudden one still gives a large current at first.
 
-## 29. Series Wound DC Machine
+## 30. Series Wound DC Machine
 In the series machine the load current flows through the armature and the field winding: $I_f = I_a = I_L$. The field winding has few turns of thick wire, because its resistance adds to the loss: the total is $R_a + R_f$.
 
 As a generator it needs a closed load circuit to build up a voltage at all. Without load there is no field current, and only the small residual voltage appears.
 
-## 30. Series Wound DC Machine
+## 31. Series Wound DC Machine
 If the supply is AC, the current reverses every half period, in the armature and in the field at the same time. Try the right-hand rule: reverse $I$ **and** $B$, and the force $I\,\vec{l}\times\vec{B}$ is unchanged. The torque is proportional to $i^2$, so it pulsates but never reverses.
 
 The motor runs, with some differences to DC. The windings now have a reactance that reduces the voltage and the power factor, the poles must be laminated because of eddy currents, and commutation is harder. The next slide shows it in motion.
 
-## 31. Universal motor, live
+## 32. Universal motor, live
 Watch one conductor under the left pole. When its current changes from cross to dot, the pole changes from N to S at the same moment, and the red force arrow still points in the same direction.
 
 Compare the curves: the torque has twice the frequency of the current. Its mean is half its peak.
 
 Now choose the permanent magnet. The flux is constant, so the torque reverses with the current. The mean is zero, and the rotor only shakes. This is why a toy motor with magnets does not run on AC. With DC, both motors run.
 
-## 32. Universal Motor
+## 33. Universal Motor
 A hand drill is the typical use. You can see the stator with its two field coils, the commutator end and the gearbox.
 
 The universal motor runs at 10 000 rpm and more. Power is torque times speed, so a fast motor is small and light for its power, and the gearbox brings the speed down. The disadvantages are noise, brush wear and moderate efficiency. In tools that run only a few minutes this is acceptable; cordless tools often use brushless motors instead.
 
-## 33. What is the origin of AC/DC band's name?
+## 34. What is the origin of AC/DC band's name?
 A joke with a serious point. The letters on the band's logo describe exactly the motor of the last slides. Where did they find them? See the next two slides.
 
-## 34. What is the origin of AC/DC band's name?
+## 35. What is the origin of AC/DC band's name?
 On a sewing machine. According to the band, the sister of the two guitarists saw the letters there. A sewing machine needs a motor that starts with high torque, reaches a high speed and can be controlled with a foot pedal. A series motor does all of this.
 
-## 35. What is the origin of AC/DC band's name?
+## 36. What is the origin of AC/DC band's name?
 The name plate gives voltage, frequency range and AC-DC: a universal motor. The wide frequency range is possible because the motor has no rotating field, so its speed does not depend on the frequency. An induction motor would turn at different speeds at 50 and 60 Hz.
 
-## 36. Series Wound DC Motor
+## 37. Series Wound DC Motor
 The equations of the series motor, with the current through both resistances:
 
 $$V_t = E_a + (R_a + R_f)I_a,\qquad E_a = K_a\omega_m\phi,\qquad \phi = K_sI_a$$
@@ -244,12 +273,25 @@ $$\omega_m = \frac{V_t}{\sqrt{K_aK_s\,T_e}} - \frac{R_a+R_f}{K_aK_s}$$
 
 The first term decides the shape: speed falls with the square root of the torque. The linear flux relation holds only below saturation.
 
-## 37. Series DC Motor
+## 38. Series Wound DC Motor: Speed-Torque Derivation
+The three equations of the last slide give the whole characteristic.
+
+**Clicks 1 and 2.** Replace the flux in $E_a = K_a\omega_m\phi$ by $K_sI_a$. Then divide the voltage equation by $K_aK_sI_a$ and insert the current from the torque equation. In a shunt motor the torque appears in a small correction term. Here it stands under the main term, so the speed depends strongly on the load.
+
+**The figure** compares two motors with the same rated point: 200 V, 50 A, 1500 rpm. The series motor has $R_a + R_f = 0.3\ \Omega$. From $E_a = 185$ V follows $K_aK_s = 185/(157.1\cdot50) = 0.0236$ and a rated torque of 58.9 N·m.
+
+**Click 3.** The torque grows with $I_a^2$, so twice the torque needs only $\sqrt2$ times the current. The speed falls to 1025 rpm. The motor takes less power from the supply for a heavy load, which is good for a train that starts on a slope.
+
+**Click 4.** With 1 % of the torque the current is 5 A. The flux is a tenth, and the speed would be ten times higher. The rotor breaks long before. This is the calculation behind the warning on the next slide.
+
+The formula assumes linear iron. Above rated current the iron saturates, and the real torque is lower than $K_aK_sI_a^2$.
+
+## 39. Series DC Motor
 At low speed the torque is very large, at high speed it is small. Without saturation the torque falls with the square of the speed, $T \propto V_t^2/\omega^2$. Under a heavy load the motor slows down, so the power it takes rises much less than the torque.
 
 Follow the curve to the right: if the load torque goes to zero, the speed grows without limit. No load means a small current, hence little flux, and a rotor with little flux must turn very fast to induce $E_a \approx V_t$. The rotor can burst from centrifugal force. So a series motor is always coupled firmly to its load, never with a belt that could slip off. Small universal motors survive because their own friction is a load.
 
-## 38. Series DC Motor
+## 40. Series DC Motor
 Three views of the same motor.
 
 - **Torque over current:** a parabola at first, $T_a \propto I_a^2$. When the iron saturates, the flux is constant and the curve becomes a straight line. The shaft torque $T_{sh}$ is smaller by the friction and core loss torque.
@@ -258,17 +300,19 @@ Three views of the same motor.
 
 Compare with a shunt motor: twice the torque needs twice the current there. The series motor needs only $\sqrt{2} = 1.41$ times.
 
-## 39. Series DC Motor
+## 41. Series DC Motor
 Traction is the classical use. A train needs its highest torque to start and a small torque at full speed, and that is the natural curve of the series motor. The load is always there, because the motor is geared to the axle. Cranes and hoists need the same high starting torque.
 
 Two series motors that drive two axles also share the load well, since their speed changes strongly with torque. Modern trains use three-phase motors with inverters, which are programmed to a similar torque curve.
 
-## 40. Series DC Generator
+## 42. Series DC Generator
 In a series generator the flux depends on the load current. Without load there is almost no voltage. With increasing load the voltage rises, until saturation and the resistive drop make it fall again. A consumer who wants a constant voltage cannot use this.
 
 The rising part has special uses, for example as a booster in series with a long line, where the additional voltage compensates the drop of the line. The effect is also used in compound machines, on the next slide.
 
-## 41. Compound DC Machines
+**The right figure** shows this characteristic at constant speed. $E_a$ is the magnetization curve, because the load current is also the field current. The terminal voltage is lower by $I_a(R_a+R_f)$. It rises from the remanent value to a maximum and then falls.
+
+## 43. Compound DC Machines
 Both windings sit on the same poles, so their ampere-turns add: $N_{sh}I_{sh} \pm N_{se}I_{se}$.
 
 - **Cumulative** (plus): the flux grows with load. As a motor it has a high starting torque and still a finite no-load speed, thanks to the shunt field.
@@ -276,7 +320,7 @@ Both windings sit on the same poles, so their ampere-turns add: $N_{sh}I_{sh} \p
 
 The figure shows the long shunt: the shunt field lies directly across the output, parallel to the armature **and** the series field together. In the short shunt it is connected across the armature only.
 
-## 42. Compound DC Generators
+## 44. Compound DC Generators
 The voltage of a shunt generator falls with load. A series winding adds flux with load and compensates the drop. The number of its turns decides the result.
 
 - **Flat-compounded:** the voltage at full load equals the no-load voltage. The regulation is zero at this point; between them the voltage is slightly higher.
@@ -284,19 +328,19 @@ The voltage of a shunt generator falls with load. A series winding adds flux wit
 - **Under-compounded:** falls a little.
 - **Differentially compounded:** falls quickly and limits the current, which was useful for welding.
 
-## 43. Example
+## 45. Example
 Write down what is given before you start: shunt motor, rated shaft power 10 kW, 200 V, field resistance 40 Ω, constant friction loss 250 W. The load power depends on the speed: $P_l = 3.9\cdot10^{-3}n^2$ with $n$ in rpm.
 
 A shunt field sees the full supply voltage, so one number follows at once: $I_f = 200/40 = 5$ A.
 
-## 44. Example
+## 46. Example
 At steady state the motor's shaft power equals the load power:
 
 $$3.9\cdot10^{-3}\,n^2 = 10\,000 \;\Rightarrow\; n = \sqrt{2.564\cdot10^6} = 1601\ \text{rpm}$$
 
 That is all: the load curve alone gives the speed when the power is known. In rad/s it is $\omega = 167.7$, and the shaft torque is $10\,000/167.7 = 59.6$ N·m.
 
-## 45. Example
+## 47. Example
 1. $I_f = 5$ A, so the table gives $E_a = 175$ V **at 1500 rpm**.
 2. Correct for the speed: $E_a = 175\cdot1601/1500 = 186.8$ V.
 3. The converted power covers output and friction: $P_{em} = 10\,000 + 250 = 10\,250$ W.
@@ -305,7 +349,7 @@ That is all: the load curve alone gives the speed when the power is known. In ra
 
 The two common mistakes are to forget the speed correction and to forget the 250 W.
 
-## 46. Example
+## 48. Example
 The terminals supply armature and field:
 
 $$I_t = I_a + I_f = 54.9 + 5 = 59.9\ \text{A}$$
@@ -314,7 +358,7 @@ Input: $P_{in} = 200\cdot59.9 = 11\,973$ W. Efficiency: $10\,000/11\,973 = 83.5$
 
 Check with the losses: field $200\cdot5 = 1000$ W, armature $54.9^2\cdot0.24 = 723$ W, friction 250 W. The sum is 1973 W, which is exactly the difference of input and output.
 
-## 47. Summary
+## 49. Summary
 One pair of equations, four field connections.
 
 - **Separately excited:** full control, needs a second supply.
@@ -323,3 +367,5 @@ One pair of equations, four field connections.
 - **Compound:** a mixture that you can design, for example for constant voltage.
 
 To solve any problem: draw the circuit, write where the field current comes from, take $E_a$ from the magnetization curve and correct it for speed, then use the power balance.
+
+The table collects the four types. "Compound" means the cumulative connection here.

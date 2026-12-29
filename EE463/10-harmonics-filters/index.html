@@ -24,12 +24,15 @@
 
 <section class="slide" data-title="Harmonics">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Harmonics</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.92">
     <div class="txt">
       <h3 class="t2">You have already seen the problem:</h3>
       <table class="tb"> <thead> <tr> <th>Rectifier</th> <th>Grid current THD</th> </tr> </thead> <tbody> <tr> <td>Single phase, large L</td> <td>48 %</td> </tr> <tr> <td>Three phase, large L</td> <td>31 %</td> </tr> <tr> <td>Single phase, C filter</td> <td>100–150 %</td> </tr> </tbody> </table>
       <p class="t2">Harmonics heat transformers and neutral lines, and distort the voltage of your neighbours</p>
       <p class="t2">Ref: Lander CH7, Ericsson CH10,CH14</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_three_currents.svg" alt="Grid current and harmonic spectrum of three rectifiers" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -40,6 +43,7 @@
     <li>Single phase with a capacitor: short pulses, often above 100 %.</li>
     </ul>
     <p>Harmonic currents transfer no power as long as the voltage is a sine wave, but they add to the rms value, and so to the heat in cables and transformers. They also cause voltage drops across the grid impedance, so everyone connected to the same line gets a distorted voltage.</p>
+    <p><strong>The figure</strong> shows one period of each current and its spectrum in percent of the fundamental. The square wave has all odd harmonics with <span class="tex">1/h</span>: 33, 20, 14 %. In the three-phase block the third, ninth and so on are missing. The pulses of the capacitor filter have a third harmonic that is almost as large as the fundamental. The last case is calculated for 470 µF, 100 Ω and a small grid inductance; without this inductance the pulses are even shorter and the THD higher.</p>
   </aside>
 </section>
 
@@ -47,7 +51,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Delta or Wye Connections</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/delta_wye_harmonics.svg" alt="Delta or Wye Connections" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/delta_wye_harmonics.svg" alt="Delta or Wye Connections" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <h3 class="t2">3rd, 9th, 15th... harmonics are in phase in all three lines</h3>
@@ -88,7 +92,7 @@
       <p class="t2" data-step="3">Can you draw voltage, current waveforms without filter?</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="../img/single_phase_filter.svg" alt="Filters" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/single_phase_filter.svg" alt="Filters" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -115,7 +119,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Filters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/single_phase_filter_L.svg" alt="Filters" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/single_phase_filter_L.svg" alt="Filters" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -142,7 +146,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Filters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/single_phase_filter_C.svg" alt="Filters" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/single_phase_filter_C.svg" alt="Filters" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -169,7 +173,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Filters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/single_phase_filter_LC.svg" alt="Filters" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/single_phase_filter_LC.svg" alt="Filters" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -190,7 +194,7 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Choose the filter and compare the load voltage (top) with the grid current (bottom) and its harmonics (right).</p>
+    <p>Choose the filter and compare the load voltage (top) with the grid current (middle) and its harmonics (bottom).</p>
     <ul>
     <li><strong>C</strong>, 470 µF, 100 Ω: average 321 V, but 28 A peaks and 157 % THD.</li>
     <li>Increase C: the ripple gets smaller and the THD gets worse.</li>
@@ -203,12 +207,16 @@
 
 <section class="slide" data-title="LC Filter">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>LC Filter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.05">
     <div class="txt">
       <p data-step="1">(Undamped)</p>
       <p class="t1" data-step="2"><span class="tex">f_o =</span> <span data-step="3"><span class="tex">\dfrac{1}{2\pi\sqrt{LC}}</span></span></p>
       <p class="t1" data-step="4">Transfer Function</p>
       <p class="t1" data-step="5"><span class="tex">H(s) = \dfrac{1}{1+LCs^2}</span></p>
+      <p class="t2" data-step="6">Far above <span class="tex">f_o</span>: <span class="tex">|H| \approx \left(\dfrac{f_o}{f}\right)^2</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_lc_divider.svg" alt="LC filter as voltage divider and its gain without damping" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -221,16 +229,21 @@
     <li>Far above: <span class="tex">|H| \approx (f_o/f)^2</span>, which is 40 dB less for every decade.</li>
     </ul>
     <p>Real parts have resistance, so the peak is finite, but it can still be large.</p>
+    <p><strong>Click 6</strong> is the design rule. For 40 dB of attenuation at the switching frequency put <span class="tex">f_o</span> ten times below it. For 100 kHz this means 10 kHz, for example 10 µH and 25 µF. The dashed line in the graph is this approximation; at <span class="tex">10 f_o</span> it is already exact to within 1 %.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="LC Filter with Damping (with the load R)">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>LC Filter with Damping (with the load R)</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1">
     <div class="txt">
       <p class="t1" data-step="1"><span class="tex">H(s) = \dfrac{1}{1 + sL/R + LCs^2}</span></p>
       <p class="t1" data-step="1">Damping Factor</p>
       <p class="t1" data-step="1"><span class="tex">\zeta = \dfrac{L}{2 R \sqrt{LC}}</span></p>
+      <p class="t3" data-step="2">Overshoot after a step: <span class="tex">\exp\left(\dfrac{-\pi\zeta}{\sqrt{1-\zeta^2}}\right)</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_lc_step.svg" alt="LC filter with load resistor and its step response for three damping factors" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -238,6 +251,7 @@
     <p>Compare with the standard form <span class="tex">1 + 2\zeta\,\dfrac{s}{\omega_o} + \dfrac{s^2}{\omega_o^2}</span> and you get</p>
     <p><span class="tex d">\zeta = \frac{L}{2R\sqrt{LC}} = \frac{1}{2R}\sqrt{\frac{L}{C}}</span></p>
     <p>A small R (heavy load) damps well. At <strong>light load</strong> R is large and the damping disappears. And a switching converter with regulated output is not a resistor at all, as we will see. So do not rely on the load for damping.</p>
+    <p><strong>Click 2, the same damping seen in time.</strong> The graph shows the output after the input voltage is switched on. With <span class="tex">\zeta = 0.1</span> the voltage shoots 73 % above its final value and rings for many periods. With <span class="tex">\zeta = 0.707</span> the overshoot is only 4 %. Without any damping the output would reach twice the input voltage. Keep this in mind for the moment when you plug a live cable into your board.</p>
   </aside>
 </section>
 
@@ -245,7 +259,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Damping Factor</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/LC_filter_gain.svg" alt="Damping Factor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/LC_filter_gain.svg" alt="Damping Factor" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t3">Gain at <span class="tex">f_o</span> is <span class="tex">\dfrac{1}{2\zeta}</span>: <span class="tex">\zeta</span> = 0.1 → +14 dB, <span class="tex">\zeta</span> = 0.707 → −3 dB</p>
@@ -305,8 +319,8 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>1. What the Buck Takes from the Supply</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med c2">
-      <figure class="fig"><img src="../img/filter_step_q1_on.svg" alt="1. What the Buck Takes from the Supply" style="--w:100%"></figure>
-      <figure class="fig"><img src="../img/filter_step_q1_off.svg" alt="1. What the Buck Takes from the Supply" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_step_q1_on.svg" alt="1. What the Buck Takes from the Supply" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_step_q1_off.svg" alt="1. What the Buck Takes from the Supply" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t2" data-step="1"> Q1 on: the 5 A inductor current comes from the input </li>
@@ -324,7 +338,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>1. The Input Current Is Chopped</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/filter_step_pulses.svg" alt="1. The Input Current Is Chopped" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_step_pulses.svg" alt="1. The Input Current Is Chopped" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t2" data-step="1"> At 24 V input D = 0.5: the current jumps between 0 and 5 A in every period </li>
@@ -343,8 +357,8 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>The Capacitor Fills the Gaps</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med c2">
-      <figure class="fig"><img src="../img/filter_step_lc_on.svg" alt="The Capacitor Fills the Gaps" style="--w:100%"></figure>
-      <figure class="fig"><img src="../img/filter_step_lc_off.svg" alt="The Capacitor Fills the Gaps" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_step_lc_on.svg" alt="The Capacitor Fills the Gaps" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_step_lc_off.svg" alt="The Capacitor Fills the Gaps" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t2" data-step="1"> Q1 on: C gives the missing 2.5 A. Q1 off: C takes it back </li>
@@ -363,7 +377,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Where Is the Inductor? In the Cable!</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/filter_cap_cable.svg" alt="Where Is the Inductor? In the Cable!" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_cap_cable.svg" alt="Where Is the Inductor? In the Cable!" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t2" data-step="1"> 1 m of supply cable (+ and −) is about 1 µH </li>
@@ -380,11 +394,14 @@
 
 <section class="slide" data-title="The Filter You Did Not Design">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>The Filter You Did Not Design</h2></div></div>
-  <div class="body l-text" style="--fs:1.2">
+  <div class="body l-split even" style="--fs:0.85">
     <div class="txt">
       <p class="t2">1 m of cable, 24 V in, 5 A out, <span class="tex">f_{sw}</span> = 100 kHz (use your own!)</p>
       <table class="tb"> <thead> <tr> <th>Ceramic, real value</th> <th><span class="tex">f_o</span></th> <th>Ripple in the cable (peak)</th> </tr> </thead> <tbody> <tr> <td>47 µF</td> <td>23 kHz</td> <td>0.2 A</td> </tr> <tr> <td>22 µF</td> <td>34 kHz</td> <td>0.4 A</td> </tr> <tr> <td>10 µF</td> <td>50 kHz</td> <td>1.1 A</td> </tr> <tr> <td>4.7 µF</td> <td>73 kHz</td> <td>3.6 A</td> </tr> <tr> <td>2.2 µF</td> <td><strong>107 kHz</strong></td> <td><strong>resonance!</strong></td> </tr> </tbody> </table>
       <p class="t2" data-step="1">X7R loses capacitance under voltage: "10 µF" can be 4–5 µF at 48 V</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_cable_resonance.svg" alt="Ripple current in the cable against the real ceramic capacitance" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -392,6 +409,7 @@
     <p>The first harmonic of the 5 A square wave has a peak of <span class="tex">\dfrac{4}{\pi} \cdot 2.5 = 3.2</span> A. The share in the cable is about <span class="tex">\dfrac{3.2}{(f_{sw}/f_o)^2-1}</span>. For 10 µF: <span class="tex">(100/50)^2 = 4</span>, so <span class="tex">3.2/3 = 1.1</span> A.</p>
     <p>With 2.2 µF the resonance is at 107 kHz, next to <span class="tex">f_{sw}</span>. The filter now amplifies the ripple. <strong>Less</strong> capacitance than planned is dangerous.</p>
     <p>Click 1: this happens easily. An X7R part marked 10 µF can have only 4 to 5 µF at 48 V. Read the curve &quot;capacitance against DC voltage&quot;.</p>
+    <p><strong>The graph</strong> is the same formula for every capacitance, with 20 mΩ of cable resistance. The points are the rows of the table. The purple arrow is the voltage effect: the part that you bought as 10 µF moves to the left, towards the resonance. On the left side of the resonance, with even less capacitance, the filter does not filter at all, because <span class="tex">f_{sw}</span> is below <span class="tex">f_o</span>.</p>
   </aside>
 </section>
 
@@ -399,7 +417,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Effect 1: The Input Voltage Shakes</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/filter_cap_ripple.svg" alt="Effect 1: The Input Voltage Shakes" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_cap_ripple.svg" alt="Effect 1: The Input Voltage Shakes" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t3" data-step="1"> Quick estimate: <span class="tex">\Delta V \approx \dfrac{I_o D(1-D)}{f_{sw} C}</span> = 1.25 V for 10 µF. The cable makes it 1.6 V </li>
@@ -419,7 +437,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Effect 2: The Electrolytic Gets Hot</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/filter_cap_heating.svg" alt="Effect 2: The Electrolytic Gets Hot" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_cap_heating.svg" alt="Effect 2: The Electrolytic Gets Hot" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t3" data-step="1"> An electrolytic alone takes almost all of the 2.5 A. Its ESR heats it: <span class="tex">I^2 \cdot ESR \approx</span> 1.6 W </li>
@@ -438,7 +456,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Effect 3: Low Voltage Limit: High Current</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/filter_step_constant_power.svg" alt="Effect 3: Low Voltage Limit: High Current" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_step_constant_power.svg" alt="Effect 3: Low Voltage Limit: High Current" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t3" data-step="1"> Your controller keeps the output at 60 W, so the input power is constant too </li>
@@ -450,6 +468,30 @@
     <p>Click 1: the controller keeps 12 V and 5 A at the output, whatever the input does. The input power stays 60 W, so <span class="tex">I_{in} = P/V_{in}</span> is a hyperbola.</p>
     <p>Click 2: the grey line is a resistor. If its voltage falls, its current falls. For the buck the current <strong>rises</strong>. The converter behaves like a negative resistance for small changes, <span class="tex">r = -V^2/P</span>. At 24 V this is −9.6 Ω. It feeds energy into a resonance instead of damping it, and an input filter without damping can oscillate.</p>
     <p>Click 3: the highest input current is at the lowest voltage: <span class="tex">60/20 = 3</span> A, and a little more because of the losses. Choose cables, connector, fuse and the current limit of the supply for this point.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Effect 3: The Buck Is a Negative Resistor">
+  <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Effect 3: The Buck Is a Negative Resistor</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2"><span class="tex">P = V_{in} I_{in}</span> is constant, so</p>
+      <div class="callout" data-step="1"><span class="tex">r = \dfrac{dV_{in}}{dI_{in}} = -\dfrac{V_{in}^2}{P}</span></div>
+      <p class="t3" data-step="1">60 W: −9.6 Ω at 24 V, <b>−6.7 Ω</b> at 20 V</p>
+      <p class="t2" data-step="2">The input filter is stable only if <span class="tex">\; R > \dfrac{L}{C\,|r|}</span></p>
+      <p class="t3" data-step="3">10 µH, 22 µF at 20 V: 68 mΩ needed, the coil has 20 mΩ. An electrolytic damps it</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_negative_resistance.svg" alt="Input voltage after a load step: growing oscillation without damping, quiet with an electrolytic capacitor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Write <span class="tex">I = P/V</span> and differentiate: <span class="tex">\dfrac{dI}{dV} = -\dfrac{P}{V^2}</span>. The inverse is the resistance for small changes. It is smallest, and therefore most dangerous, at the lowest input voltage and full power.</p>
+    <p><strong>Click 2.</strong> For small changes the filter with its series resistance <span class="tex">R</span> and the converter obey</p>
+    <p><span class="tex d">s^2 + s\left(\frac{R}{L} - \frac{1}{C|r|}\right) + \frac{1}{LC}\left(1 - \frac{R}{|r|}\right) = 0</span></p>
+    <p>The coefficient of <span class="tex">s</span> is the damping. The resistance of the coil damps, the converter takes damping away. The oscillation dies out only if the bracket is positive, which is the condition on the slide.</p>
+    <p><strong>Click 3 and the graphs.</strong> An inductor of 10 µH is added at the input, and the load steps from 30 to 60 W. Without damping the oscillation at 10.7 kHz grows until the converter switches off or a part fails. With 100 µF and 0.3 Ω in parallel it disappears after one swing.</p>
+    <p>One restriction: the converter behaves like this only up to the bandwidth of its control loop, here assumed to be faster than 10.7 kHz. The 1 µH of the cable alone resonates at a much higher frequency, where the controller no longer reacts. So this problem comes with a real input inductor.</p>
   </aside>
 </section>
 
@@ -465,7 +507,7 @@
       <p class="t2" data-step="1">This is the parallel damped LC filter: L is your cable, <span class="tex">R_d</span> is the ESR</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/filter_cap_fix.svg" alt="Two Kinds of Capacitors" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/filter_cap_fix.svg" alt="Two Kinds of Capacitors" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -482,7 +524,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Parallel Damped LC Filter</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/parallel_damped_LC.svg" alt="Parallel Damped LC Filter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/parallel_damped_LC.svg" alt="Parallel Damped LC Filter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2" data-step="1">Detailed calculations given in the <a href="http://www.ti.com/lit/an/snva538/snva538.pdf" target="_blank" rel="noopener">handouts</a></p>
@@ -500,13 +542,34 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Parallel Damped LC Filter</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/parallel_damped_LC2.svg" alt="Parallel Damped LC Filter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/parallel_damped_LC2.svg" alt="Parallel Damped LC Filter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Both filters have the same L and C, with <span class="tex">f_o \approx 1.8</span> kHz.</p>
     <p>The undamped filter has a peak of about 15 dB: a disturbance at 1.8 kHz becomes more than five times larger. With the damping branch the peak is only 3 to 4 dB, at a lower frequency because <span class="tex">C_d</span> adds to C.</p>
     <p>Above 5 kHz the curves are the same and reach −30 dB at 10 kHz. So parallel damping costs only one extra capacitor, no attenuation. This makes it the most popular choice.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Parallel Damping: Choose C_d and R_d">
+  <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Parallel Damping: Choose <span class="tex">C_d</span> and <span class="tex">R_d</span></h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t3">Even the best <span class="tex">R_d</span> leaves a peak, set by <span class="tex">n = C_d/C</span>:</p>
+      <div class="callout" data-step="1"><span class="tex">|H|_{max} = 1 + \dfrac{2}{n}</span></div>
+      <p class="t2" data-step="2"><span class="tex">C_d = 4\,C</span>: gain 1.5, with <span class="tex">R_d \approx \sqrt{L/C}</span></p>
+      <p class="t3" data-step="3">Your board, 1 µH and 22 µF: <span class="tex">\sqrt{L/C}</span> = 0.21 Ω<br>100 µF with an ESR of 0.3 Ω: gain <b>1.7</b>. Good enough</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_damping_choice.svg" alt="Highest gain of the parallel damped filter against damping resistor for four damping capacitors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The graph shows the highest gain at any frequency for each choice of <span class="tex">R_d</span>. If <span class="tex">R_d</span> is too small, <span class="tex">C_d</span> is just more capacitance, and the peak is only moved to a lower frequency. If <span class="tex">R_d</span> is too large, the damping branch is not connected. Between the two there is a minimum. The same reasoning applied to the RC snubber.</p>
+    <p><strong>Where <span class="tex">1 + 2/n</span> comes from.</strong> With <span class="tex">u = f/f_o</span> the gain is <span class="tex">\dfrac{1}{|1-(1+n)u^2|}</span> for <span class="tex">R_d = 0</span> and <span class="tex">\dfrac{1}{|1-u^2|}</span> for <span class="tex">R_d = \infty</span>. The two curves cross where <span class="tex">(1+n)u^2 - 1 = 1 - u^2</span>, so at <span class="tex">u^2 = \dfrac{2}{2+n}</span>. At this frequency the gain is <span class="tex">\dfrac{2+n}{n}</span> for <strong>every</strong> <span class="tex">R_d</span>. No choice of <span class="tex">R_d</span> can go below it, and the best one has its maximum exactly there.</p>
+    <p><strong>Click 2.</strong> The dots mark the best <span class="tex">R_d</span>: 1.7, 1.2, 0.97 and 0.81 times <span class="tex">\sqrt{L/C}</span> for <span class="tex">n</span> = 1, 2, 4 and 10. So the simple rule is right for <span class="tex">n = 4</span>. More than that brings little.</p>
+    <p><strong>Click 3.</strong> The electrolytic of the project gives <span class="tex">n = 4.5</span> and <span class="tex">R_d = 1.4\sqrt{L/C}</span>. The curve is flat, so an ESR between 0.1 and 0.4 Ω is fine. At low temperature the ESR of an electrolytic can be several times higher; check the datasheet.</p>
   </aside>
 </section>
 
@@ -528,13 +591,16 @@
 
 <section class="slide" data-title="Checklist for Hardware Demo">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Checklist for Hardware Demo</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.92">
     <div class="txt">
       <ul><li class="t2"> Electrolytic across the input? You can solder it on the terminals, no new PCB </li>
         <li class="t2"> Ceramics next to Q1 and Q2. Check their real value at 48 V </li>
         <li class="t2"> Short supply cables, + and − twisted together </li>
         <li class="t2"> Connect with the output off. Set the voltage and the current limit, then press Output </li>
         <li class="t2"> Never plug in a cable that is already at 48 V: the board can see almost 90 V </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_hot_plug.svg" alt="Voltage on the board after plugging in a live 48 V cable" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -545,6 +611,7 @@
     <li><strong>Order:</strong> the output of the supply off, connect, set voltage and current limit, then switch on.</li>
     <li><strong>Never plug in a live cable.</strong> The empty ceramic capacitor and the cable inductance form an undamped LC circuit. A voltage step of 48 V makes the capacitor swing to almost twice this value, about 90 V. An 80 V MOSFET or a 60 V controller is destroyed before you see anything. The electrolytic with its ESR also reduces this overshoot.</li>
     </ul>
+    <p><strong>The graph</strong> is the last point, solved for 1 m of cable (1 µH, 30 mΩ) and 10 µF of ceramic. The voltage reaches 89 V after 10 µs. With the electrolytic of 100 µF and 0.3 Ω in parallel it stays at 54 V. The current also rises to more than 100 A for some microseconds, which burns the contacts of the connector.</p>
   </aside>
 </section>
 
@@ -574,7 +641,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Series Damped LC Filter</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/series_damped_LC.svg" alt="Series Damped LC Filter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/series_damped_LC.svg" alt="Series Damped LC Filter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Detailed calculations given in the <a href="http://www.ti.com/lit/an/snva538/snva538.pdf" target="_blank" rel="noopener">handouts</a></p>
@@ -590,7 +657,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Multiple Stage Filters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/multiple_filter.svg" alt="Multiple Stage Filters" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/multiple_filter.svg" alt="Multiple Stage Filters" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -603,7 +670,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Multiple Stage Filters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/multiple_filter2.svg" alt="Multiple Stage Filters" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/multiple_filter2.svg" alt="Multiple Stage Filters" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -642,6 +709,32 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Capacitor, Inductor Selection: Real Parts">
+  <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Capacitor, Inductor Selection: Real Parts</h2></div></div>
+  <div class="body l-stack" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">A capacitor is an inductor above <span class="tex">f_{SRF} = \dfrac{1}{2\pi\sqrt{ESL \cdot C}}</span> <span data-step="1">&nbsp;and an inductor is a capacitor above <span class="tex">\dfrac{1}{2\pi\sqrt{L\,C_w}}</span></span></p>
+      <p class="t3" data-step="2">10 µF with 1.5 nH: <b>1.3 MHz</b>. &nbsp; 10 µH with 20 pF: <b>11 MHz</b>. &nbsp; A switching edge rings at 50 MHz</p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img loading="lazy" src="../img/B12_real_capacitor.svg" alt="Impedance of an electrolytic and a ceramic capacitor against frequency" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B12_real_inductor.svg" alt="Impedance of a real inductor against frequency" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">f_{SRF}</span> is the self-resonant frequency. Above it the parasitic element decides, and the part changes its role.</p>
+    <p><strong>Left, capacitors.</strong> The impedance first falls with <span class="tex">1/(\omega C)</span>. Its lowest value is the ESR. Then the inductance of the electrodes and the solder joints takes over.</p>
+    <ul>
+    <li>The <strong>electrolytic</strong> has ten times the capacitance, but from 5 kHz to 3 MHz it is simply a resistor of 0.3 Ω.</li>
+    <li>The <strong>ceramic</strong> goes down to 5 mΩ at 1.3 MHz.</li>
+    <li>In <strong>parallel</strong> (dashed) each one helps where it is better: the electrolytic at low frequency, the ceramic above 50 kHz.</li>
+    </ul>
+    <p>Several small ceramics in parallel have less inductance than one large one. The 1.5 nH include the connection on the board. With 10 mm of track it would be 10 nH, and the resonance would fall to 500 kHz.</p>
+    <p><strong>Right, inductors.</strong> Neighbouring turns and layers form a small capacitance <span class="tex">C_w</span> across the coil. Above 11 MHz the current goes through it, and the inductor no longer blocks. For high frequencies use a second small inductor, a winding in one layer, or a ferrite bead.</p>
+    <p>So an LC filter that looks perfect on paper lets the 50 MHz ringing pass. This noise has to be stopped at its source, with a small loop or a snubber. The values are typical for a 100 µF can, a 1210 ceramic and a 10 µH power inductor.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="AC Line Filters">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>AC Line Filters</h2></div></div>
   <div class="body l-stack" style="--fs:1.1">
@@ -650,7 +743,7 @@
       <p class="t2" data-step="2">Harmonic line traps</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="../img/harmonic_line_traps.svg" alt="AC Line Filters" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/harmonic_line_traps.svg" alt="AC Line Filters" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -662,7 +755,7 @@
 
 <section class="slide" data-title="Tuning a Harmonic Trap">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Tuning a Harmonic Trap</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.92">
     <div class="txt">
       <p class="t2">Series L–C across the line: almost a short circuit at one frequency</p>
       <p><span class="tex d">f_h = \frac{1}{2\pi\sqrt{L_h C_h}}</span></p>
@@ -670,12 +763,22 @@
       <p class="t2" data-step="2">Below 250 Hz the trap is capacitive: it supplies reactive power</p>
       <p class="t2" data-step="3">It can also resonate with the grid inductance, so traps are tuned slightly below the harmonic</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_trap_grid.svg" alt="Share of the harmonic current that reaches the grid with a fifth harmonic trap" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>At the tuned frequency <span class="tex">\omega L = 1/(\omega C)</span>, and only the coil resistance remains.</p>
     <p>Click 1: for 250 Hz and 100 µF, <span class="tex">L = \dfrac{1}{(2\pi \cdot 250)^2 \cdot 10^{-4}} = 4.05</span> mH, rounded 4.1 mH.</p>
     <p>Click 2: at 50 Hz the capacitor has 31.8 Ω and the coil only 1.3 Ω, so the trap acts like a capacitor of 30.6 Ω. At 230 V it supplies about 1.7 kvar per phase. This can improve the power factor of a thyristor rectifier, but it is always there, also without load.</p>
     <p>Click 3: below its tuning the trap is capacitive and forms a <strong>parallel resonance</strong> with the grid inductance. With age the capacitor loses capacitance and the tuning moves up, so designers start slightly below the harmonic. Otherwise the resonance could move onto the harmonic itself.</p>
+    <p><strong>The graph</strong> shows the current divider between the trap and a grid of 1 mH: how much of a harmonic current from the rectifier still reaches the grid.</p>
+    <ul>
+    <li>At 250 Hz only 7 % is left. The rest flows through the trap.</li>
+    <li>At 350 Hz it is 67 %. The trap also helps a little with the 7th, but this harmonic needs its own trap.</li>
+    <li>At 224 Hz trap and grid form a parallel resonance, <span class="tex">\dfrac{1}{2\pi\sqrt{(L_5+L_g)\,C_5}}</span>. A current at this frequency would become about eight times larger.</li>
+    </ul>
+    <p>The dashed line shows the danger. If the capacitor loses 15 % of its value, the parallel resonance moves to 243 Hz. The 5th harmonic is then not removed but amplified by 2.4. A trap that was tuned to about 235 Hz at the start stays on the safe side: after ageing, 22 % of the 5th still reaches the grid. The grid inductance is an assumption; it changes with the time of day and with every new line, so check the whole range.</p>
   </aside>
 </section>
 
@@ -683,7 +786,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Active Filters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/active_filter.svg" alt="Active Filters" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/active_filter.svg" alt="Active Filters" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -703,7 +806,7 @@
       <p class="t2" data-step="1">It adapts when the load changes; a trap does not</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/active_filter.svg" alt="Active Filters: Noise Cancelling Headphone for the Grid" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/active_filter.svg" alt="Active Filters: Noise Cancelling Headphone for the Grid" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -740,7 +843,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Active Filters</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/3phase_current_sourced_active_filter.svg" alt="Active Filters" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3phase_current_sourced_active_filter.svg" alt="Active Filters" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">3-Phase Current Sourced Active Filter</p>
@@ -757,7 +860,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Active Filters</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/3phase_current_sourced_active_filter2.svg" alt="Active Filters" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/3phase_current_sourced_active_filter2.svg" alt="Active Filters" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">3-Phase Current Sourced Active Filter</p>
@@ -774,8 +877,8 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>EMI: How Does the Noise Leave Your Converter?</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med c2">
-      <figure class="fig"><img src="../img/emi_dm.svg" alt="EMI: How Does the Noise Leave Your Converter?" style="--w:100%"></figure>
-      <figure class="fig"><img src="../img/emi_cm.svg" alt="EMI: How Does the Noise Leave Your Converter?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_dm.svg" alt="EMI: How Does the Noise Leave Your Converter?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_cm.svg" alt="EMI: How Does the Noise Leave Your Converter?" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t3" data-step="1"> <strong>Differential mode (DM):</strong> out on one wire, back on the other, like the normal current </li>
@@ -794,7 +897,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Where Does Each One Come From?</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/emi_source.svg" alt="Where Does Each One Come From?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_source.svg" alt="Where Does Each One Come From?" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t3"> DM: the pulsed input current. Your input capacitors already fight it </li>
@@ -814,7 +917,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Quick Question: What Does the Clamp Show?</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/emi_clamp.svg" alt="Quick Question: What Does the Clamp Show?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_clamp.svg" alt="Quick Question: What Does the Clamp Show?" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t3" data-step="1"> DM: + and − cancel. The clamp shows 0, even at 5 A </li>
@@ -858,7 +961,7 @@
         <li class="t2" data-step="4"> It stays charged when you pull the plug: a bleed resistor empties it </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/emi_x_capacitor.jpg" alt="Filtering DM: The X Capacitor" style="--w:960px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_x_capacitor.jpg" alt="Filtering DM: The X Capacitor" style="--w:960px"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -872,7 +975,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Filtering CM: The Common-Mode Choke</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/emi_choke.svg" alt="Filtering CM: The Common-Mode Choke" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_choke.svg" alt="Filtering CM: The Common-Mode Choke" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t2" data-step="1"> DM (and the load current): fluxes cancel. Almost no inductance, no saturation </li>
@@ -893,7 +996,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>What It Looks Like</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/emi_cm_choke.jpg" alt="What It Looks Like" style="--w:640px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_cm_choke.jpg" alt="What It Looks Like" style="--w:640px"></figure>
     </div>
     <div class="txt">
       <p class="t2">Two equal windings on one core, one for each line</p>
@@ -916,7 +1019,7 @@
         <li class="t2" data-step="4"> 2.2 nF at 230 V: 0.16 mA. 100 nF: 7 mA, and you would feel it! </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/emi_y_capacitor.jpg" alt="Filtering CM: The Y Capacitor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_y_capacitor.jpg" alt="Filtering CM: The Y Capacitor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -949,7 +1052,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>The Whole EMI Filter</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/emi_filter.svg" alt="The Whole EMI Filter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_filter.svg" alt="The Whole EMI Filter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <ul><li class="t3" data-step="1"> X capacitors + leakage inductance: differential mode </li>
@@ -970,11 +1073,31 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="The Whole EMI Filter: Two LC Filters in One">
+  <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>The Whole EMI Filter: Two LC Filters in One</h2></div></div>
+  <div class="body l-stack" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">Each kind of noise sees its own LC low-pass, with <span class="tex">f_o = \dfrac{1}{2\pi\sqrt{LC}} \approx</span> 53 kHz for both</p>
+      <p class="t2" data-step="1">Y capacitors must stay small, so the choke must have a large inductance</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B12_emi_equivalent.svg" alt="Equivalent circuits of the EMI filter for differential and common mode and its attenuation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same parts look different to the two kinds of noise. Draw the path of the current and keep only what lies in it.</p>
+    <p><strong>Differential mode.</strong> The current goes out on L and back on N. In the choke the main flux cancels and only the leakage inductance remains, here 1 % of 2 mH, which is 20 µH. The X capacitor lies between the lines. <span class="tex">f_o = \dfrac{1}{2\pi\sqrt{20\,\text{µH} \cdot 0.47\,\text{µF}}} = 52</span> kHz.</p>
+    <p><strong>Common mode.</strong> The current flows in the same direction in L and N and returns through earth. Now the choke has its full 2 mH. The two Y capacitors are in parallel, 4.4 nF. <span class="tex">f_o = 54</span> kHz.</p>
+    <p><strong>Click 1.</strong> The Y capacitors are 100 times smaller than the X capacitor, because of the leakage current. The inductance is 100 times larger to compensate for it. This is possible with a small core only because the load current does not magnetize it.</p>
+    <p><strong>The graph:</strong> limits for conducted noise start at 150 kHz. One stage gives 17 dB there and 51 dB at 1 MHz. If this is not enough at 150 kHz, use two stages or lower the corner. The noise is modelled as a current source, which fits its capacitive origin, and the grid as a short circuit. A real filter follows this line only up to a few MHz. Then the self-resonances of its parts take over.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="The Whole EMI Filter">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>The Whole EMI Filter</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.e-komponent.com/single-phase-emc-emi-line-filter-fn2090-1-06-guc-hatti-filtre-modulleri-schaffner-emc-inc-29428-20-B.jpg" alt="The Whole EMI Filter" style="--w:1216px"><a class="credit" href="https://www.e-komponent.com/single-phase-emc-emi-line-filter-fn2090-1-06-guc-hatti-filtre-modulleri-schaffner-emc-inc-29428-20-B.jpg" target="_blank" rel="noopener">e-komponent.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.e-komponent.com/single-phase-emc-emi-line-filter-fn2090-1-06-guc-hatti-filtre-modulleri-schaffner-emc-inc-29428-20-B.jpg" alt="The Whole EMI Filter" style="--w:1216px"><a class="credit" href="https://www.e-komponent.com/single-phase-emc-emi-line-filter-fn2090-1-06-guc-hatti-filtre-modulleri-schaffner-emc-inc-29428-20-B.jpg" target="_blank" rel="noopener">e-komponent.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -987,7 +1110,7 @@
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Can You Find Them?</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/emi_filter_board.jpg" alt="Can You Find Them?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/emi_filter_board.jpg" alt="Can You Find Them?" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">X capacitor? Y capacitors? Common-mode choke? Fuse?</p>
@@ -1002,7 +1125,7 @@
     <li><strong>Common-mode choke:</strong> the large copper-coloured ring, marked CMC.</li>
     <li><strong>Y capacitors:</strong> the small parts marked Cy near the output terminal, connected to the earth area GND.</li>
     </ul>
-    <p>The orange disc near the input is probably a varistor against surges; it is not labelled clearly on the photo. Compare the order of the parts with the diagram two slides earlier.</p>
+    <p>The orange disc near the input is probably a varistor against surges; it is not labelled clearly on the photo. Compare the order of the parts with the diagram three slides earlier.</p>
   </aside>
 </section>
 

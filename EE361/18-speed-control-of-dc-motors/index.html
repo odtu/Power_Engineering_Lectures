@@ -56,7 +56,7 @@
 
 <section class="slide" data-title="DC-Machine Equations">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>DC-Machine Equations</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <ul><li class="t2"> The direction of <span class="tex">I_a</span> is determined by the relation between <span class="tex">V_t</span> and <span class="tex">E_a</span> </li>
         <li class="t2" data-step="1"> If <span class="tex">V_t &gt; E_a</span> it's motoring mode. </li>
@@ -64,23 +64,35 @@
         <li class="t2" data-step="3"> The speed changes depending on the net torque and inertia </li></ul>
       <p class="t1" data-step="3"><span class="tex">T_{elec} - T_{mech} = J \dfrac{d \omega}{dt}</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_direction.svg" alt="Terminal voltage lowered and raised again: induced voltage, current and speed" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>The current is <span class="tex">I_a = (V_t - E_a)/R_a</span>, so its direction follows from the larger voltage.</p>
     <p>The last equation is Newton's law for rotation. The motor torque minus the load torque accelerates the inertia. The electrical side reacts in milliseconds; the speed cannot jump, because it takes time to change the energy <span class="tex">\frac{1}{2}J\omega^2</span>. So after a sudden change of <span class="tex">V_t</span> the current and torque jump first, and the speed follows until <span class="tex">T_{elec} = T_{mech}</span> again.</p>
+    <p><strong>The curves</strong> are solved for the motor of the last lecture (200 V, <span class="tex">R_a = 0.2\ \Omega</span>, <span class="tex">K_a\Phi = 1.21</span>) at half of the rated load torque, with <span class="tex">J = 0.4</span> kg·m² and without inductance.</p>
+    <ul>
+    <li>At <span class="tex">t = 0</span> the voltage is lowered from 200 to 180 V. The speed and <span class="tex">E_a</span> = 195 V cannot jump, so now <span class="tex">E_a &gt; V_t</span>. The current jumps from 25 A to <span class="tex">(180-195)/0.2 = -75</span> A. The machine generates (shaded) until <span class="tex">E_a</span> has fallen below 180 V, after 76 ms.</li>
+    <li>At 0.3 s the voltage returns to 200 V. The current jumps to 125 A and accelerates the rotor.</li>
+    <li>In both steady states the current is 25 A, because the load torque is the same. Only the speed is different.</li>
+    </ul>
   </aside>
 </section>
 
 <section class="slide" data-title="DC Machine Types">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>DC Machine Types</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-text" style="--fs:1.1">
     <div class="txt">
       <h3>Different ways to supply and control the field winding</h3>
-      <ul><li class="t2">Separately Excited (The most common type)</li>
-        <li class="t2">Permanent Magnet (same equations, fixed flux)</li>
-        <li class="t2">Shunt Excited</li>
-        <li class="t2">Series Excited</li>
-        <li class="t2">Compound Machines</li></ul>
+      <table class="tb"><tbody>
+        <tr><th></th><th>Field current</th><th>Flux when the load grows</th></tr>
+        <tr><td><b>Separately Excited</b> (The most common type)</td><td><span class="tex">I_f = V_f/R_f</span></td><td>constant, adjustable</td></tr>
+        <tr><td><b>Permanent Magnet</b> (same equations, fixed flux)</td><td>none</td><td>constant, not adjustable</td></tr>
+        <tr><td><b>Shunt Excited</b></td><td><span class="tex">I_f = V_t/R_f</span></td><td>constant if <span class="tex">V_t</span> is constant</td></tr>
+        <tr><td><b>Series Excited</b></td><td><span class="tex">I_f = I_a</span></td><td>grows with the load</td></tr>
+        <tr><td><b>Compound Machines</b></td><td>both windings</td><td>grows (or falls) a little</td></tr>
+      </tbody></table>
     </div>
   </div>
   <aside class="notes">
@@ -92,6 +104,7 @@
     <li><strong>Series:</strong> field in series with the armature, few turns of thick wire, because it carries the full current.</li>
     <li><strong>Compound:</strong> both windings on the same poles.</li>
     </ul>
+    <p>The table answers one question for each type: where does the field current come from, and what happens to the flux when the load current grows? Everything else in this lecture follows from the answer. A flux that grows with load makes the speed fall more, a constant flux keeps it nearly constant.</p>
   </aside>
 </section>
 
@@ -102,7 +115,7 @@
       <p class="t1">Different ways to supply and control the field winding</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/dc_machine_types.svg" alt="DC Machine Types" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/dc_machine_types.svg" alt="DC Machine Types" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -121,7 +134,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Series DC Motor</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A04_series_motor.svg" alt="Series motor circuit" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A04_series_motor.svg" alt="Series motor circuit" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1" data-step="1">What happens if AC is applied?</p>
@@ -143,7 +156,7 @@
       <p class="t1"><a href="https://youtu.be/gEPmA3USJdI?t=89" target="_blank" rel="noopener">Highway to Hell</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/ac_dc.jpeg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/ac_dc.jpeg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -155,7 +168,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>What is the origin of AC/DC band's name?</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/singer.jpg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/singer.jpg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -168,7 +181,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>What is the origin of AC/DC band's name?</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/singer2.jpg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/singer2.jpg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -184,7 +197,7 @@
       <p class="t2">Intersection of motor characteristics and load curve (<span class="tex">T_{elec}=T_{mech}</span>)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A04_characteristics.svg" alt="Speed-torque characteristics of DC motors with a load curve" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_characteristics.svg" alt="Speed-torque characteristics of DC motors with a load curve" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -203,7 +216,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Four Quadrant Operation</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/A04_four_quadrants.svg" alt="Four quadrants of torque and speed" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_four_quadrants.svg" alt="Four quadrants of torque and speed" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p><a href="https://www.youtube.com/watch?v=IwE6VIPTcFg" target="_blank" rel="noopener">Riding a robot hand</a></p>
@@ -223,19 +236,24 @@
 
 <section class="slide" data-title="Generating (or Braking) Mode">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Generating (or Braking) Mode</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.98">
     <div class="txt">
       <h3 data-step="1">1-Regenerative Braking</h3>
       <p class="t2" data-step="1">Generated energy is sent back to the source</p>
       <p class="t2" data-step="1">Energy is not dissipated, so it is quite an efficient way of braking</p>
       <p class="t2" data-step="1">Voltage source has to accept negative current</p>
       <p class="t2" data-step="1"><span class="tex">I_f</span> can be controlled to adjust <span class="tex">E_a</span></p>
+      <p class="t3" data-step="1"><span class="tex">I_a = \dfrac{200 - 210}{0.2} = -50</span> A: <b>95 %</b> of the braking power returns</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_regeneration.svg" alt="Regenerative braking: current and power flow from the machine to the source" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Braking needs a torque against the rotation, so the armature current must reverse. In regenerative braking this happens because <span class="tex">E_a &gt; V_t</span>, and the current flows back to the source:</p>
     <p><span class="tex d">I_a = \frac{V_t - E_a}{R_a} &lt; 0</span></p>
     <p><strong>Click steps:</strong> the source must accept the current. A battery can; a simple diode rectifier cannot. At high speed <span class="tex">E_a</span> is above <span class="tex">V_t</span> easily; at lower speed you must raise the field current or reduce the voltage at the motor with a converter. Near standstill no energy is left to recover, and a friction brake is needed.</p>
+    <p><strong>The figure</strong> has numbers for the example motor, driven a little faster than its no-load speed. <span class="tex">E_a = 210</span> V drives 50 A back into the 200 V source. The shaft gives <span class="tex">210\cdot50 = 10.5</span> kW, the resistance takes <span class="tex">50^2\cdot0.2 = 0.5</span> kW, and the source receives 10 kW. The ratio is <span class="tex">V_t/E_a = 95</span> %. At low speed, with a converter in between, the share of the loss is larger.</p>
   </aside>
 </section>
 
@@ -248,7 +266,7 @@
       <p><a href="https://www.quora.com/What-is-KERS-and-how-it-is-used-in-Formula-One" target="_blank" rel="noopener">KERS specs</a>, <a href="http://jalopnik.com/how-formula-ones-amazing-new-hybrid-turbo-engine-works-1506450399" target="_blank" rel="noopener">specs2</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/formula_kers.png" alt="1-Regenerative Braking Case study" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/formula_kers.png" alt="1-Regenerative Braking Case study" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -267,7 +285,7 @@
       <p class="t3">A braking resistor for elevators</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.megaresistors.com/wp-content/uploads/2014/06/MR-DBR-Labelled.jpg?x60444" alt="2-Dynamic Braking" style="--w:100%"><a class="credit" href="https://www.megaresistors.com/wp-content/uploads/2014/06/MR-DBR-Labelled.jpg?x60444" target="_blank" rel="noopener">megaresistors.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.megaresistors.com/wp-content/uploads/2014/06/MR-DBR-Labelled.jpg?x60444" alt="2-Dynamic Braking" style="--w:100%"><a class="credit" href="https://www.megaresistors.com/wp-content/uploads/2014/06/MR-DBR-Labelled.jpg?x60444" target="_blank" rel="noopener">megaresistors.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -283,7 +301,7 @@
       <p class="t2">Kinetic energy is dissipated using a braking resistor</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/dynamic_braking.svg" alt="2-Dynamic Braking" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/dynamic_braking.svg" alt="2-Dynamic Braking" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -294,17 +312,23 @@
 
 <section class="slide" data-title="2-Dynamic Braking">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>2-Dynamic Braking</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:0.98">
     <div class="txt">
       <p class="t2">Braking current <span class="tex">I_a = \dfrac{E_a}{R_a + R_b}</span>, torque <span class="tex">T = K_a\Phi I_a</span></p>
       <p class="t2" data-step="1">Braking torque <span class="tex">\propto E_a \propto</span> speed: it fades as the motor slows</p>
+      <p class="t2" data-step="1"><span class="tex">\omega = \omega_0\, e^{-t/\tau}, \quad \tau = \dfrac{J(R_a+R_b)}{(K_a\Phi)^2}</span></p>
       <p class="t2" data-step="2">Can't hold the load at standstill: a mechanical brake finishes the job</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B04_dynamic_lines.svg" alt="Torque-speed plane: jump from motor operation to the braking lines" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Kirchhoff's law for the loop gives <span class="tex">I_a = E_a/(R_a + R_b)</span>. Insert <span class="tex">E_a = K_a\Phi\omega</span>:</p>
     <p><span class="tex d">T = \frac{(K_a\Phi)^2}{R_a+R_b}\,\omega</span></p>
     <p>The torque is proportional to speed, like viscous friction. The speed therefore decays exponentially with the time constant <span class="tex">\tau = J(R_a+R_b)/(K_a\Phi)^2</span>. It approaches zero but does not reach it quickly, and at standstill there is no torque at all. A small <span class="tex">R_b</span> brakes harder; the limit is the current at the beginning.</p>
+    <p><strong>Where the exponential comes from.</strong> Without load torque the braking torque is the only one: <span class="tex">J\,d\omega/dt = -\frac{(K_a\Phi)^2}{R_a+R_b}\,\omega</span>. The slope is proportional to the value itself, and the solution is an exponential with the time constant <span class="tex">\tau</span>.</p>
+    <p><strong>The figure.</strong> Before braking the motor runs at 1500 rpm and 60 N·m. At the switching moment the speed stays and the torque jumps to the left, onto the braking line. Then the point slides down the line to the origin. With 2.1 Ω in the loop the current starts at <span class="tex">190/2.1 = 90</span> A and <span class="tex">\tau = 0.57</span> s for <span class="tex">J = 0.4</span> kg·m². With 4 Ω it starts at 48 A, brakes half as hard, and <span class="tex">\tau</span> is 1.1 s.</p>
   </aside>
 </section>
 
@@ -316,7 +340,7 @@
       <p><a href="https://www.youtube.com/shorts/L7gKS84sfBs" target="_blank" rel="noopener">Dynamic Brake Noise</a>, <a href="https://www.youtube.com/watch?v=cIQ0yIZgQeE&amp;t=1022s" target="_blank" rel="noopener">Dynamic Braking in Trains</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://33aeeec4.rocketcdn.me/wp-content/uploads/2024/07/fc9679ae-37f3-11ef-9f6a-0e337e53ca8a.png" alt="2-Dynamic Braking" style="--w:100%"><a class="credit" href="https://33aeeec4.rocketcdn.me/wp-content/uploads/2024/07/fc9679ae-37f3-11ef-9f6a-0e337e53ca8a.png" target="_blank" rel="noopener">33aeeec4.rocketcdn.me</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://33aeeec4.rocketcdn.me/wp-content/uploads/2024/07/fc9679ae-37f3-11ef-9f6a-0e337e53ca8a.png" alt="2-Dynamic Braking" style="--w:100%"><a class="credit" href="https://33aeeec4.rocketcdn.me/wp-content/uploads/2024/07/fc9679ae-37f3-11ef-9f6a-0e337e53ca8a.png" target="_blank" rel="noopener">33aeeec4.rocketcdn.me</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -333,7 +357,7 @@
       <p><a href="https://www.youtube.com/watch?v=fPWlBdZf6_s" target="_blank" rel="noopener">Dynamic Brake Noise</a>, <a href="https://www.youtube.com/watch?v=cIQ0yIZgQeE&amp;t=1022s" target="_blank" rel="noopener">Dynamic Braking in Trains</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A04_locomotives.svg" alt="Three diesel-electric locomotive architectures: dc-dc, ac-dc and ac-dc-ac" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_locomotives.svg" alt="Three diesel-electric locomotive architectures: dc-dc, ac-dc and ac-dc-ac" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -349,17 +373,24 @@
 
 <section class="slide" data-title="3-Plugging">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>3-Plugging</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t2">Suddenly reverse the polarity of <span class="tex">V_t</span></p>
       <p class="t2">Fastest way to stop the motor</p>
       <p class="t2">Not suitable for continuous operation as all the kinetic energy plus the energy from the supply is dissipated as heat</p>
+      <p class="t2" data-step="1"><span class="tex">I_a = -\dfrac{V_t + E_a}{R_a + R_B} \approx -\dfrac{2V_t}{R_a + R_B}</span></p>
+      <p class="t3" data-step="2">Without <span class="tex">R_B</span>: <b>-2000 A</b>. For -100 A: <span class="tex">R_B = 3.8\ \Omega</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_plugging_waves.svg" alt="Current and speed during plugging" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Plugging means: reverse the supply while the motor is running. Now the supply voltage and <span class="tex">E_a</span> act in the same direction, and at the first moment</p>
     <p><span class="tex d">I_a = -\frac{V_t + E_a}{R_a} \approx -\frac{2V_t}{R_a}</span></p>
     <p>This is about twice the starting current, so a series resistor is necessary. The braking torque is large and still exists near zero speed. The price is heat: the kinetic energy and additional energy from the supply are both lost.</p>
+    <p><strong>Click 1.</strong> The curves are solved for the example motor, plugged from its no-load speed with 4 Ω in the loop and without load torque. The current starts at <span class="tex">-400/4 = -100</span> A. When the speed is zero it is still <span class="tex">-200/4 = -50</span> A, so the torque does not end there. If the switch stays closed (dashed), the motor starts in reverse.</p>
+    <p><strong>Click 2.</strong> Without the resistor the current would be <span class="tex">-400/0.2 = -2000</span> A, forty times the rated current.</p>
   </aside>
 </section>
 
@@ -371,7 +402,7 @@
       <p class="t2">Need to disconnect at zero speed, otherwise the motor reverses</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A04_plugging_circuit.svg" alt="Plugging circuit of a separately excited motor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_plugging_circuit.svg" alt="Plugging circuit of a separately excited motor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -388,7 +419,7 @@
       <p class="t1">3-Plugging</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A04_plugging_curves.svg" alt="Speed during coasting, dynamic braking and plugging" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_plugging_curves.svg" alt="Speed during coasting, dynamic braking and plugging" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -399,6 +430,31 @@
     <li><strong>Plugging:</strong> torque proportional to <span class="tex">1 + \omega/\omega_0</span>, so half the initial torque remains at standstill. The speed is <span class="tex">\omega/\omega_0 = 2\cdot2^{-t/2T_0} - 1</span>, which is zero at <span class="tex">t = 2T_0</span>.</li>
     </ul>
     <p>The dashed part shows what happens if nobody opens the switch: the motor runs in reverse.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Electric Braking: Where Does the Energy Go?">
+  <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Electric Braking: Where Does the Energy Go?</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">Stored in the rotor: <span class="tex">W = \tfrac{1}{2} J \omega_0^2</span></p>
+      <h3 class="t2" data-step="1">Plugging: what does the supply add?</h3>
+      <p class="t2" data-step="1">Torque and charge: <span class="tex">K_a\Phi \int I_a\,dt = J\omega_0</span></p>
+      <p class="t2" data-step="2"><span class="tex">W_{supply} = V_t \int I_a\,dt = V_t \dfrac{J\omega_0}{K_a\Phi} = J\omega_0^2 = 2W</span></p>
+      <div class="callout" data-step="3"><span class="tex">W_{heat} = W + 2W = 3 \cdot \tfrac{1}{2} J \omega_0^2</span></div>
+      <p class="t3" data-step="4">0.4 kg·m², 1579 rpm: <span class="tex">W</span> = 5.5 kJ, plugging burns <b>16.4 kJ</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B04_braking_energy.svg" alt="Energy of the rotor and where it goes with the three braking methods" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All three methods must remove the same kinetic energy. They differ in where it goes.</p>
+    <p><strong>Regenerative:</strong> most of it returns to the supply. The bar is for a converter that brakes with a constant 100 A. The loss is <span class="tex">I^2R_a</span> during the braking time of 0.55 s: 1.1 of 5.5 kJ, which is 20 %. Converter losses and friction are not included.</p>
+    <p><strong>Dynamic:</strong> all of it becomes heat, in <span class="tex">R_b</span> and in <span class="tex">R_a</span> in proportion to their resistances.</p>
+    <p><strong>Plugging, clicks 1 to 3.</strong> The braking torque is <span class="tex">K_a\Phi I_a = -J\,d\omega/dt</span>. Integrate from full speed to zero: the charge that flows is <span class="tex">J\omega_0/(K_a\Phi)</span>, whatever the resistance is. The supply gives this charge at the constant voltage <span class="tex">V_t</span>. With <span class="tex">V_t = K_a\Phi\,\omega_0</span> (start from the no-load speed) its energy is <span class="tex">J\omega_0^2</span>, twice the kinetic energy. Together with the kinetic energy itself, three times <span class="tex">W</span> becomes heat.</p>
+    <p>The value of the resistor does not appear in the result. A larger <span class="tex">R_B</span> makes the stop slower, but the heat is the same. Load torque and friction are neglected; a load that brakes too makes the heat smaller.</p>
+    <p><strong>Click 4.</strong> <span class="tex">\frac12\cdot0.4\cdot165.3^2 = 5.5</span> kJ. A drive that is plugged once per minute has to get rid of 273 W on average only for this.</p>
   </aside>
 </section>
 
@@ -425,18 +481,23 @@
 
 <section class="slide" data-title="Speed Control of DC Motors">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Speed Control of DC Motors</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.98">
     <div class="txt">
       <p class="t2">What are your options, if you want to change the operating point?</p>
       <ul><li class="t1" data-step="1"> Vary the Armature Voltage (<span class="tex">V_t</span>) </li>
         <li class="t1" data-step="2"> Vary the Field Current (<span class="tex">I_f</span>) (and hence Flux) </li>
         <li class="t1" data-step="3"> Vary Both </li></ul>
+      <div class="callout" data-step="4"><span class="tex">\omega_m = \dfrac{V_t}{K_a\Phi} - \dfrac{R_a}{(K_a\Phi)^2}\,T</span></div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B04_speed_options.svg" alt="Speed-torque lines at rated voltage and flux, at lower voltage and at lower flux" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Write the speed as a function of the torque:</p>
     <p><span class="tex d">\omega = \frac{V_t}{K_a\Phi} - \frac{R_a}{(K_a\Phi)^2}\,T</span></p>
     <p>The first term is the no-load speed, the second is the small drop with load. <span class="tex">V_t</span> changes only the first term. The flux changes both. Vary both means: use the voltage up to its rated value and the flux beyond it. A resistor in the armature circuit changes the second term too, but it wastes energy.</p>
+    <p><strong>The figure</strong> shows the example motor with a load of 40 N·m. The black line is the rated one. With 120 V the whole line moves down in parallel, and the speed goes from 1527 to 895 rpm. With 70 % of the flux it moves up and becomes twice as steep (<span class="tex">1/0.7^2 = 2.04</span>), and the speed is 2149 rpm. <strong>Click 4</strong> shows the equation of these lines, derived in the last lecture.</p>
   </aside>
 </section>
 
@@ -459,15 +520,21 @@
 
 <section class="slide" data-title="Armature Voltage Control">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Armature Voltage Control</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.15">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Speed control over a wide range </li>
         <li class="t1" data-step="1"> Commonly used </li></ul>
+      <p class="t2" data-step="1"><span class="tex">\omega_m = \dfrac{V_t - I_a R_a}{K_a\Phi}</span></p>
+      <p class="t3" data-step="1">At rated torque <span class="tex">I_aR_a = 10</span> V: 200 V gives 1500 rpm, 29 V gives 150 rpm</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_speed_voltage.svg" alt="Speed over armature voltage without load and at rated torque" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The flux stays at its rated value and the voltage changes from zero up to rated, in both polarities if needed. The no-load speed is proportional to the voltage, so the range is wide and goes down to standstill.</p>
     <p>The full flux gives the full torque at every speed: rated current times rated flux. This is the reason why it is the standard method. Voltages above the rated value are not allowed, because of the insulation and the commutator, so another method is needed for higher speeds.</p>
+    <p><strong>The figure:</strong> the speed is a straight line over the voltage. At rated torque it is shifted by the drop <span class="tex">I_aR_a = 10</span> V. Below 10 V the motor does not turn, because the whole voltage is needed for the current. The lower the speed, the more this drop matters: a change of 1 V is 8 rpm, which is 0.5 % at 1500 rpm but 5 % at 150 rpm. Very slow drives therefore need a speed controller.</p>
   </aside>
 </section>
 
@@ -475,7 +542,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Armature Voltage Control</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A04_voltage_control.svg" alt="Speed-torque lines for three armature voltages" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_voltage_control.svg" alt="Speed-torque lines for three armature voltages" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -488,17 +555,23 @@
 
 <section class="slide" data-title="Armature Voltage Control Techniques">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Armature Voltage Control Techniques</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t1">How can you generate a variable voltage from a constant voltage source?</p>
       <h3 data-step="1">Inefficient and unsuitable methods</h3>
       <ul><li class="t2" data-step="1"> Series resistor (voltage divider) </li>
         <li class="t2" data-step="1"> Transistor in linear mode (ie BJT transistors) </li></ul>
+      <p class="t2" data-step="1"><span class="tex">\eta = \dfrac{V_{motor}\, I}{V_{supply}\, I} = \dfrac{V_{motor}}{V_{supply}}</span></p>
+      <p class="t3" data-step="1">Half the voltage: <b>50 %</b> at best</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_series_resistor.svg" alt="Motor with series resistor: half of the power becomes heat" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Why are the two methods bad? Both reduce the motor voltage by dropping the rest in a component that carries the full current.</p>
     <p>Example: a 48 V supply, a motor that needs 24 V and 10 A. The motor gets 240 W, and the resistor or the transistor burns <span class="tex">(48-24)\cdot10 = 240</span> W. The efficiency is 50 %. A resistor has a second fault: its drop changes with the current, so the speed depends strongly on the load. We need a device that changes the voltage without losses, and that is a switch.</p>
+    <p><strong>The figure</strong> shows this example. The same current flows through both parts, so the efficiency is simply the ratio of the voltages. It does not matter whether the 24 V drop across a resistor or across a transistor: the transistor can be controlled better, but it becomes just as hot.</p>
   </aside>
 </section>
 
@@ -509,7 +582,7 @@
       <p class="t1">Pulse-Width Modulation (PWM)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A04_pwm_duty.svg" alt="Chopper circuit and voltages for five duty cycles" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_pwm_duty.svg" alt="Chopper circuit and voltages for five duty cycles" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -527,12 +600,35 @@
       <p class="t1">Pulse-Width Modulation (PWM)</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A04_hbridge_pwm.svg" alt="H bridge with four duty cycles and their mean voltages" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_hbridge_pwm.svg" alt="H bridge with four duty cycles and their mean voltages" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The same idea with a 12 V supply. The duty cycle sets the equivalent voltage: 25 % gives 3 V, 50 % gives 6 V, 75 % gives 9 V, 100 % gives 12 V.</p>
     <p>&quot;Equivalent&quot; is true for the average and for a frequency that is high enough. If the period is much shorter than the electrical time constant <span class="tex">L_a/R_a</span>, the current is nearly constant and the motor behaves as if it had a DC voltage. If the frequency is too low, the current pulsates, which gives more losses and noise. Frequencies around 20 kHz are common, because we do not hear them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="PWM: What Does the Current Do?">
+  <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>PWM: What Does the Current Do?</h2></div></div>
+  <div class="body l-stack" style="--fs:0.92">
+    <div class="txt">
+      <p class="t2">Switch closed: <span class="tex">L_a\dfrac{di_a}{dt} = V_s - E_a</span>. Open: the current continues through the diode and falls.</p>
+      <p class="t2" data-step="1"><span class="tex">\Delta I \approx \dfrac{V_s\, D(1-D)}{L_a\, f_s}</span> &nbsp; 48 V, <span class="tex">D = 0.5</span>, 0.5 mH: 2 kHz gives <b>12 A</b>, 20 kHz gives <b>1.2 A</b></p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img loading="lazy" src="../img/B04_chopper.svg" alt="Chopper with freewheeling diode and the armature as inductance, resistance and induced voltage" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_pwm_ripple.svg" alt="Armature voltage and current at 2 kHz and at 20 kHz" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The motor is not a resistor. Its armature has an inductance, so its current cannot jump, and that is why PWM works so well with motors.</p>
+    <p><strong>Left:</strong> when the switch opens, the armature current needs a path. The freewheeling diode gives it one. Without the diode the inductance would raise the voltage until the switch breaks down.</p>
+    <p><strong>Click 1, derivation.</strong> Neglect <span class="tex">R_a</span>, then <span class="tex">E_a = DV_s</span>. During the on time <span class="tex">DT_s</span> the inductance has the voltage <span class="tex">V_s - E_a = V_s(1-D)</span>, so the current rises by</p>
+    <p><span class="tex d">\Delta I = \frac{V_s(1-D)}{L_a}\,D\,T_s</span></p>
+    <p>It falls by the same amount during the off time. The ripple is largest at <span class="tex">D = 0.5</span>.</p>
+    <p>The curves are solved with <span class="tex">R_a = 0.2\ \Omega</span> and a mean current of 10 A. They agree with the formula. The mean voltage and the mean current are the same at both frequencies. Only the ripple differs: ten times the frequency gives a tenth of it. A large ripple means more heat in the winding, pulsating torque and noise. A higher frequency means more switching losses in the converter.</p>
+    <p>The buck converter in a later lecture is the same circuit, with a filter in place of the motor.</p>
   </aside>
 </section>
 
@@ -545,7 +641,7 @@
       <p class="t3">Current can flow back to the supply: regenerative braking in both directions</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.allelcoelec.com/upfile/images/ef/20261108112026809.png" alt="Armature Voltage Control Techniques" style="--w:100%"><a class="credit" href="https://www.allelcoelec.com/upfile/images/ef/20261108112026809.png" target="_blank" rel="noopener">allelcoelec.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.allelcoelec.com/upfile/images/ef/20261108112026809.png" alt="Armature Voltage Control Techniques" style="--w:100%"><a class="credit" href="https://www.allelcoelec.com/upfile/images/ef/20261108112026809.png" target="_blank" rel="noopener">allelcoelec.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -579,7 +675,7 @@
 
 <section class="slide" data-title="Field Current Control">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Field Current Control</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <ul><li class="t1" data-step="1"> An external resistor or variable voltage supply </li>
         <li class="t1" data-step="2"> Usually used to reach higher speeds: </li></ul>
@@ -587,11 +683,15 @@
       <ul><li class="t1" data-step="4"> Speed control over a narrow range </li></ul>
       <p class="t2" data-step="4">Less flux means more current for the same torque <span class="tex">(T = K_a\Phi I_a)</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B04_weakening.svg" alt="Speed and armature current over flux at half of the rated torque" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Less field current means less flux, and with <span class="tex">\omega \approx V_t/(K_a\Phi)</span> a higher speed. Only the small field current is controlled, so the equipment is small and cheap.</p>
     <p>The range is narrow in one direction: the flux cannot be raised much, because the iron saturates. Going down is limited by the armature current that rises for the same torque, by commutation and by the mechanical strength of the rotor.</p>
     <p>The dangerous case is a field circuit that opens: the flux falls to its residual value, and an unloaded motor may accelerate until it breaks. Field loss protection must switch off the armature.</p>
+    <p><strong>The figure:</strong> the example motor with half of the rated torque. The flux decreases from left to right. With full flux it runs at 1539 rpm and takes 25 A. With half the flux it runs at 3000 rpm, but the same torque needs 50 A, the rated current. Any further weakening overloads the armature (red area). At rated torque there is no room for field weakening at all. This is the reason for the falling torque limit in the operating range diagram.</p>
   </aside>
 </section>
 
@@ -599,7 +699,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Field Current Control</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A04_flux_control.svg" alt="Speed-torque lines for three field fluxes" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_flux_control.svg" alt="Speed-torque lines for three field fluxes" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -613,7 +713,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Operating Range of Electrical Machines</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A04_operating_range.svg" alt="Torque and power limits over speed" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A04_operating_range.svg" alt="Torque and power limits over speed" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -630,14 +730,14 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Operating Range: Audi E-tron</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://web.archive.org/web/20250329221227id_/https://images.hgmsites.net/hug/audi-e-tron-sportback_100750503_h.jpg" alt="Operating Range: Audi E-tron" style="--w:100%"><a class="credit" href="https://images.hgmsites.net/hug/audi-e-tron-sportback_100750503_h.jpg" target="_blank" rel="noopener">images.hgmsites.net (Internet Archive)</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/photo_audi_etron.jpg" alt="Audi e-tron Sportback" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:2021_Audi_e-tron_Sportback_S_Line.jpg" target="_blank" rel="noopener">Liam Walker, CC BY-SA 4.0</a></figure>
     </div>
     <div class="txt">
       <p class="t3"><a href="https://link.springer.com/article/10.1007/s38313-020-0254-2" target="_blank" rel="noopener">The Electric Drivetrain with Three-motor Layout of the Audi E-tron S</a></p>
     </div>
   </div>
   <aside class="notes">
-    <p>The original picture shows the chassis of an electric car with three motors: one at the front axle and two at the rear axle, with the battery between them in the floor.</p>
+    <p>The photo shows an Audi e-tron. The S version in the link has three motors: one at the front axle and two at the rear axle, with the battery between them in the floor. Slide 40 shows this layout.</p>
     <p>Several motors share the power. The front motor can rest at light load to save energy, and two rear motors can give the left and right wheel different torques in a corner. Each motor has its own torque and speed limits, like the ones on the previous slide.</p>
   </aside>
 </section>
@@ -646,7 +746,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Operating Range: Audi E-tron</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig5_HTML.jpg" alt="Operating Range: Audi E-tron" style="--w:100%"><a class="credit" href="https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig5_HTML.jpg" target="_blank" rel="noopener">media.springernature.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig5_HTML.jpg" alt="Operating Range: Audi E-tron" style="--w:100%"><a class="credit" href="https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig5_HTML.jpg" target="_blank" rel="noopener">media.springernature.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -659,14 +759,14 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Operating Range: Audi E-tron</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig gone">Image no longer online<br><a class="credit" href="https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig4_HTML.jpg" target="_blank" rel="noopener">media.springernature.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/P00_etron_layout.svg" alt="Three motors: one in front, two at the rear" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t3"><a href="https://link.springer.com/article/10.1007/s38313-020-0254-2" target="_blank" rel="noopener">The Electric Drivetrain with Three-motor Layout of the Audi E-tron S</a></p>
     </div>
   </div>
   <aside class="notes">
-    <p>This picture is no longer available. It comes from the same article on the three-motor drive, which the link opens.</p>
+    <p>The drawing shows the three-motor layout from above: one motor at the front axle, two at the rear axle, and the battery between them. The link opens the article on this drive.</p>
     <p>Keep the general picture in mind: battery, inverter, motor, gearbox, wheel. The motor is chosen for the torque at the wheels at low speed and for the power at high speed. A single gear ratio is enough, because the field-weakening range of the motor does the work of the other gears.</p>
   </aside>
 </section>
@@ -675,7 +775,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Operating Range: Audi E-tron</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig11_HTML.jpg" alt="Operating Range: Audi E-tron" style="--w:1302px"><a class="credit" href="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig11_HTML.jpg" target="_blank" rel="noopener">media.springernature.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig11_HTML.jpg" alt="Operating Range: Audi E-tron" style="--w:1302px"><a class="credit" href="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs38313-020-0254-2/MediaObjects/38313_2020_254_Fig11_HTML.jpg" target="_blank" rel="noopener">media.springernature.com</a></figure>
     </div>
     <div class="txt">
       <p class="t3"><a href="https://link.springer.com/article/10.1007/s38313-020-0254-2" target="_blank" rel="noopener">The Electric Drivetrain with Three-motor Layout of the Audi E-tron S</a></p>
@@ -692,7 +792,7 @@
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Equivalent Circuit with Mechanical System</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/motor.svg" alt="Equivalent Circuit with Mechanical System" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/motor.svg" alt="Equivalent Circuit with Mechanical System" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <h3>Dynamic response limited by: Inertia &amp; Inductance</h3>
@@ -707,11 +807,37 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Equivalent Circuit with Mechanical System: Block Diagram">
+  <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Equivalent Circuit with Mechanical System: Block Diagram</h2></div></div>
+  <div class="body l-stack" style="--fs:0.92">
+    <div class="txt">
+      <p class="t2">Two energy stores, two time constants: <span class="tex">\tau_e = \dfrac{L_a}{R_a}</span> for the current, <span class="tex">\tau_m = \dfrac{J R_a}{(K_a\Phi)^2}</span> for the speed</p>
+      <p class="t2" data-step="1">2 mH, 0.2 Ω, 0.4 kg·m²: <span class="tex">\tau_e =</span> <b>10 ms</b>, <span class="tex">\tau_m =</span> <b>55 ms</b></p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img loading="lazy" src="../img/B04_block_diagram.svg" alt="Block diagram of the DC motor with the feedback of the induced voltage" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_step_response.svg" alt="Current and speed after a voltage step, with and without inductance" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The block diagram contains the two differential equations of the last slide, written with <span class="tex">s</span> for <span class="tex">d/dt</span>. Read it from left to right.</p>
+    <ol>
+    <li><span class="tex">V_t - E_a</span> is the voltage that is left for the winding. The electrical block turns it into current.</li>
+    <li>The current times <span class="tex">K_a\Phi</span> is the torque.</li>
+    <li>Torque minus load torque accelerates the inertia, and the result is the speed.</li>
+    <li>The speed times <span class="tex">K_a\Phi</span> is <span class="tex">E_a</span>, which is subtracted at the input.</li>
+    </ol>
+    <p>The last step is a <strong>negative feedback</strong> inside the machine, without any controller. If the load slows the motor down, <span class="tex">E_a</span> falls, the current rises and the torque increases. This is why a DC motor holds its speed quite well by itself.</p>
+    <p><strong>Time constants.</strong> <span class="tex">L_a/R_a</span> is the time constant of the electrical block alone. For <span class="tex">\tau_m</span> neglect inductance and friction: <span class="tex">J\,d\omega/dt = K_a\Phi\,(V_t - K_a\Phi\,\omega)/R_a</span>, and the factor of <span class="tex">\omega</span> gives <span class="tex">\tau_m = JR_a/(K_a\Phi)^2</span>.</p>
+    <p><strong>Click 1.</strong> The example motor gets a step of 20 V at standstill, without load and friction. Without inductance (dashed) the current jumps to 100 A. With 2 mH it reaches its peak of 77 A after 22 ms. The speed starts with a horizontal tangent, because there is no torque at the first moment. After about 200 ms the motor runs at its no-load speed for 20 V, 158 rpm. If <span class="tex">\tau_m</span> were smaller than <span class="tex">4\tau_e</span>, the speed would overshoot.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Equivalent Circuit with Mechanical System">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Equivalent Circuit with Mechanical System</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/motor_mechanical_system.svg" alt="Equivalent Circuit with Mechanical System" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/motor_mechanical_system.svg" alt="Equivalent Circuit with Mechanical System" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p><a href="https://www.sciencedirect.com/science/article/pii/S0957417413008129" target="_blank" rel="noopener">Integrated modeling and analysis of dynamics for electric vehicle powertrains</a></p>
@@ -729,7 +855,7 @@
 
 <section class="slide" data-title="Control Dynamics">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Control Dynamics</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t2">What are the factors affecting dynamic precision?</p>
       <ul><li class="t2" data-step="1"> Inertia (or mechanical forces) </li>
@@ -738,6 +864,9 @@
         <li class="t2" data-step="4"> Processing </li>
         <li class="t2" data-step="5"> Power Electronics </li></ul>
       <p data-step="5"><a href="https://www.youtube.com/watch?v=Xha2TJ_1C6Q" target="_blank" rel="noopener">Unitree Super Athlete</a>, <a href="http://www.youtube.com/watch?v=cR-YlZ9NdIA" target="_blank" rel="noopener">Robot katana</a>, <a href="https://www.youtube.com/watch?v=vN7BPyy69Ds" target="_blank" rel="noopener">fast robot</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B04_control_loop.svg" alt="Control loop of a motor drive with the five limiting factors in their places" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -749,6 +878,7 @@
     <li><strong>Power electronics:</strong> the switching frequency decides how often the voltage can be corrected, and the rating decides the largest current.</li>
     </ul>
     <p>The fast loops are inside the slow ones: current, then speed, then position. Each loop should be several times faster than the one around it.</p>
+    <p><strong>The figure</strong> puts the five factors in their places in the loop. Every box adds a delay, a limit or an error. The loop can only be as fast as its slowest part allows, and for most drives this is the inertia. The delays in the grey notes are typical values for a digital drive with a switching frequency of 10 to 20 kHz.</p>
   </aside>
 </section>
 

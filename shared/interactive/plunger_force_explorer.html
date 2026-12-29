@@ -4,107 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plunger Force Explorer</title>
-
+<link rel="stylesheet" href="powerlab.css">
 <style>
-  :root{
-    --bg:#ffffff; --fg:#1f2937; --muted:#6b7280; --grid:#e5e7eb; --panel:#f8fafc;
-    --w:#2563eb; --wc:#ea580c; --mech:#16a34a; --flux:#7c3aed; --cu:#b45309; --ok:#047857; --warn:#b91c1c;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--fg);
-    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:940px;margin:0 auto;padding:6px 14px 10px}
-  header h1{font-family:"Calibri Light",Calibri,Carlito,"Segoe UI",sans-serif;font-weight:400;font-size:30px;margin:2px 0 0}
+  html,body{margin:0}
+  .wrap{max-width:1160px;margin:0 auto;padding:6px 14px 10px}
+  header h1{margin:2px 0 0}
   header p{margin:0 0 4px;color:var(--muted)}
   svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
-  svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .figs{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"geo right";gap:4px 16px;align-items:start}
-  #geo{grid-area:geo} #right{grid-area:right}
-  .panel-t{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:2px 0 0}
-  .controls{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-top:6px}
-  .slider{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0}
-  .slider label{white-space:nowrap;font-weight:600;min-width:118px}
-  .slider input{flex:1;min-width:0;accent-color:#374151}
+  .controls{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:8px;border-top:1px solid var(--grid)}
+  .slider{display:flex;align-items:center;gap:10px;flex:1 1 300px;min-width:0}
+  .slider label{white-space:nowrap}
+  .slider input{flex:1;min-width:0;height:28px;touch-action:pan-y}
+  .slider input:disabled{opacity:.35}
   .buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .buttons .lbl{font-size:12px;color:var(--muted);margin-right:-2px}
-  button{font:inherit;font-size:13px;padding:4px 11px;border:1px solid #d1d5db;border-radius:6px;
-    background:#fff;color:var(--fg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  button:hover{background:#f3f4f6}
-  button.on{background:#1f2937;color:#fff;border-color:#1f2937}
-  input[type=range]{height:28px;touch-action:pan-y}
-  .readout{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:13px;margin-top:6px;
-    background:var(--panel);padding:7px 11px;border-radius:8px;border:1px solid var(--grid)}
+  .buttons .lbl{color:var(--muted)}
+  .sep{width:1px;height:24px;background:var(--grid);margin:0 4px}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .explain{padding:8px 12px}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:6px}
   .readout .k{color:var(--muted)}
   .readout .full{grid-column:1/-1}
-  .warn{color:var(--warn)}
-  .bal{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
-  .chip{border-radius:4px;padding:0 5px;font-weight:600}
-  .quiz{margin-top:10px;background:var(--panel);border:1px solid var(--grid);border-radius:8px;padding:7px 11px}
-  .quiz h3{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .warn{color:var(--on)}
+  .hidden{display:none !important}
+  .quiz{margin-top:10px;background:var(--panel);padding:9px 13px}
+  .quiz h3{margin:0 0 3px;color:var(--muted)}
   .quiz .q{font-weight:600}
   .quiz .a{margin-top:4px;color:var(--ok);display:none}
   .quiz .row{display:flex;gap:6px;margin-top:6px}
-  #plunger{cursor:grab;touch-action:none}
-  #plunger.drag{cursor:grabbing}
-
-  /* embedded in a slide (iframe ~800 × 480) */
-  body.embed header, body.embed .quiz, body.embed .panel-t, body.embed .hide-embed{display:none}
-  body.embed .wrap{padding:0 6px 2px}
-  body.embed .figs{gap:0 10px}
-  body.embed .controls{gap:0 16px;margin-top:0}
-  body.embed .slider label{font-size:13px;min-width:100px}
-  body.embed .slider input{height:22px}
-  body.embed .buttons{gap:4px}
-  body.embed button{font-size:12px;padding:2px 8px}
-  body.embed .readout{margin-top:2px;padding:4px 9px;font-size:12.5px}
-
-  @media (max-width:700px){
-    .wrap{display:flex;flex-direction:column;padding:4px 8px 14px}
-    .figs{display:contents}
-    header{order:0} #geo{order:1} .controls{order:2} #right{order:3} .quiz{order:4}
-    header h1{font-size:26px}
-    .panel-t{margin-top:10px}
-    .controls{gap:6px;margin-top:4px}
+  .wrap.pl{display:grid;gap:8px 22px;grid-template:"head head" auto "vis wf" auto "info wf" 1fr "ctl ctl" auto "quiz quiz" auto / minmax(0,45fr) minmax(0,55fr)}
+  .pl header{grid-area:head} .pl .vis{grid-area:vis} .pl .info{grid-area:info} .pl .curves{grid-area:wf} .pl .controls{grid-area:ctl} .pl .quiz{grid-area:quiz}
+  .key{margin-bottom:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.embed header, body.embed .quiz, body.embed #out{display:none}
+  body.embed .buttons{flex-wrap:nowrap}
+  body.embed .key{margin-bottom:0}
+  body.embed .more .buttons{flex-wrap:wrap}
+  @media (max-width:760px){
+    body:not(.embed) .wrap.pl{display:flex;flex-direction:column}
+    .pl .vis{order:1} .pl .controls{order:2} .pl .info{order:3} .pl .curves{order:4} .pl .quiz{order:5}
     .slider{flex:1 1 100%}
-    .slider label{min-width:112px;font-size:15px}
-    input[type=range]{height:36px}
+    .slider input{height:36px}
     input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
     input[type=range]::-moz-range-thumb{width:26px;height:26px}
-    .buttons{width:100%}
-    .buttons button{flex:1;min-height:42px;font-size:14px;padding:6px 4px}
-    .buttons .lbl{width:100%}
+    .buttons button{min-height:42px}
   }
+  .slider label > span:first-of-type{display:inline-block;min-width:2.9em}
+  .slider label small{font-size:15px;color:var(--muted)}
+  .slider label small span{font-weight:400}
+  .bal{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+  .chip{border-radius:4px;padding:0 5px;font-weight:600}
+  #plunger{cursor:grab;touch-action:none}
+  .drag #plunger{cursor:grabbing}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap pl">
   <header>
     <h1>Plunger Force Explorer</h1>
-    <p>An N-turn coil drives flux across two air gaps into an iron plunger. Drag the plunger or use the sliders. Pole width d = 15 cm, depth l = 10 cm, iron μ → ∞. The current is limited so the flux density stays at or below 1.5 T.</p>
+    <p>An N-turn coil drives flux across two air gaps into an iron plunger. Drag the plunger or use the sliders. Pole width d = 15 cm, depth l = 10 cm, iron μ → ∞. The current is limited so the flux density stays at or below 1.5 T. By Ozan Keysan, PowerLab layout</p>
   </header>
 
-  <div class="figs">
-    <div id="geo">
-      <div class="panel-t">Side view (gaps drawn larger than scale); dashed = plunger after moving in by Δx</div>
-      <svg id="svgG" viewBox="0 0 400 290" role="img" aria-label="C-core with coil and plunger"></svg>
+  <div class="vis"><svg id="svgG" viewBox="0 0 488 338" role="img" aria-label="C-core with coil and plunger"></svg></div>
+  <div class="curves"><svg id="svgP" viewBox="0 0 597 484" role="img" aria-label="Flux linkage versus current"></svg></div>
+
+  <div class="controls">
+    <div class="buttons">
+      <button id="play">❚❚ Pause</button>
+      <span class="sep"></span>
+      <button id="hI">i constant</button><button id="hL">λ constant</button>
     </div>
-    <div id="right">
-      <div class="panel-t">λ–i plane: <span style="color:var(--w)">energy W</span>, <span style="color:var(--wc)">co-energy W′</span>, <span style="color:var(--mech)">mechanical work</span></div>
-      <svg id="svgP" viewBox="0 0 400 246" role="img" aria-label="Flux linkage versus current"></svg>
-      <div class="readout" id="out"></div>
+    <div class="slider"><label for="iX">x = <span id="vX"></span></label><input id="iX" type="range" min="-5" max="14" step="0.5"></div>
+    <div class="slider"><label for="iI">i = <span id="vI"></span> <small>(max <span id="vImax"></span>)</small></label><input id="iI" type="range" min="0" max="20" step="0.1"></div>
+    <div class="slider"><label for="iD">Δx = <span id="vD"></span></label><input id="iD" type="range" min="0" max="6" step="0.5"></div>
+    <button id="more">More</button>
+    <div class="more" id="morebox">
+      <div class="slider"><label for="iN">N = <span id="vN"></span></label><input id="iN" type="range" min="100" max="2000" step="100"></div>
+      <div class="slider"><label for="iGp">g = <span id="vG"></span></label><input id="iGp" type="range" min="0.5" max="5" step="0.5"></div>
     </div>
   </div>
 
-  <div class="controls">
-    <div class="slider"><label for="iX">x = <span id="vX"></span></label><input id="iX" type="range" min="-5" max="14" step="0.5"></div>
-    <div class="slider"><label for="iI">i = <span id="vI"></span> <span style="font-weight:400;color:var(--muted);font-size:12px">(max <span id="vImax"></span>)</span></label><input id="iI" type="range" min="0" max="20" step="0.1"></div>
-    <div class="slider"><label for="iN">N = <span id="vN"></span></label><input id="iN" type="range" min="100" max="2000" step="100"></div>
-    <div class="slider"><label for="iGp">g = <span id="vG"></span></label><input id="iGp" type="range" min="0.5" max="5" step="0.5"></div>
-    <div class="slider"><label for="iD">Δx = <span id="vD"></span></label><input id="iD" type="range" min="0" max="6" step="0.5"></div>
-    <div class="buttons">
-      <span class="lbl">During the move hold:</span>
-      <button id="hI">i constant</button><button id="hL">λ constant</button>
-    </div>
+  <div class="info">
+    <div class="key" id="key"></div>
+    <div class="explain" id="explain"></div>
+    <div class="readout" id="out"></div>
   </div>
 
   <div class="quiz">
@@ -115,13 +97,24 @@
   </div>
 </div>
 
+<script src="powerlab.js"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
-  const q = new URLSearchParams(location.search);
-  if (q.has('embed')) document.body.classList.add('embed');
-  const C = {w:'#2563eb', wc:'#ea580c', mech:'#16a34a', flux:'#7c3aed', cu:'#b45309', iron:'#94a3b8',
-             grid:'#e5e7eb', mut:'#6b7280', fg:'#1f2937', warn:'#b91c1c'};
+  const q = new URLSearchParams(location.search), EMB = q.has('embed');
+  if (EMB) document.body.classList.add('embed');
+  if ($('more')) $('more').onclick = () => $('morebox').classList.toggle('open');
+  document.addEventListener('pointerdown', e => { if ($('more') && !e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
+  // SVG as text; sizes in px. sb: subscript, and the text after it returns to the baseline
+  const T = (x, y, s, o = {}) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.fs || 16}" fill="${o.c || 'var(--fg)'}" text-anchor="${o.a || 'start'}" font-weight="${o.w || 400}"${o.halo ? ' class="halo"' : ''}>${s}</text>`;
+  const sb = (m, x, rest = '') => `${m}<tspan dy="4" font-size="72%">${x}</tspan><tspan dy="-4">&#8203;${rest}</tspan>`;
+  const ln = (x1, y1, x2, y2, c, w = 1.5, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+  const pts = p => p.map(a => a[0].toFixed(1) + ',' + a[1].toFixed(1)).join(' ');
+  const poly = (p, c, w = 2, d = '') => `<polyline points="${pts(p)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="${d ? 'butt' : 'round'}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+  const head = (x, y, ang, c, s = 11) => `<polygon points="${pts([[x, y], [x + s * Math.cos(ang + 2.7), y + s * Math.sin(ang + 2.7)], [x + s * Math.cos(ang - 2.7), y + s * Math.sin(ang - 2.7)]])}" fill="${c}"/>`;
+  // white dots that run along a wire: class "cur", moved by the page through stroke-dashoffset
+  const dots = p => `<polyline class="cur" points="${pts(p)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 13"/>`;
+  const C = {w: '#d97706', wc: '#1f4e9c', mech: '#2e7d32', fg: '#222222', warn: '#cf0a2c'};
   const MU0 = 4e-7 * Math.PI, D = 0.15, LD = 0.10, BMAX = 1.5;   // current limited so B_gap ≤ BMAX
 
   const iX = $('iX'), iI = $('iI'), iN = $('iN'), iG = $('iGp'), iD = $('iD');
@@ -129,17 +122,7 @@
   iX.value = num('x', 5); iI.value = num('i', 4); iN.value = num('N', 1000); iG.value = num('g', 2); iD.value = num('dx', 3);
   let hold = q.get('hold') === 'lam' ? 'lam' : 'i';
 
-  const svgNS = 'http://www.w3.org/2000/svg';
-  function el(tag, attrs, parent) {
-    const e = document.createElementNS(svgNS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-  function txt(parent, x, y, s, attrs = {}) {
-    const t = el('text', Object.assign({x, y, 'font-size': 11, fill: C.mut}, attrs), parent);
-    t.innerHTML = s; return t;
-  }
+  const mn = s => String(s).replace(/-/g, '−');
   function fmt(x, d = 3) {
     if (!isFinite(x)) return '—';
     if (Math.abs(x) < 1e-9) return '0';
@@ -158,81 +141,53 @@
   const L = (x, N, g) => MU0 * N * N * LD * (D - Math.max(0, x)) / (2 * g);   // x, g in m
   const dLdx = (x, N, g) => x < 0 ? 0 : -MU0 * N * N * LD / (2 * g);
 
-  // ---------- geometry drawing ----------
-  // scale: 4 px per cm along x. Left pole edge at X0 = 200, pole width d = 60 px (15 cm).
-  const svgG = $('svgG'), X0 = 200, PX = 4, YC = 150, HP = 13, PLEN = 150;   // PLEN: drawn plunger length      // plunger centre line and half thickness
-  const gStatic = el('g', {}, svgG), gDyn = el('g', {}, svgG);
-  // core (without the pole tips, which depend on g)
-  el('path', {d: 'M40,30H260V70H90V230H260V270H40Z', fill: C.iron}, gStatic);
-  txt(gStatic, 150, 45, 'Magnetic core, μ → ∞', {'text-anchor': 'middle', fill: '#fff', 'font-size': 10, 'font-weight': 600});
-  // coil on the left limb
-  for (let k = 0; k < 9; k++) {
-    const y = 92 + k * 13;
-    el('path', {d: `M30,${y + 5}L100,${y - 3}`, stroke: C.cu, 'stroke-width': 5.5, 'stroke-linecap': 'round'}, gStatic);
+  // ---------- picture: solid C-core and solid plunger ----------
+  // scale along x: 4 px per cm; the gaps are drawn larger than scale
+  const svgG = $('svgG'), X0 = 62, X1 = 306, Y0 = 26, Y1 = 316, TH = 54, PX = 4, XP = X1 - 15 * PX, YC = 171, HP = 16, PLEN = 150, DX = 26, DY = -18;
+  const FACE = '#d9dde3', TOP = '#eef0f3', SIDE = '#b4bac4';
+  let heads = [], cOff = 0, fOff = 0, prog = 0;      // prog: 0 at a, 1 at b
+  function drawGeo(P) {
+    const F = PL.face, gpx = 3 + 2.2 * S.gmm, ya = YC - HP - gpx, yb = YC + HP + gpx, a = X0 + TH, u = Y0 + TH, v = Y1 - TH, xl = XP + P.xcm * PX, xr = xl + PLEN;
+    let h = F([[X0, Y0], [X1, Y0], [X1 + DX, Y0 + DY], [X0 + DX, Y0 + DY]], TOP) + F([[X1, yb], [X1 + DX, yb + DY], [X1 + DX, Y1 + DY], [X1, Y1]], SIDE) + F([[XP, yb], [X1, yb], [X1 + DX, yb + DY], [XP + DX, yb + DY]], TOP) +
+      F([[a, u], [a + DX, u], [a + DX, v + DY], [a, v]], SIDE) + F([[a, v], [a + DX, v + DY], [XP, v + DY], [XP, v]], TOP);
+    // plunger: a rigid bar, it moves between the poles
+    const yt = YC - HP, yu = YC + HP;
+    h += `<g id="plunger">` + F([[xl, yt], [xr, yt], [xr + DX, yt + DY], [xl + DX, yt + DY]], '#dfe3e9') + F([[xr, yt], [xr + DX, yt + DY], [xr + DX, yu + DY], [xr, yu]], '#8d96a5') + F([[xl, yt], [xr, yt], [xr, yu], [xl, yu]], '#b9c1cd') + '</g>';
+    h += F([[X1, Y0], [X1 + DX, Y0 + DY], [X1 + DX, ya + DY], [X1, ya]], SIDE) + F([[X0, Y0], [X1, Y0], [X1, ya], [XP, ya], [XP, u], [a, u], [a, v], [XP, v], [XP, yb], [X1, yb], [X1, Y1], [X0, Y1]], FACE);
+    if (S.moved) h += `<rect x="${XP + S.x2cm * PX}" y="${yt}" width="${PLEN}" height="${2 * HP}" fill="none" stroke="${C.mech}" stroke-width="2.2" stroke-dasharray="6 5" pointer-events="none"/>`;
+    // flux lines on the front face: in the gap their spacing follows B, their number follows the flux
+    const xo = Math.max(xl, XP), ov = X1 - xo, n = P.i > 0 && ov > 1 ? Math.max(1, Math.round(12 * P.B / BMAX * ov / (X1 - XP))) : 0;
+    h += `<g fill="none" stroke="var(--flux)" stroke-width="1.8" pointer-events="none">`;
+    for (let k = 0; k < n; k++) {
+      const t = (k + 0.5) / n, o = TH * t, xp = X1 - (X1 - XP) * t, xg = X1 - ov * t, r = (TH - o) * 0.5 + 3, l = X0 + o, y0 = Y0 + o, y1 = Y1 - o, ua = u + 4, va = v - 4;
+      h += `<path class="fl" d="M${l} ${y1 - r}V${y0 + r}A${r} ${r} 0 0 1 ${l + r} ${y0}H${xp - r}A${r} ${r} 0 0 1 ${xp} ${y0 + r}V${ua}C${xp} ${ua + 34} ${xg} ${ya - 40} ${xg} ${ya}V${yb}C${xg} ${yb + 40} ${xp} ${va - 34} ${xp} ${va}V${y1 - r}A${r} ${r} 0 0 1 ${xp - r} ${y1}H${l + r}A${r} ${r} 0 0 1 ${l} ${y1 - r}Z"/>`;
+    }
+    h += '</g><g id="heads" fill="var(--flux)" pointer-events="none"></g>';
+    // winding: current in at the top, across the front to the right, flux up the left limb
+    const nT = 10, ys = Array.from({length: nT}, (_, k) => 98 + 14.5 * k), xt = 12, y1 = ys[0] - 1, y2 = ys[nT - 1] + 14;
+    const turn = (y, first) => [...(first ? [[xt, y - 1], [X0 - 5, y - 1]] : [[X0 + 1, y - 6], [X0 - 4, y - 4], [X0 - 5, y - 1]]), [X0, y], [a, y + 5], [a + 4, y + 3], [a + DX + 2, y + 5 + DY], [a + DX + 4, y + 8 + DY], [a + DX + 1, y + 11 + DY]];
+    h += [...ys.map((y, k) => turn(y, !k)), [[X0 + 1, y2 - 4], [X0 - 4, y2 - 2], [X0 - 8, y2], [xt, y2]]].map(p => PL.tube(p) + (P.i ? dots(p) : '')).join('');
+    [y1, y2].forEach(y => { h += `<circle cx="${xt - 4}" cy="${y}" r="5" fill="#fff" stroke="var(--fg)" stroke-width="1.6"/>`; });
+    if (P.i) h += head(46, y1, 0, 'var(--on)', 15);
+    h += T(2, y1 - 14, `i = ${fmt(P.i)} A`, {fs: 17, w: 700, c: 'var(--on)', halo: 1}) + T(a + DX + 12, u + 26, 'N = ' + S.N, {fs: 17, w: 700, c: 'var(--cu)'});
+    // dimension x, pole width, gap and flux density
+    const xs = Math.round(P.xcm * 10) / 10;
+    if (Math.abs(xs) > 0.4) { const y = P.xcm > 0 ? YC : yt - 7, e = P.xcm > 0 ? 1 : -1; h += ln(XP, y, xl, y, 'var(--fg)', 1.4) + (Math.abs(xs) > 1.4 ? head(xl, y, e > 0 ? 0 : Math.PI, 'var(--fg)', 9) + head(XP, y, e > 0 ? Math.PI : 0, 'var(--fg)', 9) : ''); }
+    h += T(Math.min(xl, XP) - 7, YC + 6, mn(`x = ${xs} cm`), {fs: 17, w: 700, a: 'end', halo: 1});
+    h += ln(XP, Y1 + 5, XP, Y1 + 17, 'var(--fg)', 1) + ln(X1, Y1 + 5, X1, Y1 + 17, 'var(--fg)', 1) + ln(XP, Y1 + 11, X1, Y1 + 11, 'var(--fg)', 1.2) + T(X1 + 8, Y1 + 16, 'd = 15 cm', {c: 'var(--muted)'});
+    const xb = X1 + DX + 14; h += T(xb, YC + 76, `g = ${S.gmm} mm`, {fs: 17}) + T(xb, YC + 100, sb('B', 'gap', ` = ${fmt(P.B)} T`), {fs: 17, w: 700, c: S.B >= BMAX - 0.02 ? 'var(--on)' : 'var(--flux)'});
+    // force arrow (logarithmic length, so 10 N to 50 kN all show)
+    const f = Math.abs(P.f), yf = YC - HP - 62, xe = 478;
+    if (f > 0.5) { const len = 24 + 92 * Math.min(1, Math.log10(1 + f / 10) / Math.log10(6001)), xs2 = xe - len; h += ln(xe, yf, xs2 + 12, yf, C.mech, 7) + head(xs2, yf, Math.PI, C.mech, 21) + T(xe, yf - 16, mn(`f = ${fmt(P.f)} N`), {fs: 19, w: 700, a: 'end', c: C.mech}); }
+    else if (S.i > 0) h += T(xe, yf - 16, 'f = 0', {fs: 19, w: 700, a: 'end', c: C.mech});
+    svgG.innerHTML = h;
+    const g = svgG.querySelector('#heads'); heads = [];
+    svgG.querySelectorAll('.fl').forEach((p, k) => { const L = p.getTotalLength(); for (let j = 0; j < 6; j++) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', 'M5 0L-5 -4.5L-5 4.5Z'); g.appendChild(e); heads.push({e, p, L, d: (j + 0.37 * k) * L / 6}); } });
+    placeHeads();
   }
-  const coilLbl = txt(gStatic, 108, 100, '', {fill: C.cu, 'font-weight': 700, 'font-size': 12});
-  const iLbl = txt(gStatic, 6, 84, '', {fill: C.fg, 'font-weight': 600, 'font-size': 12});
-  const poles = el('path', {fill: C.iron}, gDyn);
-  const gFluxG = el('g', {}, gDyn);
-  const ghost = el('rect', {height: 2 * HP, fill: 'none', stroke: C.mech, 'stroke-width': 1.6, 'stroke-dasharray': '5 4', rx: 2}, gDyn);
-  const plunger = el('g', {id: 'plunger'}, gDyn);
-  const plRect = el('rect', {height: 2 * HP, fill: '#64748b', rx: 2}, plunger);
-  const plTxt = txt(plunger, 0, YC + 4, 'plunger ⇆', {fill: '#fff', 'font-size': 10.5, 'font-weight': 600, 'text-anchor': 'middle'});
-  const dimX = el('g', {}, gDyn);
-  const gForce = el('g', {}, gDyn);
-  const gapLbl = txt(gDyn, 268, 0, '', {'font-size': 10.5});
-  const bLbl = txt(gDyn, 268, 0, '', {'font-size': 10.5});
-  txt(svgG, 200, 286, '|← d = 15 cm →|', {'text-anchor': 'start', 'font-size': 10});
-
-  function drawGeo(S) {
-    const gpx = 3 + 2.2 * S.gmm;                               // drawn gap, exaggerated
-    const ytop = YC - HP - gpx, ybot = YC + HP + gpx;
-    poles.setAttribute('d', `M200,70H260V${ytop}H200Z M200,${ybot}H260V230H200Z`);
-    const xl = X0 + S.xcm * PX, xg = X0 + S.x2cm * PX;
-    plRect.setAttribute('x', xl); plRect.setAttribute('y', YC - HP); plRect.setAttribute('width', PLEN);   // rigid bar: moves, never stretches
-    plTxt.setAttribute('x', (Math.max(xl, 262) + Math.min(xl + PLEN, 398)) / 2);
-    ghost.setAttribute('x', xg); ghost.setAttribute('y', YC - HP); ghost.setAttribute('width', PLEN);
-    ghost.style.display = S.x2cm < S.xcm ? '' : 'none';
-    // flux lines across the two gaps (spacing ∝ 1/B)
-    gFluxG.innerHTML = '';
-    const xo = Math.max(xl, X0), ov = 260 - xo;
-    if (S.i > 0 && ov > 1) {
-      const step = Math.max(3, 14 / Math.min(2.5, S.B / 0.8));
-      for (let x = xo + step / 2; x < 260; x += step) {
-        [[ytop, YC - HP], [YC + HP, ybot]].forEach(([a, b]) =>
-          el('line', {x1: x, x2: x, y1: a, y2: b, stroke: C.flux, 'stroke-width': 1.4}, gFluxG));
-      }
-      // dashed flux path through the core
-      el('path', {d: `M65,${YC}V50H${(xo + 260) / 2}V${YC} M${(xo + 260) / 2},${YC}V250H65V${YC}`, fill: 'none', stroke: C.flux,
-        'stroke-width': 1.3, 'stroke-dasharray': '4 4', 'stroke-opacity': 0.7}, gFluxG);
-      el('path', {d: `M61,${YC - 50}L65,${YC - 58}L69,${YC - 50}Z`, fill: C.flux}, gFluxG);
-    }
-    gapLbl.setAttribute('y', ytop - 3); gapLbl.textContent = `g = ${S.gmm} mm`;
-    bLbl.setAttribute('y', ybot + 12);
-    bLbl.innerHTML = `B<tspan font-size="8" dy="2">gap</tspan><tspan dy="-2"> = ${fmt(S.B)} T</tspan>`;
-    bLbl.setAttribute('fill', S.B >= BMAX - 0.01 ? C.warn : C.mut);
-    // x dimension
-    dimX.innerHTML = '';
-    if (S.xcm > 0.2) {
-      el('path', {d: `M${X0},${YC}H${xl}`, stroke: C.fg, 'stroke-width': 1}, dimX);
-      el('path', {d: `M${X0 + 4},${YC - 3}L${X0},${YC}L${X0 + 4},${YC + 3} M${xl - 4},${YC - 3}L${xl},${YC}L${xl - 4},${YC + 3}`, stroke: C.fg, fill: 'none'}, dimX);
-    } else if (S.xcm < -0.2) {                 // tip past the pole edge: dimension drawn above the plunger
-      const y = YC - HP - 6;
-      el('path', {d: `M${X0},${y - 5}V${YC - HP} M${xl},${y}H${X0} M${xl + 4},${y - 3}L${xl},${y}L${xl + 4},${y + 3} M${X0 - 4},${y - 3}L${X0},${y}L${X0 - 4},${y + 3}`, stroke: C.fg, 'stroke-width': 1, fill: 'none'}, dimX);
-    }
-    txt(dimX, Math.min(xl, X0) - 4, YC + 4, `x = ${S.xcm} cm`, {'text-anchor': 'end', fill: C.fg, 'font-size': 11, 'font-weight': 600});
-    // force arrow (log length so 10 N to 50 kN all show)
-    gForce.innerHTML = '';
-    const F = Math.abs(S.f);
-    if (F > 0.5) {
-      const len = 18 + 92 * Math.min(1, Math.log10(1 + F / 10) / Math.log10(1 + 60000 / 10));
-      const y = YC - HP - 28, x1 = 392, x0 = x1 - len;
-      el('path', {d: `M${x1},${y}H${x0 + 8}`, stroke: C.warn, 'stroke-width': 4}, gForce);
-      el('path', {d: `M${x0 + 10},${y - 8}L${x0},${y}L${x0 + 10},${y + 8}Z`, fill: C.warn}, gForce);
-      txt(gForce, x1, y - 10, `f = ${fmt(S.f)} N`, {'text-anchor': 'end', fill: C.warn, 'font-weight': 700, 'font-size': 12});
-    }
-    coilLbl.textContent = `N = ${S.N}`;
-    iLbl.textContent = `i = ${S.i} A`;
+  function placeHeads() {
+    heads.forEach(h => { const s = (h.d + fOff) % h.L, a = h.p.getPointAtLength(s), b = h.p.getPointAtLength((s + 1) % h.L); h.e.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI).toFixed(0)})`); });
+    svgG.querySelectorAll('.cur').forEach(e => e.setAttribute('stroke-dashoffset', cOff.toFixed(1)));
   }
 
   // drag the plunger
@@ -241,65 +196,45 @@
     const pt = svgG.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
     return pt.matrixTransform(svgG.getScreenCTM().inverse()).x;
   }
-  plunger.addEventListener('pointerdown', ev => {
-    drag = {x0: svgX(ev), v0: +iX.value}; plunger.classList.add('drag');
-    plunger.setPointerCapture(ev.pointerId); ev.preventDefault();
+  svgG.addEventListener('pointerdown', ev => {
+    if (!ev.target.closest('#plunger')) return;
+    setPlaying(false); iX.value = S.xcm - prog * (S.xcm - S.x2cm); prog = clock = 0; compute(); drag = {x0: svgX(ev), v0: +iX.value}; svgG.classList.add('drag');
+    svgG.setPointerCapture(ev.pointerId); ev.preventDefault();
   });
-  plunger.addEventListener('pointermove', ev => {
+  svgG.addEventListener('pointermove', ev => {
     if (!drag) return;
     const v = Math.round((drag.v0 + (svgX(ev) - drag.x0) / PX) * 2) / 2;
     const c = Math.max(+iX.min, Math.min(+iX.max, v));
     if (c !== +iX.value) { iX.value = c; compute(); }
   });
-  ['pointerup', 'pointercancel'].forEach(t => plunger.addEventListener(t, () => { drag = null; plunger.classList.remove('drag'); }));
+  ['pointerup', 'pointercancel'].forEach(t => svgG.addEventListener(t, () => { drag = null; svgG.classList.remove('drag'); }));
 
   // ---------- λ–i plane ----------
-  const svgP = $('svgP'), PL = 52, PR = 390, PT = 12, PB = 214;
-  function drawPlane(S) {
-    svgP.innerHTML = '';
-    const imax = nice(Math.max(1, S.i) * 1.3), lmax = nice(S.L0 * imax * 1.02);
-    const X = i => PL + (PR - PL) * i / imax, Y = l => PB - (PB - PT) * l / lmax;
-    // grid + axes
+  function drawPlane(P) {
+    const x0 = 62, x1 = 584, y0 = 34, y1 = 412, imax = nice(Math.max(1, S.i) * 1.3), lmax = nice(S.L0 * imax * 1.02);
+    const X = i => x0 + (x1 - x0) * i / imax, Y = l => y1 - (y1 - y0) * l / lmax, at = ([i, l]) => [X(i), Y(l)];
+    let h = '';
     for (let k = 0; k <= 4; k++) {
       const ii = imax * k / 4, ll = lmax * k / 4;
-      el('line', {x1: X(ii), x2: X(ii), y1: PT, y2: PB, stroke: C.grid}, svgP);
-      el('line', {x1: PL, x2: PR, y1: Y(ll), y2: Y(ll), stroke: C.grid}, svgP);
-      txt(svgP, X(ii), PB + 13, fmt(ii), {'text-anchor': 'middle', 'font-size': 10});
-      txt(svgP, PL - 4, Y(ll) + 3.5, fmt(ll), {'text-anchor': 'end', 'font-size': 10});
+      h += ln(X(ii), y0, X(ii), y1, 'var(--grid)', 1) + ln(x0, Y(ll), x1, Y(ll), 'var(--grid)', 1) + T(X(ii), y1 + 20, fmt(ii), {a: k === 4 ? 'end' : 'middle', c: 'var(--muted)'}) + (k ? T(x0 - 7, Y(ll) + 5, fmt(ll), {a: 'end', c: 'var(--muted)'}) : '');
     }
-    el('path', {d: `M${PL},${PT}V${PB}H${PR}`, fill: 'none', stroke: '#9ca3af'}, svgP);
-    txt(svgP, PR, PB + 28, 'i (A)', {'text-anchor': 'end', 'font-size': 10.5});
-    txt(svgP, PL + 4, PT + 9, 'λ (Wb·turn)', {'font-size': 10.5});
-    // lines λ = L i, clipped to the plot
-    function line(Lv, col, dash, label) {
-      const iEnd = Math.min(imax, lmax / Lv);
-      el('path', {d: `M${X(0)},${Y(0)}L${X(iEnd)},${Y(Lv * iEnd)}`, stroke: col, 'stroke-width': 2, 'stroke-dasharray': dash || ''}, svgP);
-      const lx = X(iEnd), ly = Y(Lv * iEnd);
-      txt(svgP, Math.min(lx + 3, PR - 2), ly < PT + 14 ? ly + 14 : ly - 4, label, {'text-anchor': lx > PR - 60 ? 'end' : 'start', fill: col, 'font-size': 10.5, 'font-weight': 600});
-    }
-    const a = [S.i, S.lam1], b = [S.i2, S.lam2];
-    const poly = (pts, attrs) => el('path', Object.assign({d: 'M' + pts.map(([i, l]) => `${X(i)},${Y(l)}`).join('L') + 'Z'}, attrs), svgP);
+    const a = [S.i, S.lam1], p = [P.i, P.lam], b = [S.i2, S.lam2], area = (q, c, o) => `<polygon points="${pts(q.map(at))}" fill="${c}" fill-opacity="${o}"/>`;
+    if (S.i > 0) h += area([[0, 0], a, [0, S.lam1]], C.w, 0.2) + area([[0, 0], a, [S.i, 0]], C.wc, 0.14);
+    if (S.i > 0 && S.moved) h += area([[0, 0], a, p], C.mech, 0.5);
+    h += poly([[x0, y0], [x0, y1], [x1, y1]], 'var(--fg)', 1.4) + T(x1, y1 + 42, 'i (A)', {a: 'end'}) + T(4, 18, 'λ (Wb·turn)');
+    const line = (Lv, c, d, lab, w) => { const e = Math.min(imax, lmax / Lv), lx = X(e), ly = Y(Lv * e); return poly([at([0, 0]), [lx, ly]], c, w, d) + (lab ? T(Math.min(lx, x1) - 4, Math.max(ly - 10, y0 - 8), lab, {a: 'end', w: 700, c, fs: 17}) : ''); };
+    h += line(S.L1, C.fg, '', 'L(x)', 2.6) + (S.moved ? line(S.L2, C.mech, '8 6', S.x2cm < S.xcm ? 'L(x − Δx)' : '', 2.4) : '');
     if (S.i > 0) {
-      poly([[0, 0], a, [0, S.lam1]], {fill: C.w, 'fill-opacity': 0.16});
-      poly([[0, 0], a, [S.i, 0]], {fill: C.wc, 'fill-opacity': 0.16});
-      txt(svgP, X(S.i * 0.22), Y(S.lam1 * 0.62), 'W', {fill: C.w, 'font-weight': 700, 'font-size': 13, 'text-anchor': 'middle'});
-      txt(svgP, X(S.i * 0.72), Y(S.lam1 * 0.22), 'W′', {fill: C.wc, 'font-weight': 700, 'font-size': 13, 'text-anchor': 'middle'});
+      const big = Y(0) - Y(S.lam1) > 80 && X(S.i) - x0 > 90;
+      if (big) h += T(X(S.i * 0.2), Y(S.lam1 * 0.66), 'W', {fs: 22, w: 700, c: C.w, a: 'middle'}) + T(X(S.i * 0.7), Y(S.lam1 * 0.24), 'W′', {fs: 22, w: 700, c: C.wc, a: 'middle'});
+      if (S.moved) {
+        h += poly([at(a), at(b)], C.mech, 2, '4 4') + poly([at(a), at(p)], C.mech, 4) + `<circle cx="${X(b[0])}" cy="${Y(b[1])}" r="6" fill="#fff" stroke="${C.mech}" stroke-width="2.4"/>` +
+          T(X(b[0]) + (hold === 'i' ? 13 : -4), Y(b[1]) + (hold === 'i' ? 4 : -13), 'b', {fs: 19, w: 700, c: C.mech, a: hold === 'i' ? 'start' : 'end'});
+      }
+      h += `<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="6" fill="${C.fg}"/>` + T(X(a[0]) + 13, Y(a[1]) + 14, 'a', {fs: 19, w: 700}) + (S.moved ? `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7.5" fill="${C.mech}" stroke="#fff" stroke-width="2"/>` : '');
     }
-    line(S.L1, C.fg, '', 'L(x)');
-    if (S.moved) line(S.L2, C.mech, '6 4', 'L(x − Δx)');
-    if (S.i > 0 && S.moved) {
-      poly([[0, 0], a, b], {fill: C.mech, 'fill-opacity': 0.42, stroke: C.mech, 'stroke-width': 1.2});
-      el('path', {d: `M${X(a[0])},${Y(a[1])}L${X(b[0])},${Y(b[1])}`, stroke: C.mech, 'stroke-width': 2.4}, svgP);
-      el('circle', {cx: X(b[0]), cy: Y(b[1]), r: 4, fill: C.mech}, svgP);
-      txt(svgP, X(b[0]) + (hold === 'i' ? 7 : -7), Y(b[1]) - 5, 'b', {fill: C.mech, 'font-weight': 700, 'font-size': 12, 'text-anchor': hold === 'i' ? 'start' : 'end'});
-    }
-    if (S.i > 0) {
-      el('circle', {cx: X(a[0]), cy: Y(a[1]), r: 4, fill: C.fg}, svgP);
-      txt(svgP, X(a[0]) + 7, Y(a[1]) + 12, 'a', {fill: C.fg, 'font-weight': 700, 'font-size': 12});
-    }
-    txt(svgP, PR, PB + 28, '', {});
-    txt(svgP, PL, 244, S.moved ? (hold === 'i' ? 'a → b at constant i: green area = mechanical work' : 'a → b at constant λ: green area = mechanical work') : (+iD.value > 0 ? 'The plunger is at the end of its travel: no move' : 'Set Δx > 0 to see a move'),
-      {'font-size': 10.5, fill: S.moved ? C.mech : C.mut});
+    h += T(x0, 474, S.moved && S.i > 0 ? `a → b at constant ${hold === 'i' ? 'i' : 'λ'}: the green area is the mechanical work` : +iD.value > 0 ? (S.i > 0 ? 'The plunger is at the end of its travel: no move' : 'No current: no flux, no energy') : 'Set Δx > 0 to see a move', {fs: 18, w: 700, c: S.moved && S.i > 0 ? C.mech : 'var(--muted)'});
+    $('svgP').innerHTML = h;
   }
 
   // ---------- compute ----------
@@ -323,12 +258,27 @@
     const Wmech = Welec - dWm;
     S = {xcm, x2cm, i, N, gmm, L0, L1, L2, lam1, lam2, i2, Welec, dWm, Wmech, moved: x2cm < xcm,
          W: 0.5 * L1 * i * i, f: 0.5 * i * i * dL, f2: 0.5 * i2 * i2 * dL2, B: MU0 * N * i / (2 * g)};
-
-    $('vX').textContent = xcm + ' cm'; $('vI').textContent = i + ' A'; $('vImax').textContent = imax; $('vN').textContent = N;
+    $('vX').textContent = mn(xcm) + ' cm'; $('vI').textContent = i + ' A'; $('vImax').textContent = imax; $('vN').textContent = N;
     $('vG').textContent = gmm + ' mm'; $('vD').textContent = dxcm + ' cm';
     $('hI').classList.toggle('on', hold === 'i'); $('hL').classList.toggle('on', hold === 'lam');
-
-    drawGeo(S); drawPlane(S); readout();
+    readout(); numbers(); show();
+  }
+  // the state on the way from a (prog = 0) to b (prog = 1)
+  function show() {
+    const xcm = S.xcm - prog * (S.xcm - S.x2cm), Lx = L(xcm / 100, S.N, S.gmm / 1000), i = hold === 'i' ? S.i : S.lam1 / Lx;
+    const P = {xcm, i, lam: Lx * i, B: MU0 * S.N * i / (2 * S.gmm / 1000), f: 0.5 * i * i * dLdx(xcm / 100, S.N, S.gmm / 1000)};
+    drawGeo(P); drawPlane(P);
+  }
+  function numbers() {
+    const J = v => mn(fmt(v)) + ' J', mv = S.moved && S.i > 0;
+    $('key').innerHTML = `<div><small>Force at x</small><b style="color:${C.mech}">${mn(fmt(S.f))} N</b><small>= ½ i² dL/dx</small></div>
+      <div><small>Electrical energy in</small><b>${mv ? J(S.Welec) : '0 J'}</b><small>∫ i dλ from a to b</small></div>
+      <div><small>Mechanical work</small><b style="color:${C.mech}">${mv ? J(S.Wmech) : '0 J'}</b><small>ΔW = ${mv ? (S.dWm > 0 ? '+' : '') + J(S.dWm) : '0 J'}</small></div>`;
+    $('explain').innerHTML = !S.i ? 'No current: no flux and no force. Raise i.'
+      : S.xcm < 0 ? '<b>Fully under the poles:</b> moving further does not change L, so dL/dx = 0 and the force is zero (fringing ignored).'
+      : S.B >= BMAX - 0.02 ? `<b class="warn">Current limit:</b> B in the gap is ${fmt(S.B)} T. With more current the steel would saturate and this linear model would fail.`
+      : hold === 'i' ? '<b>Constant i:</b> the source gives twice the mechanical work. The other half is stored in the field.'
+      : `<b>Constant λ:</b> no electrical input. The work comes out of the stored energy, and i drops to ${fmt(S.i2)} A.`;
   }
 
   function readout() {
@@ -353,9 +303,26 @@
       (S.B >= BMAX - 0.01 ? `<div class="full warn hide-embed">Current limit reached: B in the gap is ${fmt(S.B)} T. Above about ${BMAX} T the steel starts to saturate and this linear model no longer holds.</div>` : '');
   }
 
-  [iX, iI, iN, iG, iD].forEach(e => e.addEventListener('input', compute));
-  $('hI').addEventListener('click', () => { hold = 'i'; compute(); });
-  $('hL').addEventListener('click', () => { hold = 'lam'; compute(); });
+  // ---------- animation: a → b, a pause, back to a ----------
+  let playing = q.get('play') !== '0', clock = 0, last = null;
+  function setPlaying(on) { playing = on; $('play').textContent = on ? '❚❚ Pause' : '▶ Play'; }
+  function tick(ts) {
+    const dt = last === null ? 0 : Math.min((ts - last) / 1000, 0.05); last = ts;
+    if (S.i > 0 && playing) {
+      cOff -= Math.min(12 + 8 * S.i, 80) * dt; fOff += Math.min(20 + 40 * S.B, 90) * dt; placeHeads();
+      if (S.moved) {
+        clock = (clock + dt) % 7; const e = u => u * u * (3 - 2 * u), c = clock, p = c < 1.2 ? 0 : c < 3.6 ? e((c - 1.2) / 2.4) : c < 5.6 ? 1 : e(1 - (c - 5.6) / 1.4);
+        if (p !== prog) { prog = p; show(); }
+      } else if (prog) { prog = 0; show(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  $('play').addEventListener('click', () => setPlaying(!playing));
+  const restart = () => { clock = 0; prog = 0; compute(); };
+
+  [iX, iI, iN, iG, iD].forEach(e => e.addEventListener('input', restart));
+  $('hI').addEventListener('click', () => { hold = 'i'; restart(); });
+  $('hL').addEventListener('click', () => { hold = 'lam'; restart(); });
 
   window.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
@@ -393,8 +360,7 @@
     $('qa').style.display = on ? 'block' : 'none'; $('qshow').textContent = on ? 'Hide answer' : 'Show answer';
   });
   $('qnext').addEventListener('click', () => { qi = (qi + 1) % QUIZ.length; showQ(); });
-
-  compute(); showQ();
+  setPlaying(playing); compute(); showQ(); requestAnimationFrame(tick);
 })();
 </script>
 </body>

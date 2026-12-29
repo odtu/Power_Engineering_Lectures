@@ -24,21 +24,47 @@
 
 <section class="slide" data-title="Speed Control Problems">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control Problems</h2></div></div>
-  <div class="body l-text"></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1"><span class="tex">n = (1-s)\,\dfrac{120\,f}{P}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_three_handles.svg" alt="Torque-speed curves for different voltages, rotor resistances and frequencies, each with the operating points at one load torque" style="--w:100%"></figure>
+    </div>
+  </div>
   <aside class="notes">
     <p>The speed of an induction motor is</p>
     <p><span class="tex d">n = (1-s)\,\frac{120 f}{P}</span></p>
     <p>so there are only three handles: the slip <span class="tex">s</span>, the frequency <span class="tex">f</span> and the number of poles <span class="tex">P</span>. A motor connected directly to the mains runs within a few percent of synchronous speed at every load, which is good for a pump at full flow and bad for everything that needs a variable speed.</p>
     <p>This lecture starts with the methods that change the slip (stator voltage, rotor resistance, slip energy recovery) and then moves to the method that changes the frequency. Keep one fact in mind while you compare them: the rotor always receives <span class="tex">sP_{ag}</span>, so a method that runs at large slip must waste or recover a large power.</p>
+    <p>The three charts show the same motor with the same load torque, and the red dots are the operating points.</p>
+    <ul>
+    <li><strong>Voltage:</strong> the curve only becomes lower. The dots stay close together, and at 60 % the motor is near its limit.</li>
+    <li><strong>Rotor resistance:</strong> the curve is stretched to the left. The speed falls, but the slip and the rotor loss rise.</li>
+    <li><strong>Frequency:</strong> the whole curve moves. The slip speed stays small at every speed, so this method is the efficient one.</li>
+    </ul>
+    <p>The curves are calculated from the equivalent circuit of a 7.5 kW, 400 V, 4-pole motor. At 20 Hz the peak is a little lower because of the voltage drop on the stator resistance. A later slide returns to this point.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Voltage Control Techniques">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Voltage Control Techniques</h2></div></div>
-  <div class="body l-text"></div>
+  <div class="body l-split">
+    <div class="txt">
+      <p class="t1"><span class="tex">T \propto V^2</span></p>
+      <p class="t2"><span class="tex">s_{Tmax}</span> does not change</p>
+      <p class="t2">Rotor loss: <span class="tex">P_{rotor} = s\,P_{ag}</span></p>
+      <p class="t2">Efficiency: <span class="tex">\eta &lt; 1-s</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_voltage_control.svg" alt="Torque-speed curves at 100, 70 and 50 percent voltage with a constant torque load and a fan load" style="--w:100%"></figure>
+    </div>
+  </div>
   <aside class="notes">
     <p>At a given speed the torque is proportional to the square of the stator voltage, <span class="tex">T \propto V^2</span>. Lower voltage makes the whole torque-speed curve smaller, but the slip at maximum torque does not move, because <span class="tex">s_{Tmax}</span> contains only resistances and reactances.</p>
     <p>With a constant load torque the usable range is therefore narrow: the speed falls only until the maximum torque is reached, then the motor stalls. With a fan the load torque falls with the square of the speed, so a stable crossing exists over a wide range. The price is efficiency. At constant frequency the synchronous speed stays, and a rotor at half speed turns at least half of the air-gap power into heat.</p>
+    <p>The curves belong to a motor with high rotor resistance, which is normally used for this method. At 70 % voltage the maximum torque is 49 % of its original value. The constant torque load still finds an operating point, at 950 rpm instead of 1280 rpm. At 50 % voltage the curve lies below the red line and the motor stalls. The fan always finds a stable crossing: 1290, 1140 and 950 rpm.</p>
+    <p>The bound on the efficiency follows from the power flow. The shaft gets at most <span class="tex">(1-s)P_{ag}</span>, and the input is at least <span class="tex">P_{ag}</span>. At 950 rpm, <span class="tex">s = 0.37</span> and the efficiency is below 63 %.</p>
   </aside>
 </section>
 
@@ -46,7 +72,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>SCR Based AC Voltage Controller</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/A09_ac_controller.svg" alt="Three pairs of antiparallel thyristors between the three-phase supply and a star-connected induction motor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A09_ac_controller.svg" alt="Three pairs of antiparallel thyristors between the three-phase supply and a star-connected induction motor" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Generates sinusoidal voltages and hence only preferred in small motors (with fan loads)</p>
@@ -65,7 +91,7 @@
       <p class="t2">AC voltage is chopped, so that RMS value is reduced</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/SCR1.svg" alt="SCR Based AC Voltage Controller" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/SCR1.svg" alt="SCR Based AC Voltage Controller" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -82,7 +108,7 @@
       <p class="t2">AC voltage is chopped, so that RMS value is reduced</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/SCR2.svg" alt="SCR Based AC Voltage Controller" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/SCR2.svg" alt="SCR Based AC Voltage Controller" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -98,7 +124,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control by Rotor Resistance Control</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/resistance_control1.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/resistance_control1.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -116,7 +142,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control by Rotor Resistance Control</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/resistance_control2.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/resistance_control2.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Duty cycle of the chopper can be adjusted to control the equivalent resistance.</p>
@@ -132,7 +158,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control by Rotor Resistance Control</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/resistance_control3.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/resistance_control3.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2" data-step="1"><b>Power dissipated in resistor:</b> <span data-step="2"><span class="tex">P_{av}=I_d^2 R_{ex} (1-D)</span></span> </p>
@@ -157,7 +183,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control by Rotor Resistance Control</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/resistance_control4.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/resistance_control4.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><span class="tex">P_{ag}=T \omega_s</span></p>
@@ -175,7 +201,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control by Rotor Resistance Control</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/resistance_control4.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/resistance_control4.svg" alt="Speed Control by Rotor Resistance Control" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><span class="tex">s P_{ag} = s T \omega_s = s \dfrac{3\sqrt{6}}{\pi}  E_2 I_d</span></p>
@@ -197,7 +223,7 @@
       <p class="t2">Instead of dissipating return to source</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://circuitglobe.com/wp-content/uploads/2016/02/SLIP-ENERGY-RECOVERY-FIGURE.jpg" alt="Rotor Slip Energy Recovery" style="--w:100%"><a class="credit" href="http://circuitglobe.com/wp-content/uploads/2016/02/SLIP-ENERGY-RECOVERY-FIGURE.jpg" target="_blank" rel="noopener">circuitglobe.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://circuitglobe.com/wp-content/uploads/2016/02/SLIP-ENERGY-RECOVERY-FIGURE.jpg" alt="Rotor Slip Energy Recovery" style="--w:100%"><a class="credit" href="http://circuitglobe.com/wp-content/uploads/2016/02/SLIP-ENERGY-RECOVERY-FIGURE.jpg" target="_blank" rel="noopener">circuitglobe.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -210,7 +236,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Rotor Slip Energy Recovery</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/slip_energy_recovery.svg" alt="Rotor Slip Energy Recovery" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/slip_energy_recovery.svg" alt="Rotor Slip Energy Recovery" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">For torque control measure Id and vary firing angle</p>
@@ -226,12 +252,16 @@
 
 <section class="slide" data-title="Speed Control via Line Frequency Control">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control via Line Frequency Control</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <p class="t2"><span class="tex">T_e = \dfrac{3 V_{th}^2}{(R_{th}+\dfrac{r'_2}{s})^2 + (X_{th}+X'_2)^2}\dfrac{r'_2}{s \omega_s}</span></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_thevenin.svg" alt="Thevenin equivalent circuit of the induction motor with the rotor resistance divided by slip" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
+    <p>The torque comes from three steps. The rotor current is <span class="tex">I_2' = V_{th}/\sqrt{(R_{th}+r_2'/s)^2+(X_{th}+X_2')^2}</span>. The power in <span class="tex">r_2'/s</span> is the air-gap power, <span class="tex">P_{ag} = 3I_2'^2\,r_2'/s</span>. Divide it by the synchronous speed <span class="tex">\omega_s</span> in rad/s and you get <span class="tex">T_e</span>.</p>
     <p>This is the torque of the Thevenin equivalent circuit. <span class="tex">V_{th}</span>, <span class="tex">R_{th}</span> and <span class="tex">X_{th}</span> represent the stator and the magnetising branch, <span class="tex">r'_2</span> and <span class="tex">X'_2</span> the rotor.</p>
     <p>Three quantities change with the frequency: <span class="tex">\omega_s</span> directly, and the reactances <span class="tex">X_{th}</span> and <span class="tex">X'_2</span>, which are proportional to <span class="tex">f</span>. The voltage is a free choice of the drive. The next slides simplify the formula for the region in which the motor really works, and the question of the right voltage then answers itself.</p>
   </aside>
@@ -239,17 +269,21 @@
 
 <section class="slide" data-title="Linear Approximation of Torque">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Linear Approximation of Torque</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <h3 data-step="1">Accurate torque expression</h3>
       <p class="t2" data-step="1">Valid for all values of slip</p>
       <p class="t2" data-step="1"><span class="tex">T_e = \dfrac{3 V_{th}^2}{(R_{th}+\dfrac{r'_2}{s})^2 + (X_{th}+X'_2)^2}\dfrac{r'_2}{s \omega_s}</span></p>
       <p class="t2" data-step="2">However, under steady-state conditions, slip is usually very small (&lt;5%)</p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B09_linear_full.svg" alt="Complete torque-slip curve and its linear approximation near synchronous speed" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>The torque is the power in <span class="tex">r'_2/s</span> divided by the synchronous speed. The complete formula holds for starting, for the maximum torque and for generator operation.</p>
     <p>In normal operation the slip is small. A 1500 rpm motor that runs at 1450 rpm has <span class="tex">s = 3.3\%</span>. In this region the curve is almost a straight line from the point of synchronous speed down to the rated point, and the complete formula is more than we need.</p>
+    <p>The chart shows the complete curve of a 7.5 kW motor. The horizontal axis is the slip, with standstill on the left. The green band is the region of normal operation: only one twentieth of the axis. The dashed line is the linear approximation of the next slides, and inside the band it can hardly be separated from the curve.</p>
   </aside>
 </section>
 
@@ -276,27 +310,34 @@
 
 <section class="slide" data-title="Linear Approximation of Torque">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Linear Approximation of Torque</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <p class="t1"><span class="tex">T_{e} \approx \dfrac{3 V_{th}^2 s}{r'_2 \omega_s}</span></p>
       <p class="t1"><span class="tex">T_{e} \approx k s</span></p>
       <p class="t1">(only valid for small values of s)</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_linear_zoom.svg" alt="Accurate and linear torque for slips up to ten percent, with the error of the approximation" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>At fixed voltage and frequency everything except <span class="tex">s</span> is constant, so <span class="tex">T_e \approx ks</span>. Double the load torque and the slip doubles.</p>
     <p>The line is useful for quick estimates: one known point, usually the rated one, fixes the slope. Do not use it for starting current, starting torque or maximum torque. At large slip the reactances dominate and the torque falls with increasing slip instead of rising.</p>
+    <p>The chart enlarges the last 10 % of slip. The error of the line is about 2 % at <span class="tex">s=1\%</span>, 8 % at 3 % and 15 % at 5 %. The line always lies above the curve, because it ignores <span class="tex">R_{th}</span> and the reactances. The numbers belong to this motor; a larger motor has a smaller rated slip and a smaller error at its rated point.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Speed Control via Line Frequency Control">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control via Line Frequency Control</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <p class="t1">What happens if we reduce f, with constant V?</p>
       <p class="t1" data-step="1"><span class="tex">\Phi</span> increases, core will saturate</p>
       <p class="t1" data-step="1">Not desirable!</p>
       <p class="t1" data-step="2">How can we keep <span class="tex">\Phi</span> constant?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B09_saturation.svg" alt="Magnetising curve and magnetising current at rated and at 1.4 times rated flux" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -306,18 +347,29 @@
     <li><strong>Click 1:</strong> at constant <span class="tex">V</span>, half the frequency would need twice the flux. The core is already close to its knee at rated flux, so it saturates. The magnetising current becomes many times larger, and the motor overheats even without load.</li>
     <li><strong>Click 2:</strong> the flux stays constant if the voltage falls together with the frequency. A 400 V, 50 Hz motor gets 200 V at 25 Hz.</li>
     </ul>
+    <p>The chart shows a core that has its knee at rated flux. At constant voltage and 36 Hz the flux would be <span class="tex">50/36 = 1.4</span> times the rated value. The peak of the magnetising current is then about 10 times as large, and the current is a series of narrow peaks. The curve is a typical one (<span class="tex">i = 0.55\,\Phi + 0.45\,\Phi^9</span> in per unit), so take the factor as an order of magnitude.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Speed Control via Line Frequency Controls">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Speed Control via Line Frequency Controls</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even">
     <div class="txt">
       <p class="t1">Constant V/f (or Constant Flux) Operation</p>
+      <p class="t2" data-step="1"><span class="tex">e = N\dfrac{d\Phi}{dt} \;\Rightarrow\; \hat\Phi = \dfrac{1}{2N}\displaystyle\int_0^{T/2} e\,dt</span></p>
+      <p class="t2" data-step="2"><span class="tex">E = 4.44\,f N k_w \hat\Phi</span></p>
+      <div class="callout" data-step="2"><span class="tex">\hat\Phi \propto \dfrac{E}{f} \approx \dfrac{V}{f}</span></div>
+      <p class="t3" data-step="3">400 V, 50 Hz: 8 V/Hz. At 20 Hz: <b>160 V</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_volt_seconds.svg" alt="Three voltage waves: rated, half frequency at full voltage, and half frequency at half voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Constant V/f operation means that the inverter reduces voltage and frequency in the same proportion. The air-gap flux, and with it the torque per ampere, stays at the rated value at every speed up to the rated one. It is an open-loop method: it needs no speed sensor and no knowledge of the rotor position, which makes it the standard for pumps, fans and conveyors.</p>
+    <p><strong>Click 1:</strong> the voltage is the derivative of the flux linkage. During one positive half wave the flux goes from <span class="tex">-\hat\Phi</span> to <span class="tex">+\hat\Phi</span>. The area under the half wave is therefore <span class="tex">2N\hat\Phi</span>. The charts show this area. At half frequency and full voltage it is twice as large. Halve the voltage too and the original area returns.</p>
+    <p><strong>Click 2:</strong> for a sine wave the area is <span class="tex">\hat E/(\pi f)</span>, and this gives <span class="tex">E = \frac{2\pi}{\sqrt2} f N k_w\hat\Phi = 4.44 f N k_w\hat\Phi</span>. Number of turns and winding factor are fixed, so only <span class="tex">E/f</span> remains. The voltage drop of the stator is neglected here, so <span class="tex">V \approx E</span>.</p>
+    <p><strong>Click 3:</strong> one number describes the drive, 8 V/Hz for a 400 V, 50 Hz motor.</p>
   </aside>
 </section>
 
@@ -342,7 +394,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Constant V/f Operation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/Vf_torque.svg" alt="Constant V/f Operation" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/Vf_torque.svg" alt="Constant V/f Operation" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -368,11 +420,33 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Example: Solution">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Example: Solution</h2></div></div>
+  <div class="body l-split even">
+    <div class="txt">
+      <p class="t2"><span class="tex">T_r = \dfrac{7460}{1746\cdot 2\pi/60} = 40.8</span> Nm</p>
+      <p class="t2"><span class="tex">n_{slip} = 1800-1746 = 54</span> rpm</p>
+      <p class="t2" data-step="1">45 Hz: <span class="tex">n_s = 1350</span> rpm, the same slope</p>
+      <p class="t2" data-step="2"><span class="tex">\dfrac{1350-n}{54} = \left(\dfrac{n}{1746}\right)^2</span></p>
+      <div class="callout" data-step="3"><span class="tex">n = 1319</span> rpm, <span class="tex">T = 23.3</span> Nm</div>
+      <p class="t3" data-step="3">Power: 3.2 kW instead of 7.5 kW</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B09_example_solution.svg" alt="Linear torque-speed lines for 60 and 45 Hz with the quadratic load torque and both operating points" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Let the class try the example first, then go through these steps.</p>
+    <p>At constant flux the 45 Hz line is parallel to the 60 Hz line. The left side of the equation is the motor torque and the right side the load torque, both divided by the rated torque. The solution is <span class="tex">n = 1319</span> rpm.</p>
+    <p>The load needs only 57 % of the rated torque at this speed, so the slip speed is 31 rpm and not 54 rpm. The shaft power falls to <span class="tex">23.3\cdot138.1 = 3.2</span> kW, 43 % of the rated power at 75 % of the frequency.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Use a Variable Voltage-Frequency Source">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Use a Variable Voltage-Frequency Source</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A09_vf_source.svg" alt="Rectifier, dc link and inverter turn the fixed mains into a variable voltage and frequency" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A09_vf_source.svg" alt="Rectifier, dc link and inverter turn the fixed mains into a variable voltage and frequency" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -389,7 +463,7 @@
       <p class="t2" data-step="1">What happens if the speed is increased beyond rated speed under V/f control?</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/A09_constant_flux.svg" alt="Torque-speed curves at constant flux: the same maximum torque at every stator frequency" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A09_constant_flux.svg" alt="Torque-speed curves at constant flux: the same maximum torque at every stator frequency" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -406,7 +480,7 @@
       <p class="t2">Even if you wanted to increase, there may be a limit on the input voltage level</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://lh6.ggpht.com/_X6JnoL0U4BY/S1huqYNgsAI/AAAAAAAAINw/Fo55efK7w8s/tmp32315_thumb1_thumb.png?imgmax=800" alt="Flux Weakening Range" style="--w:1216px"><a class="credit" href="http://lh6.ggpht.com/_X6JnoL0U4BY/S1huqYNgsAI/AAAAAAAAINw/Fo55efK7w8s/tmp32315_thumb1_thumb.png?imgmax=800" target="_blank" rel="noopener">lh6.ggpht.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://lh6.ggpht.com/_X6JnoL0U4BY/S1huqYNgsAI/AAAAAAAAINw/Fo55efK7w8s/tmp32315_thumb1_thumb.png?imgmax=800" alt="Flux Weakening Range" style="--w:1216px"><a class="credit" href="http://lh6.ggpht.com/_X6JnoL0U4BY/S1huqYNgsAI/AAAAAAAAINw/Fo55efK7w8s/tmp32315_thumb1_thumb.png?imgmax=800" target="_blank" rel="noopener">lh6.ggpht.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -419,7 +493,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Constant Flux Operation</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="https://www.ece.umn.edu/users/riaz/animations/vf3.gif" alt="Constant Flux Operation" style="--w:984px"><a class="credit" href="http://www.ece.umn.edu/users/riaz/animations/vf3.gif" target="_blank" rel="noopener">ece.umn.edu</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.ece.umn.edu/users/riaz/animations/vf3.gif" alt="Constant Flux Operation" style="--w:984px"><a class="credit" href="http://www.ece.umn.edu/users/riaz/animations/vf3.gif" target="_blank" rel="noopener">ece.umn.edu</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -432,7 +506,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Flux weakening</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A09_vf_pattern.svg" alt="Voltage and torque against frequency below and above rated frequency" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A09_vf_pattern.svg" alt="Voltage and torque against frequency below and above rated frequency" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -445,15 +519,46 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Flux weakening: limits">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Flux weakening: limits</h2></div></div>
+  <div class="body l-split even">
+    <div class="txt">
+      <h3 class="t2">Pull-out torque, <span class="tex">R_{th} \approx 0</span></h3>
+      <p class="t2"><span class="tex">T_{max} \approx \dfrac{3\,V_{th}^2}{2\,\omega_s (X_{th}+X'_2)} \propto \left(\dfrac{V}{f}\right)^2</span></p>
+      <h3 class="t2" data-step="1">Rated current, constant V</h3>
+      <p class="t2" data-step="1"><span class="tex">T = \dfrac{P}{\omega} \propto \dfrac{1}{f}</span></p>
+      <h3 class="t2" data-step="2">Both limits meet at</h3>
+      <div class="callout" data-step="2"><span class="tex">\dfrac{f}{f_{rated}} = \dfrac{T_{max}}{T_{rated}}</span></div>
+      <p class="t3" data-step="3"><span class="tex">T_{max} = 2.5\,T_{rated}</span>, 50 Hz: <b>125 Hz</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_weakening_limits.svg" alt="Torque limits against frequency: constant torque, constant power and pull-out limit" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three regions limit the torque of an inverter driven motor.</p>
+    <ul>
+    <li><strong>Pull-out torque:</strong> at maximum torque and without stator resistance, <span class="tex">r_2'/s = X_{th}+X_2'</span>. Insert this into the torque formula and the factor 2 in the denominator results. Both <span class="tex">\omega_s</span> and the reactances are proportional to <span class="tex">f</span>, so <span class="tex">T_{max} \propto (V/f)^2</span>. Below rated frequency it is constant, above it falls with <span class="tex">1/f^2</span>.</li>
+    <li><strong>Click 1:</strong> rated current at constant voltage means constant power, so the torque falls with <span class="tex">1/f</span>.</li>
+    <li><strong>Click 2:</strong> the pull-out torque falls faster. Relative to the rated point, <span class="tex">T_{max}/f^2 = T_{rated}/f</span> gives the frequency at which the two curves meet.</li>
+    <li><strong>Click 3:</strong> a motor with 2.5 times pull-out torque has a constant power range up to 125 Hz. Above it, more current gives no more torque.</li>
+    </ul>
+    <p>In practice one keeps a margin of about 30 % from the pull-out torque, so the usable range ends earlier. Motors for a wide speed range are built with a small leakage reactance.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Constant V/f Operation">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Constant V/f Operation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <p class="t1">Remember, we assumed <span class="tex">V_1 \approx E_1</span></p>
       <h3 data-step="1">This assumption is less valid when:</h3>
       <ul><li class="t2" data-step="2"> High loads (I is high) </li>
         <li class="t2" data-step="3"> Lower speeds (voltage drop on R is more visible) </li></ul>
       <p class="t1" data-step="4">Need to boost the voltage to neutralize this effect!</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B09_flux_drop.svg" alt="Air-gap flux against frequency at no load, at rated slip speed and with voltage boost" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -464,6 +569,7 @@
     <li><strong>Low speed:</strong> the reactance shrinks with the frequency and its drop keeps its share of the voltage. The resistive drop <span class="tex">I_1R_1</span> does not shrink. With 400 V and a drop of 12 V it is a 3 percent error at 50 Hz, but at 2.5 Hz the voltage is only 20 V and the same drop takes 60 percent.</li>
     </ul>
     <p>The flux collapses at low speed and the torque with the square of the flux. The cure is to add voltage at low frequency.</p>
+    <p>The chart is solved from the equivalent circuit of a 7.5 kW motor at rated slip speed. With constant V/f the flux is 96 % of the no-load value at 50 Hz, 75 % at 5 Hz and 59 % at 2.5 Hz. The torque at the same slip speed goes with the square: at 2.5 Hz only 38 % of the 50 Hz value remains. Without load the current is small and the flux hardly falls. The dashed line is the goal of the voltage boost.</p>
   </aside>
 </section>
 
@@ -471,7 +577,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Constant V/f Operation with Voltage Boost</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/voltage_boost.svg" alt="Constant V/f Operation with Voltage Boost" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/voltage_boost.svg" alt="Constant V/f Operation with Voltage Boost" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -505,7 +611,7 @@
       <p class="t1" data-step="1">Two level VSI</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/vsi.svg" alt="3-Phase Voltage Source Inverter (VSI)" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/vsi.svg" alt="3-Phase Voltage Source Inverter (VSI)" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -516,7 +622,7 @@
 
 <section class="slide" data-title="3-Phase Voltage Source Inverter (VSI)">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>3-Phase Voltage Source Inverter (VSI)</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <h3>Operating Principle</h3>
       <h3 class="t2">Do not close:</h3>
@@ -525,6 +631,9 @@
         <li class="t2"> S2 and S5 </li></ul>
       <p class="t1">never at the same time!</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_shoot_through.svg" alt="One inverter leg: correct state and shoot-through with both switches closed" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>The two switches of one leg connect the same output to <span class="tex">P</span> and to <span class="tex">N</span>. If both are closed, the dc link is short-circuited. The capacitor drives a very large current through the leg and the devices fail within microseconds. This fault is called shoot-through.</p>
@@ -532,11 +641,31 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Dead Time">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Dead Time</h2></div></div>
+  <div class="body l-stack" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">Both switches stay off for <span class="tex">t_d</span>. Meanwhile the current flows in a diode and decides the output voltage.</p>
+      <p class="t2" data-step="1">Average error: <span class="tex">\Delta V = t_d\, f_s\, V_d</span>, always against the current. &ensp;2 µs, 10 kHz, 540 V: <b>10.8 V</b></p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img loading="lazy" src="../img/B09_dead_time.svg" alt="Gate signals of one leg with dead time and the output voltage for both current directions" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B09_dead_time_error.svg" alt="Average phase voltage at 5 Hz with the error caused by dead time, and the phase current" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Left:</strong> the turn-on of each switch is delayed by <span class="tex">t_d</span>, the turn-off is not. With <span class="tex">i_A &gt; 0</span> the current flows through the lower diode during both dead times. The leg stays at 0 and the pulse is too short by <span class="tex">t_d</span>. With <span class="tex">i_A &lt; 0</span> the current flows through the upper diode and the pulse is too long by <span class="tex">t_d</span>.</p>
+    <p><strong>Click 1:</strong> the error is one strip of the width <span class="tex">t_d</span> and the height <span class="tex">V_d</span> in every switching period. Its average is <span class="tex">\Delta V = t_d f_s V_d = 2\,\mu\text{s}\cdot10\,\text{kHz}\cdot540\,\text{V} = 10.8</span> V. The sign depends only on the direction of the current, so over one output period the error is a square wave in phase opposition to the current.</p>
+    <p><strong>Right:</strong> at 50 Hz the phase voltage has a peak of 327 V and nobody notices 11 V. At 5 Hz the peak is 33 V and a third of it is missing. The jumps at the zero crossings of the current produce 5th and 7th harmonics and a rough rotation at low speed. Drives measure the direction of the current and add <span class="tex">\pm\Delta V</span> to the reference.</p>
+    <p>The voltage drops of the devices and the finite switching times are neglected. The current is assumed to be sinusoidal with a lag of 35°.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Square wave">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Square wave</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/vsi_pwm.svg" alt="Square wave" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/vsi_pwm.svg" alt="Square wave" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -567,7 +696,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>PWM with Two-Level VSI</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/vfd.svg" alt="PWM with Two-Level VSI" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/vfd.svg" alt="PWM with Two-Level VSI" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -580,7 +709,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>PWM with Two-Level VSI</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/vsi_pwm2.svg" alt="PWM with Two-Level VSI" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/vsi_pwm2.svg" alt="PWM with Two-Level VSI" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -611,16 +740,28 @@
 
 <section class="slide" data-title="PWM with Two-Level VSI">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>PWM with Two-Level VSI</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even">
     <div class="txt">
       <p class="t2">For modulation index: 0 &lt;m &lt;1:</p>
       <p class="t1"><span class="tex">V1_{ll} = \dfrac{\sqrt{3}}{2\sqrt{2}} m_a V_d = 0.612 m_a V_d</span></p>
+      <h3 class="t2" data-step="1">One switching period</h3>
+      <p class="t2" data-step="1"><span class="tex">d = \dfrac12\left(1+\dfrac{v_m}{\hat V_{cr}}\right)</span></p>
+      <p class="t2" data-step="2"><span class="tex">\bar v_{AN} = d\,V_d = \dfrac{V_d}{2} + m_a\dfrac{V_d}{2}\sin\omega t</span></p>
+      <p class="t3" data-step="3">Phase amplitude <span class="tex">m_a V_d/2</span>, line <span class="tex">\times\sqrt3</span>, rms <span class="tex">\div\sqrt2</span></p>
+      <p class="t3" data-step="4">400 V mains, <span class="tex">V_d = 540</span> V: at most <b>330 V</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B09_pwm_average.svg" alt="Carrier and reference during two switching periods, the resulting pulses and their average" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>For <span class="tex">m_a \le 1</span> the output is linear. The leg voltage swings between 0 and <span class="tex">V_d</span>, so the largest sine around its middle has the amplitude <span class="tex">V_d/2</span>. With the modulation index the phase amplitude is <span class="tex">m_aV_d/2</span>. Multiply by <span class="tex">\sqrt3</span> for the line voltage and divide by <span class="tex">\sqrt2</span> for the rms value:</p>
-    <p><span class="tex d">V_{1,ll} = \frac{\sqrt3}{2\sqrt2}\,m_aV_d = 0.612\,m_aV_d</span></p>
-    <p>Example: a 400 V mains and a diode bridge give <span class="tex">V_d \approx 540</span> V. The inverter then reaches only <span class="tex">0.612\cdot540 = 330</span> V rms with <span class="tex">m_a = 1</span>. A 400 V motor does not get its full voltage. Overmodulation, third harmonic injection or space vector PWM close this gap.</p>
+    <p>For <span class="tex">m_a \le 1</span> the output is linear.</p>
+    <ul>
+    <li><strong>Click 1:</strong> the reference <span class="tex">v_m</span> hardly changes during one switching period, so it is drawn as a constant. The carrier is a straight line between <span class="tex">-\hat V_{cr}</span> and <span class="tex">+\hat V_{cr}</span>. The fraction of the time in which it lies below the reference is <span class="tex">d</span>. Check: <span class="tex">v_m = \hat V_{cr}</span> gives <span class="tex">d=1</span>, <span class="tex">v_m = 0</span> gives <span class="tex">d = \frac12</span>. In the figure <span class="tex">v_m = 0.5\,\hat V_{cr}</span> and <span class="tex">d = 0.75</span>.</li>
+    <li><strong>Click 2:</strong> the average of the pulses is <span class="tex">dV_d</span>. Insert <span class="tex">v_m = \hat V_m\sin\omega t</span> and <span class="tex">m_a = \hat V_m/\hat V_{cr}</span>. The constant part <span class="tex">V_d/2</span> is the same in all legs and cancels in the line voltage.</li>
+    <li><strong>Click 3:</strong> the phase amplitude is <span class="tex">m_aV_d/2</span>. Multiply by <span class="tex">\sqrt3</span> for the line voltage and divide by <span class="tex">\sqrt2</span> for the rms value. This gives the factor <span class="tex">\frac{\sqrt3}{2\sqrt2} = 0.612</span>.</li>
+    <li><strong>Click 4:</strong> a 400 V mains and a diode bridge give <span class="tex">V_d \approx 540</span> V. The inverter then reaches only <span class="tex">0.612\cdot540 = 330</span> V rms with <span class="tex">m_a = 1</span>. A 400 V motor does not get its full voltage. Overmodulation, third harmonic injection or space vector PWM close a part of this gap.</li>
+    </ul>
   </aside>
 </section>
 
@@ -628,7 +769,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Typical Voltage-Current Waveforms</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/vsi_pwm3.svg" alt="Typical Voltage-Current Waveforms" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/vsi_pwm3.svg" alt="Typical Voltage-Current Waveforms" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -642,7 +783,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Overmodulation (m&gt;1)</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/vsi_pwm4.svg" alt="Overmodulation (m&gt;1)" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/vsi_pwm4.svg" alt="Overmodulation (m&gt;1)" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -655,7 +796,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Overmodulation (m&gt;1)</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/vsi_pwm5.svg" alt="Overmodulation (m&gt;1)" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/vsi_pwm5.svg" alt="Overmodulation (m&gt;1)" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -686,7 +827,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>VSI Controller</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/vsi_controller.svg" alt="VSI Controller" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/vsi_controller.svg" alt="VSI Controller" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -707,7 +848,7 @@
       <p class="t2" data-step="1">PWM-VSI with a Diode Rectifier</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/converter1.svg" alt="Drive Topologies" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/converter1.svg" alt="Drive Topologies" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -726,7 +867,7 @@
       <p class="t2">Square Wave-VSI with a Controlled Rectifier</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/converter2.svg" alt="Drive Topologies" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/converter2.svg" alt="Drive Topologies" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -742,7 +883,7 @@
       <p class="t2">Current Source Inverter</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/converter3.svg" alt="Drive Topologies" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/converter3.svg" alt="Drive Topologies" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -763,7 +904,7 @@
       <p class="t2">Current Source Inverter</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/current_source_inverter.svg" alt="Drive Topologies" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/current_source_inverter.svg" alt="Drive Topologies" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -773,11 +914,39 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Drive Topologies: Comparison">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Drive Topologies: Comparison</h2></div></div>
+  <div class="body l-text" style="--fs:1.12">
+    <div class="txt">
+      <table class="tb">
+        <tr><th></th><th>PWM-VSI,<br>diode rectifier</th><th>Square Wave-VSI,<br>controlled rectifier</th><th>Current Source<br>Inverter</th></tr>
+        <tr><td><b>dc link</b></td><td>capacitor</td><td>L-C filter</td><td>large inductor</td></tr>
+        <tr><td><b>Amplitude set by</b></td><td>inverter (PWM)</td><td>rectifier (<span class="tex">\alpha</span>)</td><td>rectifier (<span class="tex">\alpha</span>)</td></tr>
+        <tr><td><b>Motor gets</b></td><td>voltage pulses,<br>nearly sinusoidal current</td><td>voltage blocks,<br>5th and 7th harmonics</td><td>current blocks,<br>5th and 7th harmonics</td></tr>
+        <tr><td><b>Displacement factor of the mains</b></td><td>about 1</td><td><span class="tex">\cos\alpha</span>, poor at low speed</td><td><span class="tex">\cos\alpha</span>, poor at low speed</td></tr>
+        <tr><td><b>Energy back to mains</b></td><td>no (brake resistor)</td><td>only with a second bridge</td><td>yes</td></tr>
+        <tr><td><b>Short circuit at output</b></td><td>must be cut off in µs</td><td>must be cut off in µs</td><td>limited by the inductor</td></tr>
+      </table>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table collects the last four slides.</p>
+    <p>The main question is where the amplitude is controlled. With PWM the inverter does it within one switching period. In the other two drives the rectifier does it through the dc link, so the response is as slow as the filter.</p>
+    <p>The second question is the direction of the power. Regeneration reverses the sign of <span class="tex">V_dI_d</span>. In the current source inverter the current keeps its direction and <span class="tex">V_d</span> reverses, and a thyristor bridge with <span class="tex">\alpha &gt; 90^\circ</span> can do this. In a voltage source inverter <span class="tex">V_d</span> keeps its sign and the current would have to reverse, which one thyristor or diode bridge cannot do.</p>
+    <p>The displacement factor of a controlled rectifier is about <span class="tex">\cos\alpha</span>. At low speed the voltage is low, <span class="tex">\alpha</span> is near 90°, and the drive takes mostly reactive power.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Challenges of Variable Frequency Drives">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Challenges of Variable Frequency Drives</h2></div></div>
-  <div class="body l-text"></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_challenges.svg" alt="Inverter, cable, motor and load with the place where each problem of a variable frequency drive arises" style="--w:100%"></figure>
+    </div>
+  </div>
   <aside class="notes">
     <p>The inverter gives full control of speed and torque, but the motor was once designed for a clean 50 Hz sine wave. The rest of the lecture lists what changes: mechanical dynamics, cooling at low speed, additional losses, stress on the insulation, bearing currents, torque pulsations and noise. For each effect ask two questions: which property of the inverter output causes it, and where is the best place to cure it, in the inverter, in the cable or in the motor.</p>
+    <p>The figure is a map for the following slides. It shows where each problem appears. The cause is almost always on the left side: the fast voltage steps of the inverter. The effect appears further to the right.</p>
   </aside>
 </section>
 
@@ -789,7 +958,7 @@
       <p class="t2" data-step="1">But beware of natural frequencies (especially at high speeds)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://web.archive.org/web/20231029082550id_/https://www.toyodenki.co.jp/en/products/industrial/lineup/motor/img/dsd-02.jpg" alt="High Dynamic Performance" style="--w:570px"><a class="credit" href="https://www.toyodenki.co.jp/en/products/industrial/lineup/motor/img/dsd-02.jpg" target="_blank" rel="noopener">toyodenki.co.jp (Internet Archive)</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/photo_servo_motors.jpg" alt="Servo gear motors" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:3417_09_Servogetriebe.jpg" target="_blank" rel="noopener">SEW-EURODRIVE GmbH &amp; Co KG, CC BY-SA 3.0</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -806,7 +975,7 @@
       <p class="t2" data-step="2">Induction Motor Internal Fan</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img src="https://www.newpages2u.com/images/1383893906bb9b6dc038900e31425bd8c6c9203257.jpg" alt="Thermal Challenges" style="--w:1140px"><a class="credit" href="http://www.newpages2u.com/images/1383893906bb9b6dc038900e31425bd8c6c9203257.jpg" target="_blank" rel="noopener">newpages2u.com</a></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="https://www.newpages2u.com/images/1383893906bb9b6dc038900e31425bd8c6c9203257.jpg" alt="Thermal Challenges" style="--w:1140px"><a class="credit" href="http://www.newpages2u.com/images/1383893906bb9b6dc038900e31425bd8c6c9203257.jpg" target="_blank" rel="noopener">newpages2u.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -822,7 +991,7 @@
       <p class="t2">Motor with External Fan</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://img.directindustry.com/images_di/photo-g/162644-10119156.jpg" alt="Variable Speed vs. Cooling" style="--w:100%"><a class="credit" href="http://img.directindustry.com/images_di/photo-g/162644-10119156.jpg" target="_blank" rel="noopener">img.directindustry.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://img.directindustry.com/images_di/photo-g/162644-10119156.jpg" alt="Variable Speed vs. Cooling" style="--w:100%"><a class="credit" href="http://img.directindustry.com/images_di/photo-g/162644-10119156.jpg" target="_blank" rel="noopener">img.directindustry.com</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -830,11 +999,33 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Variable Speed vs. Cooling: Permissible Torque">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Variable Speed vs. Cooling: Permissible Torque</h2></div></div>
+  <div class="body l-split">
+    <div class="txt">
+      <p class="t2">Heat balance: copper loss <span class="tex">\propto T^2</span>, air flow <span class="tex">\propto n</span></p>
+      <p class="t2" data-step="1"><span class="tex">T_{perm} = T_{rated}\sqrt{\dfrac{c(n) - p_0(n)}{1-p_0(n_r)}}</span></p>
+      <p class="t3" data-step="1"><span class="tex">c</span>: cooling, <span class="tex">p_0</span>: iron and friction loss, both relative to rated losses</p>
+      <p class="t2" data-step="2">Own fan, 5 Hz: about <b>70 %</b></p>
+      <p class="t2" data-step="3">Pumps and fans are safe</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_thermal_derating.svg" alt="Permissible continuous torque against frequency with own fan and with external fan, and the torque of a pump" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In steady state the heat that is removed equals the losses. With the winding at its permitted temperature, the removable heat is <span class="tex">c(n)</span> times the rated losses.</p>
+    <p><strong>Click 1:</strong> the losses are the sum of <span class="tex">p_0(n)</span>, iron and friction losses, and the copper loss, which is proportional to <span class="tex">T^2</span> at constant flux. Solve the balance for <span class="tex">T</span>.</p>
+    <p><strong>Click 2:</strong> the chart uses typical values: 35 % of the rated losses are iron and friction losses and fall with <span class="tex">n^{1.5}</span>, and the cooling is <span class="tex">c = 0.2 + 0.8\,n^{0.8}</span>, so 20 % of it remains at standstill. The motor may then carry 55 % torque at standstill, 70 % at 5 Hz and 91 % at 25 Hz. The curve of a real motor is given by its manufacturer, and many are lower at standstill.</p>
+    <p><strong>Click 3:</strong> the torque of a pump falls with <span class="tex">n^2</span> and stays below the limit everywhere. An external fan makes the full torque available down to standstill. Above rated frequency the field is weakened and the torque falls for another reason.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Variable Speed vs. Cooling">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Variable Speed vs. Cooling</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://s-media-cache-ak0.pinimg.com/originals/f7/08/d6/f708d62b036887f0a1356c9f3dff35d1.gif" alt="Variable Speed vs. Cooling" style="--w:960px"><a class="credit" href="https://s-media-cache-ak0.pinimg.com/originals/f7/08/d6/f708d62b036887f0a1356c9f3dff35d1.gif" target="_blank" rel="noopener">s-media-cache-ak0.pinimg.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://s-media-cache-ak0.pinimg.com/originals/f7/08/d6/f708d62b036887f0a1356c9f3dff35d1.gif" alt="Variable Speed vs. Cooling" style="--w:960px"><a class="credit" href="https://s-media-cache-ak0.pinimg.com/originals/f7/08/d6/f708d62b036887f0a1356c9f3dff35d1.gif" target="_blank" rel="noopener">s-media-cache-ak0.pinimg.com</a></figure>
     </div>
     <div class="txt">
       <p class="t2">Inverter driven motors usually equipped with PTC thermistors</p>
@@ -850,29 +1041,58 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Variable Speed vs. Cooling</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="https://web.archive.org/web/20150906135619id_/http://www.globalspec.com/npapics/70/112662_110620121180_ExhibitPic.jpg" alt="Variable Speed vs. Cooling" style="--w:570px"><a class="credit" href="http://www.globalspec.com/npapics/70/112662_110620121180_ExhibitPic.jpg" target="_blank" rel="noopener">globalspec.com (Internet Archive)</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/photo_motor_external_fan.jpg" alt="AC motor with a separate fan" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:AC-machine.jpg" target="_blank" rel="noopener">Snip3r at Dutch Wikipedia, CC BY-SA 3.0</a></figure>
     </div>
     <div class="txt">
       <p class="t2">Inverter driven motors usually equipped with PTC thermistors</p>
     </div>
   </div>
   <aside class="notes">
-    <p>The picture is no longer available. The subject is the mounting of the sensors: they are pushed between the coils of the end winding, one in each phase, and tied and impregnated together with the winding. Good thermal contact is important, since the sensor must follow the copper temperature quickly. For this reason they are ordered with the motor. Fitting them later is difficult and gives a poor contact.</p>
+    <p>The fan of a standard motor sits on the shaft, so at low speed it moves little air, while the copper loss at full torque stays the same. The motor in the photo has a separate fan with its own supply, which cools at every speed.</p>
+    <p>The PTC thermistors protect the winding if it still becomes too hot. They are pushed between the coils of the end winding, one in each phase, and tied and impregnated together with the winding. Good thermal contact is important, since the sensor must follow the copper temperature quickly. For this reason they are ordered with the motor. Fitting them later is difficult and gives a poor contact.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Additional Losses">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Additional Losses</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Stator-rotor copper losses </li></ul>
       <p class="t1" data-step="1"><span class="tex">P_{loss}=3 \sum_{k=1}^{\infty} (R_s + R_r') I^2_k</span></p>
       <ul><li class="t1" data-step="2"> Core losses! </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B09_harmonic_losses.svg" alt="Equivalent circuit for a harmonic, and the harmonic currents of a square wave and of a PWM inverter" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p><strong>Click 1:</strong> every harmonic current <span class="tex">I_k</span> heats the windings, and the losses add up: <span class="tex">P = 3\sum (R_s+R'_r)I_k^2</span>. For harmonics the slip is close to one, so rotor and stator currents are almost equal and the magnetising branch can be ignored. In reality the resistances are larger for high <span class="tex">k</span>. The skin effect pushes the current to the top of the rotor bars, so the simple formula with constant <span class="tex">R</span> is a lower estimate.</p>
     <p><strong>Click 2:</strong> harmonic fluxes cause additional hysteresis and eddy current losses in the core. Eddy current loss grows with the square of the frequency, so even small high frequency fluxes count. All these losses appear without any useful torque.</p>
+    <p>The circuit holds for one harmonic of order <span class="tex">k</span>. The harmonic field turns so fast that the rotor seems to stand still, so the slip is close to one and only the leakage reactances limit the current. The chart shows the result for a leakage reactance of 0.2 per unit. The square wave has a 5th harmonic of 20 %. PWM moves the harmonics to orders around <span class="tex">m_f</span> and <span class="tex">2m_f</span>. With <span class="tex">m_f = 21</span> the total distortion of the current is 12 % against 23 %, and with <span class="tex">m_f = 99</span> it is 2.5 %.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Additional Losses: Skin Effect in the Rotor">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Additional Losses: Skin Effect in the Rotor</h2></div></div>
+  <div class="body l-split even">
+    <div class="txt">
+      <p class="t2"><span class="tex">I_k = \dfrac{V_k}{k\,\omega_1 L_l}</span>, square wave: <span class="tex">V_k = \dfrac{V_1}{k}</span></p>
+      <p class="t2"><span class="tex">X_l = 0.2</span> pu: <span class="tex">I_5 = \dfrac{1}{25\cdot 0.2} = 20\,\%</span></p>
+      <p class="t2" data-step="1">In the bars the 5th and 7th have 300 Hz:</p>
+      <p class="t2" data-step="1"><span class="tex">\delta = \dfrac{1}{\sqrt{\pi f \mu \sigma}} = 5.8</span> mm</p>
+      <div class="callout" data-step="2"><span class="tex">P_{loss} = 3\sum_{k} \left(R_s + K_{r,k} R_r'\right) I_k^2</span></div>
+      <p class="t3" data-step="3">Square wave: <b>+12 %</b> copper loss, <span class="tex">+5\,\%</span> without skin effect</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_rotor_bar.svg" alt="Current density in a rotor bar at 1.5 and at 300 hertz, and the resistance ratio against frequency" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>The current:</strong> the voltage harmonics of a square wave fall with <span class="tex">1/k</span> and the reactance rises with <span class="tex">k</span>, so the current falls with <span class="tex">1/k^2</span>. With 0.2 per unit leakage reactance the 5th is 20 %, the 7th 10 % and the 11th 4 % of the rated current.</p>
+    <p><strong>Click 1:</strong> the 5th field turns backward and the 7th forward. Seen from the rotor both have about six times the stator frequency, 300 Hz. The penetration depth is then 5.8 mm in cast aluminium at working temperature (<span class="tex">\sigma = 25</span> MS/m). At the slip frequency of 1.5 Hz it is 82 mm, much more than the bar height.</p>
+    <p><strong>Click 2:</strong> the current moves to the top of the bar. For a rectangular bar of 20 mm height the resistance at 300 Hz is 3.5 times the dc value. The factor <span class="tex">K_{r,k}</span> corrects the formula of the previous slide.</p>
+    <p><strong>Click 3:</strong> the squares of the harmonic currents add up to 5.4 % of the rated value. This would be the extra copper loss with constant resistances. With <span class="tex">R_s = R_r'</span> and the skin effect it is 12 %. At a switching frequency of 5 kHz the factor is about 14, but the currents are then small.</p>
+    <p>The rectangular bar in a deep slot is the classical model. A real bar is tapered and its corners are round, so take the numbers as an estimate.</p>
   </aside>
 </section>
 
@@ -880,7 +1100,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Derating of a general purpose motor</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig gone">Image no longer online<br><a class="credit" href="http://www.acdrive.org/image/harmonic-voltage-factor.jpg" target="_blank" rel="noopener">acdrive.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/P00_hvf.svg" alt="Harmonic voltage factor of a six-step inverter" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2"><span class="tex">HVF = \sqrt{ \sum_{k=5}^{\infty} (\dfrac{V_n}{n})^2}</span></p>
@@ -889,13 +1109,14 @@
   </div>
   <aside class="notes">
     <p>Harmonic losses heat the motor, so a motor made for sine supply cannot deliver its full torque from an inverter. The harmonic voltage factor HVF puts one number on the quality of the voltage. The harmonics are expressed relative to the rated voltage. High orders count less, because the leakage reactance grows with the order and limits their current. The standards give a derating curve against HVF: no reduction for a small value, then a falling permissible torque.</p>
-    <p>The original curve is no longer available, so read the numbers from the linked WEG article or from the standard. Check the weighting there as well: IEC 60034-1 divides the square of each harmonic voltage by its order <span class="tex">n</span>. The sum starts at 5, because even orders and multiples of three are absent in a balanced three-wire supply.</p>
+    <p>The chart shows the terms <span class="tex">V_n/n</span> of a six-step inverter, relative to the fundamental. With <span class="tex">V_n=V_1/n</span> each term is <span class="tex">1/n^2</span>, so the 5th gives 0.04 and the 7th 0.02, and the sum is HVF ≈ 0.046. The 5th alone makes most of it.</p>
+    <p>Read the derating from the linked WEG article or from the standard, and check the weighting there as well: IEC 60034-1 divides the square of each harmonic voltage by its order <span class="tex">n</span>. The sum starts at 5, because even orders and multiples of three are absent in a balanced three-wire supply.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Challenges: Life-time">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Challenges: Life-time</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t1" data-step="1">High dv/dt!</p>
       <p class="t2" data-step="1">With IGBT it can be around 3000V/μS</p>
@@ -904,12 +1125,39 @@
       <h3 data-step="4">Puts a limit on the motor cable length</h3>
       <p data-step="4"><a href="https://library.e.abb.com/public/fec1a7b62d273351c12571b60056a0fd/voltstress.pdf" target="_blank" rel="noopener">More info-ABB</a></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B09_first_turns.svg" alt="Winding with its parasitic capacitances, and the voltage along the coils for a slow and a fast edge" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p><strong>Click 1:</strong> an IGBT switches several hundred volts in a fraction of a microsecond, for example 540 V in 0.2 µs, which is 2700 V/µs.</p>
     <p><strong>Click 2:</strong> a fast edge does not divide evenly among the turns of a coil. The first turns take most of it, and partial discharges can start in small air pockets and slowly destroy the enamel.</p>
     <p><strong>Click 3:</strong> high frequency components also cause eddy currents in the core.</p>
     <p><strong>Click 4:</strong> the cable is a transmission line. The motor impedance is much higher than that of the cable, so the wave is reflected and the motor terminals see up to <span class="tex">2V_d</span>. Full doubling occurs when the travel time along the cable exceeds half of the rise time. With 150 m/µs and 0.2 µs the critical length is about 15 m.</p>
+    <p>The figure explains click 2. During a very fast edge no current can build up in the inductances, and only the purple capacitances count. The capacitance to the core <span class="tex">C_g</span> takes current away at every coil, so the series capacitances <span class="tex">C_s</span> of the first coils carry most of it and receive most of the voltage:</p>
+    <p><span class="tex d">v(x) = V\,\frac{\sinh\left[\alpha(1-x)\right]}{\sinh\alpha},\qquad \alpha = \sqrt{C_{g,total}/C_{s,total}}</span></p>
+    <p>With <span class="tex">\alpha = 4</span> the first of five coils takes 55 % of the voltage. With a slow edge it takes 20 %. The end of the winding is assumed to be at the potential of the core. The value of <span class="tex">\alpha</span> depends on the winding; 4 is chosen for the example.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Reflected Wave on the Motor Cable">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Reflected Wave on the Motor Cable</h2></div></div>
+  <div class="body l-stack" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2"><span class="tex">\Gamma = \dfrac{Z_m - Z_0}{Z_m + Z_0}, \quad Z_0 = \sqrt{\dfrac{L}{C}}</span> &emsp; <span data-step="1"><span class="tex">\hat V_{motor} = (1+\Gamma)\,V_d</span> &emsp; <span class="tex">Z_0 = 80\ \Omega,\ Z_m = 1000\ \Omega,\ 540</span> V: <b>1000 V</b></span></p>
+      <p class="t2" data-step="2">Full height if the cable is longer than <span class="tex">l_{crit} = \tfrac12\, v\, t_r</span>. &ensp;150 m/µs, 0.2 µs: <b>15 m</b></p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img loading="lazy" src="../img/B09_cable_model.svg" alt="Cable as a chain of small inductances and capacitances between inverter and motor, with incident and reflected wave" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B09_reflected_wave.svg" alt="Voltage at the motor terminals after one edge with a 5 m and a 50 m cable" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A cable is a chain of small inductances and capacitances. An edge runs along it with the speed <span class="tex">v = 1/\sqrt{LC}</span>, about 150 m/µs. Between voltage and current of the wave there is a fixed ratio, the surge impedance <span class="tex">Z_0</span>, about 50 to 100 Ω.</p>
+    <p>At its terminals the motor has a much higher impedance for this fast event, about 1000 Ω for a motor of some tens of kilowatts and more for small ones. The current of the wave cannot enter, so a wave with the height <span class="tex">\Gamma V</span> is sent back. With an open end <span class="tex">\Gamma = 1</span>, with a matched end <span class="tex">\Gamma = 0</span>.</p>
+    <p><strong>Click 1:</strong> incident and reflected wave add up at the motor. With <span class="tex">\Gamma = 920/1080 = 0.85</span> the terminals see <span class="tex">1.85\cdot540 = 1000</span> V. In the simulation the losses of the 50 m cable reduce this to 928 V. The wave returns to the inverter, is reflected there with <span class="tex">\Gamma = -1</span>, and arrives as a negative step. The ringing has the period <span class="tex">4l/v</span>, 1.3 µs or 0.75 MHz for 50 m.</p>
+    <p><strong>Click 2:</strong> the negative step needs the time <span class="tex">2l/v</span> after the first arrival. If this is shorter than the rise time <span class="tex">t_r</span>, the edge has not reached its full height before it is pulled down. The limit <span class="tex">2l/v = t_r</span> gives the critical length. With 5 m the peak is only 670 V.</p>
+    <p>The model assumes an ideal inverter with a linear edge of 0.2 µs, a resistive motor impedance and a small cable loss. A second pulse that arrives before the ringing has died out can drive the voltage even above <span class="tex">2V_d</span>. With SiC devices <span class="tex">t_r</span> may be 20 ns, and the critical length is then 1.5 m.</p>
   </aside>
 </section>
 
@@ -922,12 +1170,33 @@
       <p class="t3" data-step="1">A better but more expensive product is <a href="http://chziri.com/en/Catalogue/Sine-Wave-Filter-24.html" target="_blank" rel="noopener">sine wave filters</a></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://www.lcautomation.com/Images/ocw/6446_401_300.jpg" alt="High dv/dt filters" style="--w:570px"><a class="credit" href="https://www.lcautomation.com/Images/ocw/6446_401_300.jpg" target="_blank" rel="noopener">lcautomation.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://www.lcautomation.com/Images/ocw/6446_401_300.jpg" alt="High dv/dt filters" style="--w:570px"><a class="credit" href="https://www.lcautomation.com/Images/ocw/6446_401_300.jpg" target="_blank" rel="noopener">lcautomation.com</a></figure>
     </div>
   </div>
   <aside class="notes">
     <p>A dv/dt filter is a three-phase inductor, often with small capacitors and damping resistors, placed at the inverter output. It slows the voltage edges, so the reflection at the motor becomes harmless. The pulses themselves remain.</p>
     <p>A sine wave filter goes further. Its L-C cut-off frequency lies between the output frequency and the switching frequency, so it removes the pulses and the motor gets almost a sine wave. It is larger and more expensive, it has a voltage drop, and it reduces the dynamics of the drive. It pays off with very long cables, old motors or where noise is critical.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="High dv/dt filters: waveforms">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>High dv/dt filters: waveforms</h2></div></div>
+  <div class="body l-stack" style="--fs:1">
+    <div class="txt">
+      <p class="t2"><b>dv/dt filter:</b> only the edge becomes slow. &emsp;<span data-step="1"><b>Sine wave filter:</b> <span class="tex">f_1 \ll \dfrac{1}{2\pi\sqrt{LC}} \ll f_s</span> &ensp;3 mH, 6.8 µF: <b>1.1 kHz</b></span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_filters.svg" alt="Line voltage over one period and one enlarged edge without filter, with a dv/dt filter and with a sine wave filter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All three rows show the line voltage at the motor for 540 V and about 8 kHz switching frequency.</p>
+    <ul>
+    <li><strong>No filter:</strong> the edge takes 0.2 µs, 2700 V/µs.</li>
+    <li><strong>dv/dt filter:</strong> the pulses remain, and the edge needs a few microseconds. Here the resonance of the filter is at 100 kHz with a damping of 0.6. The slope falls to 170 V/µs, and the cable reflection disappears because the rise time is longer than the travel time.</li>
+    <li><strong>Click 1, sine wave filter:</strong> the resonance at 1.1 kHz lies between the output frequency of 50 Hz and the switching frequency. The attenuation at 8 kHz is about <span class="tex">(8/1.1)^2 = 50</span>, and only the fundamental passes.</li>
+    </ul>
+    <p>The resonance must also stay away from the low harmonics of the inverter, and the current controller has to be slower than the filter. The curves are simulated with a second order model of each filter.</p>
   </aside>
 </section>
 
@@ -939,7 +1208,7 @@
       <p class="t3" data-step="1"><a href="http://www.kyservice.com/wp-content/uploads/2017/03/EASA-Shaft-Bearing-Currents.pdf" target="_blank" rel="noopener">Further Info</a></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/bearing_current1.png" alt="Challenges: Life-time" style="--w:990px"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/bearing_current1.png" alt="Challenges: Life-time" style="--w:990px"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -956,7 +1225,7 @@
       <p class="t3"><a href="http://www.kyservice.com/wp-content/uploads/2017/03/EASA-Shaft-Bearing-Currents.pdf" target="_blank" rel="noopener">Further Info</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/bearing_current2.png" alt="Challenges: Life-time" style="--w:986px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bearing_current2.png" alt="Challenges: Life-time" style="--w:986px"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -973,12 +1242,37 @@
       <p class="t3"><a href="http://www.kyservice.com/wp-content/uploads/2017/03/EASA-Shaft-Bearing-Currents.pdf" target="_blank" rel="noopener">Further Info</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/bearing_current3.png" alt="Challenges: Life-time" style="--w:969px"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/bearing_current3.png" alt="Challenges: Life-time" style="--w:969px"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>Under magnification single craters are visible. In each one the metal was melted by a spark and solidified again. The particles that are thrown out contaminate the grease, which also loses its lubricating ability through the discharges.</p>
     <p>The energy of one discharge is small, <span class="tex">\frac{1}{2}CV^2</span> with the capacitance between rotor and frame, but it is concentrated on a very small spot and repeats many times per second.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Common-Mode Voltage">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Common-Mode Voltage</h2></div></div>
+  <div class="body l-split even">
+    <div class="txt">
+      <p class="t2">Star point of the motor, <span class="tex">v_{an}+v_{bn}+v_{cn} = 0</span>:</p>
+      <div class="callout"><span class="tex">v_{cm} = \dfrac{v_{AN}+v_{BN}+v_{CN}}{3}</span></div>
+      <p class="t2" data-step="1">Mains: always zero. Inverter: never constant</p>
+      <table class="tb" data-step="2">
+        <tr><th>upper switches on</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+        <tr><td><span class="tex">v_{cm}</span></td><td>0</td><td><span class="tex">\tfrac13 V_d</span></td><td><span class="tex">\tfrac23 V_d</span></td><td><span class="tex">V_d</span></td></tr>
+      </table>
+      <p class="t2" data-step="3">540 V: a step of <b>180 V</b> at every switching</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B09_common_mode.svg" alt="Leg voltages of a PWM inverter and their average, the common-mode voltage" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This voltage drives the bearing currents. Write each leg voltage as phase voltage plus the voltage of the star point: <span class="tex">v_{AN} = v_{an}+v_{cm}</span> and so on. The motor is balanced and has no neutral wire, so the three phase voltages add up to zero. The sum of the three equations gives <span class="tex">v_{cm}</span>.</p>
+    <p><strong>Click 1:</strong> the three sine waves of the mains add up to zero at every instant. The legs of an inverter know only the two values 0 and <span class="tex">V_d</span>, and three such values cannot give a constant average with PWM.</p>
+    <p><strong>Click 2:</strong> only the number of legs at the upper rail counts. <strong>Click 3:</strong> every switching action changes this number by one, so <span class="tex">v_{cm}</span> jumps by <span class="tex">V_d/3</span>, six times in each carrier period.</p>
+    <p>The voltage is measured from the negative rail <span class="tex">N</span>. Against the middle of the dc link the levels are <span class="tex">\pm V_d/2</span> and <span class="tex">\pm V_d/6</span>. The figure uses a carrier of only 9 times the output frequency, so that single pulses can be seen.</p>
   </aside>
 </section>
 
@@ -990,7 +1284,7 @@
       <p class="t3"><a href="http://www.kyservice.com/wp-content/uploads/2017/03/EASA-Shaft-Bearing-Currents.pdf" target="_blank" rel="noopener">Further Info</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://www.vibescorp.ca/eibd_images/3.jpg" alt="Challenges: Life-time" style="--w:1200px"><a class="credit" href="http://www.vibescorp.ca/eibd_images/3.jpg" target="_blank" rel="noopener">vibescorp.ca</a></figure>
+      <figure class="fig"><img loading="lazy" src="https://www.vibescorp.ca/eibd_images/3.jpg" alt="Challenges: Life-time" style="--w:1200px"><a class="credit" href="http://www.vibescorp.ca/eibd_images/3.jpg" target="_blank" rel="noopener">vibescorp.ca</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1004,6 +1298,28 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Bearing Current: Model">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Bearing Current: Model</h2></div></div>
+  <div class="body l-stack" style="--fs:0.92">
+    <div class="txt">
+      <p class="t2">Capacitive divider: <span class="tex">v_{shaft} = \dfrac{C_{wr}}{C_{wr}+C_{rf}+2C_b}\, v_{cm}</span> &emsp; <span data-step="1">60 pF, 1000 pF, 100 pF: 4.8 % of 270 V = <b>13 V</b></span></p>
+      <p class="t2" data-step="2">The oil film breaks down at about 10 V: a spark. &emsp;Frame current: <span class="tex">C_{wf}\,\dfrac{dv}{dt} = 5</span> nF · 900 V/µs = <b>4.5 A</b></p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img loading="lazy" src="../img/B09_bearing_model.svg" alt="Circuit of the common-mode voltage with the capacitances between winding, rotor and frame and the bearing" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B09_bearing_voltage.svg" alt="Common-mode voltage and shaft voltage with discharges at the limit of the oil film" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The purple capacitances are not on any drawing of the motor. <span class="tex">C_{wr}</span> lies between the stator winding and the rotor, <span class="tex">C_{rf}</span> between rotor and frame across the air gap, <span class="tex">C_b</span> is the oil film of one bearing, and <span class="tex">C_{wf}</span> lies between winding and frame. There are two bearings; the figure draws one of them, and <span class="tex">2C_b</span> stands in the formula.</p>
+    <p><strong>Divider:</strong> the rotor is not connected to anything as long as the oil film insulates. Its voltage follows from the capacitances in series.</p>
+    <p><strong>Click 1:</strong> measured from the middle of the dc link, <span class="tex">v_{cm}</span> reaches <span class="tex">\pm V_d/2 = \pm270</span> V. With 60 pF, 1000 pF and twice 100 pF the ratio is <span class="tex">60/1260 = 4.8\,\%</span>. It is called the bearing voltage ratio, and it is usually between 2 and 10 %.</p>
+    <p><strong>Click 2:</strong> the film of a warm bearing withstands roughly 5 to 30 V. When the limit is reached, the capacitances discharge through one point of the raceway. The energy is <span class="tex">\frac12\cdot1260\,\text{pF}\cdot(10\,\text{V})^2 = 0.06</span> µJ, but this happens thousands of times per second. In the simulation the limit is 10 V, and after each spark the shaft starts again from 0 V.</p>
+    <p>The current through <span class="tex">C_{wf}</span> is much larger and flows to the frame at every edge (<span class="tex">180\,\text{V}/0.2\,\mu\text{s} = 900</span> V/µs). It does not pass through the bearing directly, but in large motors its magnetic field induces a second kind of bearing current that circulates through shaft and frame.</p>
+    <p>The capacitances are typical orders of magnitude for a motor of about 10 kW. The breakdown voltage changes with speed, temperature and load.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Bearing/Shaft Currents">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Bearing/Shaft Currents</h2></div></div>
   <div class="body l-stack" style="--fs:1.2">
@@ -1013,7 +1329,7 @@
       <p class="t3"><a href="https://library.e.abb.com/public/8c253c2417ed0238c125788f003cca8e/ABB_Technical_guide_No5_RevC.pdf" target="_blank" rel="noopener">Further Info-ABB Application Note</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/symmetrical_cable.svg" alt="Bearing/Shaft Currents" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/symmetrical_cable.svg" alt="Bearing/Shaft Currents" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1031,7 +1347,7 @@
       <p class="t3"><a href="http://www.mhw-intl.com/applications/by-solution/cmc/" target="_blank" rel="noopener">Common Mode Chokes</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://web.archive.org/web/20190715124436id_/http://www.mhw-intl.com/wp-content/uploads/2012/01/MHW-M117-2-Clamp-System.jpg" alt="Bearing/Shaft Currents" style="--w:100%"><a class="credit" href="http://www.mhw-intl.com/wp-content/uploads/2012/01/MHW-M117-2-Clamp-System.jpg" target="_blank" rel="noopener">mhw-intl.com (Internet Archive)</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/photo_chokes.jpg" alt="Chokes on ferrite cores" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Electronic_component_inductors.jpg" target="_blank" rel="noopener">Miguel, CC BY-SA 3.0</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1048,7 +1364,7 @@
       <p class="t2">Ceramic is not conducting, hence no bearing currents</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="https://web.archive.org/web/20260322002850id_/http://www.bocabearings.com/Files/Images/Full-Ceramic-Bearings-1.jpg" alt="Bearing/Shaft Currents" style="--w:703px"><a class="credit" href="http://www.bocabearings.com/Files/Images/Full-Ceramic-Bearings-1.jpg" target="_blank" rel="noopener">bocabearings.com (Internet Archive)</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/photo_ceramic_balls.jpg" alt="Ceramic bearing balls" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:Silicon_nitride_Si3N4_bearing_balls_1%E2%80%9320_mm.jpg" target="_blank" rel="noopener">Lucasbosch, CC BY-SA 3.0</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1061,7 +1377,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Harmonics Effects</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A09_harmonics.svg" alt="Line voltage and spectrum of a two-level and a three-level PWM inverter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A09_harmonics.svg" alt="Line voltage and spectrum of a two-level and a three-level PWM inverter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1074,7 +1390,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Inverter Harmonics</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig" data-step="1"><img src="../img/A09_harmonic_torques.svg" alt="Torque and current of the fundamental, the 5th and the 7th harmonic against rotor speed" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/A09_harmonic_torques.svg" alt="Torque and current of the fundamental, the 5th and the 7th harmonic against rotor speed" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2" data-step="1">Torque due to higher frequency current harmonics</p>
@@ -1105,7 +1421,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Motor Harmonics</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/torque_pulsations.svg" alt="Motor Harmonics" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/torque_pulsations.svg" alt="Motor Harmonics" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Torque Pulsations</p>
@@ -1118,11 +1434,37 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Torque Pulsations: derivation">
+  <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Torque Pulsations: derivation</h2></div></div>
+  <div class="body l-split even">
+    <div class="txt">
+      <p class="t2"><span class="tex">T\,\omega_m = e_a i_a + e_b i_b + e_c i_c</span></p>
+      <p class="t2" data-step="1">5th turns backward, 7th forward:</p>
+      <p class="t2" data-step="1"><span class="tex">\tfrac32\hat E\hat I_5\cos(5\theta + \theta), \quad \tfrac32\hat E\hat I_7\cos(7\theta - \theta)</span></p>
+      <div class="callout" data-step="2">Both at <span class="tex">6f</span>: &ensp;<span class="tex">\dfrac{T_6}{T_1} = \dfrac{\hat I_5 - \hat I_7}{\hat I_1}</span></div>
+      <p class="t2" data-step="3">Square wave, <span class="tex">X_l = 0.2</span> pu: <b>10 %</b></p>
+      <p class="t3" data-step="4">Speed ripple <span class="tex">\Delta\omega = \dfrac{T_6}{J\,6\omega_1}</span>: 50 times larger at 1 Hz than at 50 Hz</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B09_torque_ripple.svg" alt="Phase current of a motor with a square wave inverter and its torque with six ripples per period" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The induced voltage is a sine wave, because the flux is sinusoidal. Multiply it by the current of each harmonic and add the three phases.</p>
+    <ul>
+    <li><strong>Click 1:</strong> the product of two cosines gives a sum and a difference frequency. In the sum of the three phases one of them cancels. For the 5th, which has the opposite phase sequence, the sum remains: <span class="tex">5+1 = 6</span>. For the 7th the difference remains: <span class="tex">7-1 = 6</span>.</li>
+    <li><strong>Click 2:</strong> both have the same frequency, so their phases decide. For a square wave voltage behind an inductance they are opposed and subtract. For other waveforms the two parts may add.</li>
+    <li><strong>Click 3:</strong> <span class="tex">I_5 = 1/(25\cdot0.2) = 20\,\%</span> and <span class="tex">I_7 = 1/(49\cdot0.2) = 10.2\,\%</span>. The difference is 9.8 % of the rated torque. The simulated torque in the figure moves between 90 and 110 %. The fundamental current is assumed to be in phase with the induced voltage.</li>
+    <li><strong>Click 4:</strong> integrate <span class="tex">J\,d\omega/dt = T_6\cos6\omega_1t</span>. Example: 4.6 Nm and <span class="tex">J = 0.04</span> kg m². At 50 Hz the ripple is 0.06 rad/s and nobody notices it. At 1 Hz it is 3 rad/s, as large as the speed itself (3.1 rad/s for 4 poles). The motor moves in steps.</li>
+    </ul>
+  </aside>
+</section>
+
 <section class="slide" data-title="Crawling Speed">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Crawling Speed</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A09_crawling.svg" alt="Torque-speed curve with a dip at one seventh of synchronous speed" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A09_crawling.svg" alt="Torque-speed curve with a dip at one seventh of synchronous speed" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1139,7 +1481,7 @@
       <p class="t2" data-step="1">Why does the rotor is skewed?</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Wirnik_by_Zureks.jpg" alt="Cogging Torque" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Wirnik_by_Zureks.jpg/1200px-Wirnik_by_Zureks.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Wirnik_by_Zureks.jpg" alt="Cogging Torque" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Wirnik_by_Zureks.jpg/1200px-Wirnik_by_Zureks.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1157,7 +1499,7 @@
       <p class="t1" data-step="2"><span class="tex">f= N_{blades}*f_{rotor}</span></p>
     </div>
     <div class="med">
-      <figure class="fig gone" data-step="1">Image no longer online<br><a class="credit" href="https://www.turbines-rc.com/4612-thickbox_default/changesun-12-blade-64mm-edf-ducted-fan-2600kv-motor-4s.jpg" target="_blank" rel="noopener">turbines-rc.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/photo_fan_blades.jpg" alt="Fan with ten blades" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:2-coil_10-blade_DC_brushless_motor.jpg" target="_blank" rel="noopener">Materialscientist, CC BY-SA 4.0</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1177,7 +1519,7 @@
       <p class="t2" data-step="2">Avoid noise around 2 kHz (<a href="http://onlinetonegenerator.com/" target="_blank" rel="noopener">Online Tone Generator</a>)</p>
     </div>
     <div class="med">
-      <figure class="fig gone" data-step="1">Image no longer online<br><a class="credit" href="http://www.evtechexpo.com/assets/files/images/news%20pages/Exhibitor%20News/MDL_%20Equipmake_EVTech_Newsletter_11_March_2016_Picture.jpg" target="_blank" rel="noopener">evtechexpo.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/photo_rotor_stator.jpg" alt="Rotor with magnets and stator" style="--w:100%"><a class="credit" href="https://commons.wikimedia.org/wiki/File:AT_Drive.jpg" target="_blank" rel="noopener">Mariya AT, CC BY-SA 4.0</a></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1191,11 +1533,11 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Dunning-Kruger Effect</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig gone" data-step="1">Image no longer online<br><a class="credit" href="https://media.licdn.com/mpr/mpr/shrinknp_800_800/AAEAAQAAAAAAAAgdAAAAJDZjNzZlZWRlLTNiZWYtNGI3OS05YWEwLThhNWMwNjY1YjViZQ.jpg" target="_blank" rel="noopener">media.licdn.com</a></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/P00_dunning_kruger.svg" alt="Confidence over knowledge" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The picture is no longer available. The effect is named after the psychologists David Dunning and Justin Kruger. In their tests people with little skill in a subject overestimated their result strongly, because the knowledge needed to do a task is the same knowledge that is needed to judge it.</p>
+    <p>The curve shows confidence over knowledge: a peak at the beginning, a deep fall, and then a slow rise. It is the popular drawing of the effect, not a measured curve. The effect is named after the psychologists David Dunning and Justin Kruger. In their tests people with little skill in a subject overestimated their result strongly, because the knowledge needed to do a task is the same knowledge that is needed to judge it.</p>
     <p>After this lecture a motor drive may look simple: rectifier, capacitor, inverter, V/f. The list of challenges shows how much is behind it.</p>
   </aside>
 </section>
@@ -1204,7 +1546,7 @@
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Dunning-Kruger Effect</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/A09_dunning_kruger.svg" alt="Confidence against wisdom in the Dunning-Kruger effect" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/A09_dunning_kruger.svg" alt="Confidence against wisdom in the Dunning-Kruger effect" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">

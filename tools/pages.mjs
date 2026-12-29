@@ -82,6 +82,14 @@ for (const d of Object.values(decks)) fs.readFileSync(path.join(ROOT, d.course, 
   for (const m of s.matchAll(/<figure class="fig gone"[^>]*>[\s\S]*?href="([^"]*)"/g)) gone.push([`${d.course}/${d.dir}`, i + 1, /data-title="([^"]*)"/.exec(s)[1], m[1]]);
 });
 gone.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
-fs.writeFileSync(path.join(ROOT, 'missing-images.md'), `# Slides that need a new picture\n\nThese ${gone.length} pictures were linked from other sites and are no longer online. The slide shows a labelled box instead.\nTo repair one, save a picture in the \`img\` folder of the course and replace the \`<figure class="fig gone">\` of that slide with \`<figure class="fig"><img src="../img/name.png" alt="…"></figure>\`.\n\n| Lecture | Slide | Title | Old address |\n|---|---|---|---|\n${gone.map(([d, n, t, u]) => `| [${d}](${d}/index.html#${n}) | ${n} | ${t.replace(/\|/g, '/')} | <${u.replace(/&amp;/g, '&')}> |`).join('\n')}\n`);
+if (!gone.length) fs.rmSync(path.join(ROOT, 'missing-images.md'), { force: true });
+else fs.writeFileSync(path.join(ROOT, 'missing-images.md'), `# Slides that need a new picture\n\nThese ${gone.length} pictures were linked from other sites and are no longer online. The slide shows a labelled box instead.\nTo repair one, save a picture in the \`img\` folder of the course and replace the \`<figure class="fig gone">\` of that slide with \`<figure class="fig"><img src="../img/name.png" alt="…"></figure>\`.\n\n| Lecture | Slide | Title | Old address |\n|---|---|---|---|\n${gone.map(([d, n, t, u]) => `| [${d}](${d}/index.html#${n}) | ${n} | ${t.replace(/\|/g, '/')} | <${u.replace(/&amp;/g, '&')}> |`).join('\n')}\n`);
 console.log(gone.length + ' missing pictures listed in missing-images.md');
+// the list behind the lecture menu of the slides (key M)
+const menu = courses.map((c) => {
+  const lists = [{ title: 'Lectures', items: c.lists[0].items }], rest = c.lists.slice(1).flatMap((l) => l.items);
+  if (rest.length) lists.push({ title: /updated/i.test(c.lists[1].heading) ? 'To be updated' : 'From previous years', items: rest });
+  return { id: c.id, name: c.name, lists: lists.map((l) => ({ title: l.title, items: l.items.map((it) => [it.week, it.title, decks[it.src].course + '/' + decks[it.src].dir]) })) };
+});
+fs.writeFileSync(path.join(ROOT, 'shared/js/lectures.js'), '// written by tools/pages.mjs: [week, title, folder]\nwindow.LECTURES = ' + JSON.stringify(menu, null, 1) + ';\n');
 console.log('home page, 5 course pages, README tables');

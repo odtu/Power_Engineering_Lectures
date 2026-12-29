@@ -85,31 +85,42 @@ Take any vertical line and add the three values: the sum is zero. At 90°, for e
 
 **Click 3.** Three coils placed 120° apart make a magnetic field that rotates. This is the basis of all large AC machines.
 
-## 19. Rotating MMF, live
+## 19. WHY 3-PHASE? Less Conductor Material
+The comparison is only fair if both lines do the same job: the same power $P$, the same voltage $V$ between the wires, the same length and the same loss.
+
+**Click 1.** The three-phase line has $P = \sqrt3\,V I_3$, so its current is smaller by $\sqrt3$. The factor $\sqrt3$ is explained later in this lecture.
+
+**Click 2.** The loss is $I^2 R$ for each wire, two wires on the left side of the equation, three on the right. With $I_3^2 = I_1^2/3$ the factor 3 cancels. Equal loss then needs only half the cross-section.
+
+**Click 3.** Three wires with half the area are $1.5A$, against $2A$ for the single phase. The circles have areas in the right proportion. Three quarters of the copper do the same work.
+
+Assumptions: power factor 1 for both, or the same power factor, and no neutral wire in the balanced three-phase line. Compared with three separate single-phase circuits at the phase voltage the saving is larger: three of the six wires disappear, with the same wire size, and the loss is also halved.
+
+## 20. Rotating MMF, live
 The ring is the stator of a machine with three coils, $a$-$a'$, $b$-$b'$ and $c$-$c'$. A dot means current out of the page, a cross current into it. Each coil makes an MMF along its own axis only, and it changes sign with the current.
 
 The black arrow is the sum of the three. Its length stays at $\tfrac32$ of the maximum of one phase, and it turns once per period. Nothing moves mechanically, yet the field rotates.
 
 Change the phase order from a b c to a c b. The field turns the other way, which is how you reverse a motor. EE362 explains the mathematics.
 
-## 20. Voltages & Currents
+## 21. Voltages & Currents
 The voltages have the same amplitude and frequency. $V_b$ reaches its peak a third of a period after $V_a$, and $V_c$ another third later. At 50 Hz a third of a period is 6.67 ms.
 
 $-4\pi/3$ is the same angle as $+2\pi/3$, so you may also say that $V_c$ leads $V_a$ by 120°.
 
 $V_{max}$ belongs to the time function. The phasor of $V_a$ has the length $V_{max}/\sqrt2$.
 
-## 21. Voltages & Currents
+## 22. Voltages & Currents
 The three phasors have equal lengths and are 120° apart. They rotate anticlockwise together. Stand at one point and watch them pass: $a$, then $b$, then $c$. That is the positive sequence.
 
 A common mistake is to draw $V_b$ at $+120°$. It lags $V_a$, so it lies at $-120°$. With $V_{an} = 230\angle0°$ V, $V_{bn} = 230\angle{-120°}$ V and $V_{cn} = 230\angle{+120°}$ V.
 
-## 22. 3 Phase Phasors
+## 23. 3 Phase Phasors
 The three arrows turn together, and the height of each tip draws its curve on the right. The arrow U1 starts at the top, so its curve starts at its maximum. The black and red dots mark the present values.
 
 Stop it in your mind at any moment and add the three heights: the sum is always zero. The arrows never change their angle to each other, so a single still picture of them, the phasor diagram, holds all the information.
 
-## 23. Explore: 3-Phase Waveforms, Phasors & Power
+## 24. Explore: 3-Phase Waveforms, Phasors & Power
 Start with the balanced load. The three phase powers in the lower graph pulsate, and the green total is a straight line. Then try:
 
 - Reduce the load of phase a. The total power starts to pulsate, and a neutral current appears.
@@ -117,35 +128,46 @@ Start with the balanced load. The three phase powers in the lower graph pulsate,
 - Change between star and delta. With the same impedances, delta takes three times the power.
 - Change the sequence to acb and see which phasor follows which.
 
-## 24. Balanced 3-Phase System
+## 25. Why Is the Total Power Constant?
+$V$ and $I$ are the RMS values of one phase. The voltages are the sines of the earlier slide, so $p_a = 2VI\sin\omega t\,\sin(\omega t - \theta)$, and $2\sin a\sin b = \cos(a-b) - \cos(a+b)$ gives the first line. In the last lecture the voltage was a cosine; there the sign of the second term is plus. The average is the same.
+
+**Click 1.** In phase b both the voltage and the current are delayed by 120°. The sum of the two angles is therefore delayed by 240°, in phase c by 480°.
+
+**Click 2.** 480° is the same angle as 120°. So the three cosines of double frequency are also a balanced set, only in the opposite order, and they add up to zero. You can see the order in the graph: $p_b$ peaks before $p_a$.
+
+**Click 4.** Each phase swings between $-0.46$ and 4.14 kW around 1.84 kW. The sum is a straight line at $3 \cdot 230 \cdot 10 \cdot 0.8 = 5.52$ kW. It never goes below zero, although each single phase returns energy for a short time.
+
+For a motor, constant power at constant speed means constant torque. A single-phase motor has a torque that pulsates at 100 Hz, and you can hear it. The result needs a balanced system and sinusoidal waveforms.
+
+## 26. Balanced 3-Phase System
 Balanced means equal amplitudes and exactly 120° between the phases, in voltages and in load impedances. Three such phasors placed tip to tail form a closed triangle, so their sum is zero:
 
 $$1 + 1\angle{-120°} + 1\angle{120°} = 1 - \tfrac12 - \tfrac12 = 0$$
 
 **Click 1.** No current flows in the neutral, so it can be thin or absent. In buildings, with many single-phase loads, the balance is never perfect and the neutral stays.
 
-**Click 2.** Exchanging two wires turns abc into acb. This is the standard way to reverse a motor. Exchanging all three in a circle changes nothing.
+**Click 2.** Exchanging two wires turns abc into acb. In the figure all arrows turn anticlockwise; on the left $b$ passes after $a$, on the right $c$ does. This is the standard way to reverse a motor. Exchanging all three in a circle changes nothing.
 
-## 25. Why the neutral can be left out, live
+## 27. Why the neutral can be left out, live
 Start with three separate circuits. The dots are the current: they swing forth and back, and each return wire carries the full current. The black curve on the right is the sum of the three. It is zero at every instant.
 
 Now join the returns into one wire. The dots in it stand still. Remove it, and nothing changes: three wires do the work of six, with half the loss.
 
 Then set the load of phase a to 40 %. With the common return, the neutral carries 60 % of the rated current, and all loads keep their voltage. Without the neutral the currents must still add up to zero, so the star point moves: phase a gets 125 % of its voltage and the others 90 %. This is why a broken neutral in a building destroys appliances.
 
-## 26. How to measure voltage & currents?
+## 28. How to measure voltage & currents?
 The generator on the left and the load on the right are both connected in star. The dots show the current in the three lines. They do not all move the same way: at each moment the current that goes out in one or two lines comes back in the others. No return wire is needed.
 
 The drawing shows where you can measure: the voltage between two lines, the voltage from a line to the star point, and the current in a line.
 
-## 27. How to measure voltage & currents?
+## 29. How to measure voltage & currents?
 Read the arrows carefully: the head is the point with the **first** index, the $+$ side. $v_{an}$, $v_{bn}$ and $v_{cn}$ go from the neutral to a line: these are the **phase** voltages. $v_{ab}$, $v_{bc}$ and $v_{ac}$ connect two lines: these are the **line** voltages.
 
 In a star connection the line current $i_a$ is the same as the current in the source $v_a$ and in the load $Z$. The dashed line joins the two star points. In a balanced system both have the same potential, so it makes no difference whether a wire is there.
 
 The usual triple is $v_{ab}, v_{bc}, v_{ca}$. The drawing has $v_{ac}$, which is $-v_{ca}$.
 
-## 28. How to measure voltage & currents?
+## 30. How to measure voltage & currents?
 Go from $b$ to $a$ through the neutral and add the voltages: $V_{ab} = V_{an} - V_{bn}$. The indices help, because the $n$ in the middle drops out.
 
 **Click 1.** Put in the numbers:
@@ -154,24 +176,24 @@ $$V\angle0° - V\angle{-120°} = V\left(1 + \tfrac12 + j\tfrac{\sqrt3}{2}\right)
 
 The line voltage is $\sqrt3$ times larger and leads by 30°. The other two follow with $-120°$ and $+120°$. For the sequence acb the angle would be $-30°$.
 
-## 29. Where do √3 and 30° come from?
+## 31. Where do √3 and 30° come from?
 Go through the steps with the buttons. First come the three phase voltages. Then $V_{bn}$ is reversed to get $-V_{bn}$, and added to $V_{an}$. The two arrows have equal length with 60° between them. Half of the sum is the height of an equilateral triangle, $\tfrac{\sqrt3}{2}V$, so the sum is $\sqrt3\,V$, and it lies in the middle, at 30°.
 
 The waveforms show the same thing in time: $v_{ab}$ peaks 30°, or 1.67 ms, earlier than $v_{an}$. The $\Delta$ mode does the same for the currents.
 
-## 30. What is the Grid Voltage Level?
+## 32. What is the Grid Voltage Level?
 220 V alone does not say what is meant. By custom it is an RMS value, and for homes it is line to neutral.
 
 **Click 2.** The peak is $220\sqrt2 = 311$ V. **Click 3.** Between two lines there are $220\sqrt3 = 381$ V, which everybody called 380 V.
 
 The two factors have nothing to do with each other: $\sqrt2$ goes from RMS to peak of a sinusoid, $\sqrt3$ goes from phase to line voltage.
 
-## 31. What is the Grid Voltage Level?
+## 33. What is the Grid Voltage Level?
 230 V is the nominal value. With $\pm10$ % the allowed range is 207 to 253 V, and it includes the old 220 V as well as the old 240 V. So the change needed almost no work on the networks.
 
 A grid is synchronous when all its generators run with the same frequency and are locked in phase. Turkey's connection with the European system means that a disturbance in one place is shared by all, and that power can be traded across the border.
 
-## 32. What is the Grid Voltage Level?
+## 34. What is the Grid Voltage Level?
 Four numbers describe the same socket and its three-phase network:
 
 - 230 V RMS, line to neutral
@@ -181,39 +203,41 @@ Four numbers describe the same socket and its three-phase network:
 
 For three-phase equipment the nameplate gives the **line to line** value. "400 V" on a motor therefore means 400 V between the lines.
 
-## 33. Star/Wye (Y) & Delta (Delta) Connections
+The graph shows all four numbers. The line voltage is larger by $\sqrt3$ and peaks 30°, or 1.67 ms, earlier. Calculated from exactly 230 V it has 398 V RMS and 563 V peak; with the rounded 400 V you get 566 V. The insulation between two lines must carry the green peak, not the blue one.
+
+## 35. Star/Wye (Y) & Delta (Delta) Connections
 The same three windings can be joined in two ways. **Star:** one end of each goes to a common point, the neutral, and the other ends are the lines R, Y, B. **Delta:** the end of each winding goes to the start of the next, and the lines leave from the three corners.
 
 Delta has no neutral point. R, Y, B are the names from the old colours red, yellow and blue; elsewhere you find a, b, c or L1, L2, L3 or U, V, W.
 
-## 34. Wye(or Star) Connection (Y)
+## 36. Wye(or Star) Connection (Y)
 Follow the current from source $V_1$ to the load: it passes the line and one impedance $Z_Y$, so the line current is the phase current. The voltage between two lines spans two phases, which gives $\sqrt3$ and 30°.
 
 Both star points are earthed here, so both have the same potential.
 
 Example: a 400 V system with $Z_Y = 10\ \Omega$ per phase has 231 V on each impedance, and a line current of 23.1 A. A common mistake is to divide 400 V by 10 Ω.
 
-## 35. Delta Connection (Delta)
+## 37. Delta Connection (Delta)
 In delta each winding lies directly between two lines, so it gets the full line voltage. At each corner two phase currents meet, and the line current is their difference. The same geometry as before gives the factor $\sqrt3$; for the sequence abc the line current **lags** the phase current by 30°.
 
 The right drawing repeats the star for comparison: there the voltage has the factor $\sqrt3$ and the current is the same.
 
 Example: 400 V and $Z_\Delta = 30\ \Omega$ give 13.3 A in each branch and 23.1 A in the lines. The line currents are the same as for $Z_Y = 10\ \Omega$ in star.
 
-## 36. Power Relations
-Three phases give three times the power of one. To use line values, replace the phase values.
+## 38. Power Relations
+Three phases give three times the power of one. To use line values, replace the phase values. **Click 3** shows it side by side.
 
 - Star: $V_{phase} = V_{LL}/\sqrt3$ and $I_{phase} = I_{line}$.
 - Delta: $V_{phase} = V_{LL}$ and $I_{phase} = I_{line}/\sqrt3$.
 
 Both give $3/\sqrt3 = \sqrt3$, so the second formula is right for both. It is the practical one, because line values can be measured without opening the machine. Example: 400 V and 10 A give $\sqrt3 \cdot 400 \cdot 10 = 6.93$ kVA.
 
-## 37. Power Relations
-$\theta$ is the angle of the load impedance, the angle between the voltage **across** one phase and the current **through** it. In a star the line voltage is turned by another 30°. If you measure the angle between $V_{ab}$ and $I_a$ and put it into the formula, the result is wrong.
+## 39. Power Relations
+$\theta$ is the angle of the load impedance, the angle between the voltage **across** one phase and the current **through** it. In a star the line voltage is turned by another 30°. If you measure the angle between $V_{ab}$ and $I_a$ and put it into the formula, the result is wrong. The figure shows a star load with PF 0.8: $\theta = 36.9°$, but from $V_{ab}$ to $I_a$ there are 66.9°. The cosine of that angle is 0.39 instead of 0.8, so the power would come out at half its value.
 
 The reactive power is $Q = \sqrt3\,V_{LL} I_{line}\sin\theta$. Example: a motor at 400 V takes 10 A with a power factor of 0.8 lagging. Then $P = 6.93 \cdot 0.8 = 5.54$ kW and $Q = 4.16$ kvar.
 
-## 38. Impedance Transformation
+## 40. Impedance Transformation
 The two circuits are equivalent when they behave the same between any two terminals. For three equal impedances, compare the resistance between N₁ and N₂ with N₃ open:
 
 - Star: $2Z_Y$.
@@ -223,7 +247,16 @@ Set them equal: $Z_\Delta = 3Z_Y$. For unequal values the general rule for the s
 
 A result of this: the same three impedances take three times the power in delta. Star-delta starting of motors uses it.
 
-## 39. Per-Phase Analysis (balanced systems)
+## 41. Impedance Transformation: Derivation
+Two circuits are equivalent when nobody can tell them apart from the terminals. For three equal impedances one measurement is enough, because all pairs of terminals look the same.
+
+**Click 1.** In the star the current passes two impedances. The third one hangs at an open terminal and carries nothing. In the delta the red impedance is in parallel with the two blue ones in series. Set both results equal and the factor 3 follows.
+
+**Click 2.** This is a different question: the impedances stay the same and only the connection changes. In delta each one gets the full line voltage, in star only $1/\sqrt3$ of it. Power goes with the square of the voltage, so the ratio is 3.
+
+**Click 3.** Star: $400^2/10 = 16$ kW in total, 23.1 A in the lines. Delta: $3 \cdot 400^2/10 = 48$ kW, 69.3 A in the lines. The line current also has the ratio 3. Star-delta starting of motors uses this: start in star with a third of the line current, then change to delta. The torque is also only a third during the start.
+
+## 42. Per-Phase Analysis (balanced systems)
 In a balanced system the three phases do the same thing, only shifted in time. It is enough to solve one.
 
 Example: 400 V, a delta load with $Z_\Delta = 24 + j18\ \Omega$.
@@ -235,5 +268,7 @@ Example: 400 V, a delta load with $Z_\Delta = 24 + j18\ \Omega$.
 
 Check with line values: $\sqrt3 \cdot 400 \cdot 23.1 \cdot 0.8 = 12.8$ kW. The two star points may be joined in the drawing even if there is no wire. The method does not work for unbalanced loads.
 
-## 40. Examples
+The figure follows the example. The delta becomes a star with a third of the impedance. The marked branch of the star with its source from line to neutral is the circuit that you solve.
+
+## 43. Examples
 Solve the three problems yourself before you look at the solutions. Use the same order each time: draw one phase, change delta to star, mark all values as line or phase, use RMS values, calculate the current, then the powers. At the end check that $P^2 + Q^2 = S^2$.

@@ -113,7 +113,22 @@ $X_d$ and $X_q$ both contain the same leakage reactance. They differ in the arma
 
 Be careful with permanent magnet machines: with buried magnets the d axis goes through the magnet and $X_d < X_q$.
 
-## 20. Phasor Diagram in a Salient Pole Machine
+**The figure** turns the stator field around the rotor. When the field points along the poles, its flux crosses only two short gaps and the inductance has its largest value $L_d$. A quarter turn later the field has to cross the wide gaps, and the inductance falls to $L_q$. In between it follows
+
+$$L = \frac{L_d + L_q}{2} + \frac{L_d - L_q}{2}\cos 2\theta$$
+
+Two periods fit into one electrical turn, because north and south poles are equal for the iron. The curve is drawn for $L_q = 0.65\,L_d$. In steady state the field and the rotor turn together, so the angle stays constant. A cylindrical rotor gives a horizontal line. It is drawn at an arbitrary height.
+
+## 20. The Slip Test: measuring Xd and Xq
+The two reactances can be seen on an oscilloscope. The stator gets a balanced voltage well below the rated value, and another motor drives the rotor at a speed a little different from synchronous speed. The field winding stays open, so $E_f = 0$ and the stator current is limited by the reactance only.
+
+**Click 1:** the stator field turns with synchronous speed, the rotor a little slower or faster. The poles come into line with the field and out of line again, twice per slip period.
+
+**Click 2:** in line with the d axis the reactance is $X_d$, the largest value, and the current is smallest. A quarter slip period later the reactance is $X_q$ and the current is largest.
+
+The waveform is calculated for $X_q = 0.65\,X_d$, 5 % slip and no resistance. The slip in a real test is below 1 %, so that the currents induced in the damper bars stay small. With a large slip these currents would weaken the difference, and the measured $X_d$ would be too small. The voltage has to be low, because without excitation the reluctance torque could pull the rotor into synchronism.
+
+## 21. Phasor Diagram in a Salient Pole Machine
 One reactance is not enough, because the armature field meets a different gap in each axis. The solution is to split the current.
 
 - $\vec{I}_d$ lies along the field flux. It strengthens or weakens the main field. Its drop uses $X_d$.
@@ -123,7 +138,11 @@ $\vec{E}_f$ is $90°$ away from the flux, because the induced voltage is the der
 
 $$\vec{E}_f = \vec{V}_t + jX_d\vec{I}_d + jX_q\vec{I}_q$$
 
-## 21. Phasor Diagram in a Salient Pole Machine (Generating)
+**The figure** puts $\vec{E}_f$ on the horizontal q axis. The field flux $\phi_f$ and the d axis are $90°$ behind it. $I_a$ lags $V_t$ by $\theta$, and $V_t$ lags $E_f$ by $\delta$, so the current is $\delta + \theta$ behind $E_f$. This gives $I_d = I_a\sin(\delta + \theta)$ and $I_q = I_a\cos(\delta + \theta)$.
+
+All phasor diagrams of the next slides use the same operating point: $V_t = 1$, $X_d = 1$, $X_q = 0.6$ and $I_a = 0.8$ per unit at $25°$ lagging. It follows that $\delta = 19.9°$, $I_d = 0.565$, $I_q = 0.567$ and $E_f = 1.505$.
+
+## 22. Phasor Diagram in a Salient Pole Machine (Generating)
 In this figure $E_t$ is the terminal voltage and $E_o$ is the voltage induced by the field.
 
 1. Start with $E_t$ from $O$ to $A$ and the current $I$, lagging by $\varphi$.
@@ -133,7 +152,7 @@ In this figure $E_t$ is the terminal voltage and $E_o$ is the voltage induced by
 
 A difficulty: to split $I$ you need the direction of $E_o$, which you do not know yet. The way out is the helper phasor $\vec{E}_t + jX_q\vec{I}$. It has the same direction as $\vec{E}_o$, only a different length. Its angle is $\delta$.
 
-## 22. Phasor Diagram in a Salient Pole Machine (Motoring)
+## 23. Phasor Diagram in a Salient Pole Machine (Motoring)
 For the motor the current goes in and the drops are added to $E_f$ to reach the terminal voltage:
 
 $$\vec{V}_s = \vec{E}_f + jX_d\vec{I}_d + jX_q\vec{I}_q$$
@@ -142,14 +161,16 @@ $E_f$ is drawn horizontally. $V_s$ leads it by $\delta$, because the motor recei
 
 Three angles appear: $\delta$ between $E_f$ and $V_s$, $\theta$ between $V_s$ and the current $I_s$ (the power factor angle), and $\varphi$ between $E_f$ and $I_s$. Here $\theta = \delta + \varphi$. The current lags $V_s$, so this motor is under-excited, and $I_d$ strengthens the weak field.
 
-## 23. Phasor Diagram in a Salient Pole Machine
+## 24. Phasor Diagram in a Salient Pole Machine
 Project everything on the direction of $E_f$ (generator, $R_a$ neglected). $V_t$ contributes $V_t\cos\delta$, the drop $X_dI_d$ lies along this direction, and the drop $X_qI_q$ is perpendicular and contributes nothing.
 
 $$|E_f| = V_t\cos\delta + X_dI_d$$
 
 $I_d$ acts along the axis of the field winding, so it has to be compensated by the field current. It is the current that belongs to reactive power and excitation.
 
-## 24. Phasor Diagram in a Salient Pole Machine
+**The figure** shows this projection. Check with the numbers: $1\cdot\cos 19.9° + 1\cdot 0.565 = 0.940 + 0.565 = 1.505$.
+
+## 25. Phasor Diagram in a Salient Pole Machine
 Now project on the direction perpendicular to $E_f$. $E_f$ has no component there, so the component of $V_t$ must equal the drop of $I_q$:
 
 $$V_t\sin\delta = X_qI_q$$
@@ -160,14 +181,29 @@ $$\tan\delta = \frac{X_qI_a\cos\theta}{V_t + X_qI_a\sin\theta}$$
 
 Here $\theta$ is positive for a lagging generator current. The example at the end uses this formula.
 
-## 25. Phasor Diagram in a Salient Pole Machine
+**The figure** marks both sides of the equation in orange. The check is $1\cdot\sin 19.9° = 0.340$ and $0.6\cdot 0.567 = 0.340$. The next slide derives the formula for $\tan\delta$.
+
+## 26. Finding the Load Angle
+This slide solves the practical problem of every salient pole calculation. You know $V_t$, $I_a$ and $\theta$, but the d and q axes are unknown until you have $\delta$.
+
+**Click 1:** the drop on $I_d$ is written with $X_q$ first, and the missing part $j(X_d - X_q)\vec{I}_d$ is added again. Since $\vec{I}_d + \vec{I}_q = \vec{I}_a$, the first part contains only known quantities.
+
+**Click 2:** $\vec{I}_d$ is perpendicular to the q axis, and the factor $j$ turns it onto the q axis. $\vec{E}_f$ is also on the q axis, so $\vec{E}_Q$ must be there as well. It is shorter than $\vec{E}_f$, but it has the right direction.
+
+**Click 3:** the height of the tip of $\vec{E}_Q$ is $X_qI_a\cos\theta$, and its horizontal position is $V_t + X_qI_a\sin\theta$. The ratio is $\tan\delta$. $\theta$ is positive for a lagging generator current.
+
+**Numbers:** $\tan\delta = 0.6\cdot 0.8\cos 25°/(1 + 0.6\cdot 0.8\sin 25°) = 0.435/1.203$, so $\delta = 19.9°$.
+
+For a round rotor $X_d = X_q$ and the orange part disappears. $\vec{E}_Q$ is then $\vec{E}_f$ itself.
+
+## 27. Phasor Diagram in a Salient Pole Machine
 The figure includes the armature resistance. $\hat{E}_{af}$ is on the quadrature axis and drawn horizontally. $\hat{V}_a$ lags it by $\delta$, and the current $\hat{I}_a$ lags $\hat{V}_a$ by $\phi$.
 
 From the tip of $\hat{V}_a$ add three drops: $\hat{I}_aR_a$ parallel to the current, $j\hat{I}_dX_d$ parallel to the quadrature axis, and $j\hat{I}_qX_q$ parallel to the direct axis. You arrive at the tip of $\hat{E}_{af}$.
 
 The resistance drop is drawn large for clarity. In a real machine of some size it is hardly visible.
 
-## 26. Phasor Diagram in a Salient Pole Machine
+## 28. Phasor Diagram in a Salient Pole Machine
 Project the diagram with resistance on both axes. The drop $R_a\vec{I}_a$ has the component $R_aI_q$ along $E_f$ and the component $R_aI_d$ perpendicular to it.
 
 - Along $E_f$: $|E_f| = V_t\cos\delta + X_dI_d + R_aI_q$
@@ -175,14 +211,18 @@ Project the diagram with resistance on both axes. The drop $R_a\vec{I}_a$ has th
 
 Set $R_a = 0$ and you get the two equations of the previous slides. The helper phasor becomes $\vec{V}_t + (R_a + jX_q)\vec{I}_a$. For a motor the signs of all drops change.
 
-## 27. Power in Salient Pole Machines
+The diagram of the previous slide is repeated here, so that you can follow the projections. In it $\hat{E}_{af}$ is $E_f$ and $\hat{V}_a$ is $V_t$.
+
+## 29. Power in Salient Pole Machines
 We want the power as a function of $V_t$, $E_f$ and $\delta$ only. So the current and the angle $\theta$ have to go.
 
 **Click 1:** $I_a\cos\theta$ is the projection of the current on $V_t$. The projection of a sum is the sum of the projections. $I_q$ makes the angle $\delta$ with $V_t$ and contributes $I_q\cos\delta$. $I_d$ makes the angle $90° - \delta$ and contributes $I_d\sin\delta$.
 
 **Click 2:** multiply by $3V_t$. The next slide replaces the two currents.
 
-## 28. Power in Salient Pole Machines
+**The figure** draws $I_d$ from the tip of $I_q$, so that both end at the tip of $I_a$. The two projections on $V_t$ add up to $I_a\cos\theta$. For the operating point of these slides: $0.567\cos 19.9° + 0.565\sin 19.9° = 0.533 + 0.192 = 0.725$, equal to $0.8\cos 25°$.
+
+## 30. Power in Salient Pole Machines
 Take the two projection equations and solve each for its current.
 
 - From the perpendicular direction: $I_q = V_t\sin\delta/X_q$
@@ -190,7 +230,18 @@ Take the two projection equations and solve each for its current.
 
 Each current needs only one reactance. This is the benefit of the d-q components. If $E_f$ is smaller than $V_t\cos\delta$, $I_d$ is negative, which means that the armature current helps to magnetize the machine.
 
-## 29. Power in Salient Pole Machines
+The figures repeat the two projections: on the left the one that gives $I_q$, on the right the one that gives $I_d$.
+
+## 31. Power in Salient Pole Machines: derivation
+**Click 1:** the term with $E_f$ stays alone. The other two contain $V_t^2\sin\delta\cos\delta$, once with $-1/X_d$ and once with $+1/X_q$. The difference of the two fractions is $(X_d - X_q)/(X_dX_q)$, which is the form on the next slide.
+
+**Click 2:** a formula should pass its limiting cases. Without saliency the second bracket is zero and $P = 3V_tE_f\sin\delta/X_s$ remains. Without field current only the second term remains. It repeats after $180°$, because a rotor without excitation has no north and south pole.
+
+**Click 3:** the numbers belong to the operating point of the phasor diagrams. The per-unit formula has no factor 3. About 30 % of the power is reluctance power in this example, although the machine is over-excited.
+
+The resistance is neglected, so the power at the terminals equals the power that crosses the air gap. Divide by $\omega_s$ to get the torque.
+
+## 32. Power in Salient Pole Machines
 Insert the currents:
 
 $$P = 3V_t\left[\frac{E_f - V_t\cos\delta}{X_d}\sin\delta + \frac{V_t\sin\delta}{X_q}\cos\delta\right]$$
@@ -202,14 +253,14 @@ Collect the terms with $\sin\delta\cos\delta = \frac{1}{2}\sin 2\delta$ and you 
 
 A salient machine that loses its excitation can therefore stay in step at light load.
 
-## 30. Power in Salient Pole Machines
+## 33. Power in Salient Pole Machines
 The blue curve is the field term and has its peak at $90°$. The orange curve is the reluctance term. It has twice the frequency, its peak is at $45°$, and it is zero at $90°$. The red curve is the sum.
 
 Two effects of saliency are visible. The maximum is higher and comes earlier, below $90°$. And the curve is steeper around zero, so the machine is stiffer: the same load change needs a smaller change of angle.
 
 The names in the figure are $E_{af}$ for the field voltage, $V_{EQ}$ for the voltage of the external system, and the index T for total reactances that include the external system.
 
-## 31. Power in Salient Pole Machines, live
+## 34. Power in Salient Pole Machines, live
 The load angle swings and the three points show the two parts and their sum. On the left is the phasor diagram for the same instant, with the rotating d and q axes.
 
 - Set $X_q/X_d = 1$: the orange curve disappears and the maximum moves to $90°$.
@@ -218,7 +269,20 @@ The load angle swings and the three points show the two parts and their sum. On 
 
 Check the rule with the start values $E_f = 1.3$, $X_d = 1$, $X_q = 0.6$: at $\delta = 45°$ the parts are $1.3\sin 45° = 0.92$ and $0.33\sin 90° = 0.33$.
 
-## 32. Example
+## 35. The Largest Power and the Stiffness
+$P_r = \frac{V_t^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)$ is the amplitude of the reluctance term. With $X_d = 1$ and $X_q = 0.6$ it is 0.333.
+
+**Click 1:** at the pull-out point the slope is zero. With $\cos 2\delta = 2\cos^2\delta - 1$ the condition becomes a quadratic equation:
+
+$$4P_r\cos^2\delta + \frac{V_tE_f}{X_d}\cos\delta - 2P_r = 0$$
+
+**Click 2:** the positive solution is $\cos\delta = 0.371$, so $\delta = 68.2°$, and $P = 1.207 + 0.230 = 1.437$.
+
+**Click 3:** the slope is called the synchronizing power. It is the spring constant between rotor and grid. Near $\delta = 0$ it is $V_tE_f/X_d + 2P_r$. A stiffer spring means a smaller load angle for the same power and a faster swing after a disturbance. The dashed lines are the slopes at zero.
+
+The gain is large when the excitation is small. A machine with $E_f = 0$ still has a stiffness of 0.67 and can carry up to 0.33 pu.
+
+## 36. Example
 The terminal voltage is missing on the slide, and the answer depends on it. For numbers we assume 400 V line to line, so $V_t \approx 230$ V per phase. $X_d = 10\ \Omega$, $X_q = 6.5\ \Omega$, $I_a = 10$ A at $20°$ lagging.
 
 **a) Load angle:** $\tan\delta = \dfrac{6.5\cdot 10\cos 20°}{230 + 6.5\cdot 10\sin 20°} = \dfrac{61.1}{252.2}$, so $\delta = 13.6°$.

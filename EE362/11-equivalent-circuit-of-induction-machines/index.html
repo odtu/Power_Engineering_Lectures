@@ -24,17 +24,21 @@
 
 <section class="slide" data-title="Assume the rotor is stationary (s=1)">
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Assume the rotor is stationary (s=1)</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:0.88">
     <div class="txt">
       <p class="t1">Then the frequency of rotor currents: <span class="tex">f_r =</span> <span data-step="1"><span class="tex">f_s</span></span></p>
       <p class="t1" data-step="2">Machine behaves just like a transformer (secondary side short-circuited)</p>
       <ul><li class="t2" data-step="2"> Stator winding: Primary winding of the transformer </li>
         <li class="t2" data-step="2"> Rotor bars: Secondary winding of the transformer </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B07_transformer_analogy.svg" alt="Transformer with short-circuited secondary beside an induction machine with stator winding and rotor bars" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>With the rotor at rest nothing moves, and the machine consists of two sets of windings coupled by a common flux. The frequency is the same on both sides, <span class="tex">f_r = f_s</span>. That is a transformer.</p>
     <p>The stator winding is the primary. The rotor bars are the secondary, short-circuited by the end rings. There are two differences to a normal transformer: the flux has to cross an air gap, so the magnetizing current is large (often 20 to 50 % of the rated current instead of a few percent), and the coils are spread over slots, so the effective turns ratio contains winding factors.</p>
+    <p><strong>The figure</strong> compares the two. In both, the red winding creates an alternating flux that also passes through the blue one. The bars need no terminals, because the end rings connect them. The main differences are the air gap and the rotation of the flux.</p>
   </aside>
 </section>
 
@@ -45,7 +49,7 @@
       <p class="t2">Same as a transformer with secondary side short-circuited</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/induction_locked.svg" alt="Equivalent Circuit, Rotor Stationary (s=1)" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/induction_locked.svg" alt="Equivalent Circuit, Rotor Stationary (s=1)" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -61,11 +65,14 @@
 
 <section class="slide" data-title="Assume now the rotor starts rotating (with N_r)">
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Assume now the rotor starts rotating (with  <span class="tex">N_r</span>)</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:0.95">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Rotor induced voltage reduces (as the frequency difference between rotor and stator reduces) </li>
         <li class="t1" data-step="2"> Therefore current reduces, </li>
         <li class="t1" data-step="3"> but not that much, because the rotor side impedance reduces with reduced rotor current frequency (jwL) </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B07_rotor_quantities.svg" alt="Rotor voltage, impedance and current at three values of slip" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -78,6 +85,7 @@
     <p>The current is</p>
     <p><span class="tex d">I_2 = \frac{sE_2}{\sqrt{R_2^2 + (sX_2)^2}}</span></p>
     <p>As long as <span class="tex">sX_2</span> is much larger than <span class="tex">R_2</span>, the slip cancels and the current stays almost constant. It only falls clearly when <span class="tex">sX_2</span> becomes comparable with <span class="tex">R_2</span>, close to synchronous speed. That is why a starting motor draws a high current during most of the acceleration.</p>
+    <p><strong>The figure</strong> gives numbers for a rotor with <span class="tex">X_2 = 5R_2</span>. At half speed the voltage has fallen to 50 %, but the impedance has fallen to 53 %, so the current is still 95 %. At 5 % slip the voltage is 5 %. The impedance cannot fall below the resistance and is still 20 %, so the current is 25 %.</p>
   </aside>
 </section>
 
@@ -85,7 +93,7 @@
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Stator Side Equivalent Circuit</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/induction_stator_circuit.svg" alt="Stator Side Equivalent Circuit" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/induction_stator_circuit.svg" alt="Stator Side Equivalent Circuit" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -95,11 +103,34 @@
   </aside>
 </section>
 
+<section class="slide" data-added data-title="Why Is the Magnetizing Current Large? The Air Gap">
+  <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Why Is the Magnetizing Current Large? The Air Gap</h2></div></div>
+  <div class="body l-split" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2">The flux crosses the air gap twice</p>
+      <p class="t2" data-step="1"><span class="tex">\mathcal{F}_{gap}=\dfrac{B}{\mu_0}\,2g=\dfrac{0.8\cdot 10^{-3}}{4\pi\cdot 10^{-7}}</span> = <b>637 A</b></p>
+      <p class="t2" data-step="2"><span class="tex">\mathcal{F}_{iron}=H\,l=200\cdot 0.4</span> = <b>80 A</b></p>
+      <div class="callout" data-step="3"><span class="tex">I_m\propto g \qquad X_m\propto\dfrac{1}{g}</span></div>
+      <p class="t3" data-step="4">30 kW motor of the example: 22.8 A at no load, 57 A at rated load</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B07_air_gap_mmf.svg" alt="Flux path across two air gaps, and the MMF needed for gap and iron" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A transformer needs a few percent of its rated current for the flux. An induction motor needs 20 to 50 %. The reason is half a millimetre of air.</p>
+    <p><strong>Click 1:</strong> Ampere's law along one flux line gives <span class="tex">\oint H\,dl</span>, and in air <span class="tex">H = B/\mu_0</span>. The line crosses the gap <span class="tex">g = 0.5</span> mm twice, so the length in air is 1 mm. With <span class="tex">B = 0.8</span> T this needs 637 ampere-turns.</p>
+    <p><strong>Click 2:</strong> the iron path is 400 times longer, but at a moderate flux density it needs only about 200 A/m. This gives 80 ampere-turns. If the teeth saturate, this part grows quickly.</p>
+    <p><strong>Click 3:</strong> the gap decides. Twice the gap needs almost twice the magnetizing current, and <span class="tex">X_m</span> falls to about half. Designers make the gap as short as the bearings and the stiffness of the shaft allow, a few tenths of a millimetre in small motors and 1 to 2 mm in large ones.</p>
+    <p><strong>Click 4:</strong> 57 A is calculated from the equivalent circuit of the example at 30 kW output. The no-load current is 40 % of it and almost purely reactive. For this reason a lightly loaded motor has a poor power factor. A synchronous machine can have a larger gap, because its flux comes from the field winding and not from the grid.</p>
+  </aside>
+</section>
+
 <section class="slide" data-title="Rotor Side Equivalent Circuit">
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Rotor Side Equivalent Circuit</h2></div></div>
   <div class="body l-stack" style="--fs:0.85; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img src="../img/induction_rotor_circuit.svg" alt="Rotor Side Equivalent Circuit" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/induction_rotor_circuit.svg" alt="Rotor Side Equivalent Circuit" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Rotor side impedances can be modified to transfer these to the stator side</p>
@@ -111,6 +142,31 @@
     <p>Two circuits with different frequencies cannot be connected. The trick is to divide numerator and denominator by <span class="tex">s</span>:</p>
     <p><span class="tex d">I_2 = \frac{sE_2}{R_2 + jsX_2} = \frac{E_2}{R_2/s + jX_2}</span></p>
     <p>The current has the same value, but the voltage and the reactance are now those at standstill and at stator frequency. The whole effect of the speed is in the resistor <span class="tex">R_2/s</span>. It is 20 times larger than <span class="tex">R_2</span> at 5 % slip. The extra part represents the mechanical power, as the next lecture shows.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Rotor Side Equivalent Circuit: derivation">
+  <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Rotor Side Equivalent Circuit: derivation</h2></div></div>
+  <div class="body l-split" style="--fs:1.0">
+    <div class="txt">
+      <p class="t2">The real rotor, frequency <span class="tex">sf_1</span>:</p>
+      <p class="t2"><span class="tex">I_2=\dfrac{sE_2}{R_2+jsX_2}</span></p>
+      <p class="t2" data-step="1">Divide by <span class="tex">s</span>, now with frequency <span class="tex">f_1</span>:</p>
+      <p class="t2" data-step="1"><span class="tex">I_2=\dfrac{E_2}{R_2/s+jX_2}</span></p>
+      <p class="t2" data-step="2">Refer to the stator, <span class="tex">a=E_1/E_2</span>, <span class="tex">I'_2=I_2/a</span>:</p>
+      <div class="callout" data-step="2"><span class="tex">I'_2=\dfrac{E_1}{R'_2/s+jX'_2}</span></div>
+      <p class="t3" data-step="2"><span class="tex">R'_2=a^2R_2,\quad X'_2=a^2X_2</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B07_r2_over_s.svg" alt="The referred rotor resistance divided by slip, against speed" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two steps bring the rotor into the stator circuit.</p>
+    <p><strong>Click 1, the frequency.</strong> Dividing numerator and denominator by <span class="tex">s</span> does not change the current, neither in size nor in phase. But the equation now describes a circuit at rest with the full voltage <span class="tex">E_2</span> and the reactance <span class="tex">X_2</span> at stator frequency. This is allowed because the rotor field always turns with synchronous speed, so the stator cannot tell a turning rotor with <span class="tex">R_2</span> from a standing one with <span class="tex">R_2/s</span>.</p>
+    <p><strong>Click 2, the turns ratio.</strong> Insert <span class="tex">E_2 = E_1/a</span> and <span class="tex">I_2 = aI'_2</span>. The impedance is multiplied by <span class="tex">a^2</span>, as in every transformer. <span class="tex">a</span> is the effective turns ratio with the winding factors.</p>
+    <p><strong>Click 3:</strong> the figure shows <span class="tex">R'_2/s</span> for a motor with <span class="tex">R'_2 = 0.596\ \Omega</span>. The resistor is small during most of the acceleration and becomes large only near synchronous speed. The red strip is <span class="tex">R'_2</span> itself and makes heat. The green part above it is <span class="tex">R'_2(1-s)/s</span> and stands for the mechanical power.</p>
+    <p>Check: at <span class="tex">s = 1</span> the circuit is the short-circuited transformer. At <span class="tex">s = 0</span> the resistance is infinite and no current flows.</p>
   </aside>
 </section>
 
@@ -136,7 +192,7 @@
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Equivalent Circuit with Referred Rotor</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img src="../img/induction_equivalent.svg" alt="Equivalent Circuit with Referred Rotor" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/induction_equivalent.svg" alt="Equivalent Circuit with Referred Rotor" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -167,11 +223,14 @@
 
 <section class="slide" data-title="Determination of Equivalent Circuit Parameters">
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Determination of Equivalent Circuit Parameters</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.05">
     <div class="txt">
       <h3>Equivalent tests for induction machines:</h3>
       <ul><li class="t1"> Open-circuit Test = No-Load Test </li>
         <li class="t1"> Short-circuit test = Locked Rotor Test </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_two_tests.svg" alt="The branch that each test makes disappear is drawn pale" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -180,12 +239,13 @@
     <li><strong>Locked-rotor test:</strong> the shaft is blocked, <span class="tex">s = 1</span> and <span class="tex">R'_2/s = R'_2</span>. The rotor branch is almost a short circuit.</li>
     </ul>
     <p>In a transformer you open or close a switch. In an induction motor the speed does the switching.</p>
+    <p><strong>The figure</strong> uses the approximate circuit with the parallel branch at the terminals. The pale part carries almost no current and drops out of the measurement. Each test then leaves two unknowns, a resistance and a reactance, and the measured power and impedance give both.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Locked-Rotor Test">
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Locked-Rotor Test</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t2">Rotor is kept stationary with a mechanical locking system</p>
       <p class="t1"><span class="tex">n_r = 0 \rightarrow s = 1</span></p>
@@ -194,11 +254,15 @@
         <li class="t2" data-step="1"> Input Voltage </li>
         <li class="t2" data-step="1"> Current </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_locked_setup.svg" alt="Connection for the locked-rotor test with variable transformer, ammeter, voltmeter and two wattmeters" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Block the shaft mechanically and raise the voltage slowly from zero until rated current flows. This takes only a small part of the rated voltage. At full voltage the current would be several times the rated value and would overheat the winding within seconds.</p>
     <p>A locked motor has no ventilation from its own fan, so the test must be short. Blocking needs a strong clamp, because the motor develops a torque.</p>
     <p>Accurate tests use a lower frequency, for example a quarter of the rated one. At 50 Hz the skin effect raises the resistance of the rotor bars above the value at normal slip.</p>
+    <p><strong>The figure</strong> shows the connection. The variable transformer raises the voltage from zero. Two wattmeters are enough for three wires. Their sum is the three-phase power, and at the low power factor of this test one of them can show a negative value.</p>
   </aside>
 </section>
 
@@ -210,7 +274,7 @@
       <p class="t2">Slip, s = 1 so the circuit becomes:</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/locked_rotor_equivalent.svg" alt="Locked-Rotor Test" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/locked_rotor_equivalent.svg" alt="Locked-Rotor Test" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -221,12 +285,15 @@
 
 <section class="slide" data-title="Locked-Rotor Test">
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>Locked-Rotor Test</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split wide" style="--fs:1.1">
     <div class="txt">
       <ul><li class="t2"> <span class="tex">P_{phase} = \dfrac{P_{total}}{3} = I_1^2 (r_1 +r'_2)</span> </li>
         <li class="t2"> Measure <span class="tex">r_{1(dc)}</span> using an ohm-meter, assume <span class="tex">r_{1(ac)}=1.1r_{1(dc)}</span> </li>
         <li class="t2"> <span class="tex">\dfrac{V_1}{I_1} = Z_{eq}= \sqrt{(r_1 +r'_2)^2+(X_1 +X'_2)^2}</span> </li>
         <li class="t2"> Assume <span class="tex">X_{1} = X'_{2}</span> (they are connected in series, makes no difference) </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_z_triangle.svg" alt="Impedance triangle with the measured resistance and impedance" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -238,12 +305,14 @@
     <li>Split the reactance in half. The test cannot separate the two, but in this approximate circuit they are in series and only their sum matters.</li>
     </ol>
     <p>For a delta connection use the line voltage and the line current divided by <span class="tex">\sqrt{3}</span>. For a star connection it is the other way round.</p>
+    <p><strong>The figure</strong> is the impedance triangle. The power gives the horizontal side, voltage over current gives the long side, and Pythagoras gives the vertical side.</p>
+    <p><strong>In practice</strong> the result depends on how the test is done. At 50 Hz the skin effect raises <span class="tex">r'_2</span> of a cage. At rated current the leakage paths are not saturated, but at full starting current they are, so <span class="tex">X_1 + X'_2</span> is smaller during a direct start than this test says. A test at reduced frequency gives the values for normal operation, a test at higher voltage those for starting.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="No-Load Test">
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>No-Load Test</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t1">Run the motor at no-load, applying rated voltage</p>
       <p class="t1"><span class="tex">n_r \simeq n_s \rightarrow s \simeq</span> <span data-step="1"><span class="tex">0</span></span></p>
@@ -252,10 +321,14 @@
         <li class="t2" data-step="2"> Input Voltage </li>
         <li class="t2" data-step="2"> Current </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_noload_setup.svg" alt="Connection for the no-load test at rated voltage" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Run the motor at rated voltage with nothing on the shaft. The speed is almost synchronous, so <span class="tex">s \approx 0</span>.</p>
     <p>Rated voltage is needed because core loss and magnetizing current depend on the flux, and the flux depends on the voltage. The current is not small, often a third of the rated current. The power factor is very low, because most of this current magnetizes the air gap.</p>
+    <p><strong>The figure</strong> shows the same instruments. Only the voltage is different, and the shaft is free.</p>
   </aside>
 </section>
 
@@ -266,7 +339,7 @@
       <p class="t2">Rotor-side is open-circuited (s=0),  the series branch (R1,X1) can also be neglected:</p>
     </div>
     <div class="med">
-      <figure class="fig"><img src="../img/induction_equivalent.svg" alt="No-Load Test" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/induction_equivalent.svg" alt="No-Load Test" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -277,12 +350,15 @@
 
 <section class="slide" data-title="No-Load Test">
   <div class="sh"><div><div class="kicker"><b>Equivalent Circuit of Induction Machines</b></div><h2>No-Load Test</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <ul><li class="t2"> <span class="tex">P_{phase} = \dfrac{P_{total}}{3} = \dfrac{V_1^2}{R_c}</span>, find <span class="tex">R_c</span> </li>
         <li class="t2"> <span class="tex">\dfrac{V_1}{I_1} = Z_{eq}= R_c // X_m</span>, find <span class="tex">X_m</span> </li></ul>
       <p class="t1" data-step="1">But, how about mechanical friction and windage losses?</p>
       <p class="t2" data-step="2">Get a few measurements at different voltages and speeds to estimate the friction.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B07_friction.svg" alt="No-load power without copper loss against the square of the voltage, extended to zero voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -290,6 +366,7 @@
     <p><span class="tex d">\frac{1}{X_m} = \sqrt{\frac{1}{Z_{eq}^2} - \frac{1}{R_c^2}}</span></p>
     <p><strong>Click 1:</strong> the measured power also covers friction and windage, which are not in the circuit. Subtract them first, otherwise <span class="tex">R_c</span> becomes too small.</p>
     <p><strong>Click 2:</strong> repeat the test with lower voltages. The speed hardly changes, so friction stays constant while the core loss falls with <span class="tex">V^2</span>. Plot the power against <span class="tex">V^2</span> and extend the line to zero voltage: the value there is the friction and windage loss.</p>
+    <p><strong>The figure</strong> shows this method for the motor of the example. The points are calculated from the model with 1150 W friction and windage and 500 W core loss at 415 V. In a real test you first subtract the stator copper loss <span class="tex">3I_1^2r_1</span> of each point. Then the points lie nearly on a straight line. Do not go too low with the voltage: the slip increases, rotor losses appear and the points leave the line.</p>
   </aside>
 </section>
 
