@@ -29,13 +29,16 @@ The current drives flux through the C-core, across the upper gap, down the bar a
 The direction of the current does not matter, because the force depends on $i^2$ (or $\Phi^2$). With alternating current the bar is still attracted, but the force pulsates between zero and its maximum at twice the supply frequency. This is the principle of a relay or a contactor.
 
 ## 6. Link Between Electrical and Mechanical Systems
-The magnetic field is the link between the two sides. On the electrical side the variables are $i$ and $\lambda$, with $e = d\lambda/dt$. On the mechanical side they are the force $f_{fld}$ and the position $x$.
+The magnetic field is the link between the two sides. The figure shows a real device: a core with a winding, an air gap and an iron plate that can move.
 
-Energy is conserved in the lossless field: $dW_{elec} = dW_{fld} + dW_{mech}$, that is
+- **Electrical terminal:** the variables are $i$ and $\lambda$, with $e = d\lambda/dt$.
+- **Mechanical terminal:** the rod of the plate. The variables are the force $f_{fld}$ and the position $x$. Here $x$ is counted towards the core, in the direction of the force.
+
+Energy is conserved in the lossless field inside the dashed frame:
 
 $$i\,d\lambda = dW_{fld} + f_{fld}\,dx$$
 
-Losses exist in a real machine, but they can be moved out of the box: winding resistance to the electrical terminals, friction to the mechanical terminals. What remains is conservative, and this allows the force to be found from the stored energy alone.
+The three terms stand below the part of the device where they belong. Losses exist in a real machine, but they can be moved out of the frame: winding resistance to the electrical terminals, friction to the mechanical terminal. What remains is conservative, and this allows the force to be found from the stored energy alone.
 
 ## 7. Review: Magnetic Energy
 The curve gives the flux linkage $\lambda$ for each current $i$ at a fixed position. At point A, the area between the curve and the $\lambda$ axis (O, A, B) is the stored energy. The area below the curve (O, A, C) is the coenergy.
@@ -103,13 +106,13 @@ With constant current, the source delivers $i\,\Delta\lambda$. Half of it become
 Also try half the current: the force falls to one quarter.
 
 ## 15. Summary
-The three statements describe the same tendency.
+The three statements describe the same tendency. The figure shows a relay that closes: the gap goes from 2 mm to 1 mm and 0.2 mm, and the flux is held at 0.2 mWb.
 
-- Click 1: with constant flux, the system moves to reduce the stored magnetic energy.
-- Click 2: this is the direction in which inductance grows.
-- Click 3: since $L = N^2/\mathcal R$, it is also the direction in which reluctance falls.
+- Click 1: with constant flux, the system moves to reduce the stored magnetic energy. The green bar falls from 166 mJ to 23 mJ. The difference becomes mechanical work.
+- Click 2: this is the direction in which inductance grows, here from 30 mH to 218 mH.
+- Click 3: since $L = N^2/\mathcal R$, it is also the direction in which reluctance falls. With constant flux $W = \tfrac12\mathcal R\Phi^2$, so the green and the orange bars have the same shape.
 
-The condition in the first line matters. If the current is constant instead, the stored energy $\tfrac12Li^2$ rises when the parts approach each other, because the source supplies energy. The force has the same direction in both cases.
+The coil of the example has 500 turns, the core area is 4 cm², and the iron has a small reluctance of its own. The condition in the first line matters. If the current is constant instead, the stored energy $\tfrac12Li^2$ rises when the parts approach each other, because the source supplies energy. The force has the same direction in both cases.
 
 ## 16. Some Applications
 A loudspeaker coil sits in the radial field of a permanent magnet and is glued to the cone. The audio current flows around the coil, perpendicular to the field, so the force $F = BIl$ acts along the axis.
@@ -174,7 +177,10 @@ $$L(\theta) = L_0 + L_2\cos 2\theta, \qquad T = \tfrac12 i^2 \frac{dL}{d\theta} 
 The factor 2 appears because the bar looks the same after half a turn. With $\theta$ positive the torque is negative: it turns the bar back to the stator axis. The largest torque occurs at $45^\circ$.
 
 ## 27. Rotational Sytems
-Clicks 1 to 3: replace the linear variables by the rotational ones: $f \to T$ and $x \to \theta$. The derivation is identical, because mechanical work is now $T\,d\theta$ instead of $f\,dx$.
+Replace the linear variables by the rotational ones: $f \to T$ and $x \to \theta$. The derivation is identical, because mechanical work is now $T\,d\theta$ instead of $f\,dx$.
+
+- **Click 1, upper figure:** the plate moves by $x$. The inductance falls when the gap opens. The slope $dL/dx$ is negative, so the force closes the gap.
+- **Clicks 2 and 3, lower figure:** the iron bar turns by $\theta$. The inductance is largest when the bar stands between the poles, at $\theta = 0$. At $\theta = 40°$ the slope is negative, so the torque turns the bar back.
 
 $\theta$ must be in radians. Then the unit is J/rad, which equals Nm. The flux is held constant during the derivative, so $W_{mag}$ must be written with $\Phi$ (or $\lambda$) and $\theta$.
 
@@ -190,7 +196,7 @@ At $0^\circ$ and $180^\circ$ the torque is zero and pushes the rotor back after 
 ## 29. Try it: Reluctance Motor
 Change $\theta$ and compare the two curves: torque is the slope of $L(\theta)$ times $\tfrac12i^2$. It is zero at the maximum and at the minimum of $L$, but only the maximum is stable.
 
-With direct current the rotor swings and stops at the aligned position. With "Pulsed", the current flows only while the inductance rises, so all torque pulses have the same sign and the rotor keeps turning. The round rotor has constant inductance and gives no torque.
+With direct current the rotor swings and stops at the aligned position. With "Pulsed", the current flows only while the inductance rises, so all torque pulses have the same sign and the rotor keeps turning. The round rotor (button *Rotor shape*) has constant inductance and gives no torque.
 
 ## 30. How can we achieve a constant rotation?
 With constant current in one coil, the rotor stops at the aligned position, where the average torque over a turn is zero. Continuous rotation needs current that is switched according to the rotor position.

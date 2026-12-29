@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Push-pull inverter: two switches make an ac voltage</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// 12 V battery, sinusoidal PWM with mf = 15, load R + jωL with ωL = 0.75 R; T1 on gives +Vd/n, T2 on gives −Vd/n
+const VD = 12, T = 2 * Math.PI; let key = '', M; const solve = (ma) => { if (key === ma) return M; key = ma; const A = C11.pwm(ma, 15), S = A.map(([u, s]) => [u, 2 * s - 1]); return (M = { A, S, i: C11.current(S, .75) }); };
+Anim({ w: 820, h: 610,
+  controls: { ma: ['m<sub>a</sub>', .2, 1, .1, .9, ''], n: ['Turns ratio 1/n', 10, 40, 1, 30, ''] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, m = solve(p.ma), u = (t * .45) % T, one = C11.at(m.A, u) === 1, i = m.i(u), k = Math.min(1, Math.abs(i) / .8), s = 60 * t, pos = one ? i > 0 : i < 0, yg = 300, R = [[480, 40], [480, 115], [480, 190]];
+    C11.el(g, 'B', 70, 115, 70, yg); g.text('12 V', 48, 208, { size: 20, color: C.blue, align: 'right' }); g.line([[70, yg], [340, yg]], C.ink, 2.4); g.line([[70, 115], [184, 115]], C.ink, 2.4); x.beginPath(); x.arc(200, 115, 16, Math.PI, 2 * Math.PI); x.strokeStyle = C.ink; x.lineWidth = 2.4; x.stroke(); g.line([[216, 115], [480, 115]], C.ink, 2.4);
+    g.line([[200, 190], [200, 40], [480, 40]], C.ink, 2.4); g.line([[340, 190], [480, 190]], C.ink, 2.4); C11.valve(g, 200, 190, yg, one); C11.valve(g, 340, 190, yg, !one); C11.el(g, 'L', ...R[0], ...R[1]); C11.el(g, 'L', ...R[1], ...R[2]); C11.el(g, 'L', 550, 190, 550, 40, { size: 1.6 }); for (const q of [509, 517]) g.line([[q, 48], [q, 182]], C.ink, 3);
+    g.line([[550, 40], [700, 40], [700, 85]], C.ink, 2.4); g.line([[550, 190], [700, 190], [700, 145]], C.ink, 2.4); g.poly([[678, 85], [722, 85], [722, 145], [678, 145]], '#fff', C.ink, 2.4); g.text('load', 700, 115, { size: 18, align: 'center' }); C11.dots(g, [200, yg], [480, 115], [462, 58], [462, 133], [573, 172]);
+    g.text('T_1', 184, 245, { math: true, size: 22, align: 'right', color: one ? C.green : C.ink }); g.text('T_2', 324, 245, { math: true, size: 22, align: 'right', color: one ? C.ink : C.green });
+    const drop = (c, q) => g.text(q, c, 332, { size: 19, align: 'center', color: C.blue, bold: q !== '0 V' }); drop(210, one ? '0 V' : '24 V'); drop(350, one ? '24 V' : '0 V'); g.text('across the switch', 80, 332, { size: 18, align: 'center', color: C.blue });
+    const half = one ? [[70, yg], [70, 115], [480, 115], [480, 40], [200, 40], [200, 190]] : [[70, yg], [70, 115], [480, 115], [480, 190], [340, 190]], X = one ? 200 : 340, low = C11.way(X, 190, yg, !pos), way = [...half, ...low, [70, yg]]; C11.path(g, pos ? way : [...way].reverse(), s, k); const sec = [[550, 190], [550, 40], [700, 40], [700, 190], [550, 190]]; C11.path(g, i > 0 ? sec : [...sec].reverse(), s, k);
+    g.text(one ? '+' : '−', 745, 72, { size: 26, color: C.blue, align: 'center', bold: true }); g.text(one ? '−' : '+', 745, 160, { size: 26, color: C.blue, align: 'center', bold: true }); g.text('v_o', 748, 116, { math: true, size: 23, color: C.blue });
+    g.text('N_1 : N_1 : N_2', 515, 16, { math: true, size: 19, align: 'center' });
+    const a = g.axes(100, 372, 680, 52, [0, T], [0, 24], '', ''), b = g.axes(100, 452, 680, 145, [0, T], [-500, 500], '', ''), V = VD * p.n, st = [...m.S, [T, m.S[0][1]]]; C11.steps(g, a, st.map(([q, v]) => [q, v > 0 ? 0 : 24]), C.green, 2.2); g.text('v_{T1}', 48, 398, { math: true, size: 21, color: C.green, align: 'center' }); g.text('24 V', 92, 372, { size: 17, align: 'right' });
+    C11.steps(g, b, st.map(([q, v]) => [q, v * V]), C.blue, 2); b.plot((q) => p.ma * V * Math.sin(q), C.ink, 2.6); b.plot((q) => 420 * m.i(q), C.red, 2.4, 0, T, 600); g.text('v_o', 48, 500, { math: true, size: 22, color: C.blue, align: 'center' }); g.text('i_o', 48, 545, { math: true, size: 22, color: C.red, align: 'center' }); g.text(V + ' V', 92, b.Y(V), { size: 17, align: 'right' });
+    for (const [f, v, c] of [[a, one ? 0 : 24, C.green], [b, one ? V : -V, C.blue], [b, 420 * i, C.red]]) { f.cursor(u); f.dot(u, v, c); }
+  },
+  info: (p) => { const V = p.ma * VD * p.n; return `Peak of the fundamental: ${p.ma.toFixed(1)} · 12 V · ${p.n} = <b>${V.toFixed(0)} V</b>, that is <b>${(V / Math.SQRT2).toFixed(0)} V rms</b>.`; },
+});
+</script>
+</body>
+</html>

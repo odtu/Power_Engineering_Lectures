@@ -158,13 +158,3 @@ def thd_triangle():
     a.text(c / 2, -.03, '$I_1$', color=BLUE, ha='center', va='top', fontsize=26); a.text(c + .025, s / 2, r'$\sqrt{\sum I_h^2}$', color=RED, va='center', fontsize=24); a.text(c / 2 - .03, s / 2 + .04, '$I_s$', ha='right', fontsize=26); angle(a, O, .2, 0, np.degrees(np.arctan2(s, c)), r'$\delta$', rl=.25)
     a.text(0, .58, r'$\cos\delta = DF$', fontsize=24); a.text(0, .48, r'$\tan\delta = THD$', fontsize=24); return f
 
-def mini(y, lo, hi):
-    f, a = plt.subplots(figsize=(3.6, .95)); bare(a); x = np.linspace(0, 4 * PI, 6000); a.plot(x, y(x), color=BLUE, lw=2.2); a.set_ylim(lo, hi); a.plot([0, 4 * PI], [lo + .08 * (hi - lo) if lo >= 0 else 0] * 2, color=GREY, lw=1.1, zorder=0); w = y(np.linspace(0, 2 * PI, 200001)[:-1]); m = w.mean(); print('mean', m, 'pp', np.ptp(w), 'ripple rms', (w - m).std(), 'rms', np.mean(w ** 2) ** .5, 'max', w.max()); return f
-@fig('EE463/B10_mini1')
-def m1(): return mini(lambda x: 5 + .5 * np.sin(x), 0, 6)
-@fig('EE463/B10_mini2')
-def m2(): return mini(lambda x: 5 + .25 * np.sin(x) + .25 * np.sin(10 * x), 0, 6)
-@fig('EE463/B10_mini3')
-def m3(): return mini(lambda x: np.sin(x) + .3 * np.sin(3 * x), -1.4, 1.4)
-@fig('EE463/B10_mini4')
-def m4(): return mini(lambda x: np.sin(x) - .3 * np.sin(3 * x), -1.4, 1.4)

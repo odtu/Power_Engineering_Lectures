@@ -252,9 +252,15 @@ In the upper plot the edges of $i_s$ are no longer vertical. The change takes th
 In the lower plot $v_d$ is zero during $u$, where it would have been $v_s$ without the inductance. The shaded area $A_u$ is the voltage-time area that $L_s$ takes. It is missing at the output, so the average voltage falls. Commutation costs average voltage but no power, because an inductor has no loss.
 
 ## 38. Commutation, live
-This page uses a diode bridge, which is the case $\alpha=0$. Raise $L_s$ or $I_d$: the overlap $u$ and the area $A_u$ grow, and $V_d$ falls. Step $\omega t$ through the overlap and see that all four diodes conduct and $v_d=0$.
+The figure shows the bridge with $L_s$ in the supply and a constant load current. The width of the coloured bands shows the current of each thyristor.
 
-At 5 mH and 20 A the page shows $u=36.2°$ and a loss of 20 V. With a firing angle the same current needs a smaller $u$, because the driving voltage $v_s$ is larger away from its zero crossing. The lost area does not change. Note also that the harmonics fall as the edges become slower.
+- Before the firing $T_3$ and $T_4$ conduct. At $\alpha$ the gates of $T_1$ and $T_2$ get a pulse.
+- **Overlap $u$ (green):** all four thyristors conduct and $v_d=0$. The whole source voltage lies across $L_s$ and turns $i_s$ from $-I_d$ to $+I_d$. The bars show how the current moves from one pair to the other. Their sum is always $I_d$.
+- After the overlap only $T_1$ and $T_2$ conduct and $v_d=v_s$.
+
+The green area in the first plot is the voltage that the load does not get. It is equal to the area of $v_{Ls}$, because this voltage makes the current change.
+
+With 45°, 4 mH and 30 A the overlap is $u=16.6°$ and the loss is $\dfrac{2\omega L_s I_d}{\pi}=24$ V. Change $\alpha$: $u$ changes, because the driving voltage at the firing instant is different, but the 24 V stay the same. At $\alpha=0$ the source voltage starts from zero, so the overlap is longest.
 
 ## 39. Commutation: Derivation
 Look at the circuit in the short time between $\alpha$ and $\alpha+u$. $T_1$ and $T_2$ have been fired. $T_3$ and $T_4$ still carry current, because $L_s$ does not let $i_s$ jump. Each leg is a short circuit between the dc terminals, so $v_d=0$. The load current source is not affected.

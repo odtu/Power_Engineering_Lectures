@@ -351,12 +351,9 @@
 
 <section class="slide" data-title="Output Voltage vs. Firing Angle">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+  <div class="body l-fig">
     <div class="med">
       <figure class="fig"><img loading="lazy" src="../img/3phase_thyristor_180.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
-    </div>
-    <div class="txt">
-      <p>s</p>
     </div>
   </div>
   <aside class="notes">
@@ -534,16 +531,20 @@
 
 <section class="slide" data-title="Step-Up (Boost) Converter">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2">
     <div class="txt">
       <p class="t1" data-step="1"><span class="tex">V_d t_{on} + (V_d-V_o)t_{off}=0</span></p>
       <p class="t1" data-step="2"><span class="tex">\dfrac{V_o}{V_d} = \dfrac{T_s}{t_{off}} = \dfrac{1}{1-D}</span></p>
       <p class="t1" data-step="3"><span class="tex">\dfrac{I_o}{I_d} = (1-D)</span></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C10_boost_balance.svg" alt="Inductor voltage with two equal areas, inductor current and diode current of the boost converter" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p><strong>Click 1</strong> is the volt-second balance of the inductor. <strong>Click 2</strong> solves it: <span class="tex">V_dT_s=V_ot_{off}</span>, so <span class="tex">V_o=V_d/(1-D)</span>. <strong>Click 3</strong> follows from equal powers: <span class="tex">I_o=(1-D)I_d</span>.</p>
-    <p>Example: 24 V to 48 V needs <span class="tex">1-D=0.5</span>. A load of 1 A then draws 2 A from the source. The switch must block <span class="tex">V_o</span>, not <span class="tex">V_d</span>, and it carries the full input current.</p>
+    <p><strong>Click 1</strong> is the volt-second balance of the inductor: the two areas A in the first curve are equal. <strong>Click 2</strong> solves it: <span class="tex">V_dT_s=V_ot_{off}</span>, so <span class="tex">V_o=V_d/(1-D)</span>. <strong>Click 3</strong> follows from equal powers: <span class="tex">I_o=(1-D)I_d</span>.</p>
+    <p><strong>The figure</strong> is drawn for 24 V to 60 V, so <span class="tex">D=0.6</span>. The voltage <span class="tex">V_d-V_o=-36</span> V is 1.5 times as large as <span class="tex">V_d</span>, because the off time is 1.5 times shorter.</p>
+    <p>The two currents show click 3. The source sees <span class="tex">i_L</span>, which never stops. The output gets only the pieces of <span class="tex">i_L</span> during <span class="tex">t_{off}</span>. With a load of 1 A the average of <span class="tex">i_D</span> is 1 A and the average of <span class="tex">i_L</span> is 2.5 A. The switch must block <span class="tex">V_o</span>, not <span class="tex">V_d</span>, and it carries the full input current.</p>
   </aside>
 </section>
 
@@ -612,60 +613,61 @@
 
 <section class="slide" data-title="Buck-Boost Converter">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck-Boost Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2">
     <div class="txt">
       <p class="t1">Output Voltage</p>
       <div class="callout" data-step="1"><span class="tex">V_o = \dfrac{D}{(1-D)} V_d</span></div>
       <p class="t2" data-step="1">Notice the reverse polarity of Vo in the circuit</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C10_buckboost_areas.svg" alt="Inductor voltage of the buck-boost converter for three duty cycles: the two areas are always equal" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Volt-second balance: <span class="tex">V_dD=V_o(1-D)</span>, so <span class="tex">V_o=\frac{D}{1-D}V_d</span>. The ratio equals that of a buck converter (<span class="tex">D</span>) followed by a boost converter (<span class="tex">\frac{1}{1-D}</span>).</p>
-    <p><span class="tex">V_o</span> is a positive number here, because the circuit already shows + at the lower terminal. Measured against the common input terminal, the output is negative. Examples: <span class="tex">D=0.25</span> gives <span class="tex">V_d/3</span>, <span class="tex">D=0.75</span> gives <span class="tex">3V_d</span>. This formula with an additional turns ratio is the flyback converter of the next lecture.</p>
+    <p><strong>The figure</strong> shows one period of <span class="tex">v_L</span> for three duty cycles. The blue area always has the height <span class="tex">V_d</span>. The red area must have the same size, so <span class="tex">V_o</span> adjusts itself. With <span class="tex">D=0.25</span> the red area is wide and low: <span class="tex">V_d/3</span>. With <span class="tex">D=0.75</span> it is narrow and high: <span class="tex">3V_d</span>. Below <span class="tex">D=0.5</span> the converter steps down, above it steps up.</p>
+    <p><span class="tex">V_o</span> is a positive number here, because the circuit already shows + at the lower terminal. Measured against the common input terminal, the output is negative. This formula with an additional turns ratio is the flyback converter of the next lecture.</p>
   </aside>
 </section>
 
 <section class="slide" data-added data-title="DC/DC Converters: Comparison">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>DC/DC Converters: Comparison</h2></div></div>
-  <div class="body l-text" style="--fs:1.25">
-    <div class="txt">
-      <table class="tb">
-        <tr><th></th><th>Buck</th><th>Boost</th><th>Buck-boost</th></tr>
-        <tr><td><b>Voltage ratio</b></td><td><span class="tex">D</span></td><td><span class="tex">\dfrac{1}{1-D}</span></td><td><span class="tex">\dfrac{D}{1-D}</span></td></tr>
-        <tr data-step="1"><td><b>Average inductor current</b></td><td><span class="tex">I_o</span></td><td><span class="tex">\dfrac{I_o}{1-D}</span></td><td><span class="tex">\dfrac{I_o}{1-D}</span></td></tr>
-        <tr data-step="2"><td><b>Switch must block</b></td><td><span class="tex">V_d</span></td><td><span class="tex">V_o</span></td><td><span class="tex">V_d+V_o</span></td></tr>
-        <tr data-step="3"><td><b>Input / output current</b></td><td>pulsed / smooth</td><td>smooth / pulsed</td><td>pulsed / pulsed</td></tr>
-        <tr data-step="4"><td><b>24 V, <span class="tex">D=0.5</span>, 1 A load</b></td><td>12 V, blocks 24 V</td><td>48 V, blocks 48 V</td><td>24 V, blocks 48 V</td></tr>
-      </table>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c10_stress.html?embed" title="Voltage and current of the parts in buck, boost and buck-boost converter" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>This table collects the results of the last slides. All rows are for continuous conduction and ideal parts.</p>
-    <ul>
-    <li><strong>Click 1, inductor current.</strong> In the buck converter the inductor feeds the output all the time, so its average is <span class="tex">I_o</span>. In the other two it feeds the output only during <span class="tex">1-D</span>, so it must carry more: <span class="tex">I_L(1-D)=I_o</span>.</li>
-    <li><strong>Click 2, switch voltage.</strong> Apply KVL around the switch while the diode conducts. The buck-boost switch sees the sum of both voltages.</li>
-    <li><strong>Click 3, current shape.</strong> The side that has the inductor is smooth, the other side is chopped and needs the better capacitor. The buck-boost inductor sits on neither side.</li>
-    <li><strong>Click 4, example.</strong> The inductor carries 1 A in the buck converter and 2 A in the other two.</li>
-    </ul>
-    <p>The buck-boost converter is the most flexible and the most stressed. The same comparison returns with a transformer: the forward converter inherits the buck column, the flyback the buck-boost column.</p>
+    <p>All three converters get the same job: the same input of 24 V, the same output voltage and the same load. The page shows what the parts must withstand. Conduction is continuous and the parts are ideal (<span class="tex">L=100</span> µH, 100 kHz).</p>
+    <p><strong>Start, 24 V to 12 V at 2 A.</strong> The buck switch blocks <span class="tex">V_d=24</span> V. The buck-boost switch blocks <span class="tex">V_d+V_o=36</span> V. The buck inductor feeds the load all the time and carries 2 A on average. The buck-boost inductor feeds the load only during <span class="tex">1-D</span>, so it carries <span class="tex">I_o/(1-D)=3</span> A. The boost converter cannot do this job, its output is never below 24 V.</p>
+    <p><strong>The current is coloured</strong> by the part that carries it: red in the switch, green in the diode. The diode blocks the same voltage as the switch.</p>
+    <p><strong>The purple bar</strong> is blocking voltage times peak current. It tells how large the switch and the diode must be: 55 VA for the buck, 122 VA for the buck-boost, both for 24 W.</p>
+    <p><strong>Move <span class="tex">V_o</span> to 48 V.</strong> Now the buck converter is out and the boost converter works. It needs 221 VA, the buck-boost 490 VA. At exactly 24 V buck and boost only pass the voltage through.</p>
+    <p>So use the buck-boost only if the output must be both below and above the input, or inverted. The same comparison returns with a transformer: the forward converter belongs to the buck, the flyback to the buck-boost.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="EE464">
   <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>EE464</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
-    <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/P00_to_be_continued.svg" alt="To be continued" style="--w:100%"></figure>
-    </div>
+  <div class="body l-split" style="--fs:1.15; grid-template-columns:3fr 9fr">
     <div class="txt">
+      <h3>To be continued</h3>
       <ul><li class="t1"> Ćuk Converter </li>
         <li class="t1"> SEPIC Converter </li>
         <li class="t1"> Flyback Converter </li>
         <li class="t1"> Resonant Converters </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C10_next_converters.svg" alt="Circuits of the Cuk, SEPIC, flyback and series resonant converter" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>These topologies come next. The Ćuk and SEPIC converters use two inductors and a coupling capacitor. Both can step up and down; the Ćuk output is inverted like that of the buck-boost, the SEPIC output is not. The flyback converter adds galvanic isolation. Resonant converters shape voltage or current into sine pieces, so that the transistors switch at zero voltage or zero current and lose less energy at high frequency.</p>
+    <p>These topologies come next.</p>
+    <ul>
+    <li><strong>Ćuk and SEPIC</strong> use two inductors, and all power passes through the coupling capacitor <span class="tex">C_1</span> (purple). Both can step up and down. The Ćuk output is inverted like that of the buck-boost, the SEPIC output is not. In the Ćuk converter an inductor stands at the input and at the output, so both currents are smooth.</li>
+    <li><strong>Flyback</strong> is a buck-boost converter with two windings on the inductor. It adds galvanic isolation. The dots are at opposite ends, so the diode blocks while the switch is on.</li>
+    <li><strong>Resonant</strong> converters add <span class="tex">L_r</span> and <span class="tex">C_r</span>. The current becomes a piece of a sine, and the transistors switch at zero voltage or zero current. They lose less energy at high frequency.</li>
+    </ul>
   </aside>
 </section>
 

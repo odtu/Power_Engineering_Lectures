@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three drive topologies on the same induction motor</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c7_parts.js"></script>
+<script>
+// The same motor and the same fundamental in all three: V/f constant with 330 V (line, rms) at 50 Hz, current 50 A peak that lags 35 degrees (motoring) or 145 degrees (braking).
+// Harmonics of the motor current: through the leakage inductance, 0.2 pu. Mains 400 V, 50 Hz. dc link: 540 V and PWM (carrier about 750 Hz) / V_d of the thyristor bridge, 6-step / I_d of the thyristor bridge.
+const D = Math.PI / 180, N = 3600, V50 = 330 * Math.SQRT2 / Math.sqrt(3), I1 = 50, X50 = .2 * V50 / I1, VLL = 400 * Math.SQRT2, VD0 = 3 / Math.PI * VLL, G = 18, sgn = Math.sign, mod = (a, n) => ((a % n) + n) % n;
+const four = (d) => { let a = 0, b = 0, r = 0; for (let k = 0; k < N; k++) { const w = 2 * Math.PI * (k + .5) / N; a += d[k] * Math.cos(w) * 2 / N; b += d[k] * Math.sin(w) * 2 / N; r += d[k] ** 2 / N; } const m = Math.hypot(a, b); return { a, b, m, thd: Math.sqrt(Math.max(0, 2 * r / m / m - 1)), ph: Math.atan2(a, b) / D }; };
+// trapezoidal block of a thyristor bridge or a current source inverter: +1 for 120 degrees around c, edges g wide
+const block = (th, c, g) => { const f = (x) => { x = Math.abs(mod(x + 180, 360) - 180); return Math.max(0, Math.min(1, (60 + g / 2 - x) / (g || 1e-6))); }; return f(th - c) - f(th - c - 180); };
+// line current of a diode bridge with a stiff capacitor and 0.4 mH per phase: two pulses per half period
+function pulses(P) {
+  const X = 2 * Math.PI * 50 * .4e-3, cur = (x, r) => { const s = -Math.acos(r); return x < s ? 0 : Math.max(0, (VLL * (Math.sin(x) - Math.sin(s)) - r * VLL * (x - s)) / 2 / X); };
+  const avg = (r) => { let q = 0, up = false; for (let j = 0; j < 600; j++) { const x = -Math.acos(r) + j / 600 * 2, i = cur(x, r); if (i > 0) up = true; else if (up) break; q += i * 2 / 600; } return q / (Math.PI / 3); };
+  let lo = .9, hi = .99999; for (let j = 0; j < 40; j++) { const m = (lo + hi) / 2; if (avg(m) * m * VLL > P) lo = m; else hi = m; } const r = (lo + hi) / 2;
+  const one = (x) => { x = mod(x + 90, 360) - 90; const s = -Math.acos(r) / D; if (x < s) return 0; for (let y = s + 1; y < x; y += 1) if (cur(y * D, r) <= 0) return 0; return cur(x * D, r); };
+  return (th) => one(th - 60) + one(th - 120) - one(th - 240) - one(th - 300);
+}
+let memo = null, key = '';
+function solve(p) {
+  if (key === p.f + p.m) return memo; key = p.f + p.m; const f = +p.f, u = f / 50, br = p.m === 'b', ph = br ? 145 : 35, V1 = V50 * u, X = X50 * u, P = 1.5 * V1 * I1 * Math.cos(ph * D), out = [];
+  for (const kind of [0, 1, 2]) {
+    const vab = new Float32Array(N), ia = new Float32Array(N), il = new Float32Array(N); let Vd, Id, al = 0, cos;
+    if (kind < 2) {
+      Vd = kind ? V1 * Math.PI / 2 : br ? 700 : VD0; const mf = 3 * (2 * Math.round((750 / f / 3 - 1) / 2) + 1), va = new Float32Array(N), leg = (th, k) => { if (kind) return mod(th - 120 * k, 360) < 180 ? 1 : 0; const c = mod(mf * th / 360 + .25, 1), tri = c < .5 ? 4 * c - 1 : 3 - 4 * c; return V1 / (Vd / 2) * Math.sin((th - 120 * k) * D) > tri ? 1 : 0; };
+      for (let k = 0; k < N; k++) { const S = 6; let a = 0, b = 0, c = 0; for (let j = 0; j < S; j++) { const th = (k + (j + .5) / S) / N * 360; a += leg(th, 0) / S; b += leg(th, 1) / S; c += leg(th, 2) / S; } vab[k] = Vd * (leg((k + .5) / N * 360, 0) - leg((k + .5) / N * 360, 1)); va[k] = Vd * (a - (a + b + c) / 3); }
+      const w = four(va); let s = 0, q = 0; const r = new Float32Array(N); for (let k = 0; k < N; k++) { const z = 2 * Math.PI * (k + .5) / N; s += (va[k] - w.a * Math.cos(z) - w.b * Math.sin(z)) / X * 2 * Math.PI / N; r[k] = s; q += s / N; } for (let k = 0; k < N; k++) ia[k] = I1 * Math.sin((k / N * 360 - ph) * D) + r[k] - q;
+      Id = P / Vd;
+    } else {
+      Id = I1 / (2 * Math.sqrt(3) / Math.PI * Math.sin(G / 2 * D) / (G / 2 * D)); Vd = P / Id; const di = (th) => { const h = .05; return Id * (block(th + h, 90 + ph, G) - block(th - h, 90 + ph, G)) / (2 * h * D) - I1 * Math.cos((th - ph) * D); };
+      for (let k = 0; k < N; k++) { const th = (k + .5) / N * 360; ia[k] = Id * block(th, 90 + ph, G); vab[k] = V1 * Math.sin(th * D) - V1 * Math.sin((th - 120) * D) + X * (di(th) - di(th - 120)); }
+    }
+    const off = br && kind < 2; if (kind) al = Math.acos(Math.max(-1, Math.min(1, Vd / VD0))) / D; const pu = kind || off ? null : pulses(P);
+    for (let k = 0; k < N; k++) { const th = k / N * 360; il[k] = off ? 0 : kind ? Id * block(th, 90 + al, 2) : pu(th); }
+    if (!off) cos = Math.cos(four(il).ph * D); out.push({ vab, ia, il, Vd, Id, al, off, cos, thd: four(ia).thd, v1: four(vab) });
+  }
+  return memo = { out, P, br, f };
+}
+Anim({ w: 1200, h: 528,
+  controls: { f: ['Motor frequency', 20, 50, 5, 30, ' Hz'], m: { label: '', options: { m: 'Motoring', b: 'Braking' }, value: 'm' } },
+  draw(g, t, p) {
+    const { C } = g, s = solve(p), u = t / 9 % 1, k = Math.floor(u * N), n = C7.num, names = ['PWM-VSI', 'Square wave VSI', 'Current source inverter'];
+    s.out.forEach((o, j) => {
+      const X = 404 * j, yt = 64, yb = 168, yl = [98, 116, 134], xr = [84, 110, 136].map((x) => X + x), xi = [244, 282, 320].map((x) => X + x), xm = X + 367;
+      g.text(names[j], X + 4, 13, { size: 22, bold: true }); C7.panel(g, X, 30, 392, 152);
+      // power at the mains side
+      const w = 12 + 30 * Math.abs(s.P) / 17000; if (o.off) { g.line([[X + 10, 148], [X + 30, 162]], C.orange, 3.5); g.line([[X + 10, 162], [X + 30, 148]], C.orange, 3.5); } else s.P > 0 ? g.arrow(X + 8, 155, X + 8 + w, 155, C.orange, 5) : g.arrow(X + 8 + w, 155, X + 8, 155, C.orange, 5);
+      g.text((o.off ? '0' : n(Math.abs(s.P) / 1000, 1)) + ' kW', X + 8, 172, { size: 17, bold: true, color: C.orange });
+      // rectifier, dc link, inverter, motor
+      C7.lines(g, X + 12, xr, yl, 2.2); xr.forEach((x) => { g.line([[x, yt], [x, yb]], C.ink, 1.8); C7.valve(g, x, 79, false, { thy: j > 0, r: 7.5 }); C7.valve(g, x, 153, false, { thy: j > 0, r: 7.5 }); });
+      g.line([[xr[0], yb], [xi[2], yb]], C.ink, 2.2); const PU = C.purple;
+      if (j === 0) { g.line([[xr[0], yt], [xi[2], yt]], C.ink, 2.2); C7.cap(g, X + 186, yt, yb, PU, 16); }
+      if (j === 1) { g.line([[xr[0], yt], [X + 146, yt]], C.ink, 2.2); C7.coil(g, X + 146, X + 182, yt, C.ink, 3); g.line([[X + 182, yt], [xi[2], yt]], C.ink, 2.2); C7.cap(g, X + 196, yt, yb, PU, 16); }
+      if (j === 2) { g.line([[xr[0], yt], [X + 150, yt]], C.ink, 2.2); C7.coil(g, X + 150, X + 222, yt, PU, 4); g.line([[X + 222, yt], [xi[2], yt]], C.ink, 2.2); }
+      g.text(j < 2 ? 'V_d = ' + n(o.Vd) + ' V' : 'I_d = ' + n(o.Id) + ' A', X + 188, 42, { size: 19, bold: true, align: 'center', color: PU }); if (j === 2) g.text('V_d = ' + n(o.Vd) + ' V', X + 190, 116, { size: 17, align: 'center', color: s.br ? C.red : C.blue });
+      xi.forEach((x, i) => { g.line([[x, yt], [x, yb]], C.ink, 1.8); g.line([[x, yl[i]], [xm - 14, yl[i]]], [C.a, C.b, C.c][i], 2.2); g.circle(x, yl[i], 3.6, C.ink);
+        if (j < 2) for (const y of [81, 151]) { g.ctx.fillStyle = '#f7f7f8'; g.ctx.fillRect(x - 2, y - 14, 4, 28); C7.igbt(g, x, y, 30); } else for (const y of [79, 153]) C7.valve(g, x, y, false, { thy: true, r: 7.5 }); });
+      g.circle(xm, 116, 22, '#fff', C.ink, 2.4); g.text('M', xm, 110, { size: 18, align: 'center' }); g.text('3~', xm, 126, { size: 15, align: 'center' });
+      // motor voltage and current over one period of the motor, line current over one period of the mains
+      const xa = X + 52, wa = 306, A = g.axes(xa, 210, wa, 84, [0, 1], [-780, 780], '', ''), B = g.axes(xa, 322, wa, 62, [0, 1], [-92, 92], '', ''), M = g.axes(xa, 420, wa, 62, [0, 1], [-92, 92], '', '');
+      const nm = (q, y, c) => g.text(q, xa - 10, y, { math: true, size: 21, align: 'right', color: c }), cv = (ax, d, c, lw, jump) => { const q = []; for (let i = 0; i < N; i += jump ? 1 : 4) { if (jump && i && Math.abs(d[i] - d[i - 1]) > 60) q.push([ax.X(i / N), ax.Y(d[i - 1])]); q.push([ax.X(i / N), ax.Y(d[i])]); } g.line(q, c, lw); };
+      nm('v_{ab}', 222, C.blue); nm('i_a', 334, C.red); nm('i_{line}', 432, C.red);
+      cv(A, o.vab, C.blue, j ? 2.6 : 1.5, true); A.plot((x) => o.v1.m * Math.sin(x * 2 * Math.PI + o.v1.ph * D), C.green, 2.4, 0, 1, 90); cv(B, o.ia, C.red, 2.6); M.plot((x) => 70 * Math.sin(2 * Math.PI * x), '#8fa6cd', 1.8, 0, 1, 90); cv(M, o.il, C.red, 2.6);
+      if (o.off) g.text('blocked', M.X(.5), M.Y(0) - 14, { size: 18, bold: true, color: C.red, align: 'center' });
+      A.cursor(u); B.cursor(u); M.cursor(u); A.dot(u, o.vab[k], C.blue); B.dot(u, o.ia[k], C.red); M.dot(u, o.il[k], C.red);
+      g.text('one period, ' + n(1000 / s.f) + ' ms', X + 384, 391, { size: 16, color: C.grey, align: 'right' }); g.text('mains, 20 ms', X + 384, 489, { size: 16, color: C.grey, align: 'right' });
+      g.text(o.off ? '' : 'cos φ_1 = ' + n(Math.abs(o.cos), 2), xa, 489, { size: 18, bold: true, color: C.red });
+      g.text(s.br ? ['brake resistor needed', 'second bridge needed', 'returns energy: V_d < 0'][j] : ['amplitude: pulse width, at once', 'amplitude: V_d, slow filter', 'amplitude: I_d, slow filter'][j], xa, 515, { size: 19, bold: true, color: s.br && j < 2 ? C.orange : s.br ? C.green : C.ink });
+    });
+  },
+  info(p) {
+    const s = solve(p), a = C7.num(s.out[1].al), b = C7.num(s.out[2].al);
+    return s.br ? `The motor returns ${C7.num(-s.P / 1000, 1)} kW. Only the current source inverter sends it to the mains: V<sub>d</sub> changes its sign (α = ${b}°), I<sub>d</sub> keeps its direction.`
+      : `Same fundamental (green) in all three. PWM keeps V<sub>d</sub> and makes the pulses narrower. The other two lower V<sub>d</sub> with α = ${a}° and ${b}°, so the line current lags.`;
+  },
+});
+</script>
+</body>
+</html>

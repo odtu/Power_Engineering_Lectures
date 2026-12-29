@@ -50,18 +50,20 @@ Increase $D$: the water has more time to gain speed, and it reaches a greater he
 One difference remains. The pump spills the water of the first interval. In the converter this current returns to the source, so an ideal converter loses nothing.
 
 ## 7. Step-Up (Boost) Converter
-Try both questions on paper before you look at the next slides.
+Try both questions on paper before you look at the next slides. The figure gives you the two circuits and empty axes. Red is the path of the inductor current. While the switch is on, the capacitor alone feeds the load (orange).
 
-- Draw $v_L$ first: it has only two values, one for each state of the switch.
+- Draw $v_L$ first: it has only two values, one for each state of the switch. Read them from the two circuits.
 - Then draw $i_L$: a straight line up while $v_L>0$, a straight line down while $v_L<0$.
 - Use the condition that the average of $v_L$ is zero.
 
 The method is the same as for the buck converter. Only the two values of $v_L$ are different. The simulation on the Plexim page lets you check the curves.
 
 ## 8. Step-Up (Boost) Converter
-The inductor voltage is $V_d$ during $t_{on}$ and $V_d-V_o$, a negative value, during $t_{off}$. The current rises and falls between two limits, and the areas A and B are equal.
+Here is the answer to the last slide. Each circuit stands above its part of the period.
 
-The circuits below show why. On the left the switch short-circuits the right end of the inductor, and the output lives on its capacitor. On the right the inductor is connected to the output.
+**Left, switch on.** The switch connects the right end of the inductor to the negative line, so $v_L=V_d$ and the current rises. The output lives on its capacitor (orange).
+
+**Right, switch off.** The inductor is connected to the output through the diode, so $v_L=V_d-V_o$. The current must fall here, so this value is negative: $V_o$ is larger than $V_d$. The areas A and B are equal.
 
 Compare it with the buck converter: here the dashed average $I_L$ is the **input** current $I_d$, not the output current. The input current of a boost converter is smooth, and the diode current that feeds the output comes in pulses.
 
@@ -98,9 +100,11 @@ A hybrid car needs a small battery and a powerful motor. The battery has about 2
 
 $$\frac{V_o}{V_d}=\frac{1}{1-D} \;\Rightarrow\; 1-D=\frac{200}{650}=0.31 \;\Rightarrow\; D=0.69$$
 
-**Click 3.** Why the effort? For 50 kW the motor side carries $50\,000/650=77$ A of DC current instead of 250 A at 200 V. Losses grow with $I^2$, so the same wires lose about ten times less. The higher voltage also lets the motor reach a higher speed. The battery side still carries the large current, but over a short distance.
+**The figure** shows the real circuit for 25 kW, about the power that this battery can give. The thickness of the lines follows the current, losses are neglected. The battery always gives 125 A.
 
-The figure shows the DC currents at 50 kW without losses. The thickness of the lines follows the current. The power is the same at every point of the chain.
+Move the motor side voltage. At 200 V the motor side also needs 125 A. At 650 V it needs only 38 A. Losses grow with $I^2$, so the same wires lose 9 % of the first value, about ten times less. The higher voltage also lets the motor reach a higher speed. The battery side still carries the large current, but over a short distance.
+
+In the car a second transistor lies parallel to the diode, so that power can also flow back to the battery when the car brakes.
 
 ## 13. Ideal vs. Reality
 **Click 1.** The ideal formula has no limit: for $D\to1$ the output goes to infinity.
@@ -140,8 +144,12 @@ Circuits with a transformer or coupled inductor solve the problem: the turns rat
 ## 17. Summary
 Both converters follow from one method: write $v_L$ for each state of the switch, set its average to zero, and use the power balance for the currents.
 
-- The **buck** has the inductor at the output: smooth output current, pulsed input current.
-- The **boost** has the inductor at the input: smooth input current, pulsed current into the output capacitor.
+**The figure** shows them with the same source of 100 V and the same average inductor current of 10 A. The parts are the same: one switch, one diode, one inductor (orange) and one capacitor. Only the order is different.
+
+- The **buck** has the inductor at the output: smooth output current, chopped input current. $V_o=DV_d$ and $I_o=I_d/D$.
+- The **boost** has the inductor at the input: smooth input current, chopped current into the output capacitor and the load. $V_o=V_d/(1-D)$ and $I_o=(1-D)I_d$.
+
+Move $D$. In both circuits the side with the inductor keeps 10 A, and the average on the other side changes. Input and output power are always equal, because all parts are ideal.
 
 A quick check for an exam: for $D\to0$ the buck gives 0 and the boost gives $V_d$. For $D\to1$ the buck gives $V_d$, and the ideal boost has no limit. Both formulas assume continuous inductor current.
 

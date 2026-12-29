@@ -60,13 +60,3 @@ def sixty():
     s = dict(arrowstyle='-|>', color=INK, lw=1.4, mutation_scale=15, shrinkA=0, shrinkB=0); a.annotate('', (110, 0), (-104, 0), arrowprops=s); a.annotate('', (0, 1.22), (0, 0), arrowprops=s); a.text(108, -.03, '$\\theta$', va='top', ha='center'); a.text(-4, 1.21, '$v_o$', ha='right', va='top')
     for x, n in ((-30, '$-\\pi/6$'), (30, '$\\pi/6$')): a.plot([x, x], [0, .866], color=GREY, lw=1.2, ls=(0, (4, 4))); a.text(x, -.03, n, ha='center', va='top')
     note(a, '$\\sqrt{2}\\,V_{l-l}$', (1, 1), (33, 1.15)); a.text(103, m, '$V_{DC}$', color=GR, va='center'); a.text(0, .45, 'one piece:\n$\\sqrt{2}\\,V_{l-l}\\cos\\theta$', color=BLUE, ha='center', va='center', bbox=dict(fc='white', ec='none', alpha=.75, pad=2)); a.set_xlim(-106, 122); a.set_ylim(-.14, 1.25); return f
-
-@fig('EE361/B05_three_rectifiers')
-def three_rectifiers():
-    """output of the three rectifiers on 230 V phase voltage, over one grid period"""
-    f, axs = plt.subplots(1, 3, figsize=(15, 4), sharey=True, gridspec_kw=dict(wspace=.12)); t = np.linspace(0, 20, 2001); w = 2 * np.pi / 20; V = 230 * np.sqrt(2)
-    y = [V * np.maximum(np.sin(w * t), 0), V * abs(np.sin(w * t)), 400 * np.sqrt(2) * np.max([np.cos(w * t - k * np.pi / 3) for k in range(6)], 0)]
-    for a, v, n in zip(axs, y, ('Half-wave', 'Bridge', 'Three-phase bridge')):
-        a.spines[:].set_visible(False); a.set_xticks([]); a.set_yticks([]); m = v[:-1].mean(); print(n, m, 'ripple rms/avg', np.sqrt((v[:-1]**2).mean() - m * m) / m); a.plot(t, v, color=BLUE); shade(a, t, v, color=BLUE, alpha=.13); a.plot([0, 20], [m, m], color=GR, ls=(0, (7, 4)))
-        axis(a, '$v_o$' if a is axs[0] else '', '', x=(0, 20), y=(0, 566)); a.set_title(n, fontsize=21, fontweight='bold', pad=4); xmarks(a, {20: '20 ms'}); a.text(15 if m < 150 else 10, m - 50 if m > 300 else m + 10, f'{m:.0f} V', color=GR, ha='center', va='top' if m > 300 else 'bottom', fontsize=20, bbox=dict(fc='white', ec='none', alpha=.7, pad=1.5))
-    return f

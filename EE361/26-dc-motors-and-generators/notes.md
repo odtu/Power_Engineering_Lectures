@@ -1,5 +1,7 @@
 ## 2. Review
-The starting point of this lecture. The induced voltage is the average between the brushes, after the commutator has rectified the coil voltages. "Flux per pole" is an average too: the total flux that one pole sends through the air gap, not the local flux density.
+The starting point of this lecture. The figure shows where the letters of the formula are in the machine: the flux of one pole, the speed of the rotor, and the conductors between the two brushes, which add their voltages. The number of conductors and their connection are hidden in $K_a$.
+
+The induced voltage is the average between the brushes, after the commutator has rectified the coil voltages. "Flux per pole" is an average too: the total flux that one pole sends through the air gap, not the local flux density.
 
 Until now the flux was a given constant. From here on it depends on the field current, and the machine types differ in how they supply this current.
 
@@ -17,6 +19,14 @@ Equate the converted power on both sides, $T\omega = E_aI_a$, insert $E_a = K_a\
 This is the torque that acts on the rotor conductors. The torque at the shaft of a motor is smaller by the friction and core loss torque. In a generator the prime mover must supply more than this torque.
 
 ## 5. DC-Machine Equations
+**The figure** shows a motor with $R_a=0.2$ Ω in steady state. At 200 V and 60 Nm it takes 50 A and turns with 1500 rpm. The same factor $K\Phi=1.21$ is the slope of both lines: 1.21 V for each rad/s and 1.21 Nm for each ampere.
+
+- **Raise the load torque.** The current rises in proportion. The drop $I_aR_a$ grows, so $E_a$ and the speed fall a little.
+- **Raise the supply voltage.** The current does not change, because the torque does not change. $E_a$ and the speed rise.
+- **Reduce the flux.** Both lines become flatter. The motor needs more current for the same torque and must turn faster for the same voltage.
+
+The power is the same on both sides: $E_aI_a=T\omega$.
+
 These two equations hold for all DC machine types. For each type you add one relation that tells where the flux comes from:
 
 - separately excited: $I_f = V_f/R_f$
@@ -56,7 +66,7 @@ Do not subtract the losses from the electrical output. For a generator they come
 **The figure** is the answer to the question on the power flow slide. It shows this example for a shunt generator, with powers in kW: rotational loss 0.3, armature copper 0.5, field copper 0.4. The rotational loss is now the **first** to be subtracted, because the power enters at the shaft. $E_aI_a = 10.9$ kW is again the point where mechanical power becomes electrical power. The widths of the losses are enlarged.
 
 ## 9. DC Machine Types
-The armature is the same in all four; only the field connection differs. As a result the flux depends on something else in each case: on the armature current in the series machine, on the terminal voltage in the shunt machine, on both in the compound machine, and on nothing but its own supply in the separately excited one.
+The armature (red) is the same in all four; only the connection of the field winding (orange) differs. As a result the flux depends on something else in each case: on the armature current in the series machine, on the terminal voltage in the shunt machine, on both in the compound machine, and on nothing but its own supply in the separately excited one.
 
 Between field current and flux there is still the saturation of the iron. That is the subject of the magnetization characteristic.
 
@@ -108,7 +118,7 @@ The motor finds the new operating point by itself, without a controller. Example
 ## 15. Load change, live
 Increase the load torque and watch the four quantities of the last slide: speed falls slightly, $E_a$ falls, $I_a$ rises, and the power taken from the supply rises.
 
-Then increase $R_a$ and repeat. The speed now falls much more for the same torque, because the slope of the line is proportional to $R_a$. At last choose the driven shaft: the current becomes negative, and the machine is a generator, which prepares the next question.
+Then increase $R_a$ (button *More*) and repeat. The speed now falls much more for the same torque, because the slope of the line is proportional to $R_a$. At last choose the driven shaft (also under *More*): the current becomes negative, and the machine is a generator, which prepares the next question.
 
 ## 16. Speed Regulation
 Speed regulation says how much the speed falls from no load to full load, relative to the full-load speed. A small value means a "stiff" motor.
@@ -122,13 +132,19 @@ With 200 V and a drop of 12 V this is $12/188 = 6.4$ %. The definition has the s
 **Click 2.** With constant flux the speed is proportional to $E_a$. Without load $E_a = V_t$, at full load $E_a = V_t - I_aR_a$, so the speeds can be replaced by voltages. For the example motor $I_aR_a = 50\cdot0.2 = 10$ V. The result is the same as from the speeds in the figure: $(1579-1500)/1500 = 5.3$ %. A small armature resistance means a small speed regulation. Note that the speed axis does not start at zero.
 
 ## 17. Now let's operate as a generator
-**Click 1.** The speed is constant, so $E_a$ is constant as long as the flux is. More armature current gives a larger drop:
+An engine drives the machine, and the field has its own supply. Now the machine is the source, and the current leaves at the + terminal.
+
+**Click 1.** Move the load current. The speed is constant, so $E_a$ is constant as long as the flux is. More armature current gives a larger drop:
 
 $$V_t = E_a - I_aR_a$$
 
-so the terminal voltage falls. There is a second effect: armature reaction reduces the flux and with it $E_a$.
+so the terminal voltage falls. There is a second effect: armature reaction reduces the flux and with it $E_a$ (green line).
 
-The two conditions "constant mechanical power" and "constant speed" cannot both hold when the electrical load changes. The torque $K_a\Phi I_a$ grows with the current, so the prime mover must supply more power to keep the speed. Read the slide as: a speed governor holds the speed.
+The numbers: 230 V without load. At 50 A the weaker field takes 5 V and the resistance $50\cdot0.2=10$ V, so 215 V remain. The voltage axis of the figure starts at 160 V.
+
+Reduce the engine speed: $E_a$ is proportional to the speed, so the whole curve moves down.
+
+The two conditions "constant mechanical power" and "constant speed" cannot both hold when the electrical load changes. The torque $K_a\Phi I_a$ grows with the current, from 0 to 72 Nm at 50 A, so the engine must supply more power to keep the speed. Read the slide as: a speed governor holds the speed.
 
 ## 18. Separately Excited DC Generator
 The terminal voltage of a generator over its load current, at constant speed and field current. Without load it equals $E_a$ (dashed line). With load two effects reduce it.
@@ -157,11 +173,13 @@ If the iron were linear, the gain and the loss would be equal and the total flux
 The red area is lost by saturation: the iron of the upper tip cannot carry the additional flux. In this example the armature field is half of the main field at the tips, and the flux per pole falls by 5 %. The saturation curve is an assumption with a realistic shape. For the opposite current direction upper and lower are exchanged.
 
 ## 21. Armature Reaction
-**Lower figure:** main field to the right, armature field downward, and the sum is tilted. The magnetic neutral axis (MNA), where a conductor sees no flux, turns away from the geometrical one (GNA). In a generator it moves with the rotation, here clockwise.
+**The figure** shows the field with a large armature current. The main field goes to the right, the armature field goes down, and the sum is tilted. The magnetic neutral axis, where a conductor sees no flux, turns away from the middle between the poles. In a generator it moves with the rotation, here clockwise.
 
-**Upper figure:** the brushes are turned to the new neutral axis, so that the coils change their current where their voltage is zero. Otherwise the brushes spark.
+The brushes are turned to the new neutral axis, so that the coils change their current where their voltage is zero. Otherwise the brushes spark.
 
 Why does the total flux fall? The crowded pole tip saturates and gains less than the other tip loses. Shifted brushes also give the armature a component directly against the main field. The formula with $N_fI_f - N_aI_a$ describes this in a simple way; only a fraction of the armature ampere-turns acts against the field. Large machines use interpoles and compensating windings instead of moving the brushes.
+
+The next slide shows how the tilt grows with the current.
 
 ## 22. Armature reaction, live
 The field on the left is a computed one. Raise the armature current and watch the lines tilt and crowd.
@@ -359,13 +377,16 @@ Input: $P_{in} = 200\cdot59.9 = 11\,973$ W. Efficiency: $10\,000/11\,973 = 83.5$
 Check with the losses: field $200\cdot5 = 1000$ W, armature $54.9^2\cdot0.24 = 723$ W, friction 250 W. The sum is 1973 W, which is exactly the difference of input and output.
 
 ## 49. Summary
-One pair of equations, four field connections.
+One pair of equations, four field connections. Choose a connection below the figure. The other three curves stay in grey for comparison.
+
+**As motor,** all four are matched at the rated point: 200 V, 50 A, 1500 rpm. **As generator,** they turn at constant speed and give 230 V without load, except the series machine.
 
 - **Separately excited:** full control, needs a second supply.
-- **Shunt:** nearly constant speed or voltage.
-- **Series:** high starting torque, dangerous without load, runs on AC.
-- **Compound:** a mixture that you can design, for example for constant voltage.
+- **Shunt:** nearly constant speed. As a motor on a constant voltage it has the same curve as the separately excited one, because the field current is constant too. As a generator its field current falls with $V_t$, so the voltage falls more.
+- **Series:** high starting torque, dangerous without load, runs on AC. As a generator it has no field without load current.
+- **Compound:** a mixture that you can design, for example for constant voltage. The shunt field limits the speed without load.
+
+"Compound" means the cumulative connection here.
 
 To solve any problem: draw the circuit, write where the field current comes from, take $E_a$ from the magnetization curve and correct it for speed, then use the power balance.
 
-The table collects the four types. "Compound" means the cumulative connection here.

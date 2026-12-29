@@ -69,9 +69,15 @@ Two changes of coordinates do the work:
 After both, a sinusoidal three-phase system in steady state is described by two constant numbers.
 
 ## 12. Clarke Transformation
-In a star connection without neutral wire the third current is known from the other two, $I_c=-I_a-I_b$. Three numbers carry the information of only two. Two numbers are the components of a vector in a plane, so we can replace the three phases by two orthogonal axes.
+In a star connection without neutral wire the third current is known from the other two, $I_c=-I_a-I_b$. Three numbers carry the information of only two.
 
-This saves a current sensor and one controller. The name comes from Edith Clarke; the link leads to her biography.
+The figure shows this in space. Each current has its own axis, and the three values together are one point. The coloured path goes $i_a$ along the red axis, then $i_b$ parallel to the orange axis, then $i_c$ parallel to the blue axis. Because the sum is zero, the point always stays in the purple plane. With balanced currents it moves on a circle.
+
+In a plane two axes are enough. Clarke chooses $\alpha$ along phase $a$ and $\beta$ at $90°$ to it.
+
+Move the slider and look straight down on the plane. The axes $a$, $b$ and $c$ now appear $120°$ apart. This is the usual vector diagram of a three-phase system.
+
+The transformation saves a current sensor and one controller. The name comes from Edith Clarke; the link leads to her biography.
 
 ## 13. How do you define the resultant (black) phasor?
 Each phase produces a field along its own axis. The axes are $120°$ apart in space, and the currents are $120°$ apart in time. The coloured vectors only grow and shrink on their axes. The black vector is their sum, and it turns with a constant length of 1.5 times the phase amplitude.
@@ -100,7 +106,14 @@ Why always 1.5: write $\cos x=\frac12(e^{jx}+e^{-jx})$ for the three currents. T
 **Click 2.** The three phases together have 1.5 times the power of the product of two amplitudes, for example $p=3\cdot\frac12\hat V\hat I\cos\varphi$. So the factor $\frac32$ must come back in the power and in the torque. It returns on the slide about the torque.
 
 ## 17. Park Transformation
-The Park transformation goes one step further: it looks at the vector from a coordinate system that turns with the rotor. The axis $d$ (direct) lies on the rotor flux, the axis $q$ (quadrature) is $90°$ ahead. The transformed quantities are often called $dq$ quantities.
+The Park transformation looks at the current vector from a coordinate system that turns with the rotor. The axis $d$ (direct) lies on the rotor flux, the axis $q$ (quadrature) is $90°$ ahead.
+
+Both sides of the figure show the same machine at the same moment.
+
+- **Left, seen from the stator:** the magnet turns, and the current vector $i$ turns with it. Its projections $i_\alpha$ and $i_\beta$ alternate.
+- **Right, seen from the rotor:** the magnet and the vector stand still, and the stator turns backwards. The projections $i_d$ and $i_q$ are two constant numbers.
+
+The dots and crosses are the present currents in the three phase windings. The slider changes the angle between the vector and the $d$ axis. At $90°$ only $i_q$ is left.
 
 ## 18. Park Transformation in Space
 In the film a spaceship has to dock at a station that is spinning. From outside the task looks impossible. The pilot makes his ship spin at the same speed, and from his seat the station stands still. Then docking is an ordinary manoeuvre.
@@ -140,9 +153,13 @@ The three systems side by side, with the axes above and the time functions below
 The measurement gives the first system, the control works in the last one, and the inverter needs the first or the second again.
 
 ## 23. Clarke and Park Transformations
-The animation shows the same rotating vector three times. In the first row it is built from the three phase currents. In the second row it has the components $i_\alpha$ and $i_\beta$. In the third row the axes turn together with the vector, and its components are flat lines.
+The figure shows the same rotating vector in three descriptions, one below the other.
 
-Follow one row from left to right: the projections in the circle are the values of the curves.
+- **a b c:** the vector is built from the three phase currents along their axes.
+- **α β:** it has two components on fixed axes. They still alternate.
+- **d q:** the axes turn together with the vector, and its components are flat lines.
+
+The slider "Frame speed" shows what happens if the axes do not turn with the current. At 0 % the frame stands still, and $d$ and $q$ alternate just like $\alpha$ and $\beta$. At 90 % they alternate slowly, with the difference frequency. Only at 100 % are they constant. This is why the transformation needs the angle of the rotor.
 
 ## 24. Torque and Flux Control
 For a machine with surface magnets the torque is
@@ -198,16 +215,18 @@ Project the vector on the three phase axes. Phase $a$ lies on $\alpha$, so $i_a=
 The sum of the three lines is zero, as it must be. No factor is needed here, because it was already used in the forward transformation.
 
 ## 30. Whole Workflow
-Read the chain from left to right:
+The figure is the whole loop with the signals at every point. It is a simulation of a permanent magnet motor. At the middle of each window the torque command $i_q^*$ steps from 4 A to 10 A. The dashed line in the window of $i_d$ and $i_q$ is the command.
 
-1. Measure the phase currents.
-2. Clarke: three AC values become two.
-3. Park: two AC values become two DC values.
-4. Two PI controllers compare $i_d$ and $i_q$ with their references.
+Start at the motor and follow the arrows:
+
+1. Measure the phase currents $i_a$, $i_b$, $i_c$.
+2. Clarke: three alternating values become two.
+3. Park: with the rotor angle $\theta$ the two alternating values become $i_d$ and $i_q$.
+4. Two PI controllers compare $i_d$ and $i_q$ with the commands and give $v_d$ and $v_q$.
 5. Inverse Park: back to the stationary frame.
 6. Inverse Clarke and PWM, or space vector modulation directly from $\alpha\beta$.
 
-The bars at the bottom show in which frame each step works. Only the controllers are in the rotating frame. All of this runs in a microcontroller in each switching period, for example 10 000 times per second.
+Only the purple part works in the rotating frame. There the command is a step, and the PI controller has no error after a short time. Increase the frequency: the curves on the right become faster, those on the left keep their shape. All of this runs in every switching period, typically every 50 to 100 µs.
 
 ## 31. Classical Vector Control Diagram
 A classical vector control diagram has the same parts in every textbook. Look for these:
@@ -390,9 +409,15 @@ In the next sector the active vectors change, for example to 011 and 010, but th
 **Figure.** One complete switching period for the example $\phi=46°$ and $|v_{ref}|=V_{DC}/3$, with equal zero times: $T_1=14\ \%$, $T_3=41.5\ \%$ and $T_0=44.5\ \%$ of $T_s$. Each active time is divided into two halves, the zero time into a quarter at each end and a half in the middle. Every border between two columns is one switching of one leg. Count them: six in one period, two for each leg.
 
 ## 60. PWM Generation
-The animation shows everything together: the reference vector, its two neighbours, the three control voltages with the carrier, the gate signals and the circuit in its present state.
+The figure shows one switching period in slow motion.
 
-Watch what happens when the vector passes $60°$, $120°$ and so on. One of the two neighbours is replaced by the next one, and another leg becomes the one with the longest or the shortest pulse. No jump occurs in the duty ratios.
+- **Left:** the present state of the three legs. Each leg connects its phase to the upper or to the lower rail.
+- **Right:** the pulses of the three legs. The line moves through the period.
+- **Middle:** the average of all vectors applied so far. During $v_1$ it moves to the right, during $v_3$ in the direction of $60°$. During the zero vectors $v_0$ and $v_7$ it waits.
+
+At the end of the period the average is exactly at $v_{ref}$. The motor inductance reacts only to this average.
+
+Change the angle: at $60°$, $120°$ and so on one of the two neighbours is replaced by the next one. At exactly $60°$ one vector alone is enough. Reduce the length: the active vectors become shorter and the zero vectors longer. The sequence always starts and ends with $v_0$ and has $v_7$ in the middle, so each leg switches on and off only once.
 
 ## 61. Space vector PWM, live
 The red vector is the sum of the purple and the orange part. The lengths of these parts are the shares of time of the two neighbours. The graph below shows the references of the three legs over a full output period; the black line is the common part added to all three.

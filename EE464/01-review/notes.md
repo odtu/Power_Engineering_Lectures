@@ -198,9 +198,11 @@ With 24 V and $D=0.5$ the output is 48 V. Compare the inductor current with the 
 Raise $D$ towards 0.9. The ideal output rises without limit, but the current rises as well. In a real circuit the losses in the inductor resistance limit the useful ratio to about 4 or 5. Then increase $R$ until the converter enters DCM and see how the voltage climbs at light load.
 
 ## 33. Step-Up (Boost) Converter
-**Click 1** is the volt-second balance of the inductor. **Click 2** solves it: $V_dT_s=V_ot_{off}$, so $V_o=V_d/(1-D)$. **Click 3** follows from equal powers: $I_o=(1-D)I_d$.
+**Click 1** is the volt-second balance of the inductor: the two areas A in the first curve are equal. **Click 2** solves it: $V_dT_s=V_ot_{off}$, so $V_o=V_d/(1-D)$. **Click 3** follows from equal powers: $I_o=(1-D)I_d$.
 
-Example: 24 V to 48 V needs $1-D=0.5$. A load of 1 A then draws 2 A from the source. The switch must block $V_o$, not $V_d$, and it carries the full input current.
+**The figure** is drawn for 24 V to 60 V, so $D=0.6$. The voltage $V_d-V_o=-36$ V is 1.5 times as large as $V_d$, because the off time is 1.5 times shorter.
+
+The two currents show click 3. The source sees $i_L$, which never stops. The output gets only the pieces of $i_L$ during $t_{off}$. With a load of 1 A the average of $i_D$ is 1 A and the average of $i_L$ is 2.5 A. The switch must block $V_o$, not $V_d$, and it carries the full input current.
 
 ## 34. Buck-Boost Converter
 The inductor never connects source and load at the same time. It first takes energy from the source and then passes it to the output. This is the **indirect** energy transfer that the flyback converter uses.
@@ -225,17 +227,27 @@ Look at the switch voltage: in the off state the switch blocks $V_d+V_o$, more t
 ## 38. Buck-Boost Converter
 Volt-second balance: $V_dD=V_o(1-D)$, so $V_o=\frac{D}{1-D}V_d$. The ratio equals that of a buck converter ($D$) followed by a boost converter ($\frac{1}{1-D}$).
 
-$V_o$ is a positive number here, because the circuit already shows + at the lower terminal. Measured against the common input terminal, the output is negative. Examples: $D=0.25$ gives $V_d/3$, $D=0.75$ gives $3V_d$. This formula with an additional turns ratio is the flyback converter of the next lecture.
+**The figure** shows one period of $v_L$ for three duty cycles. The blue area always has the height $V_d$. The red area must have the same size, so $V_o$ adjusts itself. With $D=0.25$ the red area is wide and low: $V_d/3$. With $D=0.75$ it is narrow and high: $3V_d$. Below $D=0.5$ the converter steps down, above it steps up.
+
+$V_o$ is a positive number here, because the circuit already shows + at the lower terminal. Measured against the common input terminal, the output is negative. This formula with an additional turns ratio is the flyback converter of the next lecture.
 
 ## 39. DC/DC Converters: Comparison
-This table collects the results of the last slides. All rows are for continuous conduction and ideal parts.
+All three converters get the same job: the same input of 24 V, the same output voltage and the same load. The page shows what the parts must withstand. Conduction is continuous and the parts are ideal ($L=100$ µH, 100 kHz).
 
-- **Click 1, inductor current.** In the buck converter the inductor feeds the output all the time, so its average is $I_o$. In the other two it feeds the output only during $1-D$, so it must carry more: $I_L(1-D)=I_o$.
-- **Click 2, switch voltage.** Apply KVL around the switch while the diode conducts. The buck-boost switch sees the sum of both voltages.
-- **Click 3, current shape.** The side that has the inductor is smooth, the other side is chopped and needs the better capacitor. The buck-boost inductor sits on neither side.
-- **Click 4, example.** The inductor carries 1 A in the buck converter and 2 A in the other two.
+**Start, 24 V to 12 V at 2 A.** The buck switch blocks $V_d=24$ V. The buck-boost switch blocks $V_d+V_o=36$ V. The buck inductor feeds the load all the time and carries 2 A on average. The buck-boost inductor feeds the load only during $1-D$, so it carries $I_o/(1-D)=3$ A. The boost converter cannot do this job, its output is never below 24 V.
 
-The buck-boost converter is the most flexible and the most stressed. The same comparison returns with a transformer: the forward converter inherits the buck column, the flyback the buck-boost column.
+**The current is coloured** by the part that carries it: red in the switch, green in the diode. The diode blocks the same voltage as the switch.
+
+**The purple bar** is blocking voltage times peak current. It tells how large the switch and the diode must be: 55 VA for the buck, 122 VA for the buck-boost, both for 24 W.
+
+**Move $V_o$ to 48 V.** Now the buck converter is out and the boost converter works. It needs 221 VA, the buck-boost 490 VA. At exactly 24 V buck and boost only pass the voltage through.
+
+So use the buck-boost only if the output must be both below and above the input, or inverted. The same comparison returns with a transformer: the forward converter belongs to the buck, the flyback to the buck-boost.
 
 ## 40. EE464
-These topologies come next. The Ćuk and SEPIC converters use two inductors and a coupling capacitor. Both can step up and down; the Ćuk output is inverted like that of the buck-boost, the SEPIC output is not. The flyback converter adds galvanic isolation. Resonant converters shape voltage or current into sine pieces, so that the transistors switch at zero voltage or zero current and lose less energy at high frequency.
+These topologies come next.
+
+- **Ćuk and SEPIC** use two inductors, and all power passes through the coupling capacitor $C_1$ (purple). Both can step up and down. The Ćuk output is inverted like that of the buck-boost, the SEPIC output is not. In the Ćuk converter an inductor stands at the input and at the output, so both currents are smooth.
+- **Flyback** is a buck-boost converter with two windings on the inductor. It adds galvanic isolation. The dots are at opposite ends, so the diode blocks while the switch is on.
+- **Resonant** converters add $L_r$ and $C_r$. The current becomes a piece of a sine, and the transistors switch at zero voltage or zero current. They lose less energy at high frequency.
+

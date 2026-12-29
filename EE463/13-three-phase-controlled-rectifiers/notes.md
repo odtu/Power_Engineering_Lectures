@@ -41,7 +41,12 @@ Each group is a three-pulse rectifier. The two sets of pulses are shifted by 60�
 At start-up no thyristor conducts, so two of them must be fired together. Real controllers give each thyristor a second pulse 60° after the first, or one long pulse.
 
 ## 10. Diode Rectifier (or alpha=0)
-Compare the three plots. The top one shows the three phase voltages. The half-wave rectifier in the middle follows their upper envelope, with three pulses per period. The full bridge at the bottom gives the difference between the upper and the lower envelope, with six pulses. The ripple is smaller and its frequency is twice as high: 300 Hz in a 50 Hz grid. A filter for the bridge can therefore be much smaller.
+The top plot shows the three phase voltages. The black curves are the highest and the lowest phase at every instant.
+
+- **Half-wave:** the output follows the highest phase, with three pulses per period. The average is 0.83 times the peak of the phase voltage.
+- **Full-wave:** the output is the distance between the two black curves, with six pulses. The average is 1.65 times the peak of the phase voltage, twice as much.
+
+The ripple of the full bridge is smaller and its frequency is twice as high: 300 Hz in a 50 Hz grid. A filter for the bridge can therefore be much smaller.
 
 ## 11. Diode rectifier, live
 Step $\omega t$ and find the pair that conducts: the upper diode of the highest phase and the lower diode of the lowest phase. The output is always the largest line-to-line voltage of the moment. Each diode conducts for 120°, and a new pair forms every 60°.
@@ -54,9 +59,9 @@ The output of the bridge is always one of six line-to-line voltages: $v_{ab}$, $
 The first letter names the phase at the upper terminal, the second the phase at the lower terminal. From $v_{ab}$ to $v_{ac}$ only the lower thyristor changes, from $v_{ac}$ to $v_{bc}$ only the upper one. The average is $\frac{3\sqrt{2}}{\pi}V_{LL}=1.35V_{LL}$, 540 V for a 400 V grid.
 
 ## 13. Full-bridge Thyristor Rectifier
-The two bars at the top show the conducting valves of the upper and the lower group. Each valve conducts for 120°, and the groups change over alternately, every 60°.
+The two bars at the top show the conducting valves of the upper and the lower group. The colour is the phase. Each valve conducts for 120°, and the groups change over alternately, every 60°.
 
-Below them are the potentials of the two dc terminals against the neutral. They follow the upper and the lower envelope of the phase voltages. The distance between the two curves is the dc voltage in the bottom plot. It has six pulses and a ripple of only 13 % of the peak.
+Below them are the potentials $v_P$ and $v_N$ of the two dc terminals against the neutral. They follow the highest and the lowest phase voltage. The distance between the two curves is the dc voltage $v_d$ in the bottom plot. It has six pulses and a ripple of only 13 % of the peak. The dashed line is the average, 0.95 times the peak of the line-to-line voltage.
 
 ## 14. Full-bridge Thyristor Rectifier
 All six line-to-line voltages, 60° apart, with an amplitude of $\sqrt{2}V_{LL}$. The output always lies on one of these curves.
@@ -200,20 +205,20 @@ The circuit shows the interval after the firing of $T_1$. $T_5$ still conducts, 
 In the single-phase bridge the output falls to zero during the overlap. Here it only falls by half of the line voltage between the two phases, because the other group is not affected.
 
 ## 34. Commutation: alpha =0, L_s =0
-This is the ideal case, for comparison with the next three slides. The blocks of the valve currents have vertical edges, and exactly two valves conduct at any time. The terminal voltages follow the envelopes of the phase voltages without a gap. The dc voltage in the bottom plot has six smooth pulses.
+This is the ideal case, for comparison with the next three slides. The blocks of the valve currents have vertical edges, and exactly two valves conduct at any time. The terminal voltages follow the highest and the lowest phase voltage without a gap. The dc voltage in the bottom plot has six smooth pulses. Its average is 0.95 times the peak of the line-to-line voltage.
 
 ## 35. Commutation: alpha =0, L_s > 0
-Now the valve currents have sloping edges, and neighbouring blocks overlap by $u=20°$. In this interval the terminal voltage lies half-way between the two phase voltages. A notch appears at every commutation, although $\alpha=0$.
+Now the valve currents have sloping edges, and neighbouring blocks overlap by $u=20°$. In this interval the terminal voltage lies half-way between the two phase voltages. The green area is the voltage that is lost. It appears at every commutation, although $\alpha=0$.
 
-The loss is small here, because the two phase voltages are almost equal near their crossing. The average falls to $\frac{1+\cos20°}{2}=0.97$ of the ideal value.
+The loss is small here, because the two phase voltages are almost equal near their crossing. The average falls from 0.95 to 0.93 times the peak of the line-to-line voltage, that is $\frac{1+\cos20°}{2}=0.97$ of the ideal value.
 
 ## 36. Commutation: alpha =20, L_s > 0
-Both effects add. First the delay: the old valve stays on for 20° after the crossing. Then the overlap: for another 20° the voltage is the average of two phases. Only after 40° does the terminal reach the new phase voltage.
+Both effects add. First the delay: the old valve stays on for 20° after the crossing of the phases (black arrow). Then the overlap: for another 20° the voltage is the average of two phases. Only after 40° does the terminal reach the new phase voltage.
 
-The voltage therefore jumps twice at each commutation, and the notch is deeper. The average is $\frac{\cos\alpha+\cos(\alpha+u)}{2}=0.85$ of the ideal diode value.
+The voltage therefore jumps twice at each commutation, and the green area is larger. The average is $\frac{\cos\alpha+\cos(\alpha+u)}{2}=0.85$ of the ideal diode value.
 
 ## 37. Commutation: alpha =40, L_s > 0
-The driving line-to-line voltage is now much larger at the firing instant, so the current commutates faster. To keep the same $u=20°$ as before, the product $L_sI_d$ must be larger: about 1.5 times the value at $\alpha=20°$ and 4.4 times that at $\alpha=0$.
+The driving line-to-line voltage is now much larger at the firing instant, so the current commutates faster. To keep the same $u=20°$ as before, the product $L_sI_d$ must be larger: about 1.5 times the value at $\alpha=20°$ and 4.4 times that at $\alpha=0$. The green areas show it: they are proportional to $L_sI_d$.
 
 With fixed $L_s$ and $I_d$ the overlap is longest at $\alpha=0$ and shortest near 90°. After 90° it grows again. The average is $\frac{\cos40°+\cos60°}{2}=0.63$ of the ideal diode value.
 

@@ -152,7 +152,7 @@
 
 <section class="slide" data-title="Resonant Converters">
   <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Converters</h2></div></div>
-  <div class="body l-split" style="--fs:1.0">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t2" data-step="1">There are many resonant converter topologies.</p>
       <h3 class="t2" data-step="1">Most common types:</h3>
@@ -161,18 +161,19 @@
         <li class="t1" data-step="4"> Resonant DC-link Converter </li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B16_tank_position.svg" alt="Position of the resonant tank in the three groups of converters" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/C11_kind_switch.svg" alt="Buck converter with the resonant circuit around the switch, and the current pulse" style="--w:100%"></figure>
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/C11_kind_load.svg" alt="Full bridge with the resonant circuit in series with the load, and the sinusoidal current" style="--w:100%"></figure>
+      <figure class="fig" data-step="4"><img loading="lazy" src="../img/C11_kind_link.svg" alt="Three-phase inverter with a resonant dc link, and the pulsating link voltage" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The three groups differ in where the resonant circuit sits.</p>
+    <p>The three groups differ in where the resonant circuit (purple) sits.</p>
     <ul>
-    <li><strong>Resonant switch converters:</strong> a normal dc-dc converter with a small <span class="tex">L_r</span> and <span class="tex">C_r</span> around the switch. They shape only the switching interval.</li>
-    <li><strong>Load resonant converters:</strong> the LC tank lies in the path of the power, between an inverter and the load. The frequency controls the power.</li>
-    <li><strong>Resonant dc-link converters:</strong> the input voltage of an inverter oscillates and returns to zero periodically. All inverter switches change state at those zeros.</li>
+    <li><strong>Click 2, resonant switch converters:</strong> a normal dc-dc converter, here a buck, with a small <span class="tex">L_r</span> and <span class="tex">C_r</span> around the switch. The current makes one resonant pulse and returns to zero, and the switch opens there. They shape only the switching interval.</li>
+    <li><strong>Click 3, load resonant converters:</strong> the LC tank lies in the path of the power, between a bridge and the load. The bridge applies a square wave, but the current is nearly a sine wave. The frequency controls the power.</li>
+    <li><strong>Click 4, resonant dc-link converters:</strong> the input voltage of an inverter oscillates between zero and about <span class="tex">2V_s</span>. All inverter switches change their state at the zeros, marked in green.</li>
     </ul>
     <p>The lecture treats the first group in detail and then the second. The third comes at the end.</p>
-    <p>In the block diagrams the purple box contains <span class="tex">L_r</span> and <span class="tex">C_r</span>. Follow the power from left to right. In the first group the tank belongs to the switch. In the second it carries the whole power. In the third it stands before the inverter and works for all its switches together.</p>
   </aside>
 </section>
 
@@ -235,15 +236,25 @@
 
 <section class="slide" data-title="Review: RLC Resonant Circuits">
   <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Review: RLC Resonant Circuits</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <ul><li class="t2"> <a href="http://mathlets.org/mathlets/series-rlc-circuit/" target="_blank" rel="noopener">Series RLC Circuit Animation</a> </li>
         <li class="t2"> <a href="https://www.edumedia-sciences.com/en/media/545-rlc-series-circuit" target="_blank" rel="noopener">Series RLC Circuit Animation</a> </li>
         <li class="t2"> <a href="https://www.youtube.com/watch?v=ozeYaikI11g" target="_blank" rel="noopener">Signal Transmission and Reflection</a> </li></ul>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_series_rlc.html?embed" title="Series RLC circuit at different frequencies" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
-    <p>The first two links are simulations of the series RLC circuit. Change the frequency and watch the current pass from leading to lagging and its amplitude peak at <span class="tex">\omega_0</span>. Then reduce <span class="tex">R</span> and see the peak become sharper. The third link is a video about signal transmission and reflection.</p>
+    <p>The figure shows a series RLC circuit with a source of 10 V. Move the frequency through the resonance.</p>
+    <ul>
+    <li><strong>Below <span class="tex">f_0</span>:</strong> the capacitor has the larger voltage. The current leads the source.</li>
+    <li><strong>At <span class="tex">f_0</span>:</strong> <span class="tex">V_L</span> and <span class="tex">V_C</span> have the same size and opposite direction. They cancel, and the source sees only <span class="tex">R</span>. The current has its largest value <span class="tex">V/R</span>, in phase with the voltage.</li>
+    <li><strong>Above <span class="tex">f_0</span>:</strong> the inductor has the larger voltage. The current lags.</li>
+    </ul>
+    <p>Increase <span class="tex">Q</span> at resonance: the source still gives 10 V, but there are 60 V across <span class="tex">L</span> and across <span class="tex">C</span> for <span class="tex">Q=6</span>. A resonant converter needs components for this voltage.</p>
+    <p>The first two links are simulations of the same circuit. The third link is a video about signal transmission and reflection.</p>
   </aside>
 </section>
 
@@ -861,13 +872,17 @@
 
 <section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
   <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.1">
     <div class="txt">
       <p class="t1">Output voltage=?</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C11_zvs_question.svg" alt="Output filter of the converter and the voltage in front of it" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>How large is the output voltage? Two ways lead to the answer: the energy balance used for the zero-current circuit, or the average of <span class="tex">v_x</span>. Here the average is quicker, because <span class="tex">v_x</span> consists of straight lines only. The average voltage across <span class="tex">L_o</span> is zero in steady state, so <span class="tex">V_o</span> is the average of <span class="tex">v_x</span>.</p>
+    <p>How large is the output voltage? The figure shows the right part of the circuit and the voltage <span class="tex">v_x</span> across the diode <span class="tex">D_1</span>, which the output filter sees.</p>
+    <p>Two ways lead to the answer: the energy balance used for the zero-current circuit, or the average of <span class="tex">v_x</span>. Here the average is quicker, because <span class="tex">v_x</span> consists of straight lines only. In steady state the average voltage across <span class="tex">L_o</span> is zero, so <span class="tex">V_o</span> is the average of <span class="tex">v_x</span>: the blue area of one period divided by <span class="tex">T</span>. The next slide calculates it.</p>
   </aside>
 </section>
 
@@ -957,18 +972,20 @@
 
 <section class="slide" data-title="Series Resonant Inverter">
   <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Inverter</h2></div></div>
-  <div class="body l-fig">
+  <div class="body l-fig" style="--fs:1.1">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/series_resonant_inverter.svg" alt="Series Resonant Inverter" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_series_inverter.html?embed" title="Series resonant inverter at different switching frequencies" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The square wave has the fundamental amplitude <span class="tex">4V_{dc}/\pi</span> and odd harmonics <span class="tex">1/3, 1/5, \dots</span> Near resonance the tank passes the fundamental and blocks the rest, so the phasor analysis of the next slide is accurate.</p>
-    <p>The choice of frequency decides the type of switching:</p>
+    <p>The bridge applies a square wave to the tank and the load. Its fundamental has the amplitude <span class="tex">4V_{dc}/\pi</span>; the odd harmonics are <span class="tex">1/3, 1/5, \dots</span> of it. Near resonance the tank passes the fundamental and blocks the rest, so the current is nearly a sine wave. The phasor analysis of the next slide is then accurate.</p>
+    <p>The switching frequency sets the power. At <span class="tex">f_s=f_0</span> the load gets the most. Move away from <span class="tex">f_0</span> and the voltage <span class="tex">V_o</span> falls, faster for a high <span class="tex">Q</span>.</p>
+    <p>The frequency also decides the type of switching:</p>
     <ul>
-    <li><span class="tex">f_s&lt;f_0</span>: the load is capacitive and the current leads. It has already reversed when the switches open, so they turn off at zero current.</li>
-    <li><span class="tex">f_s&gt;f_0</span>: the load is inductive and the current lags. The diode conducts before its switch turns on, so the switches turn on at zero voltage.</li>
+    <li><span class="tex">f_s&gt;f_0</span>: the load is inductive and the current lags. After each switching it still flows in the old direction, through the diodes (purple). The switches then turn on at zero voltage.</li>
+    <li><span class="tex">f_s&lt;f_0</span>: the load is capacitive and the current leads. It has already moved to the diodes when the switches open, so they turn off at zero current. But the other pair must turn on against conducting diodes, with recovery losses.</li>
     </ul>
+    <p>This is why most of these inverters work above resonance.</p>
   </aside>
 </section>
 
@@ -1182,23 +1199,23 @@
 
 <section class="slide" data-title="Various Configurations">
   <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Various Configurations</h2></div></div>
-  <div class="body l-split" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:0.9">
     <div class="txt">
       <p class="t2"><a href="https://www.mdpi.com/1996-1073/10/7/894/htm" target="_blank" rel="noopener">For curious students: Overview of resonant circuits</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/resonant_types.png" alt="Various Configurations" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C11_wpt_inverters.svg" alt="Four inverters for the same resonant tank and receiver: class D half bridge, class D full bridge, class DE and class EF" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The four circuits share the same resonant tank and receiver and differ in the inverter.</p>
+    <p>The four circuits share the same resonant tank and receiver and differ in the inverter (coloured).</p>
     <ul>
     <li><strong>(a)</strong> Class D half bridge: two switches, output <span class="tex">\pm V_{DC}/2</span> around the average.</li>
     <li><strong>(b)</strong> Class D full bridge: four switches, twice the voltage and up to four times the power.</li>
     <li><strong>(c)</strong> Class DE: a half bridge with capacitors across the switches, for zero-voltage switching.</li>
     <li><strong>(d)</strong> Class EF<span class="tex">_n</span>: one switch only, with an extra resonant branch <span class="tex">L_2</span>, <span class="tex">C_2</span> that lowers the peak switch voltage. It is used at very high frequencies.</li>
     </ul>
-    <p>The linked paper reviews the options for wireless power transfer.</p>
+    <p><span class="tex">L_P</span> and <span class="tex">L_S</span> are the two coils with the mutual inductance <span class="tex">M</span>. The linked paper reviews the options for wireless power transfer.</p>
   </aside>
 </section>
 
@@ -1495,12 +1512,18 @@
       <p class="t2">Resonant DC Link Converter</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/resonant_dc_link_converter.svg" alt="Variations of the Resonant Converters" style="--w:100%"></figure>
+      <div class="embed live" data-step="1"><iframe data-src="../../shared/animations/c11_resonant_link.html?embed" title="Resonant dc link" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p><span class="tex">L_r</span> and <span class="tex">C_r</span> stand between the dc source and the inverter, and <span class="tex">I_o</span> represents the inverter. Close the switch for a moment: <span class="tex">i_L</span> rises above <span class="tex">I_o</span>. Open it: <span class="tex">v_C</span> rises, swings up to about <span class="tex">2V_s</span> and returns to zero, where the diode stops it.</p>
-    <p>The link voltage thus consists of pulses that reach zero in every cycle. <span class="tex">R</span> is the loss resistance. The extra current stored before the switch opens must cover this loss, otherwise <span class="tex">v_C</span> would not return to zero.</p>
+    <p><span class="tex">L_r</span> and <span class="tex">C_r</span> stand between the dc source and the inverter, and <span class="tex">I_o</span> represents the inverter with its load. <span class="tex">R</span> is the loss resistance.</p>
+    <p><strong>Click 1</strong> shows one cycle after the other:</p>
+    <ol>
+    <li><span class="tex">S</span> is closed, <span class="tex">v_C=0</span>. The full source voltage lies across <span class="tex">L_r</span>, and <span class="tex">i_L</span> rises above <span class="tex">I_o</span>.</li>
+    <li><span class="tex">S</span> opens. The extra current charges <span class="tex">C_r</span>. <span class="tex">v_C</span> swings up to about <span class="tex">2V_s</span> and back.</li>
+    <li><span class="tex">v_C</span> reaches zero. The diode takes the current, and <span class="tex">S</span> closes without loss. In this green interval the inverter can change its switches, also without loss.</li>
+    </ol>
+    <p>The extra current is stored energy that covers the loss. Reduce it to zero, or increase <span class="tex">R</span>: <span class="tex">v_C</span> does not reach zero any more, and closing <span class="tex">S</span> short-circuits a charged capacitor. More extra current is safe, but the peak voltage rises above <span class="tex">2V_s</span>. Every switch of the inverter must hold this peak. This is the disadvantage of the circuit.</p>
   </aside>
 </section>
 

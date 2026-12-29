@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open-circuit and short-circuit test: which side to feed?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// 10 kVA, 2300/230 V: open circuit 230 V, 2 A, 100 W; short circuit 92 V, 4.35 A, 190 W on the 2300 V side. The other side: V x 10 or / 10, I / 10 or x 10, same power.
+const D = { oc: { lv: ['230 V', '2.0 A', '100 W'], hv: ['2300 V', '0.2 A', '100 W'] }, sc: { hv: ['92 V', '4.35 A', '190 W'], lv: ['9.2 V', '43.5 A', '190 W'] } };
+Anim({ w: 1200, h: 486,
+  controls: { m: { label: 'Fed side', options: { usual: 'as usual', swap: 'the other way round' }, value: 'usual' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, us = p.m === 'usual', s = Math.sin(2 * Math.PI * t / 3), ph = (a) => 1e4 + a * -Math.cos(2 * Math.PI * t / 3);
+    const turnsW = (xl, xr, ys, right, w, dx, dy) => { for (const q of ys) g.tube(right ? [[xr + dx + 1, q - 6 + dy], [xr + dx + 4, q - 3 + dy], [xr + dx + 2, q + dy], [xr + 4, q - 2], [xr, q], [xl, q + 5], [xl - 5, q + 6], [xl - 4, q + 9], [xl + 1, q + 11]] : [[xl + 1, q - 6], [xl - 4, q - 4], [xl - 5, q - 1], [xl, q], [xr, q + 5], [xr + 4, q + 3], [xr + dx + 2, q + 5 + dy], [xr + dx + 4, q + 8 + dy], [xr + dx + 1, q + 11 + dy]], C.orange, w); };
+    const meter = (a, b, r, n, c) => { g.circle(a, b, r, '#fff', c, 3); g.text(n, a, b, { size: 24, bold: true, color: c, align: 'center' }); }, tag = (s1, a, b, c, bg, al = 'center', size = 22) => { x.font = `700 ${size}px Calibri`; const w = x.measureText(s1).width + 18, l = al === 'center' ? a - w / 2 : al === 'right' ? a - w : a; x.fillStyle = bg; x.beginPath(); x.roundRect(l, b - 17, w, 34, 7); x.fill(); g.text(s1, l + 9, b, { size, bold: true, color: c }); };
+    ['oc', 'sc'].forEach((k, n) => {
+      const o = n * 612, oc = k === 'oc', side = (oc === us) ? 'lv' : 'hv', far = side === 'lv' ? 'hv' : 'lv', [V, A, P] = D[k][side], y0 = 122, y1 = 320, X = o + 260, q = 38, W = 156, dx = 30, dy = -20, Y = 92, H = 262, big = !oc && side === 'lv';
+      x.fillStyle = '#f7f7f8'; x.beginPath(); x.roundRect(o, 0, 588, 486, 12); x.fill();
+      g.text(oc ? 'Open-circuit test: rated voltage' : 'Short-circuit test: rated current', o + 18, 26, { size: 23, bold: true });
+      // wires: thick where the large current flows
+      const ws = big ? 8 : 3, wf = !oc && far === 'lv' ? 9 : 3, xr = X + W, xe = o + 545, a = [[o + 28, y0], [X, y0]], b = [[X, y1], [o + 28, y1]];
+      g.line([[o + 60, y0], [o + 60, y1]], C.ink, 2.6); g.line(a, C.ink, ws); g.line(b, C.ink, ws);
+      const f0 = y0 + dy + 14, f1 = y1 + dy - 14; g.line([[xr + dx - 4, f0], [xe, f0]], C.ink, wf); g.line([[xr + dx - 4, f1], [xe, f1]], C.ink, wf); if (!oc) g.line([[xe, f0], [xe, f1]], C.ink, wf);
+      // transformer: many thin turns on the 2300 V side, few thick turns on the 230 V side
+      g.core3d(X, Y, W, H, q, dx, dy); g.ctx.globalAlpha = .25 + .75 * Math.abs(s); const fl = oc ? 1 : .2; const m = q / 2, l = X + m, r = X + W - m, u = Y + m, v = Y + H - m; g.line([[l, u], [r, u], [r, v], [l, v], [l, u]], C.green, 1.2 + 6 * fl * Math.abs(s)); const e = Math.sign(s) * (4 + 10 * fl); g.poly([[X + W / 2 + e, u], [X + W / 2 - e * .8, u - 3 - 6 * fl], [X + W / 2 - e * .8, u + 3 + 6 * fl]], C.green); g.ctx.globalAlpha = 1;
+      const ys = (nt, yy0, yy1) => Array.from({ length: nt }, (_, j) => yy0 + (yy1 - yy0) * (j + .3) / nt), N = { hv: [13, 2.6], lv: [5, 8] };
+      turnsW(X, X + q, ys(N[side][0], y0 + 14, y1 - 6), false, N[side][1], dx, dy); turnsW(xr - q, xr, ys(N[far][0], y0 + 14, y1 - 6), true, N[far][1], dx, dy);
+      g.text(side === 'lv' ? '230 V side' : '2300 V side', X + 26, Y + H + 24, { size: 19, align: 'right', bold: true }); g.text(far === 'lv' ? '230 V side' : '2300 V side', xr - 10, Y + H + 24, { size: 19, bold: true });
+      // charges
+      const amp = { '2.0 A': 7, '0.2 A': 2, '4.35 A': 9, '43.5 A': 26 }[A]; g.flow([[o + 60, y0], [X, y0]], ph(amp), C.red, 24, big ? 5 : 3.6); g.flow([[X, y1], [o + 60, y1]], ph(amp), C.red, 24, big ? 5 : 3.6); if (!oc) g.flow([[xr + dx, f0], [xe, f0], [xe, f1], [xr + dx, f1]], ph(far === 'lv' ? 26 : 9), C.red, 24, far === 'lv' ? 5 : 3.6);
+      for (const yy of [y0, y1]) g.circle(o + 28, yy, 6, '#fff', C.ink, 2.6); if (oc) for (const yy of [f0, f1]) g.circle(xe, yy, 7, far === 'hv' ? C.red : '#fff', far === 'hv' ? C.red : C.ink, 2.6);
+      // instruments with their readings
+      meter(o + 60, (y0 + y1) / 2, 27, 'V', C.blue); meter(o + 130, y0, 25, 'W', C.orange); meter(o + 212, y0, 25, 'A', C.red); g.text(V, o + 98, (y0 + y1) / 2, { size: 25, bold: true, color: C.blue }); g.text(P, o + 130, y0 - 44, { size: 23, bold: true, color: C.orange, align: 'center' }); g.text(A, o + 212, y0 - 44, { size: 23, bold: true, color: C.red, align: 'center' });
+      // the far side
+      if (oc) { g.text(far === 'hv' ? '2300 V' : '230 V', xe - 2, (f0 + f1) / 2 - 12, { size: far === 'hv' ? 27 : 22, bold: true, color: far === 'hv' ? C.red : C.blue, align: 'center' }); g.text(far === 'hv' ? 'danger!' : 'open', xe - 2, (f0 + f1) / 2 + 16, { size: 20, bold: far === 'hv', color: far === 'hv' ? C.red : C.grey, align: 'center' }); } else { g.text(far === 'lv' ? '43.5 A' : '4.35 A', xe - 12, (f0 + f1) / 2 - 12, { size: 22, bold: true, color: C.red, align: 'right' }); g.text('shorted', xe - 12, (f0 + f1) / 2 + 14, { size: 19, color: C.grey, align: 'right' }); }
+      // is it practical?
+      const T = { oc: { lv: ['230 V comes from an ordinary supply.', 'Do not touch the open 2300 V terminals.'], hv: ['It needs a 2300 V supply, and 0.2 A', 'at 2300 V is hard to measure.'] }, sc: { hv: ['92 V and 4.35 A: easy to supply and measure.', 'Use a short thick wire for the 43.5 A.'], lv: ['It needs 43.5 A. Test leads of 10 mΩ take', '19 W, a 10 % error in the measured power.'] } }[k][side];
+      tag(us ? 'usual' : 'possible, not practical', o + 18, 408, us ? '#fff' : C.ink, us ? C.green : '#f3d9a8', 'left', 18); const z = oc ? ['R_c = V²/P', side === 'lv' ? '529 Ω' : '52.9 kΩ'] : ['R_{eq} = P/I²', side === 'hv' ? '10.0 Ω' : '0.10 Ω']; g.text(z[0] + ' = ' + z[1], o + 570, 408, { size: 22, bold: true, color: C.purple, align: 'right' });
+      g.text(T[0], o + 18, 441, { size: 20 }); g.text(T[1], o + 18, 467, { size: 20 });
+    });
+  } });
+</script>
+</body>
+</html>

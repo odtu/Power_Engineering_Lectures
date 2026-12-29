@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What happens when an X or a Y capacitor fails short?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// 230 V, 50 Hz. X = 0.47 µF, two Y capacitors of 2.2 nF, body about 2 kΩ, earth fault loop 1 Ω, line-neutral fault loop 0.5 Ω, fuse 10 A.
+// Healthy, no earth wire: the case is the middle of two equal capacitors: 115 V behind 4.4 nF, which can drive only 2πf · 4.4 nF · 115 V = 0.16 mA through a person.
+const V = 230, W = 2 * Math.PI * 50, CY = 2.2e-9, BODY = 2000;
+const STATE = {
+  ok: { yes: { say: 'Healthy: 0.16 mA flows from the line through its Y capacitor to earth. The case stays at 0 V.', body: 0, leak: V * W * CY, fault: 0, c: 0 }, no: { say: 'Healthy, but the earth wire is broken: the person gets 0.16 mA. Too little to hurt, because the Y capacitors are <b>small</b>.', body: V / 2 * W * 2 * CY, leak: 0, fault: 0, c: 'touched' } },
+  x: { yes: { say: 'X fails short: line and neutral are connected. The <b>fuse blows</b>, the case was never connected to the line.', body: 0, fault: V / .5, path: 'x', c: 0 }, no: { say: 'X fails short: the <b>fuse blows</b>. The case was never connected to the line, even without the earth wire.', body: 0, fault: V / .5, path: 'x', c: 0 } },
+  y: { yes: { say: 'Y fails short: the line touches the case. The earth wire carries the current and the <b>fuse blows</b>.', body: 0, fault: V / 1, path: 'y', c: 0 }, no: { say: 'Y fails short and the earth wire is broken: <b>the case is at 230 V</b>. 115 mA through a person can kill, and no 10 A fuse notices it.', body: V / BODY, fault: 0, c: V } } };
+let t0 = 0, last = '', now = 0;
+Anim({ w: 1200, h: 520, speed: 1,
+  controls: { f: { label: 'Capacitors', options: { ok: 'Healthy', x: 'X fails short', y: 'Y fails short' }, value: 'y' }, pe: { label: 'Earth wire', options: { yes: 'Connected', no: 'Broken' }, value: 'no' } },
+  info: (p) => STATE[p.f][p.pe].say,
+  draw(g, t, p) {
+    const { C, ctx: x } = g, P = Parts(g), s = STATE[p.f][p.pe], key = p.f + p.pe; if (key !== last) { last = key; t0 = t; } const dt = t - t0, blown = s.fault > 0 && dt > 1.6, sh = s.fault > 0 && !blown;
+    const yL = 110, yN = 250, yE = 440, xs = 60, xf = 170, xx = 330, xy = 460, xy2 = 560, live = p.f === 'y' && p.pe === 'no', cx0 = 290, cx1 = 900, cy0 = 60, cy1 = 330;
+    // metal case, solid
+    const cc = live ? '#f6c1c8' : '#e4e7ec', edge = live ? C.red : '#7d8592', d = 30; g.poly([[cx0, cy0], [cx1, cy0], [cx1 + d, cy0 - 22], [cx0 + d, cy0 - 22]], live ? '#fbdde1' : '#f1f3f6', edge, 2); g.poly([[cx1, cy0], [cx1 + d, cy0 - 22], [cx1 + d, cy1 - 22], [cx1, cy1]], live ? '#e597a3' : '#bcc3cd', edge, 2); g.poly([[cx0, cy0], [cx1, cy0], [cx1, cy1], [cx0, cy1]], '#fff', edge, 5); x.globalAlpha = .3; g.poly([[cx0, cy0], [cx1, cy0], [cx1, cy1], [cx0, cy1]], cc); x.globalAlpha = 1;
+    g.text('metal case', cx1 - 14, cy0 + 22, { size: 19, align: 'right', color: live ? C.red : C.ink, bold: true });
+    // paths of the current
+    const band = (pts, col, sp, w = 11) => { x.globalAlpha = .28; g.line(pts, col, w); x.globalAlpha = 1; g.flow(pts, sp, col, 26, 4.6); };
+    const YT = [xy, yL], CB = [xy, cy1];
+    // wires
+    P.wire([xs, 160], [xs, yL], [xf - 34, yL]); P.wire([xf + 34, yL], [760, yL]); P.wire([xs, 200], [xs, yN], [760, yN]); P.wire([xs, yN], [xs, yE]); g.line([[30, yE], [1160, yE]], C.green, 5); g.text('earth', 40, yE + 24, { size: 18, color: C.green });
+    P.dot([xs, yN], [xs, yE]);
+    // source
+    g.circle(xs, 180, 22, '#fff', C.ink, 2.4); g.line(Array.from({ length: 25 }, (_, i) => [xs - 13 + 26 * i / 24, 180 - 8 * Math.sin(i / 12 * Math.PI)]), C.ink, 2.2); g.text('230 V', xs + 32, 180, { size: 19, color: C.blue }); g.text('L', 118, yL - 18, { size: 20, bold: true }); g.text('N', 118, yN - 18, { size: 20, bold: true });
+    // fuse
+    x.fillStyle = '#fff'; x.strokeStyle = C.ink; x.lineWidth = 2.4; x.beginPath(); x.roundRect(xf - 34, yL - 14, 68, 28, 5); x.fill(); x.stroke();
+    if (blown) { g.line([[xf - 34, yL], [xf - 12, yL]], C.ink, 2.4); g.line([[xf + 12, yL], [xf + 34, yL]], C.ink, 2.4); for (const a of [-14, 0, 14]) g.circle(xf + a, yL + (a ? 5 : -6), 3, '#7a7a7a'); g.text('fuse blown', xf, yL - 32, { size: 20, bold: true, color: C.red, align: 'center' }); }
+    else { g.line([[xf - 34, yL], [xf + 34, yL]], sh ? C.red : C.ink, sh ? 5 : 2.4); if (sh) { const q = x.createRadialGradient(xf, yL, 3, xf, yL, 46); q.addColorStop(0, 'rgba(240,90,20,.85)'); q.addColorStop(1, 'rgba(240,90,20,0)'); x.fillStyle = q; x.fillRect(xf - 48, yL - 48, 96, 96); } g.text('fuse 10 A', xf, yL - 32, { size: 18, align: 'center' }); }
+    // capacitors
+    const cap = (px, a, b, col, bad) => { P.cap([px, a], [px, b], bad ? C.red : col); if (bad) { const m = (a + b) / 2; g.line([[px, a], [px, b]], C.red, 5); g.line([[px - 24, m - 14], [px - 10, m - 4], [px - 26, m + 4], [px - 8, m + 16]], C.orange, 3); } };
+    cap(xx, yL, yN, C.ink, p.f === 'x'); g.text('X', xx + 26, 168, { size: 24, bold: true }); g.text('0.47 µF', xx + 26, 194, { size: 17 });
+    cap(xy, yL, cy1, C.purple, p.f === 'y'); g.line([[xy - 9, yN], [xy + 9, yN]], '#fff', 7); x.beginPath(); x.arc(xy, yN, 9, Math.PI, 0); x.strokeStyle = C.ink; x.lineWidth = 2.4; x.stroke(); if (p.f === 'y') g.line([[xy, yL], [xy, cy1]], C.red, 5);
+    g.text('Y', xy + 26, 204, { size: 24, bold: true, color: C.purple }); g.text('2.2 nF', xy + 26, 230, { size: 17, color: C.purple }); cap(xy2, yN, cy1, C.purple, false); g.text('Y', xy2 + 26, 282, { size: 24, bold: true, color: C.purple }); g.text('2.2 nF', xy2 + 26, 306, { size: 17, color: C.purple });
+    P.dot([xx, yL], [xx, yN], [xy, yL], [xy2, yN]); g.circle(xy, cy1, 5, edge); g.circle(xy2, cy1, 5, edge);
+    x.fillStyle = '#fff'; x.strokeStyle = C.ink; x.lineWidth = 2.4; x.beginPath(); x.roundRect(700, 92, 130, 176, 8); x.fill(); x.stroke(); g.text('Converter', 765, 180, { size: 20, align: 'center' });
+    // earth wire
+    const xe = 700; if (p.pe === 'yes') g.line([[xe, cy1], [xe, yE]], C.green, 5); else { g.line([[xe, cy1], [xe, cy1 + 34]], C.green, 5); g.line([[xe, yE - 30], [xe, yE]], C.green, 5); g.line([[xe - 14, cy1 + 44], [xe + 14, cy1 + 68]], C.red, 4); g.line([[xe - 14, cy1 + 68], [xe + 14, cy1 + 44]], C.red, 4); } g.text(p.pe === 'yes' ? 'earth wire' : 'earth wire broken', xe - 22, cy1 + 58, { size: 18, align: 'right', color: p.pe === 'yes' ? C.green : C.red, bold: true });
+    // person: feet on earth, hand on the case
+    const h = 1040, k = s.body > .01 ? C.red : s.body > 0 ? C.orange : '#5b6472', sk = (pts, w = 15) => g.line(pts, k, w); g.circle(h, 200, 24, k); sk([[h, 236], [h, 330]], 30); sk([[h, 246], [h - 50, 262], [cx1 + d + 4, 226]]); sk([[h, 246], [h + 36, 300], [h + 30, 340]]); sk([[h - 6, 326], [h - 16, 430]]); sk([[h + 6, 326], [h + 18, 430]]);
+    // currents
+    const sp = t * 150; if (sh && s.path === 'x') band([[xs, 158], [xs, yL], [xx, yL], [xx, yN], [xs, yN], [xs, 202]], C.red, sp); if (sh && s.path === 'y') band([[xs, 158], [xs, yL], [xy, yL], [xy, cy1], [xe, cy1], [xe, yE], [xs, yE], [xs, 202]], C.red, sp);
+    if (live) band([[xs, 158], [xs, yL], [xy, yL], [xy, cy1], [cx1, cy1], [cx1 + d, cy1 - 22], [cx1 + d, 226], [h - 50, 262], [h, 246], [h, 326], [h - 16, 430], [h - 16, yE], [xs, yE], [xs, 202]], C.red, t * 70);
+    // meters
+    const ma = s.body * 1000; g.text('case', 1165, 40, { size: 17, color: C.grey, align: 'right' }); g.text(live ? '230 V' : key === 'okno' ? '0 V while touched' : '0 V', 1165, 66, { size: live ? 32 : 24, bold: true, align: 'right', color: live ? C.red : C.green });
+    g.text('through the person', 1165, 110, { size: 17, color: C.grey, align: 'right' }); g.text(ma > 1 ? ma.toFixed(0) + ' mA' : ma > 0 ? ma.toFixed(2) + ' mA' : '0', 1165, 137, { size: 26, bold: true, align: 'right', color: ma > 10 ? C.red : ma > 0 ? C.orange : C.green });
+    if (s.fault) g.text(sh ? 'short circuit: ' + s.fault.toFixed(0) + ' A' : 'supply disconnected', 60, 40, { size: 20, bold: true, color: sh ? C.red : C.green });
+    if (key === 'okyes') g.text('0.16 mA', xe + 14, cy1 + 58, { size: 18, color: C.green }); 
+    const lim = 'Y capacitors fail open by design, because of this case'; if (live) g.text(lim, 600, yE + 44, { size: 20, align: 'center', bold: true, color: C.purple });
+    if (p.f === 'x') g.text('An X capacitor may fail short, but it must not burn', 600, yE + 44, { size: 20, align: 'center', bold: true });
+  } });
+</script>
+</body>
+</html>

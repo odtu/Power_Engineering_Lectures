@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mutual inductance: only a changing current induces a voltage</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// Two equal rings on one axis in air: radius a = 10 cm, bundle 1 cm thick, 100 turns each. Lengths in units of a.
+// psi(r, z) = flux function of ring 1 (Maxwell, elliptic integrals); M = mu0 a N^2 2 pi psi(1, d), L = mu0 a N^2 3.325
+const PI = Math.PI, LN = 3.325, L1 = 4e-7 * PI * .1 * 1e4 * LN * 1e3, T = 20, SLOW = 5; // mH; one period of 20 ms is shown in 5 s
+function KE(m) { let a = 1, b = Math.sqrt(1 - m), c = Math.sqrt(m), s = c * c / 2, p = 1; for (let i = 0; i < 12; i++) { const n = (a + b) / 2; c = (a - b) / 2; b = Math.sqrt(a * b); a = n; s += p * c * c; p *= 2; } const K = PI / 2 / a; return [K, K * (1 - s)]; }
+const psi = (r, z) => { if (r < 1e-6) return 0; const m = Math.min(.999999, 4 * r / ((1 + r) ** 2 + z * z)), k = Math.sqrt(m), [K, E] = KE(m); return Math.sqrt(r) / (PI * k) * ((1 - m / 2) * K - E); };
+const coupling = (d) => 2 * PI * psi(1, d) / LN;
+// field lines: 8 lines share the whole flux of coil 1 equally
+const NL = 8, lines = Array.from({ length: NL }, (_, j) => {
+  const lev = (j + .5) / NL * LN / (2 * PI); let lo = 0, hi = .955; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; psi(m, 0) < lev ? lo = m : hi = m; }
+  let r = lo, z = 0; const q = [[r, z]], e = 1e-3, F = (r, z) => { const br = -(psi(r, z + e) - psi(r, z - e)), bz = psi(r + e, z) - psi(Math.max(0, r - e), z), n = Math.hypot(br, bz) || 1; return [br / n, bz / n]; };
+  for (let i = 0; i < 900; i++) { const h = .03, a = F(r, z), b = F(r + a[0] * h / 2, z + a[1] * h / 2); r += b[0] * h; z += b[1] * h; if (z < 0 || r > 9 || z > 9) { if (z < 0) q.push([r, 0]); break; } q.push([r, z]); }
+  return { lev, q };
+});
+const TAU = 2, I = 2, per = (t) => ((t % T) + T) % T, E1 = Math.exp(-T / 2 / TAU), wave = { // current in A and slope in A/s, t in ms
+  sin: [(t) => I * Math.sin(2 * PI * t / T), (t) => I * 2 * PI / T * Math.cos(2 * PI * t / T) * 1e3, 1.5, 1],
+  tri: [(t) => { const u = per(t) / T; return I * (u < .25 ? 4 * u : u < .75 ? 2 - 4 * u : 4 * u - 4); }, (t) => { const u = per(t) / T; return (u < .25 || u >= .75 ? 1 : -1) * 4 * I / T * 1e3; }, 1, .5],
+  dc: [(t) => { const u = per(t), A = I / (1 + E1); return u < T / 2 ? I - A * Math.exp(-u / TAU) : A * Math.exp(-(u - T / 2) / TAU); }, (t) => { const u = per(t), A = I / (1 + E1); return u < T / 2 ? A / TAU * Math.exp(-u / TAU) * 1e3 : -A / TAU * Math.exp(-(u - T / 2) / TAU) * 1e3; }, 2.4, 1],
+};
+const num = (v, d) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+Anim({ w: 1000, h: 620,
+  controls: { form: { label: 'Current in coil 1', options: { sin: 'Sine', tri: 'Triangle', dc: 'DC, switched' }, value: 'sin' }, d: ['Distance', 2, 20, 1, 5, ' cm'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, [fi, fd, lim, tick] = wave[p.form], tm = (t / SLOW * T) % (2 * T), i = fi(tm), di = fd(tm), k = coupling(p.d / 10), M = k * L1, v = M * di * 1e-3; // V
+    const S = 92, cx = 262, y1 = 364, y2 = y1 - p.d / 10 * S, ry = 25, lim1 = LN / (2 * PI) * k, s = i / I;
+    // --- the two coils, flux lines in the plane through the axis
+    const ring = (y, back) => { const q = Array.from({ length: 41 }, (_, n) => { const a = (back ? PI : 0) + PI * n / 40; return [cx + S * Math.cos(a), y + ry * Math.sin(a)]; }); g.line(q, '#5b3204', 13); g.line(q, C.orange, 10.5); for (const o of [-2.6, .6]) g.line(q.map(([a, b]) => [a, b + o]), '#f3b562', 1.1); };
+    x.save(); x.beginPath(); x.rect(0, 0, 520, 546); x.clip();
+    ring(y1, true); ring(y2, true);
+    const W = .8 + 2.4 * Math.abs(s);
+    lines.forEach(({ lev, q }) => {
+      const on = lev < lim1, c = on ? C.green : '#a3cfa6'; x.globalAlpha = Math.min(1, .1 + 1.2 * Math.abs(s));
+      for (const m of [1, -1]) for (const n of [1, -1]) g.line(q.map(([r, z]) => [cx + m * r * S, y1 - n * z * S]), c, on ? W + 1 : W);
+      if (Math.abs(s) > .04) for (const m of [1, -1]) { const h = q.findIndex(([, z]) => z > .55), tipAt = (r, z, up) => { const a = cx + m * r * S, b = y1 - z * S, e = up ? -1 : 1; g.poly([[a, b + 9 * e], [a - 6, b - 6 * e], [a + 6, b - 6 * e]], c); }; if (h > 0 && lev < .3) tipAt(q[h][0], -q[h][1], s > 0); const e = q.at(-1); if (e[1] === 0 && e[0] < 2.7) tipAt(e[0], 0, s < 0); }
+    });
+    x.globalAlpha = 1; x.restore();
+    // leads: coil 1 to the left, coil 2 to the right; the upper lead is the start (dot)
+    const A = [[cx - S, y1 - 5], [62, y1 - 5], [62, y1 + 62], [cx - S + 14, y1 + 62], [cx - S + 14, y1 + 14]]; g.line(A, '#5b3204', 6); g.line(A, C.orange, 4);
+    const B1 = [[cx + S, y2 - 4], [452, y2 - 4], [452, y2 - 46]], B2 = [[cx + S - 6, y2 + 9], [492, y2 + 9], [492, y2 - 46]]; for (const q of [B1, B2]) { g.line(q, '#5b3204', 6); g.line(q, C.orange, 4); }
+    ring(y1, false); ring(y2, false);
+    g.circle(cx - S - 18, y1 - 20, 5, C.ink); g.circle(cx + S + 20, y2 - 18, 5, C.ink);
+    // current: arrow on the front of coil 1 and moving charges
+    const int = p.form === 'sin' ? (1 - Math.cos(2 * PI * tm / T)) * 30 : 0; g.flow([A[3], A[2], A[1], A[0]], 1e3 + (p.form === 'sin' ? int * 2 : p.form === 'dc' ? 30 * Math.min(1, per(tm) / 10) * 2 * (fi(tm) > .3 ? 1 : .1) : 30 * (1 + Math.sin(2 * PI * tm / T - PI / 2))), '#fff', 22, 2.4);
+    g.circle(62, y1 + 28, 25, '#fff', C.ink, 2.4); if (Math.abs(s) > .05) { g.arrow(62, y1 + 28 + 16 * s, 62, y1 + 28 - 16 * s, C.red, 3.4); g.arrow(cx - 40 * s, y1 + ry + 24, cx + 40 * s, y1 + ry + 24, C.red, 4); }
+    g.text('i_1', 62, y1 + 80, { color: C.red, size: 27, math: true, align: 'center' }); g.text('Coil 1', cx, y1 + 80, { size: 20, align: 'center', bold: true });
+    // voltmeter with a needle
+    const mx = 472, my = y2 - 78, a = Math.max(-1, Math.min(1, v / lim)) * 55 * PI / 180; g.poly([[mx - 44, my - 40], [mx + 44, my - 40], [mx + 44, my + 34], [mx - 44, my + 34]], '#fff', C.ink, 2.2); g.arc(mx, my + 22, 44, PI / 2 - .96, PI / 2 + .96, C.grey, 2); for (const e of [-1, 0, 1]) { const q = e * .96; g.line([[mx + 44 * Math.sin(q), my + 22 - 44 * Math.cos(q)], [mx + 51 * Math.sin(q), my + 22 - 51 * Math.cos(q)]], C.ink, 1.6); }
+    g.line([[mx, my + 22], [mx + 46 * Math.sin(a), my + 22 - 46 * Math.cos(a)]], C.blue, 3.2); g.circle(mx, my + 22, 4.5, C.ink); g.text('v_2', mx + 27, my + 20, { color: C.blue, size: 20, math: true, align: 'center' });
+    g.text('Coil 2', mx, my - 56, { size: 20, align: 'center', bold: true });
+    // distance
+    const xd = cx - S - 98; if (p.d > 3) { g.line([[xd - 8, y2], [xd + 8, y2]], C.grey, 1.4); g.line([[xd - 8, y1 - 5], [xd + 8, y1 - 5]], C.grey, 1.4); g.arrow(xd, (y1 + y2) / 2, xd, y2 + 1, C.grey, 1.4); g.arrow(xd, (y1 + y2) / 2, xd, y1 - 7, C.grey, 1.4); } g.text(p.d + ' cm', xd - 8, p.d > 3 ? (y1 + y2) / 2 : y2 - 18, { size: 18, color: C.grey, align: 'right' });
+
+    // --- waveforms
+    const ax1 = g.axes(620, 62, 325, 160, [0, 2 * T], [-2.2, 2.2], '', ''), ax2 = g.axes(620, 296, 325, 160, [0, 2 * T], [-1.1 * lim, 1.1 * lim], 't', '');
+    g.text('i_1 (A)', 634, 32, { color: C.red, size: 21, math: true }); g.text('v_2 (V)', 634, 274, { color: C.blue, size: 21, math: true });
+    for (const [ax, w] of [[ax1, 2], [ax1, -2], [ax2, tick], [ax2, -tick]]) { g.line([[616, ax.Y(w)], [624, ax.Y(w)]], C.ink, 1.4); g.text(num(w, w % 1 ? 1 : 0), 611, ax.Y(w), { size: 17, align: 'right' }); }
+    for (const w of [10, 20, 30]) { for (const y of [62, 296]) g.line([[ax1.X(w), y], [ax1.X(w), y + 160]], '#e6e6e6', 1); } for (const w of [20, 40]) g.text(w + ' ms', ax2.X(w), 472, { size: 16, align: 'center', color: C.grey });
+    ax1.plot(fi, C.red, 3);
+    const V = (w) => M * fd(w) * 1e-3; if (p.form === 'sin') ax2.plot(V, C.blue, 3); else { const b = p.form === 'tri' ? [0, 5, 15, 25, 35, 40] : [0, 10, 20, 30, 40], q = []; for (let n = 0; n < b.length - 1; n++) for (let m = 0; m <= 60; m++) { const w = b[n] + (b[n + 1] - b[n]) * m / 60; q.push(ax2.at(w, V(Math.min(b[n + 1] - 1e-6, w)))); } g.line(q, C.blue, 3); }
+    ax1.cursor(tm); ax2.cursor(tm); const dl = Math.min(3.2, .9 / Math.max(.001, Math.abs(di) * 1e-3)); g.line([ax1.at(tm - dl, i - di * dl * 1e-3), ax1.at(tm + dl, i + di * dl * 1e-3)], C.blue, 4.5); ax1.dot(tm, i, C.red); ax2.dot(tm, v, C.blue);
+    g.text('the slope gives v_2', 960, 32, { color: C.blue, size: 19, align: 'right' });
+
+    // --- one sentence for this moment
+    x.fillStyle = '#f1f4fa'; x.beginPath(); x.roundRect(560, 494, 440, 62, 9); x.fill(); const flat = Math.abs(di) < .06 * (p.form === 'sin' ? 628 : p.form === 'tri' ? 400 : 1000);
+    g.text(flat ? (Math.abs(i) > .3 ? 'i_1 is constant: flux, but no voltage' : 'No current, no change: no voltage') : di > 0 ? 'i_1 rises: v_2 = M di_1/dt is positive' : 'i_1 falls: v_2 = M di_1/dt is negative', 780, 525, { size: 23, bold: true, align: 'center', color: flat ? C.ink : C.blue });
+    g.text('k = ' + num(k, 2) + ':  ' + num(100 * k, 0) + ' % of the flux of coil 1 passes through coil 2,  M = ' + num(M, 2) + ' mH', 500, 594, { size: 22, align: 'center', color: C.green, bold: true });
+  } });
+</script>
+</body>
+</html>

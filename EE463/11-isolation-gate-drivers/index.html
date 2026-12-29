@@ -579,15 +579,16 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Comparison of Isolation Types</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/A12_isolation_types.svg" alt="Comparison of transformer, on-chip transformer, capacitor and optocoupler isolation" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_isolation.html?embed" title="Four isolation types compared" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The table compares the methods by what matters for a gate drive.</p>
+    <p>Each column shows one way to carry the gate signal over the barrier (red dashed line). Below it are the command, the quantity that crosses the barrier, and the gate voltage.</p>
     <ul>
-    <li><strong>Steady signal:</strong> a pulse transformer cannot hold a switch on, since its average voltage must be zero. On-chip transformers and capacitors send coded pulses or a high-frequency carrier, so they can.</li>
-    <li><strong>Gate power:</strong> only a transformer with a core transfers enough power easily. The others need a separate supply.</li>
-    <li><strong>Weak point:</strong> an LED ages. A capacitor lets fast common-mode steps pass.</li>
+    <li><strong>Pulse transformer:</strong> the flux crosses. Only a change of flux induces a voltage, so the average gate voltage is zero. With a large duty cycle the positive part becomes too low. Choose <strong>Stays on</strong>: the flux settles and the gate voltage decays.</li>
+    <li><strong>Coils on the chip</strong> and <strong>capacitor:</strong> a high-frequency carrier crosses while the command is on. The other side detects it, so the output can stay on as long as you like. The carrier is drawn much slower than it is.</li>
+    <li><strong>Optocoupler:</strong> light crosses. It can also stay on, but the LED ages and the signal comes a little later.</li>
+    <li><strong>Power for the gate:</strong> only a transformer with a core transfers enough power easily. The others need a separate supply.</li>
     </ul>
     <p>For fast switches such as SiC and GaN, check the <strong>CMTI</strong>, the common-mode transient immunity, in kV/µs or V/ns. It says how fast the two sides may move against each other before the signal is disturbed. 100 V/ns is a typical requirement.</p>
   </aside>
@@ -683,16 +684,17 @@
   <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Avoid Ground Loops</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://www.eevblog.com/forum/beginners/need-help-understanding-ground-loops-in-digital-design-am-i-over-thinking/?action=dlattach;attach=1310651;image" alt="Avoid Ground Loops" style="--w:1224px"><a class="credit" href="https://www.eevblog.com/forum/beginners/need-help-understanding-ground-loops-in-digital-design-am-i-over-thinking/?action=dlattach;attach=1310651;image" target="_blank" rel="noopener">eevblog.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_ground_loop.html?embed" title="Ground loop between two devices" allowfullscreen></iframe></div>
     </div>
     <div class="txt">
       <p class="t2">Ground loops create a potential difference at difference parts of the ground</p>
     </div>
   </div>
   <aside class="notes">
-    <p>Devices A and B are connected twice: through the signal wire between them and through the common ground. This closed loop picks up any changing magnetic field, <span class="tex">v = A\,\dfrac{dB}{dt}</span>, and the induced voltage drives a current through the ground wires. A load current in the ground also causes a voltage drop.</p>
-    <p>The result: the grounds of A and B are not at the same potential, and the difference adds to the signal.</p>
-    <p>Remedies: break the loop with isolation (optocoupler, transformer), use differential signals, or connect each device to one star point. Never break the protective earth to remove a loop.</p>
+    <p>Device A sends a small signal to device B. Both grounds are connected by the signal ground, and both have their own wire to earth. These wires form a closed loop.</p>
+    <p>The return current of the power stage arrives at the ground of B. It finds two ways to earth: 10 mΩ directly, or 20 mΩ through the signal ground and the wire of A. One third takes the long way. At 6 A, 2 A flow through the signal ground and put the ground of A 20 mV below the ground of B. B receives the signal of 10 mV with an error of 20 mV.</p>
+    <p>Choose <strong>Earthed only through B</strong>: there is no loop, no return current in the signal ground, and the signal is clean. A changing magnetic field through the loop would cause the same problem, <span class="tex">v = A\,\dfrac{dB}{dt}</span>.</p>
+    <p>Other remedies: isolation (optocoupler, transformer), differential signals, or one star point for all grounds. Never break the protective earth to remove a loop.</p>
   </aside>
 </section>
 

@@ -193,7 +193,7 @@
 
 <section class="slide" data-title="Energy Balance">
   <div class="sh"><div><div class="kicker"><b>Electromechanical Energy Conversion</b></div><h2>Energy Balance</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:.96; grid-template-columns:33fr 67fr">
     <div class="txt">
       <p class="t2" data-step="1">Ignore resistive and friction losses</p>
       <p class="t2" data-step="2"><span class="tex">\Delta W_{electrical} = \Delta W_{magnetic} + \Delta W_{mechanical}</span></p>
@@ -201,11 +201,22 @@
       <p class="t2" data-step="3">or</p>
       <p class="t1" data-step="4"><span class="tex">\Delta W_{magnetic} =  i \, \mathrm{d}\lambda -  f_{mech} \, \mathrm{d}x</span></p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_relay.html?embed&amp;show=energy" title="Energy balance of a relay that closes" allowfullscreen style="--z:1.0"></iframe></div>
+    </div>
   </div>
   <aside class="notes">
     <p>Without losses, the terminal voltage equals the induced voltage, <span class="tex">V = d\lambda/dt</span>. So the electrical energy in a short time is <span class="tex">V i\,dt = i\,d\lambda</span>: only a change of flux linkage brings energy in.</p>
     <p><span class="tex d">dW_{mag} = i\,d\lambda - f_{mech}\,dx</span></p>
-    <p>Two useful special cases follow. If nothing moves (<span class="tex">dx = 0</span>), all electrical input is stored. If the flux linkage is constant (<span class="tex">d\lambda = 0</span>), no electrical energy enters, and the mechanical work comes only from the stored energy.</p>
+    <p><strong>The live figure</strong> is a relay that is switched on. The winding has a resistance, but its heat is left out of the balance, as the slide says. Follow the three numbers.</p>
+    <ul>
+    <li><strong>The armature still rests:</strong> <span class="tex">dx = 0</span>, so all the energy taken in is stored in the field.</li>
+    <li><strong>The armature moves:</strong> the magnetic force pulls it over a distance, so a part of the energy becomes mechanical work. For a moment the field energy even falls.</li>
+    <li><strong>The relay is closed:</strong> <span class="tex">dx = 0</span> again. No more work is done, and the field takes in energy until the current is steady.</li>
+    </ul>
+    <p>At every moment the red bar is as long as the green and the purple bar together. After closing at 24 V the work is 22 mJ, and it stays 22 mJ.</p>
+    <p>Choose &quot;Stuck open&quot;: the work is zero and everything goes into the field.</p>
+    <p>There is one more special case. If the flux linkage is constant (<span class="tex">d\lambda = 0</span>), no electrical energy enters, and the work comes only from the stored energy.</p>
   </aside>
 </section>
 
@@ -454,7 +465,8 @@
     <li><strong>Constant current:</strong> the operating point moves from one straight line to the other at the same <span class="tex">i</span>. The source delivers <span class="tex">i\,\Delta\lambda</span>. Half of it becomes mechanical work, the other half is stored.</li>
     <li><strong>Constant flux linkage:</strong> no electrical energy enters. The work comes from the stored energy.</li>
     </ul>
-    <p>For a small step the coloured area that represents the work is the same in both cases. The force at a given position does not know what the source will do next.</p>
+    <p>The green area is the work in both cases. Make <span class="tex">\Delta x</span> small: the two areas become equal. The force at a given position does not know what the source will do next.</p>
+    <p>&quot;More&quot; opens the number of turns and the gap <span class="tex">g</span>.</p>
   </aside>
 </section>
 
@@ -486,8 +498,8 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Start with <span class="tex">\mu \to \infty</span> and reduce the gap: the force follows <span class="tex">1/g^2</span>. Then choose the saturating core. At small gaps the force levels off, because more current no longer produces more flux.</p>
-    <p>Also compare constant <span class="tex">i</span> with constant <span class="tex">\lambda</span>. With constant flux the force does not depend on the gap at all, since <span class="tex">F = B^2 A/(2\mu_0)</span> per pole and <span class="tex">B</span> does not change.</p>
+    <p>Start with the ideal core, <span class="tex">\mu \to \infty</span>, and reduce the gap: the force follows <span class="tex">1/g^2</span>. Then choose the saturating steel. At small gaps the force levels off, because more current no longer produces more flux.</p>
+    <p>Under &quot;More&quot; you can hold <span class="tex">\lambda</span> constant instead of <span class="tex">i</span>. With constant flux the force does not depend on the gap at all, since <span class="tex">F = B^2 A/(2\mu_0)</span> per pole and <span class="tex">B</span> does not change.</p>
   </aside>
 </section>
 
@@ -558,7 +570,7 @@
 
 <section class="slide" data-added data-title="Constant Current: Where Does the Energy Go?">
   <div class="sh"><div><div class="kicker"><b>Electromechanical Energy Conversion</b></div><h2>Constant Current: Where Does the Energy Go?</h2></div></div>
-  <div class="body l-split even" style="--fs:1.05">
+  <div class="body l-split" style="--fs:.96; grid-template-columns:32fr 68fr">
     <div class="txt">
       <p class="t2">Linear system, <span class="tex">i</span> constant, <span class="tex">L</span> grows by <span class="tex">\Delta L</span></p>
       <p class="t2" data-step="1">Source delivers: <span class="tex">i\,\Delta\lambda = i^2 \Delta L</span></p>
@@ -567,7 +579,7 @@
       <p class="t3" data-step="4">Plunger, 2 A, 5 cm inwards: <span class="tex">\Delta L</span> = 1.57 H<br>6.28 J in = <b>3.14 J work + 3.14 J field</b></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B03_energy_split.svg" alt="The energy from the source divides into two equal halves, work and field energy" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_constant_current.html?embed" title="The plunger moves in: where does the energy go?" allowfullscreen style="--z:1.0"></iframe></div>
     </div>
   </div>
   <aside class="notes">
@@ -578,6 +590,13 @@
     <li><strong>Click 3:</strong> the difference is mechanical work. In a linear system it is always exactly half, independent of the shape of the device.</li>
     <li><strong>Click 4:</strong> the plunger of the example with 2 A. <span class="tex">dL/dx = 31.4</span> H/m, so 5 cm give <span class="tex">\Delta L = 1.57</span> H. The force is <span class="tex">\tfrac12 \cdot 2^2 \cdot 31.4 = 62.8</span> N, and <span class="tex">62.8\ \mathrm{N} \cdot 0.05\ \mathrm{m} = 3.14</span> J.</li>
     </ul>
+    <p><strong>The live figure</strong> shows the same three energies as areas in the <span class="tex">\lambda</span>-<span class="tex">i</span> plane. The black line belongs to the start position, the purple line to the position now.</p>
+    <ul>
+    <li><strong>Left:</strong> the energy from the source is the rectangle with the width <span class="tex">i</span> and the height <span class="tex">\Delta\lambda</span>.</li>
+    <li><strong>Middle:</strong> the field energy is the triangle between the line and the <span class="tex">\lambda</span> axis. The dashed triangle is the energy before the move.</li>
+    <li><strong>Right:</strong> the work is the area between the two lines.</li>
+    </ul>
+    <p>Change to constant flux linkage: the coil is closed on itself and has no resistance, so <span class="tex">\lambda</span> cannot change. The source gives nothing. The field energy falls by 2.09 J, and this is the work. The current falls from 2 A to 1.33 A, and the force falls with it.</p>
     <p>When the current is switched off, the field energy comes back to the circuit and must go somewhere, usually into a freewheeling diode or back to the supply. The loss in the winding resistance comes on top and is not in this balance. When the core saturates, the share of the work can be larger than one half.</p>
   </aside>
 </section>

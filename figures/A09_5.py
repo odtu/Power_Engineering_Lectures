@@ -34,17 +34,6 @@ def encoder():
         t = np.linspace(0, 1, 200); X = x0 + (x1 - x0 - .3) * t; ax.plot(X, y + .16 * np.sin(2 * P * 5 * t), color=RED, lw=2.2, zorder=6); tip(ax, (x1, y), (1, 0), RED, .4, z=6)
     q = np.radians(np.linspace(-25, -70, 40)); ax.plot(2.35 * np.cos(q), 4.0 * np.sin(q), color=INK, lw=2.4, ls=(0, (4, 2))); tip(ax, (2.35 * np.cos(q[-1]), 4 * np.sin(q[-1])), (2.35 * np.sin(q[-1]), -4 * np.cos(q[-1])), s=.45); T(ax, -3.2, -2.9, 'Encoder wheel'); W(ax, (-1.95, -2.8), (-1.15, -2.3), lw=1.2); return f
 
-@fig('EE462/A09_sensor_table')
-def table():
-    rows = [('', 'Resolver', 'Optical encoder', 'Hall effect sensors'), ('Principle', 'rotary transformer, sine and\ncosine windings on the stator', 'light through a slotted disc', 'three switches that sense\nthe field of the rotor magnets'), ('Output', 'two analogue ac voltages', 'pulses A, B, Z or a digital code', 'three digital signals'), ('Resolution', 'high', 'highest', '60° electrical'), ('Position known\nat standstill', 'yes', 'absolute type: yes\nincremental type: after index pulse', 'yes, but only the 60° sector'), ('Ruggedness', 'very good: no electronics inside', 'sensitive to dust, shock and heat', 'good'), ('Extra electronics', 'excitation and converter IC', 'counter input', 'none'), ('Cost', 'high', 'medium to high', 'low'), ('Typical use', 'traction and industrial servo', 'servo drives, robots', 'BLDC motors with\nsix-step control')]
-    w = (3.0, 5.5, 6.3, 5.5); X = np.r_[0, np.cumsum(w)]; H = [.72, 1.08, .72, .72, 1.08, .72, .72, .72, 1.08]; Y = np.r_[0, -np.cumsum(H)]; f, ax = cv((-.05, X[-1] + .05), (Y[-1] - .05, .05), .76)
-    ax.add_patch(Rectangle((0, Y[1]), X[-1], H[0], fc=INK, ec='none'))
-    for r, row in enumerate(rows):
-        if r and r % 2 == 0: ax.add_patch(Rectangle((0, Y[r + 1]), X[-1], H[r], fc='#f5f5f5', ec='none'))
-        for c, s in enumerate(row): t = T(ax, X[c] + .2, (Y[r] + Y[r + 1]) / 2, s, 'white' if r == 0 else INK, ha='left', fs=17, linespacing=1.05); t.set_fontweight('bold' if r == 0 or c == 0 else 'normal')
-        ax.plot([0, X[-1]], [Y[r + 1]] * 2, color=LIGHT, lw=1)
-    return f
-
 @fig('EE462/A09_bldc_pmsm')
 def bp():
     f, ax = plt.subplots(2, 2, figsize=(12.6, 6), gridspec_kw=dict(hspace=.35, wspace=.12)); d = np.linspace(0, 720, 4000); u = d % 360; tz = np.interp(u, [0, 30, 150, 210, 330, 360], [0, 1, 1, -1, -1, 0]); sq = np.where((u >= 30) & (u < 150), .8, np.where((u >= 210) & (u < 330), -.8, 0))

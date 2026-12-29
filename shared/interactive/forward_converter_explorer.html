@@ -268,6 +268,10 @@ const meter = (x, y, w, frac, c) => `<rect x="${x}" y="${y}" width="${w}" height
 function setView(v) { document.body.classList.toggle('view-mag', v === 'mag'); document.body.classList.toggle('view-wf', v !== 'mag'); $('vM').classList.toggle('on', v === 'mag'); $('vW').classList.toggle('on', v !== 'mag'); }
 const isMag = () => document.body.classList.contains('view-mag');
 setView(['mag', 'ckt'].includes(q.get('view')) ? 'mag' : 'wf');
+if (EMB) { // in a slide only Play, one group of choices and two sliders; the rest is under More
+  const row = document.createElement('div'); row.className = 'buttons'; row.append($('slow'), $('step'));
+  document.querySelector('.controls .sep').remove(); $('morebox').prepend(document.querySelector('.tabs'), row);
+}
 $('more').onclick = () => $('morebox').classList.toggle('open');
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
 const keys = a => { $('key').innerHTML = a.map(([n, v, c, u]) => `<div><small>${n}</small><b${c ? ` style="color:${c}"` : ''}>${v}</b><small>${u}</small></div>`).join(''); };
@@ -518,7 +522,7 @@ function player(o) {
   // ---------- one sentence for the present state ----------
   const brief = r => {
     if (s.sat && r.pst === 'sat') return '<b style="color:var(--sat)">The core is saturated.</b> Only resistance limits i<sub>1</sub> now and the switch fails. ' + (s.ratchet ? `The reset needs ${f1(s.tm * US)} µs, but only ${f1((1 - s.D) * US)} µs are left.` : 'Reduce D or raise f<sub>s</sub>.');
-    if (r.pst === 'on') return '<b style="color:var(--on)">Switch on.</b> ' + (s.ratchet ? 'The flux starts higher than in the last cycle, because the reset was too short.' : 'Power passes straight to L<sub>x</sub> through D<sub>1</sub>: N<sub>1</sub>i<sub>1</sub> and N<sub>2</sub>i<sub>2</sub> nearly cancel, and only the small i<sub>m</sub> makes flux.');
+    if (r.pst === 'on') return '<b style="color:var(--on)">Switch on.</b> ' + (s.ratchet && r.k ? 'The flux starts higher than in the last cycle, because the reset was too short.' : 'Power passes straight to L<sub>x</sub> through D<sub>1</sub>: N<sub>1</sub>i<sub>1</sub> and N<sub>2</sub>i<sub>2</sub> nearly cancel, and only the small i<sub>m</sub> makes flux.');
     if (r.pst === 'reset') return '<b style="color:var(--rst)">Reset.</b> ' + (s.ratchet ? `It needs ${f1(s.tm * US)} µs, but only ${f1((1 - s.D) * US)} µs are left: flux remains in the core.` : 'i<sub>m</sub> moves to N<sub>3</sub> and flows through D<sub>3</sub> back to the source, so the flux falls to zero. L<sub>x</sub> freewheels through D<sub>2</sub>.');
     return '<b style="color:var(--muted)">Reset done.</b> The core has no flux and the switch sees only V<sub>d</sub>. ' + (r.ost === 'D2' ? 'L<sub>x</sub> feeds the load through D<sub>2</sub>.' : 'i<sub>Lx</sub> is zero as well, so C feeds the load.');
   };

@@ -213,13 +213,15 @@ We study the process first in a circuit with only two diodes.
 At $\pi$ the reverse takes place: $v_s$ becomes negative and brings $i_s$ back to zero, while $D_2$ takes over.
 
 ## 29. Equivalent Circuits at Each Interval
-The answer to the task on the previous slide. Diodes with a green background conduct. Grey parts carry no current.
+The answer to the task on the previous slide. Each circuit stands above its own part of the waveforms. Diodes with a green background conduct. Grey parts carry no current. The red band shows the path of the current.
 
-1. **$v_s < 0$.** $D_2$ carries $I_d$ and shorts the output. $D_1$ sees the negative source voltage and blocks.
-2. **Commutation.** $v_s$ has just become positive, so $D_1$ turns on. $D_2$ cannot turn off at once: it still carries $I_d - i_s$, and $i_s$ grows from zero only as fast as $L_s$ allows. Both diodes on means $v_d = 0$, and the whole source voltage lies across $L_s$.
-3. **After $u$.** $i_s$ has reached $I_d$. The current of $D_2$ is zero and it blocks. $i_s$ is now constant, so $v_L = 0$ and $v_d = v_s$.
+1. **$v_s < 0$.** $D_2$ carries $I_d$ and shorts the output, so $v_d = 0$. $D_1$ sees the negative source voltage and blocks.
+2. **Commutation, $0 < \omega t < u$.** $v_s$ is now positive, so $D_1$ turns on. $D_2$ still carries $I_d - i_s$, because $i_s$ grows only as fast as $L_s$ allows. Both diodes are on, so $v_d = 0$ and the whole source voltage lies across $L_s$. The green area $A_u$ is missing in the output voltage.
+3. **After $u$.** $i_s$ has reached $I_d$. The current of $D_2$ is zero and it blocks. $i_s$ is constant, so $v_L = 0$ and $v_d = v_s$.
 
-Apply the two rules from the last lecture: the current source is never open, and the current of the inductor never jumps. The overlap of the two diodes is the only way to satisfy both. At $\pi$ circuit 2 appears again, now with a negative $v_s$ that brings $i_s$ back to zero.
+Compare the red and the green curve in the middle: their sum is always $I_d$. The current source is never open, and the current of the inductor never jumps. The overlap of the two diodes is the only way to satisfy both.
+
+At $\pi$ circuit 2 appears again, now with a negative $v_s$ that brings $i_s$ back to zero.
 
 ## 30. Voltage Waveforms
 Compare the three plots during $0 < \omega t < u$. The output $v_d$ stays at zero although $v_s$ is already positive. The missing piece of the sine appears across the inductor as area $A_u$. During this time $i_s$ rises from 0 to $I_d$ along $1-\cos\omega t$.
@@ -232,7 +234,7 @@ The preset has $L_s = 5$ mH and $I_d = 20$ A, so $\omega L_s = 1.57$ Ω. The pag
 - Double $I_d$: the lost voltage doubles from 5 V to 10 V, but $u$ grows less than double, because the sine is larger later in the cycle.
 - Set $L_s = 0$: $u$ disappears and the current becomes a square pulse.
 
-Press Play in slow mode and watch both diodes conduct during $u$.
+Press *More*, then *Slow*, and watch both diodes conduct during $u$.
 
 ## 32. How to calculate the commutation period (u)?
 The next slide derives this formula. First look at what it says.
@@ -296,7 +298,7 @@ With the same 5 mH and 20 A as before, the bridge needs $u = 36.2°$, and the ou
 - The loss of 20 V is four times that of the two-diode circuit: twice the current change, and twice per period.
 - The THD falls from 48.3 % to about 35 %, while the displacement power factor falls from 1 to about 0.91.
 
-Press *Harmonics* and change $L_s$: the high orders shrink first.
+Press *More*, then *Harmonics*, and change $L_s$: the high orders shrink first.
 
 ## 39. How does the average voltage changes?
 Take the ideal value and subtract the lost area. The period of $v_d$ is $\pi$, and one area $A_u = 2\omega L_sI_d$ is lost in each:
@@ -376,13 +378,13 @@ $$\Delta V \approx \frac{I}{2fC}$$
 For 1 A at 50 Hz with 1000 µF this gives 10 V. A larger capacitor reduces the ripple but makes the diode current pulses shorter and higher.
 
 ## 48. Centre-Tap Rectifier
-The table compares both circuits for the same output voltage. $V$ is the RMS voltage of one half winding, or of the bridge input. The better value is bold.
+Both circuits give 5 V and 20 A with a constant load current. $V = 5.6$ V is the RMS voltage of one half winding, or of the bridge winding. The time cursor is the same in all plots.
 
-**Click 1, diodes.** When one diode of the center-tap circuit conducts, the other one sees both half windings in series, $2\sqrt2V$. In the bridge a blocking diode sees only $\sqrt2V$. But the current passes two diodes in the bridge and one in the center-tap circuit.
+**Click 1, diodes.** The center tap needs two diodes, the bridge four. When $D_2$ of the center tap conducts, $D_1$ sees both half windings in series: $2\sqrt2V = 15.7$ V. In the bridge a blocking diode sees only $\sqrt2V = 7.9$ V. But in the bridge the current passes two diodes, in the center tap only one.
 
-**Click 2, cost.** At 5 V and 20 A the output power is 100 W. One Schottky diode in the path loses 10 W, two lose 20 W. So the center tap wins at low voltage and high current. The bridge wins at high voltage, where the diode drop does not matter but the blocking voltage does. It also works without any transformer.
+**Click 2, cost.** With Schottky diodes of 0.5 V, one diode in the path loses $0.5 \cdot 20 = 10$ W, and two lose 20 W. The output is 100 W. So the center tap wins at low voltage and high current. The bridge wins at high voltage. It also works without any transformer.
 
-**Click 3, current waveform.** The primary current is the same in both. But each half of the secondary carries current only in one half cycle. With a constant load current $I$ its RMS value is $I/\sqrt2$. Two half windings then need $2 \cdot V \cdot I/\sqrt2 = \sqrt2VI$, and with $P_d = 0.9VI$ this is $1.57P_d$. The bridge winding carries $I$ all the time and needs $VI = 1.11P_d$.
+**Click 3, current waveform.** Each half winding of the center tap carries current only half of the time. Its RMS value is $I/\sqrt2$. Two half windings need $2 \cdot V \cdot I/\sqrt2 = \sqrt2VI = 1.57P_d$, which is 157 VA. The bridge winding carries $I$ all the time and needs $VI = 1.11P_d$, which is 111 VA.
 
 ## 49. Voltage Doubler Rectifier
 Older computer supplies have a small red slide switch at the back, marked 115 V and 230 V. It does not switch a transformer. It changes the rectifier circuit, as the next slide shows.

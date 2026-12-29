@@ -235,18 +235,18 @@
 
 <section class="slide" data-title="Short Circuit Equivalent Circuit">
   <div class="sh"><div><div class="kicker"><b>No-Load and Short-Circuit Tests</b></div><h2>Short Circuit Equivalent Circuit</h2></div></div>
-  <div class="body l-split" style="--fs:1.2">
+  <div class="body l-split" style="--fs:1.15; grid-template-columns:4fr 8fr">
     <div class="txt">
       <p class="t2">Neglect Parallel Branch!</p>
       <p class="t3">Current in the parallel branch is negligible due to small input voltage.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/A03_sc_equivalent.svg" alt="Short circuit test and its equivalent circuit, the series branch" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C2_sc_currents.svg" alt="Short circuit test: 4.35 A in the series branch, 0.008 A in the parallel branch" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The applied voltage is only a few per cent of rated. The flux follows the voltage, so the core sees almost no flux: the magnetizing current falls to almost nothing, and the core loss, which depends roughly on <span class="tex">V^2</span>, falls to a few thousandths of its rated value or less.</p>
-    <p>The shunt branch can therefore be removed. What remains is <span class="tex">R_1</span>, <span class="tex">X_{L1}</span> and the referred values <span class="tex">X'_{L2}</span> and <span class="tex">R'_2</span> in series.</p>
+    <p>The numbers are for the 10 kVA, 2300/230 V transformer, fed on the 2300 V side. The applied voltage is only 4 % of rated, 92 V. The flux follows the voltage, so the core sees almost no flux. The magnetizing current falls to 8 mA, against 4.35 A in the series branch. The core loss, which depends roughly on <span class="tex">V^2</span>, falls from 100 W to 0.16 W, against 190 W in the copper.</p>
+    <p>The parallel branch can therefore be removed. What remains is <span class="tex">R_1</span>, <span class="tex">X_1</span> and the referred values <span class="tex">X'_2</span> and <span class="tex">R'_2</span> in series, together <span class="tex">R_{eq}</span> and <span class="tex">X_{eq}</span>.</p>
   </aside>
 </section>
 
@@ -274,20 +274,21 @@
 
 <section class="slide" data-title="Short Circuit Equivalent Circuit">
   <div class="sh"><div><div class="kicker"><b>No-Load and Short-Circuit Tests</b></div><h2>Short Circuit Equivalent Circuit</h2></div></div>
-  <div class="body l-split" style="--fs:1.2">
+  <div class="body l-split" style="--fs:1.15; grid-template-columns:4fr 8fr">
     <div class="txt">
       <p class="t2">Neglect Parallel Branch!</p>
       <p class="t3">Power dissipates in series resistance (<span class="tex">R_{eq}</span>), current is determined by equivalent impedance (<span class="tex">R_{eq} + j X_{eq}</span>)</p>
       <p class="t3" data-step="1">Series impedances can be calculated</p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/A03_sc_equivalent.svg" alt="Short circuit test and its equivalent circuit, the series branch" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C2_sc_series.svg" alt="The series branch alone: the resistance takes all the power, voltage over current gives the impedance" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The wattmeter reads the copper loss, and the ratio of voltage to current gives the magnitude of the impedance:</p>
+    <p>Only the series branch is left. A reactance takes no active power, so everything the wattmeter reads is the copper loss in <span class="tex">R_{eq}</span>. The ratio of voltage to current gives the magnitude of the impedance.</p>
+    <p><strong>Click 1.</strong> With these two facts the values follow:</p>
     <p><span class="tex d">R_{eq} = \frac{P_{sc}}{I_{sc}^2}, \qquad Z_{eq} = \frac{V_{sc}}{I_{sc}}, \qquad X_{eq} = \sqrt{Z_{eq}^2 - R_{eq}^2}</span></p>
-    <p>The test gives only the sums <span class="tex">R_1 + R'_2</span> and <span class="tex">X_{L1} + X'_{L2}</span>. To split them, measure one winding resistance with direct current; for the reactance the usual assumption is <span class="tex">X_{L1} = X'_{L2}</span>. All values are referred to the side that was fed.</p>
+    <p>The test gives only the sums <span class="tex">R_1 + R'_2</span> and <span class="tex">X_1 + X'_2</span>. To split them, measure one winding resistance with direct current; for the reactance the usual assumption is <span class="tex">X_1 = X'_2</span>. All values are referred to the side that was fed.</p>
   </aside>
 </section>
 
@@ -336,26 +337,22 @@
 
 <section class="slide" data-added data-title="Which Side to Feed?">
   <div class="sh"><div><div class="kicker"><b>No-Load and Short-Circuit Tests</b></div><h2>Which Side to Feed?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1; row-gap:10px; grid-template-rows:auto minmax(0,1fr) auto">
     <div class="txt">
       <p class="t2">10 kVA, 2300/230 V: the result is the same from both sides, the instruments are not</p>
-      <table class="tb"><tbody>
-        <tr><th></th><th>Feed the 230 V side</th><th>Feed the 2300 V side</th></tr>
-        <tr data-step="1"><td><b>Open circuit</b></td><td><b>230 V, 2 A</b> (usual)</td><td>2300 V, 0.2 A</td></tr>
-        <tr data-step="2"><td><b>Short circuit</b></td><td>9.2 V, 43.5 A</td><td><b>92 V, 4.35 A</b> (usual)</td></tr>
-        <tr data-step="3"><td>Danger</td><td>open test: <b>2300 V on the open terminals</b></td><td>short test: 43.5 A in the shorting wire</td></tr>
-      </tbody></table>
-      <p class="t2" data-step="4">Then refer all values to one side with <span class="tex">(N_1/N_2)^2</span></p>
+    </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c2_feed_side.html?embed" title="Open-circuit and short-circuit test: which side to feed?" allowfullscreen style="--z:1.18"></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Then refer all values to one side with <span class="tex">(N_1/N_2)^2 = 100</span></p>
     </div>
   </div>
   <aside class="notes">
-    <p>Both tests can be made from either side. The powers are the same, 100 W and 190 W, and the impedances differ only by the factor <span class="tex">(N_1/N_2)^2 = 100</span>. The choice is practical.</p>
-    <ul>
-    <li><strong>Click 1, open circuit:</strong> the test needs rated voltage. 230 V comes from an ordinary supply, and 2 A is easy to measure. 2300 V would need a special source.</li>
-    <li><strong>Click 2, short circuit:</strong> the test needs rated current. 4.35 A at 92 V is convenient. On the low voltage side 43.5 A at 9.2 V would be needed, and the resistance of the cables would disturb the result.</li>
-    <li><strong>Click 3:</strong> in the open circuit test the other side carries its full rated voltage although nothing is connected there. This is the dangerous point of the test. In the short circuit test the wire must be thick and well fixed, because its resistance is measured too.</li>
-    <li><strong>Click 4:</strong> the usual choice gives the two pairs of values on different sides.</li>
-    </ul>
+    <p>Both tests can be made from either side. The powers are the same, 100 W and 190 W. The choice is practical. The winding with many thin turns is the 2300 V side, the one with few thick turns the 230 V side.</p>
+    <p><strong>As usual.</strong> The open-circuit test needs rated voltage. 230 V comes from an ordinary supply, and 2 A is easy to measure. But the other side carries its full 2300 V although nothing is connected there. This is the dangerous point of the test. The short-circuit test needs rated current. On the 2300 V side this is 4.35 A at 92 V. The shorting wire on the other side carries 43.5 A. It must be thick and short, because its resistance is measured too.</p>
+    <p><strong>The other way round.</strong> The open-circuit test would need a 2300 V supply. The short-circuit test would need 43.5 A at 9.2 V. Test leads of only 10 mΩ take <span class="tex">43.5^2 \cdot 0.01 = 19</span> W, and the wattmeter would show 10 % too much.</p>
+    <p><strong>Click 1.</strong> The usual choice gives <span class="tex">R_c</span> on the 230 V side and <span class="tex">R_{eq}</span> on the 2300 V side. Refer them to one side before you draw the circuit. The impedances differ by the factor <span class="tex">(N_1/N_2)^2 = 100</span>, as the purple values show when you change the side.</p>
   </aside>
 </section>
 
@@ -412,7 +409,7 @@
 
 <section class="slide" data-title="Example">
   <div class="sh"><div><div class="kicker"><b>No-Load and Short-Circuit Tests</b></div><h2>Example</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.15; grid-template-columns:4fr 7fr">
     <div class="txt">
       <h3>Answers:</h3>
       <p class="t2" data-step="1"><span class="tex d">R_c = 1763 \Omega</span></p>
@@ -420,9 +417,12 @@
       <p class="t2" data-step="1"><span class="tex d">R_{eq} = R_{1} + R_{2}^{'} = 0.558 \Omega</span></p>
       <p class="t2" data-step="1"><span class="tex d">jX_{eq} = jX_{1} + jX_{2}^{'} = j2.13 \Omega</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C2_example_answer.svg" alt="Equivalent circuit with the four values of the example" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>All values are referred to the 230 V side. To move them to the 115 V side, divide by <span class="tex">(230/115)^2 = 4</span>: for example <span class="tex">R_{eq}</span> becomes <span class="tex">0.140\ \Omega</span> and <span class="tex">X_{eq}</span> becomes <span class="tex">0.532\ \Omega</span>.</p>
+    <p><strong>Click 1.</strong> The circuit shows where the four values belong. The no-load test gives the two parallel elements, the short-circuit test the two series elements. All values are referred to the 230 V side. To move them to the 115 V side, divide by <span class="tex">(230/115)^2 = 4</span>: for example <span class="tex">R_{eq}</span> becomes <span class="tex">0.140\ \Omega</span> and <span class="tex">X_{eq}</span> becomes <span class="tex">0.532\ \Omega</span>.</p>
     <p>Compare the sizes: <span class="tex">X_m</span> is 250 times larger than <span class="tex">X_{eq}</span>, and <span class="tex">R_c</span> is more than 3000 times larger than <span class="tex">R_{eq}</span>. The shunt branch is large and the series branch is small in every good transformer. If your result shows the opposite, you have mixed the two tests.</p>
   </aside>
 </section>

@@ -45,11 +45,16 @@
       <p class="t2">AC Motor drive with unidirectional power flow</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/inverter_unidirectional.svg" alt="Block Diagram" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C11_drive_one_way.svg" alt="Motor drive with diode rectifier, dc link and inverter, and the waveform of each part" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>This is the structure of most motor drives. A diode rectifier turns the 60 Hz mains into DC, a capacitor keeps the DC voltage <span class="tex">V_d</span> stiff, and a switch-mode inverter makes a new AC voltage whose frequency and amplitude are both free. The speed of the motor follows that frequency.</p>
+    <p>This is the structure of most motor drives. The figure shows the circuit and, below each part, its waveform.</p>
+    <ul>
+    <li><strong>Diode rectifier:</strong> at any moment the phase with the highest voltage feeds the upper rail and the phase with the lowest voltage takes the current back. Phase <span class="tex">a</span> is connected only part of the time, so its current consists of two humps per half cycle.</li>
+    <li><strong>DC link:</strong> the capacitor keeps <span class="tex">V_d</span> stiff. From a 400 V grid <span class="tex">V_d</span> is about 540 V.</li>
+    <li><strong>Inverter:</strong> six switches make the line voltage <span class="tex">v_{AB}</span> from pulses of the height <span class="tex">V_d</span>. The black curve is the fundamental. Its frequency and amplitude are free, and the speed of the motor follows the frequency.</li>
+    </ul>
     <p>Power can flow only from the grid to the motor, because diodes do not conduct backwards. If the motor brakes, its energy charges the capacitor and <span class="tex">V_d</span> rises. Such drives need a braking resistor across the DC link, or they must brake slowly.</p>
   </aside>
 </section>
@@ -62,15 +67,15 @@
       <p class="t2" data-step="1">Back-to-Back Converter, Active Front-End Converter, Variable Frequency Drive (VFD)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/inverter_bidirectional.svg" alt="Block Diagram" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C11_drive_two_way.svg" alt="Motor drive with two switch-mode converters, and the waveform of each part" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>Replace the diode rectifier by a second switch-mode converter and power can flow both ways. The machine-side converter controls the motor, the grid-side converter controls the DC voltage and the grid current.</p>
+    <p>Replace the diode rectifier by a second bridge with six switches and power can flow both ways. The machine-side converter controls the motor. The grid-side converter controls the DC voltage and the grid current. It needs an inductor in each phase, because it switches the pulses of its legs against the sine voltage of the grid.</p>
+    <p><strong>Click 1</strong> shows the circuit and the waveforms. The grid current is a sine wave. While the motor drives the load, <span class="tex">i_a</span> is in phase with <span class="tex">v_a</span>. While it brakes, <span class="tex">i_a</span> is reversed and the energy goes back to the grid.</p>
     <ul>
     <li><strong>Back-to-back converter</strong> and <strong>active front end</strong> are names of this arrangement and of its grid side.</li>
-    <li>Braking energy goes back to the grid. Cranes, lifts, trains and wind turbines use this.</li>
-    <li>The grid current is close to a sine wave, with a power factor that can be chosen.</li>
+    <li>Cranes, lifts, trains and wind turbines use it.</li>
     </ul>
     <p>The price is six more controlled switches, a filter on the grid side and higher switching losses.</p>
   </aside>
@@ -98,16 +103,20 @@
 
 <section class="slide" data-title="PWM Generation">
   <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>PWM Generation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <h3 data-step="1">Sinusoidal PWM (SPWM)</h3>
       <ul><li class="t1" data-step="1"> The most common type </li>
         <li class="t1" data-step="1"> There are many different PWM techniques (wait 2 weeks) </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C11_pwm_idea.svg" alt="Pulses of one inverter leg and their average over each switching period" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>PWM switches at a high frequency and changes the width of the pulses, so that the average over each switching period follows a slow sine wave. In sinusoidal PWM the widths come from comparing a sine wave with a triangle.</p>
-    <p>Other methods (six-step, hysteresis, third harmonic injection, space vector PWM) come in later lectures. They differ in harmonics, in the use of the DC voltage and in the number of switchings.</p>
+    <p>The upper figure is the voltage of one inverter leg. It has only two values, <span class="tex">+V_d/2</span> and <span class="tex">-V_d/2</span>. The switching frequency is fixed, but the width of the pulses changes.</p>
+    <p>The lower figure takes the average over each switching period. Between the two dashed lines the leg is at <span class="tex">+V_d/2</span> most of the time, so the average there is high. The averages follow the wanted sine wave step by step. With more pulses the steps become finer.</p>
+    <p><strong>Click 1:</strong> in sinusoidal PWM the widths come from the comparison of a sine wave with a triangle. Other methods (six-step, hysteresis, third harmonic injection, space vector PWM) come in later lectures. They differ in harmonics, in the use of the DC voltage and in the number of switchings.</p>
   </aside>
 </section>
 
@@ -768,23 +777,20 @@
 
 <section class="slide" data-title="Harmonics Comparison">
   <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Harmonics Comparison</h2></div></div>
-  <div class="body l-stack" style="--fs:1.1">
-    <div class="txt">
-      <p class="t2">Bipolar PWM</p>
-      <p class="t2">Unipolar PWM</p>
-    </div>
+  <div class="body l-fig" style="--fs:1.1">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/bipolar_harmonics2.svg" alt="Harmonics Comparison" style="--w:100%"></figure>
-      <figure class="fig"><img loading="lazy" src="../img/unipolar_harmonics2.svg" alt="Harmonics Comparison" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_bipolar_unipolar.html?embed" title="Harmonics of bipolar and unipolar PWM" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The tables give peak values relative to <span class="tex">V_{dc}</span>. Compare the column <span class="tex">m_a=0.8</span>:</p>
+    <p>The same full bridge, the same load and the same <span class="tex">m_a</span>, switched in two ways. Both sides are calculated from the exact switching angles with <span class="tex">m_f=15</span>. All values are peak values relative to <span class="tex">V_{dc}</span>. The sideband values given here hold for every large <span class="tex">m_f</span>.</p>
+    <p>Start with <span class="tex">m_a=0.8</span>:</p>
     <ul>
-    <li>Bipolar: 0.82 at <span class="tex">m_f</span> and 0.22 at <span class="tex">m_f\pm 2</span></li>
-    <li>Unipolar: nothing at <span class="tex">m_f</span>, 0.31 at <span class="tex">2m_f\pm 1</span> and 0.14 at <span class="tex">2m_f\pm 3</span></li>
+    <li><strong>Bipolar:</strong> 0.82 at <span class="tex">m_f</span> and 0.22 at <span class="tex">m_f\pm 2</span>.</li>
+    <li><strong>Unipolar:</strong> nothing at <span class="tex">m_f</span>, because this harmonic is the same in both legs and cancels in the difference <span class="tex">v_{AN}-v_{BN}</span>. The first group is 0.31 at <span class="tex">2m_f\pm 1</span> and 0.14 at <span class="tex">2m_f\pm 3</span>.</li>
     </ul>
-    <p>The fundamental is the same in both. The unipolar harmonics are smaller, and at twice the frequency the impedance of an inductive load is twice as large. At low <span class="tex">m_a</span> the difference is greater still: for <span class="tex">m_a=0.1</span> the bipolar component at <span class="tex">m_f</span> is 1.27, more than ten times the fundamental.</p>
+    <p>The fundamental is the same in both. The red curve is the current of an R-L load. The unipolar harmonics are smaller, and at twice the frequency the impedance of the inductance is twice as large. So the distortion of the current falls from 13 % to 3 %.</p>
+    <p>Move <span class="tex">m_a</span> to 0.1: the bipolar harmonic at <span class="tex">m_f</span> grows to 1.27, more than ten times the fundamental. The unipolar harmonics become small together with the fundamental.</p>
   </aside>
 </section>
 
@@ -1056,27 +1062,32 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Move <span class="tex">\alpha</span> and compare the coloured bars with the grey ones of the full square wave.</p>
+    <p>The circuit shows which switches are closed and where the current flows. Both legs make a square wave. Leg <span class="tex">B</span> is shifted, so that for the angle <span class="tex">\alpha</span> both upper or both lower switches are closed. In these purple intervals <span class="tex">v_o=0</span> and the current circles through one rail without the source.</p>
+    <p>The bars show the harmonics of <span class="tex">v_o</span>, the grey ones belong to <span class="tex">\alpha=0</span>, the full square wave. Each harmonic is multiplied by <span class="tex">\cos(h\alpha/2)</span>. Harmonic <span class="tex">h</span> vanishes for <span class="tex">\alpha=180°/h</span>.</p>
     <ul>
-    <li>At <span class="tex">\alpha=60°</span> the bars 3 and 9 vanish.</li>
-    <li>At <span class="tex">\alpha=36°</span> bar 5 vanishes, at <span class="tex">26°</span> bar 7 almost does.</li>
-    <li>Beyond about <span class="tex">140°</span> the fundamental is small and the third harmonic is of similar size.</li>
+    <li><span class="tex">\alpha=60°</span>: harmonics 3 and 9 are zero, the THD is 31 %. The fundamental is <span class="tex">1.10\,V_d</span> instead of <span class="tex">1.27\,V_d</span>.</li>
+    <li><span class="tex">\alpha=36°</span>: harmonic 5 is zero.</li>
+    <li><span class="tex">\alpha=150°</span>: the fundamental is only <span class="tex">0.33\,V_d</span> and the third harmonic is almost as large. This method is not suited for a low output voltage.</li>
     </ul>
-    <p>The line below names the two switches that are on. In the zero intervals both upper or both lower switches conduct.</p>
+    <p>Watch the current at the zero crossing. For a short time the load feeds the source, and the current flows through the diodes.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Example 8.8 (Hart-Power Electronics)">
   <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Example 8.8 (Hart-Power Electronics)</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <p class="t2" data-step="1">A full-bridge inverter is used to produce a 60 Hz voltage across a series R-L load using bi-polar PWM.</p>
       <p class="t2" data-step="2">DC input is 100 V, amplitude modulation is 0.8, frequency modulation is 21. R=10 Ω, L= 20 mH.</p>
       <p class="t2" data-step="3">a) Find the 60 Hz component of the voltage and current</p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/inverter_RL.svg" alt="Full bridge with a series R-L load" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p><strong>Voltage.</strong> Bipolar PWM in the linear region: <span class="tex">\hat V_1=m_aV_{dc}=0.8\cdot 100=80</span> V, that is 56.6 V rms.</p>
+    <p>The figure is the circuit of the slide &quot;Inverter Connected to R-L Load&quot;. S1 and S2 switch together, S3 and S4 also: this is bipolar PWM.</p>
+    <p><strong>Voltage.</strong> In the linear region <span class="tex">\hat V_1=m_aV_{dc}=0.8\cdot 100=80</span> V, that is 56.6 V rms.</p>
     <p><strong>Impedance at 60 Hz.</strong>
     <span class="tex d">Z_1=\sqrt{10^2+(2\pi\,60\cdot 0.02)^2}=\sqrt{10^2+7.54^2}=12.52\ \Omega</span></p>
     <p><strong>Current.</strong> <span class="tex">\hat I_1=80/12.52=6.39</span> A, 4.52 A rms. It lags the voltage by <span class="tex">\arctan(7.54/10)=37°</span>:</p>

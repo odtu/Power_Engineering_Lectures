@@ -40,13 +40,6 @@ def scaling():
     ax.plot(.5, 4, 'o', color=RED, ms=9); ax.annotate('half the size:\n4 times as hot', (.5, 4), (14, 2), textcoords='offset points', color=RED, va='center'); note(ax, 'same loss in watts:  $\\Delta T \\propto 1/k^2$', (.8, 1 / .64), (1.45, 2.55), RED); note(ax, 'same loss density:  $\\Delta T \\propto k$', (1.7, 1.7), (1.45, .75) if 0 else (1.75, .8), BLUE); return f
 
 # ---------- procedure ----------
-@fig('EE463/B12_design_loop')
-def design_loop():
-    f, ax = canvas(7.4, 7.4, (0, 10), (0, 10.2)); S = [('Devices', 9.2), ('Losses at $T_j$', 7.5), ('$R_{jc}$, $R_{cs}$ from datasheets', 5.8), ('$R_{sa,max}$', 4.1), ('Heat sink, cooling', 2.4), ('New $T_j$', .7)]
-    for (t, y), c in zip(S, (INK, ORANGE, INK, INK, BLUE, RED)): box(ax, 1.4, y - .5, 6.2, 1, t, color=c, fontsize=19)
-    for (a, y0), (b, y1) in zip(S[:-1], S[1:]): wire(ax, (4.5, y0 - .5), (4.5, y1 + .52), head=True, lw=2)
-    wire(ax, (7.6, .7), (9.1, .7), (9.1, 7.5), (7.65, 7.5), color=RED, head=True); ax.text(9.6, 4.1, 'again, until $T_j$ settles', color=RED, rotation=90, ha='center', va='center'); return f
-
 def stairs(ax, T, names, res, colors, top, unit=' °C', w=1.0):
     """temperature staircase: level k (a node) and the step to the next one (P times R)"""
     for k, (t, n, c) in enumerate(zip(T, names, colors)):

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three-phase inductor: three fluxes that need no return limb</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// Three limbs with equal gaps, ideal iron. Limb fluxes: phi_k = (N i_k - F) / R with F = mean MMF, so L_s = 2/3 N²/R, M = -1/3 N²/R, L_s - M = N²/R.
+const N = 60, A = 2e-3, MU = 4e-7 * Math.PI, I = 20, W = 2 * Math.PI * 50, D = 2 * Math.PI / 3;
+const num = (v, d) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+Anim({ w: 1000, h: 590,
+  controls: { m: { label: 'Current in', options: { abc: 'all three phases', a: 'phase a only' }, value: 'abc' }, gap: ['Air gap g', 1, 4, .5, 2, ' mm'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, col = [C.a, C.b, C.c], R = p.gap * 1e-3 / (MU * A), Lp = N * N / R * 1e3, all = p.m === 'abc', wt = 2 * Math.PI * t / 6, u = wt % (4 * Math.PI);
+    const cur = (k, w) => (all || !k ? I * Math.sin(w - k * D) : 0), phi = (k, w) => { const f = [0, 1, 2].map((q) => N * cur(q, w)); return (f[k] - (f[0] + f[1] + f[2]) / 3) / R * 1e3; }; // A, mWb
+    const top0 = N * I / R * 1e3, pm = N * I / (1e-3 / (MU * A)) * 1e3; // peak flux now, and with the smallest gap
+    // --- core, three limbs with a gap
+    const X = 92, Y = 66, Wd = 420, H = 300, q = 72, dx = 44, dy = -30, sp = (Wd - 3 * q) / 2, limb = [0, 1, 2].map((k) => X + k * (q + sp)), a = Y + 56, b = Y + H - 56, s = 6 + 5 * p.gap, g0 = b - 26 - s, g1 = b - 26, side = '#b4bac4', lid = '#eef0f3', face = (z, c) => g.poly(z, c, C.ink, 1.6);
+    // lower part: yoke with three stubs; upper part: yoke with three limbs. Rear faces first
+    face([[X + Wd, g1], [X + Wd + dx, g1 + dy], [X + Wd + dx, Y + H + dy], [X + Wd, Y + H]], side);
+    for (let k = 0; k < 2; k++) { const m = limb[k] + q, e = limb[k + 1]; face([[m, b], [m + dx, b + dy], [e, b + dy], [e, b]], lid); face([[m, g1], [m + dx, g1 + dy], [m + dx, b + dy], [m, b]], side); }
+    for (const l of limb) face([[l, g1], [l + q, g1], [l + q + dx, g1 + dy], [l + dx, g1 + dy]], lid);
+    const low = [[X, Y + H], [X, g1]]; limb.forEach((l, k) => { low.push([l, g1], [l + q, g1]); if (k < 2) low.push([l + q, b], [limb[k + 1], b]); }); low.push([X + Wd, Y + H]); face(low, C.steel);
+    face([[X, Y], [X + Wd, Y], [X + Wd + dx, Y + dy], [X + dx, Y + dy]], lid); face([[X + Wd, Y], [X + Wd + dx, Y + dy], [X + Wd + dx, g0 + dy], [X + Wd, g0]], side);
+    for (let k = 0; k < 2; k++) { const m = limb[k] + q; x.save(); x.beginPath(); x.rect(m, a, sp, g0 - a); x.clip(); face([[m, a - 9], [m + dx, a - 9], [m + dx, g0 + dy], [m, g0]], side); x.restore(); }
+    const up = [[X, Y], [X + Wd, Y]]; [2, 1, 0].forEach((k) => { up.push([limb[k] + q, g0], [limb[k], g0]); if (k) up.push([limb[k], a], [limb[k - 1] + q, a]); }); face(up, C.steel);
+    // --- flux arrows in limbs and yokes, windings
+    const f = [0, 1, 2].map((k) => phi(k, wt)), ph = Math.min(1, .35 + .65 * top0 / pm), sz = (v) => Math.abs(v) / top0, L0 = a + 4, L1 = g0 - 8, mid = (L0 + L1) / 2;
+    const flux = (x0, y0, x1, y1, v, c) => { const z = sz(v); if (z < .03) return; const w = (3 + 11 * z) * ph, mx = (x0 + x1) / 2, my = (y0 + y1) / 2, e = v > 0 ? 1 : -1, h = .5 + .5 * Math.min(1, z * 1.6); g.arrow(mx + (x0 - mx) * h * e, my + (y0 - my) * h * e, mx + (x1 - mx) * h * e, my + (y1 - my) * h * e, c, w); };
+    limb.forEach((l, k) => { flux(l + q / 2, L1 + 2, l + q / 2, L0 - 34, f[k], C.green); });
+    const yk = Y + 24, yl = Y + H - 22; for (const [k, v] of [[0, f[0]], [1, -f[2]]]) { const m = limb[k] + q - 8, e = limb[k + 1] + 8; flux(m, yk, e, yk, v, C.green); flux(e, yl, m, yl, v, C.green); }
+    limb.forEach((l, k) => { const live = all || !k, n = 5, ys = Array.from({ length: n }, (_, j) => a + 42 + 15 * j), c = live ? col[k] : '#b9b9b9', yt = ys[0], yb = ys[n - 1] + 15, x0 = l - 26;
+      g.tube([[x0, yb], [l, yb]], c); g.tube([[x0, yt], [l, yt], [l + q, yt + 5], [l + q + 4, yt + 3], [l + q + dx + 2, yt + 5 + dy], [l + q + dx + 4, yt + 8 + dy], [l + q + dx + 1, yt + 11 + dy]], c); g.turns(l, l + q, ys.slice(1), { dx, dy, color: c }); g.circle(x0, yt, 4.5, '#fff', C.ink, 2); g.circle(x0, yb, 4.5, '#fff', C.ink, 2);
+      const i = cur(k, wt) / I; if (Math.abs(i) > .06) g.arrow(x0 - 2 - 15 * i, yt - 15, x0 + 10 + 15 * i, yt - 15, live ? col[k] : C.grey, 3.6);
+      g.text('i_' + 'abc'[k], x0 + 4, yt - 31, { math: true, size: 23, color: c, align: 'center', bold: true }); g.text('Φ_' + 'abc'[k], l + q / 2, Y + H + 22, { math: true, size: 23, color: C.green, align: 'center', bold: true }); g.text(num(f[k], 2) + ' mWb', l + q / 2, Y + H + 48, { size: 19, align: 'center' }); });
+    g.text('g', X - 14, (g0 + g1) / 2, { math: true, size: 22, align: 'right' });
+    g.text('+', (limb[0] + limb[1] + q) / 2, Y + H + 48, { size: 24, align: 'center' }); g.text('+', (limb[1] + limb[2] + q) / 2, Y + H + 48, { size: 24, align: 'center' }); g.text('= 0', limb[2] + q + 26, Y + H + 48, { size: 24, bold: true, color: C.purple });
+
+    // --- waveforms
+    const ax1 = g.axes(640, 52, 310, 138, [0, 4 * Math.PI], [-1.12, 1.12], ''), ax2 = g.axes(640, 252, 310, 138, [0, 4 * Math.PI], [-1.12, 1.12], 'ωt');
+    g.text('Currents (A)', 654, 28, { size: 20, bold: true }); g.text('Fluxes in the limbs (mWb)', 654, 228, { size: 20, bold: true, color: C.green });
+    for (const [ax, v] of [[ax1, I], [ax2, top0]]) for (const e of [1, -1]) { g.line([[635, ax.Y(e)], [645, ax.Y(e)]], C.ink, 1.4); g.text(num(e * v, v === I ? 0 : 2), 630, ax.Y(e), { size: 17, align: 'right' }); }
+    for (const k of all ? [2, 1, 0] : [1, 2, 0]) { const live = all || !k; if (live) ax1.plot((w) => cur(k, w) / I, col[k], 3); g.line(Array.from({ length: 301 }, (_, n) => { const w = 4 * Math.PI * n / 300; return ax2.at(w, phi(k, w) / top0); }), col[k], 3, !all && k === 2 ? [9, 9] : null); }
+    ax1.cursor(u); ax2.cursor(u); for (let k = 0; k < 3; k++) { if (all || !k) ax1.dot(u, cur(k, u) / I, col[k]); ax2.dot(u, phi(k, u) / top0, col[k]); }
+
+    // --- what one phase sees
+    const yb = 462, box = (l, w, c) => { x.fillStyle = c; x.beginPath(); x.roundRect(l, yb, w, 116, 10); x.fill(); };
+    box(0, 545, '#edf5ee'); box(560, 440, all ? '#f4eef8' : '#fbeef0');
+    g.text(all ? 'What goes up in one limb comes down in the others.' : 'The flux of phase a returns through limbs b and c.', 20, yb + 32, { size: 21, bold: true }); g.text(all ? 'i_a + i_b + i_c = 0, so the fluxes add up to zero:' : 'Half in each, downwards: it links b and c with the', 20, yb + 62, { size: 20 }); g.text(all ? 'no fourth limb is needed for the return.' : 'opposite sign, so the mutual inductance is negative.', 20, yb + 89, { size: 20 });
+    if (all) { g.text('One phase with balanced currents', 580, yb + 26, { size: 19 }); g.text('L_{phase} = L_s − M = N²/ℛ_g', 580, yb + 58, { size: 23, math: true, color: C.purple }); g.text('= ' + num(2 / 3 * Lp, 2) + ' + ' + num(Lp / 3, 2) + ' = ' + num(Lp, 2) + ' mH', 580, yb + 91, { size: 23, bold: true, color: C.purple }); } else { g.text('Self inductance of a, mutual inductance to b and c', 580, yb + 26, { size: 19 }); g.text('L_s = ⅔ N²/ℛ_g = ' + num(2 / 3 * Lp, 2) + ' mH', 580, yb + 58, { size: 23, math: true, color: C.red }); g.text('M = −⅓ N²/ℛ_g = ' + num(-Lp / 3, 2) + ' mH', 580, yb + 91, { size: 23, math: true, color: C.red }); }
+  } });
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pulsating MMF: a number that changes with time, times a shape that stays</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI;
+Anim({ w: 1000, h: 300,
+  draw(g, t) {
+    const { C } = g, wt = (1.1 * t) % (2 * TAU), k = Math.cos(wt), a = g.axes(40, 62, 230, 190, [0, 2 * TAU], [-1.1, 1.1], 'ωt', ''), b = g.axes(372, 62, 230, 190, [0, TAU], [-1.1, 1.1], 'θ_e', ''), c = g.axes(704, 62, 256, 190, [0, TAU], [-1.1, 1.1], 'θ_e', '');
+    g.text('cos(ωt): one number', 155, 24, { size: 21, bold: true, align: 'center', color: C.purple }); g.text('cos(θ_e): the shape, fixed', 487, 24, { size: 21, bold: true, align: 'center', color: C.green }); g.text('F(θ, t): only the height changes', 830, 24, { size: 21, bold: true, align: 'center', color: C.red });
+    g.text('×', 326, 157, { size: 44, align: 'center' }); g.text('=', 660, 157, { size: 44, align: 'center' });
+    a.plot(Math.cos, C.purple, 3); g.arrow(a.X(wt), a.Y(0), a.X(wt), a.Y(k), C.purple, 4); a.dot(wt, k, C.purple); b.plot(Math.cos, C.green, 3.4);
+    for (const q of [1, .5, -.5, -1]) c.plot((x) => q * Math.cos(x), '#d6d6d6', 1.6); g.ctx.globalAlpha = .16; const z = [c.at(0, 0)]; for (let i = 0; i <= 80; i++) z.push(c.at(TAU * i / 80, k * Math.cos(TAU * i / 80))); z.push(c.at(TAU, 0)); g.poly(z, C.red); g.ctx.globalAlpha = 1; c.plot((x) => k * Math.cos(x), C.red, 4.4); g.arrow(c.X(TAU / 2), c.Y(0), c.X(TAU / 2), c.Y(-k), C.purple, 4);
+    for (const q of [b, c]) for (const [u, s] of [[TAU / 4, '90°'], [TAU / 2, '180°'], [.75 * TAU, '270°']]) g.text(s, q.X(u), 272, { size: 16, align: 'center', color: C.grey }); for (const u of [TAU / 4, .75 * TAU]) c.dot(u, 0, C.ink);
+    g.text((k < 0 ? '−' : '') + Math.abs(k).toFixed(2), 155, 280, { size: 22, bold: true, align: 'center', color: C.purple }); g.text('zeros do not move', c.X(TAU / 2), 292, { size: 16, align: 'center' });
+  },
+});
+</script>
+</body>
+</html>

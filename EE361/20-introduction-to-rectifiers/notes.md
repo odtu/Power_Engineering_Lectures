@@ -49,7 +49,7 @@ The current in the load always has the same direction. At any time two diodes co
 A simple way to see it: of the upper diodes, the one with the higher anode conducts; of the lower diodes, the one with the lower cathode conducts.
 
 ## 8. Which diodes conduct? Live
-The red path carries the current, the grey diodes block. Use "Slow" and follow the current once around the loop in each half period. In the load it always flows downwards; in the source it reverses.
+The red path carries the current, the grey diodes block. Press *More*, then *Slow motion*, and follow the current once around the loop in each half period. In the load it always flows downwards; in the source it reverses.
 
 Then select the load with the large inductor. The output voltage does not change, but the load current is now constant. The source current becomes a square wave: $+I_o$ while $D_1$, $D_4$ conduct and $-I_o$ while $D_2$, $D_3$ conduct. It is no longer sinusoidal, and this means harmonics in the grid.
 
@@ -130,11 +130,11 @@ Move the angle slowly and watch three things together: the two green diodes, the
 The page numbers the diodes in the order of turn-on, so the lower diodes have other names than on the previous slides.
 
 ## 18. 3-Phase Full Wave (Bridge) Rectifier
-Try it before you go on. The method is the one you used for the single-phase bridge: area divided by length.
+Try it before you go on. The method is the one you used for the single-phase bridge: area divided by length. The figure shows the output voltage (blue), made of the tops of the six line-to-line voltages (grey).
 
-- Choose one of the six equal pieces. It is 60° long, which is $\pi/3$.
-- Put the origin at the peak of the curve. The piece is then a cosine from $-\pi/6$ to $+\pi/6$ with the peak $\sqrt{2}V_{l-l}$.
-- Integrate and divide by $\pi/3$.
+- Choose one of the six equal pieces, for example the shaded one. How wide is it, if six of them fill one period of $2\pi$?
+- Put the origin at the peak of the curve. The piece is then a cosine with the peak $\sqrt{2}V_{l-l}$. What are the limits of the integral?
+- Integrate and divide by the width.
 
 ## 19. 3-Phase Full Wave (Bridge) Rectifier
 With the origin at the peak:
@@ -147,11 +147,14 @@ The usual mistake is to insert the phase voltage. The formula needs the **rms li
 The figure shows why the limits are $\pm\pi/6$. The neighbouring curves (grey) are shifted by $60°=\pi/3$, so they cross halfway between two peaks, at $\pi/6$. At the crossing the voltage is $\cos30°=87\,\%$ of the peak: this is the lowest point of the output.
 
 ## 20. Three Rectifiers, One Comparison
-All three curves have the same scale and show one grid period with a resistive load: 230 V for the first two, 400 V line to line for the third.
+The three circuits run at the same time with a resistive load: 230 V for the first two, 400 V line to line for the third. The conducting diodes are red. All voltage curves have the same scale.
 
-**Click 1.** Two things improve together. The ripple becomes smaller, and its frequency becomes higher. The higher the frequency, the smaller the inductor or capacitor that removes the rest. The ripple in the table is $\sqrt{V_{rms}^2-V_{DC}^2}/V_{DC}$.
+**What changes from left to right?** The gaps of the half-wave circuit disappear in the bridge, because the second pair of diodes uses the negative half-wave. In the three-phase bridge there is always a line-to-line voltage near its peak, so the output never comes near zero.
 
-**Click 2.** The diodes must block the peak of the voltage that is applied to the bridge: 325 V for a 230 V socket and 566 V for a 400 V three-phase supply. With a margin for surges in the grid one takes 600 V to 800 V diodes in the first case and 1200 V to 1600 V diodes in the second.
+- The average (green) is $0.45\,V_s$, $0.9\,V_s$ and $1.35\,V_{l-l}$.
+- The ripple becomes smaller and its frequency higher: 50, 100 and 300 Hz. The higher the frequency, the smaller the inductor or capacitor that removes the rest. The ripple is $\sqrt{V_{rms}^2-V_{DC}^2}/V_{DC}$.
+
+**Press "Voltage across D1".** While the diode conducts, its voltage is zero. While it is off, it must block the peak of the applied voltage: 325 V for a 230 V socket and 566 V for a 400 V three-phase supply. With a margin for surges in the grid one takes 600 V to 800 V diodes in the first case and 1200 V to 1600 V diodes in the second.
 
 This explains the choice in practice: the half-wave circuit only for a few watts, the single-phase bridge up to a few kilowatts, the three-phase bridge above.
 

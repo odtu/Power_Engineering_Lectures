@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why three phases?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// lines with the same power, length, loss and largest voltage U between two wires. Wires at the corners of a regular polygon in the voltage plane;
+// largest voltage = k · phase voltage, copper of the whole line proportional to k² (loss = n I² R, P = n V I)
+const TAU = 2 * Math.PI, N = { n1: [2, 2], n2: [4, 2], n3: [3, Math.sqrt(3)], n5: [5, 2 * Math.sin(TAU / 5)] }; // wires, k
+const WIRE = [['#cf0a2c'], ['#cf0a2c', '#1f4e9c'], ['#cf0a2c', '#d97706', '#1f4e9c'], ['#cf0a2c', '#d97706', '#2e7d32', '#0b7285', '#1f4e9c']];
+Anim({ w: 700, h: 512,
+  controls: { n: { label: 'Phases', options: { n1: '1', n2: '2', n3: '3', n5: '5' }, value: 'n3' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, [w, k] = N[p.n], n = +p.n[1], col = WIRE[['n1', 'n2', 'n3', 'n5'].indexOf(p.n)], cu = k * k / 4, wt = t * 1.7 % (2 * TAU); c1.tint(g, 0, 0, 262, 264, '#f7f7f8');
+    // --- the wires in the voltage plane, turning
+    const cx = 131, cy = 136, U = 176, r = U / k, ang = (j) => t * 1.7 - TAU * j / w, P = (j) => [cx + r * Math.cos(ang(j)), cy - r * Math.sin(ang(j))], c = (j) => (n < 3 ? col[j % n] : col[j]); g.text('Voltages of the wires', 131, 20, { size: 19, bold: true, align: 'center' });
+    g.circle(cx, cy, r, null, '#d6d6d6', 1.4); const far = Math.floor(w / 2); for (let j = 0; j < w; j++) g.arrow(cx, cy, ...P(j), c(j), 4); { const [a, b] = [P(0), P(far)], o = w % 2 ? 0 : 7, nx = -(b[1] - a[1]) / U * o, ny = (b[0] - a[0]) / U * o; g.line([[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny]], C.ink, 2, [6, 5]); } g.circle(cx, cy, 4, C.ink); g.text('dashed: always the same', 131, 251, { size: 17, align: 'center', color: '#666' });
+    // --- conductors to scale
+    g.text(w + ' wires', 300, 20, { size: 23, bold: true }); g.text('cross-sections to scale', 690, 20, { size: 18, align: 'right', color: '#666' }); const A = 2 * cu / w; for (let j = 0; j < w; j++) { const X = 300 + 34 + j * 76; g.circle(X, 82, 33 * Math.sqrt(A), '#e8a35c', c(j), 4); }
+    g.text('Copper', 300, 160, { size: 21 }); x.fillStyle = '#ececef'; x.fillRect(380, 144, 220, 32); x.fillStyle = '#e8a35c'; x.fillRect(380, 144, 220 * cu, 32); g.line([[600, 138], [600, 182]], C.ink, 1.6, [5, 4]); g.text(c1.num(100 * cu) + ' %', 690, 160, { size: 26, bold: true, align: 'right', color: n === 3 ? C.green : C.ink });
+    g.text('Rotating field', 300, 212, { size: 21 }); g.text(n === 1 ? 'no' : 'yes', 426, 212, { size: 23, bold: true, color: n === 1 ? C.red : C.green }); g.text('Constant power', 508, 212, { size: 21 }); g.text(n === 1 ? 'no' : 'yes', 690, 212, { size: 23, bold: true, align: 'right', color: n === 1 ? C.red : C.green });
+    // --- power of each phase and of all together
+    const a = g.axes(56, 314, 600, 168, [0, 2 * TAU], [0, 2.1], 'ωt', ''); g.text('Total power', 56, 286, { size: 20, bold: true, color: C.green }); if (n > 1) g.text('and the power of each phase', 164, 286, { size: 19, color: '#666' }); for (const v of [1, 2]) { g.line([a.at(0, v), a.at(2 * TAU, v)], '#e6e6e6', 1.2); g.text(v * 100 + ' %', 48, a.Y(v), { size: 17, align: 'right' }); }
+    const ph = (j) => (u) => (1 - Math.cos(2 * (u - (n === 2 ? TAU / 4 : TAU / n) * j))) / n; if (n > 1) for (let j = 0; j < n; j++) a.plot(ph(j), col[j], 2.4); const tot = (u) => { let s = 0; for (let j = 0; j < n; j++) s += ph(j)(u); return s; };
+    if (n === 1) { x.globalAlpha = .16; const q = [a.at(0, 0)]; for (let i = 0; i <= 200; i++) q.push(a.at(2 * TAU * i / 200, tot(2 * TAU * i / 200))); q.push(a.at(2 * TAU, 0)); g.poly(q, C.green); x.globalAlpha = 1; } a.plot(tot, C.green, 5); a.cursor(wt); a.dot(wt, tot(wt), C.green);
+  },
+  info: (p) => ({ n1: 'One phase: the power falls to <b>zero</b> twice in every period.', n2: 'Two phases (90° apart): constant power, but four wires and <b>no copper saved</b>.', n3: 'Three phases: constant power with the <b>fewest wires</b> and the <b>least copper</b>.', n5: 'Five phases: also constant power, but <b>more wires and more copper</b> than three.' })[p.n] });
+</script>
+</body>
+</html>

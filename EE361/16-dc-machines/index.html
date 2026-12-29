@@ -63,7 +63,7 @@
 
 <section class="slide" data-title="Coupled mechanical and electrical systems">
   <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Coupled mechanical and electrical systems</h2></div></div>
-  <div class="body l-split" style="--fs:1.0">
+  <div class="body l-split" style="--fs:.9; grid-template-columns:32fr 68fr">
     <div class="txt">
       <p class="t2"><span class="tex">V_o = Ri + L \dfrac{di}{dt}</span></p>
       <p class="t2"><span class="tex">T_{elec} =  \dfrac{\partial W'_{mag}}{\partial \theta}</span></p>
@@ -71,32 +71,85 @@
       <p class="t3"><a href="http://www.youtube.com/watch?v=n_6p-1J551Y" target="_blank" rel="noopener">Flywheels for satellite orientation</a></p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/B04_coupling.svg" alt="Electrical and mechanical side, coupled by the magnetic field" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_relay.html?embed" title="Electrical side, magnetic field and mechanical side of a relay" allowfullscreen style="--z:1.0"></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>Three equations describe every electromechanical device:</p>
     <ul>
     <li><strong>Electrical:</strong> the supply voltage covers the resistive drop and the induced voltage. The form <span class="tex">Ri + L\,di/dt</span> is for a constant inductance. When the part moves, <span class="tex">L</span> changes too, and the full expression is <span class="tex">V = Ri + d\lambda/dt</span>, with an extra term <span class="tex">i\,(dL/dx)(dx/dt)</span>, the speed voltage.</li>
-    <li><strong>Coupling:</strong> torque is the slope of the co-energy with angle, at constant current.</li>
+    <li><strong>Coupling:</strong> torque is the slope of the co-energy with angle, at constant current. For linear motion it is the force, the slope with <span class="tex">x</span>.</li>
     <li><strong>Mechanical:</strong> the force works against a spring (<span class="tex">K</span>), friction (<span class="tex">B</span>) and inertia (<span class="tex">M</span>).</li>
     </ul>
-    <p>The acceleration is <span class="tex">d^2x/dt^2</span>. The speed voltage is what links the first and the last equation; in a DC machine it becomes <span class="tex">E_a</span>.</p>
+    <p>The acceleration is <span class="tex">d^2x/dt^2</span>.</p>
+    <p><strong>The live figure</strong> is the relay of the last lecture. Each equation stands under its own part of the device, with the numbers of the moment.</p>
+    <ul>
+    <li>In the forward direction the current makes the force, and the force moves the armature.</li>
+    <li>In the backward direction the motion makes a voltage. It is the orange part of the bar, and it makes the current dip.</li>
+    </ul>
+    <p>The backward direction is easy to forget, but without it the machine would convert no energy. In a DC machine the speed voltage becomes <span class="tex">E_a</span>.</p>
     <p>The flywheel video shows the same torque balance in space: accelerate a wheel one way and the satellite turns the other way.</p>
-    <p><strong>The figure</strong> puts the three equations side by side. In the forward direction the current makes the torque. In the backward direction the motion makes the voltage <span class="tex">e</span>. The two backward arrows are easy to forget, but without them the machine would convert no energy: electrical power <span class="tex">e\,i</span> goes into the coupling field and mechanical power <span class="tex">T\omega</span> comes out. For linear motion read force and velocity in place of torque and speed.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Introduction to Electric Machines">
   <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Introduction to Electric Machines</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1">
     <div class="txt">
-      <p class="t1" data-step="1">Generators = Motors</p>
-      <p class="t1" data-step="1">No difference between a <a href="http://www.youtube.com/watch?v=6kgzrXFSDwA" target="_blank" rel="noopener">DC motor and generator</a></p>
+      <p class="t2">Generators = Motors</p>
+      <p class="t2">No difference between a <a href="http://www.youtube.com/watch?v=6kgzrXFSDwA" target="_blank" rel="noopener">DC motor and generator</a></p>
+    </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_motor_generator.html?embed" title="The same machine as motor and as generator" allowfullscreen style="--z:1.15"></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>The same machine works in both directions. If you feed electrical power to it, it turns a shaft. If you turn its shaft, it delivers electrical power. Nothing inside has to change: a conductor that carries current in a magnetic field feels a force, and a conductor that moves in a magnetic field has an induced voltage. Both effects are present at the same time, always.</p>
+    <p><strong>The live figure</strong> shows one machine twice, with the same field, the same 200 V supply and the same direction of rotation.</p>
+    <table>
+    <thead>
+    <tr>
+    <th></th>
+    <th>Motor</th>
+    <th>Generator</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Speed <span class="tex">\omega</span></td>
+    <td>anticlockwise</td>
+    <td>anticlockwise</td>
+    </tr>
+    <tr>
+    <td>EMF <span class="tex">e</span> (inner ring)</td>
+    <td>the same</td>
+    <td>the same</td>
+    </tr>
+    <tr>
+    <td>Current <span class="tex">i</span> (outer ring)</td>
+    <td>against <span class="tex">e</span></td>
+    <td>along <span class="tex">e</span></td>
+    </tr>
+    <tr>
+    <td>Torque <span class="tex">T</span></td>
+    <td>with the rotation</td>
+    <td>against the rotation</td>
+    </tr>
+    <tr>
+    <td>Terminals</td>
+    <td><span class="tex">E &lt; V</span>, current flows in</td>
+    <td><span class="tex">E &gt; V</span>, current flows out</td>
+    </tr>
+    <tr>
+    <td>Power</td>
+    <td>supply to shaft</td>
+    <td>shaft to supply</td>
+    </tr>
+    </tbody>
+    </table>
+    <p>Speed and field fix the direction of the EMF. The current is the only thing that changes its direction, and the torque changes with it.</p>
+    <p>With 60 N·m the current is 50 A. The motor turns at 1500 rpm with <span class="tex">E = 190</span> V. The generator must turn a little faster, 1657 rpm, to raise <span class="tex">E</span> to 210 V above the supply. The heat <span class="tex">I^2R_a = 0.2 \cdot 49.6^2 = 492</span> W is lost in both cases.</p>
+    <p>Reduce the torque to zero: the two machines become the same, <span class="tex">E = V</span> and no current.</p>
     <p>The video connects two DC motors: turn one by hand and the other one follows.</p>
   </aside>
 </section>
@@ -118,15 +171,16 @@
   <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Types of Electric Motors</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/A04_motor_types.svg" alt="Family tree of electric motors" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C3_motor_types.svg" alt="Family tree of electric motors with the cross-section of each machine" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The first branch is the supply. A <strong>DC motor</strong> needs a commutator to turn the supply current into alternating coil currents. An <strong>AC motor</strong> gets alternating currents directly.</p>
+    <p>The first branch is the supply. A <strong>DC motor</strong> needs a commutator to turn the supply current into alternating coil currents. An <strong>AC motor</strong> gets alternating currents directly. The cross-sections show how the types differ inside.</p>
     <ul>
-    <li><strong>Synchronous motor:</strong> the rotor turns exactly with the rotating field.</li>
-    <li><strong>Induction motor:</strong> the rotor is a little slower than the field, and this slip induces its currents. Three-phase versions are common in industry, single-phase versions in household machines.</li>
-    <li><strong>Special motors:</strong> stepper, reluctance and similar machines.</li>
+    <li><strong>DC motor:</strong> fixed poles with field coils. The rotor carries the current. Brushes and commutator are in the middle.</li>
+    <li><strong>Synchronous motor:</strong> three windings in the stator make a rotating field. The rotor is a magnet or an electromagnet and turns exactly with this field.</li>
+    <li><strong>Induction motor:</strong> the rotor has bars without any connection to the outside. It is a little slower than the field, and this slip induces the currents in the bars. Three-phase versions are common in industry. Single-phase versions are used in household machines. They have a main winding and a second winding for starting.</li>
+    <li><strong>Special motors:</strong> stepper, reluctance and similar machines. The figure shows a switched reluctance motor.</li>
     </ul>
     <p>EE361 treats the DC motor; the AC machines come in EE362.</p>
   </aside>
@@ -495,29 +549,34 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Start with one coil and turn the rotor slowly. The thin line is the voltage in the coil, the thick line is the voltage at the brushes. Look at the moment when the brushes change segments: the coil voltage passes through zero there.</p>
-    <p>Then increase the number of coils and watch the ripple disappear, while the average stays below the peak. Change to pole shoes: the curve gets a flat top. Finally switch to the torque and check that it has the same shape as the voltage. That is no accident, because both come from the same <span class="tex">Blr</span>.</p>
+    <p>Start with one coil. The thin line is the voltage in the coil, the thick line is the voltage at the brushes. Look at the moment when the brushes change segments: the coil voltage passes through zero there. Drag the rotor to turn it by hand.</p>
+    <p>Then increase the number of coils and watch the ripple disappear, while the average comes close to the peak.</p>
+    <p>Under &quot;More&quot; you find two other views. With pole shoes the curve gets a flat top. The torque has the same shape as the voltage. That is no accident, because both come from the same <span class="tex">Blr</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-added data-title="The Commutator in Practice: Sparking">
   <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>The Commutator in Practice: Sparking</h2></div></div>
-  <div class="body l-stack" style="--fs:0.92">
+  <div class="body l-stack" style="--fs:.92">
     <div class="txt">
       <p class="t2">While a coil passes the brush, its current must change from <span class="tex">+I_c</span> to <span class="tex">-I_c</span>. The coil inductance <span class="tex">L_c</span> resists with <span data-step="1"><span class="tex">\;e_r = L_c \dfrac{2 I_c}{T_c}</span></span></p>
       <p class="t2" data-step="1">60 μH, 12.5 A, 1.3 ms at 1500 rpm: <b>1.2 V</b>, more than the brush contact drop of about 1 V</p>
     </div>
-    <div class="med c2">
-      <figure class="fig"><img loading="lazy" src="../img/B04_commutation_steps.svg" alt="A coil before, during and after its short circuit by the brush" style="--w:100%"></figure>
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B04_commutation.svg" alt="Coil current during commutation: ideal, with inductance, and at three times the speed" style="--w:100%"></figure>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_commutation.html?embed" title="The current of one coil while the brush passes" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p><strong>Left.</strong> The brush collects the current of two parallel paths, <span class="tex">I_c</span> from each side. Before the change the red coil belongs to the left path and carries <span class="tex">+I_c</span>. Then the brush touches both of its segments and short-circuits it. Afterwards the coil belongs to the right path and must carry <span class="tex">-I_c</span>.</p>
+    <p><strong>The live figure, left.</strong> The brush collects the current of two parallel paths, 12.5 A from each side. Before the change the red coil belongs to the left path and carries <span class="tex">+I_c</span>. Then the brush touches both of its segments and short-circuits it. Afterwards the coil belongs to the right path and must carry <span class="tex">-I_c</span>.</p>
     <p>The time for this is short: <span class="tex">T_c</span> is the brush width divided by the speed of the commutator surface. A brush of 10 mm on a commutator of 100 mm diameter at 1500 rpm gives <span class="tex">T_c = 10\,\text{mm}/7.85\,\text{m/s} = 1.3</span> ms.</p>
-    <p><strong>Click 1.</strong> Without inductance the contact resistance alone divides the current in proportion to the two contact areas, and the current changes linearly (green). With inductance the change comes too late (red). At the end the leaving segment has almost no contact area left but still carries current. The voltage across this edge rises and it sparks. The spark burns the copper and the carbon.</p>
-    <p>The voltage <span class="tex">e_r</span> grows with current <strong>and</strong> speed (orange). This is the real limit of large and fast DC machines, not the torque.</p>
-    <p>Remedies: carbon brushes with a high contact resistance, coils with few turns, and above all <strong>interpoles</strong>. These are small poles between the main poles that carry the armature current and induce a voltage opposite to <span class="tex">e_r</span> in the short-circuited coil.</p>
+    <p><strong>Right.</strong> Without inductance the contact resistance alone divides the current in proportion to the two contact areas, and the current changes linearly (green). With inductance the change comes too late (red). At the end the leaving segment has almost no contact area left but still carries current. The voltage across this edge rises and it sparks. The spark burns the copper and the carbon.</p>
+    <p><strong>Click 1</strong> gives a simple test. Compare the voltage <span class="tex">e_r</span> with the drop of about 1 V at the brush contact.</p>
+    <ul>
+    <li>Reduce the speed to 1000 rpm: <span class="tex">e_r = 0.8</span> V, and the coil current reaches its end value in time. No spark.</li>
+    <li>Raise the speed: <span class="tex">T_c</span> becomes shorter and <span class="tex">e_r</span> grows. It grows with the current as well. This is the real limit of large and fast DC machines, not the torque.</li>
+    <li>Switch the interpoles on. These are small poles between the main poles that carry the armature current. They induce a voltage opposite to <span class="tex">e_r</span> in the short-circuited coil, and the current changes linearly.</li>
+    </ul>
+    <p>Other remedies are carbon brushes with a high contact resistance and coils with few turns.</p>
     <p>The curves solve <span class="tex">L_c\,di/dt + R_b\left[\frac{I_c+i}{1-t/T_c} - \frac{I_c-i}{t/T_c}\right] = 0</span> with <span class="tex">R_b = 0.04\ \Omega</span> (1 V at 25 A) and constant contact resistivity. Real brushes are not so linear, so take the shape and not the exact values.</p>
   </aside>
 </section>
@@ -894,9 +953,9 @@
     <li>Raise the load: the speed falls a little and the current grows.</li>
     <li>Lower <span class="tex">V_a</span>: the line moves in parallel to lower speeds.</li>
     <li>Reduce the field: the no-load speed rises and the line becomes less steep in torque per speed.</li>
-    <li>Choose the driven shaft: the current becomes negative and the machine generates.</li>
+    <li>Open &quot;More&quot; and choose the driven shaft: the current becomes negative and the machine generates.</li>
     </ul>
-    <p>Then press the start button and look at the current at zero speed.</p>
+    <p>Then choose &quot;Start from rest&quot; and look at the current at zero speed.</p>
   </aside>
 </section>
 

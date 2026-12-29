@@ -49,9 +49,9 @@ def cap_choice():
 def split_rotor():
     f, axs = plt.subplots(1, 2, figsize=(8.8, 6.4), gridspec_kw=dict(wspace=.12))
     def br(a, y1, y0, m, x2, r, c):
-        wire(a, (0, y1), (5.2, y1)); wire(a, (0, y0), (5.2, y0)); wire(a, (1.2, y1), (1.2, y1 - .1)); lc(a, (1.2, y0), (1.2, y1), c, 4, .26, w=min(1.6, .6 * (y1 - y0))); tx(a, 1.55, (y0 + y1) / 2, m, c, ha='left'); a.plot([1.2, 1.2], [y0, y1], 'o', color=INK, ms=6); a.add_patch(Rectangle((2.2, y1 - .2), 2, .5, fc='white', ec='none')); lc(a, (2.0, y1), (4.4, y1), c); tx(a, 3.2, y1 + .62, x2, c); res(a, (5.2, y0), (5.2, y1), c); tx(a, 5.55, (y0 + y1) / 2, r, c, ha='left', fontsize=20)
+        wire(a, (0, y1), (5.2, y1)); wire(a, (0, y0), (5.2, y0)); wire(a, (1.2, y1), (1.2, y1 - .1)); lc(a, (1.2, y0), (1.2, y1), c, 4, .26, w=min(1.6, .6 * (y1 - y0))); tx(a, 1.45, (y0 + y1) / 2 + (.35 if c != INK else 0), m, c, ha='left', fontsize=22); a.plot([1.2, 1.2], [y0, y1], 'o', color=INK, ms=6); a.add_patch(Rectangle((2.2, y1 - .2), 2, .5, fc='white', ec='none')); lc(a, (2.0, y1), (4.4, y1), c); tx(a, 3.2, y1 + .66, x2, c, fontsize=22); res(a, (5.2, y0), (5.2, y1), c); tx(a, 5.5, (y0 + y1) / 2, r, c, ha='left', fontsize=28)
     for a, t in zip(axs, ('One rotating field', 'Two rotating fields')): a.set_xlim(-.4, 7.1); a.set_ylim(-.6, 9.4); a.axis('off'); a.set_title(t, fontweight='bold')
-    br(axs[0], 6.6, 1.8, '$X_m$', '$X_2$', '$\\frac{R_2}{s}$', INK); br(axs[1], 8.1, 5, '$\\frac{X_m}{2}$', '$\\frac{X_2}{2}$', '$\\frac{R_2}{2s}$', RED); br(axs[1], 3.3, .2, '$\\frac{X_m}{2}$', '$\\frac{X_2}{2}$', '$\\frac{R_2}{2(2-s)}$', BLUE); wire(axs[1], (0, 5), (0, 3.3)); tx(axs[1], 3.2, 6.1, 'forward', RED, fontsize=15); tx(axs[1], 3.2, 1.3, 'backward', BLUE, fontsize=15); return f
+    br(axs[0], 6.6, 1.8, '$X_m$', '$X_2$', '$\\frac{R_2}{s}$', INK); br(axs[1], 8.1, 5, '$X_m/2$', '$X_2/2$', '$\\frac{R_2}{2s}$', RED); br(axs[1], 3.3, .2, '$X_m/2$', '$X_2/2$', '$\\frac{R_2}{2(2-s)}$', BLUE); wire(axs[1], (0, 5), (0, 3.3)); tx(axs[1], 3.3, 5.75, 'forward', RED, fontsize=19); tx(axs[1], 3.3, .95, 'backward', BLUE, fontsize=19); return f
 
 @fig('EE362/B08_two_slips')
 def two_slips():

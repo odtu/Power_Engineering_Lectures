@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four ways to connect the field winding</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// One machine, four connections. Motor: 200 V, matched at 50 A and 1500 rpm. Generator: 230 V without load at constant speed. Ra = 0.2 Ω, series winding 0.1 Ω.
+// Flux from the field ampere-turns f (1 = rated) with saturation and a little remanence; armature reaction takes 4 % of the ampere-turns at 50 A.
+const V = 200, RA = .2, RS = .1, IN = 50, S = (f) => (f <= 0 ? .04 : .04 + .96 * (1 - Math.exp(-1.5 * f)) / (1 - Math.exp(-1.5))), AR = .04;
+const KEY = ['sep', 'shunt', 'series', 'comp'], NAME = { sep: 'separate', shunt: 'shunt', series: 'series', comp: 'compound' }, COL = { sep: '#1f4e9c', shunt: '#2e7d32', series: '#cf0a2c', comp: '#7b3fa0' };
+const amp = { sep: () => 1, shunt: () => 1, series: (i) => i / IN, comp: (i) => .65 + .35 * i / IN }, res = (k) => RA + (k === 'series' || k === 'comp' ? RS : 0);
+// motor: flux and torque relative to the rated point, 1 = 50 A and full flux
+const motor = (k, i) => { const e0 = (V - res(k) * IN) / S(1 - AR), F = S(amp[k](i) - AR * i / IN); return [F / S(1 - AR) * i / IN, 1500 * (V - res(k) * i) / F / e0]; };
+// generator: highest voltage that satisfies Vt = E(f) − (Ra + Rs) I; the shunt field follows Vt, the series field follows I
+const gen = (k, i) => { const f = (v) => ({ sep: 1, shunt: v / 230, series: i / IN, comp: v / 230 + .235 * i / IN }[k] - AR * i / IN), h = (v) => 230 * S(f(v)) - res(k) * i - v; let b = 320; while (b > 0 && h(b) < 0) b -= .5; return b > 0 ? b : 0; };
+const MOT = {}, GEN = {}; for (const k of KEY) { MOT[k] = []; for (let i = 1; i <= 110; i += .5) { const q = motor(k, i); if (q[1] < 3400 && q[0] <= 2) MOT[k].push(q); } GEN[k] = []; for (let i = 0; i <= 75; i++) GEN[k].push([i, gen(k, i)]); }
+const SAY = { sep: ['speed nearly constant, best control', 'voltage falls a little'], shunt: ['speed nearly constant', 'excites itself, voltage falls more'], series: ['high starting torque, never without load', 'voltage depends on the load'], comp: ['high starting torque, safe without load', 'constant voltage possible'] };
+Anim({ w: 1000, h: 384, speed: 1,
+  controls: { k: { label: 'Field winding', options: { sep: 'Separately', shunt: 'Shunt', series: 'Series', comp: 'Compound' }, value: 'series' } },
+  draw(g, t, p) {
+    const K = C4(g), { C, ctx: x } = g, k = p.k, bg = '#f8f8f9', T = 92, B = 300, M = 196, ph = 55 * t, OR = C.orange, W = (q, c = C.red, f = 1) => K.wire(q, true, f * ph, c, 3); K.card(0, 0, 336, 384, bg);
+    g.text({ sep: 'Separately excited', shunt: 'Shunt', series: 'Series', comp: 'Compound' }[k], 16, 22, { size: 23, bold: true }); g.text({ sep: 'I_f = V_f / R_f', shunt: 'I_f = V_t / R_f', series: 'I_f = I_a', comp: 'both windings' }[k], 322, 22, { size: 21, align: 'right', color: OR, bold: true });
+    const ax = 186, fx = k === 'sep' ? 268 : 276, ser = k === 'series' || k === 'comp', par = k === 'shunt' || k === 'comp';
+    W([[36, T], [ax, T], [ax, B], [36, B]]); K.arm(ax, M, 40, C.ink, 2 * t); g.text('E_a', ax, M, { math: true, size: 23, align: 'center', color: C.blue });
+    if (ser) { x.fillStyle = bg; x.fillRect(k === 'comp' ? 118 : 74, T - 14, k === 'comp' ? 50 : 74, 28); K.ind(k === 'comp' ? [112, T] : [70, T], k === 'comp' ? [172, T] : [152, T], OR, 4.6, 1, k === 'comp' ? 6 : 9); }
+    if (par) { const u = k === 'comp' ? 78 : ax, top = k === 'comp' ? 54 : T; W(k === 'comp' ? [[u, T], [u, top], [fx, top], [fx, B], [ax, B]] : [[ax, T], [fx, T], [fx, B], [ax, B]], OR, .5); x.fillStyle = bg; x.fillRect(fx - 14, M - 40, 28, 80); K.ind([fx, M - 44], [fx, M + 44], OR, 3.4, 1, 9.5); K.dot([u, T], [ax, B]); }
+    if (k === 'sep') { W([[fx + 44, 132], [fx, 132], [fx, 260], [fx + 44, 260]], OR, .5); x.fillStyle = bg; x.fillRect(fx - 14, M - 40, 28, 80); K.ind([fx, M - 44], [fx, M + 44], OR, 3.4, 1, 9.5); K.term([fx + 44, 132], [fx + 44, 260]); g.text('V_f', fx + 34, M, { math: true, size: 22, color: OR, align: 'center' }); }
+    K.term([36, T], [36, B]); K.pm([36, T + 28], [36, B - 28], 'V_t', C.blue, 25); g.text('I_a', k === 'series' ? 56 : k === 'comp' ? 100 : k === 'shunt' ? ax - 22 : 108, T - (k === 'comp' ? -26 : k === 'shunt' ? -30 : 22), { math: true, size: 23, color: C.red, align: 'center' }); g.text('field winding', 168, 350, { size: 18, align: 'center', color: OR });
+    // both characteristics, the chosen machine in front
+    const plot = (L, ttl, X, Y, xs, ys, D, xl, say) => {
+      const a = g.axes(L, 46, 244, 252, X, Y, '', ''); g.text(ttl, L + 122, 16, { size: 21, bold: true, align: 'center' }); for (const [v, s] of ys) { g.line([a.at(X[0], v), a.at(X[1], v)], '#ececec', 1.2); g.text(s, L - 8, a.Y(v), { size: 17, align: 'right' }); } for (const [v, s] of xs) a.tick(v, s); g.text(xl, L + 122, 338, { size: 18, align: 'center', color: C.grey });
+      for (const m of [...KEY.filter((q) => q !== k), k]) g.line(D[m].map(([u, v]) => a.at(u, v)), m === k ? COL[m] : '#c2c2c2', m === k ? 4.4 : 2.2); g.text(say, L + 112, 368, { size: 19, bold: true, align: 'center', color: COL[k] }); return a; };
+    const a = plot(400, 'As motor: speed', [0, 2], [0, 3400], [[.5, '0.5'], [1, '1'], [1.5, '1.5'], [2, '2']], [[1500, '1500'], [3000, '3000 rpm'.replace(' rpm', '')]], MOT, 'torque / rated torque', SAY[k][0]); g.circle(...a.at(1, 1500), 5, C.ink); if (k === 'series') g.text('no load: runs away', a.X(.42), a.Y(3150), { size: 17, color: C.red });
+    const b = plot(732, 'As generator: V_t', [0, 75], [0, 290], [[25, '25'], [50, '50 A'], [75, '75']], [[100, '100 V'], [230, '230 V']], GEN, 'load current', SAY[k][1]); g.line([b.at(50, 0), b.at(50, 290)], '#a5a5a5', 1.2, [4, 4]);
+  } });
+</script>
+</body>
+</html>

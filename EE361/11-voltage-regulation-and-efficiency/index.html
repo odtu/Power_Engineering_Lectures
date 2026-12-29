@@ -45,17 +45,21 @@
 
 <section class="slide" data-title="Voltage Regulation">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Voltage Regulation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.15">
     <div class="txt">
       <p class="t1"><span class="tex d">\frac{V_{2(No\;Load)}-V_{2(Full\;Load)}}{V_{2(Full\;Load)}}</span></p>
       <p class="t1" data-step="1">Smaller regulation is better.</p>
       <p class="t1" data-step="1">Regulation of an ideal transformer = 0</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C2_regulation_meters.svg" alt="The voltmeter on the secondary reads 238.4 V without load and 230 V at full load" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Regulation is the change of voltage divided by the full-load voltage, usually given in per cent:</p>
     <p><span class="tex d">\mathrm{Reg} = \frac{V_{2,NL} - V_{2,FL}}{V_{2,FL}} \times 100</span></p>
-    <p>Small is good, because the customer sees a constant voltage. An ideal transformer has zero.</p>
+    <p><strong>The figure</strong> shows how to measure it. The source voltage stays the same. With the switch open the voltmeter reads 238.4 V. Close the switch, and the load current makes a voltage drop inside the transformer: the reading falls to 230 V. The regulation is 3.65 %. The values are calculated for a 10 kVA transformer with 4 % impedance at 0.8 power factor lagging.</p>
+    <p><strong>Click 1.</strong> Small is good, because the customer sees a constant voltage. An ideal transformer has zero.</p>
     <p>Use magnitudes here, not phasors. The phase angle between the two voltages does not matter to the load. A typical mistake is to calculate the complex difference first and then take its magnitude; this gives the drop on the impedance, not the regulation.</p>
   </aside>
 </section>
@@ -100,17 +104,22 @@
 
 <section class="slide" data-title="Voltage Regulation">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Voltage Regulation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2">
     <div class="txt">
       <ul><li class="t1"> Inductive: <span class="tex">V_{reg}&gt;0</span> </li>
         <li class="t1" data-step="1"> Resistive: <span class="tex">V_{reg}&gt;0</span> </li>
         <li class="t1" data-step="2"> Capacitive: <span class="tex">V_{reg} = ?</span> </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/C2_three_loads.svg" alt="Output voltage against load current for an inductive, a resistive and a capacitive load" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Take the part of the drop that lies along <span class="tex">V_R</span>, with <span class="tex">\varphi</span> positive for a lagging load:</p>
     <p><span class="tex d">\mathrm{Reg} \approx \frac{I\,(R_{eq}\cos\varphi + X_{eq}\sin\varphi)}{V}</span></p>
-    <p>For inductive and resistive loads both terms are positive or zero, so the regulation is positive. For a capacitive load <span class="tex">\sin\varphi</span> is negative. The regulation is still positive for a slightly leading load, becomes zero when <span class="tex">\tan|\varphi| = R_{eq}/X_{eq}</span>, and is negative beyond that point. So the answer to the question mark is: it can have either sign.</p>
+    <p>For inductive loads and for resistive loads (<strong>click 1</strong>) both terms are positive or zero, so the regulation is positive. For a capacitive load (<strong>click 2</strong>) <span class="tex">\sin\varphi</span> is negative. Think about the sign before the next click.</p>
+    <p><strong>Click 3</strong> shows the output voltage of the same transformer with the three loads. The source voltage is constant. The inductive load pulls the voltage down by almost 4 % at rated current, the resistive load by 2 %. With the capacitive load the voltage rises above its no-load value, so the regulation is negative.</p>
+    <p>A capacitive load does not always give a negative value. The regulation is still positive for a slightly leading load, becomes zero when <span class="tex">\tan|\varphi| = R_{eq}/X_{eq}</span>, and is negative beyond that point.</p>
   </aside>
 </section>
 
@@ -236,15 +245,19 @@
 
 <section class="slide" data-title="Transformer Efficiency">
   <div class="sh"><div><div class="kicker"><b>Voltage Regulation and Efficiency</b></div><h2>Transformer Efficiency</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <div class="callout"><span class="tex d">\mathrm{Efficiency (\eta) = \frac{Pout}{Pin}}</span></div>
       <p class="t1"><span class="tex d">\mathrm{Efficiency (\eta) = \frac{Pin - Losses}{Pin}}</span></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C2_efficiency_measured.svg" alt="With instruments of 1 percent, the ratio of the two powers is uncertain by 4 points, the value from the losses by 0.1 points" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>The same definition written from the input side: output equals input minus losses. Use this form when the input is known, and the form with <span class="tex">P_{out} + \mathrm{Losses}</span> when the load is known.</p>
-    <p>Both give the same number. Choose the one that uses the data you have, and do not mix them in one calculation.</p>
+    <p>The same definition written from the input side: output equals input minus losses. Use this form when the input is known, and the form with <span class="tex">P_{out} + \mathrm{Losses}</span> when the load is known. Both give the same number. Do not mix them in one calculation.</p>
+    <p><strong>The figure</strong> shows why we write the losses at all. The transformer of the last slide gives 8000 W and loses 290 W. Suppose every reading may be wrong by 1 %. If you divide two wattmeter readings, the result lies anywhere between 94.6 and 98.5 %. If you measure the losses instead, a 1 % error of 290 W is only 3 W, and the efficiency is known within less than 0.1 points.</p>
+    <p>This is the reason why the efficiency of a transformer is found from the open-circuit and the short-circuit test, not by loading it.</p>
   </aside>
 </section>
 

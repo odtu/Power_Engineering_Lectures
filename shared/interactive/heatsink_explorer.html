@@ -46,7 +46,7 @@
   <div class="curves"><svg id="rp" role="img" aria-label="Heat sink thermal resistance versus number of fins, and the share of convection and radiation"></svg></div>
 
   <div class="controls">
-    <div class="buttons"><button data-air="nat">Natural</button><button data-air="forced">Fan</button><span class="sep"></span><button id="sweep">▶ Add fins</button><button id="best">Best</button></div>
+    <div class="buttons"><button data-air="nat">Natural</button><button data-air="forced">Fan</button><span class="sep page"></span><button id="sweep" class="page">▶ Add fins</button><button id="best" class="page">Best</button></div>
     <div class="slider"><label for="n">fins n = <span id="nv"></span></label><input id="n" type="range" min="2" max="40" step="1"></div>
     <div class="slider"><label for="h">height H = <span id="hv"></span></label><input id="h" type="range" min="10" max="80" step="1"></div>
     <div class="slider" id="ubox"><label for="u">air = <span id="uv"></span></label><input id="u" type="range" min="0.5" max="6" step="0.1"></div>
@@ -56,7 +56,7 @@
       <div class="slider"><label for="p">heat P = <span id="pv"></span></label><input id="p" type="range" min="5" max="150" step="1"></div>
       <div class="slider"><label for="l">length L = <span id="lv"></span></label><input id="l" type="range" min="50" max="300" step="5"></div>
       <div class="slider"><label for="w">width W = <span id="wv"></span></label><input id="w" type="range" min="40" max="200" step="5"></div>
-      <div class="buttons"><button id="reset">Slide example</button></div>
+      <div class="buttons"><button id="reset" class="page">Slide example</button></div>
     </div>
   </div>
 
@@ -157,7 +157,7 @@
   const raw = (x, y, z) => [x * ca - z * sa, -(y * ce - x * se * sa - z * se * ca)];
   let air3 = null, phase = 0;
   function drawSink(r, n, W, H, L) {
-    const svg = $('dp'), [VW, VH] = size(svg, 284), fan = air === 'forced', Tb = r.Ts, Tt = TA + (r.Ts - TA) * r.tip, lo = fan ? -L * .1 - .028 : -.034;
+    const svg = $('dp'), [VW, VH] = size(svg, EMB ? 262 : 284), fan = air === 'forced', Tb = r.Ts, Tt = TA + (r.Ts - TA) * r.tip, lo = fan ? -L * .1 - .028 : -.034;
     const box = [[0, 0], [W, 0]].flatMap(([x]) => [lo, L + .022].flatMap(y => [-TB, H].map(z => raw(x, y, z)))), xs = box.map(p => p[0]), ys = box.map(p => p[1]), bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
     const sc = Math.min(2100, (VW - 190) / bw, (VH - 6) / bh), ox = 92 + (VW - 190 - bw * sc) / 2 - Math.min(...xs) * sc, oy = 3 + (VH - 6 - bh * sc) / 2 - Math.min(...ys) * sc, P = (x, y, z) => { const p = raw(x, y, z); return [ox + p[0] * sc, oy + p[1] * sc]; };
     // colour gradient from the base (z = 0) to the tip (z = H), square to the lines of equal temperature
@@ -202,11 +202,11 @@
     let g = pn.s; const xs = nm > 45 ? 10 : 5; for (let k = xs; k <= nm; k += xs) g += ln(X(k), Y0, X(k), Y0 + 5, '#9a9a9a', 1) + T(X(k), Y0 + 21, k, { a: 'middle', fs: 15, c: MU });
     g += T((X0 + X1) / 2, Y0 + 41, 'number of fins', { a: 'middle', c: MU });
     // green field: this heat sink is good enough
-    if (TARGET < ymax) g += rc(X0, Y(TARGET), X1 - X0, Y0 - Y(TARGET), '#edf5ee') + ln(X0, Y(TARGET), X1, Y(TARGET), GN, 1.6, '7 5') + T(X0 + 8, Y0 - 9, 'good enough for the example: below 1.45 K/W', { c: GN, fs: 15 });
+    if (TARGET < ymax) g += rc(X0, Y(TARGET), X1 - X0, Y0 - Y(TARGET), '#edf5ee') + ln(X0, Y(TARGET), X1, Y(TARGET), GN, 1.6, '7 5') + T(X0 + 8, Y0 - 9, 'the example needs less than 1.45 K/W', { c: GN, fs: 15 });
     const clip = i => pts.filter((p, j) => p[i] <= ymax || pts[j + 1] && pts[j + 1][i] <= ymax || pts[j - 1] && pts[j - 1][i] <= ymax).map(p => [X(p[0]), pn.y(p[i])]);
     g = `<defs><clipPath id="cp"><rect x="${X0}" y="${Y1}" width="${X1 - X0}" height="${Y0 - Y1}"/></clipPath></defs>` + g + `<g clip-path="url(#cp)">` + pa(poly(clip(2)), BL, 2, '7 5') + pa(poly(clip(1)), INK, 3) + '</g>';
-    g += ln(X(best[0]), Y(best[1]), X(best[0]), Y0, GN, 1.2, '3 4') + ci(X(best[0]), Y(best[1]), 6, GN);
-    const near = best[0] > n && X(best[0]) - X(n) < 150 && X(n) > X0 + 128 && Y(cur.R) < Y0 - 60, right = near || X(n) > X1 - 130, lab = near || Y(cur.R) < Y1 + 40; g += ci(X(n), Y(cur.R), 8, '#fff', RD, 3.4) + T(X(n) + (right ? -14 : 14), Y(cur.R) + (lab ? 24 : -12), `n = ${n}: ${f2(cur.R)} K/W`, { a: right ? 'end' : 'start', c: RD, w: 700 });
+    g += ln(X(best[0]), Y(best[1]), X(best[0]), Y0 - 28, GN, 1.2, '3 4') + ci(X(best[0]), Y(best[1]), 6, GN);
+    const near = best[0] > n && X(best[0]) - X(n) < 150 && X(n) > X0 + 128 && Y(cur.R) < Y0 - 60, right = near || X(n) > X1 - 130, lab = near || Y(cur.R) < Y1 + 40 || n > best[0] && !right; g += ci(X(n), Y(cur.R), 8, '#fff', RD, 3.4) + T(X(n) + (right ? -14 : 14), Y(cur.R) + (lab ? 24 : -12), `n = ${n}: ${f2(cur.R)} K/W`, { a: right ? 'end' : 'start', c: RD, w: 700 });
     g += T(X1, Y1 - 8, 'dashed: without radiation', { a: 'end', c: BL });
     if (best[0] !== n) { const low = Y(best[1]) < Y0 - 60; g += T(Math.min(X(best[0]) + (low ? 8 : 0), X1 - (low ? 90 : 45)), Y(best[1]) + (low ? 25 : Math.abs(X(best[0]) - X(n)) < 240 ? -36 : -13), `best: ${best[0]} fins`, { a: low ? 'start' : 'middle', c: GN, w: 700 }); }
     // how the heat leaves
@@ -232,7 +232,7 @@
     let t;
     if (air === 'nat' && r.s < 6e-3 && n > best[0]) t = `Fins ${f1(r.s * 1e3)} mm apart are <b>too close</b>: the warm air layers of neighbouring fins merge and the channel chokes. More area, but less air, so R<sub>sa</sub> rises again.`;
     else if (air === 'nat' && eps < 0.2) t = `A ${eps === 0.1 ? 'bare' : 'polished'} surface (ε = ${eps}) hardly radiates: only ${f0(fr * 100)} % of the heat leaves by radiation. Black anodizing (ε = 0.86) carries a large share in natural convection.`;
-    else if (air === 'nat' && fr > 0.2) t = `Radiation carries ${f0(fr * 100)} % of the heat: h<sub>rad</sub> = ${f1(r.hr)} W/(m²·K) is similar to h<sub>conv</sub> = ${f1(r.h)}. That is why naturally cooled heat sinks are <b>black anodized</b>.`;
+    else if (air === 'nat') t = `Each fin adds area but narrows the channels, so <b>${best[0]} fins</b> are best here. Radiation carries ${f0(fr * 100)} % of the heat: without a fan it pays to make the heat sink black.`;
     else if (air === 'forced' && fr < 0.08) t = `With ${U.toFixed(1)} m/s of air, h<sub>conv</sub> = ${f1(r.h)} W/(m²·K) and radiation is only ${f0(fr * 100)} %: the colour hardly matters. Many thin fins do. (A real fan loses flow through dense fins: check its curve.)`;
     else if (r.eta < 0.75) t = `Fin efficiency is only ${f0(r.eta * 100)} %: the fin tips are much cooler than the base, so the extra height adds little. Thicker fins or copper help more than taller fins.`;
     else t = `Each fin adds area but narrows the channels. Change n and watch the trade-off; the green dot is the best fin count for this size and air flow.`;

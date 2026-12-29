@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Step of the duty cycle: formula against the switching buck converter</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// ideal buck of the example: Vd = 8 V, D = 0.625, L = 5 µH, C = 2 mF, here at 50 kHz so that the ripple can be seen. Times in µs, the step comes at t = 0
+const VD = 8, D0 = .625, L = 5e-6, CC = 2e-3, TS = 20e-6, NB = 5, NA = 95, w0 = 1 / Math.sqrt(L * CC); let key = '', M;
+function solve(R, dd) {
+  const k = R + '/' + dd; if (k === key) return M; key = k; const N = 40, one = (x, d, rec, t0) => { let [i, v] = x; for (const [s, w] of [[VD, d * TS], [0, (1 - d) * TS]]) { const h = w / N; for (let n = 0; n < N; n++) { const f = (i, v) => [(s - v) / L, (i - v / R) / CC], a = f(i, v), b = f(i + h / 2 * a[0], v + h / 2 * a[1]), c = f(i + h / 2 * b[0], v + h / 2 * b[1]), e = f(i + h * c[0], v + h * c[1]); i += h / 6 * (a[0] + 2 * b[0] + 2 * c[0] + e[0]); v += h / 6 * (a[1] + 2 * b[1] + 2 * c[1] + e[1]); t0 += h; if (rec && n % 10 === 9) rec.push([t0 * 1e6, i, v]); } } return [i, v]; };
+  // periodic start: x = P x + q, solved from three trial points
+  const q = one([0, 0], D0), a = one([1, 0], D0), b = one([0, 1], D0), P = [a[0] - q[0], b[0] - q[0], a[1] - q[1], b[1] - q[1]], det = (1 - P[0]) * (1 - P[3]) - P[1] * P[2]; let x = [((1 - P[3]) * q[0] + P[1] * q[1]) / det, ((1 - P[0]) * q[1] + P[2] * q[0]) / det];
+  const S = [[-NB * 20, ...x]]; for (let n = -NB; n < NA; n++) x = one(x, n < 0 ? D0 : D0 + dd, S, n * TS);
+  const al = 1 / (2 * R * CC), wd = Math.sqrt(w0 * w0 - al * al), v = (t) => (t <= 0 ? 0 : VD * dd * (1 - Math.exp(-al * t) * (Math.cos(wd * t) + al / wd * Math.sin(wd * t)))), dv = (t) => (t <= 0 ? 0 : VD * dd * Math.exp(-al * t) * (al * al / wd + wd) * Math.sin(wd * t));
+  return (M = { S, v: (t) => VD * D0 + v(t * 1e-6), i: (t) => VD * D0 / R + CC * dv(t * 1e-6) + v(t * 1e-6) / R, os: Math.exp(-al * Math.PI / wd), xi: al / w0 });
+}
+Anim({ w: 760, h: 610,
+  controls: { r: ['Load R', .1, .4, .05, .2, ' Ω'], dd: ['Step of d', .01, .06, .01, .05, ''] },
+  draw(g, t, p) {
+    const { C } = g, m = solve(p.r, p.dd), T0 = -100, T1 = 1900, T = Math.min(T1, T0 + (t % 9) * 330), X = 84, W = 620, dv = VD * p.dd, di = 1.35 * dv * Math.sqrt(CC / L) + 4.2, I0 = VD * D0 / p.r, If = dv / p.r;
+    const a = g.axes(X, 44, W, 54, [T0, T1], [.55, .75], '', ''), b = g.axes(X, 148, W, 185, [T0, T1], [I0 - di * .8, I0 + di + If], '', ''), c = g.axes(X, 388, W, 185, [T0, T1], [5 - .15 * dv, 5 + 2.08 * dv], 't (µs)', '');
+    g.line([a.at(T0, D0), a.at(0, D0), a.at(0, D0 + p.dd), a.at(T1, D0 + p.dd)], C.ink, 3); g.text('duty cycle d', X + 14, 16, { size: 19 }); g.text((D0 + p.dd).toFixed(3), a.X(T1) - 4, a.Y(D0 + p.dd) - 15, { size: 18, align: 'right' }); g.text('0.625', a.X(T0) - 8, a.Y(D0), { size: 17, align: 'right' });
+    const show = (f, k, F, col, nm, y0, unit, dig) => { g.line([f.at(T0, y0), f.at(T1, y0)], C.light, 1.2, [4, 4]); const q = []; for (const s of m.S) { if (s[0] > T) break; q.push(f.at(s[0], s[k])); } f.plot(F, C.light, 2, T0, T1, 500); if (q.length > 1) g.line(q, col, k === 1 ? 1.7 : 5); g.ctx.setLineDash([]); if (T > T0 + 5) { const z = []; for (let i = 0; i <= 500; i++) z.push(f.at(T0 + (T - T0) * i / 500, F(T0 + (T - T0) * i / 500))); g.line(z, C.purple, 2.6, [9, 6]); } g.text(nm, 40, f.Y(y0) - 26, { math: true, size: 23, align: 'center', color: col }); g.text(y0.toFixed(dig) + unit, X - 8, f.Y(y0), { size: 17, align: 'right' }); };
+    show(b, 1, m.i, C.red, 'i_L', I0, ' A', Math.abs(I0 - Math.round(I0)) > .01 ? 1 : 0); show(c, 2, m.v, '#7f9fd0', 'v_o', 5, ' V', 0); const vf = 5 + dv; g.line([c.at(0, vf), c.at(T1, vf)], C.light, 1.2, [4, 4]); g.text(vf.toFixed(2) + ' V', X - 8, c.Y(vf), { size: 17, align: 'right' });
+    for (const u of [0, 500, 1000, 1500]) c.tick ? (g.line([[c.X(u), 573], [c.X(u), 568]], C.ink, 1.4), g.text('' + u, c.X(u), 592, { size: 17, align: 'center' })) : 0;
+    g.text('inductor current', X + 14, 124, { size: 19, color: C.red }); g.text('output voltage', X + 14, 364, { size: 19, color: '#4a72b0' }); g.text('dashed: formula   solid: switching circuit', X + W + 10, 124, { size: 18, align: 'right', color: C.purple });
+  },
+  info: (p) => { const m = solve(p.r, p.dd), top = Math.max(...m.S.map((s) => s[2])); return `T<sub>p</sub>: ξ = ${m.xi.toFixed(2)}, peak <b>${(5 + VD * p.dd * (1 + m.os)).toFixed(2)} V</b>. Switching circuit: peak <b>${top.toFixed(2)} V</b>.`; },
+});
+</script>
+</body>
+</html>

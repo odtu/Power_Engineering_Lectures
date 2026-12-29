@@ -100,7 +100,13 @@ The left system has a mass with a spring and a damper, the right one is a series
 
 $$F=M\frac{d^2x}{dt^2}+B\frac{dx}{dt}+Kx\qquad V=L\frac{di}{dt}+Ri+\frac1C\int i\,dt$$
 
-Replace $dx/dt$ by the speed and compare term by term: $F\leftrightarrow V$, $M\leftrightarrow L$, $B\leftrightarrow R$, $K\leftrightarrow 1/C$. This is the impedance analogy of the previous table.
+Replace $dx/dt$ by the speed and compare term by term: $F\leftrightarrow V$, $M\leftrightarrow L$, $B\leftrightarrow R$, $K\leftrightarrow 1/C$. Partners have the same colour. This is the impedance analogy of the previous table.
+
+In the picture both systems have the same numbers: 2 kg and 2 H, 20 N and 20 V. A constant force and a constant voltage are switched on at $t=0$. The speed and the current follow the same curve, and so do the position and the charge.
+
+- The mass keeps its speed as the coil keeps its current. Both start slowly.
+- The spring stops the mass as the charged capacitor stops the current. In the end $x=F/K$ and $q=CV$.
+- The damper and the resistance take the energy out. Move the first slider to zero: the oscillation never ends. At 20 it disappears.
 
 All results for the RLC circuit can be used at once. The resonance $\omega_0=\dfrac{1}{\sqrt{LC}}$ becomes $\omega_0=\sqrt{\dfrac{K}{M}}$.
 
@@ -156,8 +162,8 @@ With the first settings: $\frac{1}{2\pi}\sqrt{1000\,(10+5)}=19.5$ Hz.
 
 **Try it**
 
-- Start at a low frequency: both discs swing together, and the shaft hardly twists.
-- Move to 19.5 Hz: the discs swing **against** each other. The shaft torque becomes many times larger than the ripple. Shafts and couplings break in this way.
+- The page starts at 19.5 Hz: the discs swing **against** each other. The shaft torque becomes many times larger than the ripple. Shafts and couplings break in this way.
+- Move to a low frequency: both discs swing together, and the shaft hardly twists.
 - Go to 50 Hz: the load stands almost still. The motor inertia absorbs the ripple.
 - Make the shaft stiffer: the resonance moves to the right. A factor of 4 in $K$ doubles $f_0$.
 
@@ -318,7 +324,7 @@ $$\alpha_L=\frac{N\,T}{N^2J_m+J_L}$$
 - **Large $N$**: the motor turns very fast and uses most of its torque for its own rotor.
 - **Best**: $N=\sqrt{J_L/J_m}$. Then the reflected load inertia $J_L/N^2$ equals $J_m$. This is *inertia matching*.
 
-With the first settings the best ratio is 7.1 and the acceleration rises from 9.3 to 17.7 rad/s². The maximum is flat, so a ratio between 5 and 10 is nearly as good. This holds for pure acceleration; with a load torque the best ratio is larger.
+The motor torque is 5 N·m. With the first settings the best ratio is 7.1 and the acceleration rises from 9.3 to 17.7 rad/s². The maximum is flat, so a ratio between 5 and 10 is nearly as good. This holds for pure acceleration; with a load torque the best ratio is larger.
 
 ## 37. Coupling Mechanisms
 The pinion is the small gear on the shaft, the rack is the straight toothed bar. The pinion with the radius $r$ turns rotation into linear motion:

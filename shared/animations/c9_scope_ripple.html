@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ringing or ripple? The same 12 V output with a wrong and a right measurement</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// Output of the buck: 100 kHz ripple (capacitor and ESR, 80 mV p-p) + 50 MHz ringing at every switching edge. Example amplitudes: 60 mV really on the output, 260 mV picked up by the loop of a 15 cm ground lead.
+// The 20 MHz limit of the scope is a first-order low-pass: 50 MHz leaves 37 %. The ringing is drawn with fewer cycles than it has.
+const T = 10, D = .25, RIP = 80, TAU = .5, FR = 3.2;                              // µs, mV; drawn ring frequency in MHz
+const tri = (s) => { s = ((s % 1) + 1) % 1; return s < D ? s / D - .5 : .5 - (s - D) / (1 - D); };
+const ring = (u, k) => { let v = 0; for (let n = -1; n <= 3; n++) for (const [e, sg] of [[0, 1], [D, -1]]) { const d = u - (n + e) * T; if (d > 0 && d < 5) v += sg * Math.exp(-d / TAU) * Math.sin(2 * Math.PI * FR * d); } return v * k / .80; };
+const AMP = { lead: 320, spring: 60, own: 260 }, GAIN = { full: 1, lim: .37 };
+const sig = (u, p) => (p.probe === 'own' ? 0 : RIP * tri(u / T)) + ring(u, AMP[p.probe] / 2 * GAIN[p.bw]);
+Anim({ w: 1200, h: 452, speed: 1,
+  controls: { probe: { label: 'Probe', options: { lead: 'Long ground lead', spring: 'Ground spring', own: 'Tip on its own ground' }, value: 'lead' }, bw: { label: 'Scope bandwidth', options: { full: 'Full', lim: '20 MHz' }, value: 'full' } },
+  info: (p) => (p.probe === 'own' ? 'The tip touches its own ground, so the voltage is zero. Whatever you still see is <b>pickup</b> in the loop of the lead.' : p.probe === 'lead' ? (p.bw === 'full' ? 'The spikes are 50 MHz ringing, mostly picked up by the loop of the ground lead. They are <b>not ripple</b>.' : 'The limit removes most of the ringing, but the loop still picks up some. Use the ground spring.') : p.bw === 'full' ? 'Almost no loop: the pickup is gone. What remains of the ringing is really on the output.' : 'This is the <b>ripple</b> at 100 kHz: compare this value with the 120 mV limit.'),
+  draw(g, t, p) {
+    const { C, ctx: x } = g, Y = '#d97706';
+    // the board and the probe
+    const iso = (a, b, z = 0) => [40 + a * .86 + b * .5, 320 + a * .0 - b * .42 - z]; const face = (q, f, w = 1.6) => g.poly(q, f, C.ink, w);
+    face([iso(0, 0), iso(330, 0), iso(330, 170), iso(0, 170)], '#dcebdd'); face([iso(0, 0), iso(330, 0), iso(330, 0, -14), iso(0, 0, -14)], '#b5d0b8'); face([iso(330, 0), iso(330, 170), iso(330, 170, -14), iso(330, 0, -14)], '#9dbea1');
+    face([iso(20, 45), iso(300, 45), iso(300, 75), iso(20, 75)], '#eab676', 1.2); face([iso(20, 105), iso(300, 105), iso(300, 135), iso(20, 135)], '#eab676', 1.2); g.text('−', ...iso(36, 60), { size: 22, align: 'center', bold: true }); g.text('+', ...iso(36, 120), { size: 22, align: 'center', bold: true });
+    { const [cx, cy] = iso(235, 92), r = 34; x.fillStyle = '#d9dde3'; x.strokeStyle = C.ink; x.lineWidth = 1.8; x.beginPath(); x.ellipse(cx, cy, r, 15, 0, 0, Math.PI); x.lineTo(cx - r, cy - 74); x.ellipse(cx, cy - 74, r, 15, 0, Math.PI, 0, true); x.lineTo(cx + r, cy); x.fill(); x.stroke(); x.fillStyle = '#eef0f3'; x.beginPath(); x.ellipse(cx, cy - 74, r, 15, 0, 0, 2 * Math.PI); x.fill(); x.stroke(); g.text('C_o', cx, cy - 28, { size: 20, math: true, align: 'center' }); }
+    g.text('12 V output', ...iso(215, 18), { size: 18, align: 'center' }); g.text('50 MHz field of the switching loop', 40, 358, { size: 17, color: C.purple });
+    const tip = iso(120, 120, 3), gnd = iso(120, 60, 3), top = [tip[0] - 6, 96], own = p.probe === 'own';
+    // field lines through the loop of the ground lead
+    const field = (a) => { x.globalAlpha = a; for (let k = 0; k < 3; k++) { const s = Math.sin(t * 5); const bx = 52 + 26 * k; g.arrow(bx, 222 + 26 * s, bx, 222 - 26 * s, C.purple, 3); } x.globalAlpha = 1; };
+    const tx = own ? gnd[0] : tip[0], ty = own ? gnd[1] : tip[1], hx = tx - 4, hy = ty - 74; // probe body stands on the tip
+    if (p.probe !== 'spring') { g.poly([[hx - 8, hy + 6], [hx - 92, hy + 14], [hx - 100, hy + 110], [gnd[0], gnd[1]], [hx, hy + 40]], 'rgba(123,63,160,.16)'); g.line([[hx - 8, hy + 6], [hx - 60, hy + 2], [hx - 96, hy + 40], [hx - 92, hy + 108], [hx - 40, gnd[1] + 16], [gnd[0], gnd[1]]], C.ink, 4); g.text('pickup', hx - 52, hy + 26, { size: 17, color: C.purple, align: 'center', bold: true }); for (const dx of [-72, -48, -24]) { const s = 20 * Math.sin(t * 5); g.arrow(hx + dx, hy + 66 + s, hx + dx, hy + 66 - s, C.purple, 3); } }
+    else { g.line([[hx + 2, hy + 30], [gnd[0] - 14, gnd[1] - 26], [gnd[0], gnd[1]]], C.ink, 3.4); }
+    g.line([[tx, ty], [tx, ty - 30]], C.ink, 4); g.poly([[tx - 5, ty - 28], [tx + 5, ty - 28], [tx + 13, ty - 78], [tx - 13, ty - 78]], '#4a4f57', C.ink); g.poly([[tx - 13, ty - 78], [tx + 13, ty - 78], [tx + 13, ty - 190], [tx - 13, ty - 190]], '#5c626b', C.ink); g.line([[tx, ty - 190], [tx, 40], [tx + 60, 22], [440, 22]], '#333', 6); g.circle(tx, ty, 4.5, C.red); g.circle(...gnd, 4.5, C.green);
+    // the scope
+    const X = 460, Yt = 14, W = 716, H = 420; x.fillStyle = '#e4e7ec'; x.beginPath(); x.roundRect(X - 14, Yt - 10, W + 28, H + 24, 12); x.fill(); x.fillStyle = '#10212b'; x.fillRect(X, Yt, W, H); x.strokeStyle = 'rgba(255,255,255,.16)'; x.lineWidth = 1; x.beginPath(); for (let i = 1; i < 10; i++) { x.moveTo(X + W * i / 10, Yt); x.lineTo(X + W * i / 10, Yt + H); } for (let i = 1; i < 8; i++) { x.moveTo(X, Yt + H * i / 8); x.lineTo(X + W, Yt + H * i / 8); } x.stroke();
+    const cy = Yt + H / 2, mv = (v) => cy - v * H / 8 / 50, px = (u) => X + W * u / 20, L = []; let hi = -1e9, lo = 1e9; for (let i = 0; i <= 2400; i++) { const u = i / 120, v = sig(u, p); L.push([px(u), mv(v)]); hi = Math.max(hi, v); lo = Math.min(lo, v); }
+    x.fillStyle = 'rgba(70,190,100,.20)'; x.fillRect(X, mv(60), W, mv(-60) - mv(60)); g.line(L, '#ffd23f', 2.4); if (!own) g.line(Array.from({ length: 201 }, (_, i) => [px(i / 10), mv(RIP * tri(i / 100))]), 'rgba(255,255,255,.75)', 1.6, [6, 6]);
+    const vpp = hi - lo, ok = vpp <= 120; const wt = (s, a, b, o) => g.text(s, a, b, { color: '#fff', size: 18, ...o }); g.line([[X, mv(hi)], [X + W, mv(hi)]], '#ff8f8f', 1.4, [8, 6]); g.line([[X, mv(lo)], [X + W, mv(lo)]], '#ff8f8f', 1.4, [8, 6]);
+    wt('green: allowed, 120 mV p-p', X + W / 2, Yt + 18, { color: '#8fe0a5', align: 'center' }); wt('example, ringing drawn slower', X + W / 2 + 30, Yt + H - 16, { align: 'center' }); wt('50 mV/div, AC coupled', X + 12, Yt + H - 16, {}); wt('2 µs/div', X + W - 12, Yt + H - 16, { align: 'right' }); if (!own) wt('dashed: ripple alone', X + W - 12, Yt + 18, { align: 'right' }); wt(p.bw === 'lim' ? 'BW limit 20 MHz' : 'full bandwidth', X + 12, Yt + 18, { color: '#ffd23f' });
+    g.text('peak to peak:', 40, 412, { size: 21 }); g.text(vpp.toFixed(0) + ' mV', 164, 411, { size: 32, bold: true, color: own ? C.purple : ok ? C.green : C.red }); g.text(own ? 'should be 0: all pickup' : ok ? (p.bw === 'lim' && p.probe === 'spring' ? 'this is the ripple' : 'below the limit') : 'the ripple is only 80 mV', 40, 440, { size: 20, color: own ? C.purple : ok ? C.green : C.red });
+  } });
+</script>
+</body>
+</html>

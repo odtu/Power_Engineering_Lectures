@@ -1,7 +1,7 @@
 ## 2. Synchronous Machines Power
-Both formulas give the same active power per three phases. The first uses quantities that you can measure at the terminals. The second uses the internal voltage $E_f$ and the load angle.
+Both formulas give the same active power of the three phases. The first uses quantities that you can measure at the terminals. The second uses the internal voltage $E_f$ and the load angle.
 
-They are linked by the geometry of the phasor diagram, $E_f\sin\delta = X_sI_a\cos\theta$. All voltages are phase values. With line-to-line values in the second formula, leave out the factor 3.
+The figure shows the link between them. The vertical side of the orange triangle is $X_sI_a\cos\theta$, seen from the current, and $E_f\sin\delta$, seen from the voltage. All voltages are phase values. With line-to-line values in the second formula, leave out the factor 3.
 
 ## 3. What about Q (Reactive power)?
 The reactive power uses the other projection of the phasor triangle. Along the direction of $V_t$:
@@ -36,6 +36,11 @@ Follow the curve from left to right. At no load the machine supplies $Q = 0.5$. 
 ## 5. Direction of P, Q?
 $P$ follows the angle and $Q$ follows the magnitude. Over-excited means that $E_f\cos\delta$ is larger than $V_t$.
 
+**The figure** shows two voltage sources with the reactance between them.
+
+- **Above:** both voltages have the same size, but $e_f$ is ahead by $\delta = 40°$. The current is nearly in phase with the voltages, so active power flows from left to right.
+- **Below:** both voltages have the same angle, but $e_f$ is 1.5 times as large. The current lags the voltage by exactly $90°$. No active power flows, only reactive power, from the larger voltage to the smaller one.
+
 **Click 2:** the convention decides the words. A generator counts the current outwards. If this current lags, the generator supplies $Q$. A motor counts the current inwards. If this current lags, the motor absorbs $Q$, like any inductor. So the same word, lagging, belongs to opposite directions of $Q$. Think in terms of who supplies $Q$, and the confusion disappears.
 
 ## 6. Power-Reactive Power Directions
@@ -59,12 +64,14 @@ This is a special ability of the synchronous motor. It can drive a load and impr
 The phasors are to scale for $\delta = -30°$ and the same two excitations. Compare them with the generator: the $P$ arrow has turned around, the $Q$ arrows have not. The direction of $Q$ depends only on the excitation.
 
 ## 8. Direction of P, Q Summary
-The table combines the two independent choices.
+The live figure combines the two independent choices. The active field shows the present state, and the other three show an example for comparison.
 
-- **Rows:** the sign of $\delta$. $E_A$ leads for a generator and lags for a motor. The black $P$ arrow turns around.
-- **Columns:** the excitation. $E_A\cos\delta > V_\phi$ supplies $Q$, and $E_A\cos\delta < V_\phi$ consumes it. The green $Q$ arrow turns around.
+- **Rows:** the sign of $\delta$. $E_f$ leads for a generator and lags for a motor. The orange $P$ arrow turns around. In the cross-section the rotor is ahead of the upright field or behind it.
+- **Columns:** the excitation. With $E_f\cos\delta > V_t$ the machine supplies $Q$, and with $E_f\cos\delta < V_t$ it takes $Q$. The purple $Q$ arrow turns around.
 
-Read each phasor diagram from the tip of $V_\phi$. The short side of the triangle is $jX_sI_A$. It runs from $V_\phi$ to $E_A$ in the generator and from $E_A$ to $V_\phi$ in the motor, and it is always perpendicular to the current. All four combinations are possible in one machine, by changing the shaft torque and the field current.
+The page visits all four fields by itself. Move a slider to stop it. The shaft power changes the row, and the field current changes the column.
+
+Read each phasor diagram from the tip of $V_t$. The purple side of the triangle is $jX_sI_a$. It runs from $V_t$ to $E_f$ in the generator and from $E_f$ to $V_t$ in the motor, and it is always perpendicular to the current. All values are in per unit with $V_t = X_s = 1$ and without resistance.
 
 ## 9. Standalone Operation
 Draw $V_t$ against the load current for a constant field current. All curves start at $V_t = E_f$.
@@ -82,7 +89,9 @@ At a short circuit $V_t = 0$ and all curves meet at $I_a = E_f/X_s$.
 ## 10. Standalone Operation
 The generator alone feeds the load, so nothing else holds the voltage and the frequency. The mechanical power must follow the active load to keep $f$, and the field current must follow the current and the power factor to keep $V_t$.
 
-The AVR looks after the voltage only. The frequency is controlled by the speed governor of the prime mover. A complete generating set has both.
+The live figure shows both after a load step. Choose **no AVR**: the frequency returns, but the voltage falls to about 75 %. Choose **no governor**: the voltage is held, but the speed falls until the protection opens the breaker at 47 Hz.
+
+So the AVR looks after the voltage only. The frequency is controlled by the speed governor of the prime mover. A complete generating set has both.
 
 ## 11. Synchronous Generator Connected to Infinite Bus
 On an infinite bus the frequency does not depend on $P$ and the voltage does not depend on $Q$. Both lines are horizontal for supplied and for consumed power.
@@ -95,7 +104,7 @@ The controls keep their hardware but change their meaning:
 ## 12. Synchronous Generator Connected to Infinite Bus
 $\vec{V}_t$ is fixed in size and angle by the grid. If you choose $P$ and $I_f$, everything else follows: $E_f$ from the field current, $\delta$ from $P = 3V_tE_f\sin\delta/X_s$, and $\vec{I}_a$ from this voltage equation.
 
-Use the plus sign with the current out of the machine for a generator, and the minus sign with the current into the machine for a motor.
+Use the plus sign with the current out of the machine for a generator, and the minus sign with the current into the machine for a motor. In the left diagram both drops are added to $\vec V_t$, and $E_f$ comes out ahead. In the right diagram they are subtracted, and $E_f$ comes out behind. The part $R_aI_a$ is parallel to the current, and $jX_sI_a$ is perpendicular to it.
 
 ## 13. Synchronous Generator Connected to Infinite Bus
 The two modes correspond to the two controls of the operator.
@@ -215,22 +224,24 @@ Think about each part of the machine before you go on. The stator winding gets h
 The rating plate gives an apparent power in MVA and not in MW, because the stator heating depends on the current and not on the power factor.
 
 ## 28. Operating Limits of Synchronous Machines
-- **Stator heating:** the copper loss $3I_a^2R_a$ limits the current. At fixed voltage this is a limit on $S = 3V_tI_a$.
-- **Rotor heating:** the field loss $I_f^2R_f$ limits $E_f$ and so the reactive power that the machine can supply.
-- **Mechanical input:** the prime mover cannot give more than its rated power.
-- **Stability:** with $\delta$ near $90°$ a small disturbance is enough to lose synchronism.
+The numbers in the figure show where each limit acts.
+
+1. **Stator heating:** the copper loss $3I_a^2R_a$ in the stator winding limits the current. At fixed voltage this is a limit on $S = 3V_tI_a$.
+2. **Rotor heating:** the field loss $I_f^2R_f$ in the rotor winding limits $E_f$ and so the reactive power that the machine can supply.
+3. **Mechanical input:** the turbine cannot give more than its rated power.
+4. **Stability:** the shaft pushes the rotor ahead of the field by $\delta$. With $\delta$ near $90°$ a small disturbance is enough to lose synchronism.
 
 **Click 3:** operators keep a margin, for example an angle of 30 to 45 degrees at most, because faults and load steps make the rotor swing beyond its steady angle.
 
 ## 29. Operating Limits of Synchronous Machines
-The diagram shows all limits in the plane of reactive power (horizontal) and active power (vertical). It is the phasor diagram, scaled by $3V_t/X_s$.
+The live diagram shows all limits in the plane of reactive power $Q$ (horizontal) and active power $P$ (vertical). The green area is allowed. The bars on the left show how much of each limit is used, and the part that is overloaded glows in the machine.
 
-- **Stator limit:** a circle around $O$, since $S = \sqrt{P^2 + Q^2}$ is constant.
-- **Rotor limit:** a circle around $A$. The distance $AP$ is proportional to $E_f$. $A$ lies at $Q = -3V_t^2/X_s$.
-- **Prime-mover limit:** a horizontal line.
-- **Practical stability limit:** a curve that keeps a margin to the vertical line through $A$, where $\delta = 90°$.
+- **Stator heating:** a circle around 0, since $S = \sqrt{P^2 + Q^2}$ is constant. The red arrow is proportional to $I_a$.
+- **Rotor heating:** a circle around $A$. The orange arrow from $A$ is proportional to $E_f$. $A$ lies at $Q = -3V_t^2/X_s$.
+- **Turbine:** a horizontal line, here at 0.9 pu.
+- **Stability:** a curve that keeps a margin to the vertical line through $A$, where $\delta = 90°$. Here the margin is 10 % of the rated power.
 
-The hatching marks the forbidden side, and the shaded area is allowed. At the operating point $P$ you read $\delta$ at $A$ and the power factor angle $\varphi$ at $O$. The corner where the stator and rotor circles meet corresponds to the rated power factor.
+The page moves the operating point over each limit in turn. Move a slider to stop it. With more field current the point goes to the right and reaches the rotor limit. With little field current it goes to the left, and $\delta$ grows although the power is the same. The corner where the stator and rotor circles meet is the rated point with power factor 0.8 lagging. All values are in per unit with $V_t = X_s = 1$.
 
 ## 30. Operating Limits: where do the circles come from?
 The capability chart on the previous slide follows from two equations.

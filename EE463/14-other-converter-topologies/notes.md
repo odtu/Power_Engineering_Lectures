@@ -125,11 +125,11 @@ Middle: the ripple of the output, magnified, and the line current. Right: the ha
 Go through 6, 12, 18 and 24 pulses. The distortion falls from 31 % to 15 %, 10 % and 8 %. The first step brings the most, and every further one costs another transformer and bridge.
 
 ## 17. What about harmonics?
-The table gives typical values of real installations, so they differ from the ideal $1/h$ rule.
+The figure gives typical values of real installations, so they differ from the ideal $1/h$ rule. The area of each circle is the harmonic current in percent of the fundamental, the bar is the total distortion.
 
 - A six-pulse rectifier with capacitor and no line reactor on a strong grid is far worse than the ideal: 80 % fifth harmonic, because the current comes in short pulses.
 - A line reactor of 2 to 5 % spreads the pulses and reduces the distortion to 44 % or 34 %. It is the cheapest improvement.
-- With 12 pulses small 5th and 7th harmonics remain, since the bridges never share the load perfectly.
+- With 12 pulses the 11th is the largest harmonic. Small 5th and 7th harmonics remain, since the bridges never share the load perfectly.
 - An 18-pulse rectifier or a harmonic filter comes below 5 %.
 
 ## 18. HVDC Rectifiers
@@ -176,7 +176,9 @@ The advantage is that the switches operate only once per mains period. GTOs swit
 
 **Click 4:** its field is large, slow machines: ore mills, ship propulsion, rolling mills. The output frequency is limited to about 40 % of the input frequency, because each output half wave needs enough pieces. The drawbacks are the many thyristors, a poor power factor, and input harmonics that move with the output frequency. Voltage source inverters have taken over most of the market.
 
-**The figure** compares the two ways. The usual drive has a rectifier, a dc link and an inverter: two conversions with an energy storage between them. This storage makes the output frequency independent of the input. The cycloconverter has no storage. Its converters P and N connect the load directly to the mains, so the output can only be cut from the mains voltages. This is the reason for the limit on the frequency.
+**The figure** shows both circuits with their voltages. In the upper one a rectifier makes a nearly constant dc voltage, and the inverter switches it on and off to form pulses. Their average is the red sine. The dc link makes the output frequency independent of the input.
+
+In the lower one two thyristor bridges connect one phase of the motor directly to the mains. Bridge P carries the positive half wave of the current, bridge N the negative one. The black motor voltage always follows one of the grey line voltages of the mains. A three-phase motor needs three of these circuits, 36 thyristors in all.
 
 ## 26. Cycloconverters
 The circuit consists of two controlled bridges in anti-parallel on one load. The positive converter P can carry only positive load current, the negative converter N only negative current. Together they work in all four quadrants.

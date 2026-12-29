@@ -87,12 +87,6 @@ def _buck(ax, y, on):
 def ss_states():
     f, ax = cv(-1.3, 9.0, -5.9, 3.9, .74); _buck(ax, 0, True); _buck(ax, -5.4, False); T(ax, -1.2, 3.6, 'Switch on, $dT_s$', GREEN, ha='left', fs=19, fontweight='bold'); T(ax, -1.2, -1.75, 'Switch off, $(1-d)T_s$', RED, ha='left', fs=19, fontweight='bold'); return f
 
-@fig('EE464/B14_ss_flow')
-def ss_flow():
-    f, ax = cv(-.2, 11.2, -.6, 9.3, .74)
-    for x, c, n in ((2.6, GREEN, 'on'), (8.4, RED, 'off')): bx(ax, x, 8.3, 4.6, 1.5, f'Switch {n}\n$A_{1 if n == "on" else 2},\\; B_{1 if n == "on" else 2},\\; C_{1 if n == "on" else 2}$', c, r=.12, fs=19)
-    for y, s, h in ((5.3, 'Average, weights $d$ and $1-d$\n$A = d A_1 + (1-d) A_2$', 1.7), (2.8, 'Linearise: $x = X + \\tilde{x},\\;\\; d = D + \\tilde{d}$', 1.2), (.4, '$X$ : operating point $\\qquad$ $T_p(s)$ : dynamics', 1.2)): bx(ax, 5.5, y, 9.6, h, s, r=.12, fs=19)
-    ar(ax, (2.6, 7.55), (4.4, 6.18), GREEN, lw=2.2); ar(ax, (8.4, 7.55), (6.6, 6.18), RED, lw=2.2); T(ax, 2.9, 6.75, '$d$', GREEN, fs=21); T(ax, 8.45, 6.75, '$1-d$', RED, fs=21); ar(ax, (5.5, 4.45), (5.5, 3.42)); ar(ax, (5.5, 2.2), (5.5, 1.02)); return f
 
 @fig('EE464/B14_ss_slopes')
 def ss_slopes():

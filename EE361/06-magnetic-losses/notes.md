@@ -107,9 +107,11 @@ The colour shows the current density in a round wire at high frequency: high at 
 A useful picture: the wire behaves as if all the current flowed evenly in a tube of wall thickness $\delta$. The copper in the centre is paid for, but does not work.
 
 ## 19. Skin Depth
-The main current $I$ flows upwards. It makes a field $H$ that circles inside the conductor. This field alternates, so it induces eddy currents $I_w$ in the planes along the axis.
+The conductor is cut along its axis. The main current $I$ (red) flows upwards. It makes a field $H$ (green) that circles around the axis also inside the conductor. On the right of the axis it goes into the page, on the left it comes out. This field alternates, so it induces eddy currents $I_w$ (purple) in the plane of the cut.
 
-Check the direction for a rising current. By Lenz's law the eddies oppose the change of $H$. In the centre they flow against $I$, near the surface they flow with $I$. The sum is a current pushed outwards. The higher the frequency, the stronger the effect.
+Check the direction for a rising current. By Lenz's law the eddies oppose the change of $H$. In the middle they flow down, against $I$. Near the surface they flow up, with $I$.
+
+**The curve below** is the sum across the wire, calculated for a radius of 3.2 skin depths. The current density is highest at the surface and lowest in the middle. The dashed line is the same total current as direct current. The higher the frequency, the stronger the effect.
 
 ## 20. Skin Depth
 The current density falls exponentially with the distance $d$ from the surface. The slide writes the skin depth as $\sigma$. Most books use $\delta$, since $\sigma$ usually means conductivity.

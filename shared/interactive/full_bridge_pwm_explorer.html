@@ -64,7 +64,7 @@
     body:not(.embed).v-wf .wrap.pl{grid-template:"head" auto "wf" auto "info" auto "ctl" auto "out" auto "quiz" auto / minmax(0,1fr)}
   }
   .pl>.controls{flex-direction:column;align-items:stretch;gap:8px} body.embed .pl>.controls{gap:4px} .line{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center} body.embed .line{flex-wrap:nowrap} .line .buttons{gap:6px} .line #more{margin-left:auto}
-  body:not(.embed) .more{display:flex;flex-wrap:wrap;gap:8px 24px} body.embed .more.open{bottom:88px} body.embed.v-ckt .more.open{left:auto;right:12px}
+  body:not(.embed) .more{display:flex;flex-wrap:wrap;gap:8px 24px} body.embed.v-ckt .more.open{left:auto;right:12px}
 </style>
 <script src="../js/embed.js"></script>
 </head>
@@ -82,20 +82,18 @@
 
   <div class="controls">
     <div class="line">
-      <div class="buttons" id="views"><button data-v="both">Both</button><button data-v="ckt">Circuit</button><button data-v="wf">Curves</button></div>
+      <button id="play">▶ Play</button>
       <div class="buttons"><button id="mBi">Bipolar</button><button id="mUni">Unipolar</button></div>
-      <div class="buttons"><button id="rDC">DC</button><button id="rSin">Sine</button></div>
-      <div class="buttons"><button id="play">▶ Play</button><button id="slow">Slow</button></div>
-      <button id="more">More</button>
-    </div>
-    <div class="line">
       <div class="slider" id="vcRow"><label for="vc">v<sub>control</sub> = <span id="vcv"></span></label><input id="vc" type="range" min="-1" max="1" step="0.01"></div>
       <div class="slider" id="eaRow"><label for="ea">e<sub>a</sub> = <span id="eav"></span></label><input id="ea" type="range" min="-90" max="90" step="1"></div>
-      <div class="slider" id="fsRow"><label for="fs">f<sub>s</sub> = <span id="fsv"></span></label><input id="fs" type="range" min="1" max="20" step="0.5"></div>
       <div class="slider" id="maRow"><label for="ma">m<sub>a</sub> = <span id="mav"></span></label><input id="ma" type="range" min="0" max="1.3" step="0.01"></div>
       <div class="slider" id="mfRow"><label for="mf">m<sub>f</sub> = <span id="mfv"></span></label><input id="mf" type="range" min="5" max="41" step="2"></div>
+      <button id="more">More</button>
     </div>
     <div class="more" id="morebox">
+      <div class="buttons"><span class="lbl">Reference</span><button id="rDC">DC</button><button id="rSin">Sine</button><span class="lbl">&#160;Speed</span><button id="slow">Slow</button></div>
+      <div class="buttons" id="views"><span class="lbl">Show</span><button data-v="both">Both</button><button data-v="ckt">Circuit</button><button data-v="wf">Curves</button></div>
+      <div class="slider" id="fsRow"><label for="fs">f<sub>s</sub> = <span id="fsv"></span></label><input id="fs" type="range" min="1" max="20" step="0.5"></div>
       <div class="slider"><label for="td">Dead time = <span id="tdv"></span></label><input id="td" type="range" min="0" max="20" step="0.5"></div>
       <div class="slider"><label for="tc">t = <span id="tcv"></span></label><input id="tc" type="range" min="0" max="0.9999" step="0.0005"></div>
     </div>
@@ -283,7 +281,7 @@
     return {k, kk, la, lb, i, va, vb, vo: va - vb, tri: s.TR[k], ctl: s.CT[k], dev, t: kk * s.dt};
   }
   function quad(v, i) {
-    const sv = sgn(v), si = sgn(i), n = si > 0 ? (sv >= 0 ? 1 : 2) : si < 0 ? (sv < 0 ? 3 : 4) : 0;
+    const sv = sgn(v), si = sgn(i), n = si > 0 ? (sv >= 0 ? 1 : 4) : si < 0 ? (sv < 0 ? 3 : 2) : 0;   // voltage (speed) vertical, current (torque) horizontal
     return {n, col: [MUT, ON, OFF, ON, OFF][n], txt: n ? (n % 2 ? 'motoring' : 'braking') : 'no current'};
   }
 
@@ -401,9 +399,9 @@
       [[1, -1, 1, 'motoring'], [-1, -1, 2, 'braking'], [-1, 1, 3, 'motoring'], [1, 1, 4, 'braking']].forEach(([a, b, k, t]) => {
         g += box(a > 0 ? cx : qx0, b < 0 ? qy0 : cy, rx, ry, k % 2 ? '#cf0a2c' : '#2e7d32', k === n ? .2 : .06) + T(a > 0 ? qx1 - 8 : qx0 + 8, b < 0 ? qy0 + 21 : qy1 - 10, `Q${k} ${t}`, {a: a > 0 ? 'end' : 'start', w: 700, c: k === n ? INK : MUT});
       });
-      g += Ln(qx0, cy, qx1, cy, '#777', 1.4) + Ln(cx, qy0, cx, qy1, '#777', 1.4) + T(qx1 - 4, cy - 6, sb('V', 'o'), {a: 'end', w: 700, c: 'var(--v)'}) + T(cx + 7, qy0 + 17, sb('I', 'o'), {w: 700, c: ON});
-      Q0 = {px: v => cx + clamp(v / VD, -1.02, 1.02) * rx * .94, py: i => cy - clamp(i / Im, -1.02, 1.02) * ry * .94};
-      g += T(qx0, 15, 'Operating point: ● average, ○ now', {w: 700}) + dot(Q0.px(s.Vo), Q0.py(s.Io), INK, 7);
+      g += Ln(qx0, cy, qx1, cy, '#777', 1.4) + Ln(cx, qy0, cx, qy1, '#777', 1.4) + T(qx1 - 4, cy - 6, sb('I', 'o'), {a: 'end', w: 700, c: ON}) + T(cx + 7, qy0 + 17, sb('V', 'o'), {w: 700, c: 'var(--v)'});
+      Q0 = {px: i => cx + clamp(i / Im, -1.02, 1.02) * rx * .94, py: v => cy - clamp(v / VD, -1.02, 1.02) * ry * .94};
+      g += T(qx0, 15, 'Operating point: ● average, ○ now', {w: 700}) + dot(Q0.px(s.Io), Q0.py(s.Vo), INK, 7);
       // ripple comparison, Mohan Ex. 7.4
       const X0 = wide ? W * .55 : 34, X1 = W - 8, Y0 = wide ? tt : qy1 + tt + 6, Y1 = H - 25, A = axes(X0, X1, Y0, Y1, 0, 1.08, [0, .5, 1]), xv = d => X0 + (d + 1) / 2 * (X1 - X0), bp = [], up = [];
       for (let j = 0; j <= 100; j++) { const d = -1 + j / 50, a = Math.abs(d); bp.push([xv(d), A.y(Math.sqrt(Math.max(0, 1 - d * d)))]); up.push([xv(d), A.y(Math.sqrt(Math.max(0, a * (1 - a))))]); }
@@ -420,9 +418,18 @@
     $('auxs').innerHTML = g; $('auxc').innerHTML = '';
   }
 
+  // what to see in this state, for the slide
+  function point() {
+    const f = `${(s.ripF / 1000).toFixed(s.ripF % 1000 ? 2 : 0)} kHz`;
+    if (s.td > 0) return `<b style="color:var(--dead)">Dead time:</b> both switches of a leg are off, the current chooses the diode. The average is ${sine ? 'distorted near i<sub>o</sub> = 0' : f1(Math.abs(s.Vo - s.Videal)) + ' V wrong'}.`;
+    const br = !sine && s.Vo * s.Io < 0 ? ' The current flows against V<sub>o</sub>: the motor brakes and feeds V<sub>d</sub>.' : '';
+    return uni ? `<b>Unipolar:</b> each leg has its own signal, v<sub>o</sub> steps between 0 and ${sine ? '±V<sub>d</sub>' : (s.vc < 0 ? '−' : '+') + 'V<sub>d</sub>'}, ripple at 2f<sub>s</sub> = ${f}.` + br
+               : `<b>Bipolar:</b> the diagonal pairs switch together, v<sub>o</sub> jumps between +V<sub>d</sub> and −V<sub>d</sub>, ripple at f<sub>s</sub> = ${f}.` + br;
+  }
+
   let said = '';
   function explain(r) {
-    const key = [r.la, r.lb, r.dev.A, r.dev.B, view].join(); $('tcv').textContent = sine ? (r.t * 1e3).toFixed(2) + ' ms' : (r.t * 1e6).toFixed(0) + ' µs';
+    const key = [r.la, r.lb, r.dev.A, r.dev.B, view, playing].join(); $('tcv').textContent = sine ? (r.t * 1e3).toFixed(2) + ' ms' : (r.t * 1e6).toFixed(0) + ' µs';
     if (key === said) return; said = key;
     const nm = x => `<b style="color:${x[0] === 'T' ? ON : OFF}">${x[0]}<sub>${x.slice(1)}</sub></b>`, dv = [r.dev.A, r.dev.B].filter(Boolean);
     let h;
@@ -430,7 +437,7 @@
     else h = `${dv.map(nm).join(' and ')} conduct: ` + (r.vo > 1 ? 'v<sub>o</sub> = +V<sub>d</sub>, ' : r.vo < -1 ? 'v<sub>o</sub> = −V<sub>d</sub>, ' : 'v<sub>o</sub> = 0, the load current circulates without the source.') +
       (Math.abs(r.vo) > 1 ? (r.vo * r.i > 0 ? 'the source feeds the load.' : 'the load drives current back into V<sub>d</sub>.') : '');
     if (r.la === 2 || r.lb === 2) h = `<b style="color:var(--dead)">Dead time in leg ${r.la === 2 ? 'A' : 'B'}:</b> the current direction decides the leg voltage. ` + h;
-    $('explain').innerHTML = h;
+    $('explain').innerHTML = EMB && playing ? point() : h;
   }
 
   // ---------- views, loop and events ----------
@@ -442,11 +449,11 @@
     if (stale) { if (view !== 'ckt') plots(); if ($('aux').parentNode.clientHeight) auxPlot(); stale = false; dirty = true; }
     if (dirty) {
       const r = at(pos); if (view !== 'wf') circuit(r); if (view !== 'ckt') cursor(r); explain(r); tcIn.value = pos; dirty = false;
-      if (!sine && $('aux').parentNode.clientHeight) $('auxc').innerHTML = `<circle cx="${Q0.px(r.vo).toFixed(1)}" cy="${Q0.py(r.i).toFixed(1)}" r="6" fill="#fff" stroke="var(--on)" stroke-width="3"/>`;
+      if (!sine && $('aux').parentNode.clientHeight) $('auxc').innerHTML = `<circle cx="${Q0.px(r.i).toFixed(1)}" cy="${Q0.py(r.vo).toFixed(1)}" r="6" fill="#fff" stroke="var(--on)" stroke-width="3"/>`;
     }
     requestAnimationFrame(tick);
   }
-  function setPlaying(p) { playing = p; $('play').textContent = p ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', p); }
+  function setPlaying(p) { playing = p; $('play').textContent = p ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', p); said = ''; dirty = true; }
   const go = u => { setPlaying(false); pos = clamp(u, 0, .9999); dirty = true; };
   $('play').addEventListener('click', () => setPlaying(!playing));
   $('slow').addEventListener('click', () => { slow = !slow; $('slow').classList.toggle('on', slow); });
@@ -466,7 +473,7 @@
      wf: 'T<sub>A+</sub>, T<sub>B−</sub> are on for (1 + 0.4)/2 = 70 % of the period (v<sub>o</sub> = +100 V) and T<sub>A−</sub>, T<sub>B+</sub> for 30 % (v<sub>o</sub> = −100 V): 0.7 × 100 − 0.3 × 100 = 40 V. While v<sub>o</sub> = −V<sub>d</sub> the current keeps flowing through the diodes D<sub>A−</sub>, D<sub>B+</sub> and back into V<sub>d</sub>.',
      st: {uni: false, sine: false, vc: 0.4, fs: 5, ea: 20, td: 0, t: 0.1}},
     {q: 'Keep v<sub>control</sub> = 0.4 but set e<sub>a</sub> = 60 V (the motor is driven faster by its load). What happens to I<sub>o</sub> and the power flow?',
-     ans: 'I<sub>o</sub> = (40 − 60)/1 = <b>−20 A</b>. V<sub>o</sub> &gt; 0, I<sub>o</sub> &lt; 0: <b>Q4</b>, the machine brakes regeneratively and i<sub>d</sub> is negative on average.',
+     ans: 'I<sub>o</sub> = (40 − 60)/1 = <b>−20 A</b>. V<sub>o</sub> &gt; 0, I<sub>o</sub> &lt; 0: <b>Q2</b>, the machine brakes regeneratively and i<sub>d</sub> is negative on average.',
      wf: 'Now the diodes D<sub>A+</sub>, D<sub>B−</sub> carry the current during the +V<sub>d</sub> interval, so energy flows back to the source. No change of control is needed: the full bridge moves between quadrants by itself.',
      st: {uni: false, sine: false, vc: 0.4, fs: 5, ea: 60, td: 0, t: 0.2}},
     {q: 'Set v<sub>control</sub> = 0 in bipolar and then in unipolar mode. What is v<sub>o</sub> in each case?',

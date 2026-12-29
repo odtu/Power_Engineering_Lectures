@@ -1235,19 +1235,27 @@
 
 <section class="slide" data-added data-title="Power Devices: Comparison">
   <div class="sh"><div><div class="kicker"><b>Power Semiconductor Devices</b></div><h2>Power Devices: Comparison</h2></div></div>
-  <div class="body l-text" style="--fs:1.08">
-    <div class="txt">
-      <table class="tb"><thead><tr><th>Device</th><th>Control</th><th>On-state</th><th>Typical voltage</th><th>Typical frequency</th><th>Where it is used</th></tr></thead><tbody><tr><td><b>Diode</b></td><td>none</td><td><span class="tex">V_0 + R_{on} i</span></td><td>up to 6 kV</td><td>set by <span class="tex">t_{rr}</span></td><td>rectifiers, freewheeling</td></tr><tr><td><b>Thyristor</b></td><td>turn-on, current pulse</td><td><span class="tex">V_0 + R_{on} i</span></td><td>up to 8 kV</td><td>50/60 Hz</td><td>HVDC, soft starters</td></tr><tr><td><b>GTO</b></td><td>on and off, current</td><td><span class="tex">V_0 + R_{on} i</span></td><td>up to 6 kV</td><td>below 1 kHz</td><td>older MW drives</td></tr><tr><td><b>IGBT</b></td><td>on and off, voltage</td><td><span class="tex">V_0 + r\,i</span></td><td>600 V to 6.5 kV</td><td>1 to 30 kHz</td><td>motor drives, traction</td></tr><tr><td><b>Si MOSFET</b></td><td>on and off, voltage</td><td><span class="tex">R_{DS(on)}\, i</span></td><td>20 to 900 V</td><td>50 kHz to 1 MHz</td><td>power supplies</td></tr><tr><td><b>SiC MOSFET</b></td><td>on and off, voltage</td><td><span class="tex">R_{DS(on)}\, i</span></td><td>650 V to 3.3 kV</td><td>20 to 200 kHz</td><td>electric cars, PV</td></tr><tr><td><b>GaN HEMT</b></td><td>on and off, voltage</td><td><span class="tex">R_{DS(on)}\, i</span></td><td>100 to 650 V</td><td>0.1 to 10 MHz</td><td>chargers, data centres</td></tr></tbody></table>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c8_devices.html?embed" title="Which power device for which voltage and frequency?" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The table sums up the lecture. Read the columns as three questions.</p>
+    <p>The upper row shows for every device its symbol, its on-state curve and its gate signal. The map below shows typical ranges of products on the market. Choose an example or move the sliders. The devices that fit are highlighted.</p>
+    <p>Read the cards as three questions.</p>
     <ul>
-    <li><strong>Can the gate turn it off?</strong> No for the diode and the thyristor. These two need a circuit in which the current reaches zero by itself.</li>
-    <li><strong>Voltage or current control?</strong> Thyristor and GTO need a gate current, the others only charge for a gate capacitance.</li>
-    <li><strong>Threshold voltage or pure resistance?</strong> Devices with stored carriers have <span class="tex">V_0</span> and switch slowly. Devices with majority carriers behave like a resistor and switch fast.</li>
+    <li><strong>Can the gate turn it off?</strong> Not the diode and the thyristor. These two need a circuit in which the current reaches zero by itself. The GTO needs a large negative pulse.</li>
+    <li><strong>Voltage or current?</strong> Thyristor and GTO need a gate current. The others need only the charge of a gate capacitance.</li>
+    <li><strong>Threshold voltage or only a resistance?</strong> Devices with stored carriers have a threshold <span class="tex">V_0</span> (orange point) and switch slowly. MOSFET and GaN behave like a resistor and switch fast.</li>
     </ul>
-    <p>The ranges are typical for products on the market. Single devices exist outside of them.</p>
+    <p>The map follows from this. High voltage needs stored carriers, so the thyristor and the IGBT are on the left. SiC and GaN need a much thinner layer, so they reach high voltage without stored carriers.</p>
+    <ul>
+    <li><strong>HVDC line:</strong> thyristors, many in series.</li>
+    <li><strong>Motor drive:</strong> 1200 V and 8 kHz, an IGBT.</li>
+    <li><strong>Car charger:</strong> 1200 V and 80 kHz, a SiC MOSFET.</li>
+    <li><strong>Phone charger:</strong> 650 V and 500 kHz, a GaN transistor.</li>
+    </ul>
+    <p>The voltage is the rated voltage of the device, not the working voltage. A device can always switch slower than its range shows.</p>
   </aside>
 </section>
 

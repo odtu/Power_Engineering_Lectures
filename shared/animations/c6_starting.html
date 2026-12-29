@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Five ways to start the same motor</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c6_parts.js"></script>
+<script>
+// 15 kW, 400 V motor with delta windings. Each column: circuit, torque and line current over the speed, value at the speed of the slider.
+// Auto-transformer and star: full voltage above 80 % speed. Soft starter: the voltage rises with the speed up to 90 %. Drive: rated flux and slip speed, so rated torque.
+const V1 = 400 / Math.sqrt(3), S3 = Math.sqrt(3), M = C6.motor, SL = 1 - 1457.68 / 1500, UP = .8;
+function calc(k, n, a) {
+  if (k === 'dol' || ((k === 'at' || k === 'yd') && n > UP)) { const m = M(n); return { T: m.T, I: m.I, Im: m.I, V: 400 }; }
+  if (k === 'at') { const m = M(n, V1 * a); return { T: m.T, I: a * m.I, Im: m.I, V: 400 * a }; }
+  if (k === 'yd') { const m = M(n, V1 / S3); return { T: m.T, I: m.I / S3, Im: m.I / S3, V: 400 / S3 }; }
+  if (k === 'soft') { const b = Math.min(1, a + (1 - a) * n / .9), m = M(n, V1 * b); return { T: m.T, I: m.I, Im: m.I, V: 400 * b }; }
+  const f = Math.min(1, n + SL), v = Math.min(1, Math.sqrt(C6.TN / M(n, V1, f).T)), m = M(n, V1 * v, f); return { T: m.T, I: m.P / (3 * V1 * .95), Im: m.I, V: 400 * v, f: 50 * f }; // grid current of the drive: motor power, power factor 0.95
+}
+const COL = [['dol', 'Direct on line'], ['at', 'Auto-transformer'], ['yd', 'Star-delta'], ['soft', 'Soft starter'], ['vfd', 'Motor drive']];
+Anim({ w: 1000, h: 566, still: true,
+  controls: { n: ['Speed', 0, 97, 1, 0, ' %'], a: ['Starting voltage (transformer, soft starter)', 40, 90, 5, 65, ' %'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, col = [C.red, C.orange, C.blue], n = p.n / 100, a = p.a / 100, wd = (I) => 1.4 + 6 * Math.min(1.1, I / 139);
+    COL.forEach(([k, name], j) => {
+      const q = calc(k, n, a), cx = 108 + 198 * j, X = [cx - 46, cx, cx + 46], lw = wd(q.I), mw = wd(q.Im), full = q.V > 399, my = 196;
+      x.fillStyle = '#f7f7f8'; x.beginPath(); x.roundRect(cx - 94, 0, 188, 564, 9); x.fill(); g.text(name, cx, 17, { size: 20, bold: true, align: 'center' });
+      // --- circuit: supply lines above, motor below. Line width = current
+      const seg = (i, y0, y1, w, c = col[i]) => g.line([[X[i], y0], [X[i], y1]], c, w);
+      const R = 46, T = [[cx - 32, my + 20], [cx, my - 28], [cx + 32, my + 20]]; g.circle(cx, my, R, '#e9edf3', C.ink, 2);
+      const down = (i, y0) => (i === 1 ? g.line([[X[1], y0], T[1]], col[1], mw) : g.line([[X[i], y0], [X[i], T[i][1]], T[i]], col[i], mw));
+      if (k === 'dol' || k === 'yd') for (let i = 0; i < 3; i++) { seg(i, 34, 62, lw); C6.sw(g, [X[i], 62], [X[i], 104], true, col[i], { w: 2.6 }); down(i, 104); }
+      if (k === 'soft') for (let i = 0; i < 3; i++) { seg(i, 34, 66, lw); C6.scr2(g, [X[i], 62], [X[i], 114], col[i]); down(i, 112); }
+      if (k === 'at') {
+        const y0 = 58, y1 = 122, ty = full ? y0 : y1 - a * (y1 - y0); g.line([[X[0], y1], [X[2], y1]], C.ink, 2.2);
+        for (let i = 0; i < 3; i++) { seg(i, 34, y0, lw); C6.coil(g, [X[i], y0], [X[i], y1], col[i], { n: 5, len: y1 - y0, amp: 9, w: 2.4 }); g.circle(X[i], y1, 3, C.ink); g.line([[X[i] + 20, y1 - 5], [X[i] + 20, y1 + 5]], '#f7f7f8', mw + 5); const z = [[X[i], ty], [X[i] + 20, ty], [X[i] + 20, 134], [X[i], 134]]; g.line(z, col[i], mw); g.circle(X[i], ty, 4.4, col[i]); down(i, 134); }
+      }
+      if (k === 'vfd') {
+        for (let i = 0; i < 3; i++) { seg(i, 34, 48, lw); down(i, 130); } for (const [y, s] of [[48, 'd'], [102, 't']]) { g.poly([[cx - 62, y], [cx + 62, y], [cx + 62, y + 28], [cx - 62, y + 28]], '#fff', C.ink, 2); const m = y + 14; if (s === 'd') { g.line([[cx - 24, m], [cx + 24, m]], C.ink, 2); g.poly([[cx - 8, m - 9], [cx - 8, m + 9], [cx + 8, m]], C.ink); g.line([[cx + 8, m - 9], [cx + 8, m + 9]], C.ink, 2.4); } else { const z = [[cx - 40, m + 8]]; for (let i = 0; i < 7; i++) { const e = cx - 40 + 12 * i, h = [3, 7, 10, 7, 3, 0, 0][i]; z.push([e, m + 8], [e, m - 8], [e + h, m - 8], [e + h, m + 8]); } z.push([cx + 40, m + 8]); g.line(z, C.blue, 1.8); } }
+        for (const e of [-40, 40]) g.line([[cx + e, 76], [cx + e, 102]], C.ink, 2.4); C6.cap(g, [cx - 40, 89], [cx + 40, 89], C.ink, { gap: 8, plate: 9, w: 2 });
+      }
+      // --- windings of the motor
+      const star = k === 'yd' && !full, N = [cx, my + 4]; if (star) { T.forEach((e, i) => C6.coil(g, e, N, col[i], { n: 3, len: 24, amp: 6, w: 2.4 })); g.circle(...N, 3.4, C.ink); } else [[0, 1], [1, 2], [2, 0]].forEach(([u, v], i) => C6.coil(g, T[u], T[v], col[i], { n: 4, len: 34, amp: 6, w: 2.4 }));
+      T.forEach((e, i) => g.circle(...e, 3.4, col[i]));
+      g.text(q.V.toFixed(0) + ' V' + (k === 'vfd' ? ', ' + q.f.toFixed(q.f < 9.95 ? 1 : 0) + ' Hz' : star ? ' per winding' : ''), cx, 256, { size: 18, bold: true, align: 'center', color: C.blue });
+      // --- torque and current over the speed
+      const ax = (y, h, top, f, c, rated) => {
+        const x0 = cx - 76, w = 152, Xn = (v) => x0 + w * v, Y = (v) => y + h - h * v / top; g.line([[x0, Y(rated)], [x0 + w, Y(rated)]], C.grey, 1.3, [4, 4]);
+        const pl = (kk, cc, lwi) => { const z = []; for (let i = 0; i <= 240; i++) { const m = Math.min(.9995, i / 240), e = calc(kk, m, a); z.push([Xn(m), Y(e[f])]); } g.line(z, cc, lwi); }; pl('dol', '#bdbdbd', 2); if (k !== 'dol') pl(k, c, 3.4); else pl(k, c, 3.4);
+        g.line([[x0, y - 4], [x0, y + h], [x0 + w + 4, y + h]], C.ink, 1.6); g.line([[Xn(n), y], [Xn(n), y + h]], C.ink, 1, [3, 3]); g.circle(Xn(n), Y(q[f]), 6, c, '#fff', 2);
+      };
+      g.text(q.T.toFixed(0) + ' N·m', cx, 288, { size: 23, bold: true, align: 'center', color: C.purple }); ax(306, 84, 262, 'T', C.purple, 98.45);
+      g.text((k === 'vfd' ? 'grid ' : '') + (q.I < 9.95 ? q.I.toFixed(1) : q.I.toFixed(0)) + ' A', cx, 417, { size: 23, bold: true, align: 'center', color: C.red }); ax(434, 72, 146, 'I', C.red, 26.3);
+      const mot = k === 'at' && !full || k === 'vfd'; g.text('speed', cx, 523, { size: 16, align: 'center', color: C.grey }); if (mot) g.text('motor current ' + q.Im.toFixed(0) + ' A', cx, 547, { size: 17, align: 'center', color: C.red });
+      if (!j) { g.text('rated 98 N·m', cx + 12, 374, { size: 15, align: 'center', color: C.grey }); g.text('rated 26 A', cx - 22, 481, { size: 15, align: 'center', color: C.grey }); }
+    });
+  },
+  info: (p) => { const n = p.n / 100, a = p.a / 100, q = (k) => calc(k, n, a); return n < .005 ? `At standstill only the drive gives the rated <b>98 N·m</b>. With 50 Hz a lower voltage always costs torque: T ∝ V².` : n <= UP ? `Transformer and star reduce the line current like the torque. The soft starter only cuts the voltage: ${q('soft').I.toFixed(0)} A for ${q('soft').T.toFixed(0)} N·m.` : `All starters have reached full voltage or are close to it. Dashed: rated torque 98 N·m and rated current 26 A, grey: direct start.`; },
+});
+</script>
+</body>
+</html>

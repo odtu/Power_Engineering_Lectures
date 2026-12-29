@@ -128,7 +128,7 @@ Is the flux density in the gap 1.2 T? No. $B_r$ is the value of a magnet whose p
 The result holds only while the working point stays on the straight part, above the knee.
 
 ## 18. The Magnet as a Circuit Element
-A real battery is a voltage source with a series resistance. In the same way a magnet is an MMF source $\mathcal{F}_m$ with a series reluctance $\mathcal{R}_m$.
+A real battery is a voltage source with a series resistance. In the same way a magnet is an MMF source $\mathcal{F}_m$ with a series reluctance $\mathcal{R}_m$. The upper figure shows the core with the magnet and its circuit. The iron is ideal, so the only other reluctance is the gap $\mathcal{R}_g$.
 
 **Click 1.** Multiply the material equation by $l_m/(\mu_0\mu_{rec})$ and write $B_m = \Phi/A$. The left side is the MMF that the magnet offers to the rest of the circuit. At $\Phi = 0$ it is $\mathcal{F}_m$, the open-circuit value. With iron across the poles it is zero and the flux is $B_rA$, the short-circuit value.
 
@@ -136,7 +136,7 @@ Check it with the example: $\Phi = \mathcal{F}_m/(\mathcal{R}_m+\mathcal{R}_g)$ 
 
 Note that $\mathcal{R}_m$ is large. For all other coils in the circuit the magnet is almost an air gap of 10 mm.
 
-**Clicks 2 and 3.** A coil with the same effect needs 9100 ampere-turns. At 5 A/mm² and with half of the winding area filled by copper, this is 36 cm², drawn here to the same scale as the thickness of the magnet. The coil loses about 0.26 W in every cubic centimetre of winding. This is the best answer to the question at the beginning, why we use permanent magnets. The advantage is greatest in small machines, because $\mathcal{F}_m$ shrinks only with $l_m$, while the winding area shrinks with the square of the size.
+**Clicks 2 and 3.** A coil with the same effect needs 9100 ampere-turns. At 5 A/mm² and with half of the winding area filled by copper, this is 36 cm². The lower figure draws the magnet and one side of this coil to the same scale. The coil loses about 0.26 W in every cubic centimetre of winding. This is the best answer to the question at the beginning, why we use permanent magnets. The advantage is greatest in small machines, because $\mathcal{F}_m$ shrinks only with $l_m$, while the winding area shrinks with the square of the size.
 
 ## 19. How Much Magnet Do I Need?
 The first line repeats the two laws of the load line, now with different areas $A_m$ and $A_g$ for magnet and gap.

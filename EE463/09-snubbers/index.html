@@ -50,7 +50,7 @@
 
 <section class="slide" data-title="Why do we need snubbers in power electronics?">
   <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Why do we need snubbers in power electronics?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Limit voltage transients </li>
         <li class="t1" data-step="2"> Limit dv/dt to protect devices and prevent accidental turn-on </li>
@@ -59,13 +59,17 @@
         <li class="t1" data-step="5"> Prevent arcing in mechanical relays etc. </li></ul>
       <p class="t3" data-step="5"><a href="https://www.digikey.com/en/articles/resistor-capacitor-rc-snubber-design-for-power-switches" target="_blank" rel="noopener">More info</a></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C9_why_snubber.svg" alt="Switch voltage at turn-off without and with an RC snubber, and the noise spectrum of both" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
+    <p>The figure shows the turn-off of the project buck, 48 V and 6 A, without a snubber (grey) and with an RC snubber of 6.8 Ω and 2 nF (blue). Compare it with the list.</p>
     <ul>
-    <li><strong>Voltage transients:</strong> stray inductance creates a spike at turn-off that can exceed the rating of the device.</li>
-    <li><strong>dv/dt:</strong> a fast voltage edge pushes current through the gate-drain capacitance and can turn a MOSFET or thyristor on by accident.</li>
+    <li><strong>Voltage transients:</strong> the stray inductance drives the voltage to 84 V. With the snubber the peak is 56 V.</li>
+    <li><strong>dv/dt:</strong> a fast edge pushes current through the gate-drain capacitance and can turn a MOSFET or thyristor on by accident. The blue edge is about half as steep.</li>
     <li><strong>Switching loss:</strong> the snubber takes over the current while the voltage rises. The loss moves from the transistor to a resistor, which is easier to cool. The total loss does not always get smaller.</li>
-    <li><strong>EMI:</strong> slower edges and less ringing mean less high frequency noise.</li>
+    <li><strong>EMI:</strong> the lower plot shows the spectrum. The ringing gives a peak at 50 MHz, and the snubber lowers it by 20 dB.</li>
     <li><strong>Arcing:</strong> when a relay contact opens an inductive load, the snubber gives the current another path, so no arc burns the contact.</li>
     </ul>
   </aside>
@@ -685,14 +689,15 @@
     </div>
   </div>
   <aside class="notes">
-    <p>The drain voltage has three levels: <span class="tex">V_{in}</span>, plus the reflected output voltage <span class="tex">V_{ro}</span>, plus the leakage spike up to <span class="tex">V_{in}+V_{sn}</span>. The clamp loss is</p>
+    <p>At turn-off the current in <span class="tex">L_{lk}</span> flows through <span class="tex">D_{sn}</span> into <span class="tex">C_{sn}</span>, and the capacitor limits the drain voltage. The drain voltage has three levels: <span class="tex">V_{in}</span>, plus the reflected output voltage <span class="tex">V_{ro}</span>, plus the clamp level <span class="tex">V_{in}+V_{sn}</span>. The clamp loss is</p>
     <p><span class="tex d">P = \tfrac12 L_{lk} I_{pk}^2 f_{sw} \cdot \frac{V_{sn}}{V_{sn}-V_{ro}}</span></p>
     <ul>
     <li>Raise <span class="tex">R_{sn}</span>: the clamp voltage goes up and the loss goes down, but the MOSFET needs a higher rating.</li>
-    <li>Bring <span class="tex">V_{sn}</span> close to <span class="tex">V_{ro}</span>: the loss rises steeply.</li>
+    <li>Lower <span class="tex">R_{sn}</span> until <span class="tex">V_{sn}</span> is close to <span class="tex">V_{ro}</span>: the loss rises steeply.</li>
     <li>A clamp voltage of 2 to 2.5 times <span class="tex">V_{ro}</span> is a usual compromise. The loss is then 1.7 to 2 times the leakage energy.</li>
-    <li>Halve <span class="tex">L_{lk}</span>: the loss halves. A better transformer is better than a better clamp.</li>
+    <li>Halve <span class="tex">L_{lk}</span>: for the same clamp voltage the loss halves. A better transformer is better than a better clamp.</li>
     </ul>
+    <p>The clamp conducts only for some 70 ns. The green interval is drawn wider, so that you can see it. The capacitor, the other voltages and an off-line example are under <strong>More</strong>.</p>
   </aside>
 </section>
 
@@ -721,14 +726,19 @@
 
 <section class="slide" data-title="Your Hardware Project: Ringing or Ripple?">
   <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Your Hardware Project: Ringing or Ripple?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:0.82; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_scope_ripple.html?embed" title="Ringing or ripple: probe and bandwidth of the scope" allowfullscreen></iframe></div>
+    </div>
     <div class="txt">
+      <div style="columns:2; column-gap:40px">
       <h3 class="t2">Demo limit: 120 mV p-p on the 12 V output</h3>
       <ul><li class="t2" data-step="1"> 50 MHz spikes are not ripple at <span class="tex">f_{sw}</span> </li>
         <li class="t2" data-step="2"> Probe the output capacitor with the ground spring </li>
         <li class="t2" data-step="3"> Turn on the scope's 20 MHz bandwidth limit </li>
         <li class="t2" data-step="4"> Tip clipped to its own ground still shows spikes? That's pickup </li></ul>
       <p class="t2" data-step="5">PCB already made? Solder <span class="tex">R_s</span>, <span class="tex">C_s</span> on the switch pins, mm-short leads</p>
+      </div>
     </div>
   </div>
   <aside class="notes">
@@ -737,8 +747,14 @@
     <li><strong>Ripple</strong> at <span class="tex">f_{sw}</span>: from the inductor current, the output capacitor and its ESR. You fix it with L, C and ESR.</li>
     <li><strong>Spikes</strong> at about 50 MHz: from the switching edges, coupled through stray capacitance and the probe loop. A bigger output capacitor does not remove them.</li>
     </ul>
-    <p>Clicks 2 and 3: measure directly on the output capacitor with the ground spring and the 20 MHz limit; this is the usual way to specify ripple. Click 4 is a test for your setup: connect the tip to its own ground <strong>on the board</strong>. Whatever remains is picked up by the probe.</p>
-    <p>Click 5: a snubber can be added to a finished board if the leads are only millimetres long.</p>
+    <p>The figure shows an example with 80 mV of ripple. The amplitudes of the ringing are typical values, not a calculation for your board.</p>
+    <ul>
+    <li><strong>Long ground lead, full bandwidth:</strong> 320 mV. It looks like a failed design, but most of it is picked up by the loop of the ground lead.</li>
+    <li><strong>Ground spring:</strong> the loop is tiny. Only the ringing that is really on the output remains.</li>
+    <li><strong>20 MHz limit:</strong> the scope removes most of the 50 MHz ringing. Ground spring and limit together show the ripple. This is the usual way to specify it.</li>
+    <li><strong>Tip on its own ground:</strong> the voltage must be zero. Whatever you see is pickup.</li>
+    </ul>
+    <p>The last line of the slide: a snubber can be added to a finished board if the leads are only millimetres long.</p>
   </aside>
 </section>
 

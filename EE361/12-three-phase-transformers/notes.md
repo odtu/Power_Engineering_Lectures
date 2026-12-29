@@ -23,7 +23,9 @@ In delta each winding is connected directly between two lines, so $V_{LL} = V_{p
 Read the figure in this order: polarity marks on the three windings, arrows of the phase currents, then the line currents leaving the corners. The braces on the right name the voltages between the lines. A delta has no neutral.
 
 ## 6. Power Relations
-Each phase gives $V_{ph} I_{ph}$, so three phases give $S = 3V_{ph}I_{ph}$. Replace the phase values by line values:
+**Click 1.** Each phase gives $V_{ph} I_{ph}$, so three phases give $S = 3V_{ph}I_{ph}$. The figure shows both connections on the same line, 400 V and 10 A. In wye a phase has 231 V and 10 A. In delta it has 400 V and 5.77 A. The product is the same, 2.31 kVA per phase and 6.93 kVA in total.
+
+**Click 2.** Replace the phase values by line values:
 
 - wye: $3\,(V_{LL}/\sqrt3)\,I_L = \sqrt3\,V_{LL} I_L$
 - delta: $3\,V_{LL}\,(I_L/\sqrt3) = \sqrt3\,V_{LL} I_L$
@@ -46,12 +48,12 @@ Setting them equal gives $Z_\Delta = 3Z_Y$. For unequal elements the general rul
 The conversion lets us draw every three-phase circuit as one phase to neutral.
 
 ## 9. 3-Phase Transformers
-The left side shows the three windings as they sit on the core, with ends 1 and 2. The right side shows the same connection as a circuit.
+The left side shows the three windings as they sit on the core. The grey bars are the links between their ends. The right side shows the same connection as a circuit. The dot marks the start of a winding.
 
-- **Star:** all ends 2 are joined and form the neutral $N$. The ends 1 go to the lines A, B, C.
-- **Delta:** the start of each winding is joined to the end of another one, so the three form a closed ring. Each corner feeds one line.
+- **Star:** all lower ends are joined and form the neutral $N$. The starts go to the lines A, B, C.
+- **Delta:** the end of each winding is joined to the start of the next one, so the three form a closed ring. Winding a lies between A and B, b between B and C, c between C and A. Each corner feeds one line.
 
-The windings are identical in both cases; only the wires between the terminals differ. This can be done independently for the primary and the secondary.
+The windings are identical in both cases; only the links between the ends differ. This can be done independently for the primary and the secondary.
 
 ## 10. 3-Phase Transformer
 You can use three single-phase transformers or put all six windings on one core. The three fluxes in a balanced system add up to zero, so the common return limbs are not needed. One three-limb core replaces three complete cores.
@@ -94,13 +96,13 @@ There are two ways to combine steel and copper.
 The E-I transformer in the previous lecture was a single-phase shell type.
 
 ## 17. Connection Options
-The first letter is the primary, the second the secondary. Four combinations are possible, and three questions decide between them.
+The transformer is the same in all four pictures: three windings on the primary side and three on the secondary side. Windings with the same colour sit on the same limb. Only the grey links at the ends are different. A star needs one bar. A delta needs three links, each from the end of one winding to the start of the next.
 
-- Do we need a neutral? Only a wye has one.
+The first letter is the primary, the second the secondary. The clicks show Y-Y top left, Δ-Δ top right, Y-Δ bottom left, Δ-Y bottom right. Three questions decide between them.
+
+- Do we need a neutral? Only a wye has one, at the bar.
 - Which winding sees which voltage? In wye the winding sees $V_{LL}/\sqrt3$, which saves insulation at high voltage. In delta it carries $I_L/\sqrt3$, which suits high currents.
-- What happens to third harmonics and to the phase angle? A delta gives the third harmonic a closed path. Mixed connections shift the voltages by 30°.
-
-The drawings follow the clicks: Y-Y top left, Δ-Δ top right, Y-Δ bottom left, Δ-Y bottom right. Windings with the same colour sit on the same limb. They carry the same flux, so they are drawn parallel, and the position of a terminal is the direction of its voltage phasor. Compare $A$ with $a$ in each drawing. In the first two they point the same way. In Y-Δ the terminal $a$ is turned back by 30°, in Δ-Y it is turned forward by 30°.
+- What happens to third harmonics and to the phase angle? The ring of a delta gives the third harmonic a closed path. Mixed connections shift the voltages by 30°.
 
 ## 18. Transformer Nameplates
 How to read this 100 kVA distribution transformer:
@@ -156,12 +158,13 @@ Every phase shift in a transformer connection follows from one rule: the two win
 If the delta is closed the other way, with the winding between A and C, the shift is −30° (Dy1). For Y-Δ make the same construction with the roles exchanged. The phase order is A-B-C; with the opposite order the sign of the angle changes. Leakage and resistance are neglected.
 
 ## 25. The Four Connections Compared
-The table collects the slides on the four connections. Cover a column and fill it from memory.
+Each picture shows the primary on the left and the secondary on the right, drawn as phasors. Windings with the same colour sit on one limb, so they are always parallel. The turns ratio is 25 in all four cases and the primary line voltage is 10 kV. The long arrows are the line voltages $V_{AB}$ and $V_{ab}$.
 
-- The ratio follows from what one winding sees: line voltage in delta, line voltage divided by $\sqrt3$ in wye.
-- A phase shift appears only if the two sides are different.
-- A neutral exists only on a wye side. Homes need it for 230 V, high voltage networks need it for grounding.
-- Put the wye on the side with the higher voltage, because each winding is insulated for only 58 % of the line voltage. This explains the typical use in the last two lines. The distribution transformer is the exception: there the neutral on the low voltage side is more important.
+- **Clicks 1 and 2:** the two sides have the same shape. $V_{ab}$ is parallel to $V_{AB}$, and the line ratio is the turns ratio, 10 kV to 400 V.
+- **Click 3, Y-Δ:** the primary winding sees only $10/\sqrt3 = 5.77$ kV. This gives 231 V in the secondary winding, and in a delta this is also the line voltage. The dashed line is the direction of $V_{AB}$: $V_{ab}$ lags by 30°.
+- **Click 4, Δ-Y:** the primary winding sees 10 kV, the secondary winding has 400 V, and two windings in series give $400\sqrt3 = 693$ V between the lines. $V_{ab}$ leads by 30°.
+
+A neutral exists only on a wye side. Homes need it for 230 V, high voltage networks need it for grounding. Put the wye on the side with the higher voltage, because each winding is insulated for only 58 % of the line voltage. The distribution transformer is the exception: there the neutral on the low voltage side is more important.
 
 The uses are common practice, not strict rules.
 
@@ -295,5 +298,33 @@ Refer everything to the 10 kV side. The transformer reactance is already given t
 
 The total series reactance is $j(X_s + 4.96)\ \Omega$. Notice that 1 mΩ on the 400 V side counts like 0.6 Ω on the 10 kV side: short thick cables matter at low voltage.
 
-## 42. Extra Reading Material
+## 42. Three-Phase Transformer: From the Tests to One Phase
+The tests are the same as for one phase, with three lines. The voltmeter reads a line-to-line voltage, the ammeter a line current, and the wattmeter the total power of the three phases. The numbers belong to the nameplate of this lecture: load loss 1750 W, no-load loss 145 W, short-circuit impedance 3.88 %.
+
+**Click 1.** Choose one phase, wye, seen from the 415 V side. The delta on the 11 kV side does not matter for the calculation, because we refer with the line ratio.
+
+**Click 2.** Each phase takes one third of the 1750 W. At rated current this gives $R_{eq}$. Forgetting the factor 3 is the most common mistake.
+
+**Click 3.** In the short-circuit test 427 V between the lines drive the rated 5.25 A. This is 3.88 % of 11 kV. The phase value divided by the current is 46.9 Ω on the 11 kV side. The square of the line ratio brings it to 66.8 mΩ on the 415 V side.
+
+**Click 4.** The core loss does not depend on the load. We keep it as a total for the efficiency. $I_0$ is not given on the nameplate. It would be needed for $X_m$, but not for regulation and efficiency.
+
+## 43. Three-Phase Transformer: Regulation and Efficiency
+The page uses the values of the last slide. The voltage at the load is kept at 415 V between the lines, 239.6 V per phase.
+
+**Rated current at 0.8 lagging:**
+
+$$V'_1 = 239.6 + 139.1\,(0.8 - j0.6)(0.0301 + j0.0596) = 247.9 + j4.1\ \mathrm{V}$$
+
+The magnitude is 248.0 V, so the regulation is $8.4/239.6 = 3.49$ %. On the 11 kV side the line voltage must be $1.0349 \cdot 11\,000 = 11\,384$ V.
+
+The output is $3 \cdot 239.6 \cdot 139.1 \cdot 0.8 = 80$ kW. The losses are $145 + 1750 = 1895$ W for the three phases, and $\eta = 80/81.895 = 97.69$ %.
+
+**The phasors** are cut on the left and enlarged, because the drops are only a few per cent of the voltage. The dashed line is a circle around the origin. It carries the length of $V'_1$ down to $V_2$, and the purple bar is the difference of the two lengths.
+
+**Move the power factor** to leading. The triangle of the drops turns with the current, and the regulation becomes negative: the voltage rises under load. The losses do not change, because they depend on the current only.
+
+**Move the load current.** The regulation is almost proportional to it. The efficiency has its maximum where the copper loss equals the core loss, at $\sqrt{145/1750} = 29$ % load. Use the line ratio and the factor 3 correctly, and a three-phase transformer needs nothing new compared with a single-phase one.
+
+## 44. Extra Reading Material
 These texts cover the same topic in more detail: the construction and connections of three-phase transformers, and the lecture notes of Osman Sevaioğlu on METU OpenCourseWare. Use them for more solved examples, especially on vector groups and per-phase circuits.

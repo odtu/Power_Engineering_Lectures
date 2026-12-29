@@ -244,11 +244,12 @@ Real parts to look at: an IGBT gate driver, the same with a built-in isolated DC
 Read the first page and the block diagram of one of them. Find the isolation barrier, the peak current and the protection functions.
 
 ## 32. Comparison of Isolation Types
-The table compares the methods by what matters for a gate drive.
+Each column shows one way to carry the gate signal over the barrier (red dashed line). Below it are the command, the quantity that crosses the barrier, and the gate voltage.
 
-- **Steady signal:** a pulse transformer cannot hold a switch on, since its average voltage must be zero. On-chip transformers and capacitors send coded pulses or a high-frequency carrier, so they can.
-- **Gate power:** only a transformer with a core transfers enough power easily. The others need a separate supply.
-- **Weak point:** an LED ages. A capacitor lets fast common-mode steps pass.
+- **Pulse transformer:** the flux crosses. Only a change of flux induces a voltage, so the average gate voltage is zero. With a large duty cycle the positive part becomes too low. Choose **Stays on**: the flux settles and the gate voltage decays.
+- **Coils on the chip** and **capacitor:** a high-frequency carrier crosses while the command is on. The other side detects it, so the output can stay on as long as you like. The carrier is drawn much slower than it is.
+- **Optocoupler:** light crosses. It can also stay on, but the LED ages and the signal comes a little later.
+- **Power for the gate:** only a transformer with a core transfers enough power easily. The others need a separate supply.
 
 For fast switches such as SiC and GaN, check the **CMTI**, the common-mode transient immunity, in kV/µs or V/ns. It says how fast the two sides may move against each other before the signal is disturbed. 100 V/ns is a typical requirement.
 
@@ -284,11 +285,13 @@ The short vertical vias connect each part to its plane. Where a via should not c
 Rules: one or more vias right at each ground pin, several in parallel for power, no long tracks from pin to via. A via has about 1 nH.
 
 ## 38. Avoid Ground Loops
-Devices A and B are connected twice: through the signal wire between them and through the common ground. This closed loop picks up any changing magnetic field, $v = A\,\dfrac{dB}{dt}$, and the induced voltage drives a current through the ground wires. A load current in the ground also causes a voltage drop.
+Device A sends a small signal to device B. Both grounds are connected by the signal ground, and both have their own wire to earth. These wires form a closed loop.
 
-The result: the grounds of A and B are not at the same potential, and the difference adds to the signal.
+The return current of the power stage arrives at the ground of B. It finds two ways to earth: 10 mΩ directly, or 20 mΩ through the signal ground and the wire of A. One third takes the long way. At 6 A, 2 A flow through the signal ground and put the ground of A 20 mV below the ground of B. B receives the signal of 10 mV with an error of 20 mV.
 
-Remedies: break the loop with isolation (optocoupler, transformer), use differential signals, or connect each device to one star point. Never break the protective earth to remove a loop.
+Choose **Earthed only through B**: there is no loop, no return current in the signal ground, and the signal is clean. A changing magnetic field through the loop would cause the same problem, $v = A\,\dfrac{dB}{dt}$.
+
+Other remedies: isolation (optocoupler, transformer), differential signals, or one star point for all grounds. Never break the protective earth to remove a loop.
 
 ## 39. Avoid Ground Loops
 Splitting the plane keeps the digital return current on the left and the analogue one on the right. The gap stops the noisy current from flowing under the analogue part.

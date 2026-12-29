@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Which waveform is better? Take the wanted part away</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c8_parts.js"></script>
+<script>
+// Each waveform = wanted part + unwanted part. RMS over one period of sin(x).
+const TP = 2 * Math.PI, sin = Math.sin, SET = {
+  dc: [{ n: '5 + 0.5 sin(x)', w: () => 5, u: (q) => .5 * sin(q) }, { n: '5 + 0.25 sin(x) + 0.25 sin(10x)', w: () => 5, u: (q) => .25 * sin(q) + .25 * sin(10 * q) }],
+  ac: [{ n: 'sin(x) + 0.3 sin(3x)', w: sin, u: (q) => .3 * sin(3 * q) }, { n: 'sin(x) − 0.3 sin(3x)', w: sin, u: (q) => -.3 * sin(3 * q) }] };
+for (const s of Object.values(SET).flat()) { let mx = -9, mn = 9, a = 0, b = 0; const N = 4000; for (let i = 0; i < N; i++) { const q = TP * i / N, f = s.w(q) + s.u(q); mx = Math.max(mx, f); mn = Math.min(mn, f); a += s.u(q) ** 2 / N; b += s.w(q) ** 2 / N; } Object.assign(s, { mx, mn, pp: mx - mn, rms: Math.sqrt(a), rel: 100 * Math.sqrt(a / b) }); }
+Anim({ w: 1110, h: 440, speed: 1, controls: { m: { label: 'Which one is better?', options: { dc: 'Two DC supplies', ac: 'Two AC supplies' }, value: 'dc' } },
+  draw(g, t, p) {
+    const S = C8(g), { C, ctx: x } = g, dc = p.m === 'dc', q = (t * .8) % (2 * TP), [r0, r1] = dc ? [4.2, 5.8] : [-1.45, 1.45], um = dc ? .62 : .4;
+    g.line([[555, 6], [555, 300]], '#dddddd', 1.2);
+    SET[p.m].forEach((s, k) => { const X = 58 + k * 560, w = 390, f = (z) => s.w(z) + s.u(z);
+      g.text(s.n, X, 13, { size: 22, bold: true, color: C.blue });
+      const a = g.axes(X, 46, w, 122, [0, 2 * TP], [r0, r1], '', ''), b = g.axes(X, 206, w, 84, [0, 2 * TP], [-um, um], '', '');
+      (dc ? [4.5, 5, 5.5] : [-1, 0, 1]).forEach((v) => g.text(String(v).replace('-', '−'), X - 9, a.Y(v), { size: 16, align: 'right', color: C.grey }));
+      const fill = []; for (let i = 0; i <= 500; i++) { const z = 2 * TP * i / 500; fill.push([z, s.u(z)]); } S.fill(b, [[0, 0], ...fill, [2 * TP, 0]], C.orange, .22);
+      a.plot(s.w, C.ink, 2, 0, 2 * TP, 300); a.plot(f, C.blue, 3, 0, 2 * TP, 900); b.plot(s.u, C.orange, 2.8, 0, 2 * TP, 900);
+      // the same arrow in both plots: actual value minus wanted value
+      a.cursor(q); b.cursor(q); const v = s.u(q); if (Math.abs(v) > .02) { g.line([a.at(q, s.w(q)), a.at(q, f(q))], C.orange, 6); g.line([b.at(q, 0), b.at(q, v)], C.orange, 6); } a.dot(q, f(q), C.blue); b.dot(q, v, C.orange);
+      const Z = X + w + 24; for (const e of [s.mx, s.mn]) g.line([[X, a.Y(e)], [Z + 6, a.Y(e)]], C.purple, 1.1, [3, 5]); g.arrow(Z, (a.Y(s.mx) + a.Y(s.mn)) / 2, Z, a.Y(s.mx), C.purple, 2); g.arrow(Z, (a.Y(s.mx) + a.Y(s.mn)) / 2, Z, a.Y(s.mn), C.purple, 2); g.text(s.pp.toFixed(2), Z + 10, a.Y((s.mx + s.mn) / 2), { size: 19, bold: true, color: C.purple });
+      g.text('Unwanted part = blue − black', X + 12, 192, { size: 18, bold: true, color: C.orange }); g.line([b.at(0, s.rms), [Z + 6, b.Y(s.rms)]], C.orange, 1.6, [7, 5]); g.text('RMS', Z + 10, b.Y(s.rms) - 10, { size: 16, color: C.orange }); g.text(s.rms.toFixed(3), Z + 10, b.Y(s.rms) + 10, { size: 19, bold: true, color: C.orange });
+    });
+    // the two measures
+    const rows = [['Peak to peak', 'pp', (v) => v.toFixed(2), C.purple], [dc ? 'RMS ripple / DC value' : 'THD = harmonics / fundamental', 'rel', (v) => v.toFixed(v < 10 ? 1 : 0) + ' %', C.orange]];
+    rows.forEach(([n, key, f, c], i) => { const y = 334 + 38 * i, z = SET[p.m].map((s) => s[key]), m = Math.max(...z), same = Math.abs(z[0] - z[1]) < .02 * m; g.text(n, 555, y, { size: 19, align: 'center' });
+      z.forEach((v, k) => { const d = k ? 1 : -1, x0 = 555 + d * 140, L = 270 * v / m; x.globalAlpha = same ? .35 : v === m ? .45 : 1; x.fillStyle = c; x.fillRect(d < 0 ? x0 - L : x0, y - 13, L, 26); x.globalAlpha = 1; g.text(f(v), x0 + d * (L + 10), y, { size: 20, bold: true, color: c, align: d < 0 ? 'right' : 'left' }); }); });
+    g.text(dc ? 'Same peak to peak. But the right one has less RMS ripple: a heater or a capacitor feels the difference.' : 'Same THD. But the right one has a peak 41 % higher: insulation and diodes feel the difference.', 555, 416, { size: 20, bold: true, align: 'center' });
+  } });
+</script>
+</body>
+</html>

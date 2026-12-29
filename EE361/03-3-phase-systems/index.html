@@ -268,7 +268,7 @@
 
 <section class="slide" data-title="WHY 3-PHASE?">
   <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>WHY 3-PHASE?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Less conductor material for the same power. </li>
         <li class="t1" data-step="2"> Constant Power </li></ul>
@@ -276,11 +276,16 @@
       <ul><li class="t1" data-step="3"> Rotating MMF </li></ul>
       <p class="t2" data-step="3"><a href="http://people.ece.umn.edu/users/riaz/animations/sinwaves0.gif" target="_blank" rel="noopener">3-phase</a>, <a href="http://people.ece.umn.edu/users/riaz/animations/vecmovieslow.gif" target="_blank" rel="noopener">phasor</a>(wait until EE362 for details)</p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c1_why_three.html?embed" title="Why three phases?" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
-    <p><strong>Click 1.</strong> Three separate single-phase circuits need six wires. Joined in a balanced system they need three, for the same power. Compared with one single-phase line of the same voltage between the wires and the same loss, three phases need 75 % of the conductor material.</p>
-    <p><strong>Click 2.</strong> The power of one phase pulsates between zero and a maximum at 100 Hz. The three pulsations are 120° apart and cancel, so the total is constant: <span class="tex">p(t) = 3VI\cos\theta</span>. A three-phase motor therefore has a smooth torque.</p>
-    <p><strong>Click 3.</strong> Three coils placed 120° apart make a magnetic field that rotates. This is the basis of all large AC machines.</p>
+    <p>The figure compares lines with one, two, three and five phases. All carry the same power over the same distance with the same loss, and the largest voltage between two wires is the same.</p>
+    <p><strong>Click 1.</strong> Copper. With one phase two thick wires are needed. With three phases three thinner ones are enough, 75 % of the material. More phases do not help: with five the neighbouring wires are closer in voltage, and 90 % is needed. The next slide derives the 75 %.</p>
+    <p><strong>Click 2.</strong> The power of one phase pulsates between zero and a maximum at 100 Hz. With two or more phases that are shifted equally, the pulsations cancel and the total is constant: for three phases <span class="tex">p(t) = 3VI\cos\theta</span>. A motor therefore has a smooth torque. The graph is drawn for a resistive load.</p>
+    <p><strong>Click 3.</strong> Coils placed around a machine and fed with shifted currents make a magnetic field that rotates. One phase cannot do this. It is the basis of all large AC machines.</p>
+    <p>So three is the smallest number with all advantages: constant power, a rotating field and the least copper. Two phases also give constant power and a rotating field, but they need four wires and save no copper.</p>
   </aside>
 </section>
 
@@ -323,18 +328,22 @@
 
 <section class="slide" data-title="Voltages &amp; Currents">
   <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Voltages &amp; Currents</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.05">
     <div class="txt">
       <p class="t1"><span class="tex">Va = V_{max} \mathrm{sin} (\omega t)</span></p>
       <p class="t1"><span class="tex">Vb = V_{max} \mathrm{sin} (\omega t - 2 \pi /3)</span></p>
       <p class="t1"><span class="tex">Vc = V_{max} \mathrm{sin} (\omega t - 4 \pi /3)</span></p>
       <p class="t2">Note that <span class="tex">V_{max}</span> is the peak value, but we still use RMS values in phasors!</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C1_three_voltages.svg" alt="The three phase voltages with their peak value, RMS value and shift" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>The voltages have the same amplitude and frequency. <span class="tex">V_b</span> reaches its peak a third of a period after <span class="tex">V_a</span>, and <span class="tex">V_c</span> another third later. At 50 Hz a third of a period is 6.67 ms.</p>
+    <p>The voltages have the same amplitude and frequency. <span class="tex">V_b</span> reaches its peak a third of a period after <span class="tex">V_a</span>, and <span class="tex">V_c</span> another third later. <span class="tex">2\pi/3</span> of <span class="tex">\omega t</span> is 120°, and at 50 Hz that is 6.67 ms.</p>
     <p><span class="tex">-4\pi/3</span> is the same angle as <span class="tex">+2\pi/3</span>, so you may also say that <span class="tex">V_c</span> leads <span class="tex">V_a</span> by 120°.</p>
-    <p><span class="tex">V_{max}</span> belongs to the time function. The phasor of <span class="tex">V_a</span> has the length <span class="tex">V_{max}/\sqrt2</span>.</p>
+    <p>Look at any vertical line in the graph: the three values add up to zero. At the peak of <span class="tex">V_a</span> the other two are both at <span class="tex">-V_{max}/2</span>.</p>
+    <p><span class="tex">V_{max}</span> belongs to the time function. The phasor of <span class="tex">V_a</span> has the length <span class="tex">V_{max}/\sqrt2</span>, the purple line. For the grid these are 325 V and 230 V.</p>
   </aside>
 </section>
 
@@ -378,9 +387,9 @@
     <p>Start with the balanced load. The three phase powers in the lower graph pulsate, and the green total is a straight line. Then try:</p>
     <ul>
     <li>Reduce the load of phase a. The total power starts to pulsate, and a neutral current appears.</li>
-    <li>Turn on the line voltages. They are longer by <span class="tex">\sqrt 3</span> and turned by 30°.</li>
-    <li>Change between star and delta. With the same impedances, delta takes three times the power.</li>
-    <li>Change the sequence to acb and see which phasor follows which.</li>
+    <li>Change the angle <span class="tex">\theta</span>. The total stays constant, only its value changes.</li>
+    <li>Change between star and delta. With the same impedances, delta takes three times the power, 38.4 kW instead of 12.8 kW.</li>
+    <li>Under More: show the line voltages in the phasor diagram. They are longer by <span class="tex">\sqrt 3</span> and turned by 30°. Or change the sequence to acb and see which phasor follows which.</li>
     </ul>
   </aside>
 </section>
@@ -503,8 +512,10 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Go through the steps with the buttons. First come the three phase voltages. Then <span class="tex">V_{bn}</span> is reversed to get <span class="tex">-V_{bn}</span>, and added to <span class="tex">V_{an}</span>. The two arrows have equal length with 60° between them. Half of the sum is the height of an equilateral triangle, <span class="tex">\tfrac{\sqrt3}{2}V</span>, so the sum is <span class="tex">\sqrt3\,V</span>, and it lies in the middle, at 30°.</p>
-    <p>The waveforms show the same thing in time: <span class="tex">v_{ab}</span> peaks 30°, or 1.67 ms, earlier than <span class="tex">v_{an}</span>. The <span class="tex">\Delta</span> mode does the same for the currents.</p>
+    <p>The line voltage is measured between two wires: <span class="tex">V_{ab} = V_{an} - V_{bn}</span>. To subtract <span class="tex">V_{bn}</span>, turn it around and put it at the tip of <span class="tex">V_{an}</span>. The black arrow closes the triangle.</p>
+    <p>The triangle has two sides of length <span class="tex">V</span> with 120° between them. The other two angles are therefore 30° each. The dashed line cuts it into two equal halves. Half of <span class="tex">V_{ab}</span> is <span class="tex">V\cos 30° = \tfrac{\sqrt3}{2}V</span>, so <span class="tex">|V_{ab}| = \sqrt3\,V</span>: 230 V give 398 V. The angle at the origin is the phase shift, 30°.</p>
+    <p>The waveforms show the same thing in time. The two grey bars at the cursor have the same length: the distance between <span class="tex">v_{an}</span> and <span class="tex">v_{bn}</span> is the value of <span class="tex">v_{ab}</span>. The peak of <span class="tex">v_{ab}</span> comes 30°, or 1.67 ms, before that of <span class="tex">v_{an}</span>.</p>
+    <p>Choose <span class="tex">\Delta</span>. The same triangle appears for the currents: the line current is the difference of two phase currents, <span class="tex">\sqrt3</span> times larger, and it lags by 30°. Under More you can show all three lines, or the sequence acb. With acb the shift changes its sign.</p>
   </aside>
 </section>
 
@@ -526,17 +537,20 @@
 
 <section class="slide" data-title="What is the Grid Voltage Level?">
   <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>What is the Grid Voltage Level?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.1">
     <div class="txt">
       <h3>NOW  <a href="http://www.schneider-electric.co.uk/en/faqs/FA144717/" target="_blank" rel="noopener">the standard is 230 V</a></h3>
       <h3>± 10% (line-to-neutral RMS)</h3>
       <p class="t2" data-step="1">IEC 60038 harmonised Europe's 220 V and the UK's 240 V into a single 230 V standard</p>
       <p class="t2" data-step="1">Turkey's grid has run synchronously with the <a href="https://www.entsoe.eu/data/map/" target="_blank" rel="noopener">European system (ENTSO-E)</a> since 2010</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C1_voltage_band.svg" alt="230 V plus and minus 10 percent on a voltage scale with the old 220 V and 240 V" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>230 V is the nominal value. With <span class="tex">\pm10</span> % the allowed range is 207 to 253 V, and it includes the old 220 V as well as the old 240 V. So the change needed almost no work on the networks.</p>
-    <p>A grid is synchronous when all its generators run with the same frequency and are locked in phase. Turkey's connection with the European system means that a disturbance in one place is shared by all, and that power can be traded across the border.</p>
+    <p>230 V is the nominal value. With <span class="tex">\pm10</span> % the allowed range is 207 to 253 V. The green band in the figure shows it. The old 220 V and the old 240 V are both inside. So the change needed almost no work on the networks: the transformers stayed as they were, only the name of the voltage changed.</p>
+    <p><strong>Click 1.</strong> A grid is synchronous when all its generators run with the same frequency and are locked in phase. Turkey's connection with the European system means that a disturbance in one place is shared by all, and that power can be traded across the border.</p>
   </aside>
 </section>
 
@@ -626,21 +640,18 @@
       <p class="t1" data-step="2"><span class="tex">|S| = \sqrt{3}V_{line-to-line}I_{line}</span></p>
       <p class="t3" data-step="2"><a href="http://www.egr.unlv.edu/~eebag/EE%20340%20-%20Review%203-Phase%20Ckts.pdf" target="_blank" rel="noopener">Review of three phase AC circuits</a></p>
     </div>
-    <div class="txt" data-step="3">
-      <table class="tb"><tbody><tr><th></th><th>Star (Y)</th><th>Delta (<span class="tex">\Delta</span>)</th></tr>
-        <tr><td><b>Phase voltage</b></td><td><span class="tex">V_{LL}/\sqrt{3}</span></td><td><span class="tex">V_{LL}</span></td></tr>
-        <tr><td><b>Phase current</b></td><td><span class="tex">I_{line}</span></td><td><span class="tex">I_{line}/\sqrt{3}</span></td></tr>
-        <tr><td><b>3 phases</b></td><td><span class="tex">3\,\dfrac{V_{LL}}{\sqrt{3}}\,I_{line}</span></td><td><span class="tex">3\,V_{LL}\,\dfrac{I_{line}}{\sqrt{3}}</span></td></tr></tbody></table>
-      <div class="callout"><span class="tex">\dfrac{3}{\sqrt{3}} = \sqrt{3}</span> in both</div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/C1_star_delta.svg" alt="The same line feeds a star and a delta: voltages and currents of one phase and the apparent power" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>Three phases give three times the power of one. To use line values, replace the phase values. <strong>Click 3</strong> shows it side by side.</p>
+    <p>Three phases give three times the power of one. To use line values, replace the phase values. <strong>Click 3</strong> shows two loads that take the same current from the same line.</p>
     <ul>
-    <li>Star: <span class="tex">V_{phase} = V_{LL}/\sqrt3</span> and <span class="tex">I_{phase} = I_{line}</span>.</li>
-    <li>Delta: <span class="tex">V_{phase} = V_{LL}</span> and <span class="tex">I_{phase} = I_{line}/\sqrt3</span>.</li>
+    <li><strong>Star.</strong> An impedance lies between a line and the star point, so it gets <span class="tex">V_{LL}/\sqrt3 = 231</span> V. The line current has no other way than through it: 10 A.</li>
+    <li><strong>Delta.</strong> An impedance lies between two lines, so it gets the full 400 V. At the corner the line current splits into two phase currents. Each is <span class="tex">I_{line}/\sqrt3 = 5.77</span> A.</li>
     </ul>
-    <p>Both give <span class="tex">3/\sqrt3 = \sqrt3</span>, so the second formula is right for both. It is the practical one, because line values can be measured without opening the machine. Example: 400 V and 10 A give <span class="tex">\sqrt3 \cdot 400 \cdot 10 = 6.93</span> kVA.</p>
+    <p>One value has the <span class="tex">\sqrt3</span> in the voltage, the other in the current. The product is the same: <span class="tex">3/\sqrt3 = \sqrt3</span>. So the second formula is right for both. It is the practical one, because line values can be measured without opening the machine. Here <span class="tex">\sqrt3 \cdot 400 \cdot 10 = 6.93</span> kVA.</p>
+    <p>The two loads are not made of the same impedances. For the same line current the delta needs impedances three times as large, 69.3 Ω instead of 23.1 Ω.</p>
   </aside>
 </section>
 
@@ -733,6 +744,100 @@
     </ol>
     <p>Check with line values: <span class="tex">\sqrt3 \cdot 400 \cdot 23.1 \cdot 0.8 = 12.8</span> kW. The two star points may be joined in the drawing even if there is no wire. The method does not work for unbalanced loads.</p>
     <p>The figure follows the example. The delta becomes a star with a third of the impedance. The marked branch of the star with its source from line to neutral is the circuit that you solve.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Short Line Model">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Short Line Model</h2></div></div>
+  <div class="body l-split even" style="--fs:1.05">
+    <div class="txt">
+      <p class="t1">Balanced: one phase is enough</p>
+      <p class="t1" data-step="1"><span class="tex">R</span>: resistance of the conductor</p>
+      <p class="t1" data-step="1"><span class="tex">X = \omega L</span>: flux around the conductor</p>
+      <p class="t1" data-step="2">Capacitance to earth: neglected up to about 80 km</p>
+      <div class="callout" data-step="3"><span class="tex">\mathbf{V}_S = \mathbf{V}_R + (R + jX)\,\mathbf{I}</span></div>
+      <p class="t2" data-step="4">20 km of 34.5 kV line, 0.2 + <i>j</i>0.35 Ω/km: <span class="tex">Z = 4 + j7\ \Omega</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C1_line_model.svg" alt="Three-phase overhead line and the circuit of one phase with R and jX" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three conductors carry equal currents, 120° apart. As in the per-phase analysis we take one conductor and the neutral. No current flows in the neutral, so it has no voltage drop. This is why only one <span class="tex">R</span> and one <span class="tex">X</span> appear, not two as in the DC line with its return wire.</p>
+    <p><strong>Click 1.</strong> The current heats the metal: that is <span class="tex">R</span>. It also makes a magnetic field around the conductor. The field alternates and induces a voltage along the wire: that is <span class="tex">X = \omega L</span>. The value of <span class="tex">L</span> depends on the distance between the conductors, and it contains the effect of the other two phases.</p>
+    <p><strong>Click 2.</strong> The conductor and the earth form a capacitor. Its current is small on a short line. Longer lines need a model with capacitors at the ends.</p>
+    <p><strong>Click 3.</strong> This is Kirchhoff's voltage law. <span class="tex">\mathbf V_S</span> and <span class="tex">\mathbf V_R</span> are line-to-neutral voltages. <span class="tex">S</span> stands for the sending end, <span class="tex">R</span> for the receiving end; do not mix it up with the resistance.</p>
+    <p><strong>Click 4.</strong> The values per kilometre are typical for a medium voltage overhead line. Multiply by the length. The next slides use this line.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Voltage Drop of a Line">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Voltage Drop of a Line</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2"><span class="tex">\mathbf{V}_S = \mathbf{V}_R + (R + jX)\,\mathbf{I}</span></p>
+      <p class="t2" data-step="1">The angle between <span class="tex">\mathbf{V}_S</span> and <span class="tex">\mathbf{V}_R</span> is small: only the part along <span class="tex">\mathbf{V}_R</span> counts</p>
+      <p class="t2" data-step="1"><span class="tex">|V_S| - |V_R| \approx R I\cos\theta + X I\sin\theta</span></p>
+      <p class="t2" data-step="2">With <span class="tex">P = V_R I\cos\theta</span> and <span class="tex">Q = V_R I\sin\theta</span> of one phase:</p>
+      <div class="callout" data-step="2"><span class="tex">\Delta V \approx \dfrac{R\,P + X\,Q}{V_R}</span></div>
+      <p class="t2" data-step="3">High voltage lines have <span class="tex">X \gg R</span>: the voltage depends mainly on <b>Q</b></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C1_line_drop.svg" alt="Phasors of the sending-end and receiving-end voltage with the drops over R and X" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with <span class="tex">\mathbf V_R</span> on the horizontal axis. The current lags by <span class="tex">\theta</span>. The drop <span class="tex">R\mathbf I</span> is parallel to the current, and <span class="tex">jX\mathbf I</span> is turned by 90° forward from it. Their sum leads from <span class="tex">\mathbf V_R</span> to <span class="tex">\mathbf V_S</span>. The drops are drawn much larger than in a real line.</p>
+    <p><strong>Click 1.</strong> We want the difference of the two lengths. The circle carries the length of <span class="tex">\mathbf V_S</span> to the horizontal axis. It meets the axis almost below the tip of <span class="tex">\mathbf V_S</span>, so the horizontal parts of the two drops are a good approximation. They are the two purple arrows.</p>
+    <p><strong>Click 2.</strong> Replace <span class="tex">I\cos\theta</span> by <span class="tex">P/V_R</span> and <span class="tex">I\sin\theta</span> by <span class="tex">Q/V_R</span>. All values belong to one phase. You may also put in the three-phase <span class="tex">P</span> and <span class="tex">Q</span> and the line-to-line voltage. Then the result is the line-to-line drop.</p>
+    <p><strong>Click 3.</strong> <span class="tex">R</span> is multiplied by <span class="tex">P</span>, and <span class="tex">X</span> by <span class="tex">Q</span>. An overhead line of 400 kV has an <span class="tex">X</span> about ten times as large as its <span class="tex">R</span>, so its voltage is controlled with reactive power. In a low voltage cable <span class="tex">R</span> is larger than <span class="tex">X</span>, and there <span class="tex">P</span> decides. For a leading load <span class="tex">Q</span> is negative, and the voltage at the end can be higher than at the source.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Voltage Regulation: Example">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Voltage Regulation: Example</h2></div></div>
+  <div class="body l-split even" style="--fs:0.95">
+    <div class="txt">
+      <p class="t2">34.5 kV, 20 km line, 4 + <i>j</i>7 Ω per phase; load 10 MW, PF 0.8 lagging</p>
+      <p class="t2" data-step="1"><span class="tex">I = \dfrac{10 \cdot 10^6}{\sqrt3 \cdot 34\,500 \cdot 0.8} = 209</span> A</p>
+      <p class="t2" data-step="2"><span class="tex">V_R = 34.5/\sqrt3 = 19.92</span> kV per phase</p>
+      <p class="t2" data-step="2"><span class="tex">\Delta V \approx 209\,(4 \cdot 0.8 + 7 \cdot 0.6) = 1.55</span> kV</p>
+      <p class="t2" data-step="3"><span class="tex">V_S \approx 21.47</span> kV, line to line <b>37.2 kV</b></p>
+      <div class="callout" data-step="4"><span class="tex">\%VR = \dfrac{|V_{no\,load}| - |V_{full\,load}|}{|V_{full\,load}|} = 7.8\ \%</span></div>
+      <p class="t2" data-step="5">Loss <span class="tex">3 I^2 R = 525</span> kW, efficiency 95 %</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C1_line_example.svg" alt="Circuit of one phase, and the voltage along the line without and with a capacitor at the load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The power is the three-phase power and 34.5 kV is a line-to-line voltage, so the formula with <span class="tex">\sqrt3</span> gives the line current.</p>
+    <p><strong>Click 2.</strong> From here on everything is per phase. <span class="tex">\cos\theta = 0.8</span> and <span class="tex">\sin\theta = 0.6</span>. The two parts of the drop are 0.67 kV from <span class="tex">R</span> and 0.88 kV from <span class="tex">X</span>.</p>
+    <p><strong>Click 3.</strong> The exact value contains the part at a right angle too:</p>
+    <p><span class="tex d">|V_S| = \sqrt{(19.92 + 1.55)^2 + 0.67^2} = 21.48\ \text{kV}</span></p>
+    <p>The approximation was wrong by only 10 V. Multiply by <span class="tex">\sqrt3</span> to get 37.2 kV.</p>
+    <p><strong>Click 4.</strong> Voltage regulation compares the voltage at the load without and with the load, while the source stays the same. Without a load there is no current and no drop, so the load end has <span class="tex">V_S</span>: <span class="tex">(37.2 - 34.5)/34.5 = 7.8\ \%</span>. Small is good. The same definition is used for transformers.</p>
+    <p><strong>Click 5.</strong> <span class="tex">3 \cdot 209.2^2 \cdot 4 = 525</span> kW, and <span class="tex">\eta = 10/10.525 = 95\ \%</span>.</p>
+    <p>The figure shows the line voltage along the 20 km. The purple case has a capacitor of 7.5 Mvar at the load, <span class="tex">Q = P\tan\theta = 10 \cdot 0.75</span>. The line then carries only 167 A. The source needs 35.7 kV, the regulation is 3.5 % and the loss 336 kW.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Voltage Regulation, live">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Voltage Regulation, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c1_line_regulation.html?embed" title="Voltage Regulation, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page starts with the worked example. The source is held at 37.2 kV. The load of 10 MW with PF 0.8 lagging gets 34.5 kV. The phasors are cut on the left and enlarged, because the drop is small compared with the voltage.</p>
+    <ul>
+    <li><strong>Load.</strong> Move it from 0 to 15 MW. The voltage at the load falls, and the loss grows with the square of the current.</li>
+    <li><strong>PF.</strong> At PF 1 the arrow <span class="tex">jX\mathbf I</span> stands almost at a right angle to <span class="tex">\mathbf V_R</span> and hardly changes its length. The drop comes from <span class="tex">R</span> alone. With a leading load the drop is almost zero.</li>
+    <li><strong>Capacitor.</strong> Go back to 0.8 lagging and add 7.5 Mvar. The capacitor delivers the reactive power beside the load, so it does not flow through the line. The current falls from 209 A to 160 A, the loss from 525 kW to 307 kW, and the regulation from 7.8 % to 2.8 %.</li>
+    </ul>
+    <p>Now set the load to zero with the capacitor still connected. The voltage is higher than at the source. Capacitors are therefore switched with the load.</p>
+    <p>The numbers with the capacitor differ a little from the last slide. There the load voltage was given, here the source voltage is given. In both cases <span class="tex">\%VR = (|V_S| - |V_R|)/|V_R|</span>. The green band is an example of an allowed range.</p>
   </aside>
 </section>
 

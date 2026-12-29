@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Where the elements of the equivalent circuit sit in the transformer</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// 2300/230 V, 11.5 kVA, values from the 2300 V side as in a02_model_compare: R = 2, X = 6 per winding, Rc = 66.1 kΩ, Xm = 15.3 kΩ, load at 0.8 lagging
+const V = 2300, R = 2, X = 6, RC = 66125, XM = 15333, TAU = 2 * Math.PI, OR = '#d97706', PU = '#7b3fa0', GR = '#2e7d32', BR = '#8a5a2b';
+const cx = (r, i = 0) => [r, i], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], inv = (a) => { const d = a[0] ** 2 + a[1] ** 2; return [a[0] / d, -a[1] / d]; }, abs = (a) => Math.hypot(...a);
+function solve(load) { const ZL = load ? mul(cx(V / 5 / (load / 100)), [.8, .6]) : [1e12, 0], Z = [R, X], Y = [1 / RC, -1 / XM], Zp = inv(add(Y, inv(add(Z, ZL)))), i1 = mul(cx(V), inv(add(Z, Zp))), E = mul(i1, Zp), i2 = mul(E, inv(add(Z, ZL))); return { i1: abs(i1), i2: abs(i2), cu1: abs(i1) ** 2 * R, cu2: abs(i2) ** 2 * R, core: abs(E) ** 2 / RC, im: abs(E) / XM, x1: abs(i1) * X, x2: abs(i2) * X, vs: abs(mul(i2, ZL)) / 10 }; }
+const num = (v, d) => v.toFixed(d);
+Anim({ w: 1200, h: 520,
+  controls: { f: { label: 'Show', options: { all: 'All', r: 'Windings: R', x: 'Leakage: X', c: 'Core: R<sub>C</sub>, X<sub>M</sub>' }, value: 'all' }, load: ['Load', 0, 125, 5, 100, ' %'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, s = solve(p.load), wt = TAU * t / 4, ph = Math.sin(wt), li = Math.sin(wt + .93), on = (k) => (p.f === 'all' || p.f === k ? 1 : .13), al = (a, fn) => { x.globalAlpha = a; fn(); x.globalAlpha = 1; };
+    const lf = Math.min(1.25, s.i2 / 5), cu = (s.cu1 + s.cu2) / 100, glow = (px, py, rx, ry, k, c) => { if (k < .02) return; x.save(); x.translate(px, py); x.scale(1, ry / rx); const q = x.createRadialGradient(0, 0, rx * .1, 0, 0, rx); q.addColorStop(0, `rgba(${c},${k})`); q.addColorStop(1, `rgba(${c},0)`); x.fillStyle = q; x.fillRect(-rx, -rx, 2 * rx, 2 * rx); x.restore(); };
+    // --- the transformer
+    const X0 = 138, Y0 = 52, W = 270, H = 296, q = 64, dx = 42, dy = -28, xr = X0 + W, ya = 146, yb = 266, n1 = 8, n2 = 4;
+    g.text('The transformer', 0, 12, { size: 22, bold: true }); g.text('2300/230 V, 11.5 kVA, values seen from 2300 V', 1196, 18, { size: 17, color: C.grey, align: 'right' }); g.text('Its equivalent circuit', 610, 18, { size: 22, bold: true });
+    g.core3d(X0, Y0, W, H, q, dx, dy);
+    al(on('c'), () => { x.fillStyle = 'rgba(138,90,43,.30)'; for (const [a, b, w, h] of [[X0, Y0, W, q], [X0, Y0 + H - q, W, q], [X0, Y0 + q, q, H - 2 * q], [xr - q, Y0 + q, q, H - 2 * q]]) x.fillRect(a, b, w, h); });
+    // main flux: three lines round the core
+    al(on('c') * (.25 + .75 * Math.abs(ph)), () => { for (const o of [20, 34, 48]) { const l = X0 + o, r = xr - o, u = Y0 + o, v = Y0 + H - o; g.line([[l, u], [r, u], [r, v], [l, v], [l, u]], GR, 1.6 + 2.2 * Math.abs(ph)); const e = ph > 0 ? 1 : -1, m = (l + r) / 2; for (const [yy, d] of [[u, e], [v, -e]]) g.poly([[m + 10 * d, yy], [m - 7 * d, yy - 7], [m - 7 * d, yy + 7]], GR); } });
+    // leakage flux (both MMFs point up at the same moment): closes through the air around one winding only, grows with the current
+    const loop = (xi, xo, k) => { const e = Math.abs(li) * k; if (e < .04) return; const top = ya - 24, bot = yb + 24, r = 20, c = Math.sign(xo - xi), z = []; const arc = (a, b, s0, s1) => { for (let j = 0; j <= 10; j++) { const w = s0 + (s1 - s0) * j / 10; z.push([a + r * Math.cos(w), b + r * Math.sin(w)]); } };
+      if (c < 0) { arc(xi - r, top, 0, -Math.PI / 2); arc(xo + r, top, -Math.PI / 2, -Math.PI); arc(xo + r, bot, Math.PI, Math.PI / 2); arc(xi - r, bot, Math.PI / 2, 0); } else { arc(xi + r, top, Math.PI, 1.5 * Math.PI); arc(xo - r, top, -Math.PI / 2, 0); arc(xo - r, bot, 0, Math.PI / 2); arc(xi + r, bot, Math.PI / 2, Math.PI); }
+      z.push(z[0]); g.line(z, PU, 1.8 + 2.6 * e); const d = Math.sign(li), ym = (ya + yb) / 2; g.poly([[xo, ym + 10 * d], [xo - 7, ym - 7 * d], [xo + 7, ym - 7 * d]], PU); };
+    al(on('x') * .95, () => { for (const [a, b] of [[17, -26], [9, -44]]) { loop(X0 + a, X0 + b, Math.min(1, s.i1 / 5)); loop(xr - a, xr + dx - b - 8, lf); } });
+    // windings and their heat
+    const ys = (n) => Array.from({ length: n }, (_, j) => ya + (yb - ya) * j / n), lead = (z) => g.tube(z, C.orange, 4);
+    lead([[42, ya], [X0 + 1, ya]]); lead([[42, yb], [X0 + 1, yb]]); lead([[xr + dx - 6, ya + dy + 2], [xr + 118, ya + dy + 2]]); lead([[xr + dx - 6, yb + dy - 8], [xr + 118, yb + dy - 8]]);
+    g.turns(X0, X0 + q, ys(n1), { dx, dy }); g.turns(xr - q, xr, ys(n2), { dx, dy, from: 'right' });
+    al(on('r'), () => { glow(X0 + q * .62, 206, 92, 98, Math.min(.85, .62 * s.cu1 / 50), '240,90,20'); glow(xr - q * .2, 200, 92, 98, Math.min(.85, .62 * s.cu2 / 50), '240,90,20'); });
+    for (const [a, b] of [[42, ya], [42, yb], [xr + 118, ya + dy + 2], [xr + 118, yb + dy - 8]]) g.circle(a, b, 5, '#fff', C.ink, 2.2);
+    g.circle(X0 - 10, ya - 16, 4.5, C.ink); g.circle(xr + dx + 16, ya + dy - 14, 4.5, C.ink); g.text('V_P', 40, 206, { size: 24, math: true, color: C.blue, align: 'center' }); g.text('V_S', xr + 120, 184, { size: 24, math: true, color: C.blue, align: 'center' });
+    g.text('N_P', X0 + q + dx + 14, 206, { size: 22, math: true }); g.text('N_S', xr - q - 14, 222, { size: 22, math: true, align: 'right' });
+
+    // --- the circuit; every element has the colour of what it stands for
+    const yt = 118, yl = 318, ink = p.f === 'all' ? C.ink : '#8c8c8c', w = 2.6, L = (...z) => g.line(z, ink, w);
+    const res = (a, b, up, c) => { const z = [[-30, 0]]; for (let i = 0; i < 6; i++) z.push([-25 + 10 * i, i % 2 ? 11 : -11]); z.push([30, 0]); g.line(z.map(([m, n]) => (up ? [a + n, b + m] : [a + m, b + n])), c, 4); }, ind = (a, b, up, c, d = -1, l = 30, k = 4, wd = 4) => g.line(Array.from({ length: 81 }, (_, i) => { const m = -l + 2 * l * i / 80, n = d * 13 * Math.abs(Math.sin(i / 80 * k * Math.PI)); return up ? [a - n, b + m] : [a + m, b + n]; }), c, wd);
+    const xp = 690, rp = 772, no = 846, rc = 822, xm = 896, w1 = 966, w2 = 1010, rs = 1070, xs = 1146, end = 1192, ym = (yt + yl) / 2;
+    L([628, yt], [xp - 30, yt]); L([xp + 30, yt], [rp - 30, yt]); L([rp + 30, yt], [w1, yt], [w1, ym - 62]); L([628, yl], [w1, yl], [w1, ym + 62]); L([w2, ym - 62], [w2, yt], [rs - 30, yt]); L([rs + 30, yt], [xs - 30, yt]); L([xs + 30, yt], [end, yt]); L([w2, ym + 62], [w2, yl], [end, yl]);
+    const mid = (rc + xm) / 2; L([mid, yt], [mid, yt + 34]); L([rc, ym - 30], [rc, yt + 34], [xm, yt + 34], [xm, ym - 30]); L([rc, ym + 30], [rc, yl - 34], [xm, yl - 34], [xm, ym + 30]); L([mid, yl - 34], [mid, yl]); g.circle(mid, yt, 4.5, ink); g.circle(mid, yl, 4.5, ink);
+    ind(w1, ym, true, ink, -1, 62, 6, 3); ind(w2, ym, true, ink, 1, 62, 6, 3); for (const e of [w1 + 19, w2 - 19]) L([e, ym - 60], [e, ym + 60]); g.circle(w1 - 12, ym - 72, 4, ink); g.circle(w2 + 12, ym - 72, 4, ink); g.text('ideal', (w1 + w2) / 2, yt - 22, { size: 18, color: C.grey, align: 'center' });
+    for (const [a, b] of [[628, yt], [628, yl], [end, yt], [end, yl]]) g.circle(a, b, 5, '#fff', C.ink, 2.2); g.text('V_P', 632, ym, { size: 24, math: true, color: C.blue, align: 'center' }); g.text('V_S', 1178, ym, { size: 24, math: true, color: C.blue, align: 'center' });
+    g.arrow(628, yt - 26, 662, yt - 26, C.red, 3); g.text('I_P', 634, yt - 48, { size: 21, math: true, color: C.red });
+    al(on('x'), () => { ind(xp, yt, false, PU); ind(xs, yt, false, PU); g.text('X_P', xp + 4, yt - 34, { size: 25, math: true, color: PU, align: 'center' }); g.text('X_S', xs, yt - 34, { size: 25, math: true, color: PU, align: 'center' }); });
+    al(on('r'), () => { glow(rp, yt, 50, 50, Math.min(.8, .6 * s.cu1 / 50), '240,90,20'); glow(rs, yt, 50, 50, Math.min(.8, .6 * s.cu2 / 50), '240,90,20'); res(rp, yt, false, OR); res(rs, yt, false, OR); g.text('R_P', rp, yt - 34, { size: 25, math: true, color: OR, align: 'center' }); g.text('R_S', rs, yt - 34, { size: 25, math: true, color: OR, align: 'center' }); });
+    al(on('c'), () => { res(rc, ym, true, BR); ind(xm, ym, true, GR); g.text('R_C', rc - 20, ym, { size: 25, math: true, color: BR, align: 'right' }); g.text('X_M', xm + 14, ym + 46, { size: 25, math: true, color: GR, align: 'left' }); });
+
+    // --- what each colour means, and whether the load changes it
+    const T = [['r', OR, 'Copper of the windings gets hot', 'R_P, R_S', num(s.cu1 + s.cu2, 0) + ' W', (s.cu1 + s.cu2) / 160], ['x', PU, 'Flux that misses the other winding', 'X_P, X_S', num(s.x1 + s.x2, 0) + ' V drop', (s.x1 + s.x2) / 80], ['c', BR, 'Iron gets hot: hysteresis, eddies', 'R_C', num(s.core, 0) + ' W', s.core / 160], ['c', GR, 'Current that makes the main flux', 'X_M', num(s.im, 2) + ' A', s.im / .32]];
+    T.forEach(([k, c, a, n, v, z], i) => { const m = 300 * i + 4; al(on(k) < 1 ? .3 : 1, () => { x.fillStyle = '#f7f7f8'; x.beginPath(); x.roundRect(m, 388, 292, 126, 9); x.fill(); x.fillStyle = c; x.fillRect(m, 388, 6, 126); g.text(a, m + 18, 408, { size: 18 }); g.text(n, m + 18, 443, { size: 26, math: true, color: c, bold: true }); g.text(v, m + 280, 443, { size: 23, bold: true, align: 'right' }); x.fillStyle = '#e4e4e6'; x.fillRect(m + 18, 468, 262, 12); x.fillStyle = c; x.fillRect(m + 18, 468, 262 * Math.min(1, z), 12); g.text(i < 2 ? 'grows with the load' : 'almost the same at every load', m + 18, 498, { size: 18, color: C.grey }); }); });
+  } });
+</script>
+</body>
+</html>

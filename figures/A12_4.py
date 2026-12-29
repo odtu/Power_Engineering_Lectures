@@ -189,14 +189,3 @@ def busbar():
     ax.annotate('', iso(-1.3, 2.1, .02, o), iso(-.05, 2.1, .11, o), arrowprops=dict(arrowstyle='-|>', color=RED, lw=3, mutation_scale=20), zorder=8); ax.text(*iso(-.45, .4, .75, o), '+', ha='center', va='center', color=BLUE, fontsize=22); ax.text(*iso(-.45, .4, -.1, o), '\u2212', ha='center', va='center', color=BLUE, fontsize=22)
     ax.annotate('Insulation, thickness $d$', iso(4.5, 3.9, .28, o), iso(4.4, 5.2, -.2, o), ha='center', va='center', arrowprops=dict(arrowstyle='-', color=INK, lw=1.1), zorder=9)
     ax.text(4.6, -2.7, 'Two separate bars: large loop, large $L$', ha='center', va='center', color=RED); ax.text(15.2, -2.7, 'Laminated bus bar: thin loop, small $L$', ha='center', va='center', color=GREEN); return f
-
-@fig('EE463/A12_isolation_types')
-def iso_types():
-    f, ax = canvas(14, 4.9, (0, 28.6), (0, 10)); H = ('', 'What crosses', 'Barrier', 'Steady (DC)\nsignal', 'Power for\nthe gate', 'Weak point'); X = (.2, 5.9, 10.1, 15.6, 19.4, 22.9)
-    R = (('Pulse transformer', 'Magnetic flux', 'Winding insulation', 'No', 'Yes', 'Size, duty limits'), ('On-chip transformer', 'Magnetic flux', 'Polyimide layer', 'Yes, coded', 'A little', 'High-frequency noise'), ('Capacitor', 'Electric field', 'Oxide or ceramic', 'Yes, coded', 'A little', 'dv/dt couples through'), ('Optocoupler', 'Light', 'Clear plastic gap', 'Yes', 'No', 'LED ages, slower'))
-    for x, h in zip(X, H): ax.text(x, 9, h, ha='left', va='center', fontweight='bold')
-    ax.plot([0, 28.6], [8.05] * 2, color=INK, lw=2)
-    for k, row in enumerate(R):
-        y = 7.05 - 2 * k; ax.plot([0, 28.6], [y - 1] * 2, color=LIGHT, lw=1.2)
-        for m, (x, t) in enumerate(zip(X, row)): ax.text(x, y, t, ha='left', va='center', fontweight='bold' if m == 0 else 'normal', color=GREEN if m in (3, 4) and t.startswith('Yes') else RED if m in (3, 4) and t == 'No' else INK)
-    return f

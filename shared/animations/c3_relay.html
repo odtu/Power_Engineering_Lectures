@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A relay closes: electrical side, magnetic field, mechanical side</title>
+<link rel="stylesheet" href="anim.css">
+<style>body { display: grid; align-content: center; } main { width: 100%; }</style>
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// 24 V relay with linear iron: L = k / (x + x0), two gaps of 1 cm2, N = 1000. The three equations are solved in steps of 1 us.
+// ?show=energy: the energies instead of the three equations
+const EN = /show=energy/.test(location.search), R = 20, M = .015, KS = 500, F0 = 4, B = .5, X0 = 2e-3, G0 = .5e-3, K = 4e-7 * Math.PI * 1e6 * 1e-4 / 2, T1 = 36, HOLD = 2; // the first 10 ms are shown in 7 s, the rest in 5 s
+const clock = (t) => { const z = t % (12 + HOLD); return z < 7 ? z / 7 * 10 : Math.min(T1, 10 + (z - 7) / 5 * (T1 - 10)); };
+const cache = {}, num = (v, d = 1) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+function run(V, stuck) {
+  const id = V + '|' + stuck; if (cache[id]) return cache[id];
+  const h = 1e-6, P = []; let x = X0, v = 0, lam = 0, We = 0, Wm = 0, t0 = null, tc = null;
+  for (let j = 0; j <= T1 * 1000; j++) {
+    const L = K / (x + G0), i = lam / L, f = .5 * i * i * K / (x + G0) ** 2, fs = F0 + KS * (X0 - x); let a = (-f + fs - B * v) / M; if (stuck || (x >= X0 && a > 0) || (x <= 0 && a < 0)) a = v = 0;
+    if (j % 40 === 0) P.push({ t: j / 1000, i, x: x * 1e3, f, fs, v, a, L, ri: R * i, em: i * K / (x + G0) ** 2 * -v, We: We * 1e3, Wm: Wm * 1e3, Wf: .5 * L * i * i * 1e3 });
+    const dl = h * (V - R * i); lam += dl; We += i * dl; v += h * a; const x1 = Math.min(X0, Math.max(0, x + h * v)); if (!stuck) Wm += f * (x - x1); if (t0 === null && x1 < X0) t0 = j / 1000; if (x1 === 0 && x > 0) { tc = j / 1000; v = 0; } x = x1;
+  }
+  return cache[id] = { P, t0, tc };
+}
+Anim({ w: 1000, h: 590,
+  controls: { V: ['Supply V', 10, 30, 1, 24, ' V'], arm: { label: 'Armature', options: { free: 'Free', stuck: 'Stuck open' }, value: 'free' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, S = run(p.V, p.arm === 'stuck'), u = clock(t), at = (q) => S.P[Math.min(S.P.length - 1, Math.round(q * 25))], s = at(u), moving = S.t0 !== null && u >= S.t0 && (S.tc === null || u < S.tc), closed = S.tc !== null && u >= S.tc;
+    const tint = (a, b, w, h, c) => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); };
+    tint(0, 0, 162, 452, '#fbeef0'); tint(170, 0, 278, 452, '#edf5ee'); tint(456, 0, 172, 452, '#f1f1f3');
+    g.text('Electrical', 81, 21, { bold: true, size: 20, align: 'center' }); g.text('Magnetic field', 309, 21, { bold: true, size: 20, align: 'center' }); g.text('Mechanical', 542, 21, { bold: true, size: 20, align: 'center' });
+
+    // --- C-core with the winding on the left limb, armature on the right
+    const X = 200, Y = 86, H = 210, q = 48, W = 172, dx = 34, dy = -24, a = X + q, r = X + W, top = Y + q, bot = Y + H - q, face = (z, c) => g.poly(z, c, C.ink, 1.6), side = '#b4bac4', lid = '#eef0f3', px = 22, gx = r + 5 + px * s.x, aw = 34, fl = Math.min(1, s.L * s.i / .15);
+    const yt = top + 22, ys = Array.from({ length: 7 }, (_, j) => yt + 12 * j), yb = yt + 82;
+    g.tube([[50, yb], [X + 14, yb]]);
+    // armature (behind the lines of the core only where it is farther to the right)
+    face([[a, top], [a + dx, top], [a + dx, bot + dy], [a, bot]], side); face([[a, bot], [r, bot], [r + dx, bot + dy], [a + dx, bot + dy]], lid); face([[r, bot], [r + dx, bot + dy], [r + dx, Y + H + dy], [r, Y + H]], side); face([[r, Y], [r + dx, Y + dy], [r + dx, top + dy], [r, top]], side); face([[X, Y], [r, Y], [r + dx, Y + dy], [X + dx, Y + dy]], lid);
+    g.poly([[X, Y], [r, Y], [r, top], [a, top], [a, bot], [r, bot], [r, Y + H], [X, Y + H]], C.steel, C.ink, 1.6);
+    const A0 = Y - 4, A1 = Y + H + 4; face([[gx, A0], [gx + aw, A0], [gx + aw + dx, A0 + dy], [gx + dx, A0 + dy]], lid); face([[gx + aw, A0], [gx + aw + dx, A0 + dy], [gx + aw + dx, A1 + dy], [gx + aw, A1]], side); face([[gx, A0], [gx + aw, A0], [gx + aw, A1], [gx, A1]], '#c3cad4');
+    x.globalAlpha = Math.min(1, .1 + 1.2 * fl); for (const o of [13, 24, 35]) { const l = X + o, m = gx + aw * (1 - o / q) , y0 = Y + o, y1 = Y + H - o; g.line([[l, y0], [m, y0], [m, y1], [l, y1], [l, y0]], C.green, 1.4 + 2.6 * fl); if (fl > .04) for (const [yy, e] of [[y0, 1], [y1, -1]]) { const c = X + 104; g.poly([[c + 9 * e, yy], [c - 7 * e, yy - 6], [c - 7 * e, yy + 6]], C.green); } } x.globalAlpha = 1;
+    g.tube([[50, yt], [X, yt], [a, yt + 5], [a + 4, yt + 3], [a + dx + 2, yt + 5 + dy], [a + dx + 4, yt + 8 + dy], [a + dx + 1, yt + 11 + dy]]); g.turns(X, a, ys.slice(1), { dx, dy });
+    g.text('Φ', X + 112, top + 18, { math: true, size: 25, color: C.green, bold: true });
+    // battery and leads; the dots move with the charge
+    const yc = (yt + yb) / 2, wire = [[X - 6, yb], [50, yb], [50, yt], [X - 6, yt]]; g.tube([[50, yt], [50, yc - 7]]); g.tube([[50, yc + 7], [50, yb]]); g.line([[28, yc - 7], [72, yc - 7]], C.ink, 3); g.line([[38, yc + 7], [62, yc + 7]], C.ink, 6);
+    let Q = 0; for (let j = 0; j < Math.round(u * 25); j += 5) Q += S.P[j].i * 5; g.flow([[50, yc - 10], [50, yt], [X - 6, yt]], .55 * Q, '#fff', 24, 2.6); g.flow([[X - 6, yb], [50, yb], [50, yc + 10]], .55 * Q, '#fff', 24, 2.6);
+    g.text('+', 24, yc - 22, { size: 20, color: C.blue, align: 'center' }); g.text(p.V + ' V', 82, yc, { size: 20, color: C.blue }); g.line([[72, yt - 26], [154, yt - 26]], '#eab5be', 1.5); g.arrow(72, yt - 26, 72 + 55 * s.i, yt - 26, C.red, 4); g.text('i', 58, yt - 28, { color: C.red, size: 26, math: true, align: 'center' });
+    g.text('R = 20 Ω', 81, 268, { size: 18, align: 'center' }); g.text('(winding)', 81, 290, { size: 16, align: 'center', color: C.grey });
+    // spring, damper, wall
+    const ax0 = gx + aw + dx / 2, wl = 606, y1 = Y + 62, y2 = Y + 132, sp = [[ax0, y1], [ax0 + 12, y1]]; for (let j = 0; j < 12; j++) sp.push([ax0 + 12 + (wl - ax0 - 26) * (j + .5) / 12, y1 + (j % 2 ? 11 : -11)]); sp.push([wl - 14, y1], [wl, y1]); g.line(sp, C.ink, 2.6);
+    g.line([[wl, Y - 12], [wl, Y + H - 34]], C.ink, 4); for (let j = 0; j < 9; j++) g.line([[wl, Y - 6 + 20 * j], [wl + 13, Y + 6 + 20 * j]], C.ink, 1.5);
+    g.line([[wl, y2], [wl - 34, y2]], C.ink, 2.6); g.line([[wl - 74, y2 - 14], [wl - 34, y2 - 14], [wl - 34, y2 + 14], [wl - 74, y2 + 14]], C.ink, 2.6); const pi = Math.max(wl - 70, Math.min(wl - 40, ax0 + 62)); g.line([[ax0, y2], [pi, y2]], C.ink, 2.6); g.line([[pi, y2 - 11], [pi, y2 + 11]], C.ink, 5);
+    g.text('spring', wl - 8, y1 - 26, { size: 17, align: 'right' }); g.text('damper', wl - 8, y2 + 30, { size: 17, align: 'right' });
+    const fa = Math.min(92, 11 * Math.sqrt(s.f)); if (s.f > .05) g.arrow(gx + 10, Y + H / 2 + 8, gx + 10 - fa, Y + H / 2 + 8, C.purple, 6); g.text('f', gx - 20, Y + H / 2 - 16, { size: 26, math: true, color: C.purple, bold: true, align: 'center' });
+    g.line([[r, Y + H + 6], [r, Y + H + 26]], C.grey, 1.4); g.line([[gx, Y + H + 6], [gx, Y + H + 26]], C.grey, 1.4); g.text('gap x = ' + num(s.x, 2) + ' mm', r + 4, Y + H + 38, { size: 18, align: 'center' });
+
+    // --- the numbers under each side
+    const y = 366, box = (m, w, n, v, c, sub) => { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(m - w / 2, y - 18, w, 90, 8); x.fill(); g.text(n, m, y, { size: 18, align: 'center', color: c }); g.text(v, m, y + 28, { size: 23, bold: true, align: 'center', color: c }); g.text(sub, m, y + 56, { size: 17, align: 'center', color: C.grey }); };
+    if (EN) {
+      box(81, 146, 'taken in', num(s.We, 1) + ' mJ', C.red, '∫ i dλ'); box(309, 206, 'stored in the field', num(s.Wf, 1) + ' mJ', C.green, '½ L i²'); box(542, 156, 'mechanical work', num(s.Wm, 1) + ' mJ', C.purple, '∫ f dx');
+      g.text('=', 166, y + 27, { size: 30, bold: true, align: 'center' }); g.text('+', 452, y + 27, { size: 30, bold: true, align: 'center' });
+    } else {
+      box(81, 146, 'V = R i + dλ/dt', p.V + ' = ' + num(s.ri, 0) + ' + ' + num(p.V - +num(s.ri, 0), 0), C.blue, 'i = ' + num(s.i, 2) + ' A'); box(309, 206, 'f = ½ i² dL/dx', num(s.f, 1) + ' N', C.purple, 'L = ' + num(s.L * 1e3, 0) + ' mH'); box(542, 156, 'f − spring − friction', moving ? 'm a = ' + num(-M * s.a, 1) + ' N' : closed ? 'held closed' : 'held open', C.ink, 'spring ' + num(s.fs, 1) + ' N');
+    }
+    const say = p.arm === 'stuck' ? (EN ? 'Nothing moves: all the energy taken in is stored in the field.' : 'Nothing moves: L is constant, and the current rises without a dip.') : closed ? (EN ? 'Closed: no more work. The field takes in energy until the current is steady.' : 'Closed: L is five times larger, so the current rises slowly to V/R.') : moving ? (EN ? 'The armature moves: one part of the energy becomes mechanical work.' : s.x > 1.93 ? 'Now the force is larger than the spring: the armature starts to move.' : 'The armature moves: L grows, this makes a voltage, and the current dips.') : S.t0 === null && u > 8 ? 'The force stays below the 4 N of the spring: the relay does not close.' : (EN ? 'The armature still rests: all the energy goes into the field.' : 'The armature still rests: the force is smaller than the 4 N of the spring.');
+    tint(0, 462, 628, 46, '#ffffff'); g.text(say, 314, 482, { size: 20, align: 'center', bold: true });
+    if (EN) { const w = 560 / (p.V > 24 ? 220 : 125), bx = 34; [[s.We, 0, 516, C.red], [s.Wf, 0, 546, C.green], [s.Wm, s.Wf, 546, C.purple]].forEach(([v, o, yy, c]) => { x.fillStyle = c; x.fillRect(bx + w * o, yy, w * v, 24); }); g.line([[bx, 510], [bx, 578]], C.ink, 2); }
+    else { const f = 560 / p.V, bx = 34, dl = p.V - s.ri, em = Math.min(dl, s.em); [[s.ri, 0, '#9a9a9a', 'R i'], [dl - em, s.ri, C.blue, 'L di/dt'], [em, p.V - em, C.orange, 'i dL/dt']].forEach(([v, o, c, n]) => { if (v < .02) return; x.fillStyle = c; x.fillRect(bx + f * Math.max(0, Math.min(o, p.V)), 520, f * Math.min(v, p.V), 28); if (f * v > 58) g.text(n, bx + f * (o + v / 2), 534, { size: 18, color: '#fff', bold: true, align: 'center' }); }); g.text('The supply voltage is shared by the resistance, the growing current and the motion', 314, 566, { size: 17, align: 'center', color: C.grey }); }
+
+    // --- waveforms with one time cursor
+    const row = (k, name, lim, ticks, c, h = 128) => { const yy = 34 + k * 190, ax = g.axes(692, yy, 280, h, [0, T1], lim, '', ''); g.text('ms', 984, yy + h + 15, { size: 16, align: 'center' }); g.text(name, 706, yy - 14, { size: 19, color: c, math: k < 2 }); for (const w of ticks) { g.line([[688, ax.Y(w)], [696, ax.Y(w)]], C.ink, 1.4); g.text(w, 682, ax.Y(w), { size: 16, align: 'right' }); } for (const w of [10, 20, 30]) { g.line([[ax.X(w), yy], [ax.X(w), yy + h]], '#e6e6e6', 1); g.text(w, ax.X(w), yy + h + 15, { size: 16, align: 'center' }); } if (S.t0 !== null && S.tc !== null) { x.fillStyle = 'rgba(123,63,160,.10)'; x.fillRect(ax.X(S.t0), yy, ax.X(S.tc) - ax.X(S.t0), h); } return ax; };
+    const line = (ax, f, c, w = 3) => { ax.plot((q) => f(at(q)), '#d4d4d4', 2, 0, T1, 300); if (u > .1) ax.plot((q) => f(at(q)), c, w, 0, u, 300); };
+    const mi = p.V > 24 ? 1.6 : 1.3, a1 = row(0, 'i (A)', [0, mi], [0, .5, 1], C.red); if (p.arm === 'free' && S.tc !== null) a1.plot((q) => run(p.V, true).P[Math.round(q * 25)].i, C.grey, 1.6); line(a1, (z) => z.i, C.red); a1.cursor(u); a1.dot(u, s.i, C.red); if (S.tc !== null) g.text('grey: armature stuck', 985, 20, { size: 16, align: 'right', color: C.grey });
+    const a2 = row(1, 'gap x (mm)', [0, 2.3], [0, 1, 2], C.ink); line(a2, (z) => z.x, C.ink); a2.cursor(u); a2.dot(u, s.x, C.ink); if (S.tc !== null) g.text('moves', (a2.X(S.t0) + a2.X(S.tc)) / 2 + 48, a2.Y(2.0), { size: 17, color: C.purple });
+    if (EN) {
+      const top = p.V > 24 ? 200 : 120, a3 = row(2, 'Energy (mJ)', [0, top], [0, top / 2, top], C.ink); const area = (lo, hi, c) => { const q = []; for (let j = 0; j <= 200; j++) q.push(a3.at(u * j / 200, hi(at(u * j / 200)))); for (let j = 200; j >= 0; j--) q.push(a3.at(u * j / 200, lo(at(u * j / 200)))); g.poly(q, c); };
+      if (u > .1) { area(() => 0, (z) => z.Wf, 'rgba(46,125,50,.45)'); area((z) => z.Wf, (z) => z.Wf + z.Wm, 'rgba(123,63,160,.55)'); a3.plot((q) => at(q).We, C.red, 2.6, 0, u); } a3.cursor(u); a3.dot(u, s.We, C.red); if (u > 14) g.text('field', a3.X(u * .82), a3.Y(at(u * .82).Wf / 2), { size: 17, align: 'center', color: C.green, bold: true });
+    } else { const top = p.V > 24 ? 300 : 200, a3 = row(2, 'force f (N)', [0, top], [0, top / 2, top], C.purple); line(a3, (z) => z.f, C.purple); a3.cursor(u); a3.dot(u, s.f, C.purple); }
+  } });
+</script>
+</body>
+</html>

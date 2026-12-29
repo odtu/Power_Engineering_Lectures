@@ -432,7 +432,7 @@
     <p>Try these steps:</p>
     <ul>
     <li>Follow the ampere-turns at the moment of turn-off: <span class="tex">N_1i_1</span> disappears and <span class="tex">N_2i_2</span> appears with the same value.</li>
-    <li>Reduce the air gap. <span class="tex">L_m</span> becomes larger and the ripple smaller, but <span class="tex">B</span> comes closer to saturation.</li>
+    <li>Reduce the air gap (button <em>More</em>). <span class="tex">L_m</span> becomes larger and the ripple smaller, but <span class="tex">B</span> comes closer to saturation.</li>
     <li>See how much energy is in the gap: more than 90%.</li>
     </ul>
   </aside>
@@ -715,15 +715,19 @@
 
 <section class="slide" data-title="Forward Converter">
   <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.2">
     <div class="txt">
       <p class="t1">Let's obtain the output voltage characteristics</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C10_forward_states.svg" alt="Forward converter with the switch on and off, and empty axes for the inductor voltage" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Use the volt-second balance of <span class="tex">L</span>. While the switch is on, the secondary voltage is <span class="tex">V_dN_2/N_1</span> and</p>
+    <p>The red parts carry current. The gray parts carry none. Read <span class="tex">v_L</span> from the two circuits, draw it into the empty axes and use the volt-second balance.</p>
+    <p><strong>Switch on:</strong> the secondary voltage is <span class="tex">V_dN_2/N_1</span>, the upper diode conducts and</p>
     <p><span class="tex d">v_L=\frac{N_2}{N_1}V_d-V_o</span></p>
-    <p>While it is off, <span class="tex">L</span> free-wheels through <span class="tex">D_2</span> and <span class="tex">v_L=-V_o</span>. The average must be zero:</p>
+    <p><strong>Switch off:</strong> <span class="tex">L</span> free-wheels through <span class="tex">D_2</span> and <span class="tex">v_L=-V_o</span>. The average must be zero:</p>
     <p><span class="tex d">\left(\frac{N_2}{N_1}V_d-V_o\right)D=V_o(1-D)</span></p>
     <p>Solve for <span class="tex">V_o</span> before you go to the next slide.</p>
   </aside>
@@ -751,25 +755,28 @@
 
 <section class="slide" data-title="Forward Converter">
   <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/forward_converter.svg" alt="Forward Converter" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c10_forward_turnoff.html?embed" title="Forward converter: magnetizing current without a path" allowfullscreen></iframe></div>
     </div>
     <div class="txt">
       <p class="t1">What happens at the instant when the switch is turned-off, if the transformer is not ideal?</p>
     </div>
   </div>
   <aside class="notes">
-    <p>A real transformer has a magnetizing current. While the switch is on, it rises to <span class="tex">\hat i_m=\frac{V_dDT_s}{L_m}</span> on top of the reflected load current.</p>
-    <p>When the switch opens, <span class="tex">i_m</span> must continue, but there is no path: the switch is open, and <span class="tex">D_1</span> cannot conduct the reversed current, because the dots are at the same ends. The voltage across the switch rises until something breaks down. A flyback does not have this problem, since its secondary diode takes over the current.</p>
+    <p>A real transformer has a magnetizing inductance <span class="tex">L_m</span> (purple). While the switch is on, its current rises to <span class="tex">\hat i_m=\frac{V_dDT_s}{L_m}</span> beside the load current. With 48 V, 4 µs and 1 mH this is 192 mA.</p>
+    <p>When the switch opens, <span class="tex">i_m</span> must continue. The load current has a path through <span class="tex">D_2</span>, but <span class="tex">i_m</span> has none. Its voltage turns around, so <span class="tex">D_1</span> blocks. A flyback does not have this problem, because its secondary diode takes over the current.</p>
+    <p><strong>In the page</strong> the moment of turn-off runs in slow motion. The only way for <span class="tex">i_m</span> is the small output capacitance of the transistor, here <span class="tex">C_{oss}=100</span> pF. The voltage passes the rating of 150 V after 57 ns. Without a limit it would reach</p>
+    <p><span class="tex d">V_d+\hat i_m\sqrt{L_m/C_{oss}}=655\ \text{V}</span></p>
+    <p>The transistor breaks down and carries <span class="tex">i_m</span> itself at 150 V. This costs 26 µJ in every period, or 2.6 W at 100 kHz, inside the transistor. A larger <span class="tex">L_m</span> makes <span class="tex">i_m</span> smaller, but the voltage still passes 150 V.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Forward Converter">
   <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/forward_converter.svg" alt="Forward Converter" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c10_forward_turnoff.html?embed&amp;path=1" title="Forward converter: magnetizing current with a path" allowfullscreen></iframe></div>
     </div>
     <div class="txt">
       <p class="t1">A discharging path for Lm should be added.</p>
@@ -777,6 +784,7 @@
   </div>
   <aside class="notes">
     <p><span class="tex">L_m</span> must be discharged in every period. The volt-seconds of the on interval have to be removed by a negative voltage in the off interval. Otherwise the flux starts each period from a higher value and the core saturates after a few cycles.</p>
+    <p><strong>In the page</strong> a third winding <span class="tex">N_3=N_1</span> with the diode <span class="tex">D_3</span> gives this path. At turn-off <span class="tex">D_3</span> conducts and connects <span class="tex">N_3</span> to the source. The transformer reflects <span class="tex">-V_d</span> to <span class="tex">L_m</span>. So the switch sees <span class="tex">2V_d=96</span> V and not more, and <span class="tex">i_m</span> falls to zero in the same 4 µs in which it has risen. The energy of 18 µJ returns to the source. Press <em>None</em> to compare.</p>
     <p>There are three common solutions: burn the energy in a resistor (RCD circuit), return it to the source with a third winding, or return it with two switches and two diodes. The next slides treat them in this order.</p>
   </aside>
 </section>
@@ -800,8 +808,9 @@
 <section class="slide" data-title="Simple Solution: RCD Reset Circuit">
   <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Simple Solution: RCD Reset Circuit</h2></div></div>
   <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
-    <div class="med">
+    <div class="med c2">
       <figure class="fig"><img loading="lazy" src="../img/forward_rcd.svg" alt="Simple Solution: RCD Reset Circuit" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C10_rcd_loss.svg" alt="Switch voltage and magnetizing current with the RCD reset circuit" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t1">Cheap but inefficient</p>
@@ -810,6 +819,7 @@
   <aside class="notes">
     <p>Three cheap parts and no extra winding: that is the advantage. The disadvantage is the loss. All magnetizing and leakage energy becomes heat:</p>
     <p><span class="tex d">P\approx\tfrac12L_m\hat i_m^2f_s+\tfrac12L_{lk}\hat i^2f_s</span></p>
+    <p><strong>The curves</strong> use 48 V, <span class="tex">D=0.4</span>, 100 kHz and <span class="tex">L_m=1</span> mH, with <span class="tex">V_{sn}=40</span> V on the capacitor. After turn-off the switch sees <span class="tex">V_{DC}+V_{sn}=88</span> V until <span class="tex">I_M</span> is zero. This takes <span class="tex">192\,\text{mA}\cdot1\,\text{mH}/40\,\text{V}=4.8</span> µs, less than the 6 µs that are left. The orange current goes into <span class="tex">R_{sn}</span>: 18 µJ in every period, 1.8 W in total. The leakage energy comes on top.</p>
     <p>The loss grows with the switching frequency. Therefore the circuit is used at low power, or where a wide input range asks for a duty ratio above 0.5.</p>
   </aside>
 </section>
@@ -1195,16 +1205,24 @@
 
 <section class="slide" data-title="Two-switch forward converter">
   <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Two-switch forward converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.1">
     <div class="txt">
       <h3>Disadvantages:</h3>
       <ul><li class="t1"> Slightly more expensive </li>
         <li class="t1"> Higher component count </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C10_two_switch_parts.svg" alt="Two-switch forward converter with the additional parts in orange" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>The circuit needs a second transistor and two fast diodes. The upper transistor has its source terminal at a moving potential, so it needs a floating gate drive: a gate transformer or a bootstrap circuit.</p>
-    <p>The current passes two transistors in series, which adds conduction loss. The duty ratio is limited to 0.5. In the range of about 150 to 750 W these points usually cost less than the snubber and the high-voltage transistor of the single-switch version.</p>
+    <p>Orange marks what the single-switch circuit does not have.</p>
+    <ul>
+    <li><strong>A second transistor.</strong> The primary current passes <span class="tex">Q_1</span> and <span class="tex">Q_2</span> in series, so there are two on-state losses.</li>
+    <li><strong>A floating gate drive.</strong> The source of <span class="tex">Q_1</span> is connected to the transformer. It is at <span class="tex">V_d</span> while the switches are on and near 0 during the reset. The driver must follow this voltage, with a gate transformer or a bootstrap circuit.</li>
+    <li><strong>A second clamp diode.</strong> The first one replaces the diode of the reset winding.</li>
+    </ul>
+    <p>The third winding of the single-switch circuit disappears. The duty ratio is limited to 0.5. In the range of about 150 to 750 W these points usually cost less than the snubber and the high-voltage transistor of the single-switch version.</p>
   </aside>
 </section>
 

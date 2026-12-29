@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One switching period of space vector PWM</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// vectors as in the lecture: digits W V U, 001 = only leg U high (0°), V at 120°, W at 240°. m = phase amplitude / (V_DC/√3), so 1 = largest circle in the hexagon
+const D = Math.PI / 180, R3 = Math.sqrt(3), DIR = { '001': 0, '011': 60, '010': 120, 110: 180, 100: 240, 101: 300 }, NM = { '000': 'v_0', '001': 'v_1', '010': 'v_2', '011': 'v_3', 100: 'v_4', 101: 'v_5', 110: 'v_6', 111: 'v_7' };
+function solve(a, m) { // duty ratios of U, V, W and the intervals of one period
+  const r = [0, 120, 240].map((s) => m * 2 / R3 * Math.cos((a - s) * D)), z = -(Math.max(...r) + Math.min(...r)) / 2, d = r.map((v) => (1 + Math.max(-1, Math.min(1, v + z))) / 2), e = [...new Set([0, 1, ...d.flatMap((v) => [(1 - v) / 2, (1 + v) / 2])].map((v) => +v.toFixed(5)))].sort((p, q) => p - q), S = [];
+  for (let i = 0; i + 1 < e.length; i++) { const u = (e[i] + e[i + 1]) / 2, s = [2, 1, 0].map((k) => (Math.abs(u - .5) < d[k] / 2 ? 1 : 0)).join(''); if (e[i + 1] - e[i] > 1e-4) S.push([e[i], e[i + 1], s]); } return { d, S };
+}
+Anim({ w: 1220, h: 500,
+  controls: { a: ['Angle of v<sub>ref</sub>', 0, 355, 5, 40, '°'], m: ['Length, 100 % = V<sub>DC</sub>/√3', 10, 100, 5, 90, ' %'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, q = solve(p.a, p.m / 100), u = Math.min(1, (t * .13) % 1.12), now = q.S.find((s) => u <= s[1]) || q.S[q.S.length - 1], st = now[2], col = [C.a, C.b, C.c], act = [...new Set(q.S.map((s) => s[2]))].filter((s) => s !== '000' && s !== '111'), zero = st === '000' || st === '111', vc = (s) => (s === act[0] ? C.purple : s === act[1] ? C.orange : C.grey);
+    // --- inverter and motor in the present state
+    g.text('Inverter: legs W V U = ' + st, 10, 20, { size: 22, bold: true }); const yt = 60, yb = 350, X = [250, 165, 80], Y = [150, 205, 260]; g.line([[20, yt], [250, yt]], C.ink, 2.6); g.line([[20, yb], [250, yb]], C.ink, 2.6); C11.el(g, 'C', 20, yt, 20, yb); g.text('V_{DC}', 40, 330, { math: true, size: 20, color: C.blue });
+    const s3 = [2, 1, 0].map((k) => +st[k]), mean = (s3[0] + s3[1] + s3[2]) / 3; // s3 = U V W
+    ['U', 'V', 'W'].forEach((n, k) => { const on = s3[k], y = Y[k], c = col[k], v = s3[k] - mean; g.line([[X[k], yt], [X[k], y - 34]], on ? c : C.light, on ? 4 : 2.4); g.line([[X[k], y + 34], [X[k], yb]], on ? C.light : c, on ? 2.4 : 4); g.line([[X[k], y], [X[k] - 0, y], [X[k] - 14, y + (on ? -32 : 32)]].slice(1), c, 5); g.line([[X[k], y], [395, y]], c, 3); g.circle(X[k], y, 5, c); g.circle(X[k] - 14 + 14, y - 34, 4, on ? c : '#fff', C.ink, 1.6); g.circle(X[k], y + 34, 4, on ? '#fff' : c, C.ink, 1.6); g.text(n, X[k], 46, { size: 21, bold: true, color: c, align: 'center' });
+      const q0 = []; for (let i = 0; i <= 40; i++) q0.push([395 + i * 1.4, y - 9 * Math.abs(Math.sin(i / 40 * 4 * Math.PI))]); g.line(q0, c, 3); g.line([[451, y], [472, y], [472, 205]], C.ink, 2.4); g.text(Math.abs(v) < .01 ? '0' : (v > 0 ? '+' : '−') + (Math.abs(v) > .5 ? '⅔' : '⅓'), 422, y - 24, { size: 21, bold: true, align: 'center', color: v ? C.blue : C.grey }); });
+    g.circle(472, 205, 4.5, C.ink); g.text('phase voltages in V_{DC}', 420, 292, { size: 18, align: 'center', color: C.blue }); g.text(zero ? 'zero vector: all legs on the same rail' : 'active vector ' + NM[st] + ': the source drives the motor', 235, 392, { size: 19, align: 'center', color: vc(st), bold: true });
+    // --- the vector built up during the period
+    const cx = 690, cy = 235, R = 165, pt = (r, d) => [cx + r * Math.cos(d * D), cy - r * Math.sin(d * D)], hex = [0, 60, 120, 180, 240, 300]; g.text('Average so far', 540, 20, { size: 22, bold: true }); g.poly(hex.map((d) => pt(R, d)), '#fafafa', C.ink, 1.8); g.circle(cx, cy, R * R3 / 2, null, '#cfe3d1', 1.8);
+    for (const [k, d] of Object.entries(DIR)) { const on = k === st; g.arrow(cx, cy, ...pt(R, d), on ? vc(k) : C.light, on ? 4 : 1.6); g.text(NM[k], ...pt(R + 20, d), { math: true, size: 21, align: 'center', color: on ? vc(k) : C.ink }); }
+    const ref = pt(R * R3 / 2 * p.m / 100, p.a); g.line([[cx, cy], ref], C.ink, 2.4, [7, 5]); g.circle(...ref, 8, null, C.ink, 2.4); let [px, py] = [cx, cy]; for (const [e0, e1, s] of q.S) { if (u <= e0) break; if (DIR[s] === undefined) continue; const w = R * (Math.min(u, e1) - e0), n = [px + w * Math.cos(DIR[s] * D), py - w * Math.sin(DIR[s] * D)]; g.line([[px, py], n], vc(s), 7); [px, py] = n; } g.circle(px, py, 7, C.red, '#fff', 2); { const [lx, ly] = pt(R * R3 / 2 * p.m / 100 + 36, p.a); g.text('v_{ref}', lx, ly, { math: true, size: 23, bold: true, align: 'center' }); }
+    // --- pulses
+    const bx = 925, bw = 270, by = [90, 160, 230], xx = (w) => bx + w * bw; g.text('One switching period T_s', 905, 20, { size: 22, bold: true }); q.S.forEach(([e0, e1, s]) => { x.globalAlpha = .13; g.poly([[xx(e0), 46], [xx(e1), 46], [xx(e1), 252], [xx(e0), 252]], vc(s)); x.globalAlpha = 1; if (e1 - e0 > .055) g.text(NM[s], (xx(e0) + xx(e1)) / 2, 272, { math: true, size: 20, align: 'center', color: vc(s), bold: s === st }); });
+    ['U', 'V', 'W'].forEach((n, k) => { const y = by[k], a = xx((1 - q.d[k]) / 2), b = xx((1 + q.d[k]) / 2); g.line([[bx, y], [a, y], [a, y - 34], [b, y - 34], [b, y], [bx + bw, y]], col[k], 3); g.text(n, bx - 12, y - 16, { size: 21, bold: true, color: col[k], align: 'right' }); }); g.line([[xx(u), 42], [xx(u), 256]], C.ink, 1.8);
+    const T = (s) => q.S.filter((z) => z[2] === s).reduce((v, z) => v + z[1] - z[0], 0), rows = [...act.map((s) => [NM[s], T(s), vc(s)]), ['v_0, v_7', T('000') + T('111'), C.grey]]; rows.forEach(([n, v, c], i) => { const y = 322 + 42 * i; g.text(n, 985, y, { math: true, size: 22, color: c, align: 'right' }); g.poly([[1000, y - 12], [1000 + 135 * v, y - 12], [1000 + 135 * v, y + 12], [1000, y + 12]], c); g.text((100 * v).toFixed(0) + ' %', 1010 + 135 * v, y, { size: 20, bold: true }); });
+    this.end = u >= 1;
+  },
+  info(p) { return this.end ? 'The period is over: the average of the applied vectors is exactly <b>v<sub>ref</sub></b>.' : 'Every applied vector moves the average in its direction for as long as it lasts. The zero vectors only wait.'; },
+});
+</script>
+</body>
+</html>

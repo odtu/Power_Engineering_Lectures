@@ -91,19 +91,19 @@
 
 <section class="slide" data-title="Eddy Current Losses">
   <div class="sh"><div><div class="kicker"><b>Practical Transformers</b></div><h2>Eddy Current Losses</h2></div></div>
-  <div class="body l-split" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:1.05; row-gap:14px">
     <div class="txt">
       <h3>Use laminations instead of a solid core</h3>
-      <p class="t2">Thin laminations increases the resistance of eddy current path</p>
-      <p class="t2" data-step="1"><a href="https://www.youtube.com/shorts/SdzcwL1CSf0" target="_blank" rel="noopener">Transformer Laminations</a></p>
+      <p class="t2">Thin laminations increases the resistance of eddy current path <span data-step="1">&nbsp; (<a href="https://www.youtube.com/shorts/SdzcwL1CSf0" target="_blank" rel="noopener">Transformer Laminations</a>)</span></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/eddy_lamination2.svg" alt="Eddy Current Losses" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C2_laminations.svg" alt="The same core as one block, 3 sheets and 12 sheets, with the eddy currents and the loss" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The flux passes through the page. In the solid core one large loop encloses much flux and has a wide path. Cut the core into sheets that are insulated from each other, and each loop encloses less flux in a narrow path.</p>
-    <p><strong>Click 1.</strong> Count it for <span class="tex">n</span> sheets. The flux and the voltage per loop fall to <span class="tex">1/n</span>. The path is about as long as before, but <span class="tex">n</span> times narrower, so its resistance is <span class="tex">n</span> times higher. The power per sheet is <span class="tex">V^2/R</span>, that is <span class="tex">1/n^3</span>, and there are <span class="tex">n</span> sheets: in total <span class="tex">1/n^2</span>.</p>
+    <p><strong>Click 1.</strong> All three blocks are a piece of the same core. The flux runs along the block and comes out of the front face. While <span class="tex">B</span> rises, the eddy current flows clockwise and opposes the change.</p>
+    <p>In the solid core one large loop encloses much flux and has a wide path. Cut the core into sheets that are insulated from each other, and each loop encloses less flux in a narrow path.</p>
+    <p>Count it for <span class="tex">n</span> sheets. The flux and the voltage per loop fall to <span class="tex">1/n</span>. The path is about as long as before, but <span class="tex">n</span> times narrower, so its resistance is <span class="tex">n</span> times higher. The power per sheet is <span class="tex">V^2/R</span>, that is <span class="tex">1/n^3</span>, and there are <span class="tex">n</span> sheets: in total <span class="tex">1/n^2</span>. The bars show this: 3 sheets leave 11 % of the loss, 12 sheets 0.7 %.</p>
     <p>The sheets lie parallel to the flux. Sheets across the flux would be useless for the current and would add many small gaps.</p>
   </aside>
 </section>
@@ -158,21 +158,24 @@
 
 <section class="slide" data-title="Realistic Equivalent Circuit of a Transformer">
   <div class="sh"><div><div class="kicker"><b>Practical Transformers</b></div><h2>Realistic Equivalent Circuit of a Transformer</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:1.1; row-gap:12px">
     <div class="txt">
       <p class="t1">= Ideal Transformer + External Impedances</p>
     </div>
-    <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/10/Transformer_equivalent_circuit-2.svg" alt="Realistic Equivalent Circuit of a Transformer" style="--w:100%"><a class="credit" href="http://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Transformer_equivalent_circuit-2.svg/786px-Transformer_equivalent_circuit-2.svg.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    <div class="med" data-step="1">
+      <div class="embed live"><iframe data-src="../../shared/animations/c2_equivalent.html?embed" title="Where the elements of the equivalent circuit sit in the transformer" allowfullscreen style="--z:1.17"></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p><strong>Click 1.</strong> The ideal transformer is still there on the right of the middle. Around it are the imperfections.</p>
+    <p><strong>Click 1.</strong> The transformer is on the left, its circuit on the right. One colour means the same effect in both. The black part in the middle of the circuit is still the ideal transformer. Around it are the imperfections.</p>
     <ul>
-    <li>In series: <span class="tex">R_P</span>, <span class="tex">X_P</span> on the primary and <span class="tex">R_S</span>, <span class="tex">X_S</span> on the secondary. They cause the voltage drop under load.</li>
-    <li>In parallel: <span class="tex">R_C</span> and <span class="tex">X_M</span>. They carry the no-load current <span class="tex">I_0</span>, whether or not a load is connected.</li>
+    <li><strong>Orange, <span class="tex">R_P</span> and <span class="tex">R_S</span>:</strong> the copper of the windings has a resistance and gets hot.</li>
+    <li><strong>Purple, <span class="tex">X_P</span> and <span class="tex">X_S</span>:</strong> a part of the flux closes through the air around one winding only. It does not reach the other winding and acts like a coil in series.</li>
+    <li><strong>Brown, <span class="tex">R_C</span>:</strong> the iron gets hot by hysteresis and eddy currents.</li>
+    <li><strong>Green, <span class="tex">X_M</span>:</strong> the core needs a current to carry the main flux.</li>
     </ul>
-    <p>The elements <span class="tex">R_C</span> and <span class="tex">X_M</span> connect to <span class="tex">E_P</span>, not to <span class="tex">V_P</span>, because the core sees the induced voltage.</p>
+    <p><strong>Move the load.</strong> The series elements <span class="tex">R</span> and <span class="tex">X</span> carry the load current. Their loss and their voltage drop grow with the load. The parallel elements <span class="tex">R_C</span> and <span class="tex">X_M</span> see the voltage, which hardly changes. They carry the no-load current whether or not a load is connected.</p>
+    <p>The elements <span class="tex">R_C</span> and <span class="tex">X_M</span> connect to the induced voltage behind <span class="tex">R_P</span> and <span class="tex">X_P</span>, not to <span class="tex">V_P</span>, because the core sees the induced voltage. The numbers are for 2300/230 V and 11.5 kVA with a load at 0.8 lagging. The values of the secondary are referred to the 2300 V side.</p>
   </aside>
 </section>
 

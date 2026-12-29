@@ -37,13 +37,22 @@ b) Only coil 2: coil and poles turn together. The rotor always sees the same rou
 The result is the opposite of the previous slide. The coil on the salient member feels no reluctance torque from its own shape.
 
 ## 8. Which Coil Sees the Shape of the Other Side?
-The table collects the answers of the last three slides.
+The live figure collects the answers of the last three slides. The three machines turn at the same speed. Only one coil carries current. The green arrows are the flux density in the air gap: long where the iron is near, faint where the gap is large. Below each machine are its two inductances and the torque.
 
-A coil moves together with its own iron. The poles on its own side always look the same to it. Only the shape of the opposite side changes in front of it when the rotor turns.
+**Current in coil 1, the stator coil.** In the first two machines the green picture does not change when the rotor turns. $L_{11}$ is constant and there is no torque. Only in the third machine the salient rotor turns through the field. The flux finds iron or air, $L_{11}$ changes, and the rotor is pulled into line.
+
+**Current in coil 2, the rotor coil.** Now the field turns with the rotor. In the second machine it passes the stator poles, then the space between them. $L_{22}$ changes and there is a torque. In the third machine the rotor poles turn together with the field, so the coil always sees the same picture. $L_{22}$ is constant.
+
+A coil moves together with its own iron. The poles on its own side always look the same to it. Only the shape of the opposite side changes in front of it.
+
+- Salient stator: torque with coil 2 only, $T = \tfrac12 i_2^2\,dL_{22}/d\theta$.
+- Salient rotor: torque with coil 1 only, $T = \tfrac12 i_1^2\,dL_{11}/d\theta$.
 
 If both sides were salient, both inductances would depend on $\theta$. The switched reluctance motor of the last lecture is built this way, with coils on the stator only.
 
-The mutual inductance $M$ is not in the table. It depends on $\theta$ in all three machines, and it needs both currents to give torque. This is the topic of the next slides.
+The mutual inductance $M$ is not in the figure. It depends on $\theta$ in all three machines, and it needs both currents to give torque. This is the topic of the next slides.
+
+The curves are calculated from the drawn shape: a pole covers $100^\circ$, and the flux between the poles is 12 % of the flux under a pole.
 
 ## 9. Multiply-Excited Systems
 With both coils excited there are two magnets, one fixed and one that can turn. In addition to the reluctance torques, the two fields try to line up. This alignment torque depends on both currents: reverse one of them and it changes sign, reverse both and it stays.
@@ -111,9 +120,16 @@ With positive currents the torque pulls back to $\theta = 0$. It is largest at $
 The derivative $dM/d\theta$ appears in the torque and in the voltage. This connects the two sides of an electrical machine.
 
 - **Click 1:** the current $i_1$ is constant, so the flux linkage changes only because the rotor turns.
-- **Click 2:** with $M = M_0\cos\theta$ the voltage is $v_2 = -\omega M_0 i_1 \sin\omega t$. It is highest where the coils are perpendicular and $\lambda_2$ passes zero, because there the flux linkage changes fastest.
+- **Click 2:** with $M = M_0\cos\theta$ the voltage is $v_2 = -\omega M_0 i_1 \sin\omega t$.
 - **Click 3:** let coil 2 carry a constant current as well. The product $v_2 i_2$ is the power that the motional voltage takes from the source of coil 2, and it equals the mechanical power $T\omega$. If the sign is reversed, the machine is a generator.
 - **Click 4:** $\omega = 2\pi \cdot 3000/60 = 314$ rad/s, so the peak is $314 \cdot 0.1 \cdot 10 = 314$ V.
+
+**The live figure:** coil 2 turns in the constant field of coil 1. The strong green lines are the ones that pass through coil 2. The short blue line on the upper curve is its slope, and the slope is the voltage.
+
+- Coil across the field: all lines pass through it, but their number does not change for a moment. The voltage is zero.
+- Coil along the field: no line passes through it, but the number changes fastest. The voltage is largest.
+
+Reduce the speed: the flux linkage keeps its height, the voltage and the frequency fall. Reduce $i_1$: both curves become lower.
 
 With both currents constant, coil 1 also gets a motional voltage, and it takes the same power again. That second half goes into the field while $M i_1 i_2$ grows, and it comes back later in the turn. Over a full turn with two dc currents the average is zero. A machine needs an alternating current or a commutator to give a constant torque. DC machines are the next lecture.
 
@@ -191,21 +207,27 @@ A force of 10 N is applied at $t = 0$ and the mass moves to the new rest positio
 At the end the work of the force is $F^2/k$. Half is stored in the spring and the other half is lost in the damper, whatever the value of $B$ (as long as it is not zero). The same happens when a capacitor is charged through a resistor.
 
 ## 29. Complete Model: a Relay Closes
-Everything from the last three lectures in one example, a 24 V relay. The three equations have no solution in closed form, so they are solved step by step.
+Everything from the last three lectures in one example, a 24 V relay. The three equations have no solution in closed form, so they are solved step by step. The figure shows the first 10 ms in slow motion.
 
 - **Click 1:** the electrical side, with the motional voltage.
 - **Click 2:** the conversion.
 - **Click 3:** the mechanical side. The spring includes a preload that holds the armature open.
-- **Click 4, the result.** First the current rises as in a fixed inductor (dashed curve). When the magnetic force exceeds the 4 N of the spring, the armature starts to move. The gap closes, the inductance grows, and the motional voltage opposes the supply. The current falls. When the armature hits the stop, the motional voltage disappears and the current rises again, now more slowly, because the inductance is five times larger.
+- **Click 4:** the result.
+
+**Follow the current.** First it rises as in a fixed inductor (grey curve). When the magnetic force exceeds the 4 N of the spring, the armature starts to move. The gap closes, the inductance grows, and the motional voltage opposes the supply. In the bar below the picture it is the orange part. The current falls. When the armature hits the stop, the orange part disappears and the current rises again, now more slowly, because the inductance is five times larger.
+
+Choose "Stuck open": the dip is gone. Reduce the supply to 15 V: the force stays below 4 N and the relay does not close.
 
 The force in the closed position is 25 times larger than in the open position with the same current, 181 N instead of 7.2 N. Relay drivers use this: they reduce the current after closing to save power.
 
-Data: $R = 20\ \Omega$, $N = 1000$, pole area 1 cm², moving mass 15 g, spring 500 N/m, damping 0.5 Ns/m, gap 2 mm plus 0.5 mm that always remains. In the simulation the gap is counted positive when open, so the closing direction has the opposite sign to the $x$ of the previous slides. The iron is linear and the impact has no bounce. A real contact bounces a few times.
+Data: $R = 20\ \Omega$, $N = 1000$, pole area 1 cm², moving mass 15 g, spring 500 N/m, damping 0.5 Ns/m, gap 2 mm plus 0.5 mm that always remains. The gap is counted positive when open, so the closing direction has the opposite sign to the $x$ of the previous slides. The iron is linear and the impact has no bounce. A real contact bounces a few times.
 
 ## 30. Try it: Multiply-Excited Torque
 Choose the three machines of this lecture one after the other and check which terms of the torque remain. Then set $i_2 = 0$ and see which machine still gives torque: only the one with the salient rotor.
 
-Press "Release". The rotor swings towards a stable point of the torque curve, a zero crossing where the torque pulls back from both sides. With a load torque it stops a little beside it. Raise the damping and compare with the mass and spring.
+Drag the rotor to any angle and press "Release". The rotor swings towards a stable point of the torque curve, a zero crossing where the torque pulls back from both sides. The lower curve then shows the motion.
+
+Under "More" there are a load torque and the damping. With a load torque the rotor stops a little beside the stable point. Raise the damping and compare with the mass and spring.
 
 ## 31. Bose's Active Suspension System
 An ordinary car uses a passive spring and damper at each wheel. In this system a linear electromagnetic motor sits at each wheel and can push and pull within milliseconds. It lifts the wheel over a bump and holds the body level in a curve.

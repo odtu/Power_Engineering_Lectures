@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC motor with field winding or permanent magnets</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c7_parts.js"></script>
+<script>
+// Same armature in both motors, rated 220 V, 100 A, 1000 rpm, 200 N m. Above rated speed the field current is reduced so that E stays constant: flux ~ 1/n. Field circuit 220 V, 2.2 A at rated flux (no saturation).
+const NB = 1000;
+let rot = 0, last = 0;
+Anim({ w: 1200, h: 520,
+  controls: { n: ['Speed', 100, 1700, 50, 800, ' rpm'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, u = p.n / NB, num = C7.num;
+    const motor = (X, wound) => {
+      const lim = !wound && u > 1.0001, un = lim ? 1 : u, k = wound ? Math.min(1, 1 / u) : 1, cx = X + 150, cy = 168, P = (r, d) => [cx + r * Math.cos(d), cy - r * Math.sin(d)], th = rot * un, If = 2.2 * k;
+      g.text(wound ? 'Field winding' : 'Permanent magnets', X + 4, 14, { size: 23, bold: true }); C7.panel(g, X, 32, 588, 272);
+      // yoke, poles, armature
+      const Ro = wound ? 126 : 103, Ri = wound ? 108 : 88; g.circle(cx, cy, Ro, C.steel, C.ink, 2); g.circle(cx, cy, Ri, '#fff', C.ink, 1.8);
+      const arc = (r0, r1, a, b, c) => { const q = []; for (let i = 0; i <= 24; i++) q.push(P(r1, a + (b - a) * i / 24)); for (let i = 24; i >= 0; i--) q.push(P(r0, a + (b - a) * i / 24)); g.poly(q, c, C.ink, 1.8); };
+      for (const s of [-1, 1]) { const c = s < 0 ? '#f3c3ca' : '#c3d0e6', m = s < 0 ? Math.PI : 0;
+        if (wound) { const q = [[cx + s * 107, cy - 26], [cx + s * 84, cy - 26]]; for (let i = 0; i <= 20; i++) q.push(P(i === 0 || i === 20 ? 74 : 66, m + s * (.86 - 1.72 * i / 20))); q.push([cx + s * 84, cy + 26], [cx + s * 107, cy + 26]); g.poly(q, c, C.ink, 1.8);
+          for (const v of [-1, 1]) for (let i = 0; i < 2; i++) g.wire(cx + s * (90 + 13 * i), cy + v * 35, 6.2, v < 0 ? 1 : -1); }
+        else arc(66, 87, m - .95, m + .95, c); }
+      // flux from N (left) to S (right), closed through the yoke; its width shows the flux
+      for (const v of [-1, 1]) for (const [o, r] of [[wound ? 9 : 12, Ro - 4], [wound ? 21 : 38, Ri + 4]]) { const b = Math.asin(o / r), q = []; for (let i = 0; i <= 40; i++) q.push(P(r, v * (b + (Math.PI - 2 * b) * i / 40))); q.push(P(r, v * b)); g.line(q, C.green, .8 + 2.4 * k); const m = P(r, v * Math.PI / 2); g.poly([[m[0] - 6, m[1]], [m[0] + 5, m[1] - 5], [m[0] + 5, m[1] + 5]], C.green); }
+      g.circle(cx, cy, 60, 'rgba(238,240,243,.72)', C.ink, 1.8); for (let i = 0; i < 12; i++) { const a = th + i * Math.PI / 6 + .26, c = Math.cos(a), q = P(50, a); Math.abs(c) < .2 ? g.circle(...q, 6, '#fff', C.grey, 1.6) : g.wire(...q, 6.4, c < 0 ? -1 : 1, C.red); } g.circle(cx, cy, 9, '#666', C.ink);
+      g.text('N', cx - (wound ? 92 : 76), cy, { size: 21, bold: true, align: 'center' }); g.text('S', cx + (wound ? 92 : 76), cy, { size: 21, bold: true, align: 'center' }); const ta = []; for (let i = 0; i <= 14; i++) ta.push(P(28, .5 + 2 * i / 14)); g.line(ta.slice(0, -2), C.ink, 2.6); g.arrow(...ta[12], ...ta[14], C.ink, 2.6);
+      // values
+      const row = (y, a, b, c) => { g.text(a, X + 300, y, { size: 19, color: C.grey }); g.text(b, X + 574, y, { size: 22, bold: true, color: c, align: 'right' }); };
+      row(62, 'armature voltage', num(20 + (220 - 20) * Math.min(1, u)) + ' V', C.blue); row(98, wound ? 'field current' : 'field current', wound ? num(If, 1) + ' A' : 'none', C.orange); row(134, 'flux', num(100 * k) + ' %', C.green); row(170, 'torque at 100 A', num(200 * k) + ' N·m', C.red); row(206, 'field loss', wound ? num(If * 220 * If / 2.2) + ' W' : '0 W', C.orange);
+      if (lim) g.text('220 V reached: no higher speed', X + 574, 250, { size: 21, bold: true, color: C.red, align: 'right' }); else if (wound && u > 1) g.text('field weakening', X + 574, 250, { size: 21, bold: true, color: C.green, align: 'right' });
+      g.text(wound ? 'copper around the poles, larger motor' : 'thin magnets, smaller and lighter', X + 574, 284, { size: 18, align: 'right' });
+      // reachable torque and speed
+      const A = g.axes(X + 58, 342, 300, 118, [0, 1800], [0, 240], '', ''), top = (n) => (n <= NB ? 200 : 200 * NB / n), nm = wound ? 1700 : NB, z = [A.at(0, 0)]; for (let i = 0; i <= 60; i++) { const n = nm * i / 60; z.push(A.at(n, top(n))); } z.push(A.at(nm, 0)); x.globalAlpha = .16; g.poly(z, C.green); x.globalAlpha = 1; g.line(z.slice(1), C.green, 2.8);
+      g.text('T (N·m)', X + 66, 330, { size: 17 }); g.text('200', X + 50, A.Y(200), { size: 16, align: 'right' }); A.tick(1000, '1000 rpm'); g.line([A.at(p.n, 0), A.at(p.n, 235)], lim ? C.red : C.grey, 1.6, [5, 5]); if (!lim) A.dot(p.n, top(p.n), C.red);
+      g.text('voltage', A.X(500), A.Y(85), { size: 18, align: 'center', color: C.blue }); if (wound) g.text('field', A.X(1350), A.Y(60), { size: 18, align: 'center', color: C.green });
+      g.text('Danger', X + 400, 350, { size: 18, bold: true, color: C.red }); (wound ? ['field circuit opens:', 'flux falls, overspeed'] : ['heat or overcurrent', 'demagnetizes']).forEach((s, i) => g.text(s, X + 400, 374 + 22 * i, { size: 18 })); g.text('Used in', X + 400, 430, { size: 18, bold: true }); (wound ? ['large drives, traction,', 'cranes'] : ['tools, toys, window', 'lifts, servo drives']).forEach((s, i) => g.text(s, X + 400, 454 + 22 * i, { size: 18 }));
+    };
+    rot += (t - last) * 1.6; last = t; motor(0, true); motor(612, false);
+  },
+  info: (p) => p.n <= NB ? 'Up to 1000 rpm both motors behave in the same way: the armature voltage sets the speed, and the flux stays constant.' : `The voltage is at its limit. The field winding lowers the flux to ${C7.num(100 * NB / p.n)} % and reaches ${p.n} rpm with less torque. The magnets cannot do this.`,
+});
+</script>
+</body>
+</html>

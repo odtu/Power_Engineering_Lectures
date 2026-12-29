@@ -103,9 +103,12 @@ The load current is assumed constant during $u$, and the resistance of the suppl
 ## 12. Commutation of a Bridge, live
 This page shows the commutation of a diode bridge. It is the case $\alpha=0$ of our circuit, and the mechanism is the same.
 
+- During the overlap all four diodes conduct (purple). The output voltage is zero, and the whole source voltage turns the current of $L_s$ around. The purple area is missing in $v_d$.
 - Set $L_s=0$. The current is an ideal square wave and $u=0$.
-- Increase $L_s$ or $I_d$. The interval in which all four diodes conduct becomes longer, the purple area grows, and the average voltage falls.
-- Compare the harmonics. More inductance gives a smoother current and a lower THD.
+- Increase $L_s$ or $I_d$. The overlap becomes longer, the purple area grows, and the average voltage falls.
+- Open *More* and choose *Harmonics*. More inductance gives a smoother current and a lower THD.
+
+With 5 mH and 20 A: $u=36.2°$ and 20 V are lost.
 
 With thyristors and $\alpha$ near 90°, $u$ is smaller for the same current, because the commutating voltage $v_s$ is higher at this instant.
 
@@ -174,15 +177,14 @@ The same circuit in another drawing. It shows the two groups clearly.
 So the bridge consists of two half-wave rectifiers in series, one for the positive and one for the negative side. The output is $v_d=v_{Pn}-v_{Nn}$. The neutral point carries no current.
 
 ## 20. 3-Phase Thyristor Rectifiers
-With $\alpha=0$ the thyristors behave like diodes. A way to draw the waveforms:
+With $\alpha=0$ the thyristors behave like diodes. The axes are prepared: the angle starts at the crossing of $v_{cn}$ and $v_{an}$. A way to draw the waveforms:
 
-1. Draw the three phase voltages.
-2. Mark the highest one at each instant. This is $v_{Pn}$.
-3. Mark the lowest one. This is $v_{Nn}$.
-4. The distance between both is $v_d$. It has six pulses per period.
-5. Phase $a$ carries $+I_d$ while it is the highest, 120° long, $-I_d$ while it is the lowest, and zero in between.
+1. Mark the highest of the three phase voltages at each instant. This is $v_{Pn}$.
+2. Mark the lowest one. This is $v_{Nn}$.
+3. The distance between both is $v_d$. Draw it in the second plot. It has six pulses per period and touches $\sqrt2V_{l-l}$ at every peak.
+4. Phase $a$ carries $+I_d$ while it is the highest, 120° long, $-I_d$ while it is the lowest, and zero in between. Draw it in the third plot.
 
-The angle $\alpha$ is counted from the crossing of two phase voltages, the natural firing point, and not from the zero crossing of a phase. This is the most common mistake.
+The angle $\alpha$ is counted from the crossing of two phase voltages, the natural firing point, and not from the zero crossing of a phase. This is the most common mistake. The next slide shows the solution.
 
 ## 21. 3-Phase Thyristor Rectifiers
 **(a)** $\alpha=0$: the thick lines are the envelopes, their distance is $v_d$.
@@ -356,13 +358,20 @@ The average falls from about 550 A to 390 A, because $550\cdot\cos45°=389$.
 The ripple is larger at 45° than at 0°, as the voltage curves before have shown.
 
 ## 42. Thyristor Bridge or Diode Bridge with Chopper?
-This table answers the question "Pros and cons?" of the previous slide.
+This picture answers the question "Pros and cons?" of the previous slide. The same hoist motor hangs on both converters. The torque is constant, so the average motor current is always 50 A. The slider sets the speed, negative values lower the load.
 
-**Click 1.** The thyristor bridge can change its voltage only at the next firing. At 50 Hz a firing occurs every 3.3 ms, so a new command waits 1.7 ms on average. A current controller cannot be faster than several times this delay. The chopper corrects its duty cycle in every switching period.
+**Voltage and ripple.** Both converters give the same average voltage, the green line. The thyristor bridge makes it from pieces of the line voltage, six per period. The chopper makes it from short pulses, here with 2 kHz. With the same inductance of 10 mH the ripple at 40 % speed is about three times smaller.
 
-**Click 2.** The two lines are opposite. The thyristor bridge takes much reactive power but can return energy. The diode bridge has a good displacement factor but blocks the way back. Only a bridge with transistors on the grid side has both advantages.
+**Reaction time.** The purple mark is the time between two corrections. The thyristor bridge can change its voltage only at the next firing, up to 3.3 ms later. The chopper can do it in the next pulse, after 0.5 ms or less.
 
-**Click 3.** Thyristors exist for several kilovolts and kiloamperes and survive high surge currents. This is why the largest dc drives are still built with them.
+**Line current.** At low speed the thyristor bridge needs a firing angle near 90°. Its line current keeps the full height and moves away from the phase voltage: $PF\approx0.955\cos\alpha$. The current of the diode bridge stays in phase and becomes smaller with the power. The line current is drawn as a block, because a large choke in the dc link is assumed.
+
+**Lowering the load.** Move the slider below zero. The load drives the motor.
+
+- The thyristor bridge works with $\alpha>90°$. The voltage becomes negative, the current keeps its direction, and the power returns to the mains.
+- The diodes cannot carry current back. The dc voltage rises until the brake chopper switches on, here at 700 V, and the resistor turns the energy into heat.
+
+Thyristors exist for several kilovolts and kiloamperes and survive high surge currents. This is why the largest dc drives are still built with them. Servo drives need the fast reaction and use the chopper.
 
 ## 43. Applications as DC Motor Drives
 The thyristors allow the current in only one direction, so $I_d\ge0$. The voltage can have both signs, through $\alpha$. This gives **two quadrants**, I and IV.

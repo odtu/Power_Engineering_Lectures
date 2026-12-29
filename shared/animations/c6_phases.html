@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pulsating windings: one, two and three phases</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// m windings, phase k: axis at the angle s_k in space, current cos(ωt − s_k). Sum for m = 1: pulsating, m = 2 (90°): F, m = 3 (120°): 3/2 F, both rotating anticlockwise
+const TAU = 2 * Math.PI, SH = { 1: [0], 2: [0, TAU / 4], 3: [0, TAU / 3, 2 * TAU / 3] }, q0 = new URLSearchParams(location.search).get('n') || '3';
+Anim({ w: 1000, h: 450,
+  controls: { m: { label: 'Windings', options: { 1: 'One phase', 2: 'Two phases, 90° apart', 3: 'Three phases, 120° apart' }, value: q0 } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, sh = SH[p.m], col = [C.red, C.orange, C.blue], wt = 1.2 * t + .5, cx = 222, cy = 224, R = 205, r = 150, U = 88, cur = sh.map((s) => Math.cos(wt - s)); let sx = 0, sy = 0;
+    g.circle(cx, cy, R, C.steel, C.ink); g.circle(cx, cy, r, '#fff', C.ink);
+    if (p.m === '1') g.line([[cx - U, cy], [cx + U, cy]], '#dcdcdc', 12); else g.circle(cx, cy, U * (p.m === '3' ? 1.5 : 1), null, '#dcdcdc', 6); // path of the tip
+    sh.forEach((s, k) => {
+      for (let j = -2; j <= 2; j++) for (const d of [1, -1]) { const a = s + d * TAU / 4 + j * (p.m === '3' ? .19 : .22), i = d * cur[k]; g.wire(cx + 178 * Math.cos(a), cy - 178 * Math.sin(a), Math.max(6, 14 * Math.cos(j * .32)) * .92, Math.abs(i) < .05 ? 0 : Math.sign(i), col[k]); } // current out of the page 90° ahead of the axis
+      sx += cur[k] * Math.cos(s); sy += cur[k] * Math.sin(s);
+    });
+    if (p.m !== '1') sh.forEach((s, k) => g.arrow(cx, cy, cx + U * cur[k] * Math.cos(s), cy - U * cur[k] * Math.sin(s), col[k], 4)); g.arrow(cx, cy, cx + U * sx, cy - U * sy, p.m === '1' ? C.red : C.ink, 7);
+    // MMF along the air gap
+    const a = g.axes(520, 42, 440, 220, [0, TAU], [-1.6, 1.6], 'θ', ''), f = (th) => sx * Math.cos(th) + sy * Math.sin(th), A = Math.hypot(sx, sy), pk = (Math.atan2(sy, sx) + TAU) % TAU;
+    if (p.m === '1') { for (const q of [1, -1]) a.plot((th) => q * Math.cos(th), '#cfcfcf', 1.6); } else sh.forEach((s, k) => a.plot((th) => cur[k] * Math.cos(th - s), col[k], 2.2));
+    a.plot(f, p.m === '1' ? C.red : C.ink, 4.4); [[TAU / 4, '90°'], [TAU / 2, '180°'], [.75 * TAU, '270°'], [TAU, '360°']].forEach(([u, s]) => { g.line([[a.X(u), a.Y(0) - 4], [a.X(u), a.Y(0) + 4]], C.ink, 1.4); g.text(s, a.X(u), a.Y(-1.6) + 12, { size: 16, align: 'center', color: C.grey }); });
+    if (p.m === '1') { for (const u of [TAU / 4, .75 * TAU]) a.dot(u, 0, C.ink); } else { a.dot(pk, A, C.ink); if (pk < TAU - .7) g.arrow(a.X(pk) + 10, a.Y(A) - 12, a.X(pk) + 52, a.Y(A) - 12, C.ink, 3); } g.text('MMF along the air gap', 534, 22, { size: 19, bold: true });
+    // currents
+    const b = g.axes(520, 326, 440, 104, [0, 2 * TAU], [-1.1, 1.1], 'ωt', ''), u = wt % (2 * TAU); sh.forEach((s, k) => { b.plot((v) => Math.cos(v - s), col[k], 2.4); b.dot(u, cur[k], col[k]); }); b.cursor(u); g.text('Currents', 534, 306, { size: 19, bold: true });
+  },
+  info: (p) => ({ 1: 'One winding: the MMF grows, shrinks and changes its sign, but it stays on its axis. The zeros (dots) do not move. Nothing rotates.', 2: 'Two windings 90° apart, currents 90° apart: the sum has the constant length <b>F<sub>max</sub></b> and rotates.', 3: 'Three pulsating waves add up to one travelling wave of the constant height <b>3/2 F<sub>max</sub></b>.' })[p.m],
+});
+</script>
+</body>
+</html>

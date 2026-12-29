@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The plunger moves in: where does the energy go?</title>
+<link rel="stylesheet" href="anim.css">
+<style>body { display: grid; align-content: center; } main { width: 100%; }</style>
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// plunger of the example: N = 1000, g = 2 mm (two gaps), d = 15 cm, l = 10 cm, ideal iron; it moves from x = 5 cm to x = 0
+const K = 4e-7 * Math.PI * 1e6 * .1 / (2 * 2e-3), D = .15, XA = .05, Lx = (x) => K * (D - x), I0 = 2, LA = Lx(XA) * I0, num = (v, d = 2) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+Anim({ w: 1000, h: 590,
+  controls: { hold: { label: 'Held constant', options: { i: 'Current (source connected)', lam: 'Flux linkage (coil shorted, no R)' }, value: 'i' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, z = t % 9, u = z < 1 ? 0 : z > 6 ? 1 : (1 - Math.cos((z - 1) / 5 * Math.PI)) / 2, cc = p.hold === 'i', X_ = XA * (1 - u), L = Lx(X_), i = cc ? I0 : LA / L, lam = L * i, f = .5 * i * i * K;
+    const We = cc ? I0 * (lam - LA) : 0, W0 = .5 * LA * I0, W1 = .5 * lam * i, Wm = We - (W1 - W0);
+
+    // --- core, plunger between the ends of the right limb
+    const X = 120, Y = 48, W = 250, H = 200, q = 52, d = 84, dx = 34, dy = -24, a = X + q, r = X + W, b = r - d, top = Y + q, bot = Y + H - q, hp = 44, pt = Y + H / 2 - hp / 2, pb = pt + hp, gp = 7, k = d / 15, face = (s, c) => g.poly(s, c, C.ink, 1.6), side = '#b4bac4', lid = '#eef0f3';
+    const yt = top - dy - 6, ys = Array.from({ length: 7 }, (_, j) => yt + 10.5 * j), yb = yt + 74, pl = b + k * X_ * 100, pr = r + 78 + k * X_ * 100;
+    g.tube([[56, yb], [X + 14, yb]]);
+    face([[a, top], [a + dx, top], [a + dx, bot + dy], [a, bot]], side); face([[a, bot], [a + dx, bot + dy], [b, bot + dy], [b, bot]], lid);
+    face([[b, pb + gp], [r, pb + gp], [r + dx, pb + gp + dy], [b + dx, pb + gp + dy]], lid); face([[r, pb + gp], [r + dx, pb + gp + dy], [r + dx, Y + H + dy], [r, Y + H]], side);
+    face([[pl, pt], [pr, pt], [pr + dx, pt + dy], [pl + dx, pt + dy]], '#cfd6df'); face([[pr, pt], [pr + dx, pt + dy], [pr + dx, pb + dy], [pr, pb]], '#8d96a5'); face([[pl, pt], [pr, pt], [pr, pb], [pl, pb]], '#b3bcc9');
+    face([[X, Y], [r, Y], [r + dx, Y + dy], [X + dx, Y + dy]], lid); face([[r, Y], [r + dx, Y + dy], [r + dx, pt - gp + dy], [r, pt - gp]], side);
+    g.poly([[X, Y], [r, Y], [r, pt - gp], [b, pt - gp], [b, top], [a, top], [a, bot], [b, bot], [b, pb + gp], [r, pb + gp], [r, Y + H], [X, Y + H]], C.steel, C.ink, 1.6);
+    const n = lam / (LA / 4), nn = Math.ceil(n - 1e-6); for (let j = 0; j < nn; j++) { x.globalAlpha = j < Math.floor(n + 1e-6) ? 1 : n - Math.floor(n); const w = (j + .5) / Math.max(n, j + 1), o = 6 + 7.2 * j, m = r - (r - pl) * w, l = X + o, y0 = Y + o, y1 = Y + H - o; g.line([[l, y0], [m, y0], [m, y1], [l, y1], [l, y0]], C.green, 2.2); for (const [yy, e] of [[y0, 1], [y1, -1]]) g.poly([[a + 40 + 8 * e, yy], [a + 40 - 6 * e, yy - 5], [a + 40 - 6 * e, yy + 5]], C.green); } x.globalAlpha = 1;
+    g.tube([[56, yt], [X, yt], [a, yt + 5], [a + 4, yt + 3], [a + dx + 2, yt + 5 + dy], [a + dx + 4, yt + 8 + dy], [a + dx + 1, yt + 11 + dy]]); g.turns(X, a, ys.slice(1), { dx, dy });
+    const yc = (yt + yb) / 2; if (cc) { g.tube([[56, yt], [56, yb]]); g.circle(56, yc, 21, '#fff', C.ink, 2.4); g.arrow(56, yc + 13, 56, yc - 13, C.red, 3.4); } else g.tube([[60, yt], [56, yt], [56, yb], [60, yb]]);
+    g.arrow(66, yt - 16, 66 + 23 * i, yt - 16, C.red, 4); g.text('i', 54, yt - 18, { math: true, size: 25, color: C.red, align: 'center' });
+    g.arrow(pr + dx + 82, Y + H / 2 - 6, pr + dx + 10, Y + H / 2 - 6, C.purple, 7); g.text('f = ' + num(f, 0) + ' N', pr + dx + 14, Y + H / 2 + 24, { size: 21, bold: true, color: C.purple });
+const ym = (pt + pb) / 2; if (X_ > .004) { g.line([[b, pt - gp], [b, pb + gp]], C.grey, 1.4, [4, 4]); g.arrow(b, ym, pl, ym, C.ink, 2); } g.text('x =', b - 8, ym - 11, { size: 19, align: 'right' }); g.text(num(X_ * 100, 1) + ' cm', b - 8, ym + 11, { size: 19, align: 'right' });
+
+    // --- values
+    const vx = 640; [['i', num(i) + ' A', C.red, cc], ['λ = L i', num(lam) + ' Wb', C.green, !cc], ['L', num(L) + ' H', C.ink, false]].forEach(([s, v, c, fix], j) => { const y = 40 + 46 * j; if (fix) { x.fillStyle = '#f1f1f3'; x.beginPath(); x.roundRect(vx - 6, y - 21, 350, 42, 8); x.fill(); g.text('constant', 976, y, { size: 18, color: C.grey, align: 'right' }); } g.text(s, vx + 74, y, { math: true, size: 24, color: c, align: 'right' }); g.text('= ' + v, vx + 82, y, { size: 23, bold: true }); });
+    (cc ? ['L grows and the source must add flux', 'linkage. One half of its energy is work,', 'one half stays in the field.'] : ['No source: the work is taken from the', 'field, so the stored energy falls.', 'The current falls too.']).forEach((l, j) => g.text(l, vx, 188 + 27 * j, { size: 20, bold: true }));
+
+    // --- the same balance as areas in the λ-i plane
+    const plane = (px, title, v, c, areas) => {
+      const ax = g.axes(px, 330, 214, 172, [0, 2.5], [0, 10.5], 'i', ''); g.text('λ', px - 14, 326, { math: true, size: 20, align: 'right' }); areas(ax);
+      const ray = (l, col, w, ds) => { const e = Math.min(2.5, 10.4 / l); g.line([ax.at(0, 0), ax.at(e, l * e)], col, w, ds); }; ray(Lx(XA), C.ink, 2); if (u > 0) ray(L, C.purple, 2); g.circle(...ax.at(I0, LA), 5, C.ink); if (u > 0) g.circle(...ax.at(i, lam), 6, C.purple, '#fff', 2);
+      g.text('2 A', ax.X(2), ax.Y(0) + 17, { size: 16, align: 'center' }); g.text(title, px + 108, 541, { size: 19, align: 'center', color: c }); g.text(v, px + 108, 568, { size: 24, bold: true, align: 'center', color: c });
+    };
+    const P = (ax, q) => q.map(([m, n]) => ax.at(m, n));
+    plane(62, 'from the source: i Δλ', num(We) + ' J', C.red, (ax) => { if (cc && u > 0) g.poly(P(ax, [[0, LA], [I0, LA], [I0, lam], [0, lam]]), 'rgba(207,10,44,.42)', C.red, 1.4); });
+    plane(396, 'field energy ½ λ i: ' + num(W0) + ' → ' + num(W1), (W1 >= W0 ? '+' : '') + num(W1 - W0) + ' J', C.blue, (ax) => { g.poly(P(ax, [[0, 0], [0, lam], [i, lam]]), 'rgba(31,78,156,.38)'); x.setLineDash([6, 5]); g.poly(P(ax, [[0, 0], [0, LA], [I0, LA]]), null, C.blue, 2); x.setLineDash([]); g.text('before', ax.X(.12), ax.Y(LA) + 14, { size: 16, color: C.blue }); });
+    plane(730, 'mechanical work', num(Wm) + ' J', C.purple, (ax) => { if (u > 0) g.poly(P(ax, [[0, 0], [I0, LA], [i, lam]]), 'rgba(123,63,160,.5)'); });
+    g.text('=', 338, 568, { size: 30, bold: true, align: 'center' }); g.text('+', 672, 568, { size: 30, bold: true, align: 'center' });
+  } });
+</script>
+</body>
+</html>

@@ -170,11 +170,15 @@ The figure shows the machine rolled out flat. The green field moves to the right
 A few hundredths of a volt drive hundreds of amperes. That is why the bars need no insulation. In a real motor most of the force acts on the iron teeth and not on the bar in its slot, but the sum is the same.
 
 ## 25. Induction motors can't run at synchronous speed
-Even without load, bearing friction and air resistance need a small torque. A torque needs rotor current, current needs an induced voltage, and voltage needs relative motion. So the rotor settles at a speed slightly below the field, for example 1498 rpm instead of 1500 rpm.
+A torque needs a current in the rotor bars. The current needs an induced voltage, and the voltage needs relative motion between field and bars. So the rotor must be a little slower than the field.
 
-The word asynchronous describes the rotor speed. The magnetic fields of the stator and the rotor always turn synchronously with each other.
+**The figure** is the 15 kW, 4-pole motor. The picture turns with the field, so the poles stand still and the rotor moves backwards with the slip speed. This is real time. One bar is yellow to make the motion visible. The green arrows are the flux in the air gap, the dots and crosses the currents in the bars.
 
-An external motor can drive the rotor to synchronous speed or above. Then the machine produces no torque or works as a generator.
+- **Load 98 N·m** (rated torque): the rotor falls behind by 42 revolutions per minute. The currents are large.
+- **Load 2 N·m** (only friction): the speed is 1499.2 rpm. The rotor falls behind very slowly, but it does not stop falling behind.
+- **Held at 1500 rpm:** the bars stand still in the field. There is no voltage, no current and no torque. The load torque has nothing against it and slows the rotor down.
+
+**Click 1.** The word asynchronous describes the rotor speed. The magnetic fields of the stator and the rotor always turn synchronously with each other.
 
 ## 26. Exercise
 **a)** Electrical synchronous speed: $\omega_e = 2\pi\cdot 50 = 314.2$ rad/s.

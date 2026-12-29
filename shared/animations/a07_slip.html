@@ -13,7 +13,8 @@
 <script>
 // two-pole machine. The flux turns with ωs, the rotor with (1 - s)ωs. A bar under the outward flux carries current out of the page when the field overtakes it (e = v × B),
 // and the force i × B pulls it along with the field. The bar current lags its voltage by atan(s X2 / R2), X2 / R2 = 5.
-const TAU = 2 * Math.PI, K = 5, amp = (s) => s / Math.hypot(1, K * s) * Math.hypot(1, K), lag = (s) => Math.atan(K * s), S = { t: 0, w: 0, r: 0, e: 0, log: [] };
+const TAU = 2 * Math.PI, K = 5, amp = (s) => s / Math.hypot(1, K * s) * Math.hypot(1, K), lag = (s) => Math.atan(K * s), S = { t: 0, w: 26, r: 26 * .8, e: 26 * .2, log: [] };
+for (let w = 0; w < 26; w += .07) S.log.push([w, Math.cos(w), amp(.2) * Math.cos(.2 * w - lag(.2))]); // the traces are complete from the start
 Anim({
   w: 1000, h: 440,
   controls: { s: ['Slip s', -.2, 1, .01, .2, ''], view: { label: 'Seen from', options: { st: 'the stator', ro: 'the rotor' }, value: 'st' } },
@@ -21,7 +22,7 @@ Anim({
     const { C } = g, dt = Math.max(0, Math.min(.2, t - S.t)), w = 2.2; S.t = t; S.w += w * dt; S.r += (1 - p.s) * w * dt; S.e += p.s * w * dt; if (dt > 0) { S.log.push([S.w, Math.cos(S.w), amp(p.s) * Math.cos(S.e - lag(p.s))]); while (S.log[0][0] < S.w - 26) S.log.shift(); }
     const off = p.view === 'ro' ? S.r : 0, cx = 220, cy = 218, F = S.w - off, R = S.r - off;
     g.circle(cx, cy, 205, C.steel, C.ink); g.circle(cx, cy, 158, '#fff', C.ink); for (let i = 0; i < 24; i++) { const a = i * TAU / 24 - off; g.circle(cx + 172 * Math.cos(a), cy - 172 * Math.sin(a), 8, '#fff', C.grey, 1.4); } g.line([[cx + 184 * Math.cos(-off), cy - 184 * Math.sin(-off)], [cx + 205 * Math.cos(-off), cy - 205 * Math.sin(-off)]], C.ink, 3);
-    g.circle(cx, cy, 146, '#eef0f3', C.ink); g.arrow(cx - 92 * Math.cos(F), cy + 92 * Math.sin(F), cx + 92 * Math.cos(F), cy - 92 * Math.sin(F), C.green, 7); g.text('Φ', cx + 58 * Math.cos(F) - 18 * Math.sin(F), cy - 58 * Math.sin(F) - 18 * Math.cos(F), { math: true, size: 24, color: C.green, align: 'center' });
+    g.circle(cx, cy, 146, '#eef0f3', C.ink); g.arrow(cx - 92 * Math.cos(F), cy + 92 * Math.sin(F), cx + 92 * Math.cos(F), cy - 92 * Math.sin(F), C.green, 7); g.text('Φ', cx + 84 * Math.cos(F) - 24 * Math.sin(F), cy - 84 * Math.sin(F) - 24 * Math.cos(F), { math: true, size: 24, color: C.green, align: 'center' });
     for (let i = 0; i < 16; i++) { const b = R + i * TAU / 16, x = cx + 126 * Math.cos(b), y = cy - 126 * Math.sin(b), c = amp(p.s) * Math.cos(b - F + lag(p.s)); // current of the bar at the angle b
       const m = Math.abs(c); g.circle(x, y, 13, '#fff', C.ink, 1.4); if (m > .04) g.wire(x, y, 4 + 8.5 * Math.min(1, m), Math.sign(c), C.red); }
     g.poly([0, .16, -.16].map((z, i) => [cx + (i ? 60 : 82) * Math.cos(R + z * 1.2), cy - (i ? 60 : 82) * Math.sin(R + z * 1.2)]), C.ink); g.circle(cx, cy, 20, '#fff', C.ink); 

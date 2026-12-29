@@ -8,7 +8,7 @@ The slip alone decides the mode: motoring for $0<s<1$, generating for $s<0$, bra
 
 For speed control this is important. When a drive lowers its frequency quickly, the synchronous speed falls below the rotor speed. The slip becomes negative and the motor turns into a generator until the rotor has slowed down.
 
-In the figure the air-gap power is set to 100 %. The rotor always takes the part $s$ as heat, and the shaft gets the part $1-s$. In braking with $s=2$ both sides deliver 100 % and the rotor takes 200 %.
+The figure shows the machine cut along its shaft. The power through the air gap (blue) is set to 100 %. The rotor always takes the part $s$ as heat (orange), and the shaft gets the part $1-s$ (green). In braking with $s=2$ grid and inertia both deliver 100 % and the rotor takes 200 %.
 
 ## 4. Motoring
 Electrical power enters at the stator, crosses the air gap and leaves at the shaft. The rotor copper loss is a fixed part of the air-gap power:
@@ -23,7 +23,7 @@ Above synchronous speed the torque opposes the rotation and the power flows from
 A machine at the grid needs an external drive to reach this mode, for example a wind turbine or a descending load. A machine at an inverter only needs a lower stator frequency. The energy of the rotating masses then flows back into the dc link. This is regenerative braking.
 
 ## 6. Braking (Plugging)
-Two interchanged leads reverse the field, and the slip becomes about 2. The rotor receives power from both sides, $P_{ag}$ from the stator and $P_m$ from the shaft, and turns all of it into heat.
+Two interchanged leads reverse the field. In the left part of the figure the field (green) turns clockwise and the rotor (blue) still anticlockwise, so the slip becomes about 2. In the right part the rotor receives power from both sides, $P_{ag}$ from the grid and $P_m$ from the inertia of the load, and turns all of it into heat.
 
 Plugging stops a motor fast, but it is hard on the motor: the current is even higher than at start. It is not a method for frequent braking. A drive brakes better by lowering the frequency step by step.
 
@@ -51,13 +51,15 @@ Three situations need speed control:
 In the figure the grey curve belongs to the grid, and the blue point is the present operating point. The red point is the one we want. In the first case it moves horizontally, in the second vertically, in the third in both directions. None of the red points lies on the grey curve on its stable side. The dashed curve is the one that a drive has to create, here with another frequency.
 
 ## 10. Closed Loop Control of an Electrical Machine
-The upper picture is the plant: voltage gives torque, torque gives speed, speed gives position. The lower picture puts three control loops around it, one inside the other.
+Three control loops lie one inside the other. Each circle compares a command with a measured value, and the controller works on the difference.
 
-- The **current loop** is the innermost and fastest. It controls the torque and protects motor and converter from overcurrent.
-- The **speed loop** around it gives the current command.
-- The **position loop** outside gives the speed command. A drive without position control ends at the speed loop.
+- The **current loop** (red) is the innermost and fastest. It controls the torque and protects motor and converter from overcurrent.
+- The **speed loop** (blue) around it gives the current command.
+- The **position loop** (green) outside gives the speed command. A drive without position control ends at the speed loop.
 
-Each controller compares its command with the measured value and works on the error. An outer loop must be several times slower than the loop inside it. Then it can treat the inner loop as ideal.
+The right side is the power part: source, converter, motor and load. The current is measured in the lines to the motor, speed and position at the shaft.
+
+An outer loop must be several times slower than the loop inside it. Then it can treat the inner loop as ideal.
 
 ## 11. Speed Control Methods
 The torque is proportional to $V^2$ at every slip. With $V/\sqrt2$ the whole curve shrinks to 50 %, with $V/2$ to 25 %. The synchronous speed and the slip of the peak do not move.
@@ -142,13 +144,19 @@ Check it with the peaks: about 75 N·m at 60 Hz and 57 N·m at 70 Hz. The ratio 
 The very high curves at 20 and 30 Hz exist only on paper. The real motor would saturate, as the previous slide explained.
 
 ## 20. How can we keep Phi constant?
-From $E = 4.44f_sN_s\Phi$ the flux is
+The flux is the integral of the voltage. During one positive half wave the flux goes from its negative peak to its positive peak, so the area of the half wave gives the flux:
 
-$$\Phi = \frac{E}{4.44\,N_s f_s} \approx \frac{V}{4.44\,N_s f_s}$$
+$$2 N_s\hat\Phi = \int_0^{T/2} v\,dt \quad\Rightarrow\quad \Phi \propto \frac{V}{f}$$
 
-To keep it constant, change the voltage in proportion to the frequency: $V/f=\text{constant}$. A 400 V, 50 Hz motor has a ratio of 8 V/Hz. At 25 Hz it gets 200 V, at 10 Hz 80 V.
+This is the same as $E = 4.44f_sN_s\Phi$ with $E\approx V$.
 
-The approximation $E\approx V$ fails at low frequency, because the voltage drop on the stator resistance becomes important. Drives therefore add a small extra voltage there, called voltage boost.
+**The page starts with the problem:** 25 Hz and still 400 V. The half wave lasts twice as long as at 50 Hz, its area is twice as large, and the flux would be 200 %. The core saturates.
+
+- Lower the **voltage** by hand. At 200 V the area is as large as at 400 V and 50 Hz, and the flux is rated.
+- In the right plot the point must lie on the green line of 8 V per Hz. Above the line there is too much flux, below it the field is weak and the torque small.
+- Choose **with f** and move the frequency: the voltage follows, and the height of the flux curve does not change. Above 50 Hz the voltage stays at 400 V, so the flux falls.
+
+The page draws the flux that the voltage asks for. In a saturated machine the magnetizing current becomes very large before this flux is reached. At low frequency the voltage drop on the stator resistance also matters. Drives add a small extra voltage there, called voltage boost.
 
 ## 21. Constant V/f Operation (or Constant Flux)
 With constant flux the torque depends only on the slip speed. The curve keeps its shape and its height and slides along the speed axis. Compare it with the constant-voltage curves two slides before.
@@ -260,14 +268,22 @@ The limits have physical reasons: insulation and inverter limit the voltage, sat
 A drive keeps a margin of 20 to 30 % to the pull-out torque. Its usable range is therefore a little shorter than the calculated one. Beyond $\omega_{BT}$ the motor can still run, but with less power.
 
 ## 33. Rotor Resistance Control
-The numbers are an example with a slip of 30 % in magnitude, and a wound-rotor machine that runs as a generator. The shaft delivers 100 %. Then 70 % leaves the stator as electric energy, and 30 % goes through the slip rings and heats the resistors.
+The figure shows a wound-rotor machine that is driven by a wind turbine above synchronous speed, so it works as a generator. The rotor winding is connected through slip rings and brushes to three resistors. The widths of the arrows follow the power. Losses in the machine itself are left out.
 
-The split follows from the slip: of the air-gap power, the part $|s|$ appears in the rotor circuit. The larger the slip, the more energy is lost. This is the same reason why resistance control of a motor is inefficient.
+The torque is the same on the field and on the shaft. The field turns with $n_s$, the shaft with $n$. The stator therefore gets the part $n_s/n$ of the shaft power, and the rest leaves through the slip rings:
+
+$$\frac{P_{stator}}{P_{shaft}} = \frac{1}{1-s}, \qquad \frac{P_{rotor}}{P_{shaft}} = \frac{-s}{1-s}$$
+
+At $n = 1.43\,n_s$ the slip is $-0.43$. Then 70 % of the shaft power goes from the stator to the grid and 30 % becomes heat in the resistors.
+
+Lower the speed: at 110 % only 9 % is lost. The larger the slip, the more energy is wasted. This is the same reason why resistance control of a motor is inefficient.
 
 ## 34. Slip Energy Recovery
-Replace the resistors by a converter. It takes the rotor power at slip frequency, changes it to 50 Hz and sends it back to the grid. The 30 % is no longer heat but electric energy.
+The resistors are replaced by a converter. The first half changes the rotor voltage of slip frequency to dc, the second half changes the dc to 50 Hz. The 30 % is no longer heat but electric energy for the grid.
 
-The converter carries only the slip power. For a speed range of $\pm30\,\%$ it needs about 30 % of the machine rating. It is therefore cheaper and has less loss than a converter for the full power. The older form of this idea for motors is the static Scherbius or Kramer drive.
+Use the buttons to compare both circuits at the same speed. The power that leaves the rotor is the same. Only its destination changes.
+
+The converter carries only the slip power. At 143 % speed this is 30 % of the shaft power, at 110 % only 9 %. The converter is therefore smaller and cheaper than one for the full power. The older form of this idea for motors is the static Scherbius or Kramer drive.
 
 ## 35. Doubly-fed Induction Generators(DFIG)
 In a doubly-fed induction generator both windings are connected to the grid: the stator directly, the rotor through slip rings and two converters with a common dc link.

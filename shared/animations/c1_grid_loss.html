@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The same line at different voltages</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// three-phase line with 5 Ω per phase, unity power factor; the city always gets the power P, the voltage is the one at its end of the line
+const R = 5, U = [15.4, 34.5, 154, 400]; let way = 0, last = null;
+const calc = (P, V) => { const I = P * 1e3 / (Math.sqrt(3) * V), loss = 3 * I * I * R / 1e6; return { I, loss, pc: loss / P * 100 }; }; // A, MW, %
+const mw = (v) => (v >= 1 ? c1.num(v, 1) + ' MW' : v >= .01 ? c1.num(v * 1e3) + ' kW' : c1.num(v * 1e3, 1) + ' kW'), amp = (i) => c1.num(i, i < 100 ? 1 : 0) + ' A', per = (v) => c1.num(v, v < .1 ? 3 : v < 1 ? 2 : v < 10 ? 1 : 0) + ' %';
+Anim({ w: 760, h: 530,
+  controls: { U: { label: 'Line', options: { a15: '15.4 kV', a34: '34.5 kV', a154: '154 kV', a400: '400 kV' }, value: 'a15' }, P: ['City', 5, 20, 1, 10, ' MW'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, V = U[['a15', 'a34', 'a154', 'a400'].indexOf(p.U)], s = calc(p.P, V), dt = last === null ? 0 : Math.max(0, t - last), y = 206, hot = Math.min(1, Math.sqrt(s.pc / 21)); last = t; way += dt * Math.max(6, Math.min(150, s.I * .2));
+    c1.tint(g, 0, 0, 760, 252, '#f7f7f8'); g.line([[0, y], [760, y]], '#b9bec6', 2);
+    c1.plant(g, 14, y, t); c1.city(g, 632, y, 1); const up = V > 16, ta = 144, tb = 588, P = [226, 366, 506], arm = 88;
+    for (const q of P) c1.pylon(g, q, arm - 10, y, 40);
+    // the line: the wire is the same in every case, its colour and glow show the heat
+    const span = (a, b, ya, yb, sag) => Array.from({ length: 25 }, (_, i) => { const u = i / 24; return [a + (b - a) * u, ya + (yb - ya) * u + 4 * sag * u * (1 - u)]; }), A = up ? ta + 26 : 94, B = up ? tb - 30 : 632, col = c1.mix('#4b5563', '#e0301e', hot);
+    const way1 = [...span(A, P[0], up ? 172 : 176, arm + 10, 5), ...span(P[0], P[1], arm + 10, arm + 10, 15), ...span(P[1], P[2], arm + 10, arm + 10, 15), ...span(P[2], B, arm + 10, up ? 172 : 176, 5)];
+    x.save(); x.shadowColor = `rgba(240,80,20,${.95 * hot})`; x.shadowBlur = 60 * hot; for (let k = 0; k < (hot > .15 ? 3 : 1); k++) g.line(way1, col, 5); x.restore(); g.line(way1, col, 5); g.flow(way1, way, '#fff', 24, 2);
+    if (up) { g.line([[94, 180], [ta - 24, 180]], '#4b5563', 4); c1.trafo(g, ta, 178, 3, V < 50 ? 4 : V < 200 ? 6 : 8); c1.trafo(g, tb, 178, V < 50 ? 4 : V < 200 ? 6 : 8, 3); g.line([[tb + 24, 180], [632, 180]], '#4b5563', 4); }
+    g.text('Power plant', 54, 229, { size: 18, align: 'center' }); g.text('City ' + p.P + ' MW', 691, 229, { size: 18, align: 'center' }); if (up) { g.text('step up', ta, 229, { size: 17, align: 'center', color: '#555' }); g.text('step down', tb, 229, { size: 17, align: 'center', color: '#555' }); }
+    g.text(V + ' kV', 366, 28, { size: 25, bold: true, color: C.blue, align: 'center' }); g.text('I = ' + amp(s.I), 366, 58, { size: 23, bold: true, color: C.red, align: 'center' }); g.text('same line, 5 Ω per phase', 366, 229, { size: 17, align: 'center', color: '#555' });
+    // what the plant must send, to scale
+    const k = 500 / (p.P * 1.45), y1 = 296; g.text('The plant sends ' + (p.P + s.loss < 100 ? c1.num(p.P + s.loss, s.loss > .05 ? 1 : 2) : '') + ' MW', 0, 274, { size: 20, bold: true });
+    x.fillStyle = '#cfdcf0'; x.fillRect(0, y1, p.P * k, 34); x.fillStyle = '#e8792b'; x.fillRect(p.P * k, y1, s.loss * k, 34); g.text(p.P + ' MW for the city', 12, y1 + 17, { size: 19 }); g.text(mw(s.loss) + ' heat', Math.max(p.P * k, p.P * k + s.loss * k) + 12, y1 + 17, { size: 20, bold: true, color: '#b45309' });
+    // all voltages side by side
+    const top = 390, dh = 33; g.text('Line', 6, top - 18, { size: 19, bold: true }); g.text('Current', 116, top - 18, { size: 19, bold: true, color: C.red }); g.text('Loss, part of the city power', 432, top - 18, { size: 19, bold: true, color: '#b45309' });
+    U.forEach((v, j) => { const q = calc(p.P, v), yy = top + j * dh, m = calc(p.P, U[0]); if (v === V) c1.tint(g, 0, yy - 2, 760, dh - 2, '#ececef', 6); g.text(v + ' kV', 6, yy + 14, { size: 20, bold: v === V }); const w1 = q.I / m.I * 200, w2 = q.pc / 42 * 220; x.fillStyle = C.red; x.fillRect(116, yy + 5, Math.max(1.5, w1), 18); x.fillStyle = '#e8792b'; x.fillRect(432, yy + 5, Math.max(1.5, w2), 18); g.text(amp(q.I), 124 + w1, yy + 14, { size: 19, bold: v === V }); g.text(per(q.pc), 440 + w2, yy + 14, { size: 19, bold: v === V }); });
+  },
+  info(p) { const V = U[['a15', 'a34', 'a154', 'a400'].indexOf(p.U)], s = calc(p.P, V); return V < 16 ? `No transformer: the wires turn <b>${per(s.pc)}</b> of the city power into heat.` : `${V > 100 ? c1.num(V / 15.4) : c1.num(V / 15.4, 1)} times the voltage: ${V > 100 ? c1.num(V / 15.4) : c1.num(V / 15.4, 1)} times less current and <b>${c1.num((V / 15.4) ** 2)} times less loss</b> than at 15.4 kV.`; } });
+</script>
+</body>
+</html>

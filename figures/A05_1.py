@@ -14,7 +14,7 @@ def converter(ax, x, y, w, h):
         wire(ax, (x - 2.6, y + q * h), (x, y + q * h)); wire(ax, (x + w, y + q * h), (x + w + 2.6, y + q * h))
     ax.text(x - 2.05, y + h / 2, 'Power\ninput', ha='center', va='center', fontsize=20); ax.text(x + w + 2.05, y + h / 2, 'Power\noutput', ha='center', va='center', fontsize=20)
 
-@fig('EE361/power_processing', 'EE463/power_processing')
+@fig('EE361/power_processing')
 def power_processing():
     f, ax = area(8.6, 4.2); converter(ax, 2.75, 1.45, 3.1, 2.6)
     wire(ax, (4.3, .1), (4.3, 1.45), head=True); ax.text(4.5, .65, 'Control input', va='center', fontsize=20); return f

@@ -18,17 +18,39 @@ A DC machine lives from the last term. The field winding carries $i_1$, the arma
 Three equations describe every electromechanical device:
 
 - **Electrical:** the supply voltage covers the resistive drop and the induced voltage. The form $Ri + L\,di/dt$ is for a constant inductance. When the part moves, $L$ changes too, and the full expression is $V = Ri + d\lambda/dt$, with an extra term $i\,(dL/dx)(dx/dt)$, the speed voltage.
-- **Coupling:** torque is the slope of the co-energy with angle, at constant current.
+- **Coupling:** torque is the slope of the co-energy with angle, at constant current. For linear motion it is the force, the slope with $x$.
 - **Mechanical:** the force works against a spring ($K$), friction ($B$) and inertia ($M$).
 
-The acceleration is $d^2x/dt^2$. The speed voltage is what links the first and the last equation; in a DC machine it becomes $E_a$.
+The acceleration is $d^2x/dt^2$.
+
+**The live figure** is the relay of the last lecture. Each equation stands under its own part of the device, with the numbers of the moment.
+
+- In the forward direction the current makes the force, and the force moves the armature.
+- In the backward direction the motion makes a voltage. It is the orange part of the bar, and it makes the current dip.
+
+The backward direction is easy to forget, but without it the machine would convert no energy. In a DC machine the speed voltage becomes $E_a$.
 
 The flywheel video shows the same torque balance in space: accelerate a wheel one way and the satellite turns the other way.
 
-**The figure** puts the three equations side by side. In the forward direction the current makes the torque. In the backward direction the motion makes the voltage $e$. The two backward arrows are easy to forget, but without them the machine would convert no energy: electrical power $e\,i$ goes into the coupling field and mechanical power $T\omega$ comes out. For linear motion read force and velocity in place of torque and speed.
-
 ## 5. Introduction to Electric Machines
 The same machine works in both directions. If you feed electrical power to it, it turns a shaft. If you turn its shaft, it delivers electrical power. Nothing inside has to change: a conductor that carries current in a magnetic field feels a force, and a conductor that moves in a magnetic field has an induced voltage. Both effects are present at the same time, always.
+
+**The live figure** shows one machine twice, with the same field, the same 200 V supply and the same direction of rotation.
+
+| | Motor | Generator |
+|---|---|---|
+| Speed $\omega$ | anticlockwise | anticlockwise |
+| EMF $e$ (inner ring) | the same | the same |
+| Current $i$ (outer ring) | against $e$ | along $e$ |
+| Torque $T$ | with the rotation | against the rotation |
+| Terminals | $E < V$, current flows in | $E > V$, current flows out |
+| Power | supply to shaft | shaft to supply |
+
+Speed and field fix the direction of the EMF. The current is the only thing that changes its direction, and the torque changes with it.
+
+With 60 N·m the current is 50 A. The motor turns at 1500 rpm with $E = 190$ V. The generator must turn a little faster, 1657 rpm, to raise $E$ to 210 V above the supply. The heat $I^2R_a = 0.2 \cdot 49.6^2 = 492$ W is lost in both cases.
+
+Reduce the torque to zero: the two machines become the same, $E = V$ and no current.
 
 The video connects two DC motors: turn one by hand and the other one follows.
 
@@ -38,11 +60,12 @@ This is the generator of a wind turbine, and the people at its foot give the sca
 Power is torque times speed. At a few revolutions per minute the torque must be enormous, and torque grows with the rotor volume, roughly with diameter squared times length. That is why a slow machine has a very large diameter, while a fast machine of the same power is small.
 
 ## 7. Types of Electric Motors
-The first branch is the supply. A **DC motor** needs a commutator to turn the supply current into alternating coil currents. An **AC motor** gets alternating currents directly.
+The first branch is the supply. A **DC motor** needs a commutator to turn the supply current into alternating coil currents. An **AC motor** gets alternating currents directly. The cross-sections show how the types differ inside.
 
-- **Synchronous motor:** the rotor turns exactly with the rotating field.
-- **Induction motor:** the rotor is a little slower than the field, and this slip induces its currents. Three-phase versions are common in industry, single-phase versions in household machines.
-- **Special motors:** stepper, reluctance and similar machines.
+- **DC motor:** fixed poles with field coils. The rotor carries the current. Brushes and commutator are in the middle.
+- **Synchronous motor:** three windings in the stator make a rotating field. The rotor is a magnet or an electromagnet and turns exactly with this field.
+- **Induction motor:** the rotor has bars without any connection to the outside. It is a little slower than the field, and this slip induces the currents in the bars. Three-phase versions are common in industry. Single-phase versions are used in household machines. They have a main winding and a second winding for starting.
+- **Special motors:** stepper, reluctance and similar machines. The figure shows a switched reluctance motor.
 
 EE361 treats the DC motor; the AC machines come in EE362.
 
@@ -191,20 +214,26 @@ Here is the answer to the last question as a calculation. $n$ equal coils are co
 Twice the coils give a quarter of the ripple. The curves are divided by their mean to compare the shapes. The voltage at the brushes has exactly the same ripple, because it has the same form. Pole shoes make the real ripple smaller still; the slots of the rotor add another one.
 
 ## 27. Try it: DC Commutator
-Start with one coil and turn the rotor slowly. The thin line is the voltage in the coil, the thick line is the voltage at the brushes. Look at the moment when the brushes change segments: the coil voltage passes through zero there.
+Start with one coil. The thin line is the voltage in the coil, the thick line is the voltage at the brushes. Look at the moment when the brushes change segments: the coil voltage passes through zero there. Drag the rotor to turn it by hand.
 
-Then increase the number of coils and watch the ripple disappear, while the average stays below the peak. Change to pole shoes: the curve gets a flat top. Finally switch to the torque and check that it has the same shape as the voltage. That is no accident, because both come from the same $Blr$.
+Then increase the number of coils and watch the ripple disappear, while the average comes close to the peak.
+
+Under "More" you find two other views. With pole shoes the curve gets a flat top. The torque has the same shape as the voltage. That is no accident, because both come from the same $Blr$.
 
 ## 28. The Commutator in Practice: Sparking
-**Left.** The brush collects the current of two parallel paths, $I_c$ from each side. Before the change the red coil belongs to the left path and carries $+I_c$. Then the brush touches both of its segments and short-circuits it. Afterwards the coil belongs to the right path and must carry $-I_c$.
+**The live figure, left.** The brush collects the current of two parallel paths, 12.5 A from each side. Before the change the red coil belongs to the left path and carries $+I_c$. Then the brush touches both of its segments and short-circuits it. Afterwards the coil belongs to the right path and must carry $-I_c$.
 
 The time for this is short: $T_c$ is the brush width divided by the speed of the commutator surface. A brush of 10 mm on a commutator of 100 mm diameter at 1500 rpm gives $T_c = 10\,\text{mm}/7.85\,\text{m/s} = 1.3$ ms.
 
-**Click 1.** Without inductance the contact resistance alone divides the current in proportion to the two contact areas, and the current changes linearly (green). With inductance the change comes too late (red). At the end the leaving segment has almost no contact area left but still carries current. The voltage across this edge rises and it sparks. The spark burns the copper and the carbon.
+**Right.** Without inductance the contact resistance alone divides the current in proportion to the two contact areas, and the current changes linearly (green). With inductance the change comes too late (red). At the end the leaving segment has almost no contact area left but still carries current. The voltage across this edge rises and it sparks. The spark burns the copper and the carbon.
 
-The voltage $e_r$ grows with current **and** speed (orange). This is the real limit of large and fast DC machines, not the torque.
+**Click 1** gives a simple test. Compare the voltage $e_r$ with the drop of about 1 V at the brush contact.
 
-Remedies: carbon brushes with a high contact resistance, coils with few turns, and above all **interpoles**. These are small poles between the main poles that carry the armature current and induce a voltage opposite to $e_r$ in the short-circuited coil.
+- Reduce the speed to 1000 rpm: $e_r = 0.8$ V, and the coil current reaches its end value in time. No spark.
+- Raise the speed: $T_c$ becomes shorter and $e_r$ grows. It grows with the current as well. This is the real limit of large and fast DC machines, not the torque.
+- Switch the interpoles on. These are small poles between the main poles that carry the armature current. They induce a voltage opposite to $e_r$ in the short-circuited coil, and the current changes linearly.
+
+Other remedies are carbon brushes with a high contact resistance and coils with few turns.
 
 The curves solve $L_c\,di/dt + R_b\left[\frac{I_c+i}{1-t/T_c} - \frac{I_c-i}{t/T_c}\right] = 0$ with $R_b = 0.04\ \Omega$ (1 V at 25 A) and constant contact resistivity. Real brushes are not so linear, so take the shape and not the exact values.
 
@@ -356,9 +385,9 @@ Set the voltage and field, then change the load torque. The operating point is w
 - Raise the load: the speed falls a little and the current grows.
 - Lower $V_a$: the line moves in parallel to lower speeds.
 - Reduce the field: the no-load speed rises and the line becomes less steep in torque per speed.
-- Choose the driven shaft: the current becomes negative and the machine generates.
+- Open "More" and choose the driven shaft: the current becomes negative and the machine generates.
 
-Then press the start button and look at the current at zero speed.
+Then choose "Start from rest" and look at the current at zero speed.
 
 ## 48. Summary
 Two equations and one circuit:

@@ -23,17 +23,6 @@ def boost_ripple():
     axs[0].axhline(Id, color=GREY, lw=1.4, ls=(0, (6, 4))); axs[1].axhline(Io, color=GREY, lw=1.4, ls=(0, (6, 4))); axs[0].set_ylim(0, 14); axs[1].set_ylim(0, 14); axs[2].set_ylim(-.4, .4); axs[0].text(25, 7.6, '$I_d$ = 10 A', color=INK, ha='center', va='top'); axs[1].text(25, 5.6, '$I_o$ = 5 A', ha='center', va='bottom'); axs[2].set_xlabel('Time (µs)'); shade(axs[1], u, iD, color=PURPLE)
     f.align_ylabels(axs); return f
 
-@fig('EE361/B05_prius')
-def prius():
-    """voltage and current along the drive of the hybrid car at 50 kW"""
-    f, a = canvas(13, 4.2, (0, 26), (0, 8.4)); y = 4
-    for x, w, n, c in ((.2, 4, 'Battery', INK), (9, 3.6, 'Boost\n$D$ = 0.69', RED), (17.6, 3.4, 'Inverter', INK)): box(a, x, y - 1.5, w, 3, n, color=c, fontsize=21)
-    a.add_patch(Circle((24.2, y), 1.5, fc='white', ec=INK, lw=2)); a.text(24.2, y, 'M', ha='center', va='center', fontsize=24)
-    for x0, x1, lw, v, i in ((4.2, 9, 8, '200 V', '250 A'), (12.6, 17.6, 2.5, '650 V', '77 A')):
-        for s in (-.9, .9): a.plot([x0, x1], [y + s] * 2, color=INK, lw=lw, solid_capstyle='butt', zorder=0)
-        a.text((x0 + x1) / 2, y + 2.3, v, color=BLUE, ha='center', va='center', fontsize=25); a.text((x0 + x1) / 2, y - 2.3, i, color=RED, ha='center', va='center', fontsize=25)
-    [a.plot([21, 22.9], [y + s, y + s], color=INK, lw=2, zorder=0) for s in (-.55, 0, .55)]; a.text(13, .35, '50 kW everywhere (no losses)', color=ORANGE, ha='center', va='center', fontsize=21); return f
-
 @fig('EE361/B05_boost_gain')
 def boost_gain():
     """gain and efficiency of the boost converter with winding resistance"""

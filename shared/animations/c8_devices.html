@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Which power device for which voltage and frequency?</title>
+<link rel="stylesheet" href="anim.css">
+<style>.sl input { width: 150px; } .bar { gap: 6px 20px; }</style>
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c8_parts.js"></script>
+<script>
+// Typical ranges of products on the market. m: map polygon [frequency in Hz, rated voltage in V]; v0, r: on-state of a part of the 50 A class.
+const DEV = [
+  { k: 'diode', n: 'Diode', c: '#6b7280', v0: .85, r: .012, use: 'no gate', gate: 'none' },
+  { k: 'scr', n: 'Thyristor', c: '#7b3fa0', v0: 1.0, r: .010, use: 'gate: on only', gate: 'pulse', m: [[20, 500], [200, 500], [200, 8500], [20, 8500]], at: [63, 2600] },
+  { k: 'gto', n: 'GTO', c: '#8b5e3c', v0: 1.4, r: .022, use: 'gate current', gate: 'pm', m: [[200, 2500], [1000, 2500], [1000, 6000], [200, 6000]], at: [447, 3800] },
+  { k: 'igbt', n: 'IGBT', c: '#cf0a2c', v0: .95, r: .020, use: 'gate voltage', gate: 'level', m: [[1000, 600], [30000, 600], [30000, 900], [20000, 1250], [8000, 1800], [3000, 3500], [1000, 6500]], at: [2100, 2300] },
+  { k: 'si', n: 'Si MOSFET', c: '#1f4e9c', v0: 0, r: .056, use: 'gate voltage', gate: 'level', m: [[20000, 20], [1e6, 20], [1e6, 100], [3e5, 650], [1.5e5, 900], [20000, 900]], at: [90000, 60] },
+  { k: 'sic', n: 'SiC MOSFET', c: '#2e7d32', v0: 0, r: .030, use: 'gate voltage', gate: 'level', m: [[20000, 650], [2e5, 650], [2e5, 1250], [60000, 1800], [20000, 3400]], at: [130000, 2500] },
+  { k: 'gan', n: 'GaN HEMT', c: '#d97706', v0: 0, r: .036, use: 'gate voltage', gate: 'level', m: [[1e5, 100], [1e7, 100], [1e7, 200], [3e6, 690], [1e5, 690]], at: [2.6e6, 240] }];
+const EX = { hvdc: ['HVDC line', 50, 8000, 'Thyristors in series. The grid turns them off, 50 times a second.'], motor: ['Motor drive', 8000, 1200, 'IGBT: its low on-state voltage counts more than its switching loss.'], car: ['Car charger', 80000, 1200, 'SiC MOSFET: high voltage and fast at the same time.'], phone: ['Phone charger', 500000, 650, 'GaN: hardly any charge to move, so half a megahertz is possible.'] };
+const inside = ([x, y], P) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [c, d] = P[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) r = !r; } return r; };
+const lg = Math.log10, fF = (f) => (f >= 1e6 ? +(f / 1e6).toPrecision(2) + ' MHz' : f >= 1000 ? +(f / 1000).toPrecision(2) + ' kHz' : +f.toPrecision(2) + ' Hz'), fV = (v) => (v >= 1000 ? +(v / 1000).toPrecision(2) + ' kV' : +v.toPrecision(2) + ' V');
+let last = '', free = false, sl;
+const A = Anim({ w: 1110, h: 494, still: true, controls: { e: { options: Object.fromEntries(Object.entries(EX).map(([k, v]) => [k, v[0]])), value: 'motor' }, v: ['Voltage', 1.3, 3.95, .01, lg(1200), ''], f: ['Frequency', 1.3, 7, .01, lg(8000), ''] },
+  draw(g, t, p) {
+    if (p.e !== last) { last = p.e; free = false; p.f = lg(EX[p.e][1]); p.v = lg(EX[p.e][2]); } if (sl) sl(p);
+    const S = C8(g), { C, ctx: x } = g, f = 10 ** p.f, V = 10 ** p.v, ok = DEV.filter((d) => d.m && inside([p.f, p.v], d.m.map(([a, b]) => [lg(a), lg(b)])));
+    // --- one card per device: symbol, gate signal, on-state curve
+    DEV.forEach((d, i) => { const X = 6 + i * 157, on = ok.includes(d), y0 = 58, y1 = 128, m = 93, a = X + 40; x.globalAlpha = on || !d.m ? 1 : .42; S.round(X, 2, 150, 226, 8, on ? '#fff' : '#fafafa', on ? d.c : '#d4d4d4', on ? 3.4 : 1.4); g.text(d.n, X + 75, 19, { size: 19, bold: true, align: 'center', color: d.c });
+      const L = (...q) => g.line(q, C.ink, 2.3);
+      if (i < 3) { L([a, 40], [a, 124]); g.poly([[a - 13, 70], [a + 13, 70], [a, 92]], '#fff', C.ink, 2.2); L([a - 13, 92], [a + 13, 92]); if (i) { L([a, 92], [a + 14, 108], [a + 28, 108]); if (i === 2) L([a + 21, 101], [a + 21, 115]); } }
+      else if (i === 3) { const q = a - 8; L([a + 6, 40], [a + 6, 62], [q, 74]); L([q, 92], [a + 6, 104], [a + 6, 124]); g.poly([[a + 5, 103], [a - 6, 101], [a, 93]], C.ink); g.line([[q, 64], [q, 102]], C.ink, 3); L([q - 7, 66], [q - 7, 100]); L([q - 7, 83], [q - 20, 83]); }
+      else if (i === 6) { const q = a - 8; L([a + 6, 40], [a + 6, 68], [q, 68]); L([q, 98], [a + 6, 98], [a + 6, 124]); g.line([[q, 60], [q, 106]], C.ink, 3); L([q - 7, 62], [q - 7, 104]); L([q - 7, 98], [q - 20, 98]); }
+      else S.mos(a + 6, 40, 124, false);
+      // on-state curve, 0 to 3 V and 0 to 50 A
+      const o = g.axes(X + 84, 46, 50, 78, [0, 3], [0, 50], '', ''), v = (z) => d.v0 + d.r * z; g.line([[0, 0], [d.v0, 0], [v(50), 50]].map((z) => o.at(...z)), C.red, 3); if (d.v0) { g.circle(...o.at(d.v0, 0), 4, C.orange); }
+      g.text('i', X + 74, 40, { math: true, size: 16, align: 'right' }); g.text('v', X + 141, 138, { math: true, size: 16, align: 'center' });
+      // gate signal
+      const G = X + 14, w = 122, z = 176, H = 20; if (d.gate === 'none') g.text('conducts by itself', X + 75, 172, { size: 15, align: 'center', color: C.grey }); else { g.line([[G, z], [G + w, z]], C.light, 1.4); const q = { pulse: [[0, 0], [.2, 0], [.2, 1], [.3, 1], [.3, 0], [1, 0]], pm: [[0, 0], [.2, 0], [.2, .8], [.3, .8], [.3, 0], [.7, 0], [.7, -.8], [.8, -.8], [.8, 0], [1, 0]], level: [[0, 0], [.2, 0], [.2, 1], [.7, 1], [.7, 0], [1, 0]] }[d.gate].map(([a, b]) => [G + a * w, z - b * H]); g.line(q, C.blue, 2.6); }
+      g.text(d.use, X + 75, 212, { size: 16, align: 'center', bold: true }); x.globalAlpha = 1; });
+    // --- map
+    const M = g.axes(70, 256, 610, 206, [1.3, 7], [1.3, 4], '', ''); [[2, '100 Hz'], [3, '1 kHz'], [4, '10 kHz'], [5, '100 kHz'], [6, '1 MHz'], [7, '10 MHz']].forEach(([u, s]) => { g.line([[M.X(u), 256], [M.X(u), 462]], '#e6e6e6', 1.2); g.text(s, M.X(u), 480, { size: 16, align: 'center', color: C.grey }); }); [[2, '100 V'], [3, '1 kV'], [3.7782, '6 kV']].forEach(([u, s]) => { g.line([[70, M.Y(u)], [680, M.Y(u)]], '#e6e6e6', 1.2); g.text(s, 62, M.Y(u), { size: 16, align: 'right', color: C.grey }); });
+    DEV.filter((d) => d.m).forEach((d) => { const q = d.m.map(([a, b]) => M.at(lg(a), lg(b))), on = ok.includes(d); x.globalAlpha = on ? .3 : .1; g.poly(q, d.c); x.globalAlpha = on ? 1 : .5; g.poly(q, null, d.c, on ? 3 : 1.5); x.globalAlpha = 1; });
+    const names = () => DEV.filter((d) => d.m).forEach((d) => g.text(d.n.replace(' MOSFET', '').replace(' HEMT', ''), ...M.at(lg(d.at[0]), lg(d.at[1])), { size: 18, bold: true, align: 'center', color: d.c }));
+    const [mx, my] = M.at(p.f, p.v); g.line([[70, my], [mx, my], [mx, 462]], C.ink, 1.6, [6, 5]); x.save(); x.shadowColor = '#fff'; x.shadowBlur = 0; for (const [a, b] of [[-1.5, 0], [1.5, 0], [0, 1.5], [0, -1.5]]) { x.shadowOffsetX = 3 * a; x.shadowOffsetY = 3 * b; names(); } x.restore(); names(); g.circle(mx, my, 8, C.ink, '#fff', 2.5);
+    // --- answer
+    const X = 724, ex = EX[p.e], near = !free; g.text((near ? ex[0] + ': ' : 'Your choice: ') + fV(V) + ', ' + fF(f), X, 262, { size: 22, bold: true });
+    const lines = near ? wrap(x, ex[3], 370) : ok.length ? wrap(x, ok.length > 1 ? 'More than one device fits. Compare the on-state loss, the switching loss and the price.' : 'Only one type fits here.', 370) : wrap(x, 'No common device. Connect several in series, or lower the frequency.', 370);
+    g.text(ok.length ? ok.map((d) => d.n).join(', ') : 'none', X, 294, { size: 22, bold: true, color: ok.length === 1 ? ok[0].c : ok.length ? C.ink : C.grey }); lines.forEach((s, i) => g.text(s, X, 328 + 26 * i, { size: 19 }));
+    g.line([[X, 406], [X + 360, 406]], '#dddddd', 1.2); g.circle(X + 7, 428, 5, C.orange); g.text('threshold V_0: stored carriers, slow to switch', X + 20, 428, { size: 17 }); g.line([[X, 462], [X + 13, 446]], C.red, 3); g.text('line through 0: only a resistance, fast', X + 20, 456, { size: 17 });
+  } });
+function wrap(x, s, w) { x.font = '19px Calibri, Carlito, sans-serif'; const L = ['']; for (const k of s.split(' ')) { const z = (L.at(-1) + ' ' + k).trim(); if (x.measureText(z).width > w) L.push(k); else L[L.length - 1] = z; } return L; }
+{ const S = [...document.querySelectorAll('.sl')], [iv, fr] = S.map((s) => s.querySelector('input')), [bv, bf] = S.map((s) => s.querySelector('b')); // the sliders are logarithmic: show the real values
+  sl = (p) => { iv.value = p.v; fr.value = p.f; bv.textContent = fV(10 ** p.v); bf.textContent = fF(10 ** p.f); };
+  for (const i of [iv, fr]) { i.addEventListener('input', () => { free = true; document.querySelectorAll('.seg button').forEach((b) => b.classList.remove('on')); A.set(0); }); }
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { last = ''; A.set(0); })); A.set(0); }
+</script>
+</body>
+</html>

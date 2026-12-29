@@ -276,11 +276,11 @@
     const x = xs(Math.max(0.045, Math.min(20, phi))), left = x > X1 - 145;
     // thickness with the lowest R_ac for this arrangement
     if (best.phi > 0.05 && best.phi < 19) { const x0 = xs(best.phi), v = ys(FR(s.pat, best.phi)); h += L_(x0, v, x0, Y1, 'var(--fg)', 1.6, '3 4') + `<polygon points="${r1(x0)},${r1(v + 3)} ${r1(x0 - 7)},${r1(v + 15)} ${r1(x0 + 7)},${r1(v + 15)}" fill="#222"/>`; const up = phi < best.phi && x0 - x < 240 || left && x - 160 < x0 ? 112 : 46; h += T(x0 - 12, Math.max(Y0 + 40, v - up), sb('lowest R', 'ac'), {a: 'end', w: 700}) + L_(x0 - 10, Math.max(Y0 + 46, v - up + 6), x0 - 2, v - 4, '#222', 1.2); }
-    // operating point on the three curves, labels kept apart
+    // operating point on the three curves; their values stand in a small table in the corner above the curves, which is always free
     h += L_(x, Y0, x, Y1, '#222', 1.4, '5 4');
-    let last = 1e9; const pos = {};
-    for (const a of all.slice().sort((u, v) => s.fr[u] - s.fr[v])) { const y = ys(s.fr[a]); last = pos[a] = Math.min(y + (a === 'none' ? -8 : 5), last - 21, Y1 - 8); }
-    for (const a of order) h += O_(x, ys(s.fr[a]), a === arr ? 7.5 : 5, COL[a], '#fff', 2) + T(x + (left ? -14 : 14), pos[a], `${LAB[a]}  ${s.fr[a].toFixed(s.fr[a] < 10 ? 1 : 0)}`, {a: left ? 'end' : 'start', c: COL[a], w: a === arr ? 700 : 400});
+    for (const a of order) h += O_(x, ys(s.fr[a]), a === arr ? 7.5 : 5, COL[a], '#fff', 2);
+    const tw = 212, th = 34 + 25 * all.length, tx = X0 + 12, ty = Y0 + 10; h += R_(tx, ty, tw, th, '#fff', 'stroke="#d6d6d6" rx="4"') + T(tx + 12, ty + 21, `at φ = ${phi.toFixed(2)}`, {c: 'var(--muted)'}) + T(tx + tw - 12, ty + 21, sb('F', 'R'), {a: 'end', c: 'var(--muted)'});
+    all.forEach((a, k) => { const y = ty + 45 + 25 * k, w = a === arr ? 700 : 400; h += L_(tx + 12, y - 5, tx + 34, y - 5, COL[a], a === arr ? 4 : 2.4) + T(tx + 42, y, LAB[a], {c: COL[a], w}) + T(tx + tw - 12, y, s.fr[a].toFixed(s.fr[a] < 10 ? 1 : 0), {a: 'end', c: COL[a], w}); });
     $('fr').innerHTML = h;
   }
   const L_ = L;

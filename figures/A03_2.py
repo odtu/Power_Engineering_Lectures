@@ -25,26 +25,6 @@ def delta():
         brace(ax, (x, a), (x, b), .4); T(ax, x + .55, (a + b) / 2, '$E_{%s}$' % s, BLUE, ha='left')
     T(ax, 11.2, 1.75, 'Line voltage', BLUE, ha='left', fontsize=15); T(ax, 11.2, -1.65, 'Line voltage', BLUE, ha='left', fontsize=15); T(ax, 13.55, .85, 'Line\nvoltage', BLUE, ha='left', fontsize=15); return f
 
-@fig('EE361/A03_star_delta_windings')
-def windings3():
-    f, ax = cv(-.7, 11.8, -.9, 10.8, .6); col = PHASE
-    for oy, star in ((5.9, True), (0, False)):
-        T(ax, 5.2, oy + 4.35, 'Star connection' if star else 'Delta connection', fontsize=20)
-        for k in range(3):
-            x = 1.3 * k; ind(ax, (x, oy + .55), (x, oy + 3.3), 1.9, 6, 1, col[k]); term(ax, (x, oy + 3.4)); T(ax, x, oy + 3.85, 'ABC'[k]); T(ax, x - .3, oy + 2.9, '1', fontsize=14); T(ax, x - (.36 if star or k else -.3), oy + .72, "2", fontsize=14); T(ax, x + .3, oy + 1.9, f'${"abc"[k]}$', col[k])
-        T(ax, 4.9, oy + 1.9, r'$\equiv$', fontsize=30)
-        if star:
-            wire(ax, (0, oy + .55), (2.6, oy + .55)); dot(ax, (1.3, oy + .55)); wire(ax, (1.3, oy + .55), (1.3, oy - .15), ls='--', color=GREY, lw=1.6); term(ax, (1.3, oy - .2), color=GREY); T(ax, 1.7, oy - .2, '$N$')
-            n = (7.9, oy + 1.85); a, b, c = (7.9, oy + 3.7), (6.3, oy + .75), (9.5, oy + .75); ind(ax, n, a, 1.2, 4, -1, col[0]); ind(ax, n, b, 1.2, 4, 1, col[1]); ind(ax, n, c, 1.2, 4, -1, col[2]); dot(ax, n)
-            wire(ax, a, (11, a[1])); wire(ax, c, (11, c[1])); wire(ax, b, (6.3, oy + .1), (11, oy + .1)); wire(ax, n, (11, n[1]), ls='--', color=GREY, lw=1.6); T(ax, 8.25, oy + 3, '$a$', col[0]); T(ax, 6.75, oy + 1.65, '$b$', col[1]); T(ax, 9.0, oy + 1.55, '$c$', col[2]); ends = ((a[1], 'A'), (n[1], 'N'), (c[1], 'C'), (oy + .1, 'B'))
-        else:
-            for k in (0, 1): wire(ax, (1.3 * k, oy + 3.3), (1.3 * k + .5, oy + 3.3), (1.3 * k + .8, oy + .55), (1.3 * k + 1.3, oy + .55))
-            wire(ax, (0, oy + .55), (0, oy), (3.2, oy), (3.2, oy + 3.3), (2.6, oy + 3.3)); a, l, r = (7.9, oy + 3.7), (6.3, oy + .75), (9.5, oy + .75)
-            ind(ax, l, a, 1.3, 4, 1, col[0]); ind(ax, a, r, 1.3, 4, 1, col[1]); ind(ax, l, r, 1.3, 4, 1, col[2]); wire(ax, a, (11, a[1])); wire(ax, r, (11, r[1])); wire(ax, l, (6.3, oy + .1), (11, oy + .1)); dot(ax, a, l, r)
-            T(ax, 6.65, oy + 2.5, '$a$', col[0]); T(ax, 9.2, oy + 2.5, '$b$', col[1]); T(ax, 7.9, oy + 1.4, '$c$', col[2]); ends = ((a[1], 'A'), (r[1], 'B'), (oy + .1, 'C'))
-        for y, s in ends: term(ax, (11, y), color=GREY if s == 'N' else INK); T(ax, 11.4, y, f'${s}$' if s == 'N' else s)
-    return f
-
 @fig('EE361/3phase_transformer_separate')
 def separate():
     f, ax = cv(-1.9, 23, -.3, 8.6, .52); D = (.8, .55); w = 1.0

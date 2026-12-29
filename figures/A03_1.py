@@ -1,6 +1,6 @@
 from A03_h import *
 
-BT, BO, BS = (-1.6, 13.6, -.3, 4.4), (-1.2, 6.6, -.3, 4.2), (-1.3, 9.8, -.3, 3.7)
+BT, BO = (-1.6, 13.6, -.3, 4.4), (-1.2, 6.6, -.3, 4.2)
 def test_circuit(ax, short):
     """instruments and transformer of the open- and short-circuit test"""
     for y in (0, 3): wire(ax, (-.4, y), (8.4, y))
@@ -37,14 +37,6 @@ def oc_eq():
     ind(ax, (2.2, 2.9), (2.2, .5), L=1.3, side=1); res(ax, (4.6, 2.9), (4.6, .5)); dot(ax, (3.4, 3.4), (3.4, 0)); T(ax, 1.55, 1.7, '$X_m$'); T(ax, 5.15, 1.7, '$R_c$')
     tip(ax, (.9, 3.4), (1.5, 3.4), RED); T(ax, 1.2, 3.8, '$I_0$', RED); tip(ax, (2.2, 2.9), (2.2, 2.3), RED); T(ax, 1.75, 2.55, '$I_m$', RED); tip(ax, (4.6, 2.9), (4.6, 2.3), RED); T(ax, 5.05, 2.55, '$I_c$', RED)
     ar(ax, (0, .3), (0, 3.1), BLUE, 1.8); T(ax, -.55, 1.7, '$V_1$', BLUE); return f
-
-@fig('EE361/A03_sc_equivalent')
-def sc_eq():
-    f, (a, ax) = cvs([BT, BS], False, .4, .6); test_circuit(a, True)
-    term(ax, (0, 0), (0, 2.8)); wire(ax, (.1, 2.8), (1.3, 2.8)); res(ax, (1.3, 2.8), (3.1, 2.8)); ind(ax, (3.1, 2.8), (5, 2.8)); ind(ax, (5, 2.8), (6.9, 2.8)); res(ax, (6.9, 2.8), (8.7, 2.8)); wire(ax, (8.7, 2.8), (9.3, 2.8), (9.3, 0), (.1, 0))
-    for x, s in ((2.2, '$R_1$'), (4.05, "$X_{L1}$"), (5.95, "$X'_{L2}$"), (7.8, "$R'_2$")): T(ax, x, 3.35, s)
-    tip(ax, (.35, 2.8), (1, 2.8), RED); T(ax, .65, 3.25, '$I_{sc}$', RED); ar(ax, (0, .3), (0, 2.5), BLUE, 1.8); T(ax, -.6, 1.4, '$V_{sc}$', BLUE)
-    T(ax, 4.9, 1.4, "$R_{eq} = R_1 + R'_2$,   $X_{eq} = X_{L1} + X'_{L2}$", GREY); return f
 
 @fig('EE361/voltage_regulation')
 def vreg():

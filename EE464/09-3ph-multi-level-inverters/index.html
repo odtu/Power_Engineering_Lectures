@@ -381,9 +381,9 @@
 
 <section class="slide" data-title="11-Level Cascaded with Five Separate Sources">
   <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>11-Level Cascaded with Five Separate Sources</h2></div></div>
-  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+  <div class="body l-stack" style="--fs:0.9; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/multi_level_types.svg" alt="11-Level Cascaded with Five Separate Sources" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_three_level.html?embed" title="Diode-clamped, capacitor-clamped and cascaded inverter compared" allowfullscreen></iframe></div>
     </div>
     <div class="txt">
       <ul><li class="t2"> Diode-clamped (a.k.a. neutral-clamped) </li>
@@ -391,12 +391,14 @@
     </div>
   </div>
   <aside class="notes">
-    <p>The family tree of the common multilevel inverters. The title of the slide is still the one of the previous slide.</p>
+    <p>The family of the common multilevel inverters. The title of the slide is still the one of the previous slide.</p>
+    <p>All three circuits make the levels <span class="tex">+E</span>, 0 and <span class="tex">-E</span>, and every open switch holds only <span class="tex">E</span>. The question is where the middle level comes from. Press 0 to see it.</p>
     <ul>
-    <li><strong>Common dc source:</strong> one dc bus for all phases, divided by capacitors. The clamping element that fixes the intermediate voltages is a diode or a capacitor.</li>
-    <li><strong>Separate dc sources:</strong> cascaded H-bridges.</li>
+    <li><strong>Diode-clamped:</strong> the dc source is divided by two capacitors. <span class="tex">S_2</span> and <span class="tex">S_3</span> are closed, and one of the two clamping diodes connects the output to the midpoint <span class="tex">O</span>. The direction of the current decides which one.</li>
+    <li><strong>Capacitor-clamped:</strong> a flying capacitor charged to <span class="tex">E</span> is added to the lower rail or subtracted from the upper rail. The two states charge and discharge it in turn, so its voltage can be kept constant.</li>
+    <li><strong>Cascaded H-bridge:</strong> both ends of the load are connected to the same rail. For more levels several bridges are connected in series.</li>
     </ul>
-    <p>With a common bus the converter can feed power back through an identical converter on the other side, as in a wind turbine or an elevator. The problem is to keep the capacitor voltages equal. With separate sources there is no such problem, but you must provide the isolated sources.</p>
+    <p>The first two families use one common dc source for all phases. The same converter on the other side can feed power back, as in a wind turbine or an elevator. The problem is to keep the capacitor voltages equal. The cascaded inverter needs a separate, isolated source for every bridge.</p>
   </aside>
 </section>
 
@@ -500,8 +502,8 @@
     <p>Follow the current through the leg. The voltages are measured from the midpoint O here, so the levels are <span class="tex">+V_{dc}/2</span>, 0 and <span class="tex">-V_{dc}/2</span>.</p>
     <ul>
     <li>In PWM mode the leg switches only between two adjacent levels: 0 and <span class="tex">+V_{dc}/2</span> in the positive half cycle.</li>
-    <li>Select state 0 and change the direction of the current. The gate signals stay the same, but another clamping diode conducts.</li>
-    <li>Select <span class="tex">+V_{dc}/2</span> with the current into the leg: both diodes conduct and return energy to the source.</li>
+    <li>Select state 0 and wait until the current changes its direction. The gate signals stay the same, but the other clamping diode conducts.</li>
+    <li>Select <span class="tex">+V_{dc}/2</span> and wait for a current into the leg: the diodes of <span class="tex">S_1</span> and <span class="tex">S_2</span> conduct and return energy to the source. A larger load angle <span class="tex">\varphi</span> makes this time longer.</li>
     </ul>
     <p>The inner switches <span class="tex">S_2</span> and <span class="tex">S_3</span> conduct for a longer time than the outer ones. This unequal loss limits the power of the diode-clamped leg.</p>
   </aside>
@@ -569,19 +571,24 @@
 
 <section class="slide" data-title="Even Higher Voltage Levels">
   <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Even Higher Voltage Levels</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:0.9">
     <div class="txt">
       <p class="t1">Switching States: Can you find the pattern?</p>
       <p class="t2" data-step="1">A set of five switches is on at any time</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/6level_diode_clamped2.svg" alt="Even Higher Voltage Levels" style="--w:100%"></figure>
+      <div class="embed live" data-step="1"><iframe data-src="../../shared/animations/c11_six_level.html?embed" title="Switching states of the six-level leg" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>The pattern: a block of five ones moves one place to the right with each step down.</p>
-    <p><strong>Click 1:</strong> five adjacent switches are always on, and they connect the output to one point of the capacitor chain. For <span class="tex">V_5</span> these are the five upper ones, for <span class="tex">V_0</span> the five lower ones.</p>
-    <p>Two more observations. From one level to the next only one switch turns off and one turns on. And the switches form complementary pairs: <span class="tex">S_{a5}</span> with <span class="tex">S_{a'5}</span>, <span class="tex">S_{a4}</span> with <span class="tex">S_{a'4}</span> and so on. One of the pair is always on, so five gate signals per phase are enough, plus the dead time.</p>
+    <p><strong>Click 1:</strong> the leg of phase <span class="tex">a</span> is drawn lying on its side, so that every switch stands above its column of the table. On the left is the upper rail <span class="tex">V_5</span>, on the right the lower rail <span class="tex">V_0</span>. The output <span class="tex">a</span> is in the middle. The leg follows a sine wave in steps, and the green row is the present state.</p>
+    <ul>
+    <li>Five neighbouring switches are always closed. They always include one of the two switches beside the output.</li>
+    <li>At the ends of this closed group are the two clamping diodes of the same tap, for example <span class="tex">V_3</span>. If the current flows out of the leg, the left diode conducts. If it flows into the leg, the right one conducts.</li>
+    <li>For <span class="tex">V_5</span> and <span class="tex">V_0</span> no clamping diode is needed. The group reaches the rail.</li>
+    </ul>
+    <p>From one level to the next only one switch opens and one closes. The switches form complementary pairs: <span class="tex">S_{a5}</span> with <span class="tex">S_{a'5}</span>, <span class="tex">S_{a4}</span> with <span class="tex">S_{a'4}</span> and so on.</p>
   </aside>
 </section>
 

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Power processing: a small control signal shapes the power</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c8_parts.js"></script>
+<script>
+// Full bridge from 48 V DC, 4 ohm load behind an LC filter. The switching frequency is drawn low (15 pulses in 20 ms) to make the pulses visible. Efficiency 96 % assumed.
+const VD = 48, R = 4, N = 15, ETA = .96, TP = 2 * Math.PI, tri = (u) => { const q = ((u % 1) + 1) % 1; return q < .5 ? 4 * q - 1 : 3 - 4 * q; };
+const ref = (p, u) => (p.k === 'dc' ? p.a : p.k === 'neg' ? -p.a : p.a * Math.sin(TP * u)), sg = (p, u) => ref(p, u) > tri(u * N);
+Anim({ w: 1110, h: 470, speed: 1, controls: { k: { label: 'Control input', options: { dc: 'Constant', neg: 'Negative', ac: 'Sine' }, value: 'ac' }, a: ['Size', .1, .9, .05, .7, ''] },
+  draw(g, t, p) {
+    const S = C8(g), { C, ctx: x } = g, u = (t / 9) % 1, on = sg(p, u), vo = VD * ref(p, u), io = vo / R, Po = VD * VD * p.a * p.a / R * (p.k === 'ac' ? .5 : 1), Pi = Po / ETA;
+    const y0 = 62, y1 = 254, X0 = 356, X1 = 744;
+    // power flow as wide bands behind everything
+    const band = (a, b, P) => { const h = 10 + 46 * Math.min(1, P / 470); x.fillStyle = 'rgba(217,119,6,.20)'; x.beginPath(); x.moveTo(a, 158 - h); x.lineTo(b - 26, 158 - h); x.lineTo(b - 26, 158 - h - 12); x.lineTo(b, 158); x.lineTo(b - 26, 158 + h + 12); x.lineTo(b - 26, 158 + h); x.lineTo(a, 158 + h); x.closePath(); x.fill(); };
+    band(236, 346, Pi); band(754, 862, Po);
+    S.round(X0, 26, X1 - X0, 262, 12, '#f6f6f6', C.ink, 2.4); g.text('Switching converter', (X0 + X1) / 2, 10, { size: 21, bold: true, align: 'center' });
+    // bridge
+    const a = 452, b = 560, s = 176, L = 906;
+    const loop = on ? [[s, y1], [s, y0], [a, y0], [a, 134], [L, 134], [L, 184], [b, 184], [b, y1], [s, y1]] : [[s, y1], [s, y0], [b, y0], [b, 184], [L, 184], [L, 134], [a, 134], [a, y1], [s, y1]];
+    S.path(loop, 26 * t * (on === io >= 0 ? 1 : -1) * Math.min(1.6, .3 + Math.abs(io) / 8), C.red);
+    S.wire([s, y1], [s, y0], [b, y0]); S.wire([s, y1], [b, y1]); S.wire([a, y0], [a, y1]); S.wire([b, y0], [b, y1]); S.wire([a, 134], [b - 8, 134]); g.arc(b, 134, 8, 0, Math.PI, C.ink, 2.3); S.wire([b + 8, 134], [L, 134]); S.wire([b, 184], [L, 184]); S.dots();
+    g.poly([[a - 4, 74], [a + 4, 74], [a + 4, 122], [a - 4, 122]], '#f6f6f6'); g.poly([[a - 4, 196], [a + 4, 196], [a + 4, 242], [a - 4, 242]], '#f6f6f6'); g.poly([[b - 4, 74], [b + 4, 74], [b + 4, 122], [b - 4, 122]], '#f6f6f6'); g.poly([[b - 4, 196], [b + 4, 196], [b + 4, 242], [b - 4, 242]], '#f6f6f6');
+    S.sw([a, 122], [a, 74], on); S.sw([b, 122], [b, 74], !on); S.sw([a, 242], [a, 196], !on); S.sw([b, 242], [b, 196], on);
+    g.poly([[604, 130], [668, 130], [668, 138], [604, 138]], '#f6f6f6'); S.ind([602, 134], [670, 134]); S.cap([696, 134], [696, 184]); S.node([a, 134], [b, 184], [696, 134], [696, 184]); g.text('filter', 658, 212, { size: 17, align: 'center', color: C.grey });
+    S.dc([s, y1], [s, y0], 22); g.text('48 V', s - 32, 158, { size: 21, bold: true, color: C.blue, align: 'right' }); g.text('Power input', s - 8, 26, { size: 21, bold: true, align: 'center' }); g.text(Pi.toFixed(0) + ' W', 268, 158, { size: 22, bold: true, color: C.orange, align: 'center' });
+    S.round(L - 16, 134, 32, 50, 5, '#fff', C.ink, 2.3); g.text('Load', L, 206, { size: 17, align: 'center', color: C.grey }); g.text('4 Ω', L, 226, { size: 17, align: 'center', color: C.grey }); g.text('Power output', 936, 26, { size: 21, bold: true, align: 'center' }); g.text(Po.toFixed(0) + ' W', 806, 158, { size: 22, bold: true, color: C.orange, align: 'center' });
+    // output voltage: pulses and their average
+    const A = g.axes(800, 312, 270, 124, [0, 1], [-56, 56], '', ''), wave = (f, q) => { const z = []; let last = null; for (let i = 0; i <= 1500; i++) { const e = i / 1500, v = f(e); if (last !== null && v !== last) z.push(q.at(e, last)); if (v !== last || i === 1500) z.push(q.at(e, v)); last = v; } return z; };
+    g.line(wave((e) => (sg(p, e) ? VD : -VD), A), '#a9bbdb', 1.6); A.plot((e) => VD * ref(p, e), C.blue, 3.4); A.cursor(u); A.dot(u, vo, C.blue); g.text('48 V', 792, A.Y(48), { size: 15, align: 'right', color: C.grey }); g.text('−48 V', 792, A.Y(-48), { size: 15, align: 'right', color: C.grey }); g.text('Output voltage: pulses and after the filter', 1100, 454, { size: 17, align: 'right', color: C.blue }); g.text('0', 792, A.Y(0), { size: 15, align: 'right', color: C.grey });
+    // control: reference and gate signal
+    const B = g.axes(420, 340, 260, 62, [0, 1], [-1.05, 1.05], '', ''), G = (e) => (sg(p, e) ? 1 : 0); g.arrow(550, 326, 550, 292, C.green, 5); g.text('Control input', 570, 312, { size: 21, bold: true, color: C.green });
+    B.plot((e) => ref(p, e), C.green, 3.2); B.cursor(u); B.dot(u, ref(p, u), C.green); const D = { at: (e, v) => [420 + 260 * e, 438 - 24 * v] }; g.line(wave(G, D), C.ink, 1.8); g.line([[420 + 260 * u, 410], [420 + 260 * u, 442]], C.grey, 1.2, [5, 5]);
+    g.text('wanted shape', 410, 371, { size: 17, align: 'right', color: C.green }); g.text('gate signal', 410, 427, { size: 17, align: 'right' });
+    // input voltage
+    const E = g.axes(60, 340, 210, 96, [0, 1], [0, 60], '', ''); E.plot(() => VD, C.blue, 3.2); E.cursor(u); E.dot(u, VD, C.blue); g.text('48 V', 52, E.Y(48), { size: 15, align: 'right', color: C.grey }); g.text('Input voltage', 165, 454, { size: 17, align: 'center', color: C.blue });
+  } });
+</script>
+</body>
+</html>

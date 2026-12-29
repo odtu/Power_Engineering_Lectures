@@ -86,6 +86,11 @@
   body.embed .nav{display:none}
 </style>
 <link rel="stylesheet" href="powerlab.css">
+<style>
+  body.embed .wrap.pl{grid-template-columns:minmax(0,49fr) minmax(0,51fr);gap:4px 26px}
+  body.embed #ckt{max-width:none} body.embed .pl > .info{gap:14px;padding-top:4px}
+  body.embed .explain{font-size:20px;line-height:1.35;padding:9px 14px;min-height:0} body.embed .readout{display:block;font-size:19px} body.embed .key b{font-size:27px} body.embed .key small{font-size:16px}
+</style>
 <script src="../js/embed.js"></script>
 </head>
 <body>
@@ -105,7 +110,7 @@
 
   <div class="controls">
     <div class="buttons">
-      <button id="play">▶ Play</button><button id="slow">Slow</button>
+      <button id="play">▶ Play</button>
       <span class="sep"></span>
       <button id="pC">CCM</button><button id="pB">Boundary</button><button id="pD">DCM</button>
     </div>
@@ -113,6 +118,7 @@
     <div class="slider"><label for="R">R = <span id="Rv"></span></label><input id="R" type="range"></div>
     <button id="more">More</button>
     <div class="more" id="morebox">
+    <label class="chk"><input type="checkbox" id="slow"> Slow motion</label>
     <div class="slider"><label for="L">L = <span id="Lv"></span></label><input id="L" type="range" min="20" max="400" step="5"></div>
     <div class="slider"><label for="F">f<sub>s</sub> = <span id="Fv"></span></label><input id="F" type="range" min="10" max="200" step="5"></div>
     <label class="chk"><input type="checkbox" id="rip"> Show output ripple</label>
@@ -152,10 +158,10 @@
   $('h1').textContent = CFG.name;
   $('nav').innerHTML = [['buck', 'Buck', 'buck_converter_explorer.html'], ['boost', 'Boost', 'boost_converter_explorer.html'], ['bb', 'Buck-boost', 'buck_boost_converter_explorer.html']]
     .map(([k, n, f]) => k === TOPO ? `<b>${n}</b>` : `<a href="${f}">${n}</a>`).join('');
-  const iOut = BUCK ? 'i<sub>L</sub>' : 'i<sub>D</sub>';
-  $('legend').innerHTML = `<span><i style="background:var(--on)"></i>S path</span><span><i style="background:var(--off)"></i>diode path</span><span><i style="background:var(--cap)"></i>i<sub>C</sub> = ${iOut} − I<sub>o</sub></span><span>dots: conventional current, speed ∝ current</span>`;
-  DIn.max = CFG.D[0]; [RIn.min, RIn.max, RIn.step] = CFG.R;
   const q = new URLSearchParams(location.search);
+  const iOut = BUCK ? 'i<sub>L</sub>' : 'i<sub>D</sub>';
+  $('legend').innerHTML = `<span><i style="background:var(--on)"></i>S path</span><span><i style="background:var(--off)"></i>diode path</span><span><i style="background:var(--cap)"></i>i<sub>C</sub> = ${iOut} − I<sub>o</sub></span>${q.has('embed') ? '' : '<span>dots: conventional current, speed ∝ current</span>'}`;
+  DIn.max = CFG.D[0]; [RIn.min, RIn.max, RIn.step] = CFG.R;
   if (q.has('embed')) document.body.classList.add('embed');
   DIn.value = q.has('D') ? +q.get('D') : 0.5; RIn.value = q.has('R') ? +q.get('R') : CFG.pre[0];
   LIn.value = q.has('L') ? +q.get('L') : 100; tcIn.value = 0.2;
@@ -262,7 +268,7 @@
   // ---------- waveform layout ----------
   let Lw = {};
   function setLayout() {
-    const w = wf.parentNode.clientWidth || 900, narrow = w < 480, W = Math.max(narrow ? 420 : 520, Math.round(w)), px0 = narrow ? 44 : 50, px1 = W - 8, fs = 16;
+    const w = wf.parentNode.clientWidth || 900, narrow = w < 480, W = Math.max(narrow ? 420 : 520, Math.round(w)), px0 = narrow ? 44 : 50, px1 = W - (EMB ? 78 : 8), fs = 16;
     const n = ripIn.checked ? 4 : 3, gh = 26, gap = 27, foot = 24, room = EMB ? wf.parentNode.clientHeight : n * 122 + 60;
     const ph = Math.max(48, (room - gh - n * gap - foot - 4) / n);
     let y = 2;
@@ -318,7 +324,8 @@
     g += P1.g + poly(pts, 'var(--vx)', 2.4);
     const avg1 = BUCK ? s.Vo : VD;
     g += line(px0, P1.ys(avg1), px1, P1.ys(avg1), 'var(--vx)', 1.4, '7 4');
-    g += T(px1 - 4, P1.ys(avg1) - 5, BUCK ? sb('V', 'o', ` = avg(v`) + sb('', 'oi', `) = ${f1(s.Vo)} V`) : 'avg(v' + sb('', 'S', ') = V') + sb('', 'd', ` = ${VD} V`), {a: 'end', c: 'var(--vx)', fs: sm, w: 700});
+    if (EMB) g += T(px1 + 6, P1.ys(avg1) - 4, 'average', {fs: 15, c: 'var(--vx)'}) + T(px1 + 6, P1.ys(avg1) + 14, sb('V', BUCK ? 'o' : 'd', ` ${BUCK ? f1(s.Vo) : VD} V`), {fs: sm, c: 'var(--vx)', w: 700});
+    else g += T(px1 - 4, P1.ys(avg1) - 5, BUCK ? sb('V', 'o', ` = avg(v`) + sb('', 'oi', `) = ${f1(s.Vo)} V`) : 'avg(v' + sb('', 'S', ') = V') + sb('', 'd', ` = ${VD} V`), {a: 'end', c: 'var(--vx)', fs: sm, w: 700});
     g += T(px0, p1[0] - 5, BUCK ? sb('v', 'oi', '  diode voltage') : sb('v', 'S', '  switch voltage'), {c: 'var(--vx)', w: 700, fs: sm});
 
     // panel 2: inductor voltage with volt-second areas
@@ -332,8 +339,8 @@
     });
     g += P2.g + poly(pts, 'var(--vl)', 2.4);
     const A = s.vLon * s.D * US, B = s.vLoff * s.D2 * US;
-    if (xs(s.D) - xs(0) > 40) g += T((xs(0) + xs(s.D)) / 2, P2.ys(s.vLon / 2) + 4, xs(s.D) - xs(0) < 110 ? 'A' : `A = ${A.toFixed(0)} V·µs`, {a: 'middle', c: 'var(--on)', fs: sm, w: 700});
-    if (xs(s.D + s.D2) - xs(s.D) > 40) g += T((xs(s.D) + xs(s.D + s.D2)) / 2, P2.ys(-s.vLoff / 2) + 4, xs(s.D2) - xs(0) < 110 ? 'B' : `B = ${B.toFixed(0)} V·µs`, {a: 'middle', c: 'var(--off)', fs: sm, w: 700});
+    if (xs(s.D) - xs(0) > 40) g += T((xs(0) + xs(s.D)) / 2, (P2.ys(0) - P2.ys(s.vLon) < 24 ? P2.ys(s.vLon) - 7 : P2.ys(s.vLon / 2) + 4), xs(s.D) - xs(0) < 100 ? 'A' : `A = ${A.toFixed(0)} V·µs`, {a: 'middle', c: 'var(--on)', fs: sm, w: 700});
+    if (xs(s.D + s.D2) - xs(s.D) > 40) g += T((xs(s.D) + xs(s.D + s.D2)) / 2, (P2.ys(-s.vLoff) - P2.ys(0) < 24 ? P2.ys(-s.vLoff) + 18 : P2.ys(-s.vLoff / 2) + 4), xs(s.D2) - xs(0) < 100 ? 'B' : `B = ${B.toFixed(0)} V·µs`, {a: 'middle', c: 'var(--off)', fs: sm, w: 700});
     g += T(px0, p2[0] - 5, sb('v', 'L', ' = L di') + sb('', 'L', '/dt'), {c: 'var(--vl)', w: 700, fs: sm});
     g += T(px1, p2[0] - 5, 'A = B: the average is zero', {a: 'end', c: 'var(--muted)', w: 700, fs: sm});
 
@@ -353,17 +360,18 @@
       if (qp.length > 2) {
         g += `<polygon points="${qp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="rgba(190,24,93,.22)"/>`;
         const xm = qp.reduce((a, p) => a + p[0], 0) / qp.length;
-        g += T(xm, P3.ys(s.Io) - 4, 'ΔQ', {a: 'middle', fs: sm, c: 'var(--vo)', w: 700});
+        g += T(xm, Math.min(P3.ys(s.Io), P3.ys(s.Imax)) - 5, 'ΔQ', {a: 'middle', fs: sm, c: 'var(--vo)', w: 700});
       }
     }
     S.forEach(([a, b, st]) => g += poly([[xs(a), P3.ys(ev(a).iL)], [xs(b), P3.ys(evE(b).iL)]], stCol(st) === 'var(--idle)' ? '#64748b' : stCol(st), 2.6));
     g += line(px0, P3.ys(s.Io), px1, P3.ys(s.Io), 'var(--load)', 1.3, '7 4');
-    g += T(px1 - 4, P3.ys(s.Io) + (s.Io > hi * 0.75 ? 16 : -5), sb('I', 'o', ` = ${f2(s.Io)} A`), {a: 'end', c: 'var(--load)', fs: sm, w: 700});
+    if (EMB) g += T(px1 + 6, P3.ys(s.Io) + 5, sb('I', 'o', ` ${f2(s.Io)} A`), {c: 'var(--load)', fs: sm, w: 700});
+    else g += T(px1 - 4, P3.ys(s.Io) + (s.Io > hi * 0.75 ? 16 : -5), sb('I', 'o', ` = ${f2(s.Io)} A`), {a: 'end', c: 'var(--load)', fs: sm, w: 700});
     g += T(px0, p3[0] - 5, sb('i', 'L', ' = ') + `<tspan fill="var(--on)">${sb('i', 'S')}</tspan> + <tspan fill="var(--off)">${sb('i', 'D')}</tspan>`, {w: 700, fs: sm});
     // ripple bracket on the second peak
-    const xp = xs(1 + s.D);
-    g += line(xp + 8, P3.ys(s.Imax), xp + 8, P3.ys(s.Imin), '#6b7280', 1) + line(xp + 4, P3.ys(s.Imax), xp + 12, P3.ys(s.Imax), '#6b7280', 1) + line(xp + 4, P3.ys(s.Imin), xp + 12, P3.ys(s.Imin), '#6b7280', 1);
-    g += T(xp + 15, (P3.ys(s.Imax) + P3.ys(s.Imin)) / 2 + 4, sb('Δi', 'L'), {fs: sm, c: '#6b7280', w: 700});
+    const early = s.D >= 0.35, xp = early ? xs(1) + 12 : xs(2) - 12, yM = P3.ys(s.Imax), ym = P3.ys(s.Imin);
+    g += line(xp, yM, xp, ym, '#6b7280', 1) + line(xp - 4, yM, xp + 4, yM, '#6b7280', 1) + line(xp - 4, ym, xp + 4, ym, '#6b7280', 1);
+    g += T(xp + (early ? 7 : -7), ym - yM < 22 ? yM - 5 : Math.min(yM + 12, (yM + ym) / 2 + 5), sb('Δi', 'L'), {a: early ? 'start' : 'end', fs: sm, c: '#6b7280', w: 700});
     // panel 4: output voltage ripple (zoomed)
     let P4 = null;
     if (p4) {
@@ -435,12 +443,12 @@
     const xm = (x1 + x2) / 2;
     return W_(x1 - 4, y - 6, x2 - x1 + 8, 12) + `<circle cx="${x1}" cy="${y}" r="3.5" fill="var(--fg)"/><circle cx="${x2}" cy="${y}" r="3.5" fill="var(--fg)"/>` +
       line(x1, y, on ? x2 : x2 - 6, on ? y : y - 24, on ? 'var(--on)' : 'var(--fg)', 3) +
-      T(xm, y + 24, 'S', {a: 'middle', fs: 17, w: 700}) + T(xm, 18, on ? 'ON' : 'OFF', {a: 'middle', fs: 13, w: 700, c: on ? 'var(--on)' : 'var(--muted)'});
+      T(xm, y + 24, 'S', {a: 'middle', fs: 17, w: 700}) + T(xm, 18, on ? 'ON' : 'OFF', {a: 'middle', fs: 15, w: 700, c: on ? 'var(--on)' : 'var(--muted)'});
   }
   function swV(x, y1, y2, on) {                       // vertical switch, labels on the left
     return W_(x - 6, y1 - 4, 12, y2 - y1 + 8) + `<circle cx="${x}" cy="${y1}" r="3.5" fill="var(--fg)"/><circle cx="${x}" cy="${y2}" r="3.5" fill="var(--fg)"/>` +
       line(x, y2, on ? x : x + 24, on ? y1 : y1 + 6, on ? 'var(--on)' : 'var(--fg)', 3) +
-      T(x - 14, YM + 16, 'S', {a: 'end', fs: 17, w: 700}) + T(x - 14, YM - 6, on ? 'ON' : 'OFF', {a: 'end', fs: 13, w: 700, c: on ? 'var(--on)' : 'var(--muted)'});
+      T(x - 14, YM + 16, 'S', {a: 'end', fs: 17, w: 700}) + T(x - 14, YM - 6, on ? 'ON' : 'OFF', {a: 'end', fs: 15, w: 700, c: on ? 'var(--on)' : 'var(--muted)'});
   }
   function diode(cx, cy, dir, live, col) {           // dir = direction of forward current
     const c = live ? col : 'var(--fg)', f = live ? col : '#fff';
@@ -467,7 +475,7 @@
     // source
     g += `<circle cx="${XS}" cy="${YM}" r="19" fill="#fff" stroke="var(--fg)" stroke-width="2"/>` +
          T(XS, 108, '+', {a: 'middle', fs: 16, w: 700}) + T(XS, 127, '−', {a: 'middle', fs: 16, w: 700}) +
-         T(XS - 26, 110, sb('V', 'd'), {a: 'end', fs: 17, w: 700}) + T(XS - 26, 128, '24 V', {a: 'end', fs: 13, c: 'var(--muted)'});
+         T(XS - 26, 110, sb('V', 'd'), {a: 'end', fs: 17, w: 700}) + T(XS - 26, 128, '24 V', {a: 'end', fs: 15, c: 'var(--muted)'});
     const lc = live(c.L) ? main : 'var(--fg)', iLlbl = sb('i', 'L', ` = ${f2(r.iL)} A`), iLc = live(c.L) ? main : 'var(--muted)';
     if (BUCK) {
       g += swH(150, 206, YT, on) + diode(XN, YM, 'up', live(c.D), col.D);
@@ -484,7 +492,7 @@
     // capacitor
     const cUp = BB ? r.iC >= 0 : r.iC < 0;
     g += W_(412, 107, 36, 11) + line(413, 106, 447, 106, 'var(--fg)', 2.6) + line(413, 119, 447, 119, 'var(--fg)', 2.6);
-    g += T(452, 100, 'C', {fs: 17, w: 700}) + (s.rip ? T(452, 122, fC(s.C * 1e6) + ' µF', {fs: 13, c: 'var(--vo)', w: 700}) : '') +
+    g += T(452, 100, 'C', {fs: 17, w: 700}) + (s.rip ? T(452, 122, fC(s.C * 1e6) + ' µF', {fs: 15, c: 'var(--vo)', w: 700}) : '') +
          T(422, 150, sb('i', 'C', (cUp ? ' ↑ ' : ' ↓ ') + f2(Math.abs(r.iC))), {a: 'end', fs: 14, w: 700, c: 'var(--cap)'});
     // resistor
     let zz = `${XR},86`; for (let i = 0; i < 6; i++) zz += ` ${XR + (i % 2 ? -9 : 9)},${90 + i * 8} `; zz += ` ${XR},140`;
@@ -492,13 +500,22 @@
     g += T(XR - 16, 117, 'R', {a: 'end', fs: 17, w: 700});
     // output voltage (buck-boost: inverted polarity)
     g += T(560, 76, BB ? '−' : '+', {a: 'middle', fs: 17, w: 700, c: BB ? 'var(--vo)' : 'var(--fg)'}) + T(560, 112, sb('V', 'o'), {a: 'middle', fs: 17, w: 700}) +
-         T(560, 130, f1(s.Vo) + ' V', {a: 'middle', fs: 13, c: 'var(--muted)', w: 700}) + T(560, 162, BB ? '+' : '−', {a: 'middle', fs: 17, w: 700, c: BB ? 'var(--vo)' : 'var(--fg)'});
+         T(560, 130, f1(s.Vo) + ' V', {a: 'middle', fs: 15, c: 'var(--muted)', w: 700}) + T(560, 162, BB ? '+' : '−', {a: 'middle', fs: 17, w: 700, c: BB ? 'var(--vo)' : 'var(--fg)'});
     [[XN, YT], [XN, YB], [XC, YT], [XC, YB]].forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="3.6" fill="var(--fg)"/>`);
     ckt.innerHTML = g;
   }
 
   function explain(tau) {
     const r = at(tau % 1), t = (tau * US).toFixed(1);
+    if (EMB) {
+      const vL = `<span style="white-space:nowrap">v<sub>L</sub> = ${r.st === 'off' ? '−' : ''}${f1(r.st === 'on' ? s.vLon : s.vLoff)} V</span>`;
+      const h = r.st === 'idle' ? `<b style="color:var(--muted)">Both off:</b> i<sub>L</sub> is zero. The capacitor alone feeds the load.`
+        : r.st === 'on' ? `<b style="color:var(--on)">Switch on:</b> ` + (BUCK ? `the source feeds L and the load. ` : `the source charges L, and C feeds the load. `) + `${vL}, i<sub>L</sub> rises.`
+        : `<b style="color:var(--off)">Switch off:</b> ` + (BUCK ? `the current of L goes on through the diode. ` : BOOST ? `source and inductor together feed the output. ` : `L feeds the output, with reversed polarity. `) + `${vL}, i<sub>L</sub> falls.`;
+      if ($('explain').dataset.h !== h) { $('explain').innerHTML = h; $('explain').dataset.h = h; }
+      $('tcv').textContent = t + ' µs';
+      return;
+    }
     const up = v => (1e-6 * v / s.L).toFixed(3);
     let h;
     if (BUCK) {
@@ -522,7 +539,7 @@
   // ---------- controls ----------
   function setPlaying(p) { playing = p; $('play').textContent = p ? '❚❚ Pause' : '▶ Play'; $('play').classList.toggle('on', p); last = null; }
   $('play').addEventListener('click', () => setPlaying(!playing));
-  $('slow').addEventListener('click', () => { slow = !slow; $('slow').classList.toggle('on', slow); });
+  $('slow').addEventListener('change', () => { slow = $('slow').checked; });
   [DIn, RIn, LIn, CIn, FIn].forEach(el => el.addEventListener('input', compute));
   ripIn.addEventListener('change', () => { setLayout(); compute(); });
   tcIn.addEventListener('input', () => { setPlaying(false); dirty = true; });

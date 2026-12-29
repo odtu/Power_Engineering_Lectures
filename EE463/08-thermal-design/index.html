@@ -602,22 +602,26 @@
 
 <section class="slide" data-title="h: Convection Heat Transfer Coefficient">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>h: Convection Heat Transfer Coefficient</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0; grid-template-columns:minmax(0,27fr) minmax(0,73fr)">
     <div class="txt">
       <p class="t1" data-step="1">Depends on the surface properties</p>
       <p class="t1" data-step="2">Flow Rate, density</p>
       <p class="t1" data-step="3">Reynolds Number</p>
       <p class="t1" data-step="4">And others (Nusselt number, Prandtl number)</p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_plate_flow.html?embed" title="Flow along a warm plate: Re, Pr, Nu and h" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
     <p><span class="tex">h</span> is not a material constant. It describes a situation: surface, fluid, geometry and flow speed together.</p>
+    <p>The figure shows a fluid that flows along a warm plate. At the wall the fluid stands still, and the layer above it is slow (dashed line). Heat must be conducted through this layer, so a thin warm layer gives a large <span class="tex">h</span>.</p>
     <ul>
-    <li><strong>Reynolds number:</strong> laminar or turbulent flow.</li>
-    <li><strong>Prandtl number:</strong> how the fluid spreads momentum compared with heat. About 0.7 for air.</li>
-    <li><strong>Nusselt number:</strong> convection compared with pure conduction, <span class="tex">Nu = \dfrac{hL}{k}</span>. Correlations give <span class="tex">Nu</span> from the other two, and then <span class="tex">h = Nu\,k/L</span>.</li>
+    <li><strong>Reynolds number:</strong> <span class="tex">Re = vL/\nu</span>, from speed, length and viscosity. It tells how thin the slow layer is, and whether the flow is laminar or turbulent.</li>
+    <li><strong>Prandtl number:</strong> a property of the fluid. It compares the slow layer with the warm layer. In air both are equal, in oil the warm layer is much thinner.</li>
+    <li><strong>Nusselt number:</strong> convection compared with pure conduction, <span class="tex">Nu = \dfrac{hL}{k}</span>. For laminar flow <span class="tex">Nu = 0.664\sqrt{Re}\,\sqrt[3]{Pr}</span>, and then <span class="tex">h = Nu\,k/L</span>.</li>
     </ul>
-    <p>For a first design you do not need them. Use the estimate on the next slide or the ranges on the one after it.</p>
+    <p>Start values: 2 m/s of air along 100 mm gives <span class="tex">h=17</span> W/(m²·K). Increase the speed four times: <span class="tex">h</span> doubles. Change to water: <span class="tex">h</span> is about 200 times larger.</p>
   </aside>
 </section>
 
@@ -809,7 +813,7 @@
 
 <section class="slide" data-title="Emissivity of Materials">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Emissivity of Materials</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <h3>Aluminum:</h3>
       <ul><li class="t2"> Black anodized: 0.86 </li>
@@ -819,10 +823,14 @@
       <ul><li class="t3" data-step="1"> <a href="https://www.gabrian.com/anodized-aluminum-heatsinks-what-you-need-to-know/" target="_blank" rel="noopener">Anodized Aluminum Heat sinks: What You Need to Know</a> </li>
         <li class="t3" data-step="1"> <a href="http://www.qats.com/cms/2010/11/09/how-heat-sink-anondization-improves-thermal-performance-part-1-of-2/" target="_blank" rel="noopener">How Heat Sink Anodization Improves Thermal Performance</a> </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C9_black_or_polished.svg" alt="Two equal heat sinks at 80 °C: black anodized radiates 373 W/m², polished 22 W/m²" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Polished aluminium radiates only 4 to 10 % of what an ideal black surface does. Anodized aluminium reaches 86 %.</p>
+    <p>Both heat sinks in the picture have the same size and the same temperature, 80 °C in a room at 25 °C. The black anodized one radiates 373 W/m², the polished one only 22 W/m². The arrows show this difference.</p>
     <p>With a fan, <span class="tex">h_c</span> may be 50 W/(m²·K) or more, and the 6 to 7 W/(m²·K) from radiation hardly matters. In natural convection <span class="tex">h_c</span> is only 5 to 10, so radiation is of the same size. Use anodized heat sinks when there is no fan.</p>
+    <p>The values hold for a surface that sees only the room. Neighbouring fins see mostly each other, so a finned heat sink gains less.</p>
   </aside>
 </section>
 
@@ -866,8 +874,8 @@
     <p>Design an aluminium heat sink and watch <span class="tex">R_{sa}</span>.</p>
     <ul>
     <li>Increase the <strong>number of fins</strong>. The area grows, but the gaps become narrow and the air cannot flow. <span class="tex">R_{sa}</span> has a minimum; for the starting values it is at 13 fins.</li>
-    <li>Switch from <strong>black anodized</strong> to <strong>polished</strong> and see how much radiation contributed.</li>
-    <li>Switch to <strong>forced</strong> air. The best fin count goes up, because the fan pushes air through narrow gaps, and the surface colour stops to matter.</li>
+    <li>Switch to <strong>Fan</strong>. The best fin count goes up, because the fan pushes air through narrow gaps, and radiation hardly matters any more.</li>
+    <li>Under <strong>More</strong>, change <strong>Black anodized</strong> to <strong>Polished</strong> and see how much radiation contributed. The dashed curve shows the heat sink without any radiation.</li>
     </ul>
     <p>The page is a first-cut tool with about ±25 % accuracy. The green target of 1.45 K/W belongs to the design exercise later in this lecture.</p>
   </aside>
@@ -1011,7 +1019,7 @@
 
 <section class="slide" data-title="Thermal Design in Power Electronics">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Thermal Design in Power Electronics</h2></div></div>
-  <div class="body l-split" style="--fs:1">
+  <div class="body l-split" style="--fs:0.95; grid-template-columns:minmax(0,27fr) minmax(0,73fr)">
     <div class="txt">
       <ul><li class="t2" data-step="1"> Determine your components </li>
         <li class="t2" data-step="2"> Calculate the losses </li>
@@ -1021,21 +1029,21 @@
         <li class="t2" data-step="6"> Iterate until you get a reasonable operating temp. </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/B12_design_loop.svg" alt="Flow chart of the thermal design with the loop over the junction temperature" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_design_loop.html?embed" title="Thermal design loop: loss, temperature, new loss" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>This is the procedure for the exam and for your project.</p>
     <ol>
     <li>Choose the devices.</li>
-    <li>Calculate conduction and switching loss, with hot datasheet values.</li>
+    <li>Calculate conduction and switching loss.</li>
     <li>Read <span class="tex">R_{jc}</span> from the datasheet, and choose the interface for <span class="tex">R_{cs}</span>.</li>
     <li>Calculate the largest allowed <span class="tex">R_{sa}</span> for your <span class="tex">T_{j}</span> limit and the highest ambient temperature.</li>
     <li>Pick a heat sink with a smaller <span class="tex">R_{sa}</span>, with or without a fan.</li>
     <li>Calculate <span class="tex">T_j</span> again. The losses change with temperature, so repeat until the values settle.</li>
     </ol>
-    <p>If step 4 gives a negative or tiny number, the heat sink cannot save you. Take a better device or share the loss between two.</p>
-    <p>The flow chart shows the loop of the last step. The arrow returns to the losses because they depend on <span class="tex">T_j</span>. If <span class="tex">T_j</span> is too high, go back further, to another heat sink or another device.</p>
+    <p>The figure does step 6 for a MOSFET of 50 mΩ at 20 A. Round 1 uses the resistance at 25 °C: 20 W, which gives 70 °C. At 70 °C the loss is 28 W, which gives 81 °C. After four rounds the values stay at 86 °C and 30 W. In the graph this is the point where the loss curve meets the cooling line.</p>
+    <p>Increase <span class="tex">R_{sa}</span> to 3 K/W: the two lines do not meet any more, and every round is hotter than the one before. This is thermal runaway. Then go back further, to another heat sink or another device.</p>
   </aside>
 </section>
 
@@ -1138,7 +1146,7 @@
 
 <section class="slide" data-title="Design Exercise">
   <div class="sh"><div><div class="kicker"><b>Thermal Design</b></div><h2>Design Exercise</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.15">
     <div class="txt">
       <ul><li class="t2" data-step="1"> <a href="http://www.st.com/resource/en/datasheet/stgw40h120df2.pdf" target="_blank" rel="noopener">IGBT: STGW40H120DF2</a> </li></ul>
       <p class="t2" data-step="2">Find relevant parameters:</p>
@@ -1146,9 +1154,12 @@
       <p class="t2" data-step="3">Junction to Case Thermal Resistance</p>
       <p class="t2" data-step="3">Junction to Ambient (if used without a heatsink)</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C9_to247.svg" alt="Open TO-247 package with IGBT chip, diode chip and copper case, and the thermal resistances to find" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Open the datasheet of the STGW40H120DF2 and look for these values before you continue.</p>
+    <p>The picture shows an open TO-247 with two chips on one copper base. Open the datasheet of the STGW40H120DF2 and look for the three values with a question mark before you continue.</p>
     <ul>
     <li><strong>Package:</strong> TO-247 with three leads, IGBT and freewheeling diode in one case.</li>
     <li><strong>Junction to case:</strong> in the table &quot;Thermal data&quot;, 0.32 K/W for the IGBT and 1.3 K/W for the diode. The diode chip is smaller, so its value is higher.</li>
@@ -1259,9 +1270,10 @@
     <p>The page draws the network as a staircase: the height of each node is its temperature, each step is <span class="tex">P \cdot R</span>. It starts with the design exercise, so you should find 143 °C and 150 °C again.</p>
     <p>Try this:</p>
     <ul>
-    <li>Change <strong>Grease</strong> to <strong>Mica</strong> and press &quot;Set <span class="tex">R_{sa}</span> to the largest allowed&quot;.</li>
-    <li>Set the ambient to 70 °C. How much smaller must <span class="tex">R_{sa}</span> be?</li>
-    <li>Put a second device on the same sink. All the heat sink steps double.</li>
+    <li>Change <strong>Grease</strong> to <strong>Mica</strong>: the step at <span class="tex">R_{cs}</span> becomes four times higher, and both chips are too hot. Lower <span class="tex">R_{sa}</span> until they are at 150 °C again. You need about 0.85 K/W.</li>
+    <li>Choose <strong>No heat sink</strong>: the package alone can only dissipate 2.7 W at 40 °C.</li>
+    <li>Under <strong>More</strong>, set the ambient to 70 °C. How much smaller must <span class="tex">R_{sa}</span> be?</li>
+    <li>Put a second device on the same sink. The step at the heat sink doubles.</li>
     <li>Switch on &quot;IGBT loss rises with <span class="tex">T_j</span>&quot; and increase <span class="tex">R_{sa}</span> until the temperature runs away.</li>
     </ul>
   </aside>

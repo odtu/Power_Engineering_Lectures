@@ -13,16 +13,17 @@
 <script>
 // T_em = To + T1 cos(wt) on Jm, shaft (K, small internal damping), load inertia JL. Phasors for the alternating part.
 const T1 = 10, C0 = .05, cx = { mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div: (a, b) => { const d = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, add: (a, b) => [a[0] + b[0], a[1] + b[1]] };
+const JM = .1; // motor inertia, kg m^2
 function sol(f, p) { // angles of motor and load: (K + jwc − w²Jm) a − (K + jwc) b = T1 ; −(K + jwc) a + (K + jwc + jwB − w²JL) b = 0
-  const w = 2 * Math.PI * f, k = [p.K, w * C0], a11 = [p.K - w * w * p.Jm, w * C0], a22 = [p.K - w * w * p.JL, w * (C0 + .02)], k2 = cx.mul(k, k), det = cx.add(cx.mul(a11, a22), [-k2[0], -k2[1]]), a = cx.div([T1 * a22[0], T1 * a22[1]], det), b = cx.div([T1 * k[0], T1 * k[1]], det), d = [a[0] - b[0], a[1] - b[1]]; return { a, b, Ts: cx.mul(k, d) }; }
-const f0 = (p) => Math.sqrt(p.K * (1 / p.Jm + 1 / p.JL)) / 2 / Math.PI, mag = (z) => Math.hypot(...z);
+  const w = 2 * Math.PI * f, k = [p.K, w * C0], a11 = [p.K - w * w * JM, w * C0], a22 = [p.K - w * w * p.JL, w * (C0 + .02)], k2 = cx.mul(k, k), det = cx.add(cx.mul(a11, a22), [-k2[0], -k2[1]]), a = cx.div([T1 * a22[0], T1 * a22[1]], det), b = cx.div([T1 * k[0], T1 * k[1]], det), d = [a[0] - b[0], a[1] - b[1]]; return { a, b, Ts: cx.mul(k, d) }; }
+const f0 = (p) => Math.sqrt(p.K * (1 / JM + 1 / p.JL)) / 2 / Math.PI, mag = (z) => Math.hypot(...z);
 Anim({
   w: 1000, h: 420,
-  controls: { f: ['Torque ripple frequency', 1, 60, .5, 10, ' Hz'], K: ['Shaft stiffness K', 200, 3000, 50, 1000, ' N·m/rad'], Jm: ['J<sub>m</sub>', .02, .3, .01, .1, ' kg·m²'], JL: ['J<sub>L</sub>', .02, .6, .01, .2, ' kg·m²'] },
+  controls: { f: ['Torque ripple frequency', 1, 60, .5, 19.5, ' Hz'], K: ['Shaft stiffness <i>K</i>', 200, 3000, 50, 1000, ' N·m/rad'], JL: ['Load inertia J<sub>L</sub>', .02, .6, .01, .2, ' kg·m²'] },
   draw(g, t, p) {
     const { C } = g, k = Parts(g), s = sol(p.f, p), W = 2 * Math.PI * .5 * t, at = (z) => z[0] * Math.cos(W) - z[1] * Math.sin(W), Z = 1.3 / .05, sat = (x) => 1.1 * Math.tanh(x * Z / 1.1), a = sat(at(s.a)), b = sat(at(s.b)); // motion slowed to 0.5 Hz, angles magnified
     const y = 190, xm = 130, xl = 400, disc = (x, r, th, col, name) => { g.ctx.beginPath(); g.ctx.ellipse(x + 34, y, r * .32, r, 0, 0, 7); g.ctx.fillStyle = C.steel; g.ctx.fill(); g.ctx.strokeStyle = C.ink; g.ctx.lineWidth = 2; g.ctx.stroke(); g.poly([[x, y - r], [x + 34, y - r], [x + 34, y + r], [x, y + r]], C.steel); g.line([[x, y - r], [x + 34, y - r]], C.ink, 2); g.line([[x, y + r], [x + 34, y + r]], C.ink, 2); g.ctx.beginPath(); g.ctx.ellipse(x, y, r * .32, r, 0, 0, 7); g.ctx.fillStyle = '#eef0f3'; g.ctx.fill(); g.ctx.stroke(); for (let i = 0; i < 4; i++) { const q = th + Math.PI / 2 + i * Math.PI / 2; g.line([[x, y], [x + r * .32 * Math.cos(q), y - r * Math.sin(q)]], i ? C.light : col, i ? 2 : 5); } g.text(name, x + 17, y + r + 26, { math: true, size: 24, align: 'center' }); };
-    const rm = 50 + 45 * Math.cbrt(p.Jm / .3), rl = 50 + 45 * Math.cbrt(p.JL / .6), big = Math.min(1, mag(s.Ts) / 60), col = (v) => `rgb(${Math.round(120 + 87 * v)},${Math.round(125 - 115 * v)},${Math.round(135 - 90 * v)})`;
+    const rm = 50 + 45 * Math.cbrt(JM / .3), rl = 50 + 45 * Math.cbrt(p.JL / .6), big = Math.min(1, mag(s.Ts) / 60), col = (v) => `rgb(${Math.round(120 + 87 * v)},${Math.round(125 - 115 * v)},${Math.round(135 - 90 * v)})`;
     disc(xl, rl, b, C.blue, 'J_L');
     // shaft with the lines that show its twist
     const x0 = xm + 34, x1 = xl, r = 17; g.poly([[x0, y - r], [x1, y - r], [x1, y + r], [x0, y + r]], '#eef0f3', C.ink); for (let i = 0; i < 8; i++) { const q = []; for (let j = 0; j <= 30; j++) { const u = j / 30, th = a + (b - a) * u + i * Math.PI / 4, c = Math.cos(th); if (c > 0) q.push([x0 + (x1 - x0) * u, y - r * Math.sin(th)]); else if (q.length) break; } if (q.length > 1) g.line(q, col(big), 2.4); }

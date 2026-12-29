@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Magnetization: domains turn into the direction of H</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// B = μ0 H + J with J = 1.6 T · 2/π · atan(…), initial μr = 4000, no hysteresis (the same iron as in magnetic_circuit_explorer.html)
+const MU = 4e-7 * Math.PI, JS = 1.6, HM = 3000, NX = 9, NY = 4, J = (H) => JS * 2 / Math.PI * Math.atan(Math.PI * MU * 3999 * H / (2 * JS));
+const T0 = (() => { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, q = []; for (let i = 0; i < NX * NY / 2; i++) { const a = (i + .15 + .7 * r()) / (NX * NY / 2) * Math.PI; q.push(a); } for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } const all = [...q, ...q.map((a) => -(Math.PI - a))]; for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; } return all; })();
+const mean = (g) => T0.reduce((s, a) => s + Math.cos(a * g), 0) / T0.length, turn = (f) => { let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (mean(m) > f) a = m; else b = m; } return a; }; // all angles shrink by one factor until the mean fits J
+Anim({ w: 700, h: 516, still: true,
+  controls: { H: ['Field H', 0, HM, 50, 200, ' A/m'], m: { label: '', options: { fe: 'Iron', air: 'Air' }, value: 'fe' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, fe = p.m === 'fe', f = fe ? J(p.H) / JS : 0, k = turn(f), X = 96, Y = 62, W = 486, h = 148, dx = 34, dy = -24, cw = W / NX, ch = h / NY; c1.tint(g, 0, 0, 700, 246, '#f7f7f8');
+    // --- bar with a winding, one arrow for each domain
+    g.poly([[X, Y], [X + W, Y], [X + W + dx, Y + dy], [X + dx, Y + dy]], fe ? '#eef0f3' : '#ffffff', C.ink, 1.6); g.poly([[X + W, Y], [X + W + dx, Y + dy], [X + W + dx, Y + h + dy], [X + W, Y + h]], fe ? '#b4bac4' : '#f1f1f3', C.ink, 1.6); g.poly([[X, Y], [X + W, Y], [X + W, Y + h], [X, Y + h]], fe ? C.steel : '#ffffff', C.ink, 1.6);
+    if (fe) for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) { const a = T0[i * NY + j] * k, cx = X + (i + .5) * cw, cy = Y + (j + .5) * ch, c = c1.mix('#9aa3b0', C.green, (Math.cos(a) + 1) / 2), L = 15; g.arrow(cx - L * Math.cos(a), cy + L * Math.sin(a), cx + L * Math.cos(a), cy - L * Math.sin(a), c, 3.2); }
+    g.turnsTop(Array.from({ length: NX - 1 }, (_, i) => X + (i + 1) * cw - 3), Y, Y + h, { dx, dy, color: C.orange }); g.arrow(20, Y + h / 2, 20 + 10 + 52 * p.H / HM, Y + h / 2, C.orange, 4.4); g.text('H', 40, Y + h / 2 - 24, { size: 25, math: true, color: C.orange, align: 'center' });
+    const B = MU * p.H + (fe ? J(p.H) : 0), bl = 58 * B / 1.7; if (bl > 3) g.arrow(626, Y + h / 2, 626 + bl, Y + h / 2, C.green, 7); g.text('B', 648, Y + h / 2 - 26, { size: 25, math: true, color: C.green, align: 'center' });
+    g.text(fe ? (p.H === 0 ? 'The domains point in all directions: B = 0' : f < .8 ? 'The domains turn into the direction of H' : 'Almost all domains point the same way') : 'No domains: only the small field of the winding', 340, 230, { size: 20, bold: true, align: 'center' });
+    // --- B-H curve
+    const a = g.axes(76, 292, 560, 186, [0, HM], [0, 1.75], '', ''); g.text('B (T)', 92, 278, { size: 20, math: true, color: C.green }); g.text('H (A/m)', 636, 500, { size: 19, math: true, align: 'center' }); for (const v of [.5, 1, 1.5]) { g.line([a.at(0, v), a.at(HM, v)], '#e6e6e6', 1.2); g.text(v + '', 66, a.Y(v), { size: 17, align: 'right' }); } for (const v of [1000, 2000]) g.text(v + '', a.X(v), 496, { size: 17, align: 'center' }); g.text('0', 76, 496, { size: 17, align: 'center' });
+    a.plot((v) => MU * v + J(v), fe ? C.green : '#c9d8ca', 3.6); a.plot((v) => MU * v * 1, fe ? '#a9a9a9' : C.green, 3); g.text('iron', a.X(2650), a.Y(1.57) + 24, { size: 19, color: C.green, align: 'center' }); g.text('air: 0.004 T at 3000 A/m', a.X(2350), a.Y(0) - 18, { size: 18, color: '#666', align: 'center' });
+    g.line([a.at(p.H, 0), a.at(p.H, B)], C.green, 1.6, [5, 4]); if (fe && p.H) g.line([a.at(0, B), a.at(p.H, B)], C.green, 1.6, [5, 4]); a.dot(p.H, B, C.green);
+  },
+  info(p) { const H = p.H, m0 = MU * H, j = J(H); return p.m === 'air' ? `B = μ₀H = <b>${c1.num(m0 * 1e3, 2)} mT</b>` : `B = μ₀H + μ₀M = ${c1.num(m0, 4)} T + ${c1.num(j, 2)} T = <b>${c1.num(m0 + j, 2)} T</b>${H ? `, μ<sub>r</sub> = ${c1.num((m0 + j) / m0)}` : ''}`; } });
+</script>
+</body>
+</html>

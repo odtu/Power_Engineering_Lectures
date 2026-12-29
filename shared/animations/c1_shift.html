@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shifted sine and cosine</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// the dashed curve is moved by the angle in the brackets; the same movement as an arrow: cos points to the right, sin downwards
+const TAU = 2 * Math.PI, S = { a: [0, -Math.PI, 'cos ωt', 'cos (ωt − π)', '−cos ωt', 'to the right by π'], b: [0, -Math.PI / 2, 'cos ωt', 'cos (ωt − π/2)', 'sin ωt', 'to the right by π/2'], c: [-Math.PI / 2, Math.PI / 2, 'sin ωt', 'sin (ωt + π/2)', 'cos ωt', 'to the left by π/2'] };
+Anim({ w: 700, h: 486,
+  controls: { m: { label: '', options: { a: 'cos (ωt − π)', b: 'cos (ωt − π/2)', c: 'sin (ωt + π/2)' }, value: 'a' } },
+  draw(g, t, p) {
+    const { C } = g, [a0, d, base, name, res, way] = S[p.m], z = (t + 4) % 6.5, k = Math.max(0, Math.min(1, (z - .8) / 2.6)), e = k * k * (3 - 2 * k), a = a0 + d * e, done = k >= 1;
+    // --- waveforms
+    const A = g.axes(60, 46, 588, 176, [0, 2 * TAU], [-1.15, 1.15], 'ωt', ''); for (const [u, s] of [[Math.PI, 'π'], [TAU, '2π'], [3 * Math.PI, '3π'], [2 * TAU, '4π']]) { g.line([[A.X(u), 46], [A.X(u), 222]], '#e6e6e6', 1.2); g.text(s, A.X(u), 236, { size: 18, align: 'center' }); }
+    A.plot((u) => Math.cos(u + a0), '#8b8b8b', 2.4); A.plot((u) => Math.cos(u + a), C.red, 4);
+    const u0 = p.m === 'c' ? TAU + Math.PI / 2 : TAU, u1 = u0 - d, un = u0 - d * e; g.line([[A.X(u0), A.Y(1)], [A.X(u0), 22]], '#8b8b8b', 1.4, [5, 4]); g.line([[A.X(un), A.Y(1)], [A.X(un), 22]], C.purple, 1.6, [5, 4]); g.arrow(A.X(u0), 24, A.X(un), 24, C.purple, 3.6); g.text(way, d < 0 ? A.X(u0) - 12 : A.X(u0) + 12, 22, { size: 20, color: C.purple, align: d < 0 ? 'right' : 'left' });
+    // --- the same as arrows
+    const x = 140, y = 356, r = 82, P = (q, l = r) => [x + l * Math.cos(q), y - l * Math.sin(q)]; g.circle(x, y, r, null, '#d6d6d6', 1.6);
+    [[0, 'cos', 28], [-Math.PI / 2, 'sin', 19], [Math.PI, '−cos', 32], [Math.PI / 2, '−sin', 19]].forEach(([q, s, o]) => { g.line([[x, y], P(q)], '#d6d6d6', 1.6); const [m, n] = P(q, r + o); g.text(s, m, n, { size: 20, align: 'center', color: '#555' }); });
+    g.arrow(x, y, ...P(a0), '#8b8b8b', 3); if (Math.abs(a - a0) > .06) { g.arc(x, y, 36, a0, a, C.purple, 3); } g.arrow(x, y, ...P(a), C.red, 4.6);
+    // --- result
+    g.line([[290, 306], [326, 306]], '#8b8b8b', 2.4); g.text(base, 340, 306, { size: 25, color: '#666' }); g.line([[290, 351], [326, 351]], C.red, 4); g.text(name, 340, 351, { size: 27, color: C.red, bold: true }); g.text(done ? '=  ' + res : '=  ?', 340 + (p.m === 'a' ? 158 : 178), 351, { size: 27, bold: true, color: done ? C.ink : '#aaa' });
+    g.text(d < 0 ? 'Minus: later, the arrow turns clockwise' : 'Plus: earlier, the arrow turns anticlockwise', 290, 406, { size: 20 });
+  } });
+</script>
+</body>
+</html>

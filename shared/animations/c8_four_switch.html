@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One converter, three modes: the four-switch buck-boost</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c8_parts.js"></script>
+<script>
+// V_d = 24 V, 60 W, ideal parts, 100 kHz, L = 100 uH. Q1 Q2: input leg, Q3 Q4: output leg.
+const VD = 24, P = 60, T = 10, L = 100;
+const M = { buck: { n: 'Buck mode', on: [1, 0, 0, 1], off: [0, 1, 0, 1], g: (D) => D }, boost: { n: 'Boost mode', on: [1, 0, 1, 0], off: [1, 0, 0, 1], g: (D) => 1 / (1 - D) }, bb: { n: 'Buck-boost mode', on: [1, 0, 1, 0], off: [0, 1, 0, 1], g: (D) => D / (1 - D) } };
+const say = { '1001': '<b>Q<sub>1</sub>, Q<sub>4</sub></b>: the source feeds the output through L.', '0101': '<b>Q<sub>2</sub>, Q<sub>4</sub></b>: L alone feeds the output, the source is off.', '1010': '<b>Q<sub>1</sub>, Q<sub>3</sub></b>: the source charges L, and C feeds the load.' };
+const st = (t, D) => { const now = (t / 5) % 1 * 2, u = now % 1; return { now, u, on: u < D }; };
+Anim({ w: 1110, h: 366, speed: 1, controls: { m: { label: 'Mode', options: { buck: 'Buck', boost: 'Boost', bb: 'Buck-boost' }, value: 'buck' }, D: ['Duty cycle D', .2, .8, .05, .5, ''] },
+  info: (p, t) => say[M[p.m][st(t || 0, p.D).on ? 'on' : 'off'].join('')],
+  draw(g, t, p) {
+    const S = C8(g), { C } = g, D = p.D, m = M[p.m], Vo = VD * m.g(D), Io = P / Vo, IL = p.m === 'buck' ? Io : p.m === 'boost' ? P / VD : P / VD + Io;
+    const v1 = p.m === 'buck' ? VD - Vo : VD, v2 = p.m === 'boost' ? VD - Vo : -Vo, d = v1 * D * T / L, lo = IL - d / 2, hi = IL + d / 2, { now, u, on } = st(t, D), q = on ? m.on : m.off, iL = on ? lo + d * u / D : hi - d * (u - D) / (1 - D);
+    const s = 62, a = 230, b = 400, c = 508, r = 580, y0 = 44, y1 = 316, ym = 172, ph = 24 * t * (.5 + .1 * Math.min(iL, 10)), col = on ? C.red : C.green;
+    // conducting path from the input leg to the output leg
+    const inn = q[0] ? [[s, y1], [s, y0], [a, y0], [a, ym]] : [[a, y1], [a, ym]], out = q[3] ? [[b, ym], [b, y0], [r, y0], [r, y1]] : [[b, ym], [b, y1]], path = [...inn, ...out, inn[0]];
+    S.path(path, ph, col, 15); S.wire([s, y0], [a, y0]); S.wire([b, y0], [r, y0]); S.wire([s, y1], [r, y1]); S.wire([s, y0], [s, y1]); S.dots();
+    S.dc([s, y1], [s, y0], 21); g.text('V_d', s + 32, 170, { math: true, color: C.blue, size: 22 }); g.text('24 V', s + 32, 194, { size: 17, color: C.blue });
+    S.mos(a, y0, ym, q[0], col); S.mos(a, ym, y1, q[1], col); S.mos(b, y0, ym, q[3], col); S.mos(b, ym, y1, q[2], col); S.ind([a, ym], [b, ym], C.ink, 1, 12);
+    [[a, 108, 1, 0], [a, 244, 2, 1], [b, 108, 4, 3], [b, 244, 3, 2]].forEach(([x, y, n, k]) => g.text('Q_' + n, x + 14, y, { math: true, size: 23, color: q[k] ? col : C.ink, bold: !!q[k] }));
+    g.arrow(284, ym + 22, 346, ym + 22, C.red, 3); g.text('i_L', 315, ym + 42, { math: true, color: C.red, align: 'center', size: 22 });
+    S.cap([c, y0], [c, y1]); S.res([r, y0], [r, y1]); S.node([a, ym], [b, ym], [a, y1], [b, y1], [c, y0], [c, y1]); g.text('C', c - 22, 180, { math: true, align: 'right', size: 21 });
+    g.text('+', r + 26, y0 + 30, { color: C.blue, align: 'center', size: 22 }); g.text('−', r + 26, y1 - 30, { color: C.blue, align: 'center', size: 22 }); g.text('V_o', r + 20, 170, { math: true, color: C.blue, size: 22 }); g.text(Vo.toFixed(0) + ' V', r + 20, 194, { size: 17, color: C.blue, bold: true });
+    // gate signals of the four switches
+    const X = 722, w = 350, x = (z) => X + w / 2 * z; g.text(m.n + ':  V_o = ' + { buck: 'D V_d', boost: 'V_d / (1−D)', bb: 'V_d D/(1−D)' }[p.m] + ' = ' + Vo.toFixed(0) + ' V', X, 12, { size: 20, bold: true, color: C.blue });
+    [0, 1, 2, 3].forEach((k) => { const y = 36 + 32 * k, ctrl = m.on[k] !== m.off[k]; g.text('Q_' + (k + 1), X - 14, y + 12, { math: true, size: 21, align: 'right' });
+      for (const j of [0, 1]) [[0, D, m.on[k], C.red], [D, 1, m.off[k], C.green]].forEach(([e, f, v, z]) => { g.ctx.globalAlpha = ctrl ? 1 : .5; g.ctx.fillStyle = v ? (ctrl ? z : '#8b929c') : '#eeeeee'; g.ctx.fillRect(x(j + e), y, x(j + f) - x(j + e), 24); g.ctx.globalAlpha = 1; });
+      if (!ctrl) g.text(m.on[k] ? 'always on' : 'always off', X + w / 2, y + 13, { size: 17, align: 'center', bold: true, color: m.on[k] ? '#fff' : C.grey }); });
+    // inductor voltage and current, scales of the mode
+    const vm = 1.15 * Math.max(v1, -v2), A = g.axes(X, 184, w, 70, [0, 2], [-vm, vm], '', ''), B = g.axes(X, 284, w, 72, [0, 2], [0, hi * 1.2], '', '');
+    for (const j of [0, 1]) { S.fill(A, [[j, 0], [j, v1], [j + D, v1], [j + D, 0]], C.red); S.fill(A, [[j + D, 0], [j + D, v2], [j + 1, v2], [j + 1, 0]], C.green); }
+    S.steps(A, [0, 1].flatMap((j) => [[j, v1, j + D, v1, C.blue], [j + D, v2, j + 1, v2, C.blue]])); S.steps(B, [0, 1].flatMap((j) => [[j, lo, j + D, hi, C.red], [j + D, hi, j + 1, lo, C.green]]));
+    g.text('v_L', X + w + 22, 196, { math: true, size: 22, align: 'center', color: C.blue }); g.text('i_L', X + w + 22, 296, { math: true, size: 22, align: 'center', color: C.red });
+    g.text(v1.toFixed(0) + ' V', X - 8, A.Y(v1) + 6, { size: 15, align: 'right', color: C.grey }); g.text('−' + (-v2).toFixed(0) + ' V', X - 8, A.Y(v2), { size: 15, align: 'right', color: C.grey }); g.text(IL.toFixed(1) + ' A', X - 8, B.Y(IL), { size: 15, align: 'right', color: C.grey }); g.line([B.at(0, IL), B.at(2, IL)], C.grey, 1.4, [6, 5]);
+    g.line([[x(now), 32], [x(now), 356]], C.ink, 1.4); A.dot(now, on ? v1 : v2, C.blue); B.dot(now, iL, col);
+  } });
+</script>
+</body>
+</html>

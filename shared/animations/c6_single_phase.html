@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four single-phase motors: circuit, currents and torque</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c6_parts.js"></script>
+<script>
+// Two windings 90° apart, double revolving field theory. Main winding and rotor: the 0.18 kW, 230 V, 50 Hz, 4-pole example motor of the lecture.
+// Auxiliary winding: turns ratio a, resistance r, reactance x; C in µF before and after the centrifugal switch opens at 75 % speed (0 = no capacitor, null = winding off).
+const W = 100 * Math.PI, WS = 50 * Math.PI, V = 230, TN = 1.19, SW = .75;
+const c = (r, i = 0) => ({ r, i }), add = (...z) => z.reduce((p, q) => c(p.r + q.r, p.i + q.i)), mul = (p, q) => c(p.r * q.r - p.i * q.i, p.r * q.i + p.i * q.r), div = (p, q) => { const d = q.r * q.r + q.i * q.i; return c((p.r * q.r + p.i * q.i) / d, (p.i * q.r - p.r * q.i) / d); }, sc = (k, p) => c(k * p.r, k * p.i), J = c(0, 1), ab = (p) => Math.hypot(p.r, p.i);
+const zr = (s) => { const r = c(8.5 / s, 4.5), m = c(0, 130); return div(mul(r, m), add(r, m)); };
+function solve(n, a, r, x, C) {
+  const s = Math.max(1 - n, 1e-5), f = zr(s), b = zr(2 - s), Zm = add(c(9, 11), f, b), v = c(V); let im, ia = c(0);
+  if (C === null) im = div(v, Zm); else { const Za = add(c(r, x - (C ? 1e6 / W / C : 0)), sc(a * a, add(f, b))), K = mul(J, sc(a, add(f, sc(-1, b)))), D = add(mul(Zm, Za), mul(K, K)); im = div(mul(v, add(Za, K)), D); ia = div(mul(v, add(Zm, sc(-1, K))), D); } // V = Zm Im − K Ia, V = K Im + Za Ia
+  const jia = mul(J, sc(a, ia)), F = add(im, sc(-1, jia)), B = add(im, jia), T = (ab(F) ** 2 * f.r - ab(B) ** 2 * b.r) / WS;
+  return { T, im, ia, eta: T * WS * n / (V * (im.r + ia.r)) };
+}
+const M = [
+  { n: 'Split phase', a: .8, r: 42, x: 8, c0: 0, c1: null, use: 'fans, small pumps' },
+  { n: 'Capacitor start', a: 1.2, r: 20, x: 16, c0: 26, c1: null, use: 'compressors, conveyors' },
+  { n: 'Permanent split capacitor', a: 1.2, r: 20, x: 16, c0: 6, c1: 6, use: 'fans, blowers' },
+  { n: 'Capacitor run', a: 1.2, r: 20, x: 16, c0: 26, c1: 6, use: 'pumps, refrigeration' }];
+const at = (m, n, cp) => solve(n, m.a, m.r, m.x, cp === undefined ? (n < SW ? m.c0 : m.c1) : cp), N = 200;
+for (const m of M) { m.cur = Array.from({ length: N + 1 }, (_, i) => at(m, Math.min(.9995, i / N)).T / TN); m.on = Array.from({ length: N + 1 }, (_, i) => at(m, Math.min(.9995, i / N), m.c0).T / TN); m.off = Array.from({ length: N + 1 }, (_, i) => at(m, Math.min(.9995, i / N), m.c1).T / TN); }
+Anim({ w: 1000, h: 566, still: true,
+  controls: { n: ['Speed', 0, 98, 1, 0, ' %'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, n = p.n / 100, open = n >= SW, pale = '#cfcfcf';
+    M.forEach((m, j) => {
+      const q = at(m, n), X = 4 + 249 * j, cx = X + 121; x.fillStyle = '#f7f7f8'; x.beginPath(); x.roundRect(X, 0, 243, 564, 9); x.fill(); g.text(m.n, cx, 17, { size: 19, bold: true, align: 'center' });
+      // --- circuit
+      const y0 = 58, y1 = 172, xl = X + 18, xm = X + 58, xr = X + (m.c0 ? 182 : 206), off = open && m.c1 === null, ca = off ? pale : C.red, ci = off ? pale : C.ink;
+      g.line([[xl, y0], [xm, y0]], C.ink, 2.4); g.line([[xl, y1], [xm, y1]], C.ink, 2.4); g.circle(xl, y0, 4, '#fff', C.ink, 2); g.circle(xl, y1, 4, '#fff', C.ink, 2); g.text('230 V', X + 7, 115, { size: 16, color: C.blue });
+      C6.coil(g, [xm, y0], [xm, y1], C.blue, { n: 5, len: 62, amp: 10, w: j === 0 ? 3.6 : 3.2 }); g.circle(xm, y0, 4, C.ink); g.circle(xm, y1, 4, C.ink);
+      g.circle(X + 104, 116, 26, '#e9edf3', C.ink, 2); for (let i = 0; i < 8; i++) g.circle(X + 104 + 20 * Math.cos(i * Math.PI / 4), 116 + 20 * Math.sin(i * Math.PI / 4), 3.6, '#e2a87a', C.ink, 1);
+      C6.coil(g, [xm, y0], [X + 148, y0], ca, { n: 5, len: 56, amp: 10, w: j === 0 ? 1.8 : 2.6 }); g.line([[X + 146, y0], [xr, y0]], ci, 2.4);
+      const cp = (xx, mf, cc, sw) => { if (sw) C6.sw(g, [xx, y0], [xx, y0 + 46], !open, cc, { len: 24 }); else g.line([[xx, y0], [xx, y0 + 46]], cc, 2.4); if (mf) { C6.cap(g, [xx, y0 + 46], [xx, y1], cc, { gap: 9, plate: mf > 10 ? 17 : 10 }); if (mf === 20) g.text('20 µF', xx - 6, y0 + 98, { size: 16, color: cc, align: 'right' }); else g.text(mf + ' µF', xx + (mf > 10 ? 22 : 15), y0 + 80, { size: 16, color: cc }); } else g.line([[xx, y0 + 46], [xx, y1]], cc, 2.4); };
+      if (j === 0) cp(xr, 0, ci, true); if (j === 1) cp(xr, 26, ci, true); if (j === 2) cp(xr, 6, C.ink, false); if (j === 3) { cp(X + 148, 6, C.ink, false); g.line([[X + 146, y0], [X + 216, y0]], open ? pale : C.ink, 2.4); cp(X + 216, 20, open ? pale : C.ink, true); g.line([[X + 148, y1], [X + 216, y1]], open ? pale : C.ink, 2.4); g.circle(X + 148, y0, 4, C.ink); g.circle(X + 148, y1, 4, C.ink); g.line([[xm, y1], [X + 148, y1]], C.ink, 2.4); } else g.line([[xm, y1], [xr, y1]], ci, 2.4);
+      // --- currents, the same scale in all four columns
+      const K = Math.min(26, 62 / Math.max(...M.flatMap((e) => { const u = at(e, n); return [ab(u.im), ab(u.ia)]; }))), ox = X + 74, oy = 262, P = (z) => [ox + K * z.r, oy - K * z.i]; g.arrow(ox, oy, ox + 66, oy, C.grey, 1.6); g.text('V', ox + 76, oy, { size: 18, math: true, color: C.grey });
+      const am = Math.atan2(q.im.i, q.im.r), aa = Math.atan2(q.ia.i, q.ia.r), d = off ? null : (aa - am) * 180 / Math.PI;
+      if (!off) { x.beginPath(); x.moveTo(ox, oy); x.arc(ox, oy, 26, -am, -aa, true); x.closePath(); x.fillStyle = 'rgba(123,63,160,.28)'; x.fill(); }
+      g.arrow(ox, oy, ...P(q.im), C.blue, 3.6); if (!off) g.arrow(ox, oy, ...P(q.ia), C.red, 3.6);
+      const lb = (s, z, cc) => { const l = ab(z), e = P(sc((l + 15 / K) / l, z)); g.text(s, e[0], e[1], { size: 18, math: true, color: cc, align: 'center' }); }; lb('I_m', q.im, C.blue); if (!off) lb('I_a', q.ia, C.red);
+      if (off) { g.text('main winding', X + 184, 220, { size: 17, align: 'center' }); g.text('alone', X + 184, 240, { size: 17, align: 'center' }); } else { g.text(d.toFixed(0) + '°', X + 188, 224, { size: 26, bold: true, align: 'center', color: C.purple }); g.text('apart', X + 188, 249, { size: 16, align: 'center', color: C.grey }); }
+      // --- torque over the speed, in percent of the rated torque
+      const bx = X + 40, by = 366, bw = 186, bh = 142, Y = (v) => by + bh - bh * v / 5.6, Xn = (v) => bx + bw * v, cv = (z, i0, i1, cc, w, da) => g.line(z.slice(i0, i1 + 1).map((v, i) => [Xn((i + i0) / N), Y(Math.max(-.0, v))]), cc, w, da);
+      for (const v of [1, 2, 4]) { g.line([[bx, Y(v)], [bx + bw, Y(v)]], v === 1 ? C.grey : '#dedede', 1.2, v === 1 ? [4, 4] : null); g.text(100 * v, bx - 6, Y(v), { size: 14, align: 'right', color: C.grey }); }
+      const k = N * SW; if (m.c0 !== m.c1) { const e = m.on.findIndex((v, i) => i > k && v <= 0); cv(m.on, k, e < 0 ? N : e, '#e3a5b0', 2, [5, 4]); cv(m.off, 0, k, '#a9bbdb', 2, [5, 4]); } cv(m.cur, 0, N, C.ink, 3.4);
+      g.line([[bx, by - 6], [bx, by + bh], [bx + bw + 5, by + bh]], C.ink, 1.6); g.line([[Xn(n), by], [Xn(n), by + bh]], C.ink, 1, [3, 3]); g.circle(Xn(n), Y(q.T / TN), 6.5, C.purple, '#fff', 2);
+      g.text((n < .005 ? 'starting torque ' : 'torque ') + (100 * q.T / TN).toFixed(0) + ' %' + (open ? ', efficiency ' + (100 * q.eta).toFixed(0) + ' %' : ''), cx, 341, { size: open ? 18 : 20, bold: true, align: 'center', color: C.purple }); g.text('speed', Xn(1), by + bh + 14, { size: 15, align: 'right', color: C.grey }); g.text(m.use, cx, 547, { size: 17, align: 'center' });
+    });
+  },
+  info: (p) => { const n = p.n / 100; return n < .005 ? 'Starting torque ∝ <i>I</i><sub>m</sub> · <i>I</i><sub>a</sub> · sin(angle). A large capacitor brings the currents about 90° apart.' : n < SW ? 'Below 75 % speed the centrifugal switch is closed. The torque of the main winding alone (blue, dashed) is zero at standstill.' : 'Above 75 % speed the switch is open. The large capacitor would overload the auxiliary winding now. The small one can stay and raises the efficiency.'; },
+});
+</script>
+</body>
+</html>

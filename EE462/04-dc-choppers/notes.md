@@ -1,9 +1,13 @@
 ## 2. Motor Drives
-A motor drive has two tasks.
+A motor drive has two tasks. Two electric cars show the difference. Both have a dc motor, 1500 kg and 72 km/h on the flat road, and there both need 30 A.
 
-**Click 1. Torque control.** In a dc machine the torque is $T=K_a\Phi I_a$. With constant flux, torque control and current control are the same thing. The current also decides the heating of motor and converter, so it must always be controlled.
+**Click 1. Torque control.** In a dc machine the torque is $T=K_a\Phi I_a$. With constant flux, torque control and current control are the same thing. The orange car has a fixed current, like an accelerator pedal that is not moved. On the hill the torque is too small, and the speed falls until the load has changed again.
 
-**Speed control.** The speed follows from the torque balance. The speed controller cannot act on the speed directly. It asks for more or less torque, that means for more or less current.
+**Speed control.** The speed follows from the torque balance. The speed controller cannot act on the speed directly. It asks for more or less torque, that means for more or less current. The blue car works like a cruise control: at the hill the current rises to 86 A within a second or two, and the speed stays at 72 km/h.
+
+Set the slope to $-4$ %. The speed control now needs a negative current: the motor brakes and works as a generator. A drive with speed control must therefore be able to brake.
+
+The current also decides the heating of motor and converter, so it is always controlled, also inside a speed control.
 
 ## 3. Motor Drives
 The standard structure of a dc drive is a cascade of two loops.
@@ -299,14 +303,16 @@ These properties make PWM the standard in industrial drives.
 The figure is calculated for a bipolar bridge with 100 V, 5 mH and $E=40$ V at 5 kHz. The ripple is 1.6 A. All its harmonics lie at 5, 10 and 15 kHz, so a filter can be designed for exactly these frequencies. "Fixed" for the ripple means that the frequency and the voltages set it. It still changes with the speed, because the duty cycle changes.
 
 ## 33. Full-Bridge PWM, live
-The page compares two ways to switch the same bridge.
+The page compares two ways to switch the same bridge. It starts with bipolar switching, an average of 40 V and a back emf of 20 V.
 
 - **Bipolar:** the diagonal pairs switch together. The output jumps between $+V_d$ and $-V_d$.
 - **Unipolar:** each leg has its own comparison, with $v_{control}$ and $-v_{control}$. The output jumps between $V_d$ and 0, or between 0 and $-V_d$.
 
-Switch from bipolar to unipolar and compare the ripple. In the unipolar case the voltage steps are half as large and the output frequency is twice the switching frequency. The current ripple becomes much smaller with the same transistors.
+Switch from bipolar to unipolar and compare the ripple: 8.4 A against 2.4 A. In the unipolar case the voltage steps are half as large and the output frequency is twice the switching frequency. The current ripple becomes much smaller with the same transistors.
 
-Increase the back emf until the average current changes its sign and watch the quadrant.
+Increase the back emf to 60 V. The average current becomes negative while the voltage stays positive: quadrant II, the motor brakes and feeds the supply.
+
+Press *Pause* to see which devices conduct at this moment. *More* has the switching frequency, the dead time and a sine reference.
 
 ## 34. Control of Four-Quadrant Choppers
 The controller compares the measured current with a band around the reference.

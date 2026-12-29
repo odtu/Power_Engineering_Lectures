@@ -94,8 +94,35 @@
     <li><strong>SiC and GaN transistors</strong>: made of wide-bandgap materials. They switch faster and lose less than silicon devices of the same voltage.</li>
     </ul>
     <p>All of them are used as switches, either fully on or fully off. A fully on device carries current with a small voltage, a fully off device blocks voltage with almost no current, so <span class="tex">p=v\,i</span> is small in both states.</p>
+    <p>The large discs in the photo are thyristors. The next slide compares diode, thyristor, MOSFET and IGBT.</p>
   </aside>
 </section>
+
+<section class="slide" data-added data-title="Power Switches: What Turns Them On and Off? Live">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Power Switches: What Turns Them On and Off? Live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c4_devices.html?embed" title="Diode, thyristor, MOSFET and IGBT compared" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each column shows the symbol, the voltage drop when it is on, the gate signal and the current in a load of 10 Ω. The dashed curve is the current that the source would drive through a plain wire.</p>
+    <p><strong>The circuit turns them off.</strong></p>
+    <ul>
+    <li><strong>Diode:</strong> it conducts as soon as the voltage across it is positive. It stops when the current reaches zero.</li>
+    <li><strong>Thyristor:</strong> it waits for a short gate pulse. After the pulse the gate has no effect any more. It also stops only when the current reaches zero. Move the firing angle <span class="tex">\alpha</span>: a later pulse gives a smaller average current.</li>
+    </ul>
+    <p>An AC source brings the current to zero in every period. With a DC source the thyristor would never turn off by itself.</p>
+    <p><strong>The gate turns them off.</strong></p>
+    <ul>
+    <li><strong>MOSFET:</strong> about 15 V at the gate keep it on, 0 V turn it off. It behaves like a small resistance <span class="tex">R_{DS}</span>, so its characteristic starts at zero. The diode in the symbol is part of the device: current in the reverse direction is not blocked.</li>
+    <li><strong>IGBT:</strong> the same gate signal. Its drop starts at about 1 V and then rises slowly, so it is better than a silicon MOSFET at high voltage and high current. It needs a separate diode for reverse current.</li>
+    </ul>
+    <p>Move the on-time <span class="tex">D</span>: the average current is <span class="tex">D</span> times the full current. This is the principle of all switching converters.</p>
+    <p>The drops are typical values. The loss while the switch is on is this voltage times the current: about 1 V at 30 A gives 30 W, while the load receives 9 kW.</p>
+  </aside>
+</section>
+
 
 <section class="slide" data-title="Frequency vs Power Ratings of Power Semiconductors">
   <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Frequency vs Power Ratings of Power Semiconductors</h2></div></div>
@@ -239,18 +266,17 @@
         <li class="t1" data-step="4">AC/AC Converter (e.g. Cycloconverter)</li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/B05_blocks.svg" alt="Rectifier, inverter, DC/DC and AC/AC converter, each with its input and output voltage" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c4_converters.html?embed" title="Rectifier, inverter, DC/DC converter and cycloconverter at work" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>Two forms of electricity give four combinations:</p>
+    <p>Two forms of electricity give four combinations. Choose one below the figure. The red parts carry the current at this moment, and the dot on the curves shows the same moment.</p>
     <ul>
-    <li><strong>AC to DC</strong>: rectifier, the subject of the next lecture.</li>
-    <li><strong>DC to AC</strong>: inverter, for motors, solar plants and uninterruptible supplies.</li>
-    <li><strong>DC to DC</strong>: buck and boost converters. A switched-mode power supply (SMPS) contains one, usually after a rectifier.</li>
-    <li><strong>AC to AC</strong>: a cycloconverter makes a lower frequency directly from the grid. Most modern systems use a rectifier and an inverter with a DC link instead.</li>
+    <li><strong>AC to DC</strong>: rectifier, the subject of the next lecture. In each half-wave two diodes connect the source so that the output keeps its sign. They conduct only near the peak, when the source is higher than the capacitor. Between the peaks the capacitor feeds the load.</li>
+    <li><strong>DC to AC</strong>: inverter, for motors, solar plants and uninterruptible supplies. Four switches connect the load to <span class="tex">+V</span>, to <span class="tex">-V</span> or short-circuit it. The pulses (light blue) are wide at the peak of the sine and narrow near zero. The inductance of the load makes the current (red) almost a sine.</li>
+    <li><strong>DC to DC</strong>: buck and boost converters. A switched-mode power supply (SMPS) contains one, usually after a rectifier. The figure shows a buck: the dashed pulses are the voltage at the diode, the blue line is their average at the output.</li>
+    <li><strong>AC to AC</strong>: a cycloconverter makes a lower frequency directly from the grid. Here three half-waves with positive sign follow three with negative sign, so 50 Hz becomes 16.7 Hz. Each switch is a pair of thyristors, one for each direction. Most modern systems use a rectifier and an inverter with a DC link instead.</li>
     </ul>
-    <p>Each row of the figure shows the input voltage, the symbol, and the output voltage. The outputs are drawn after filtering; before the filter all of them are chopped pieces of the input. The square with the diagonal is the standard symbol: input type at the upper left, output type at the lower right.</p>
   </aside>
 </section>
 
@@ -341,7 +367,7 @@
     <li>The <strong>PWM inverter</strong> produces a sinusoidal current, and the output filter removes the switching frequency.</li>
     <li>The relay connects to the grid only after synchronization.</li>
     </ul>
-    <p>The control unit measures the voltage and current of panel, bus and grid, and produces the switching signals <span class="tex">S_1</span> to <span class="tex">S_{5N}</span>. This is the block diagram with feedback of slide 12 in a real product.</p>
+    <p>The control unit measures the voltage and current of panel, bus and grid, and produces the switching signals <span class="tex">S_1</span> to <span class="tex">S_{5N}</span>. This is the block diagram with feedback of slide 13 in a real product.</p>
   </aside>
 </section>
 
@@ -517,17 +543,21 @@
 
 <section class="slide" data-title="Summary">
   <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Summary</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.0">
     <div class="txt">
       <p class="t2">Every AC or DC output can be obtained with the following blocks:</p>
-      <ul><li class="t1" data-step="1">AC/DC Converters (Rectifiers)</li>
-        <li class="t1" data-step="1">DC/AC Converters (Inverters)</li>
-        <li class="t1" data-step="1">DC/DC Converters (e.g. SMPS)</li>
-        <li class="t1" data-step="1">AC/AC Converter (e.g. Cycloconverter)</li></ul>
+      <ul style="display:grid; grid-template-columns:1fr 1fr; gap:.25em 2em"><li class="t2" data-step="1">AC/DC Converters (Rectifiers)</li>
+        <li class="t2" data-step="1">DC/AC Converters (Inverters)</li>
+        <li class="t2" data-step="1">DC/DC Converters (e.g. SMPS)</li>
+        <li class="t2" data-step="1">AC/AC Converter (e.g. Cycloconverter)</li></ul>
+    </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c4_converters.html?embed&amp;all" title="The four converters at work" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>These four blocks are enough for every power conversion task. Complicated systems are only chains of them:</p>
+    <p>These four blocks are enough for every power conversion task. The figure shows all four at work. The two on the left have a DC output with a capacitor, the two on the right have an AC output. The time axes are different: some periods of the grid, but only 80 µs for the DC/DC converter.</p>
+    <p>Complicated systems are only chains of these blocks:</p>
     <ul>
     <li>Wind turbine: AC/DC + DC/AC</li>
     <li>Phone charger: AC/DC + DC/DC</li>

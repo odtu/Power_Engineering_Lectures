@@ -4,15 +4,6 @@ def P(r, deg): return np.array([r * np.cos(np.radians(deg)), r * np.sin(np.radia
 def dash(ax, *p, color=GREY, lw=1.4): ax.plot(*zip(*p), color=color, lw=lw, ls=(0, (5, 4)), zorder=1)
 def xy(z, s=1): return np.array([z.real * s, z.imag * s])
 
-@fig('EE362/B07_control_loops')
-def control_loops():
-    f, ax = canvas(11, 5.6, (0, 22), (0, 11.2)); y = 8.2
-    box(ax, .4, y - 1, 3.2, 2, 'Valve'); box(ax, 5.6, y - 1.2, 3.8, 2.4, 'Prime\nmover'); ax.add_patch(Circle((13.4, y), 1.5, fc='white', ec=INK, lw=1.8)); ax.text(13.4, y, 'G', ha='center', va='center', fontsize=22); box(ax, 18.4, y - 1, 3, 2, 'Load')
-    wire(ax, (3.6, y), (5.6, y), head=True); wire(ax, (9.4, y), (11.9, y), lw=7, color=GREY); wire(ax, (14.9, y), (18.4, y), color=BLUE); ax.text(4.6, y + .5, '$P_{mech}$', ha='center', color=ORANGE); ax.text(16.6, y + .4, '$V_t,\\ f$', ha='center', color=BLUE)
-    box(ax, 2.6, 2.2, 4.4, 2, 'Governor', RED); wire(ax, (10.6, y), (10.6, 3.2), (7, 3.2), color=RED, head=True); wire(ax, (2.6, 3.2), (2, 3.2), (2, y - 1), color=RED, head=True); ax.text(10.35, 5.4, 'speed', color=RED, ha='right', va='center')
-    box(ax, 12.2, 2.2, 3.4, 2, 'AVR', BLUE); wire(ax, (17, y), (17, 3.2), (15.6, 3.2), color=BLUE, head=True); wire(ax, (13.4, 4.2), (13.4, y - 1.5), color=BLUE, head=True); ax.text(13.65, 5.4, '$I_f$', color=BLUE, ha='left', va='center'); ax.text(17.25, 5.4, '$V_t$', color=BLUE, va='center')
-    ax.text(4.8, 1.0, 'active power, frequency', ha='center', color=RED); ax.text(14.2, 1.0, 'reactive power, voltage', ha='center', color=BLUE); return f
-
 @fig('EE362/B07_switch_errors')
 def switch_errors():
     t = np.linspace(0, 100, 1600); w = lambda A, fr, p, t=t: A * np.sin(2 * np.pi * fr * t / 1000 + np.radians(p)); f, axs = plt.subplots(4, 1, figsize=(8.4, 8), sharex=True, gridspec_kw=dict(hspace=.12))
@@ -50,7 +41,7 @@ def gen_motor():                     # V = 1, X I = .5, R I = .06, lagging 25 de
     f, axs = plt.subplots(1, 2, figsize=(13, 5.2), gridspec_kw=dict(wspace=.04)); th = 25
     for ax, s, n in zip(axs, (1, -1), ('Generating: $+$', 'Motoring: $-$')):
         I = np.exp(-1j * np.radians(th)); a = 1 + s * .08 * I; E = a + s * .5j * I; ax.set_aspect('equal'); ax.axis('off'); vec(ax, (0, 0), (1, 0), color=BLUE); vec(ax, (0, 0), xy(E), color=BLUE); vec(ax, (1, 0), xy(a), color=PURPLE, lw=2.2); vec(ax, xy(a), xy(E), color=PURPLE); vec(ax, (0, 0), xy(.36 * I), color=RED)
-        d = np.degrees(np.angle(E)); print(n, abs(E), d); angle(ax, (0, 0), .52 if s > 0 else .24, 0, d, r'$\delta$', rl=.59 if s > 0 else .28) if s > 0 else (angle(ax, (0, 0), .62, 0, d), ax.text(.66, -.12, r'$\delta$', ha='center', va='center')); ax.text(.72, .045 * -s, '$V_t$', color=BLUE, ha='center', va='center'); m = xy(E) * .62; ax.text(m[0], m[1] + .075 * s, '$E_f$', color=BLUE, ha='center', va='center'); m = xy(a + E) / 2; ax.text(m[0] + .04, m[1], '$jX_sI_a$' if s > 0 else '$-jX_sI_a$', color=PURPLE, ha='left', va='center'); m = xy(1 + a) / 2; ax.text(m[0] + (.06 if s > 0 else 0), m[1] - .06 if s > 0 else m[1] + .06, '$R_aI_a$' if s > 0 else '$-R_aI_a$', color=PURPLE, ha='center', va='center'); m = xy(.36 * I); ax.text(m[0] + .04, m[1] - (.02 if s > 0 else -.0), '$I_a$', color=RED, va='center'); ax.set_xlim(-.05, 1.55); ax.set_ylim(-.66, .66); ax.text(.0, .6, n, fontsize=20, fontweight='bold')
+        d = np.degrees(np.angle(E)); print(n, abs(E), d); angle(ax, (0, 0), .52 if s > 0 else .24, 0, d, r'$\delta$', rl=.59 if s > 0 else .28) if s > 0 else (angle(ax, (0, 0), .62, 0, d), ax.text(.66, -.12, r'$\delta$', ha='center', va='center')); ax.text(.72, .045 * -s, '$V_t$', color=BLUE, ha='center', va='center'); m = xy(E) * .62; ax.text(m[0], m[1] + .075 * s, '$E_f$', color=BLUE, ha='center', va='center'); m = xy(a + E) / 2; ax.text(m[0] + .04, m[1], '$jX_sI_a$' if s > 0 else '$-jX_sI_a$', color=PURPLE, ha='left', va='center'); m = xy(1 + a) / 2; ax.text(m[0] + (.06 if s > 0 else 0), m[1] - .085 if s > 0 else m[1] + .06, '$R_aI_a$' if s > 0 else '$-R_aI_a$', color=PURPLE, ha='center', va='center'); m = xy(.36 * I); ax.text(m[0] + .04, m[1] - (.02 if s > 0 else -.0), '$I_a$', color=RED, va='center'); ax.set_xlim(-.05, 1.55); ax.set_ylim(-.66, .66); ax.text(.0, .6, n, fontsize=20, fontweight='bold')
     return f
 
 @fig('EE362/B07_two_sources')

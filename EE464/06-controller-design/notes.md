@@ -137,14 +137,16 @@ The averaged model shows the overshoot and the slow oscillation of the LC filter
 What is lost is the ripple, and with it the peak current. Use the switched model to rate the components and the averaged model to design the controller.
 
 ## 22. Average Model of the buck converter
-One switch cell, four converters. The box with the terminals $a$, $p$ and $c$ always contains the model (a). Only its connection changes.
+One switch cell, four converters. Choose a converter. The upper circuit is the real one with switch and diode. The lower circuit is the averaged one: the switch is replaced by a current source $d\,i_c$ and the diode by a voltage source $d\,v_{ap}$, in the same places. These two sources are the model (a). Only the connection of its terminals $a$, $p$ and $c$ changes.
 
 - **Buck (b):** $a$ at the input, $c$ at the inductor, $p$ at ground.
 - **Boost (c):** $c$ at the input inductor, $p$ at the output, $a$ at ground.
 - **Buck-boost (d):** $a$ at the input, $p$ at the output, $c$ with the inductor to ground.
 - **Ćuk (e):** $a$ and $p$ at the two sides of the coupling capacitor, $c$ at ground.
 
-Check the boost: with $V_{ap} = -V_o$ and $V_{cp} = DV_{ap}$ you get $V_s = V_o - DV_o$, the known result.
+The voltage ratio follows from one loop. Example boost: $V_{ap} = -V_o$, so $V_{cp} = -dV_o$. The average voltage of the inductor is zero, so $V_d = V_o - dV_o$, the known result. With 12 V and $d=0.6$ this is 30 V.
+
+A negative number means that the real direction is opposite to the arrow or to the signs of the source.
 
 ## 23. Small Signal Analysis for the Buck Converter
 **Clicks 1 and 2:** put total values into $v_x = v_s d$ and write each as a dc part plus a variation. **Click 3:** multiply. The four terms are the operating point, two terms with one variation each, and a product of two variations.
@@ -486,11 +488,17 @@ State-space averaging is worth the effort because it is a recipe. It works for e
 ## 63. Linearization with State-Space Averaging
 **Clicks 1 to 4:** the recipe in four steps.
 
-The state variables are the inductor currents and the capacitor voltages. They describe the stored energy and cannot jump. All other quantities follow from them.
+The state variables are the inductor current and the capacitor voltage. They describe the stored energy and cannot jump. In the figure every state is one point of the plane.
 
-In each switch position the converter is a linear circuit with its own differential equations. The switch jumps between them many times during one oscillation of the filter. The filter therefore reacts to the average of both, weighted with the time spent in each position. The condition is that the switching frequency is far above the filter's own frequencies.
+In each switch position the converter is a linear circuit with its own equation. The equation gives the velocity of the point:
 
-The figure shows the way from top to bottom. The last two boxes follow in the slides "Use Small signal model" and "Small Signal Model to Get AC Transfer Function".
+- **Switch on, green:** the point moves towards the green cross, the end state if the switch stayed closed.
+- **Switch off, red:** it moves towards the red cross, zero voltage and zero current.
+- **Average, purple:** $d$ times the green velocity plus $1-d$ times the red one. The arrow head lies on the line between the other two, divided in the ratio of the times.
+
+The real path zigzags along the dashed purple curve, which is the solution of the averaged equation. Increase the number of switchings per oscillation: the zigzag becomes smaller. Reduce it: the average is no longer a good description. This is why the switching frequency must be far above the resonance frequency of the filter.
+
+Linearizing this averaged equation is the last step. It follows in the slides "Use Small signal model" and "Small Signal Model to Get AC Transfer Function".
 
 ## 64. Linearization with State-Space Averaging
 **Clicks 2 and 3:** each switch position gives a set of first-order equations. For a buck converter $x$ has two elements, $x_1 = i_L$ and $x_2 = v_C$. Then $A$ is a $2\times2$ matrix, and $B$ has two rows.
@@ -541,13 +549,14 @@ In a flyback or boost converter with ESR the diode current reaches the output on
 $$\dot{\tilde x} = A\tilde x + [(A_1-A_2)X + (B_1-B_2)V_d]\,\tilde d$$
 
 ## 70. Steady State DC Voltage Transfer Function
-**Click 1:** from $AX + BV_d = 0$ follows $X = -A^{-1}BV_d$, and with $V_o = CX$ you get the result on the slide.
+**Click 1:** from $AX + BV_d = 0$ follows $X = -A^{-1}BV_d$, and with $V_o = CX$ you get the result on the slide. The formula gives the operating point of any converter, with the losses in the resistances included.
 
-Test it with the ideal buck: $A^{-1}$ of the matrix on the example slide times $B = [D/L \;\; 0]^T$ gives
+The figure shows the formula calculated for three converters, for every duty cycle. For the buck-boost it shows the size of the voltage.
 
-$$X = \begin{bmatrix} DV_d/R \\ DV_d \end{bmatrix}$$
+- **Dashed, no losses:** the known ratios $D$, $1/(1-D)$ and $D/(1-D)$.
+- **Solid, with the resistance of the coil:** the ratio of the boost does not go to infinity. It has a maximum of about 3.2 near $D=0.84$ and then falls to zero, because the coil current and its voltage drop become very large.
 
-The first element is the average inductor current $V_o/R$, the second is $V_o = DV_d$. The formula gives the operating point of any converter, with all losses in the resistances included.
+The resistance is in the matrices $A_1$ and $A_2$. No new derivation is necessary.
 
 ## 71. Small Signal Model to Get AC Transfer Function
 **Click 1:** transform the small-signal equation with $s$: $(sI - A)\,\tilde x = [\dots]\,\tilde d$. Solve for $\tilde x$ and put it into the output equation $\tilde v_o = C\tilde x + (C_1 - C_2)X\,\tilde d$:
@@ -556,6 +565,11 @@ $$T_p(s) = C[sI-A]^{-1}[(A_1-A_2)X + (B_1-B_2)V_d] + (C_1-C_2)X$$
 
 The last term stands outside the product, so ignore the extra bracket at the end of the slide. The poles of $T_p$ are the eigenvalues of $A$. They belong to the averaged circuit and depend on the load and, for boost and flyback, also on $D$.
 
+The figure shows the formula for a buck and a boost converter with the same parts (12 V, 50 µH, 100 µF, 6 Ω, $D=0.5$).
+
+- **Buck:** $A_1=A_2$. Two poles, the phase ends at $-180°$.
+- **Boost:** $A_1\ne A_2$, the term $(A_1-A_2)X$ stays. It brings a zero in the right half plane, at 4.8 kHz. The phase falls to $-270°$ although the gain falls more slowly. The resonance is lower because the filter is connected to the output only half of the time.
+
 ## 72. Small Signal Model: Test with the Ideal Buck
 A formula with matrices is easy to use wrongly. Test it with a converter whose answer you know.
 
@@ -563,7 +577,11 @@ A formula with matrices is easy to use wrongly. Test it with a converter whose a
 
 **Click 3:** the terms with $A_1 - A_2$ and $C_1 - C_2$ vanish, and $B_1 - B_2 = B_1 = [\,1/L \;\; 0\,]^T$.
 
-**Clicks 4 and 5:** invert the $2\times2$ matrix: exchange the diagonal elements, change the sign of the others and divide by the determinant $\Delta$. The row $C = [\,0 \;\; 1\,]$ selects the second line and $B_1$ the first column, so only the element $1/C$ remains. This is the transfer function that we found from the averaged switch and the voltage divider, with $V_d$ in place of $V_s$.
+**Click 4:** invert the $2\times2$ matrix: exchange the diagonal elements, change the sign of the others and divide by the determinant $\Delta$.
+
+**Click 5:** the row $C = [\,0 \;\; 1\,]$ selects the second line and $B_1$ the first column, so only the element $1/C$ remains. This is the same transfer function as from the averaged switch.
+
+The figure tests the result against a simulation of the switching circuit (8 V, 5 µH, 2 mF, here at 50 kHz so that the ripple can be seen). The duty cycle makes a small step. The dashed line is the answer of $T_p$. It passes through the middle of the ripple of $i_L$ and lies on $v_o$. The final value rises by $V_d\,\Delta d$. A larger $R$ means less damping, and the output rings longer.
 
 ## 73. Example (Mohan 10-1)
 **Click 1:** the state variables are $x_1$, the inductor current, and $x_2$, the voltage on the ideal part of the capacitor, without the drop on $r_C$.

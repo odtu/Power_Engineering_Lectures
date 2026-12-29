@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buck-boost, Ćuk, SEPIC and four-switch converter: input and output currents</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// All four: 24 V in, 3 A out, 100 kHz, every inductor 80 µH, lossless, same duty cycle D = Vo/(Vd + Vo). The four-switch converter runs S1 + S3 against S2 + S4.
+const VD = 24, IO = 3, T = 10, L = 80;                                            // V, A, µs, µH
+const TOP = 86, BOT = 206;
+Anim({ w: 1200, h: 560, speed: 1,
+  controls: { vo: ['Output voltage', 6, 48, 2, 12, ' V'] },
+  info: (p) => { const D = p.vo / (VD + p.vo); return `24 V ${p.vo < VD ? 'down' : p.vo > VD ? 'up' : ''} to ${p.vo} V, 3 A: <b>D = ${D.toFixed(2)}</b> in all four. Only the Ćuk has an inductor on both sides, so only its input <b>and</b> output currents are smooth.`; },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, P = Parts(g), D = p.vo / (VD + p.vo), RI = C.red, RO = C.orange, per = 4, u = (t / per) % 2, ph = u % 1, on = ph < D, dI = VD * D * T / L, IIN = IO * D / (1 - D), IL = IIN + IO;
+    const tri = (s, avg, k = 1) => { s = ((s % 1) + 1) % 1; return avg + k * dI * (s < D ? s / D - .5 : .5 - (s - D) / (1 - D)); }; // s in periods, on first
+    const isOn = (s) => ((s % 1) + 1) % 1 < D, ymax = Math.max(6, Math.ceil((IL + dI / 2 + .3) / 2) * 2);
+    const conv = [
+      { name: 'Buck-boost', out: 'output inverted', inv: true, fin: (s) => (isOn(s) ? tri(s, IL) : 0), fout: (s) => (isOn(s) ? 0 : tri(s, IL)), tag: [0, 0], parts: '1 switch, 1 diode, 1 inductor', v: `switch blocks ${VD + p.vo} V` },
+      { name: 'Ćuk', out: 'output inverted', inv: true, fin: (s) => tri(s, IIN), fout: (s) => tri(s, IO), tag: [1, 1], parts: '1 switch, 1 diode, 2 inductors', v: `C_1: ${VD + p.vo} V, switch blocks ${VD + p.vo} V` },
+      { name: 'SEPIC', out: 'output positive', inv: false, fin: (s) => tri(s, IIN), fout: (s) => (isOn(s) ? 0 : tri(s, IL, 2)), tag: [1, 0], parts: '1 switch, 1 diode, 2 inductors', v: `C_1: ${VD} V, switch blocks ${VD + p.vo} V` },
+      { name: 'Four-switch', out: 'output positive', inv: false, fin: (s) => (isOn(s) ? tri(s, IL) : 0), fout: (s) => (isOn(s) ? 0 : tri(s, IL)), tag: [0, 0], parts: '4 switches, 1 inductor', v: `they block ${VD} V or ${p.vo} V` } ];
+    conv.forEach((c, k) => {
+      const X = 300 * k, q = (a, b) => [X + a, b], w = (...z) => P.wire(...z.map((e) => q(...e))), xs = 34, xo = 232, xr = 270;
+      if (k) g.line([[X, 8], [X, 552]], '#dddddd', 1.2);
+      g.text(c.name, X + 150, 16, { size: 23, bold: true, align: 'center' }); g.text(c.out, X + 150, 42, { size: 17, align: 'center', color: c.inv ? C.red : C.green, bold: true });
+      // current bands: r = input side (red), o = output side (orange)
+      const band = (pts, i, col) => { if (i < .02) return; pts = pts.map((e) => q(...e)); x.globalAlpha = .25; g.line(pts, col, 10); x.globalAlpha = 1; band.f.push([pts, i, col]); }; band.f = [];
+      const ic = c.fin(u), oc = c.fout(u);
+      if (k === 0) {
+        if (on) band([[xs, 124], [xs, TOP], [132, TOP], [132, BOT], [xs, BOT], [xs, 168]], ic, RI); else band([[132, TOP], [132, BOT], [xr, BOT], [xr, TOP], [132, TOP]], oc, RO);
+        w([xs, 126], [xs, TOP], [48, TOP]); P.sw(q(48, TOP), q(112, TOP), on); w([112, TOP], [150, TOP]); P.ind(q(132, TOP), q(132, BOT), C.ink, -1); P.diode(q(xo - 14, TOP), q(150, TOP), !on); w([xo - 14, TOP], [xr, TOP]); P.dot(q(132, TOP), q(132, BOT));
+      } else if (k === 3) {
+        if (on) band([[xs, 124], [xs, TOP], [178, TOP], [178, BOT], [xs, BOT], [xs, 168]], ic, RI); else band([[104, BOT], [104, TOP], [xr, TOP], [xr, BOT], [104, BOT]], oc, RO);
+        w([xs, 126], [xs, TOP], [44, TOP]); P.sw(q(44, TOP), q(96, TOP), on); w([96, TOP], [104, TOP]); P.ind(q(104, TOP), q(178, TOP), C.ink, 1); w([178, TOP], [180, TOP]); P.sw(q(180, TOP), q(xo, TOP), !on); w([xo, TOP], [xr, TOP]);
+        P.sw(q(104, TOP + 26), q(104, BOT - 26), !on); w([104, TOP], [104, TOP + 26]); w([104, BOT - 26], [104, BOT]); P.sw(q(178, TOP + 26), q(178, BOT - 26), on); w([178, TOP], [178, TOP + 26]); w([178, BOT - 26], [178, BOT]); P.dot(q(104, TOP), q(104, BOT), q(178, TOP), q(178, BOT));
+      } else {
+        const a = 108, b = 160;                                                    // switch node, node behind C1
+        if (on) band([[xs, 124], [xs, TOP], [a, TOP], [a, BOT], [xs, BOT], [xs, 168]], ic, RI); else band(k === 1 ? [[xs, 124], [xs, TOP], [b, TOP], [b, BOT], [xs, BOT], [xs, 168]] : [[xs, 124], [xs, TOP], [xr, TOP], [xr, BOT], [xs, BOT], [xs, 168]], ic, RI);
+        if (k === 1) band(on ? [[xr, TOP], [a, TOP], [a, BOT], [xr, BOT], [xr, TOP]] : [[xr, TOP], [b, TOP], [b, BOT], [xr, BOT], [xr, TOP]], oc, RO);
+        else band(on ? [[b, TOP], [a, TOP], [a, BOT], [b, BOT], [b, TOP]] : [[b, BOT], [b, TOP], [xr, TOP], [xr, BOT], [b, BOT]], tri(u, IO), RO);
+        w([xs, 126], [xs, TOP], [40, TOP]); P.ind(q(40, TOP), q(a, TOP)); P.sw(q(a, BOT), q(a, TOP), on); P.cap(q(a, TOP), q(b, TOP), C.purple); g.text('C_1', ...q(134, TOP + 30), { math: true, size: 20, align: 'center', color: C.purple });
+        if (k === 1) { P.diode(q(b, TOP), q(b, BOT), !on); P.ind(q(b, TOP), q(xo, TOP)); } else { P.ind(q(b, TOP), q(b, BOT), C.ink, -1); P.diode(q(b, TOP), q(xo, TOP), !on); }
+        w([xo, TOP], [xr, TOP]); P.dot(q(a, TOP), q(a, BOT), q(b, TOP), q(b, BOT));
+      }
+      P.src(q(xs, 166), q(xs, 126)); w([xs, 166], [xs, BOT], [xr, BOT]); P.cap(q(xo, TOP), q(xo, BOT)); P.res(q(xr, TOP), q(xr, BOT)); P.dot(q(xo, TOP), q(xo, BOT));
+      for (const [pts, i, col] of band.f) g.flow(pts, 13 * i * t, col, 26, 4.2);
+      g.text(c.inv ? '−' : '+', X + 287, TOP + 6, { color: C.blue, size: 24, align: 'center' }); g.text(c.inv ? '+' : '−', X + 287, BOT - 6, { color: C.blue, size: 24, align: 'center' });
+      // waveforms: two periods, same scale in all columns
+      [[c.fin, RI, 'i_{in}', 268, c.tag[0]], [c.fout, RO, 'i_{out}', 394, c.tag[1]]].forEach(([f, col, name, y, ok]) => {
+        const a = g.axes(X + 46, y, 216, 84, [0, 2], [0, ymax], '', ''); x.fillStyle = 'rgba(207,10,44,.06)'; for (const n of [0, 1]) x.fillRect(a.X(n), y, a.X(D) - a.X(0), 84);
+        const pts = []; for (let i = 0; i <= 400; i++) pts.push([i / 200, f(Math.min(i / 200, 1.9999))]); const z = pts.map((e) => a.at(...e)); x.globalAlpha = .2; g.poly([a.at(0, 0), ...z, a.at(2, 0)], col); x.globalAlpha = 1; g.line(z, col, 3);
+        g.text(name, X + 40, y - 14, { math: true, size: 21, color: col, align: 'right' }); g.text(String(ymax), X + 38, y + 6, { size: 16, align: 'right' }); g.text('0', X + 38, y + 84, { size: 16, align: 'right' }); g.text(ok ? 'smooth' : 'chopped', X + 262, y - 14, { size: 19, bold: true, align: 'right', color: ok ? C.green : C.red });
+        a.cursor(u); a.dot(u, f(u), col); g.text('A', X + 38, y + 44, { size: 16, align: 'right', color: C.grey });
+      });
+      g.text('switch on', X + 46 + 54 * 2 * D, 368, { size: 15, align: 'center', color: C.red }); g.text('t', X + 288, 492, { math: true, size: 18 });
+      g.text(c.parts, X + 150, 516, { size: 17, align: 'center' }); g.text(c.v, X + 150, 541, { size: 17, align: 'center', color: C.blue });
+    });
+  } });
+</script>
+</body>
+</html>

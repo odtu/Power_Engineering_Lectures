@@ -6,6 +6,8 @@ The two links repeat self inductance and mutual inductance.
 ## 3. Inductance
 A short repetition: $L$ is the flux linkage per ampere, and for a linear core $L = N^2/\mathcal{R}$. The slide writes the reluctance as $R$. Do not read it as a resistance.
 
+**The figure:** the current $I$ drives the flux $\Phi$ through the core. The flux passes through all $N$ turns, so the flux linkage is $\lambda = N\Phi$. The slope of $\lambda$ over $I$ is the inductance. The numbers belong to a core that this lecture uses several times: 200 turns, 25 cm², 0.5 m of iron with $\mu_r=4000$ and a gap of 1 mm. The reluctance is 358 000 A/Wb, so $L = 200^2/358\,000 = 0.11$ H.
+
 Today the same formula is seen from the side of energy. A small $\mathcal{R}$ gives a large $L$. Whether it also gives a large stored energy is another question, and the answer will surprise you.
 
 ## 4. Magnetic Energy
@@ -70,20 +72,22 @@ Watch the violet curve, the integral $\int H\,dB$. In each half cycle it climbs 
 At $H_{max} = 220$ A/m the core loses 225 J/m³ per cycle. Compare the red and green areas at 60 A/m and at 400 A/m. Beyond the knee the loop area hardly grows any more, because $B$ can no longer increase.
 
 ## 11. Example
-The example is solved on the board. Here is one with the core we know: $l = 0.5$ m, $A = 25$ cm², $\mu_r = 4000$, 5 turns with 10 A, and a gap of 3 mm.
+The core we know: $l = 0.5$ m, $A = 25$ cm², $\mu_r = 4000$, 5 turns with 10 A, and a gap of 3 mm. The flux density is $B = 0.0201$ T in the core and in the gap.
 
-$B = 0.0201$ T in the core and in the gap. The energies are
+**Click 1.** The energies are
 
 $$W_{gap} = \frac{B^2}{2\mu_0}Ag = 1.21\ \text{mJ}, \qquad W_{core} = \frac{B^2}{2\mu_0\mu_r}Al = 0.05\ \text{mJ}$$
 
-The gap has less than 1 % of the volume and holds 96 % of the energy. Check: $L = 25/995\,000 = 25.1$ µH and $\frac12Li^2 = 1.26$ mJ, the sum of both.
+The two columns of the figure compare volume and energy. The gap has less than 1 % of the volume and holds 96 % of the energy. The reason is $\mu_r$: at the same $B$, one litre of air stores 4000 times more than one litre of this iron.
+
+**Click 2.** Check: $L = 25/995\,000 = 25.1$ µH and $\frac12Li^2 = 1.26$ mJ, the sum of both.
 
 ## 12. Magnetic Materials
-The rest of the lecture compares core materials. For each one ask four questions:
+The rest of the lecture compares core materials. The figure shows typical magnetization curves. The axis of $H$ is logarithmic.
 
-- How much flux density can it carry before it saturates?
-- How large is its permeability?
-- How much does it lose at my frequency?
+- **How much flux density can it carry before it saturates?** Read the height at the right: silicon steel 2 T, ferrite only 0.4 T.
+- **How large is its permeability?** Read how far to the left the curve rises: nanocrystalline material needs the smallest field. The powder core needs far more field than the others, because it has many small gaps inside.
+- How much does it lose at my frequency? The figure cannot show this. It is the reason why ferrite is used in spite of its low saturation.
 - What does it cost, and in what shapes can I buy it?
 
 No material wins all four. The choice depends first of all on the frequency.
@@ -154,11 +158,17 @@ One gap in a toroid has two disadvantages. The outstanding feature of a toroid, 
 Gapped toroids are common in current sensors: a Hall element in the slot measures $B$, which is proportional to the current through the ring.
 
 ## 22. Inductor with an air gap, live
-The page designs a 100 µH inductor for 5 A with a ripple of 1.5 A, on a ferrite E core. It needs 24 turns and a gap of 0.56 mm. The peak flux density is 0.29 T, just below the limit.
+The core of this lecture: 200 turns, 25 cm², 0.5 m of iron with $\mu_r=4000$ that saturates at 1.4 T. The shaded area between the curve and the $\lambda$ axis is the stored energy, $W=\int i\,d\lambda$. The bar on the right divides it: grey in the iron, orange in the gap.
 
-The energy at the peak current is $\frac12\cdot100\,\mu\text{H}\cdot5.75^2 = 1.65$ mJ, nearly all of it in the small gap.
+**Start with the gap at zero.** The curve is steep, and already 0.7 A saturate the core. The area is small: 0.25 J at most. More current gives almost no more flux.
 
-Reduce the number of turns below 24. $B$ rises above the chosen limit, and below 18 turns the core saturates (0.39 T). Take more turns: $B$ falls, the gap becomes longer, and the copper loss rises. Then choose a larger core and see that fewer turns are enough.
+**Now open the gap to 1 mm.** The curve becomes flatter, because the gap needs most of the ampere-turns. The core stands 6.3 A, and the area grows to 2.2 J. The flux at the limit is the same in both cases. Almost 90 % of the energy is in the gap, which has 0.2 % of the volume.
+
+**With 2 mm** the limit is about 4.1 J, but the inductance falls again by almost one half. So the gap is a choice: long enough that the peak current does not saturate the core, but not longer.
+
+The red dashed line is the largest energy for this gap before the iron saturates. Fringing is neglected.
+
+The link opens a design page for a real ferrite core: choose the number of turns and see the flux density and the gap that belongs to it.
 
 ## 23. A Better Solution?
 **Click 1.** Do not make one large gap, but millions of tiny ones. The core is pressed from fine particles of an iron alloy. Each particle has an insulating coating. On its way around the ring the flux must cross one thin layer of insulation after the other, and together they act like an air gap.
@@ -191,14 +201,18 @@ Read a point: at 10 kHz and 100 mT, Kool Mµ loses about 39 mW/cm³, steel A abo
 Always compare core losses at the same frequency and the same peak flux density.
 
 ## 27. Distributed Gap Cores
-The table orders four powder materials. Go to the left for lower losses and a wider choice of permeability, to the right for lower cost. Go down for a better behaviour under DC current, that is for a higher saturation flux density.
+The figure compares four powder materials with the same permeability of 60. The data are from the 2024 powder core catalogue of Magnetics.
 
-- **MPP:** lowest loss, for filters with little DC current.
-- **Kool Mµ:** cheaper, the usual choice.
-- **High Flux** (nickel-iron): saturates at about 1.5 T, for a large DC current.
-- **XFlux** (silicon-iron): similar saturation, cheaper, with higher loss.
+**Left:** DC bias performance tells how much of the inductance is left when a large direct current flows. High Flux and XFlux keep 80 % at 8 kA/m, MPP at 4.8 and Kool Mµ at 3.6 kA/m. The reason is the saturation flux density: 1.5 and 1.6 T against 0.8 and 1.0 T.
 
-DC bias performance tells how much of the inductance is left when a large direct current flows.
+**Right:** loss at 50 kHz and 0.1 T, and the price relative to Kool Mµ.
+
+- **MPP:** lowest loss and highest price, for filters with little DC current.
+- **Kool Mµ:** low loss and cheap, the usual choice.
+- **High Flux** (nickel-iron): for a large DC current, expensive.
+- **XFlux** (silicon-iron): the same DC current for a low price, but with more than twice the loss.
+
+No material is the best in all three pictures. If the ripple is small, the loss does not matter much and XFlux is a good choice.
 
 ## 28. Distributed Gap vs. Gapped Ferrite
 **Click 1.** Compare the flux lines. On the left the lines run evenly in the material. There is no gap, so no flux leaves the core.

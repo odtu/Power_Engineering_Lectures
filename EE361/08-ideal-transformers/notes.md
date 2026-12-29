@@ -59,7 +59,11 @@ The two bars between the coils stand for the iron core. The text $a:1$ is the us
 
 The dots are not decoration. They mark the terminals that are positive at the same moment. A current into one dot and a current into the other dot make flux in the same direction.
 
-Exchange the dot on one side and the output voltage is reversed, a phase shift of 180°. This matters when you connect windings in series or in parallel, in three-phase connections, and in switched converters, where the dot decides when the diode conducts. With the dots wrong, two windings in parallel are a short circuit.
+**Upper circuit:** both dots are at the top. $v_S$ has the same phase as $v_P$ and is smaller by the ratio, here $a = 2$. $I_P$ enters at one dot, and $I_S$ leaves at the other.
+
+**Lower circuit:** only the dot of the secondary has moved to the bottom. The plus sign of $V_S$ is still at the top, so the voltage is now reversed, a phase shift of 180°. The real current leaves the winding at the dot, at the bottom.
+
+This matters when you connect windings in series or in parallel, in three-phase connections, and in switched converters, where the dot decides when the diode conducts. With the dots wrong, two windings in parallel are a short circuit.
 
 ## 10. Transformer with Load
 The same circuit with a source and a load, here with arrows for the voltages. The arrow points from the minus to the plus side. $E_P$ and $E_S$ are the induced voltages. In the ideal transformer they equal $V_P$ and $V_S$.

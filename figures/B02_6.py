@@ -20,15 +20,6 @@ def load_line():
         B = BR / (1 + MR * g / 10); Hm = -(BR - B) / (MU0 * MR); s = -MU0 * 10 / g; x = np.array([max(-960e3, 1.33 / s), 0]); ax.plot(x / 1e3, s * x, color=c, lw=2.4); ax.plot(Hm / 1e3, B, 'o', color=c, ms=11, zorder=5); print(g, B, Hm / 1e3); ax.annotate(f'{B:.2f} T', (Hm / 1e3, B), (0, 13), textcoords='offset points', color=c, va='bottom', ha='center', bbox=dict(fc='white', ec='none', pad=1)); ax.text(*q, f'$g$ = {g} mm', color=c, ha='center', va='center', bbox=dict(fc='white', ec='none', pad=1), fontsize=16)
     ax.text(-740, .13, 'magnet', color=BLUE, ha='center', va='center'); ax.text(-15, 1.24, '$B_r$', color=BLUE, ha='right', va='center', fontsize=20); return f
 
-@fig('EE361/B02_magnet_source')
-def magnet_source():
-    d = circuit(fontsize=21); d.add(elm.SourceV().endpoints((0, 0), (0, 2.6)).label(r'$\mathcal{F}_m$', loc='top', color=RED)); d += elm.Resistor().endpoints((0, 2.6), (0, 5.2)).label(r'$\mathcal{R}_m$', loc='top'); d += (a := elm.Line().at((0, 5.2)).to((3.4, 5.2))); d += current(a, r'$\Phi$', BLUE, start=False); d += elm.Line().at((3.4, 5.2)).to((6, 5.2)); d += elm.Resistor().endpoints((6, 5.2), (6, 0)).label(r'$\mathcal{R}_g$', loc='bottom'); d += elm.Line().at((6, 0)).to((0, 0)); q = [(-1.6, -.5), (1.1, -.5), (1.1, 5.7), (-1.6, 5.7), (-1.6, -.5)]; [d.add(elm.Line().at(u).to(v).color('#d9465c').linestyle('--')) for u, v in zip(q[:-1], q[1:])]; d += elm.Label().at((-.25, 6.1)).label('magnet', color='#d9465c', halign='center'); return d
-@fig('EE361/B02_magnet_coil')
-def magnet_coil():
-    """a 10 mm magnet and the winding with the same MMF, to scale"""
-    F = BR * LM / (MU0 * MR); A = F / (5 * .5); a = np.sqrt(A); print('F', F, 'window mm2', A, 'side', a, 'loss density W/dm3', 2.1e-8 * (5e6) ** 2 * .5 / 1e3); f, ax = canvas(8.4, 5, (-8, 122), (-20, 74)); h = 36
-    ax.add_patch(Rectangle((0, 12), h, 10, fc='#d9465c', ec=INK, lw=1.8)); ax.text(h / 2, 34, 'magnet', ha='center', va='center'); ax.text(h / 2, 2, '10 mm thick', ha='center', va='center'); x0 = 60; ax.add_patch(Rectangle((x0, 0), a, a, fc='#f6d9b0', ec=INK, lw=1.8)); n = 11; p = a / n; [ax.add_patch(Circle((x0 + p * (i + .5), p * (j + .5)), p * .42, fc=ORANGE, ec=INK, lw=.7)) for i in range(n) for j in range(n)]; ax.text(x0 + a / 2, a + 6, 'copper of a coil', ha='center', va='center'); ax.text(x0 + a / 2, -7, f'{a:.0f} mm $\\times$ {a:.0f} mm', ha='center', va='center'); ax.text(47, 16, '=', fontsize=30, ha='center', va='center'); return f
-
 @fig('EE361/B02_energy_product')
 def energy_product():
     f, (a, b) = plt.subplots(1, 2, figsize=(10.4, 5.6), sharey=True, gridspec_kw=dict(wspace=.3, width_ratios=[1.6, 1])); bh(a); Hc = BR / (MU0 * MR) / 1e3; a.add_patch(Rectangle((-Hc / 2, 0), Hc / 2, BR / 2, fc=ORANGE, alpha=.3, ec=ORANGE, lw=2)); a.plot(-Hc / 2, BR / 2, 'o', color=ORANGE, ms=11, zorder=5); a.annotate('$B_r/2$', (-Hc / 2, BR / 2), (-10, 8), textcoords='offset points', ha='right', color='#a85a00', fontsize=20); a.text(-Hc / 4, .3, 'area:\n273 kJ/m\u00b3', ha='center', va='center')

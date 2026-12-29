@@ -128,24 +128,31 @@ The green dashed curves belong to the start with full voltage, the red ones to t
 The area between the motor torque and the load torque accelerates the inertia. If this area becomes narrow, the start takes long and the rotor gets hot. If the motor curve touches the load curve, the motor stays at that speed.
 
 ## 18. Starting Methods in Numbers
-All rows are calculated with the equivalent circuit of the same 15 kW motor at standstill.
+Every column shows the same 15 kW, 400 V motor with delta windings. From top to bottom: the circuit, the torque and the line current against the speed. The large numbers belong to the speed of the slider. The width of the wires in the circuit follows the current. Grey is the direct start, dashed are the rated torque of 98 N·m and the rated current of 26 A.
 
-- **Rows 1 to 4** have 50 Hz. The slip is 1, the rotor current is almost reactive, and much current gives little torque. The torque is proportional to the square of the winding voltage.
-- **Auto-transformer against soft starter:** the soft starter takes more current for less torque, because it does not transform the current. Its advantages are the smooth ramp and the low price.
-- **Drive:** at 1.5 Hz the synchronous speed is 45 rpm. This is about the slip speed of rated operation (42 rpm). The rotor therefore sees rated conditions although it stands still. The voltage is only 14 V per phase, partly because of the drop on $R_1$.
+At standstill:
 
-The current in the last row is the motor current. The grid current of the drive is far smaller, because at standstill the motor takes only the power for the losses.
+- **Direct on line:** 139 A, but only 86 N·m.
+- **Auto-transformer, 65 %:** the motor takes 90 A, the line only 59 A, because the transformer also transforms the current. The torque is $0.65^2\cdot 86 = 36$ N·m.
+- **Star-delta:** each winding gets 231 V. Line current and torque are one third.
+- **Soft starter, 65 %:** the same torque as with the transformer, but the line has to carry the full motor current of 90 A. The advantages are the smooth ramp and the low price.
+- **Motor drive:** at 1.4 Hz the synchronous speed is 42 rpm, which is the slip speed of rated operation. The rotor sees rated conditions although it stands still. The motor gives 98 N·m with 26 A. The grid supplies only the losses, about 1.6 A.
+
+Move the **speed** slider. Transformer and star-delta change to full voltage at 80 % speed, and the current jumps. The soft starter raises its voltage with the speed. The drive keeps rated torque up to almost full speed, and the grid current grows with the power.
+
+Move the **starting voltage** to see that the torque falls with $V^2$. The curves are steady-state values of the equivalent circuit. The current of the soft starter is a sine wave here, without its harmonics. The power factor of the drive at the grid is taken as 0.95.
 
 ## 19. Four Ways to Start, live
-The page simulates the run-up of one motor with a fan load. The left plot shows the path of the operating point, the right plots show line current and speed against time. The grey current curve is always the direct start.
+The page simulates the run-up of the 15 kW motor with a fan load. The left plot shows the path of the operating point. The grey curve is the torque with full voltage, the thin blue curve the torque with the present voltage and frequency. The right plots show line current and speed against time. The grey current curve is always the direct start. All values are divided by the rated values.
 
 Try this:
 
-- Compare the peak currents: about 4.4 times full load for the direct start, much less with the V/f drive.
-- Choose star-delta and raise the fan load to 100 %. The motor climbs slowly in star, and the switch-over comes at a low speed with a large current peak.
-- Choose the soft starter and look at the torque. It is lower than with full voltage at every speed, because $T \propto V^2$.
+- Compare the peak currents: 5.3 times full load for the direct start, about 1.2 times with the V/f drive. For the drive the plot shows the motor current.
+- Choose star-delta. The thin blue curve has one third of the height. At the switch-over it jumps to the full curve.
+- Choose the V/f drive. The thin blue curve starts at the left and moves to the right with the frequency. The operating point stays on its steep part.
+- Choose star-delta and raise the fan load to 100 %. The motor climbs slowly in star, and the switch-over comes at a lower speed with a large current peak.
 
-The model leaves out the magnetizing current and the fast electrical transients.
+The model uses the steady-state circuit at every moment. It leaves out the fast electrical transients.
 
 ## 20. Starting Methods (Machine Side)
 The question sounds impossible, because source-side methods with a fixed frequency always lose torque with the current. The answer is hidden in the two formulas.
@@ -253,16 +260,16 @@ The horizontal axis has two scales, speed in percent and slip. The torque is pos
 The negative peak is larger than the positive one. In generator operation the voltage drop on the stator resistance has the opposite effect on the air-gap voltage.
 
 ## 31. Full Operating Range, live
-Move the speed slider through all three regions. The red arrow is the stator field, the blue arrow a mark on the rotor. The right side shows where the power goes.
+Move the speed slider through all three regions. The left picture shows the field (green) and the rotor (blue) turning. The right picture is the machine cut along its shaft, with the stator outside and the rotor cage inside. The arrows are the powers that meet in the rotor. Their widths follow the real size, the numbers are in percent of the air-gap power.
 
 The three powers always have the ratio
 
 $$P_{ag} : P_m : P_{cu,2} = 1 : (1-s) : s$$
 
 - At 85 % speed the slip is 0.15, so 15 % of the air-gap power heats the rotor.
-- Above 100 % both arrows turn round and the machine feeds the stator.
-- Below 0 % the shaft and the stator both send power into the rotor. All of it becomes heat.
-- At exactly 100 % the torque is zero.
+- Above 100 % the shaft arrow and the air-gap arrow turn round and the machine feeds the grid. The heat arrow never turns round.
+- Below 0 % the shaft and the grid both send power into the rotor. All of it becomes heat.
+- At exactly 100 % the torque and all powers are zero.
 
 ## 32. Operation Modes of Induction Motors
 The operating mode depends only on the slip:
@@ -273,13 +280,13 @@ The operating mode depends only on the slip:
 | Generating | $s<0$ | above $n_s$ |
 | Braking (plugging) | $s>1$ | against the field |
 
-Nothing changes in the machine or its connections between motoring and generating. Only the shaft speed decides. The next three slides follow the power through the machine in each mode.
+Nothing changes in the machine or its connections between motoring and generating. Only the shaft speed decides.
 
-The figure shows how the air-gap power $P_{ag}$, set to 100 %, divides in each mode. The numbers follow from $P_{cu,2}=sP_{ag}$ and $P_m=(1-s)P_{ag}$.
+The figure shows the machine cut along its shaft. The blue arrow is the power through the air gap, set to 100 %. The green arrow is the power of the shaft, the orange arrow the heat in the rotor. The widths have the same scale. The numbers follow from $P_{cu,2}=sP_{ag}$ and $P_m=(1-s)P_{ag}$.
 
 - $s=0.05$: 95 % goes to the shaft, 5 % heats the rotor.
-- $s=-0.05$: the shaft delivers 105 %. The rotor takes 5 % as heat, and 100 % crosses the air gap to the stator.
-- $s=2$: the stator and the shaft each deliver 100 %. The rotor has to take 200 % as heat.
+- $s=-0.05$: the turbine delivers 105 %. The rotor keeps 5 % as heat, and 100 % crosses the air gap to the stator.
+- $s=2$: the grid and the inertia each deliver 100 %. The rotor has to take 200 % as heat.
 
 ## 33. Motoring
 Follow the arrows from left to right.
@@ -302,7 +309,9 @@ Interchanging two stator leads reverses the rotating field at once. The rotor st
 
 $$s = \frac{-n_s - n}{-n_s} = 1 + \frac{n}{n_s} \approx 2$$
 
-The torque now acts against the rotation and brakes the motor. The mechanical power $P_m$ from the inertia and the air-gap power $P_{ag}$ from the grid both flow into the rotor and become heat. Stopping from no load by plugging heats the rotor with about three times the kinetic energy.
+**The left part of the figure** shows the crossed leads R and Y. The field (green) now turns clockwise, the rotor (blue) still anticlockwise. The torque pulls the rotor in the direction of the field and brakes it.
+
+**The right part** shows the power. The air-gap power $P_{ag}$ from the grid and the mechanical power $P_m$ from the inertia both flow into the rotor. Nothing leaves it except heat. Stopping from no load by plugging heats the rotor with about three times the kinetic energy.
 
 The supply must be opened at zero speed, or the motor starts in the reverse direction. A crane uses the same mode when the load pulls the rotor backwards.
 

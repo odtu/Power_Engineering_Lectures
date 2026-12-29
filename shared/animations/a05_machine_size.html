@@ -12,13 +12,15 @@
 <script src="a05_parts.js"></script>
 <script>
 // T = P / omega = B A 2 pi r^2 L  (slide "Torque of an Electric Machine"); aspect ratio q = D / L, so r^3 = T q / (4 pi B A)
-const calc = (p) => { const P = +p.P, w = +p.n * 2 * Math.PI / 60, T = P / w, s = p.B * p.A * 1e3, r = Math.cbrt(T * p.q / (4 * Math.PI * s)), D = 2 * r, L = D / p.q; return { P, w, T, s, r, D, L }; };
+const PW = [4e3, 1e4, 3e4, 1e5, 3e5, 1e6, 3e6, 7.5e6, 2e7], B = .6; // air-gap flux density: limited by saturation, nearly the same in all machines
+const calc = (p) => { const P = PW[p.P], w = +p.n * 2 * Math.PI / 60, T = P / w, s = B * p.A * 1e3, r = Math.cbrt(T * p.q / (4 * Math.PI * s)), D = 2 * r, L = D / p.q; return { P, w, T, s, r, D, L }; };
 const nice = (x) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)), si = (x, u) => (x >= 1e6 ? nice(x / 1e6) + ' M' : x >= 1e3 ? nice(x / 1e3) + ' k' : nice(x) + ' ') + u;
 Anim({
   w: 1000, h: 400,
-  controls: { P: { label: 'Power', options: { 4000: '4 kW', 100000: '100 kW', 1000000: '1 MW', 7500000: '7.5 MW' }, value: '7500000' }, n: { label: 'Speed (rpm)', options: { 12: '12', 150: '150', 1500: '1500', 3000: '3000' }, value: '12' },
-    B: ['B̄', .3, .8, .05, .6, ' T'], A: ['Ā', 10, 100, 5, 40, ' kA/m'], q: ['D/L', .3, 15, .1, 10, ''] },
+  controls: { n: { label: 'Speed (rpm)', options: { 12: '12', 150: '150', 1500: '1500', 3000: '3000' }, value: '12' },
+    P: ['Power', 0, 8, 1, 7, ''], A: ['Ā', 10, 100, 5, 40, ' kA/m'], q: ['D/L', .3, 15, .1, 10, ''] },
   draw(g, t, p) {
+    document.querySelector('.sl b').textContent = si(PW[p.P], 'W').replace('.00 ', ' ').replace('.0 ', ' ').replace('.50', '.5');
     const { C } = g, m = calc(p), k = Parts(g), H = 1.75, big = Math.max(m.D * 1.12, H), sc = Math.min(285 / big, 285 / Math.max(m.L, .01)), R = m.r * sc, L = m.L * sc, base = 345, u = H * sc, cx = Math.max(60 + .4 * u + R * 1.12, 200), cy = base - R * 1.12, X = Math.max(cx + R * 1.12 + 70, cx + 120);
     // turning speed on the screen: slowed down and compressed, so that 12 and 3000 rpm can both be seen
     const th = t * .35 * Math.sqrt(m.w);

@@ -39,7 +39,7 @@ def _lines(ax, f, n, dense=1, **kw):
     x, y, A = f; c = W / 2; mid = float(at(f, W / 2, c)); a0, a1 = float(at(f, W, c)), float(at(f, W - LW, c)); lo, hi = sorted((A.min(), A.max())); s = mid / n; b0, b1 = sorted((a0, a1)); grid = lambda d: (np.arange(int(lo / d) - 2, int(hi / d) + 2) + .5) * d
     for q in [*(v for v in grid(s) if b0 < v < b1), *(v for v in grid(s / dense) if not b0 < v < b1)]:
         if not lo < q < hi: continue
-        col = PURPLE if q > mid or q < 0 else BLUE if min(a0, a1) < q < max(a0, a1) else ORANGE
+        col = PURPLE if q > mid or q < 0 else GREEN if min(a0, a1) < q < max(a0, a1) else ORANGE
         ax.contour(x, y, A.T, levels=[q], colors=[col], linewidths=kw.get('lw', 1.6), linestyles='solid', zorder=5)
 def _core2(ax):
     c = W / 2; ax.add_patch(Polygon([(0, 0), (W, 0), (W, c - G / 2), (W - LW, c - G / 2), (W - LW, LW), (LW, LW), (LW, W - LW), (W - LW, W - LW), (W - LW, c + G / 2), (W, c + G / 2), (W, W), (0, W)], fc=STEEL, ec=INK, lw=1.8, zorder=1))
@@ -57,7 +57,7 @@ def leakage():
     for x, s in ((-t, 'o'), (LW, 'x')):
         for k in range(5):
             q = COIL['y0'] + (k + .5) * h / 5; ax.add_patch(Circle((x + t / 2, q), 5.2, fc='#f4b66a', ec=INK, lw=1.3, zorder=7)); ax.plot(x + t / 2, q, '.' if s == 'o' else 'x', color=INK, ms=7, mew=1.6, zorder=8)
-    ax.set_xlim(-56, 238); ax.set_ylim(-24, 218); _t(ax, 87, 206, 'main flux', BLUE); _t(ax, -27, 160, 'leakage', PURPLE, bbox=dict(fc='white', ec='none', pad=2), zorder=9); _t(ax, 87, -16, 'purple and orange lines drawn 4 times denser', GREY, fontsize=14, bbox=dict(fc='white', ec='none', pad=1), zorder=9); _t(ax, 206, 160, 'fringing', ORANGE, bbox=dict(fc='white', ec='none', pad=2), zorder=9); return f
+    ax.set_xlim(-56, 238); ax.set_ylim(-24, 218); _t(ax, 87, 206, 'main flux', GREEN); _t(ax, -27, 160, 'leakage', PURPLE, bbox=dict(fc='white', ec='none', pad=2), zorder=9); _t(ax, 87, -16, 'purple and orange lines drawn 4 times denser', GREY, fontsize=14, bbox=dict(fc='white', ec='none', pad=1), zorder=9); _t(ax, 206, 160, 'fringing', ORANGE, bbox=dict(fc='white', ec='none', pad=2), zorder=9); return f
 
 @fig('EE361/B01_leakage_circuit')
 def leakage_circuit():
@@ -67,5 +67,5 @@ def leakage_circuit():
     wire(ax, (.6, 0), (.6, 5), (8.6, 5), (8.6, 0), (.6, 0)); wire(ax, (5.2, 5), (5.2, 0), color=PURPLE); [ax.plot(5.2, y, 'o', color=INK, ms=7, zorder=5) for y in (0, 5)]
     ax.add_patch(Circle((.6, 2.5), .62, fc='white', ec=INK, lw=2.2, zorder=4)); _t(ax, -.3, 2.5, '$NI$', ha='right', fontsize=20); _t(ax, .15, 3.45, '+'); _t(ax, .15, 1.55, '\u2212')
     res(2.6, 5, r'$\mathcal{R}_c$', v=False); res(5.2, 2.5, r'$\mathcal{R}_l$', PURPLE); res(8.6, 2.5, r'$\mathcal{R}_g$')
-    vec(ax, (3.6, 5), (4.6, 5), color=BLUE); _t(ax, 4.15, 5.65, r'$\Phi$', BLUE, fontsize=20); vec(ax, (5.2, 4.7), (5.2, 3.7), color=PURPLE); _t(ax, 4.65, 4.1, r'$\Phi_l$', PURPLE, fontsize=20); vec(ax, (6.5, 5), (7.5, 5), color=BLUE); _t(ax, 7.0, 5.65, r'$\Phi_g$', BLUE, fontsize=20); return f
+    vec(ax, (3.6, 5), (4.6, 5), color=GREEN); _t(ax, 4.15, 5.65, r'$\Phi$', GREEN, fontsize=20); vec(ax, (5.2, 4.7), (5.2, 3.7), color=PURPLE); _t(ax, 4.65, 4.1, r'$\Phi_l$', PURPLE, fontsize=20); vec(ax, (6.5, 5), (7.5, 5), color=GREEN); _t(ax, 7.0, 5.65, r'$\Phi_g$', GREEN, fontsize=20); return f
 if __name__ == '__main__': report()

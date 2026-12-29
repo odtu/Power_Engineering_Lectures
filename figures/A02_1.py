@@ -82,11 +82,11 @@ def short_coil():
     for L in field(loops, (.35, .85, 1.2, 1.42), 9, 9):
         X, Y = -L[:, 1], L[:, 0]; closed = np.hypot(X[0] - X[-1], Y[0] - Y[-1]) < .1; i = np.argmax(Y)
         for m in (1, -1):
-            ax.plot(X, m * Y, color=BLUE, lw=2, zorder=4)
-            if closed: tip(ax, (X[i], m * Y[i]), (1, 0), BLUE, 18, 4.2)
+            ax.plot(X, m * Y, color=GREEN, lw=2, zorder=4)
+            if closed: tip(ax, (X[i], m * Y[i]), (1, 0), GREEN, 18, 4.2)
             else:
-                for q in (3.2, -3.4): j = np.argmin(abs(X - q) + 9 * (Y > 3)); tip(ax, (X[j], m * Y[j]), (X[j + 2] - X[j - 2], m * (Y[j + 2] - Y[j - 2])), BLUE, 18, 4.2)
-    ax.text(.05, 4.05, r'$\Phi$', color=BLUE, fontsize=22, ha='center'); return f
+                for q in (3.2, -3.4): j = np.argmin(abs(X - q) + 9 * (Y > 3)); tip(ax, (X[j], m * Y[j]), (X[j + 2] - X[j - 2], m * (Y[j + 2] - Y[j - 2])), GREEN, 18, 4.2)
+    ax.text(.05, 4.05, r'$\Phi$', color=GREEN, fontsize=22, ha='center'); return f
 
 @fig('EE361/A02_kirchhoff')
 def kirchhoff():

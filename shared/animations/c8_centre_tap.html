@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Centre tap or bridge: the same output, different stress</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c8_parts.js"></script>
+<script>
+// Both make 5 V, 20 A (constant load current). V = RMS voltage of one half winding, or of the bridge winding: 0.9 V = 5 V. Schottky drop 0.5 V, neglected in the waveforms.
+const VO = 5, IO = 20, VR = VO * Math.PI / (2 * Math.SQRT2), VP = VR * Math.SQRT2, TP = 2 * Math.PI;
+Anim({ w: 830, h: 500, speed: 1,
+  info: () => 'Both circuits give 5 V and 20 A. The better value is green.',
+  draw(g, t) {
+    const S = C8(g), { C, ctx: x } = g, th = (t * 1.1) % (2 * TP), v = Math.sin(th), pos = v >= 0, ph = 46 * t, col = C.red;
+    const winding = (X, y0, y1, face, n) => { const r = (y1 - y0) / 2 / n; x.beginPath(); for (let i = 0; i < n; i++) x.arc(X, y0 + (2 * i + 1) * r, r, -Math.PI / 2, Math.PI / 2, face < 0); x.strokeStyle = C.orange; x.lineWidth = 3; x.stroke(); };
+    const core = (a, b, y0, y1) => { for (const q of [-3.5, 3.5]) g.line([[(a + b) / 2 + q, y0], [(a + b) / 2 + q, y1]], C.ink, 2.2); };
+    const head = (X, a, b) => { g.text(a, X, 14, { size: 23, bold: true }); };
+    head(20, 'Centre tap'); head(440, 'Bridge'); g.line([[415, 4], [415, 200]], '#dddddd', 1.2);
+    // --- centre tap: current leaves the winding end that is positive, returns at the tap
+    { const p = 96, s = 132, y0 = 50, ym = 114, y1 = 178, k = 300, L = 362, col1 = col;
+      S.path(pos ? [[s, ym], [s, y0], [k, y0], [L, y0], [L, ym], [s, ym]] : [[s, ym], [s, y1], [k, y1], [k, y0], [L, y0], [L, ym], [s, ym]], ph, col1);
+      S.wire([s, y0], [k, y0], [L, y0], [L, ym], [k + 8, ym]); S.wire([k - 8, ym], [s, ym]); g.arc(k, ym, 8, 0, Math.PI, C.ink, 2.3); S.wire([s, y1], [k, y1], [k, y0]); S.wire([34, 72], [p, 72]); S.wire([34, 156], [p, 156]); S.wire([34, 72], [34, 156]); S.dots();
+      S.ac(34, 114); winding(p, 72, 156, 1, 5); winding(s, y0, ym, -1, 4); winding(s, ym, y1, -1, 4); core(p + 8, s - 8, y0, y1); S.node([s, ym], [k, y0]);
+      g.circle(p - 10, 80, 4, C.ink); g.circle(s + 12, y0 + 10, 4, C.ink); g.circle(s + 12, ym + 12, 4, C.ink);
+      S.diode([192, y0], [240, y0], pos, C.red); S.diode([192, y1], [240, y1], !pos, C.red); g.text('D_1', 216, y0 - 22, { math: true, align: 'center', color: pos ? C.red : C.ink }); g.text('D_2', 216, y1 - 22, { math: true, align: 'center', color: pos ? C.ink : C.red });
+      S.isrc([L, y0], [L, ym], 16); g.text('20 A', L + 22, 82, { size: 17, color: C.red }); g.text('V', s + 24, 84, { math: true, size: 19, color: C.blue }); g.text('V', s + 24, 148, { math: true, size: 19, color: C.blue }); }
+    // --- bridge
+    { const p = 516, s = 552, y0 = 40, y1 = 188, ya = 72, yb = 156, a = 640, b = 706, L = 780;
+      S.path(pos ? [[s, yb], [s, ya], [a, ya], [a, y0], [L, y0], [L, y1], [b, y1], [b, yb], [s, yb]] : [[s, ya], [s, yb], [b, yb], [b, y0], [L, y0], [L, y1], [a, y1], [a, ya], [s, ya]], ph, col);
+      S.wire([s, ya], [a, ya]); S.wire([s, yb], [a - 8, yb]); g.arc(a, yb, 8, 0, Math.PI, C.ink, 2.3); S.wire([a + 8, yb], [b, yb]); S.wire([a, y0], [a, y1], [L, y1], [L, y0], [a, y0]); S.wire([b, y0], [b, y1]); S.wire([454, ya], [p, ya]); S.wire([454, yb], [p, yb]); S.wire([454, ya], [454, yb]); S.dots();
+      S.ac(454, 114); winding(p, ya, yb, 1, 5); winding(s, ya, yb, -1, 5); core(p + 8, s - 8, ya - 8, yb + 8); S.node([a, ya], [b, yb], [b, y0], [b, y1]); g.circle(p - 10, ya + 8, 4, C.ink); g.circle(s + 10, ya + 10, 4, C.ink);
+      const D = (X, n, w0, w1, on, side) => { S.diode([X, w1], [X, w0], on, C.red); g.text('D_' + n, X + side * 14, (w0 + w1) / 2 + 2, { math: true, size: 19, align: side < 0 ? 'right' : 'left', color: on ? col : C.ink }); };
+      D(a, 1, 40, 64, pos, -1); D(b, 3, 78, 114, !pos, -1); D(a, 4, 162, 186, !pos, -1); D(b, 2, 160, 186, pos, 1); S.isrc([L, 88], [L, 138], 16); g.text('20 A', L - 22, 114, { size: 17, color: C.red, align: 'right' }); g.text('V', s + 22, 114, { math: true, size: 19, color: C.blue }); }
+    // --- waveforms, same scale left and right
+    const pane = (X, vk, iPos) => { const w = 296, A = g.axes(X, 226, w, 74, [0, 2 * TP], [-17, 3], '', ''), B = g.axes(X, 330, w, 56, [0, 2 * TP], [-22, 22], '', '');
+      const vd = (q) => (Math.sin(q) >= 0 ? 0 : vk * VP * Math.sin(q)), is = (q) => (Math.sin(q) >= 0 ? IO : iPos ? 0 : -IO);
+      for (const j of [0, 1]) { const q = [[j * TP + Math.PI, 0]]; for (let i = 0; i <= 30; i++) { const u = j * TP + Math.PI * (1 + i / 30); q.push([u, vk * VP * Math.sin(u)]); } S.fill(A, q, C.blue, .13); }
+      A.plot(vd, C.blue, 2.8); B.plot(is, C.red, 2.8, 0, 2 * TP, 1200); g.line([[A.X(th), 222], [A.X(th), 388]], C.grey, 1.3, [5, 5]); A.dot(th, vd(th), C.blue); B.dot(th, is(th), C.red);
+      g.text('Voltage of D_1: blocks ' + (vk * VP).toFixed(1) + ' V', X + 10, 214, { size: 18, bold: true, color: C.blue }); g.text(iPos ? 'Upper half winding: half the time' : 'Winding: all the time', X + 10, 318, { size: 18, bold: true, color: C.red });
+      g.text('0', X - 8, A.Y(0), { size: 15, align: 'right', color: C.grey }); g.text('−' + (vk * VP).toFixed(1) + ' V', X - 6, A.Y(-vk * VP), { size: 15, align: 'right', color: C.blue }); g.text('20 A', X - 6, B.Y(IO) + 2, { size: 15, align: 'right', color: C.red }); if (!iPos) g.text('−20 A', X - 6, B.Y(-IO), { size: 15, align: 'right', color: C.red }); };
+    pane(72, 2, true); pane(502, 1, false);
+    // --- balance: bars to the left and to the right, the smaller one is better
+    const rows = [['Loss in the diodes', 10, 20, 'W', 20], ['A diode blocks', 2 * VP, VP, 'V', 2 * VP], ['Secondary winding', Math.PI / 2 * VO * IO, VR * IO, 'VA', Math.PI / 2 * VO * IO]];
+    rows.forEach(([n, a, b, u, m], i) => { const y = 418 + 32 * i, f = (z) => (z < 16 && z % 1 ? z.toFixed(1) : z.toFixed(0)) + ' ' + u, W = 200; g.text(n, 415, y, { size: 18, align: 'center' });
+      [[a, -1, a < b], [b, 1, b < a]].forEach(([z, d, good]) => { const X = 415 + d * 90, L = W * z / m; x.fillStyle = good ? C.green : '#b9bec7'; x.fillRect(d < 0 ? X - L : X, y - 11, L, 22); g.text(f(z), X + d * (L + 8), y, { size: 18, bold: good, align: d < 0 ? 'right' : 'left', color: good ? C.green : C.ink }); }); });
+  } });
+</script>
+</body>
+</html>

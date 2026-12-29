@@ -170,9 +170,9 @@ def conv_figure(kind):
         ax.plot([a, 4.4], [5.75, 4.6], color=GREY, lw=1.6); ax.plot([b, 14.4], [5.75, 4.6], color=GREY, lw=1.6)
         ax.text(3.6, -.75, 'Switch on' , ha='center', va='center', fontsize=19); ax.text(15.6, -.75, 'Switch off', ha='center', va='center', fontsize=19)
     return mix(d, (-.4, 20.8), (-1.2, 15), more)
-@fig('EE361/buck_converter_voltages', 'EE463/buck_converter_voltages', 'EE464/buck_converter_voltages')
+@fig('EE463/buck_converter_voltages', 'EE464/buck_converter_voltages')
 def buck_wave(): return conv_figure('buck')
-@fig('EE361/boost_on_off_voltage', 'EE463/boost_on_off_voltage', 'EE464/boost_on_off_voltage')
+@fig('EE463/boost_on_off_voltage', 'EE464/boost_on_off_voltage')
 def boost_wave(): return conv_figure('boost')
 
 @fig('EE361/boost_converter', 'EE463/boost_converter', 'EE464/boost_converter')

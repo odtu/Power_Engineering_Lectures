@@ -122,22 +122,26 @@
 
 <section class="slide" data-added data-title="Which Coil Sees the Shape of the Other Side?">
   <div class="sh"><div><div class="kicker"><b>Multiply-Excited Systems</b></div><h2>Which Coil Sees the Shape of the Other Side?</h2></div></div>
-  <div class="body l-text" style="--fs:1.22">
+  <div class="body l-stack" style="--fs:1.05; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_saliency.html?embed" title="Which coil sees the shape of the other side?" allowfullscreen></iframe></div>
+    </div>
     <div class="txt">
-      <table class="tb"><tbody>
-        <tr><th>Machine</th><th><span class="tex">L_{11}</span> (stator coil)</th><th><span class="tex">L_{22}</span> (rotor coil)</th><th>Torque with one coil</th></tr>
-        <tr data-step="1"><td>Round rotor, round stator</td><td>constant</td><td>constant</td><td>none</td></tr>
-        <tr data-step="2"><td>Round rotor, <b>salient stator</b></td><td>constant</td><td><b>depends on <span class="tex">\theta</span></b></td><td>only with coil 2: <span class="tex">\tfrac12 i_2^2\, \dfrac{dL_{22}}{d\theta}</span></td></tr>
-        <tr data-step="3"><td><b>Salient rotor</b>, round stator</td><td><b>depends on <span class="tex">\theta</span></b></td><td>constant</td><td>only with coil 1: <span class="tex">\tfrac12 i_1^2\, \dfrac{dL_{11}}{d\theta}</span></td></tr>
-      </tbody></table>
-      <div class="callout" data-step="4">A coil gives reluctance torque only if the <b>other</b> side is salient</div>
+      <div class="callout" data-step="1">A coil gives reluctance torque only if the <b>other</b> side is salient</div>
     </div>
   </div>
   <aside class="notes">
-    <p>The table collects the answers of the last three slides.</p>
-    <p>A coil moves together with its own iron. The poles on its own side always look the same to it. Only the shape of the opposite side changes in front of it when the rotor turns.</p>
+    <p>The live figure collects the answers of the last three slides. The three machines turn at the same speed. Only one coil carries current. The green arrows are the flux density in the air gap: long where the iron is near, faint where the gap is large. Below each machine are its two inductances and the torque.</p>
+    <p><strong>Current in coil 1, the stator coil.</strong> In the first two machines the green picture does not change when the rotor turns. <span class="tex">L_{11}</span> is constant and there is no torque. Only in the third machine the salient rotor turns through the field. The flux finds iron or air, <span class="tex">L_{11}</span> changes, and the rotor is pulled into line.</p>
+    <p><strong>Current in coil 2, the rotor coil.</strong> Now the field turns with the rotor. In the second machine it passes the stator poles, then the space between them. <span class="tex">L_{22}</span> changes and there is a torque. In the third machine the rotor poles turn together with the field, so the coil always sees the same picture. <span class="tex">L_{22}</span> is constant.</p>
+    <p>A coil moves together with its own iron. The poles on its own side always look the same to it. Only the shape of the opposite side changes in front of it.</p>
+    <ul>
+    <li>Salient stator: torque with coil 2 only, <span class="tex">T = \tfrac12 i_2^2\,dL_{22}/d\theta</span>.</li>
+    <li>Salient rotor: torque with coil 1 only, <span class="tex">T = \tfrac12 i_1^2\,dL_{11}/d\theta</span>.</li>
+    </ul>
     <p>If both sides were salient, both inductances would depend on <span class="tex">\theta</span>. The switched reluctance motor of the last lecture is built this way, with coils on the stator only.</p>
-    <p>The mutual inductance <span class="tex">M</span> is not in the table. It depends on <span class="tex">\theta</span> in all three machines, and it needs both currents to give torque. This is the topic of the next slides.</p>
+    <p>The mutual inductance <span class="tex">M</span> is not in the figure. It depends on <span class="tex">\theta</span> in all three machines, and it needs both currents to give torque. This is the topic of the next slides.</p>
+    <p>The curves are calculated from the drawn shape: a pole covers <span class="tex">100^\circ</span>, and the flux between the poles is 12 % of the flux under a pole.</p>
   </aside>
 </section>
 
@@ -302,7 +306,7 @@
 
 <section class="slide" data-added data-title="The Same Term Makes the Voltage">
   <div class="sh"><div><div class="kicker"><b>Multiply-Excited Systems</b></div><h2>The Same Term Makes the Voltage</h2></div></div>
-  <div class="body l-split even" style="--fs:1.0">
+  <div class="body l-split" style="--fs:.9; grid-template-columns:34fr 66fr">
     <div class="txt">
       <p class="t2">Coil 2 open, dc current <span class="tex">i_1</span> in coil 1: <span class="tex">\lambda_2 = M(\theta)\, i_1</span></p>
       <p class="t2" data-step="1">The rotor turns, <span class="tex">\theta = \omega t</span>: <span class="tex">v_2 = \dfrac{d\lambda_2}{dt} = i_1 \dfrac{dM}{d\theta}\,\omega</span></p>
@@ -311,17 +315,23 @@
       <p class="t3" data-step="4"><span class="tex">M_0</span> = 0.1 H, 10 A, 3000 rpm: <b>314 V peak, 50 Hz</b></p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B03_speed_voltage.svg" alt="Flux linkage of coil 2 and its induced voltage during rotation" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_motional_voltage.html?embed" title="Coil 2 turns in the field of coil 1" allowfullscreen style="--z:1.0"></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>The derivative <span class="tex">dM/d\theta</span> appears in the torque and in the voltage. This connects the two sides of an electrical machine.</p>
     <ul>
     <li><strong>Click 1:</strong> the current <span class="tex">i_1</span> is constant, so the flux linkage changes only because the rotor turns.</li>
-    <li><strong>Click 2:</strong> with <span class="tex">M = M_0\cos\theta</span> the voltage is <span class="tex">v_2 = -\omega M_0 i_1 \sin\omega t</span>. It is highest where the coils are perpendicular and <span class="tex">\lambda_2</span> passes zero, because there the flux linkage changes fastest.</li>
+    <li><strong>Click 2:</strong> with <span class="tex">M = M_0\cos\theta</span> the voltage is <span class="tex">v_2 = -\omega M_0 i_1 \sin\omega t</span>.</li>
     <li><strong>Click 3:</strong> let coil 2 carry a constant current as well. The product <span class="tex">v_2 i_2</span> is the power that the motional voltage takes from the source of coil 2, and it equals the mechanical power <span class="tex">T\omega</span>. If the sign is reversed, the machine is a generator.</li>
     <li><strong>Click 4:</strong> <span class="tex">\omega = 2\pi \cdot 3000/60 = 314</span> rad/s, so the peak is <span class="tex">314 \cdot 0.1 \cdot 10 = 314</span> V.</li>
     </ul>
+    <p><strong>The live figure:</strong> coil 2 turns in the constant field of coil 1. The strong green lines are the ones that pass through coil 2. The short blue line on the upper curve is its slope, and the slope is the voltage.</p>
+    <ul>
+    <li>Coil across the field: all lines pass through it, but their number does not change for a moment. The voltage is zero.</li>
+    <li>Coil along the field: no line passes through it, but the number changes fastest. The voltage is largest.</li>
+    </ul>
+    <p>Reduce the speed: the flux linkage keeps its height, the voltage and the frequency fall. Reduce <span class="tex">i_1</span>: both curves become lower.</p>
     <p>With both currents constant, coil 1 also gets a motional voltage, and it takes the same power again. That second half goes into the field while <span class="tex">M i_1 i_2</span> grows, and it comes back later in the turn. Over a full turn with two dc currents the average is zero. A machine needs an alternating current or a commutator to give a constant torque. DC machines are the next lecture.</p>
   </aside>
 </section>
@@ -507,7 +517,7 @@
 
 <section class="slide" data-added data-title="Complete Model: a Relay Closes">
   <div class="sh"><div><div class="kicker"><b>Multiply-Excited Systems</b></div><h2>Complete Model: a Relay Closes</h2></div></div>
-  <div class="body l-split even" style="--fs:1.0">
+  <div class="body l-split" style="--fs:.94; grid-template-columns:33fr 67fr">
     <div class="txt">
       <p class="t2">Three coupled equations:</p>
       <p class="t2" data-step="1"><span class="tex">V = Ri + L(x)\dfrac{di}{dt} + i\,\dfrac{dL}{dx}\,\dfrac{dx}{dt}</span></p>
@@ -517,19 +527,21 @@
       <p class="t3" data-step="4">No dip: the relay is stuck. It can be checked without opening it</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="4"><img loading="lazy" src="../img/B03_relay_closing.svg" alt="Current, gap and force of a relay after switching on" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_relay.html?embed" title="A relay closes" allowfullscreen style="--z:1.0"></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>Everything from the last three lectures in one example, a 24 V relay. The three equations have no solution in closed form, so they are solved step by step.</p>
+    <p>Everything from the last three lectures in one example, a 24 V relay. The three equations have no solution in closed form, so they are solved step by step. The figure shows the first 10 ms in slow motion.</p>
     <ul>
     <li><strong>Click 1:</strong> the electrical side, with the motional voltage.</li>
     <li><strong>Click 2:</strong> the conversion.</li>
     <li><strong>Click 3:</strong> the mechanical side. The spring includes a preload that holds the armature open.</li>
-    <li><strong>Click 4, the result.</strong> First the current rises as in a fixed inductor (dashed curve). When the magnetic force exceeds the 4 N of the spring, the armature starts to move. The gap closes, the inductance grows, and the motional voltage opposes the supply. The current falls. When the armature hits the stop, the motional voltage disappears and the current rises again, now more slowly, because the inductance is five times larger.</li>
+    <li><strong>Click 4:</strong> the result.</li>
     </ul>
+    <p><strong>Follow the current.</strong> First it rises as in a fixed inductor (grey curve). When the magnetic force exceeds the 4 N of the spring, the armature starts to move. The gap closes, the inductance grows, and the motional voltage opposes the supply. In the bar below the picture it is the orange part. The current falls. When the armature hits the stop, the orange part disappears and the current rises again, now more slowly, because the inductance is five times larger.</p>
+    <p>Choose &quot;Stuck open&quot;: the dip is gone. Reduce the supply to 15 V: the force stays below 4 N and the relay does not close.</p>
     <p>The force in the closed position is 25 times larger than in the open position with the same current, 181 N instead of 7.2 N. Relay drivers use this: they reduce the current after closing to save power.</p>
-    <p>Data: <span class="tex">R = 20\ \Omega</span>, <span class="tex">N = 1000</span>, pole area 1 cm², moving mass 15 g, spring 500 N/m, damping 0.5 Ns/m, gap 2 mm plus 0.5 mm that always remains. In the simulation the gap is counted positive when open, so the closing direction has the opposite sign to the <span class="tex">x</span> of the previous slides. The iron is linear and the impact has no bounce. A real contact bounces a few times.</p>
+    <p>Data: <span class="tex">R = 20\ \Omega</span>, <span class="tex">N = 1000</span>, pole area 1 cm², moving mass 15 g, spring 500 N/m, damping 0.5 Ns/m, gap 2 mm plus 0.5 mm that always remains. The gap is counted positive when open, so the closing direction has the opposite sign to the <span class="tex">x</span> of the previous slides. The iron is linear and the impact has no bounce. A real contact bounces a few times.</p>
   </aside>
 </section>
 
@@ -545,7 +557,8 @@
   </div>
   <aside class="notes">
     <p>Choose the three machines of this lecture one after the other and check which terms of the torque remain. Then set <span class="tex">i_2 = 0</span> and see which machine still gives torque: only the one with the salient rotor.</p>
-    <p>Press &quot;Release&quot;. The rotor swings towards a stable point of the torque curve, a zero crossing where the torque pulls back from both sides. With a load torque it stops a little beside it. Raise the damping and compare with the mass and spring.</p>
+    <p>Drag the rotor to any angle and press &quot;Release&quot;. The rotor swings towards a stable point of the torque curve, a zero crossing where the torque pulls back from both sides. The lower curve then shows the motion.</p>
+    <p>Under &quot;More&quot; there are a load torque and the damping. With a load torque the rotor stops a little beside the stable point. Raise the damping and compare with the mass and spring.</p>
   </aside>
 </section>
 

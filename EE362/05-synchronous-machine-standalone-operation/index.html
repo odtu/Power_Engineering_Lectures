@@ -219,33 +219,39 @@
 
 <section class="slide" data-title="Standalone Generating">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine Standalone Operation</b></div><h2>Standalone Generating</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.05">
     <div class="txt">
       <h3>Challenge:</h3>
       <ul><li class="t1" data-step="1"> Keep the terminal voltage constant </li>
         <li class="t1" data-step="2"> Keep the frequency of the electricity constant </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C5_uncontrolled.svg" alt="Voltage of a small generator without control after a load is switched on: amplitude and frequency fall" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Consumers expect rated voltage and rated frequency, whatever the load does.</p>
+    <p>Consumers expect rated voltage and rated frequency, whatever the load does. The figure shows what happens in a small generator when a load is switched on and nobody controls anything. The grey curve is the voltage that the consumers expect.</p>
     <ul>
-    <li><strong>Voltage</strong> depends on <span class="tex">E_f</span> and on the drop across <span class="tex">X_s</span>. A change of load current changes <span class="tex">V_t</span>, so the field current has to react.</li>
-    <li><strong>Frequency</strong> depends only on the speed, <span class="tex">f = n\,p/120</span>. A change of active power changes the torque balance on the shaft, so the engine power has to react.</li>
+    <li><strong>Voltage:</strong> the peak falls, first quickly and then more slowly. The current now causes a drop across the reactance of the machine, and the field current is still the old one.</li>
+    <li><strong>Frequency:</strong> the period grows from 20 ms to 23 ms. The load takes more power than the engine gives. The difference comes from the rotating masses, so the speed falls, and <span class="tex">f = n\,p/120</span> falls with it.</li>
     </ul>
-    <p>Two outputs need two inputs: the field current for the voltage, and the fuel or steam valve for the frequency.</p>
+    <p>Two outputs need two inputs: the field current for the voltage, and the fuel or steam valve for the frequency. The example is a small diesel set with little inertia and a load step of 60 % of the rated power.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Standalone Generation">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine Standalone Operation</b></div><h2>Standalone Generation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.05">
     <div class="txt">
       <p class="t1" data-step="1">Assume we have a resistive load (unity pf)</p>
       <p class="t1" data-step="2">Assume the field current and speed is kept constant and see what happens to terminal voltage as we increase the load.</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C5_resistive_load.svg" alt="Equivalent circuit with a resistive load in four steps" style="--w:1120px"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>This is a thought experiment that separates the two effects. Speed and field current stay fixed, so <span class="tex">|E_f|</span> is fixed too. The load is a resistor whose value we lower step by step, so the current grows in phase with <span class="tex">V_t</span>.</p>
+    <p>This is a thought experiment that separates the two effects. Speed and field current stay fixed, so <span class="tex">|E_f|</span> is fixed too. The load is a group of equal resistors. Every switch that is closed lowers the total resistance, so the current grows. It stays in phase with <span class="tex">V_t</span>.</p>
     <p>The next slide answers the question. With a resistive load the drop <span class="tex">jX_sI_a</span> is perpendicular to <span class="tex">V_t</span>. From the right triangle:</p>
     <p><span class="tex d">V_t = \sqrt{E_f^2 - (X_sI_a)^2}</span></p>
     <p>The voltage falls, slowly at first and then faster.</p>
@@ -467,7 +473,7 @@
     </div>
   </div>
   <aside class="notes">
-    <p>The load changes in steps. Watch the order of events after a load increase: the frequency falls, the balls drop, the valve opens, the mechanical power rises until it equals the load.</p>
+    <p>The load changes in steps. The page opens a few seconds after a load increase. Watch the order of events: the frequency falls, the balls drop, the valve opens, the mechanical power rises until it equals the load. After a load decrease everything runs the other way.</p>
     <ul>
     <li>The new steady frequency is a little below 50 Hz. That is the droop of a proportional governor.</li>
     <li>The mechanical power overshoots before it settles, because the rotor inertia and the delay of the engine form a second-order system.</li>

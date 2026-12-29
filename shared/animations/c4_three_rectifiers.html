@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three diode rectifiers on the same load</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// 230 V (rms) phase voltage, 400 V line to line, 50 Hz, resistive load; ideal diodes. Averages, ripple and blocking voltages are computed from the waveforms.
+const VM = 230 * Math.SQRT2, D = Math.PI / 180, ph = (k, a, V = VM) => V * Math.sin((a - 120 * k) * D);
+const V3 = 400 / Math.sqrt(3) * Math.SQRT2, vo = [(a) => Math.max(0, ph(0, a)), (a) => Math.abs(ph(0, a)), (a) => { const v = [0, 1, 2].map((k) => ph(k, a, V3)); return Math.max(...v) - Math.min(...v); }];
+const v1 = [(a) => Math.min(0, ph(0, a)), (a) => Math.min(0, ph(0, a)), (a) => { const v = [0, 1, 2].map((k) => ph(k, a, V3)); return v[0] - Math.max(...v); }]; // voltage across D1
+const num = vo.map((f, k) => { let s = 0, q = 0, m = 0; const N = 7200; for (let i = 0; i < N; i++) { const v = f(i / 20); s += v; q += v * v; m = Math.min(m, v1[k](i / 20)); } s /= N; return { avg: s, rip: Math.sqrt(q / N - s * s) / s * 100, piv: -m }; });
+Anim({ w: 1000, h: 500, speed: 36,
+  controls: { m: { label: 'Show', options: { vo: 'Output voltage', vd: 'Voltage across D<sub>1</sub>' }, value: 'vo' } },
+  draw(g, t, p) {
+    const K = C4(g), { C } = g, a = t % 360, col = [C.red, C.orange, C.blue], W = 312;
+    const wire = (q, on, d, c = C.red) => K.wire(q, on, d * 55 * t / 36 * 1.6, c), load = (x, y0, y1, on) => { K.res([x, y0], [x, y1], on ? C.red : K.OFF, 3.4, 30); g.text('+', x + 18, y0 + 16, { size: 20, color: C.blue, align: 'center' }); g.text('v_o', x + 25, (y0 + y1) / 2, { math: true, size: 23, color: C.blue, align: 'center' }); g.text('−', x + 18, y1 - 16, { size: 20, color: C.blue, align: 'center' }); };
+    ['Half-wave: 1 diode', 'Bridge: 4 diodes', 'Three-phase bridge: 6 diodes'].forEach((s, k) => { const x0 = k * 344; K.card(x0, 0, W, 498, '#f8f8f9'); g.text(s, x0 + W / 2, 18, { size: 21, bold: true, align: 'center' }); });
+    const T = 52, B = 212, nm = (s, x, y, on) => g.text(s, x, y, { math: true, size: 20, color: on ? C.red : C.grey });
+    { // half-wave
+      const on = ph(0, a) > 0, x = 46, r = 252; wire([[x, 112], [x, T], [118, T]], on, 1); wire([[142, T], [r, T], [r, 100]], on, 1); wire([[r, 164], [r, B], [x, B], [x, 152]], on, 1); K.ac([x, 152], [x, 112], on ? C.red : C.ink); K.diode([118, T], [146, T], on); nm('D_1', 122, T + 26, on); load(r, T, B, on); g.text('v_s', x + 28, 132, { math: true, size: 22, color: C.blue });
+    }
+    { // bridge: D1 D4 while v_s > 0, D3 D2 while v_s < 0
+      const o = 344, P = ph(0, a) > 0, x = o + 40, l = o + 116, m = o + 180, r = o + 252, yu = 108, yl = 156, d = P ? 1 : -1;
+      wire([[l, yu], [l, T]], P, 1); wire([[l, B], [l, yu]], !P, 1); wire([[m, yl], [m, T]], !P, 1); wire([[m, B], [m, yl]], P, 1);
+      wire([[l, T], [m, T]], P, 1); wire([[m, B], [l, B]], !P, 1); wire([[m, T], [r, T]], true, 1); wire([[r, B], [m, B]], true, 1);
+      g.ctx.fillStyle = '#f8f8f9'; g.ctx.fillRect(l - 8, yl - 9, 16, 12); g.line([[l, yl - 10], [l, yl + 4]], !P ? C.red : K.OFF, 3);
+      wire([[x, 152], [x, yl + 24], [x + 34, yl + 24], [x + 34, yl], [l - 8, yl]], true, -d); wire([[l + 8, yl], [m, yl]], true, -d); g.ctx.beginPath(); g.ctx.arc(l, yl, 8, Math.PI, 0); g.ctx.strokeStyle = C.red; g.ctx.lineWidth = 3; g.ctx.stroke(); wire([[x, 112], [x, yu - 14], [x + 34, yu - 14], [x + 34, yu], [l, yu]], true, d); K.ac([x, 152], [x, 112], C.red);
+      K.diode([l, 94], [l, 66], P); K.diode([l, 202], [l, 174], !P); K.diode([m, 94], [m, 66], !P); K.diode([m, 202], [m, 174], P); nm('D_1', l + 17, 81, P); nm('D_2', l + 17, 190, !P); nm('D_3', m + 17, 81, !P); nm('D_4', m + 17, 190, P); K.dot([l, yu], [m, yl]); load(r, T, B, true); g.text('v_s', x + 27, 132, { math: true, size: 22, color: C.blue });
+    }
+    { // three-phase bridge, diodes numbered in the order in which they start to conduct
+      const o = 688, X = [o + 116, o + 164, o + 212], Y = [100, 132, 164], r = o + 270, xs = o + 52, n = o + 20, v = [0, 1, 2].map((k) => ph(k, a)), hi = v.indexOf(Math.max(...v)), lo = v.indexOf(Math.min(...v));
+      for (let k = 0; k < 3; k++) { wire([[X[k], Y[k]], [X[k], T]], k === hi, 1); wire([[X[k], B], [X[k], Y[k]]], k === lo, 1); }
+      wire([[X[0], T], [X[1], T]], hi === 0, 1); wire([[X[1], T], [X[2], T]], hi < 2, 1); wire([[X[2], T], [r, T]], true, 1); wire([[r, B], [X[2], B]], true, 1); wire([[X[2], B], [X[1], B]], lo < 2, 1); wire([[X[1], B], [X[0], B]], lo === 0, 1);
+      for (let k = 0; k < 3; k++) { const on = k === hi || k === lo, c = on ? C.red : K.OFF; let s = xs; for (let j = 0; j < k; j++) { g.ctx.fillStyle = '#f8f8f9'; g.ctx.fillRect(X[j] - 7, Y[k] - 8, 14, 11); g.line([[X[j], Y[k] - 9], [X[j], Y[k] + 4]], j === lo ? C.red : K.OFF, 3); g.line([[s, Y[k]], [X[j] - 7, Y[k]]], c, 3); g.ctx.beginPath(); g.ctx.arc(X[j], Y[k], 7, Math.PI, 0); g.ctx.strokeStyle = c; g.ctx.lineWidth = 3; g.ctx.stroke(); s = X[j] + 7; } g.line([[s, Y[k]], [X[k], Y[k]]], c, 3); g.line([[n, 132], [n, Y[k]], [xs, Y[k]]], c, 3); if (on) g.flow([[n, 132], [n, Y[k]], [X[k], Y[k]]], (k === hi ? 1 : -1) * 55 * t / 36 * 1.6, C.red, 26, 4.6); K.ac([xs - 13, Y[k]], [xs + 13, Y[k]], col[k], 13); g.text('abc'[k], xs + 21, Y[k] - 11, { size: 18, bold: true, color: col[k], align: 'center' }); K.dot([X[k], Y[k]]); }
+      g.circle(n, 132, 4, C.ink); [1, 3, 5].forEach((d, k) => { K.diode([X[k], 90], [X[k], 62], k === hi, C.red, 10); nm('D_' + d, X[k] + 13, 77, k === hi); }); [4, 6, 2].forEach((d, k) => { K.diode([X[k], 205], [X[k], 177], k === lo, C.red, 10); nm('D_' + d, X[k] + 13, 192, k === lo); }); load(r, T, B, true);
+    }
+    // --- waveforms on one voltage scale
+    const out = p.m === 'vo', F = out ? vo : v1;
+    for (let k = 0; k < 3; k++) {
+      const o = k * 344, L = o + 48, w = 244, Z = out ? 384 : 262, s = .22, X = (q) => L + q / 720 * w, Y = (v) => Z - s * v, q = []; for (let j = 0; j <= 720; j++) q.push([X(j), Y(F[k](j))]);
+      g.poly([[X(0), Z], ...q, [X(720), Z]], out ? 'rgba(31,78,156,.13)' : 'rgba(123,63,160,.13)'); g.arrow(L, Z, L + w + 14, Z, C.ink, 1.4); g.line([[L, 246], [L, 390]], C.ink, 1.4); g.line(q, out ? C.blue : C.purple, 3); g.text(out ? 'v_o' : 'v_{D1}', L - 6, out ? 252 : 284, { math: true, size: 21, color: out ? C.blue : C.purple, align: 'right' }); g.text('40 ms', L + w, Z + (out ? 14 : -11), { size: 16, align: 'right', color: C.grey });
+      if (out) { g.line([[L, Y(num[k].avg)], [L + w, Y(num[k].avg)]], C.green, 2.4, [9, 6]); } else g.line([[L, Y(-num[k].piv)], [L + w, Y(-num[k].piv)]], C.grey, 1.4, [5, 5]);
+      const u = [a, a + 360][0]; g.line([[X(u), 246], [X(u), 392]], C.grey, 1.2, [4, 4]); g.circle(X(u), Y(F[k](u)), 6, out ? C.blue : C.purple, '#fff', 2);
+      const row = (y, l, v, c = C.ink) => { g.text(l, o + 16, y, { size: 19 }); g.text(v, o + W - 14, y, { size: 21, bold: true, align: 'right', color: c }); };
+      row(420, 'Average V_{DC}', num[k].avg.toFixed(0) + ' V', C.green); row(448, 'Ripple (rms)', num[k].rip.toFixed(num[k].rip < 10 ? 1 : 0) + ' %, ' + [50, 100, 300][k] + ' Hz'); row(476, 'A diode must block', num[k].piv.toFixed(0) + ' V', out ? C.ink : C.purple);
+    }
+  } });
+</script>
+</body>
+</html>

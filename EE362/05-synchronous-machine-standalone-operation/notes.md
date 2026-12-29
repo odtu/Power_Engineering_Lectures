@@ -85,15 +85,15 @@ A stand-alone generator is the only source in its small system: a diesel set on 
 In a video of such a set starting up, look for the order of events. The engine reaches rated speed first, then the field is excited and the voltage builds up, and the breaker to the load closes last.
 
 ## 12. Standalone Generating
-Consumers expect rated voltage and rated frequency, whatever the load does.
+Consumers expect rated voltage and rated frequency, whatever the load does. The figure shows what happens in a small generator when a load is switched on and nobody controls anything. The grey curve is the voltage that the consumers expect.
 
-- **Voltage** depends on $E_f$ and on the drop across $X_s$. A change of load current changes $V_t$, so the field current has to react.
-- **Frequency** depends only on the speed, $f = n\,p/120$. A change of active power changes the torque balance on the shaft, so the engine power has to react.
+- **Voltage:** the peak falls, first quickly and then more slowly. The current now causes a drop across the reactance of the machine, and the field current is still the old one.
+- **Frequency:** the period grows from 20 ms to 23 ms. The load takes more power than the engine gives. The difference comes from the rotating masses, so the speed falls, and $f = n\,p/120$ falls with it.
 
-Two outputs need two inputs: the field current for the voltage, and the fuel or steam valve for the frequency.
+Two outputs need two inputs: the field current for the voltage, and the fuel or steam valve for the frequency. The example is a small diesel set with little inertia and a load step of 60 % of the rated power.
 
 ## 13. Standalone Generation
-This is a thought experiment that separates the two effects. Speed and field current stay fixed, so $|E_f|$ is fixed too. The load is a resistor whose value we lower step by step, so the current grows in phase with $V_t$.
+This is a thought experiment that separates the two effects. Speed and field current stay fixed, so $|E_f|$ is fixed too. The load is a group of equal resistors. Every switch that is closed lowers the total resistance, so the current grows. It stays in phase with $V_t$.
 
 The next slide answers the question. With a resistive load the drop $jX_sI_a$ is perpendicular to $V_t$. From the right triangle:
 
@@ -190,7 +190,7 @@ The spindle turns with the engine. The balls swing outwards until the centrifuga
 This is negative feedback. It is a proportional controller: the valve opening depends on the speed error, so a heavier load settles at a slightly lower speed. This remaining difference is called droop, and it lets several generators share a load.
 
 ## 25. Speed Governor, live
-The load changes in steps. Watch the order of events after a load increase: the frequency falls, the balls drop, the valve opens, the mechanical power rises until it equals the load.
+The load changes in steps. The page opens a few seconds after a load increase. Watch the order of events: the frequency falls, the balls drop, the valve opens, the mechanical power rises until it equals the load. After a load decrease everything runs the other way.
 
 - The new steady frequency is a little below 50 Hz. That is the droop of a proportional governor.
 - The mechanical power overshoots before it settles, because the rotor inertia and the delay of the engine form a second-order system.

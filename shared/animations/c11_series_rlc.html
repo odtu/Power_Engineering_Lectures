@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Series RLC circuit at different frequencies</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// source 10 V peak, x = f/f0, Q = Z0/R; current in units of V/R, voltages in V
+const T = 2 * Math.PI, V = 10;
+Anim({ w: 820, h: 600,
+  controls: { x: ['f / f<sub>0</sub>', .4, 2.5, .01, .8, ''], Q: ['Q', 1, 6, .5, 3, ''] },
+  draw(g, t, p) {
+    const { C, ctx: c } = g, X = p.Q * (p.x - 1 / p.x), ph = Math.atan(X), I = 1 / Math.hypot(1, X), VL = V * I * p.Q * p.x, VC = V * I * p.Q / p.x, VR = V * I, th = (t * 1.1) % T, i = I * Math.sin(th - ph);
+    // --- circuit
+    C11.el(g, 'V', 60, 60, 60, 300); { const q = []; for (let n = 0; n <= 30; n++) q.push([48 + 24 * n / 30, 180 - 8 * Math.sin(n / 30 * T)]); g.line(q, C.ink, 2.2); } g.text('v_s', 24, 180, { math: true, size: 23, color: C.ink, align: 'center' }); C11.el(g, 'R', 60, 60, 200, 60); C11.el(g, 'L', 200, 60, 360, 60, { size: 1.2 }); C11.el(g, 'C', 360, 60, 360, 300, { size: 1.2 }); g.line([[360, 300], [60, 300]], C.ink, 2.4); C11.path(g, i >= 0 ? [[60, 300], [60, 60], [360, 60], [360, 300], [60, 300]] : [[60, 300], [360, 300], [360, 60], [60, 60], [60, 300]], 60 * t, Math.min(1, 1.2 * Math.abs(i)));
+    g.text('R', 130, 32, { math: true, size: 22, align: 'center' }); g.text('L', 280, 32, { math: true, size: 22, align: 'center' }); g.text('C', 330, 180, { math: true, size: 22, align: 'right' }); g.text(VR.toFixed(1) + ' V', 130, 92, { size: 20, align: 'center', color: C.red }); g.text(VL.toFixed(0) + ' V', 280, 92, { size: 20, align: 'center', color: C.orange, bold: true }); g.text(VC.toFixed(0) + ' V', 384, 215, { size: 20, color: C.blue, bold: true }); g.text('source 10 V', 82, 215, { size: 19 });
+    // --- phasors, current along the horizontal axis
+    const cx = 540, cy = 180, k = 138 / Math.max(14, VL, VC), P = (a, b) => [cx + k * a, cy - k * b]; g.line([[cx - 20, cy], [cx + 230, cy]], C.light, 1.4, [5, 5]); g.arrow(cx, cy, ...P(0, VL), C.orange, 4); g.arrow(cx, cy, ...P(0, -VC), C.blue, 4); g.arrow(cx, cy, ...P(VR, 0), C.red, 4); g.line([P(VR, 0), P(VR, VL - VC)], C.purple, 4, [6, 4]); g.arrow(cx, cy, ...P(VR, VL - VC), C.ink, 4.5); g.text('V_L', cx - 12, P(0, VL)[1] + 10, { math: true, size: 23, color: C.orange, align: 'right' }); g.text('V_C', cx - 12, P(0, -VC)[1] - 10, { math: true, size: 23, color: C.blue, align: 'right' }); g.text(Math.abs(VL - VC) < .8 ? 'V_L and V_C cancel' : 'V_L − V_C', P(VR, 0)[0] + 12, P(0, (VL - VC) / 2)[1] + (Math.abs(VL - VC) * k < 30 ? (VL >= VC ? -26 : 26) : 0), { math: true, size: 21, color: C.purple }); g.text('current', cx + 250, cy - 16, { size: 18, color: C.red, align: 'center' });
+    // --- waveforms
+    const a = g.axes(60, 372, 720, 200, [0, 2 * T], [-1.1, 1.1], '', ''); a.plot((u) => Math.sin(u), C.ink, 2.8); a.plot((u) => I * Math.sin(u - ph), C.red, 3.2); a.cursor(th); a.dot(th, Math.sin(th), C.ink); a.dot(th, i, C.red); g.text('source voltage', 76, 350, { size: 20, bold: true }); g.text('current', 230, 350, { size: 20, bold: true, color: C.red }); g.line([[60, a.Y(1)], [780, a.Y(1)]], C.light, 1.2, [4, 4]); g.text('V/R', 776, a.Y(1) - 14, { size: 17, align: 'right', color: C.red });
+    if (Math.abs(ph) > .1) { const z = T; g.line([[a.X(z), 372], [a.X(z), 590]], C.grey, 1.2, [4, 4]); g.line([[a.X(z + ph), a.Y(0)], [a.X(z + ph), 590]], C.grey, 1.2, [4, 4]); g.arrow(a.X(z), 582, a.X(z + ph), 582, C.purple, 2.6); }
+  },
+  info(p) { const X = p.Q * (p.x - 1 / p.x), ph = Math.atan(X) * 180 / Math.PI, I = 100 / Math.hypot(1, X); return (p.x < .985 ? `Below resonance: C is stronger, the current <b>leads by ${(-ph).toFixed(0)}°</b>.` : p.x > 1.015 ? `Above resonance: L is stronger, the current <b>lags by ${ph.toFixed(0)}°</b>.` : 'At resonance V<sub>L</sub> and V<sub>C</sub> cancel, only <b>R</b> is left.') + ` Current ${I.toFixed(0)} % of V/R.`; },
+});
+</script>
+</body>
+</html>

@@ -14,7 +14,9 @@
 // 2H dw/dt = Pm - PL - D(w - 1); Pm follows the valve with 0.4 s; balls: cos(a) = cos(a0) / w² (weight against centrifugal force); valve opening from the sleeve height
 const auto = Sweep({ pause: false }), A0 = Math.cos(38 * Math.PI / 180), S = { w: 1, pm: .5, ph: 0, t: 0, gate: .5, log: [] }, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const cosA = (w) => clamp(A0 / (w * w), .55, .985);
+const plan = (t) => { const m = ((t % 14) + 14) % 14; return m < 2 ? .5 : m < 8 ? .85 : .25; }; let first = true;
 function step(t, p) {
+  if (first) { first = false; S.t = t - 6; for (let u = t - 6; u <= t; u += .05) step(u, { PL: plan(u + 5), gov: 'on' }); } // the page opens with a finished load step
   let T = t - S.t; if (T < 0) { S.t = t; return; } T = Math.min(T, .2);
   for (let n = Math.ceil(T / .005), i = 0; i < n; i++) { const h = T / n; if (p.gov === 'on') S.gate = clamp(.5 + 6.34 * (cosA(S.w) - A0), 0, 1); S.pm += h * (S.gate - S.pm) / .4; S.w += h * (S.pm - p.PL - .5 * (S.w - 1)) / 2; S.w = clamp(S.w, .35, 1.6); S.ph += h * S.w * 5; }
   if (T > 0) { S.log.push([t, S.w, S.pm, p.PL]); while (S.log.length && S.log[0][0] < t - 14) S.log.shift(); } S.t = t;
@@ -23,7 +25,7 @@ Anim({
   w: 1000, h: 440,
   controls: { PL: ['Electrical load', 0, 1, .01, .5, ' pu'], gov: { label: 'Governor', options: { on: 'connected', off: 'valve fixed' }, value: 'on' } },
   draw(g, t, p) {
-    const { C } = g; auto(p, 'PL', 0, t % 14 < 2 ? .5 : t % 14 < 8 ? .85 : .25); step(t, p);
+    const { C } = g; auto(p, 'PL', 0, plan(t + 5)); step(t, p);
     const c = cosA(S.w), s = Math.sqrt(1 - c * c), cx = 165, top = 72, L = 165, l = 66, ys = top + 2 * l * c + 14, q = Math.cos(S.ph), depth = Math.sin(S.ph);
     g.poly([[cx - 5, 40], [cx + 5, 40], [cx + 5, 350], [cx - 5, 350]], C.steel, C.ink, 1.4); g.poly([[cx - 60, 340], [cx + 60, 340], [cx + 60, 362], [cx - 60, 362]], C.light, C.ink, 1.4); g.text('driven by the engine shaft', cx, 382, { size: 16, align: 'center', color: C.grey });
     const lever = () => { g.line([[cx + 22, ys], [400, 197 - (ys - 190) * .36]], C.ink, 0.01); };
@@ -36,11 +38,11 @@ Anim({
     const cr = [vx + 30 * Math.cos(-.5 + a * .5), vy - 30 * Math.sin(-.5 + a * .5)]; g.flow([[342, vy], [vx - 26, vy]], S.flow = (S.flow || 0) + 1.6 * S.gate, C.blue, 24, 3.5); g.flow([[vx + 30, vy], [513, vy]], S.flow, C.blue, 24, 1 + 2.5 * S.gate);
     g.line([[xe, ye], cr], C.ink, 3.4); g.line([cr, [vx, vy]], C.ink, 3.4); g.line([[vx - 25 * Math.sin(a), vy - 25 * Math.cos(a)], [vx + 25 * Math.sin(a), vy + 25 * Math.cos(a)]], C.red, 5); g.circle(vx, vy, 4.5, '#fff', C.ink, 1.6);
     g.text('steam valve ' + Math.round(100 * S.gate) + ' % open', 428, 364, { size: 17, align: 'center' });
-    const T0 = Math.max(0, t - 12), b1 = g.axes(610, 45, 340, 150, [T0, T0 + 12], [40, 60], 't', 'f'), y0 = b1.Y(40); g.line([b1.at(T0, 50), b1.at(T0 + 12, 50)], C.grey, 1.2, [5, 5]); g.text('50 Hz', 602, b1.Y(50), { size: 15, align: 'right' }); g.text('55', 602, b1.Y(55), { size: 14, align: 'right', color: C.grey }); g.text('45', 602, b1.Y(45), { size: 14, align: 'right', color: C.grey });
+    const T0 = Math.max(-6, t - 12), b1 = g.axes(610, 45, 340, 150, [T0, T0 + 12], [40, 60], 't', 'f'), y0 = b1.Y(40); g.line([b1.at(T0, 50), b1.at(T0 + 12, 50)], C.grey, 1.2, [5, 5]); g.text('50 Hz', 602, b1.Y(50), { size: 15, align: 'right' }); g.text('55', 602, b1.Y(55), { size: 14, align: 'right', color: C.grey }); g.text('45', 602, b1.Y(45), { size: 14, align: 'right', color: C.grey });
     const b2 = g.axes(610, 265, 340, 130, [T0, T0 + 12], [0, 1.05], 't', 'P'), L2 = S.log.filter((r) => r[0] >= T0); if (L2.length > 1) { g.line(L2.map((r) => b1.at(r[0], clamp(50 * r[1], 40, 60))), C.green, 3); g.line(L2.map((r) => b2.at(r[0], r[3])), C.red, 2.4); g.line(L2.map((r) => b2.at(r[0], r[2])), C.blue, 3); }
     g.text('electrical load', 700, 248, { color: C.red, size: 16 }); g.text('mechanical power', 820, 248, { color: C.blue, size: 16 });
   },
-  info: (p) => `f = <b>${(50 * S.w).toFixed(1)} Hz</b> &emsp; mechanical power <b>${S.pm.toFixed(2)} pu</b> &emsp; load <b>${p.PL.toFixed(2)} pu</b> &emsp; ${p.gov === 'on' ? 'More load: speed drops, balls fall, valve opens. A small speed error stays (droop).' : 'Without the governor the speed runs away or collapses.'}`,
+  info: (p) => `f = <b>${(50 * S.w).toFixed(1)} Hz</b> &emsp; mechanical power <b>${S.pm.toFixed(2)} pu</b> &emsp; load <b>${p.PL.toFixed(2)} pu</b> &emsp; ${p.gov === 'on' ? (p.PL > S.pm + .02 ? 'Too little power: the speed drops, the balls fall, the valve opens.' : p.PL < S.pm - .02 ? 'Too much power: the speed rises, the balls move out, the valve closes.' : 'Balance: a small speed error stays (droop).') : 'Without the governor the speed runs away or collapses.'}`,
 });
 </script>
 </body>

@@ -850,17 +850,27 @@
 
 <section class="slide" data-title="Push-Pull Inverter">
   <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Push-Pull Inverter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t1" data-step="1">Voltage output can be adjusted by the turns-ratio</p>
       <p class="t1" data-step="2"><span class="tex">\hat{V}_{o1} = m_a \dfrac{V_d}{n}</span></p>
       <p class="t2" data-step="3">12 V battery, 230 V rms output, <span class="tex">m_a=0.9</span>: <span class="tex">n = \dfrac{0.9\cdot 12}{325} \approx \dfrac{1}{30}</span></p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_push_pull.html?embed" title="Push-pull inverter with sinusoidal PWM" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
-    <p>Between the primary half and the secondary the turns ratio is <span class="tex">n:1</span>. So the output switches between <span class="tex">+V_d/n</span> and <span class="tex">-V_d/n</span>, the same as bipolar PWM of a full bridge with a transformer. The fundamental in the linear region is</p>
+    <p>The figure shows the push-pull inverter with sinusoidal PWM. <span class="tex">T_1</span> and <span class="tex">T_2</span> are closed in turn.</p>
+    <ul>
+    <li><strong><span class="tex">T_1</span> closed:</strong> the battery drives the upper half of the primary winding. The output is <span class="tex">+V_d/n</span>.</li>
+    <li><strong><span class="tex">T_2</span> closed:</strong> the battery drives the lower half, in the opposite direction. The output is <span class="tex">-V_d/n</span>.</li>
+    <li>The other half of the winding has the same voltage by induction. It adds to the battery voltage, so the open switch must hold <span class="tex">2V_d</span>, here 24 V.</li>
+    <li>When the load current has not yet changed its sign, it flows through the diode of the closed switch back to the battery.</li>
+    </ul>
+    <p>The output has only two levels, like bipolar PWM of a full bridge. With <span class="tex">n:1</span> as the ratio of one primary half to the secondary, the fundamental in the linear region is</p>
     <p><span class="tex d">\hat V_{o1}=m_a\frac{V_d}{n}\qquad(m_a\le1)</span></p>
-    <p><strong>Click 3:</strong> a 12 V battery and a 230 V output (325 V peak) with <span class="tex">m_a=0.9</span> need <span class="tex">n=0.9\cdot 12/325=0.033</span>: the secondary has 30 times the turns of one primary half. In overmodulation the limit is <span class="tex">\frac{4}{\pi}\frac{V_d}{n}</span>.</p>
+    <p><strong>Click 3:</strong> a 12 V battery and a 230 V output (325 V peak) with <span class="tex">m_a=0.9</span> need <span class="tex">n=0.9\cdot 12/325=0.033</span>: the secondary has 30 times the turns of one primary half. The slider sets this number <span class="tex">1/n</span>.</p>
   </aside>
 </section>
 
@@ -876,17 +886,16 @@
         <li class="t2" data-step="5"> Transistors have common ground (no isolation required for gate drives) </li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="2"><img loading="lazy" src="../img/B15_push_pull_path.svg" alt="Voltage drops of two switches in series and of one switch with a 12 V battery" style="--w:100%"></figure>
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/C11_push_pull_path.svg" alt="Voltage drops of two switches in series and of one switch with a 12 V battery" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <ul>
     <li>The current passes through one transistor. In a full bridge it passes through two in series.</li>
-    <li><strong>Example:</strong> with a 12 V battery and a drop of 1 V per switch, the push-pull loses 8 % of the voltage, the full bridge 17 %. At 400 V this difference would not matter.</li>
+    <li><strong>Example in the figure:</strong> a 12 V battery and a drop of 1 V per closed switch. In the full bridge 10 V are left for the load, 17 % is lost. In the push-pull 11 V are left for the winding, 8 % is lost. At 400 V this difference would not matter.</li>
     <li>Both transistors are connected to the negative rail. One gate supply serves both, without isolation or bootstrap circuit.</li>
     </ul>
     <p>Typical applications are small inverters fed from a battery.</p>
-    <p><strong>Figure.</strong> The conducting path in both circuits, with 1 V for each switch that is on. In the full bridge the battery voltage loses 2 V, in the push-pull 1 V. The winding gets 10 V or 11 V. The current is the same everywhere in the loop, so these percentages are also the share of the power that is lost by conduction.</p>
   </aside>
 </section>
 
@@ -953,7 +962,7 @@
 
 <section class="slide" data-title="Switch Utilization in Single Phase Inverters">
   <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Single Phase Inverters</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <h3 data-step="1">Half Bridge Inverter</h3>
       <p class="t2" data-step="1">Output Voltage: <span class="tex">V_{o1,max} = \dfrac{4}{\pi \sqrt{2}} \dfrac{V_{d,max}}{2}</span></p>
@@ -961,17 +970,22 @@
       <p class="t2" data-step="3">q=2</p>
       <p class="t2" data-step="3"><span class="tex">= \dfrac{1}{2\pi} \approx 0.16</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C11_util_half.svg" alt="Half bridge with the stressed switch marked" style="--w:100%"></figure>
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/C11_area_half.svg" alt="Rating of each switch and output power as areas" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>The fundamental of the square wave has the rms value <span class="tex">V_{o1}=\frac{4}{\pi\sqrt 2}\cdot\frac{V_d}{2}</span>. Insert everything:</p>
     <p><span class="tex d">\frac{\dfrac{4}{\pi\sqrt 2}\dfrac{V_d}{2}\,I_o}{2\cdot V_d\cdot\sqrt 2\,I_o}=\frac{4}{8\pi}=\frac{1}{2\pi}\approx 0.16</span></p>
     <p><span class="tex">V_d</span> and <span class="tex">I_o</span> cancel, so the result depends only on the topology.</p>
+    <p><strong>Click 3</strong> shows the same as areas. Each red rectangle is the rating of one switch: its height is the peak voltage <span class="tex">V_T</span>, its width the peak current <span class="tex">I_T</span>. The green rectangle is the output power <span class="tex">V_{o1}I_o</span> in the same scale. It is 0.16 of the red area.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Switch Utilization in Full Bridge Inverter">
   <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Full Bridge Inverter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t1" data-step="1">Voltage, Current Ratings? <span data-step="2">: Same with Half Bridge</span></p>
       <p class="t1" data-step="3"><b>q=</b> <span data-step="4">4</span> </p>
@@ -979,27 +993,36 @@
       <p class="t1" data-step="7">Switch utilization=?</p>
       <p class="t2" data-step="8"><span class="tex">= \dfrac{1}{2\pi} \approx 0.16</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C11_util_full.svg" alt="Full bridge with the stressed switch marked" style="--w:100%"></figure>
+      <figure class="fig" data-step="8"><img loading="lazy" src="../img/C11_area_full.svg" alt="Rating of each switch and output power as areas" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Each switch blocks <span class="tex">V_d</span> and carries <span class="tex">\sqrt 2I_o</span>, as in the half bridge. There are four switches and the output voltage is twice as high. Both the output and the capacity double:</p>
     <p><span class="tex d">\frac{\frac{4}{\pi\sqrt 2}V_dI_o}{4\cdot V_d\cdot\sqrt 2I_o}=\frac{1}{2\pi}\approx 0.16</span></p>
     <p>So with the same devices the full bridge delivers twice the power, but it does not use each device better.</p>
+    <p>The areas of the last click are drawn for the same output power as on the previous slide. The voltage is twice as high, so half the current is enough. There are four switches of half the size. The red area together is the same.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Switch Utilization in Push-Pull Inverter">
   <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Push-Pull Inverter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t1" data-step="1">Voltage, Current Ratings?</p>
       <p class="t2" data-step="2"><span class="tex">V_T = 2 V_{d,max}</span></p>
       <p class="t2" data-step="3"><span class="tex">I_T = \sqrt{2} \dfrac{I_{o,max}}{n}</span></p>
       <p class="t2" data-step="4">Output Voltage: <span class="tex">V_{o1,max} = \dfrac{4}{\pi \sqrt{2}} \dfrac{V_{d,max}}{n}</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C11_util_pp.svg" alt="Push-pull inverter with the stressed transistor marked" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
+    <p>The switch that is open is drawn in red.</p>
     <ul>
-    <li><strong>Voltage:</strong> the open transistor sees <span class="tex">2V_{d,max}</span>, as derived before.</li>
+    <li><strong>Voltage:</strong> it sees <span class="tex">2V_{d,max}</span>, the battery voltage and the induced voltage of its winding half.</li>
     <li><strong>Current:</strong> the load current is divided by the turns ratio. The peak in the primary is <span class="tex">\sqrt 2\,I_{o,max}/n</span>.</li>
     <li><strong>Output:</strong> a square wave of <span class="tex">\pm V_d/n</span> has the fundamental <span class="tex">\frac{4}{\pi\sqrt 2}\frac{V_{d,max}}{n}</span> rms.</li>
     </ul>
@@ -1009,16 +1032,19 @@
 
 <section class="slide" data-title="Switch Utilization in Push-Pull Inverter">
   <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Push-Pull Inverter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2">
     <div class="txt">
       <p class="t1" data-step="1">q =2</p>
       <h3 data-step="2">Switch Utilization</h3>
       <p class="t2" data-step="3"><span class="tex">= \dfrac{1}{2\pi} \approx 0.16</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/C11_area_pp.svg" alt="Rating of each switch and output power as areas" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p><span class="tex d">\frac{\dfrac{4}{\pi\sqrt 2}\dfrac{V_d}{n}I_o}{2\cdot 2V_d\cdot\sqrt 2\,\dfrac{I_o}{n}}=\frac{4}{8\pi}=\frac{1}{2\pi}\approx 0.16</span></p>
-    <p>The turns ratio cancels. All three inverters have the same utilization, so the choice depends on other points: input voltage, gate drive, transformer and voltage drop.</p>
+    <p>The turns ratio cancels. In the figure each of the two rectangles is twice as high as in the full bridge, because each transistor holds <span class="tex">2V_d</span>. Two of them give the same red area as the four switches of the full bridge.</p>
   </aside>
 </section>
 
@@ -1029,17 +1055,17 @@
       <p class="t2">Three circuits, one result: <span class="tex">\dfrac{1}{2\pi}\approx 0.16</span>. The choice depends on other points.</p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/B15_utilization_table.svg" alt="Ratings, output voltage and utilization of the half bridge, the full bridge and the push-pull inverter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C11_utilization.svg" alt="Half bridge, full bridge and push-pull inverter for the same output: the total switch rating is the same" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The table collects the last slides. Multiply <span class="tex">V_{o1,max}</span> by <span class="tex">I_o</span> and divide by <span class="tex">q\,V_TI_T</span> in each row, and you obtain <span class="tex">\frac{1}{2\pi}</span> each time.</p>
+    <p>The three circuits are drawn for the same dc voltage <span class="tex">V_d</span> and the same output of 1 kVA. The red rectangles are the ratings <span class="tex">V_T\times I_T</span> of the switches, the green one is the output <span class="tex">V_{o1}\times I_o</span>. All areas have the same scale.</p>
     <ul>
-    <li>The half bridge has half the voltage of the full bridge from the same DC link, but also half the switches.</li>
-    <li>The full bridge doubles the output with the same devices. It is the usual choice above some hundred watts.</li>
-    <li>The push-pull has twice the voltage per switch, but only one switch in the current path. This is an advantage at 12 or 24 V and a drawback at 400 V.</li>
+    <li><strong>Half bridge:</strong> half the output voltage, so twice the current. Two switches with a high current rating.</li>
+    <li><strong>Full bridge:</strong> four switches with half of this current. It is the usual choice above some hundred watts.</li>
+    <li><strong>Push-pull:</strong> two switches with the same current as in the full bridge, for <span class="tex">n=1</span>, but twice the voltage. Only one switch is in the current path, so it suits batteries.</li>
     </ul>
-    <p><span class="tex">n</span> is the turns ratio of one primary half to the secondary. All values are for square-wave operation, the best case.</p>
+    <p>The red area is always 6.28 kVA. The switches are cut in a different way, but you pay for the same amount. The choice therefore depends on the voltage drop, the gate drive, the split dc link and the transformer.</p>
   </aside>
 </section>
 

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four ways to carry a gate signal across an isolation barrier</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// Window 100 µs. PWM: 50 kHz. "Stays on": the command rises at 10 µs and stays. The pulse transformer is an R-L circuit with 40 µs: its flux follows
+// the low-pass value, its output voltage is the rest (N dΦ/dt). Chip and capacitor send a radio-frequency carrier while the command is on (drawn slower). Optocoupler: 1 µs delay.
+const W = 100, T = 20, TAU = 40, V = 12, VTH = 4, N = 1000;
+function solve(sig, d) {
+  const cmd = (u) => (sig === 'on' ? (u >= 10 ? 1 : 0) : ((u - 5) / T % 1 + 1) % 1 < d && u > -900 ? 1 : 0), dt = W / N; let lp = sig === 'on' ? 0 : d; const a = [];
+  for (let i = sig === 'on' ? 0 : -2 * N; i <= N; i++) { const u = i * dt, c = cmd(u); if (i >= 0) a.push([u, c, lp, V * (c - lp), u > 1 ? cmd(u - 1) : cmd(u + 0) && sig !== 'on' ? cmd(u - 1) : 0]); lp += (c - lp) * dt / TAU; }
+  return a;
+}
+Anim({ w: 1200, h: 575, speed: 1,
+  controls: { sig: { label: 'Gate command', options: { pwm: 'PWM', on: 'Stays on' }, value: 'pwm' }, d: ['Duty cycle', 10, 90, 5, 50, ' %'] },
+  info: (p) => (p.sig === 'on' ? 'The flux settles, so nothing is induced any more: <b>a pulse transformer cannot hold a switch on</b>. The other three can.' : p.d > 60 ? 'The transformer passes no average voltage: with a large duty cycle its positive part gets <b>too low for the gate</b>.' : 'No wire crosses the barrier. The signal crosses as <b>flux</b>, as an <b>electric field</b> or as <b>light</b>.'),
+  draw(g, t, p) {
+    const { C, ctx: x } = g, S = solve(p.sig, p.d / 100), u = (t * 9) % W, k = Math.round(u / W * N), now = S[k], bar = '#b0002a';
+    const col = [{ name: 'Pulse transformer', what: 'magnetic flux', wall: 'winding insulation', pow: 'yes', pc: C.green }, { name: 'Coils on the chip', what: 'magnetic flux, coded', wall: 'polyimide, 20 µm', pow: 'a little', pc: C.orange }, { name: 'Capacitor', what: 'electric field, coded', wall: 'oxide or ceramic', pow: 'a little', pc: C.orange }, { name: 'Optocoupler', what: 'light', wall: 'clear plastic', pow: 'no', pc: C.red }];
+    const lead = (pts) => g.line(pts, C.ink, 2.4), carrier = Math.sin(t * 16);
+    x.fillStyle = '#f7f7f8'; x.beginPath(); x.roundRect(8, 316, 1184, 254, 8); x.fill();
+    col.forEach((c, j) => {
+      const X = 300 * j, m = X + 150; g.text(c.name, m, 16, { size: 23, bold: true, align: 'center' });
+      const cy = 142;
+      if (j === 0) {
+        g.core3d(X + 88, 82, 112, 116, 26, 22, -15); const f = now[2], h = f * 5;
+        if (f > .02) { x.globalAlpha = Math.min(1, .25 + f); const r = [[X + 101, 95], [X + 187, 95], [X + 187, 185], [X + 101, 185]]; g.line([...r, r[0]], C.green, 2 + h); g.arrow(m - 14, 95, m + 16, 95, C.green, 2 + h * .7); g.arrow(m + 14, 185, m - 16, 185, C.green, 2 + h * .7); x.globalAlpha = 1; }
+        const ys = [118, 131, 144, 157]; g.tube([[X + 34, 110], [X + 86, 112]]); g.turns(X + 88, X + 114, ys, { dx: 22, dy: -15 }); g.tube([[X + 34, 170], [X + 84, 169], [X + 89, 168]]);
+        g.tube([[X + 199, 97], [X + 226, 96], [X + 266, 96]].map(([a, b]) => [a + 22, b + 5])); g.turns(X + 174, X + 200, ys.map((v) => v - 0), { dx: 22, dy: -15, from: 'right' }); g.tube([[X + 222, 153], [X + 288, 153]]);
+        g.line([[m + 2, 118], [m + 2, 162]], bar, 2.6, [7, 5]);
+      } else if (j === 1) {
+        const on = now[1], coil = (yy, k0) => { const q = []; for (let i = 0; i <= 220; i++) { const r = 14 + 46 * i / 220, a = i / 220 * 8 * Math.PI; q.push([m + r * Math.cos(a) * 1.25, yy + r * Math.sin(a) * .42]); } g.tube(q, C.orange, 3.4); return q.at(-1); };
+        const slab = (y, h, a, b, e) => { const w = 100, d = 34; g.poly([[m - w, y], [m + w - d, y], [m + w, y - d], [m - w + d, y - d]], a, '#8a8a8a', 1.2); g.poly([[m - w, y], [m + w - d, y], [m + w - d, y + h], [m - w, y + h]], b, '#8a8a8a', 1.2); g.poly([[m + w - d, y], [m + w, y - d], [m + w, y - d + h], [m + w - d, y + h]], e, '#8a8a8a', 1.2); };
+        slab(212, 14, '#c9ced6', '#b4bac4', '#9aa1ad'); let e = coil(193); lead([[e[0], e[1]], [X + 262, 193], [X + 288, 193]]);
+        x.globalAlpha = .82; slab(150, 46, '#f7e08a', '#f0d05c', '#dcb93c'); x.globalAlpha = 1; e = coil(132); lead([[e[0], e[1]], [X + 262, 132], [X + 288, 132]]); g.line([[m - 100, 173], [m + 66, 173]], bar, 2.6, [7, 5]);
+        if (on) { const q = 34 * carrier; for (const s of [-26, 0, 26]) g.arrow(m + s, 152 + q, m + s, 152 - q, C.green, 4); }
+        g.text('in', X + 284, 116, { size: 17, align: 'center' }); g.text('out', X + 284, 212, { size: 17, align: 'center' });
+      } else if (j === 2) {
+        const plate = (px, c1) => { g.poly([[px, 100], [px + 10, 100], [px + 10, 196], [px, 196]], c1, C.ink, 1.6); g.poly([[px, 100], [px + 10, 100], [px + 32, 78], [px + 22, 78]], '#f3c98f', C.ink, 1.6); g.poly([[px + 10, 100], [px + 32, 78], [px + 32, 174], [px + 10, 196]], '#c98a3a', C.ink, 1.6); };
+        lead([[X + 288, 140], [X + 206, 140]]); plate(X + 184, '#e8a452');
+        x.globalAlpha = .55; g.poly([[X + 122, 196], [X + 184, 196], [X + 184, 100], [X + 122, 100]], '#cfe3f3'); g.poly([[X + 122, 100], [X + 184, 100], [X + 206, 78], [X + 144, 78]], '#e6f1f9'); x.globalAlpha = 1; plate(X + 112, '#e8a452'); lead([[X + 16, 148], [X + 112, 148]]);
+        const q = now[1] ? carrier : 0; if (now[1]) for (const y of [114, 135, 156, 177]) { if (q > 0) g.arrow(m + 1 - 24 * q, y, m + 1 + 24 * q, y, C.blue, 3); else g.arrow(m + 1 - 24 * q, y, m + 1 + 24 * q, y, C.blue, 3); }
+        g.line([[m + 3, 100], [m + 3, 196]], bar, 2.6, [7, 5]);
+      } else {
+        const on = now[1]; x.fillStyle = '#eceff3'; x.strokeStyle = '#8a8a8a'; x.lineWidth = 1.6; x.beginPath(); x.roundRect(X + 56, 84, 188, 126, 10); x.fill(); x.stroke();
+        lead([[X + 16, 104], [X + 92, 104], [X + 92, 132]]); lead([[X + 92, 158], [X + 92, 190], [X + 16, 190]]); g.poly([[X + 78, 132], [X + 106, 132], [X + 92, 156]], on ? C.orange : '#fff', C.ink, 2.2); g.line([[X + 77, 158], [X + 107, 158]], C.ink, 3);
+        const bx = X + 200; g.line([[bx, 124], [bx, 168]], C.ink, 4); lead([[bx, 136], [bx + 22, 116], [bx + 22, 104], [X + 288, 104]]); lead([[bx, 156], [bx + 22, 176], [bx + 22, 190], [X + 288, 190]]); g.poly([[bx + 20, 174], [bx + 7, 170], [bx + 15, 161]], C.ink);
+        if (on) for (let i = 0; i < 3; i++) for (const y of [134, 156]) { const s = (t * .8 + i / 3) % 1, a = X + 114 + s * 74, z = []; for (let n = 0; n <= 16; n++) z.push([a - 16 + n, y + 4 * Math.sin(n / 16 * 4 * Math.PI)]); x.globalAlpha = Math.min(1, 4 * s, 4 * (1 - s)); g.line(z, C.orange, 2.4); g.poly([[a + 8, y], [a, y - 5], [a, y + 5]], C.orange); x.globalAlpha = 1; }
+        g.line([[m + 2, 92], [m + 2, 202]], bar, 2.6, [7, 5]);
+      }
+      g.text('crosses as ' + c.what, m, 242, { size: 18, align: 'center', color: j === 2 ? C.blue : j === 3 ? C.orange : C.green, bold: true }); g.text('barrier: ' + c.wall, m, 266, { size: 17, align: 'center', color: bar });
+      g.text('power for the gate: ', m + 38, 291, { size: 17, align: 'right' }); g.text(c.pow, m + 42, 291, { size: 17, bold: true, color: c.pc });
+      // waveforms
+      const ax = X + 34, aw = 238, PX = (v) => ax + v / W * aw, line = (y0, h, f, cl, w = 2.4) => g.line(S.map((e, i) => [PX(e[0]), y0 - h * f(e, i)]), cl, w);
+      const zb = j === 1 || j === 2 ? 422 : 436; g.line([[ax, 364], [ax + aw, 364]], '#aaaaaa', 1); line(364, 24, (e) => e[1], C.ink); g.line([[ax, zb], [ax + aw, zb]], '#aaaaaa', 1);
+      if (j === 0) line(436, 40, (e) => e[2], C.green); else if (j === 3) line(436, 32, (e) => e[1], C.orange); else line(422, 20, (e) => e[1] * Math.sin(e[0] * 2.6), j === 1 ? C.green : C.blue, 1.5);
+      const gate = j === 0 ? (e) => e[3] / V : (e) => e[4], z = 526, H = 38; g.line([[ax, z], [ax + aw, z]], '#aaaaaa', 1); g.line([[ax, z - H * VTH / V], [ax + aw, z - H * VTH / V]], C.grey, 1.2, [4, 4]); line(z, H, gate, C.blue, 3);
+      const ok = gate(now) * V > VTH, want = now[1]; g.line([[PX(u), 326], [PX(u), 560]], '#999999', 1.2, [4, 4]); g.circle(PX(u), 364 - 24 * now[1], 5, C.ink, '#fff', 1.6); g.circle(PX(u), z - H * gate(now), 6, C.blue, '#fff', 1.8);
+      const bad = S.some((e) => e[0] > 3 && e[1] && gate(e) * V < VTH && S[Math.max(0, Math.round((e[0] - 1.2) / W * N))][1]); g.text(bad ? 'gate too low' : 'gate follows', X + 272, 474, { size: 17, bold: true, align: 'right', color: bad ? C.red : C.green });
+      if (j === 0) { g.text('command', X + 30, 325, { size: 16, color: C.ink }); g.text('across the barrier', X + 30, 382, { size: 16, color: C.ink }); g.text('gate voltage', X + 30, 474, { size: 16, color: C.blue }); }
+      if (j === 1) g.text('threshold', ax + aw, z + 14, { size: 15, color: C.grey, align: 'right' });
+      if (j) g.line([[X, 8], [X, 566]], '#dddddd', 1.2);
+    });
+  } });
+</script>
+</body>
+</html>

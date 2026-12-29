@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Differential-mode and common-mode noise: which part of the filter stops which?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// Share of the noise that reaches the grid at 1 MHz. Grid: 100 Ω between the lines, 25 Ω for both lines to earth. X 0.47 µF, choke 2 mH with 20 µH leakage, Y 2 × 2.2 nF.
+// Differential: current source with 50 Ω (converter input). Common: the switch node drives 50 pF of stray capacitance.
+const w = 2 * Math.PI * 1e6, c = (r, i = 0) => [r, i], add = (a, b) => [a[0] + b[0], a[1] + b[1]], mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], inv = (a) => { const d = a[0] ** 2 + a[1] ** 2; return [a[0] / d, -a[1] / d]; }, par = (...z) => inv(z.map(inv).reduce(add)), abs = (a) => Math.hypot(...a), cap = (C) => c(0, -1 / (w * C)), ind = (L) => c(0, w * L);
+const share = (X, CH) => { // [differential, common], as a ratio of the current without a filter
+  const dm = (x, ch) => { const zg = add(c(100), ch ? ind(20e-6) : c(0)), s = [c(50)]; if (x) s.push(cap(.47e-6)); if (ch) s.push(cap(1.1e-9)); return abs(mul(par(zg, ...s), inv(zg))); };
+  const cm = (ch) => { const zs = cap(50e-12), zg = add(c(25), ch ? ind(2e-3) : c(0)), zp = ch ? par(zg, cap(4.4e-9)) : zg; return abs(mul(mul(zp, inv(add(zs, zp))), inv(zg))); };
+  return [dm(X, CH) / dm(0, 0), cm(CH) / cm(0)];
+};
+Anim({ w: 1200, h: 545, speed: 1,
+  controls: { f: { label: 'Filter', options: { none: 'None', x: 'X capacitor', cy: 'Choke + Y', all: 'Both' }, value: 'none' } },
+  info: (p) => ({ none: 'The same two wires carry two different noises. All of it reaches the grid.', x: 'The X capacitor closes the loop for the <b>differential</b> noise. The common-mode noise does not see it.', cy: 'The choke blocks the <b>common</b> mode and the Y capacitors send it back. The differential noise passes: its fluxes cancel in the choke.', all: 'Each noise needs its own filter, so a mains filter contains both.' })[p.f],
+  draw(g, t, p) {
+    const { C, ctx: x } = g, P = Parts(g), X = p.f === 'x' || p.f === 'all', CH = p.f === 'cy' || p.f === 'all', S = share(X, CH), sw = Math.sin(t * 2.2);
+    [['Differential mode', 'out on one wire, back on the other', C.red, S[0]], ['Common mode', 'the same direction on both wires, back through earth', C.purple, S[1]]].forEach(([name, sub, col, s], j) => {
+      const O = 610 * j, q = (a, b) => [O + a, b], yL = 130, yN = 220, yE = 330, xg = 60, xy = 330, xx = 400, xc = 470, w = (...z) => P.wire(...z.map((e) => q(...e)));
+      if (j) g.line([[606, 10], [606, 535]], '#dddddd', 1.4);
+      g.text(name, O + 290, 18, { size: 24, bold: true, align: 'center', color: col }); g.text(sub, O + 290, 46, { size: 18, align: 'center', color: C.grey });
+      // noise current: strong part near the converter, the share s in the grid
+      const band = (pts, k, ph) => { if (k < .004) return; pts = pts.map((e) => q(...e)); const wd = 2.5 + 11 * Math.pow(k, .4); x.globalAlpha = .3; g.line(pts, col, wd); x.globalAlpha = 1; g.flow(pts, 16 * Math.sin(t * 3), col, 26, 1.8 + 3 * Math.pow(k, .4)); }, k = Math.min(1, s), loc = 1;
+      if (j === 0) { if (X) band([[xc, yL], [xx, yL], [xx, yN], [xc, yN]], 1); band([[X ? xx : xc, yL], [xg, yL], [xg, yN], [X ? xx : xc, yN]], k); }
+      else { band([[xc + 76, 240], [xc + 76, yE], [CH ? xy + 20 : xg, yE]], 1); if (CH) { band([[xy + 20, yE], [xy + 20, yN], [xc, yN]], .5); band([[xy - 20, yE], [xy - 20, yL], [xc, yL]], .5); band([[xy + 20, yE], [xy - 20, yE]], .5); band([[xy - 20, yE], [xg, yE]], k); }
+        band([[xg, yE], [xg, yL], [CH ? xy - 20 : xc, yL]], k / 2 + (k > .5 ? 0 : k / 2)); band([[xg, yN], [CH ? xy + 20 : xc, yN]], k / 2 + (k > .5 ? 0 : k / 2)); }
+      // circuit
+      g.line([q(30, yE), q(585, yE)], C.green, 4); g.text('earth', O + 575, yE + 20, { size: 17, color: C.green, align: 'right' });
+      w([xg, yL], [CH ? 150 : xc, yL]); w([xg, yN], [CH ? 150 : xc, yN]); w([xg, yL], [xg, yE]);
+      x.fillStyle = '#fff'; x.strokeStyle = C.ink; x.lineWidth = 2.4; x.beginPath(); x.roundRect(O + 24, 152, 72, 46, 6); x.fill(); x.stroke(); g.text('Grid', O + xg, 175, { size: 19, align: 'center' });
+      if (CH) { // common-mode choke: both windings on one core, seen from above
+        const cx = O + 205, cy = 175; for (const y of [yL, yN]) w([260, y], [xc, y]); g.circle(cx, cy, 52, C.steel, C.ink, 2); g.circle(cx, cy, 30, '#fff', C.ink, 2);
+        for (const d of [1, -1]) { for (let i = -3; i <= 3; i++) { const a = -d * Math.PI / 2 + i * .27, e = (r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]; g.line([e(28), e(55)], '#5b3204', 7); g.line([e(28), e(55)], C.orange, 4.6); } }
+        P.wire([O + 150, yL], [O + 172, yL]); P.wire([O + 150, yN], [O + 172, yN]); P.wire([O + 238, yL], [O + 262, yL]); P.wire([O + 238, yN], [O + 262, yN]);
+        for (const d of [1, -1]) for (const [r, own] of [[36, 1], [46, j ? 1 : -1]]) { const dir = d * own, xa = cx + d * r; g.arrow(xa, cy - dir * 17, xa, cy + dir * 17, C.green, 2.2); } // flux of the upper and of the lower winding
+        g.text(j ? 'fluxes add: 2 mH' : 'fluxes cancel: 20 µH left', cx + 0, 94, { size: 18, align: 'center', color: C.green, bold: true });
+        const cy2 = [[xy - 20, yL], [xy + 20, yN]]; for (const [a, b] of cy2) { P.cap(q(a, Math.max(b, yN + 8)), q(a, yE), C.purple); if (b < yN) { g.line([q(a, yL), q(a, yN - 9)], C.purple, 2.4); x.beginPath(); x.arc(O + a, yN, 9, -Math.PI / 2, Math.PI / 2); x.strokeStyle = C.purple; x.lineWidth = 2.4; x.stroke(); } P.dot(q(a, b), q(a, yE)); }
+        g.text('Y', O + xy - 46, 292, { size: 20, bold: true, color: C.purple, align: 'center' }); g.text('Y', O + xy + 46, 292, { size: 20, bold: true, color: C.purple, align: 'center' });
+      }
+      if (X) { P.cap(q(xx, yL), q(xx, yN), C.red); P.dot(q(xx, yL), q(xx, yN)); g.text('X', O + xx + 26, 175, { size: 21, bold: true, color: C.red, align: 'center' }); }
+      x.fillStyle = '#fff'; x.strokeStyle = C.ink; x.lineWidth = 2.4; x.beginPath(); x.roundRect(O + xc, 100, 110, 142, 8); x.fill(); x.stroke();
+      if (j === 0) { g.text('Converter', O + xc + 55, 122, { size: 18, align: 'center' }); const a = O + xc + 14; g.line([[a, 206], [a, 160], [a + 20, 160], [a + 20, 206], [a + 40, 206], [a + 40, 160], [a + 60, 160], [a + 60, 206], [a + 80, 206]], col, 3); g.text('pulsed input current', O + xc + 48, 84, { size: 17, align: 'center', color: col }); }
+      else { g.text('Converter', O + xc + 55, 122, { size: 18, align: 'center' }); const a = O + xc + 14; g.line([[a, 206], [a + 14, 206], [a + 19, 160], [a + 38, 160], [a + 43, 206], [a + 60, 206], [a + 65, 160], [a + 82, 160]], C.blue, 3); g.text('switch node jumps', O + xc + 55, 84, { size: 17, align: 'center', color: C.blue }); P.cap(q(xc + 76, 242), q(xc + 76, yE), C.purple); g.text('stray 50 pF', O + xc + 54, 288, { size: 17, align: 'right', color: C.purple }); P.dot(q(xc + 76, yE)); }
+      P.dot(q(xg, yN)); if (j === 0) g.text('earth carries nothing', O + 300, yE + 22, { size: 17, align: 'center', color: C.grey });
+      // what reaches the grid, logarithmic scale
+      const bx = O + 60, bw = 480, y = 420, dB = 20 * Math.log10(s), len = Math.max(0, bw * (1 + Math.min(0, dB) / 60)); g.text('noise that reaches the grid (1 MHz)', bx, 392, { size: 18 });
+      x.fillStyle = '#eeeeee'; x.fillRect(bx, y, bw, 34); x.fillStyle = col; x.fillRect(bx, y, len, 34); for (const v of [0, -20, -40, -60]) { const z = bx + bw * (1 + v / 60); g.line([[z, y + 34], [z, y + 42]], C.ink, 1.4); g.text(v === 0 ? '100 %' : v === -20 ? '10 %' : v === -40 ? '1 %' : '0.1 %', z, y + 56, { size: 16, align: 'center' }); }
+      const good = dB < -30; g.text(dB > -.5 ? 'nothing removed' : good ? `${dB.toFixed(0).replace('-', '−')} dB: removed` : `only ${dB.toFixed(0).replace('-', '−')} dB`, O + 300, 512, { size: 24, bold: true, align: 'center', color: good ? C.green : C.red });
+    });
+  } });
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forward converter: where does the magnetizing current go at turn-off?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// 48 V, 100 kHz, D = 0.4, reflected load current 1 A, Coss = 100 pF, transistor for 150 V. Without a path the magnetizing current charges Coss (exact LC solution), then the transistor
+// breaks down and holds 150 V until i_m is zero. With the third winding (N3 = N1) the primary is clamped to -Vd and i_m returns to the source.
+const VD = 48, TON = 4, T = 10, CO = 1e-10, VB = 150, I1 = 1;
+function wave(L, path) { // L in H, time in us
+  const im = VD * TON * 1e-6 / L, w = 1 / Math.sqrt(L * CO), Z = Math.sqrt(L / CO), t0 = CO * VD / (I1 + im) * 1e6; // t0: Coss charged to Vd by load and magnetizing current
+  const vk = path ? 2 * VD : VB, pk = VD + im * Z, dt = Math.asin(Math.min(1, (vk - VD) / (im * Z))) / w * 1e6, t1 = TON + t0 + dt, i1 = im * Math.cos(dt * 1e-6 * w), t2 = t1 + i1 * L / (vk - VD) * 1e6;
+  const f = (t) => { if (t < TON) return { s: 0, i: im * t / TON, v: 0 }; if (t < TON + t0) return { s: 1, i: im, v: VD * (t - TON) / t0 }; if (t < t1) { const a = w * (t - TON - t0) * 1e-6; return { s: 1, i: im * Math.cos(a), v: VD + im * Z * Math.sin(a) }; }
+    return t < t2 ? { s: 2, i: i1 * (t2 - t) / (t2 - t1), v: vk } : { s: 3, i: 0, v: VD }; };
+  return { f, im, pk, t0, t1, t2, Z, w, E: (path ? VD : VB) * i1 * (t2 - t1) / 2 }; // E in uJ: returned to the source at Vd, or burnt in the transistor at 150 V
+}
+const start = new URLSearchParams(location.search).get('path') === '1' ? 'yes' : 'no';
+Anim({ w: 1200, h: 500, speed: 1,
+  controls: { m: { label: 'Path for i<sub>m</sub>', options: { no: 'None', yes: 'Third winding' }, value: start }, L: ['L<sub>m</sub>', .5, 4, .25, 1, ' mH'] },
+  draw(g, t, p) {
+    const { C } = g, P = Parts(g), path = p.m === 'yes', k = wave(p.L * 1e-3, path), q = t % 11, tz = k.t1 + .02, u = q < 3 ? q / 3 * TON : q < 6 ? TON + (q - 3) / 3 * (tz - TON) : tz + (q - 6) / 5 * (T - tz) * .9999, s = k.f(u), slow = q >= 3 && q < 6, ph = 48 * t, V = C.purple;
+    const loop = (z, c, soft) => { g.line(z, soft, 11); lit.push([z, c]); }, lit = [], yt = 92, ym = 236, yb = 404;
+    const src = [[40, yb], [40, yt]];
+    if (s.s === 0) { loop([[262, yt], [262, yb], [40, yb], [40, yt], [262, yt]], C.red, '#f6c3cb'); loop([[172, yt], [172, ym], [262, ym]], V, '#dfcdea'); loop([[318, ym], [318, yt], [596, yt], [596, ym], [318, ym]], C.red, '#f6c3cb'); }
+    else { loop([[418, ym], [418, yt], [596, yt], [596, ym], [418, ym]], C.green, '#bfe0c1');
+      if (s.s === 1) loop([[40, yb], [40, yt], [172, yt], [172, ym], [262, ym], [262, 262], [312, 262], [312, 384], [262, 384], [262, yb], [40, yb]], V, '#dfcdea');
+      if (s.s === 2 && !path) loop([[40, yb], [40, yt], [172, yt], [172, ym], [262, ym], [262, yb], [40, yb]], V, '#dfcdea');
+      if (s.s === 2 && path) { loop([[172, yt], [172, ym], [262, ym], [262, yt], [172, yt]], V, '#dfcdea'); loop([[104, yb], [104, yt], [40, yt], [40, yb], [104, yb]], V, '#dfcdea'); } }
+    // --- circuit
+    const wind = (x, face, c = C.ink) => { const r = 14, a = g.ctx; a.beginPath(); for (let i = 0; i < 4; i++) a.arc(x, 108 + (2 * i + 1) * r, r, -Math.PI / 2, Math.PI / 2, face < 0); a.strokeStyle = c; a.lineWidth = 2.6; a.stroke(); };
+    P.src([40, yb], [40, yt]); g.text('V_d', 52, 288, { size: 21, math: true, color: C.blue }); g.text('48 V', 52, 312, { size: 17, color: C.grey }); P.wire([40, yt], [262, yt], [262, 108]); wind(262, 1); P.wire([262, 220], [262, 262]); P.wire([40, yb], [262, yb]);
+    P.wire([172, yt], [172, 108]); wind(172, 1, V); P.wire([172, 220], [172, ym], [262, ym]); g.text('L_m', 158, 164, { size: 21, math: true, color: V, align: 'right' }); g.text('N_1', 249, 164, { size: 20, math: true, align: 'right' }); g.circle(250, 114, 5, C.ink);
+    P.sw([262, 262], [262, 384], s.s === 0); P.wire([262, 384], [262, yb]); g.line([[288, 104], [288, 224]], C.ink, 2.4); g.line([[295, 104], [295, 224]], C.ink, 2.4);
+    if (path) { const c = '#00798c'; g.line([[104, yt], [104, 108]], c, 2.4); wind(104, -1, c); P.diode([104, yb], [104, 220]); g.text('N_3', 82, 128, { size: 20, math: true, color: c, align: 'right' }); g.circle(117, 214, 5, c); g.text('D_3', 122, 312, { size: 20, math: true, color: c }); P.dot([104, yt], [104, yb]); }
+    P.wire([262, 262], [312, 262]); P.wire([312, 384], [262, 384]); P.cap([312, 262], [312, 384], C.grey); g.text('C_{oss}', 334, 323, { size: 19, math: true, color: C.grey }); P.dot([262, 262], [262, 384], [172, yt], [262, ym]);
+    P.wire([318, yt], [318, 108]); wind(318, -1); P.wire([318, 220], [318, ym], [596, ym]); g.text('N_2', 326, 190, { size: 20, math: true }); g.circle(331, 114, 5, C.ink); P.diode([318, yt], [418, yt], true); P.diode([418, ym], [418, yt], true); P.ind([418, yt], [530, yt]); P.cap([530, yt], [530, ym]); P.wire([530, yt], [596, yt]); P.res([596, yt], [596, ym]); P.dot([418, yt], [418, ym], [530, yt], [530, ym]);
+    g.text('D_1', 368, 64, { size: 20, math: true, align: 'center' }); g.text('D_2', 436, 164, { size: 20, math: true }); g.text('v_S', 214, 323, { size: 22, math: true, color: C.blue, align: 'right' }); g.text('+', 222, 278, { size: 20, color: C.blue, align: 'center' }); g.text('−', 222, 372, { size: 20, color: C.blue, align: 'center' });
+    for (const [z, c] of lit) g.flow(z, ph, c, 27, 4.8);
+    if (s.s === 2 && !path) { const x = g.ctx, gr = x.createRadialGradient(262, 323, 4, 262, 323, 52); gr.addColorStop(0, 'rgba(255,120,0,.75)'); gr.addColorStop(1, 'rgba(255,120,0,0)'); x.fillStyle = gr; x.fillRect(200, 262, 130, 122); }
+    const say = s.s === 0 ? ['Switch on', 'i_m rises beside the load current', C.red] : s.s === 1 ? ['Switch off, slow motion', 'D_1 blocks: i_m can only charge C_{oss}', V] : s.s === 2 ? (path ? ['Reset', 'i_m leaves through N_3 and D_3, back to V_d', V] : ['Breakdown', 'the transistor itself must carry i_m', '#c2410c']) : ['i_m is zero', 'the open switch blocks V_d', C.ink];
+    g.text(say[0], 40, 446, { size: 24, bold: true, color: say[2] }); g.text(say[1], 40, 476, { size: 21 });
+    // --- waveforms
+    const a = g.axes(716, 58, 430, 112, [0, T], [0, k.im * 1.15], 't', ''), b = g.axes(716, 252, 430, 190, [0, T], [0, 230], 't', '');
+    const cut = [0, TON, TON + k.t0, ...Array.from({ length: 20 }, (_, i) => TON + k.t0 + (k.t1 - TON - k.t0) * (i + 1) / 20 - 1e-9), k.t2 - 1e-9, k.t2, T], I = cut.map((z) => [z, k.f(z)]);
+    g.poly([a.at(0, 0), ...I.map(([z, o]) => a.at(z, o.i)), a.at(T, 0)], '#e9dcf1'); g.line(I.map(([z, o]) => a.at(z, o.i)), V, 3.2); g.text('i_m', 726, 40, { size: 22, math: true, color: V }); g.text('magnetizing current', 762, 40, { size: 18, color: V }); g.text((k.im * 1000).toFixed(0) + ' mA', a.X(TON) + 10, a.Y(k.im) - 6, { size: 20, bold: true, color: V });
+    g.poly([b.at(0, 0), ...I.map(([z, o]) => b.at(z, o.v)), b.at(T, 0)], '#dbe4f3'); g.line([b.at(0, VB), b.at(T, VB)], C.red, 1.8, [8, 6]); g.text('rating of the transistor 150 V', b.X(T), b.Y(VB) - 14, { size: 18, color: C.red, align: 'right' });
+    if (!path) { const z = [], w = k.w * 1e-6, x = g.ctx; for (let i = 0; i <= 60; i++) { const v = VB + (236 - VB) * i / 60, y = (v - VD) / (k.im * k.Z); if (y < 1) z.push(b.at(TON + k.t0 + Math.asin(y) / w, v)); } g.line(z, C.blue, 2.2, [5, 5]); g.text('without breakdown: ' + k.pk.toFixed(0) + ' V', b.X(TON) + 26, b.Y(214), { size: 19, color: C.blue }); }
+    g.line(I.map(([z, o]) => b.at(z, o.v)), C.blue, 3.2); g.text('v_S', 726, 232, { size: 22, math: true, color: C.blue }); g.text('voltage of the switch', 760, 232, { size: 18, color: C.blue });
+    if (path) g.text('2V_d = 96 V', b.X(6), b.Y(96) - 15, { size: 20, bold: true, color: C.blue, align: 'center' }); g.text('V_d', 708, b.Y(VD), { size: 18, math: true, color: C.blue, align: 'right' }); g.line([b.at(0, VD), b.at(TON, VD)], C.blue, 1.2, [4, 5]);
+    for (const z of [a, b]) { z.tick(TON, '4 µs'); z.tick(T, '10 µs'); z.cursor(u); } a.dot(u, s.i, V); b.dot(u, s.v, C.blue); if (slow) g.text('slow motion', b.X(u) - 12, b.Y(112), { size: 18, color: C.grey, align: 'right' });
+  },
+  info(p) { const k = wave(p.L * 1e-3, p.m === 'yes'), e = k.E.toFixed(0), n = ((k.t1 - TON) * 1000).toFixed(0); return p.m === 'yes' ? `The third winding holds v<sub>S</sub> at 2V<sub>d</sub> and brings <b>${e} µJ</b> back to the source in every period. i<sub>m</sub> starts again from zero.` : `i<sub>m</sub> cannot stop, but every path is open: v<sub>S</sub> passes 150 V after only <b>${n} ns</b>, and the transistor burns <b>${e} µJ</b> in every period.`; } });
+</script>
+</body>
+</html>

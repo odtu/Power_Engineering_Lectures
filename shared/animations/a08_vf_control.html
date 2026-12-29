@@ -20,19 +20,19 @@ Anim({
   draw(g, t, p) {
     const { C } = g, V = volt(p), ws = Math.PI * p.f; let dt = Math.min(.1, Math.max(0, t - last)); last = t;
     for (let k = 0; k < 40; k++) { const load = wm > .5 ? p.T : Math.min(p.T, Math.max(0, torque(wm, p.f, V))); wm = Math.max(0, wm + (torque(wm, p.f, V) - load) / J * dt / 40); }
-    const a = g.axes(70, 40, 560, 370, [0, 2500], [-150, 300], 'n', 'T'), cut = (f, u) => (n) => Math.max(-150, Math.min(300, torque(n / RPM, f, u)));
+    const a = g.axes(70, 40, 560, 370, [0, 2500], [-150, 300], 'n', 'T'), cut = (f, u) => (n) => Math.max(-1e3, Math.min(1e3, torque(n / RPM, f, u))); g.ctx.save(); g.ctx.beginPath(); g.ctx.rect(70, 34, 562, 377); g.ctx.clip();
     for (const f of [10, 20, 30, 40, 50, 60, 70, 80]) a.plot(cut(f, volt({ mode: p.mode, f })), C.light, 1.3);
-    a.plot(cut(p.f, V), C.blue, 3.4); g.line([a.at(0, p.T), a.at(2450, p.T)], C.orange, 2, [7, 5]); g.text('load torque', a.X(2440), a.Y(p.T) - 13, { color: C.orange, size: 17, align: 'right' });
-    for (const n of [500, 1000, 1500, 2000]) a.tick(n, n); for (const T of [-100, 100, 200]) g.text(String(T).replace('-', '−'), 62, a.Y(T), { size: 16, align: 'right' });
+    a.plot(cut(p.f, V), C.blue, 3.4, 0, 2500, 900); g.ctx.restore(); g.line([a.at(0, p.T), a.at(2450, p.T)], C.orange, 2, [7, 5]); g.text('load torque', a.X(2440), a.Y(p.T) - 13, { color: C.orange, size: 17, align: 'right' });
+    for (const n of [500, 1000, 1500, 2000]) { g.line([[a.X(n), a.Y(0) - 4], [a.X(n), a.Y(0) + 4]], C.ink, 1.4); g.ctx.fillStyle = 'rgba(255,255,255,.88)'; g.ctx.fillRect(a.X(n) - 20, a.Y(0) + 8, 40, 18); g.text(n, a.X(n), a.Y(0) + 17, { size: 16, align: 'center' }); } for (const T of [-100, 100, 200]) g.text(String(T).replace('-', '−'), 62, a.Y(T), { size: 16, align: 'right' });
     const Te = torque(wm, p.f, V), n = wm * RPM, ns = 30 * p.f, y = a.Y(Math.max(-150, Math.min(300, Te)));
-    g.line([[a.X(ns), a.Y(0) - 7], [a.X(ns), a.Y(0) + 7]], C.blue, 3); g.text('n_s', a.X(ns), a.Y(0) + 36, { color: C.blue, math: true, align: 'center' });
+    g.line([[a.X(ns), a.Y(0) - 7], [a.X(ns), a.Y(0) + 7]], C.blue, 3); g.text('n_s', a.X(ns) + 6, a.Y(0) - 15, { color: C.blue, math: true, size: 22 });
     if (Math.abs(Te - p.T) > 1.5) g.arrow(a.X(n), a.Y(p.T), a.X(n), y, Te > p.T ? C.green : C.red, 3); g.circle(a.X(n), y, 8, C.red, '#fff', 2);
     const flux = V / V50 * 50 / p.f, bars = [['Voltage', V / V50, V.toFixed(0) + ' V', C.blue], ['Frequency', p.f / 50, p.f + ' Hz', C.ink], ['Flux (V/f)', flux, (100 * flux).toFixed(0) + ' %', flux > 1.1 ? C.red : C.green], ['Slip speed', (ns - n) / 200, (ns - n).toFixed(0).replace('-', '−') + ' rpm', C.purple]];
     bars.forEach(([name, v, s, c], k) => { const yy = 70 + 62 * k; g.text(name, 690, yy, { size: 19 }); g.text(s, 975, yy, { size: 19, align: 'right', color: c, bold: true }); g.poly([[690, yy + 14], [975, yy + 14], [975, yy + 26], [690, yy + 26]], C.soft); const w = Math.max(-1, Math.min(1, v / 1.6)) * 285; g.poly([[690, yy + 14], [690 + Math.abs(w), yy + 14], [690 + Math.abs(w), yy + 26], [690, yy + 26]], c); });
     g.text(`n = ${n.toFixed(0)} rpm`, 690, 335, { size: 24, bold: true }); g.text(`T = ${Te.toFixed(0).replace('-', '−')} N·m`, 690, 368, { size: 24, bold: true, color: C.red });
     const m = Te < -2 ? ['The motor regenerates and slows down', C.red] : Te > p.T + 2 ? ['The motor accelerates', C.green] : Te < p.T - 2 ? [wm > 1 ? 'The motor slows down' : 'The motor cannot start this load', C.red] : ['Steady state', C.ink]; g.text(m[0], 690, 402, { size: 19, color: m[1] });
   },
-  info: (p) => p.mode === 'v' ? (p.f < 46 ? 'Constant voltage at low frequency: the flux would be <b>' + (5000 / p.f).toFixed(0) + ' %</b> of rated. A real core saturates long before this and the no-load current explodes.' : 'Above 50 Hz with constant voltage the flux and the maximum torque fall (field weakening).') : (p.f <= 50 ? 'V and f change together: the flux stays rated and the curve only shifts along the speed axis.' : 'The voltage stays at its rated 230 V above 50 Hz: V/f falls and so does the maximum torque.'),
+  info: (p) => p.mode === 'v' ? (p.f < 48 ? 'Constant voltage at low frequency: the flux would be <b>' + (5000 / p.f).toFixed(0) + ' %</b> of rated. A real core saturates long before this and the no-load current explodes.' : (p.f <= 52 ? 'At 50 Hz both rules give the same 230 V. Lower the frequency to see the difference.' : 'Above 50 Hz with constant voltage the flux and the maximum torque fall (field weakening).')) : (p.f <= 50 ? 'V and f change together: the flux stays rated and the curve only shifts along the speed axis.' : 'The voltage stays at its rated 230 V above 50 Hz: V/f falls and so does the maximum torque.'),
 });
 </script>
 </body>

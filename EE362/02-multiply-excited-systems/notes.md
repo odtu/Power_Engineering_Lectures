@@ -1,10 +1,14 @@
 ## 2. Review
 These are the two force formulas for a linear system with one coil. The first holds the flux constant and uses the reluctance, the second holds the current constant and uses the inductance. They give the same force, always towards smaller $\mathcal R$ and larger $L$.
 
+**The figure** shows a relay with the gap $x$ and its inductance for 500 turns and 4 cm². At 1.5 mm the inductance is 42 mH and the slope is $-28$ mH/mm, which is $-28$ H/m. With 1 A the force is $\tfrac12\cdot 1^2\cdot 28 = 14$ N. The minus sign means towards a smaller gap.
+
 The heading says rotational, but $F$ and $x$ belong to linear motion. The rotational form follows on the next slide.
 
 ## 3. Review
 For rotation, replace $F$ by $T$ and $x$ by $\theta$ in radians. Torque acts in the direction in which inductance rises.
+
+**The figure** shows an iron bar between two poles. The inductance is largest at $\theta = 0$, where the gap is smallest, and it repeats after $180°$. At $\theta = 40°$ the slope is $-39$ mH/rad, so the torque turns the bar back to $\theta = 0$.
 
 This is reluctance torque: it exists with only one excited coil and needs an inductance that changes with angle. It depends on $I^2$, so the direction of the current has no influence.
 
@@ -45,11 +49,13 @@ The dots tell how the fluxes combine. $i_1$ enters the dotted end of winding 1 a
 $T_f$ is drawn in the direction of positive $\theta$. If both currents are positive, the calculated torque is negative and turns the rotor back to $\theta = 0$, where the two fields are aligned.
 
 ## 9. Multiply-Excited Systems
-There are now two electrical terminals and one mechanical terminal. The energy balance contains one electrical term for each winding:
+There are now two electrical terminals and one mechanical terminal. The figure shows them on the device: coil 1 on the core, coil 2 on the rotor, and the shaft with the torque $T_{fld}$ and the angle $\theta$. The energy balance contains one electrical term for each winding:
 
 $$i_1\,d\lambda_1 + i_2\,d\lambda_2 = dW_{fld} + T_{fld}\,d\theta$$
 
 The state of the system is fixed by three variables, for example $\lambda_1, \lambda_2, \theta$ or $i_1, i_2, \theta$. With the currents as variables, the torque is the derivative of the coenergy at constant currents.
+
+$T_{fld}$ is counted positive in the direction of $\theta$. Its real direction follows from the currents and the position.
 
 ## 10. Mutual Inductance
 The current $I_1$ creates the field $B_1$. A part of this flux, $\Phi_{21}$, passes through coil 2. The mutual inductance is $M = N_2\Phi_{21}/I_1$, and the same value is found when the roles are exchanged.
@@ -97,10 +103,11 @@ Click 2: with $n$ coils, $\mathbf L$ is an $n\times n$ symmetric matrix and $\ma
 The linked videos show an application: several coils around the patient create a field whose size and direction can be chosen, and this field moves a small magnetic tool without contact.
 
 ## 15. Torque in Multiply Excited Sytems
-Click 1: in a linear system energy and coenergy are equal, and the torque is the derivative of the coenergy at constant currents. Each inductance contributes its own slope.
+Click 1: in a linear system energy and coenergy are equal, and the torque is the derivative of the coenergy at constant currents. Each inductance contributes its own slope. The figure shows one small machine for each term. In all three the rotor is turned clockwise out of the aligned position, and the torque turns it back.
 
-- The first two terms are reluctance torque. They exist only if a self inductance changes with $\theta$.
-- The third term $i_1i_2\,dM/d\theta$ is the torque between the two fields. It changes sign with either current.
+- **Coil 1 alone:** $L_{11}$ changes because the rotor is salient. The stator field pulls the iron of the rotor into line. The rotor needs no current.
+- **Coil 2 alone:** $L_{22}$ changes because the stator is salient. The rotor field looks for the short way through the stator poles.
+- **Both coils:** both parts are round, so only $M$ changes. The two fields (red and blue arrow) turn towards each other. This term changes sign with either current.
 
 Click 2 is the same in matrix form. Usual mistake: writing a factor ½ in front of the mutual term. It has none, because $M$ appears twice in the matrix.
 

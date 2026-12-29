@@ -90,24 +90,26 @@
 
 <section class="slide" data-title="Standalone Operation of a Synchronous Generator">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Standalone Operation of a Synchronous Generator</h2></div></div>
-  <div class="body l-split" style="--fs:1.0">
+  <div class="body l-split" style="--fs:0.86; grid-template-columns:27fr 73fr">
     <div class="txt">
       <p class="t1" data-step="1">Two Independent Control Loops</p>
       <p class="t1" data-step="1">As electrical load increases, we should increase the mechanical input power: To keep the speed constant</p>
       <p class="t1" data-step="1">As current increases, we should control the field current (for constant terminal voltage)</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B07_control_loops.svg" alt="Speed loop with governor and voltage loop with AVR around one generator" style="--w:100%"></figure>
+      <div class="embed live" data-step="1"><iframe data-src="../../shared/animations/c5_two_loops.html?embed" title="Speed loop and voltage loop of a generator" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The two loops work with different quantities.</p>
+    <p>The live figure shows a steam turbine and a generator, cut open, with ten lamps as the load. After 2 s the load jumps from 30 % to the value of the slider. The grey curves show the whole answer, and the coloured part is what has already passed.</p>
     <ul>
-    <li><strong>Speed loop:</strong> active power out must equal mechanical power in. The governor opens the valve when the speed falls. This keeps the frequency.</li>
-    <li><strong>Voltage loop:</strong> the AVR changes the field current when the voltage moves. This keeps <span class="tex">V_t</span>.</li>
+    <li><strong>Speed loop (orange):</strong> a pick-up on the shaft measures the speed, and the governor moves the steam valve. After the step the load takes more power than the turbine gives, so the rotor slows down. The valve opens, and the frequency returns to 50 Hz.</li>
+    <li><strong>Voltage loop (blue):</strong> the AVR measures the voltage of the line and feeds the field winding over two slip rings. <span class="tex">V_t</span> dips after the step. The AVR raises the field voltage <span class="tex">V_f</span>, here to 134 % of the start value.</li>
+    <li><strong>No governor:</strong> the valve stays, and the speed falls in a straight line. At 47 Hz the protection opens the breaker, and the lamps go out.</li>
+    <li><strong>No AVR:</strong> the voltage falls to about 75 %, and the lamps become dim. The frequency still returns to 50 Hz.</li>
     </ul>
-    <p>They are independent to a good approximation, because active power mainly affects <span class="tex">\delta</span> and reactive power mainly affects the voltage. The coupling is not zero. A higher voltage makes a resistive load draw more active power, so the speed loop notices the action of the AVR.</p>
-    <p><strong>The figure</strong> follows the two loops. The red loop measures the speed and moves the valve of the prime mover. The blue loop measures the terminal voltage and moves the field current. They meet only in the generator.</p>
+    <p>The loops are independent to a good approximation, because active power mainly affects <span class="tex">\delta</span> and reactive power mainly affects the voltage. The coupling is not zero. Without AVR the lamps take less power at the lower voltage, so the valve has to open less.</p>
+    <p>The governor in this model also corrects the remaining speed error, so no droop is left.</p>
   </aside>
 </section>
 
@@ -517,17 +519,21 @@
 
 <section class="slide" data-title="Power of a Synchronous Machine">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Power of a Synchronous Machine</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <p class="t1">We already showed: <span class="tex">E_f sin (\delta) = X_s I_a cos (\theta)</span></p>
       <p class="t2">Note: We neglected <span class="tex">R_a</span></p>
       <p class="t1">Write Power equation in terms of <span class="tex">E_f</span></p>
       <div class="callout"><span class="tex">P = \dfrac{3 V_t E_f sin(\delta)}{X_s}</span></div>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_power_triangle.svg" alt="Phasor diagram: the vertical side is E sin delta and also X I cos theta" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>The result of the substitution:</p>
     <p><span class="tex d">P = \frac{3V_tE_f\sin\delta}{X_s}</span></p>
+    <p>The figure shows the step. The vertical side of the orange triangle can be written in two ways, <span class="tex">E_f\sin\delta</span> and <span class="tex">X_sI_a\cos\theta</span>. So <span class="tex">I_a\cos\theta = E_f\sin\delta/X_s</span>, and this replaces the current in <span class="tex">P = 3V_tI_a\cos\theta</span>.</p>
     <ul>
     <li>Because <span class="tex">R_a</span> is neglected, the same power leaves the terminals and crosses the air gap.</li>
     <li>If you use line-to-line values for both voltages, the factor 3 disappears: <span class="tex">P = V_{LL}E_{LL}\sin\delta/X_s</span>.</li>
@@ -538,35 +544,42 @@
 
 <section class="slide" data-title="Power of a Synchronous Machine">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Power of a Synchronous Machine</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.15">
     <div class="txt">
       <div class="callout"><span class="tex">P = \dfrac{3 V_t E_f sin(\delta)}{X_s}</span></div>
       <p class="t1" data-step="1">What about Torque?</p>
       <p class="t2" data-step="2">Neglect losses (core, copper etc)</p>
       <div class="callout" data-step="2"><span class="tex">P = T \omega_s</span></div>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C5_shaft.svg" alt="Turbine and generator on one shaft" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>The torque follows from the power and the speed. All losses are neglected here, so the electrical power equals the mechanical power <span class="tex">T\omega_s</span>.</p>
+    <p><strong>The figure</strong> shows turbine and generator on one shaft. The turbine drives the shaft (orange arrow). The generator pulls against it with an equal torque (purple arrow). The two torques cancel, so the speed stays constant, and the power <span class="tex">T\omega_s</span> leaves the generator as electrical power <span class="tex">P</span>.</p>
     <p><span class="tex">\omega_s</span> is the mechanical synchronous speed in rad/s, <span class="tex">\omega_s = 2\pi f/(p/2)</span>. For a 50 Hz machine with four poles it is 157 rad/s, not 314. Using the electrical angular frequency by mistake makes the torque too small by the factor <span class="tex">p/2</span>.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Torque of a Synchronous Machine">
   <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Torque of a Synchronous Machine</h2></div></div>
-  <div class="body l-text" style="--fs:1.2">
+  <div class="body l-split even" style="--fs:0.92; grid-template-columns:8fr 7fr">
     <div class="txt">
       <div class="callout"><span class="tex">T = \dfrac{P}{\omega_s }</span></div>
       <div class="callout"><span class="tex">T = \dfrac{3 V_t E_f sin(\delta)}{X_s \omega_s }</span></div>
       <p class="t2" data-step="1">11 kV, 50 Hz, 4 poles, <span class="tex">X_s=1.5\;\Omega</span>, <span class="tex">E_f=9</span> kV per phase, <span class="tex">\delta=30^\circ</span></p>
       <p class="t2" data-step="2"><span class="tex">P=\dfrac{3\cdot 6.35\cdot 9\cdot 0.5}{1.5}</span> = <b>57 MW</b>, <span class="tex">\quad T=\dfrac{57\ \text{MW}}{157\ \text{rad/s}}</span> = <b>364 kNm</b></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C5_shaft_numbers.svg" alt="Turbine and generator with 57 MW, 157 rad/s and 364 kNm" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Divide the power by the constant synchronous speed:</p>
     <p><span class="tex d">T = \frac{3V_tE_f\sin\delta}{X_s\,\omega_s}</span></p>
     <p>The speed is fixed by the grid, so power and torque have the same shape. The torque depends on the angle and not on the speed. This is a basic difference to the induction motor, where the torque needs a speed difference.</p>
-    <p><strong>Example:</strong> the phase voltage is <span class="tex">11/\sqrt{3} = 6.35</span> kV. With both voltages in kV and the reactance in ohms the power comes out in MW. The synchronous speed of a four-pole machine is <span class="tex">2\pi\cdot 50/2 = 157</span> rad/s. The machine uses half of its largest torque, 729 kNm, because <span class="tex">\sin 30° = 0.5</span>.</p>
+    <p><strong>Example, in the figure:</strong> the phase voltage is <span class="tex">11/\sqrt{3} = 6.35</span> kV. With both voltages in kV and the reactance in ohms the power comes out in MW. The synchronous speed of a four-pole machine is <span class="tex">2\pi\cdot 50/2 = 157</span> rad/s, or 1500 rpm. The turbine gives 364 kNm, the generator brakes with 364 kNm, and 57 MW go to the grid. The machine uses half of its largest torque, 728 kNm, because <span class="tex">\sin 30° = 0.5</span>.</p>
   </aside>
 </section>
 

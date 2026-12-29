@@ -287,7 +287,7 @@
     <ul>
     <li><span class="tex">L</span> is largest when the rotor is aligned with the poles.</li>
     <li>The torque is <span class="tex">\frac{1}{2}i^2\,dL/d\theta</span>. It is zero at the maximum and at the minimum of <span class="tex">L</span>. The aligned position is stable, the crosswise position is not.</li>
-    <li>Choose the round rotor: <span class="tex">L</span> becomes constant and the torque disappears.</li>
+    <li>Choose the round rotor with the button <em>Rotor shape</em>: <span class="tex">L</span> becomes constant and the torque disappears.</li>
     <li>With a constant current the average torque over a full turn is zero. To keep the rotor turning, the current has to be switched or alternating in step with the rotor.</li>
     </ul>
   </aside>
@@ -563,7 +563,7 @@
 
 <section class="slide" data-added data-title="Power in Salient Pole Machines: derivation">
   <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Power in Salient Pole Machines: derivation</h2></div></div>
-  <div class="body l-text" style="--fs:1.12">
+  <div class="body l-split even" style="--fs:0.9">
     <div class="txt">
       <p class="t2">Insert both currents into <span class="tex">P = 3V_t(I_d\sin\delta+I_q\cos\delta)</span>:</p>
       <p class="t2"><span class="tex">P=3V_t\left[\dfrac{E_f-V_t\cos\delta}{X_d}\sin\delta+\dfrac{V_t\sin\delta}{X_q}\cos\delta\right]</span></p>
@@ -572,9 +572,13 @@
       <p class="t3" data-step="2">Check: <span class="tex">X_d=X_q=X_s</span> gives the round rotor. <span class="tex">E_f=0</span> leaves the reluctance power.</p>
       <p class="t3" data-step="3"><span class="tex">E_f=1.505</span>, <span class="tex">X_d=1</span>, <span class="tex">X_q=0.6</span>, <span class="tex">\delta=19.9^\circ</span>: <span class="tex">0.512+0.213</span> = <b>0.725 pu</b>, equal to <span class="tex">I_a\cos\theta=0.8\cos 25^\circ</span></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C5_salient_split.svg" alt="Power over load angle, cut into two currents and into field and reluctance power" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p><strong>Click 1:</strong> the term with <span class="tex">E_f</span> stays alone. The other two contain <span class="tex">V_t^2\sin\delta\cos\delta</span>, once with <span class="tex">-1/X_d</span> and once with <span class="tex">+1/X_q</span>. The difference of the two fractions is <span class="tex">(X_d - X_q)/(X_dX_q)</span>, which is the form on the next slide.</p>
+    <p><strong>The figure</strong> shows what this step means. The black curve is the total power, and it is the same in both diagrams. Above it is the sum of the powers of the two current components. Below the same total is cut into a part that needs the field and a part that comes from the shape of the rotor. The coloured column marks the operating point at <span class="tex">19.9°</span>. Only the cut inside the column changes.</p>
     <p><strong>Click 2:</strong> a formula should pass its limiting cases. Without saliency the second bracket is zero and <span class="tex">P = 3V_tE_f\sin\delta/X_s</span> remains. Without field current only the second term remains. It repeats after <span class="tex">180°</span>, because a rotor without excitation has no north and south pole.</p>
     <p><strong>Click 3:</strong> the numbers belong to the operating point of the phasor diagrams. The per-unit formula has no factor 3. About 30 % of the power is reluctance power in this example, although the machine is over-excited.</p>
     <p>The resistance is neglected, so the power at the terminals equals the power that crosses the air gap. Divide by <span class="tex">\omega_s</span> to get the torque.</p>
@@ -583,23 +587,24 @@
 
 <section class="slide" data-title="Power in Salient Pole Machines">
   <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Power in Salient Pole Machines</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.05">
     <div class="txt">
       <p class="t2">Total Power:</p>
       <p class="t2"><span class="tex">P = 3 \left[ \dfrac{V_t E_f}{X_d}sin(\delta)+ \dfrac{V_t^2(X_d - X_q)}{2 X_d X_q}sin(2\delta) \right]</span></p>
       <ul><li class="t1" data-step="1"> First Term: Same with Cylindrical Machines </li>
         <li class="t1" data-step="2"> Second Term: Reluctance Power (Independent of  <span class="tex">E_f</span>, even exists if <span class="tex">I_f=0</span>) </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C5_salient_terms.svg" alt="Rotor with and without field current and the two parts of the power" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Insert the currents:</p>
-    <p><span class="tex d">P = 3V_t\left[\frac{E_f - V_t\cos\delta}{X_d}\sin\delta + \frac{V_t\sin\delta}{X_q}\cos\delta\right]</span></p>
-    <p>Collect the terms with <span class="tex">\sin\delta\cos\delta = \frac{1}{2}\sin 2\delta</span> and you get the formula on the slide.</p>
+    <p>The two terms have different causes. The figure shows a rotor for each of them, at the same load angle of <span class="tex">40°</span>. <span class="tex">\Phi_R</span> is the field in the air gap, and the values are for <span class="tex">E_f = 1.3</span>, <span class="tex">X_d = 1</span> and <span class="tex">X_q = 0.6</span> per unit.</p>
     <ul>
-    <li><strong>First term:</strong> needs the field, proportional to <span class="tex">E_f</span>. Same as in the cylindrical machine with <span class="tex">X_d</span> for <span class="tex">X_s</span>.</li>
-    <li><strong>Second term:</strong> the reluctance power. It depends on <span class="tex">V_t^2</span> and on the difference <span class="tex">X_d - X_q</span>. It is independent of the field current and vanishes for a round rotor.</li>
+    <li><strong>First term, click 1:</strong> the field current makes the rotor a magnet with N and S. The field pulls its north pole into line. The power follows <span class="tex">\sin\delta</span> and is proportional to <span class="tex">E_f</span>. This is the same as in the cylindrical machine, with <span class="tex">X_d</span> for <span class="tex">X_s</span>.</li>
+    <li><strong>Second term, click 2:</strong> there is no field current, but the iron of the rotor still wants to stand along the field. The power follows <span class="tex">\sin 2\delta</span>: it is largest at <span class="tex">45°</span> and zero at <span class="tex">90°</span>, where both directions are equal. It depends on <span class="tex">V_t^2</span> and on the difference <span class="tex">X_d - X_q</span>, so it vanishes for a round rotor.</li>
     </ul>
-    <p>A salient machine that loses its excitation can therefore stay in step at light load.</p>
+    <p>In both pictures the torque <span class="tex">T</span> turns the rotor back towards the field. A salient machine that loses its excitation can therefore stay in step at light load.</p>
   </aside>
 </section>
 

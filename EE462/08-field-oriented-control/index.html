@@ -134,16 +134,19 @@
 
 <section class="slide" data-title="Clarke Transformation">
   <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2><a href="https://en.wikipedia.org/wiki/Edith_Clarke" target="_blank" rel="noopener">Clarke</a> Transformation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <p class="t1">(a-b-c) to <span class="tex">\alpha \beta</span> Transformation</p>
       <h3>From three-phase to two orthogonal phase transformation</h3>
       <p class="t2" data-step="1">Note: In a balanced three-phase system, <span class="tex">I_a + I_b + I_c =0</span>  so there is redundant information and system can be reduced to two variables.</p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C7_two_sensors.svg" alt="Two current sensors are enough: the third current is the negative sum" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>Three axes at 120° in a plane are more than necessary, because every vector in a plane has only two independent components. The <span class="tex">\alpha</span> axis is placed on the axis of phase a, the <span class="tex">\beta</span> axis 90° ahead of it.</p>
-    <p><strong>Click 1:</strong> in a motor without neutral wire the sum of the currents is zero. The third current contains nothing new: <span class="tex">I_c = -(I_a+I_b)</span>. A drive therefore needs only two current sensors. If a neutral wire is connected, the sum can differ from zero, and a third variable, the zero sequence component, must be added.</p>
+    <p><strong>Click 1:</strong> in a motor without neutral wire the sum of the currents is zero. The third current contains nothing new: <span class="tex">I_c = -(I_a+I_b)</span>. At the dashed line the sensors measure <span class="tex">-3.1</span> A and 9.8 A, so the third current must be <span class="tex">-6.7</span> A. A drive therefore needs only two current sensors. If a neutral wire is connected, the sum can differ from zero, and a third variable, the zero sequence component, must be added.</p>
   </aside>
 </section>
 
@@ -400,13 +403,17 @@
   <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Whole Workflow</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" alt="Whole Workflow" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c7_foc_chain.html?embed" title="Field oriented control: the whole chain with its signals" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>Read the chain from left to right and look at the small signals above it. Three measured alternating currents become two by Clarke and two constant values by Park. The control process compares them with the references <span class="tex">i_q^*</span> and <span class="tex">i_d^*</span>. Inverse Park and inverse Clarke turn the result into three alternating signals, and the modulation produces the pulses for the inverter.</p>
-    <p>All control takes place in the middle, where the signals are constant. The step in the middle diagram is a change of the reference; the amplitudes to the right of it change accordingly.</p>
-    <p>The whole chain is calculated once in every switching period, typically every 50 to 200 µs.</p>
+    <p>The whole control loop of a synchronous motor with magnets, with the signals at every point. Each coloured column is one way to look at the same quantities.</p>
+    <p><strong>Lower row, from right to left.</strong> The sensors measure three alternating currents. Clarke makes two alternating currents out of them, on fixed axes. Park uses the rotor angle <span class="tex">\theta</span> and turns the axes with the rotor. The result is two constant values, <span class="tex">i_d</span> and <span class="tex">i_q</span>.</p>
+    <p><strong>Left side.</strong> Two PI controllers compare them with the references <span class="tex">i_q^*</span> and <span class="tex">i_d^*</span>. The reference <span class="tex">i_d^*</span> is zero, because the magnets already give the flux. The outputs are two constant voltages <span class="tex">v_d</span> and <span class="tex">v_q</span>.</p>
+    <p><strong>Upper row, from left to right.</strong> Inverse Park and inverse Clarke turn them into three alternating voltages. The modulation makes the pulses for the inverter.</p>
+    <p>After four seconds the torque reference makes a step. In the left column one constant changes. In the right column the amplitudes of all sine waves change. The current vector in the motor becomes longer and stays 90° ahead of the north pole.</p>
+    <p>Change the motor speed: the sine waves become faster, but the left column still shows constants. <span class="tex">v_q</span> grows with the speed, because of the back emf. This is why simple PI controllers are enough.</p>
+    <p>The motion is slowed down. In a drive the whole chain is calculated once in every switching period, typically every 50 to 200 µs, and the currents follow in some milliseconds.</p>
   </aside>
 </section>
 
@@ -677,7 +684,7 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Let the page step through the states and compare the current path with the hexagon. Then choose <em>By hand</em> and set the three legs yourself.</p>
+    <p>The page steps through the states. Compare the current path with the hexagon. Move the slider to stop at one state and to go from one to the next.</p>
     <ul>
     <li>The coloured arrows are the three phase voltages on their own axes, scaled by <span class="tex">\frac23</span>. Their sum is the black vector. A negative voltage gives an arrow against the axis.</li>
     <li>Check a state on paper before you select it. For 110: W and V high, U low, so <span class="tex">v_U = -\frac23V_{DC}</span> and the vector points to 180°.</li>

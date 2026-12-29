@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The turning rotor coil: flux linkage and voltage</title>
+<link rel="stylesheet" href="anim.css">
+<style>body { display: grid; align-content: center; } main { width: 100%; }</style>
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// round rotor, round stator: M = 0.1 H cos(theta); coil 1 carries dc, coil 2 is open. 20 ms are shown in 8 s.
+const M0 = .1, D = Math.PI / 180, num = (v, d) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+Anim({ w: 1000, h: 540,
+  controls: { n: ['Speed', 1500, 3000, 100, 3000, ' rpm'], i1: ['Coil 1: i<sub>1</sub>', 0, 10, 1, 10, ' A'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, w = p.n * Math.PI / 30, T = 60000 / p.n, ms = (t * 2.5) % (T * Math.floor(40 / T + 1e-6)), th = w * ms / 1000 / D, lam = (m) => M0 * p.i1 * Math.cos(w * m / 1000), v = (m) => -M0 * p.i1 * w * Math.sin(w * m / 1000), cx = 212, cy = 222, R1 = 112, R2 = 126, RS = 188, at = (r, a) => [cx + r * Math.sin(a * D), cy - r * Math.cos(a * D)], k = p.i1 / 10;
+    x.beginPath(); x.arc(cx, cy, RS, 0, 2 * Math.PI); x.closePath(); x.moveTo(cx + R2, cy); x.arc(cx, cy, R2, 0, 2 * Math.PI, true); x.fillStyle = C.steel; x.fill('evenodd'); g.circle(cx, cy, RS, null, C.ink, 2); g.circle(cx, cy, R2, null, C.ink, 1.8); g.circle(cx, cy, R1, '#c9d0da', C.ink, 1.8);
+    // field of coil 1: upwards; the part that passes through coil 2 is marked by the shaded projection
+    const e = Math.abs(Math.cos(th * D)), c1 = at(86, th - 90), c2 = at(86, th + 90); x.globalAlpha = .16 * k; x.fillStyle = C.green; x.fillRect(cx - 86 * e, cy - 122, 172 * e, 244); x.globalAlpha = 1;
+    if (k) for (const q of [-90, -60, -30, 0, 30, 60, 90]) { const h = Math.sqrt(152 * 152 - q * q); x.globalAlpha = Math.abs(q) < 86 * e ? 1 : .22; g.arrow(cx + q, cy + h, cx + q, cy - h, C.green, 1 + 2.4 * k); } x.globalAlpha = 1;
+    for (const a of [-12, 0, 12]) { g.wire(...at(156, a - 90), 11, k ? 1 : 0, k ? C.red : '#a9a9a9'); g.wire(...at(156, a + 90), 11, k ? -1 : 0, k ? C.red : '#a9a9a9'); }
+    g.line([c1, c2], '#fff', 9); g.line([c1, c2], C.blue, 5); const s = Math.abs(v(ms)) < 2 ? 0 : -Math.sign(v(ms)); g.circle(...c1, 14, C.blue, '#fff', 2); g.circle(...c2, 14, C.blue, '#fff', 2); g.arrow(cx, cy, ...at(64, th), C.blue, 4); g.circle(cx, cy, 6, C.ink);
+    const arc = (r, a0, a1) => { const z = []; for (let j = 0; j <= 20; j++) z.push(at(r, a0 + (a1 - 5 - a0) * j / 20)); g.line(z, C.ink, 3.4); g.poly([at(r, a1), at(r + 8, a1 - 5.5), at(r - 8, a1 - 5.5)], C.ink); }; arc(RS + 16, 18, 48); g.text('ω', ...at(RS + 36, 36), { size: 27, math: true, align: 'center' });
+    g.text('coil 1: dc', 22, 440, { size: 20, bold: true, color: C.red }); g.text('coil 2: open, turns with the rotor', 22, 468, { size: 20, bold: true, color: C.blue });
+    g.text(!k ? 'No field, no voltage' : Math.abs(Math.cos(th * D)) > .9 ? 'All the flux passes through coil 2, but it does not change: v = 0' : Math.abs(Math.cos(th * D)) < .35 ? 'No flux passes through coil 2, but it changes fastest: v is largest' : 'The flux through coil 2 changes: v follows the slope', 500, 514, { size: 22, bold: true, align: 'center' });
+    // waveforms
+    const a1 = g.axes(560, 44, 390, 160, [0, 40], [-1.1, 1.1], 't', ''), a2 = g.axes(560, 274, 390, 160, [0, 40], [-345, 345], 't', ''); g.text('λ_2 = M(θ) i_1  (Wb)', 574, 24, { size: 21, math: true, color: C.green }); g.text('v_2 = dλ_2/dt  (V)', 574, 254, { size: 21, math: true, color: C.blue });
+    for (const q of [1, -1]) { g.line([[556, a1.Y(q)], [564, a1.Y(q)]], C.ink, 1.4); g.text(num(q, 0), 550, a1.Y(q), { size: 17, align: 'right' }); g.line([[556, a2.Y(300 * q)], [564, a2.Y(300 * q)]], C.ink, 1.4); g.text(num(300 * q, 0), 550, a2.Y(300 * q), { size: 17, align: 'right' }); }
+    for (const q of [10, 20, 30, 40]) { g.line([[a1.X(q), 44], [a1.X(q), 204]], '#e6e6e6', 1); g.line([[a2.X(q), 274], [a2.X(q), 434]], '#e6e6e6', 1); g.text(q + (q === 40 ? ' ms' : ''), a2.X(q), 450, { size: 17, align: 'center' }); }
+    a1.plot(lam, C.green, 3); a2.plot(v, C.blue, 3); a1.cursor(ms); a2.cursor(ms); const d = 2.6, sl = v(ms) / 1000; g.line([a1.at(ms - d, lam(ms) - sl * d), a1.at(ms + d, lam(ms) + sl * d)], C.blue, 4.5); a1.dot(ms, lam(ms), C.green); a2.dot(ms, v(ms), C.blue);
+    g.text('peak ω M_0 i_1 = ' + num(M0 * p.i1 * w, 0) + ' V, ' + num(p.n / 60, 1) + ' Hz', 950, 478, { size: 20, bold: true, align: 'right', color: C.blue }); g.text('slope = v_2', 950, 24, { size: 19, align: 'right', color: C.blue });
+  } });
+</script>
+</body>
+</html>

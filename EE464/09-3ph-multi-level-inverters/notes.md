@@ -156,12 +156,15 @@ Change the number of bridges and follow the harmonics.
 At low modulation the staircase is a poor method. Then the bridges need PWM in addition, for example with the shifted carriers shown later. The grey harmonics are multiples of three. They are equal in all three phases and disappear from the line voltage.
 
 ## 22. 11-Level Cascaded with Five Separate Sources
-The family tree of the common multilevel inverters. The title of the slide is still the one of the previous slide.
+The family of the common multilevel inverters. The title of the slide is still the one of the previous slide.
 
-- **Common dc source:** one dc bus for all phases, divided by capacitors. The clamping element that fixes the intermediate voltages is a diode or a capacitor.
-- **Separate dc sources:** cascaded H-bridges.
+All three circuits make the levels $+E$, 0 and $-E$, and every open switch holds only $E$. The question is where the middle level comes from. Press 0 to see it.
 
-With a common bus the converter can feed power back through an identical converter on the other side, as in a wind turbine or an elevator. The problem is to keep the capacitor voltages equal. With separate sources there is no such problem, but you must provide the isolated sources.
+- **Diode-clamped:** the dc source is divided by two capacitors. $S_2$ and $S_3$ are closed, and one of the two clamping diodes connects the output to the midpoint $O$. The direction of the current decides which one.
+- **Capacitor-clamped:** a flying capacitor charged to $E$ is added to the lower rail or subtracted from the upper rail. The two states charge and discharge it in turn, so its voltage can be kept constant.
+- **Cascaded H-bridge:** both ends of the load are connected to the same rail. For more levels several bridges are connected in series.
+
+The first two families use one common dc source for all phases. The same converter on the other side can feed power back, as in a wind turbine or an elevator. The problem is to keep the capacitor voltages equal. The cascaded inverter needs a separate, isolated source for every bridge.
 
 ## 23. Multi-level Inverter Topologies
 Three circuits with three levels per leg, and the cascaded bridge with five.
@@ -204,8 +207,8 @@ One path is made of a diode and a transistor in both cases. In this state the lo
 Follow the current through the leg. The voltages are measured from the midpoint O here, so the levels are $+V_{dc}/2$, 0 and $-V_{dc}/2$.
 
 - In PWM mode the leg switches only between two adjacent levels: 0 and $+V_{dc}/2$ in the positive half cycle.
-- Select state 0 and change the direction of the current. The gate signals stay the same, but another clamping diode conducts.
-- Select $+V_{dc}/2$ with the current into the leg: both diodes conduct and return energy to the source.
+- Select state 0 and wait until the current changes its direction. The gate signals stay the same, but the other clamping diode conducts.
+- Select $+V_{dc}/2$ and wait for a current into the leg: the diodes of $S_1$ and $S_2$ conduct and return energy to the source. A larger load angle $\varphi$ makes this time longer.
 
 The inner switches $S_2$ and $S_3$ conduct for a longer time than the outer ones. This unequal loss limits the power of the diode-clamped leg.
 
@@ -239,9 +242,13 @@ Per leg you count 10 switches and 8 clamping paths. All switches block $V_{dc}$,
 ## 32. Even Higher Voltage Levels
 The pattern: a block of five ones moves one place to the right with each step down.
 
-**Click 1:** five adjacent switches are always on, and they connect the output to one point of the capacitor chain. For $V_5$ these are the five upper ones, for $V_0$ the five lower ones.
+**Click 1:** the leg of phase $a$ is drawn lying on its side, so that every switch stands above its column of the table. On the left is the upper rail $V_5$, on the right the lower rail $V_0$. The output $a$ is in the middle. The leg follows a sine wave in steps, and the green row is the present state.
 
-Two more observations. From one level to the next only one switch turns off and one turns on. And the switches form complementary pairs: $S_{a5}$ with $S_{a'5}$, $S_{a4}$ with $S_{a'4}$ and so on. One of the pair is always on, so five gate signals per phase are enough, plus the dead time.
+- Five neighbouring switches are always closed. They always include one of the two switches beside the output.
+- At the ends of this closed group are the two clamping diodes of the same tap, for example $V_3$. If the current flows out of the leg, the left diode conducts. If it flows into the leg, the right one conducts.
+- For $V_5$ and $V_0$ no clamping diode is needed. The group reaches the rail.
+
+From one level to the next only one switch opens and one closes. The switches form complementary pairs: $S_{a5}$ with $S_{a'5}$, $S_{a4}$ with $S_{a'4}$ and so on.
 
 ## 33. Even Higher Voltage Levels
 Each leg has the six levels $V_0$ to $V_5$. The line voltage is the difference $V_{ab} = V_{a0} - V_{b0}$. It can take every value from $-5V_{dc}$ to $+5V_{dc}$ in steps of $V_{dc}$, which are $2 \cdot 6 - 1 = 11$ levels.

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What a low power factor costs</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// 10 kW at 230 V, cable 0.1 Ω; the capacitor delivers all reactive power of the load
+const V = 230, P = 10000, R = .1; let w1 = 0, w2 = 0, last = null;
+Anim({ w: 700, h: 516,
+  controls: { pf: ['Power factor of the load', .5, 1, .05, .8, ''], c: { label: 'Capacitor', options: { off: 'Off', on: 'On' }, value: 'off' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, a = P / V, q = a * Math.sqrt(1 / p.pf ** 2 - 1), on = p.c === 'on', il = a / p.pf, ig = on ? a : il, loss = ig * ig * R, l0 = a * a * R, dt = last === null ? 0 : Math.max(0, t - last), hot = Math.min(1, (loss / l0 - .6) / 3.4); last = t;
+    c1.tint(g, 0, 0, 700, 226, '#f7f7f8'); const y0 = 66, y1 = 186, xa = 78, xc = 432, xm = 546, osc = Math.sin(t * 2.6), cc = on ? C.purple : '#c4c4c4', off = 26 * Math.cos(t * 2.6);
+    // cable drawn with a width and glow that follow the current
+    x.save(); x.shadowColor = `rgba(240,80,20,${hot})`; x.shadowBlur = 50 * hot; for (let k = 0; k < 3; k++) g.line([[xa, y0], [xc, y0]], c1.mix('#4b5563', '#e0301e', hot), 7); x.restore(); g.line([[xa, y0], [xc, y0]], c1.mix('#4b5563', '#e0301e', hot), 7);
+    g.line([[xa, y0], [xa, y1], [xm + 30, y1], [xm + 30, 146]], C.ink, 2.8); g.line([[xc, y0], [xm, y0], [xm + 30, y0], [xm + 30, 82]], C.ink, 2.8); g.line([[xc, y0], [xc, 118]], cc, 2.8); g.line([[xc, 132], [xc, y1]], cc, 2.8); c1.cap(g, xc, 125, cc, 40); if (on) for (const v of [y0, y1]) g.circle(xc, v, 4.6, cc);
+    const swing = (pts, i, c, r) => g.flow(pts, 500 + off * i / 45, c, 26, r); swing([[xa, y0], [xc, y0]], ig, '#fff', 2.8); swing([[xc + 8, y0], [xm + 30, y0]], il, C.red, 4); if (on) g.flow([[xc, y0 + 8], [xc, 112]], 500 + 26 * osc * q / 45, C.purple, 20, 4);
+    c1.ac(g, xa, 126, 28); g.text('230 V', xa + 40, 126, { size: 21, bold: true, color: C.blue }); g.text('Grid current ' + c1.num(ig, 1) + ' A', 254, 30, { size: 24, bold: true, color: C.red, align: 'center' }); g.text('cable 0.1 Ω: ' + c1.num(loss) + ' W heat', 254, 98, { size: 20, bold: true, color: '#b45309', align: 'center' });
+    c1.motor(g, xm - 12, 114, 90, 34, t * 6); c1.tint(g, xm - 2, 99, 70, 30, '#fff', 5, C.ink); g.text('10 kW', xm + 33, 114, { size: 20, bold: true, align: 'center' }); g.text(c1.num(il, 1) + ' A', 520, 42, { size: 19, color: C.red, align: 'center' }); if (on) g.text(c1.num(q, 1) + ' A', xc - 28, 150, { size: 19, color: C.purple, align: 'right' }); g.text('Motor, PF ' + (p.pf === 1 ? '1' : c1.num(p.pf, 2)), xm + 33, 206, { size: 19, align: 'center' });
+    // --- parts of the grid current
+    const k = 3.05, X = 24, Y = 278, u = a * k, dn = (on ? 0 : q) * k; g.text('Parts of the grid current', 0, 250, { size: 20, bold: true }); if (on && q > 0) { x.globalAlpha = .35; g.arrow(X + u, Y, X + u, Y + q * k, C.purple, 3); g.arrow(X, Y, X + u, Y + q * k, C.red, 3); x.globalAlpha = 1; }
+    if (dn > 2) { g.arrow(X + u, Y, X + u, Y + dn, C.purple, 4.4); g.arrow(X, Y, X + u, Y + dn, C.red, 4.6); } g.arrow(X, Y, X + u, Y, C.green, 4.6); g.text(c1.num(a, 1) + ' A does the work', X + u + 14, Y, { size: 20, color: C.green, bold: true }); if (q > .05) g.text(on ? 'from the capacitor' : c1.num(q, 1) + ' A only swings', X + u + 14, Y + Math.max(30, Math.min(190, q * k) / 2 + 8), { size: 20, color: C.purple, bold: true });
+    // --- compared with PF 1
+    const bx = 456, top = 280; g.text('Compared with PF 1', bx, 250, { size: 20, bold: true });
+    [['Current', ig / a, C.red], ['Heat', loss / l0, '#e8792b']].forEach(([n, v, c], j) => { const y = top + 10 + 62 * j; g.text(n, bx, y + 18, { size: 20 }); x.fillStyle = c; x.fillRect(bx + 72, y, 30 * v, 36); g.text(c1.num(100 * v) + ' %', bx + 82 + 30 * v, y + 18, { size: 21, bold: v > 1.005 }); }); g.line([[bx + 102, top - 2], [bx + 102, top + 116]], C.ink, 1.4, [5, 4]);
+  },
+  info(p) { const s = 1 / p.pf; return p.pf === 1 ? 'All the current does work.' : p.c === 'on' ? 'The capacitor delivers the reactive part <b>beside the motor</b>, not through the cable.' : `The same 10 kW, but <b>${c1.num(100 * (s - 1))} % more current</b> and <b>${c1.num(100 * (s * s - 1))} % more heat</b> in the cable.`; } });
+</script>
+</body>
+</html>

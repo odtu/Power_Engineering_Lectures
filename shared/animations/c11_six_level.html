@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Six-level diode-clamped leg: five neighbouring switches are closed</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// one leg drawn from left (upper rail V5) to right (lower rail V0), every switch above its column of the table. Level k: nodes 5−k to 10−k are joined, the output is node 5
+const TAU = 2 * Math.PI, D = Math.PI / 180, lev = (u) => Math.max(0, Math.min(5, Math.round(2.5 + 2.62 * Math.sin(u))));
+Anim({ w: 1220, h: 520,
+  controls: { phi: ['Load angle φ', 0, 90, 5, 30, '°'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, u = (t * .42 + .1) % TAU, k = lev(u), i = Math.sin(u - p.phi * D), out = i >= 0, X0 = 175, cw = 80, N = (j) => X0 + cw * j, yl = 160, bus = (q) => 110 - 24 * q, on = (j) => j >= 5 - k && j < 10 - k, ya = 262, rh = 40;
+    // --- table
+    const names = [5, 4, 3, 2, 1].map((q) => 'S_{a' + q + '}').concat([5, 4, 3, 2, 1].map((q) => 'S_{a′' + q + '}')), cell = (a, b, w, h, f) => g.poly([[a, b], [a + w, b], [a + w, b + h], [a, b + h]], f, '#c4c4c4', 1.2);
+    cell(20, ya - 38, 155, 38, '#eeeeee'); g.text('Voltage V_{a0}', 97, ya - 19, { size: 18, align: 'center' }); names.forEach((n, j) => { cell(N(j), ya - 38, cw, 38, '#eeeeee'); g.text(n, N(j) + cw / 2, ya - 20, { math: true, size: 21, align: 'center', color: on(j) ? C.green : C.ink, bold: on(j) }); });
+    for (let q = 5; q >= 0; q--) { const y = ya + (5 - q) * rh, act = q === k; cell(20, y, 155, rh, act ? '#e3efe4' : '#fff'); g.text('V_' + q + (q > 1 ? ' = ' + q + 'V_{dc}' : q ? ' = V_{dc}' : ' = 0'), 97, y + rh / 2, { math: true, size: 21, align: 'center', bold: act }); for (let j = 0; j < 10; j++) { const one = j >= 5 - q && j < 10 - q; cell(N(j), y, cw, rh, one ? (act ? '#9fcfa3' : '#e3ebf7') : '#fff'); g.text(one ? '1' : '0', N(j) + cw / 2, y + rh / 2, { size: 20, align: 'center', color: one ? (act ? C.ink : C.blue) : '#a0a0a0', bold: one && act }); } }
+    g.poly([[20, ya + (5 - k) * rh], [N(10), ya + (5 - k) * rh], [N(10), ya + (6 - k) * rh], [20, ya + (6 - k) * rh]], null, C.green, 3.4);
+    // --- clamping diodes to the taps of the dc link
+    const draw = (q, act) => { const c = act ? C.purple : '#b9b9b9', y = bus(q), a = N(5 - q), b = N(10 - q); g.line([[120, y], [b, y]], c, act ? 3 : 1.8); g.circle(a, y, 3.4, c); C11.el(g, 'D', a, y, a, yl, { c, w: act ? 2.8 : 1.8, size: .85 }); C11.el(g, 'D', b, yl, b, y, { c, w: act ? 2.8 : 1.8, size: .85 }); g.circle(b, y, 3.4, c); g.text('V_' + q, 108, y, { math: true, size: 20, align: 'right', color: act ? C.purple : C.ink, bold: act }); };
+    [1, 2, 3, 4].filter((q) => q !== k).forEach((q) => draw(q, false)); if (k > 0 && k < 5) draw(k, true);
+    // --- the leg
+    for (let j = 0; j < 10; j++) { const o = on(j), a = N(j), b = N(j + 1), c = o ? C.green : C.ink; C11.el(g, 'S', a, yl, b, yl, { closed: o, c }); g.line([[a + 12, yl], [a + 12, yl + 27], [b - 12, yl + 27], [b - 12, yl]], C.ink, 1.6); C11.el(g, 'D', b - 12, yl + 27, a + 12, yl + 27, { w: 1.8, size: .8 }); }
+    for (let j = 0; j <= 10; j++) g.circle(N(j), yl, 4, C.ink); g.line([[120, yl], [N(0), yl]], k === 5 ? C.purple : C.ink, 2.6); g.text('V_5', 108, yl, { math: true, size: 20, align: 'right', color: k === 5 ? C.purple : C.ink, bold: k === 5 }); g.line([[N(10), yl], [N(10) + 26, yl]], k ? C.ink : C.purple, 2.6); g.text('V_0', N(10) + 34, yl, { math: true, size: 20, color: k ? C.ink : C.purple, bold: !k });
+    g.line([[N(5), yl], [N(5), yl + 46]], C.ink, 2.6); g.circle(N(5), yl + 48, 5, '#fff', C.ink, 2.4); g.text('a', N(5) + 14, yl + 46, { math: true, size: 23, bold: true });
+    const dio = (j) => [[N(j + 1), yl], [N(j + 1) - 12, yl], [N(j + 1) - 12, yl + 27], [N(j) + 12, yl + 27], [N(j) + 12, yl], [N(j), yl]], end = [[N(5), yl], [N(5), yl + 46]], seq = (a, b) => Array.from({ length: b - a }, (_, z) => a + z); let w; // current, in its own direction
+    if (out) w = k === 0 ? [[N(10) + 26, yl], ...seq(5, 10).reverse().flatMap(dio), ...end] : [[120, k === 5 ? yl : bus(k)], [N(5 - k), k === 5 ? yl : bus(k)], [N(5 - k), yl], ...end];
+    else w = k === 5 ? [...[...end].reverse(), ...seq(0, 5).reverse().flatMap(dio), [120, yl]] : k === 0 ? [...[...end].reverse(), [N(10) + 26, yl]] : [...[...end].reverse(), [N(10 - k), yl], [N(10 - k), bus(k)], [120, bus(k)]];
+    C11.path(g, w, 65 * t, .4 + .6 * Math.abs(i));
+    // --- staircase, its levels in line with the rows of the table
+    const a = g.axes(1020, ya + rh / 2, 175, 5 * rh, [0, TAU], [0, 5], '', ''), q = []; let l = -1; for (let n = 0; n <= 900; n++) { const z = lev(n / 900 * TAU); if (z !== l) { if (l >= 0) q.push(a.at(n / 900 * TAU, l)); q.push(a.at(n / 900 * TAU, z)); l = z; } } q.push(a.at(TAU, l)); g.line([[N(10), a.Y(k)], [a.X(u), a.Y(k)]], C.green, 2, [6, 5]); a.plot((z) => 2.5 + 2.5 * Math.sin(z), C.grey, 1.6); g.line(q, C.blue, 3); a.plot((z) => 2.5 + 2 * Math.sin(z - p.phi * D), C.red, 1.8); a.dot(u, k, C.blue); a.dot(u, 2.5 + 2 * i, C.red); g.text('v_{a0}', 1050, ya - 22, { math: true, size: 22, color: C.blue }); g.text('i_a', 1130, ya - 22, { math: true, size: 22, color: C.red });
+    this.k = k; this.out = out;
+  },
+  info() { const k = this.k; return `The five closed switches are always neighbours. They join the output a with <b>V<sub>${k}</sub></b>` + (k > 0 && k < 5 ? ` through the ${this.out ? 'left' : 'right'} clamping diode, because the current flows ${this.out ? 'out of' : 'into'} the leg.` : k ? ', the upper rail.' : ', the lower rail.'); },
+});
+</script>
+</body>
+</html>

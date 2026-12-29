@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four quadrants of a dc converter, seen on an electric car</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// DC machine with R = 0.5 ohm. E follows the speed (+40 V forwards, -40 V backwards), I = (Vo - E) / R = +-16 A gives the torque.
+const Q = { 1: { E: 40, V: 48 }, 2: { E: 40, V: 32 }, 3: { E: -40, V: -48 }, 4: { E: -40, V: -32 } }, N = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
+const DO = { 1: 'drives forwards', 2: 'brakes, moving forwards', 3: 'drives backwards', 4: 'brakes, moving backwards' }, m = (v) => String(v).replace('-', '−');
+Anim({ w: 1200, h: 540, speed: 1,
+  controls: { q: { label: 'Quadrant', options: { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' }, value: '1' } },
+  draw(g, t, p) {
+    const { C } = g, P = Parts(g), q = +p.q, { E, V } = Q[q], I = (V - E) / .5, W = V * I, dl = W > 0, dir = Math.sign(E), pc = dl ? C.orange : C.green, sg = { 1: [1, -1], 2: [-1, -1], 3: [-1, 1], 4: [1, 1] };
+    // --- the plane
+    const cx = 226, cy = 250, R = 186;
+    for (const k of [1, 2, 3, 4]) { const [a, b] = sg[k], act = k === q, src = k % 2; g.poly([[cx, cy], [cx + a * R, cy], [cx + a * R, cy + b * R], [cx, cy + b * R]], act ? (src ? '#fbe3c0' : '#cfe8d0') : '#f6f6f7');
+      const X = cx + a * (R / 2 + 21), Y = cy + b * R / 2, c = act ? C.ink : C.grey; g.text(N[k], X, Y - 50, { size: act ? 34 : 26, bold: act, align: 'center', color: c }); const [l1, l2] = [['drives', 'forwards'], ['brakes, moving', 'forwards'], ['drives', 'backwards'], ['brakes, moving', 'backwards']][k - 1]; g.text(l1, X, Y - 16, { size: 20, align: 'center', color: c, bold: act }); g.text(l2, X, Y + 7, { size: 20, align: 'center', color: c, bold: act }); g.text(src ? 'delivers power' : 'takes power back', X, Y + 34, { size: 18, align: 'center', color: act ? (src ? '#a85a04' : C.green) : C.grey, bold: act }); }
+    g.arrow(cx - R - 12, cy, cx + R + 22, cy, C.ink, 2); g.arrow(cx, cy + R + 12, cx, cy - R - 24, C.ink, 2); g.text('V_o', cx + 12, cy - R - 20, { size: 24, math: true, color: C.blue }); g.text('I_o', cx + R + 14, cy + 20, { size: 24, math: true, color: C.red, align: 'center' });
+    const ox = cx + I / 16 * 26, oy = cy - V / 48 * 152; g.line([[ox, cy], [ox, oy], [cx, oy]], C.grey, 1.5, [5, 5]); g.circle(ox, oy, 9, C.red, '#fff', 2.6);
+    // --- battery, converter, machine
+    const yt = 74, yb = 194, bx = 520, a = 640, b = 780, mx = 1010, my = 134, up = V > 0, fl = 34 * t;
+    P.wire([bx, yt], [a, yt]); P.wire([bx, yb], [a, yb]); P.wire([bx, yt], [bx, 108]); P.wire([bx, 160], [bx, yb]); g.line([[bx - 24, 108], [bx + 24, 108]], C.ink, 3); g.line([[bx - 13, 124], [bx + 13, 124]], C.ink, 6); g.line([[bx - 24, 144], [bx + 24, 144]], C.ink, 3); g.line([[bx - 13, 160], [bx + 13, 160]], C.ink, 6); P.wire([bx, 124], [bx, 144]); g.text('+', bx - 34, 98, { color: C.blue, align: 'center' }); g.text('Battery', bx, 218, { size: 19, align: 'center' });
+    P.wire([b, yt], [860, yt]); P.res([860, yt], [940, yt]); P.wire([940, yt], [mx, yt], [mx, 98]); P.wire([mx, 170], [mx, yb], [b, yb]); g.text('R', 900, yt - 25, { size: 20, math: true, align: 'center' });
+    g.poly([[a, 54], [b, 54], [b, 214], [a, 214]], '#f1f1f3', C.ink, 2.4); g.text('Converter', (a + b) / 2, 78, { size: 21, bold: true, align: 'center' });
+    // power through the converter
+    const px = 48 + (Math.abs(W) - 500) / 270 * 6; g.arrow(710 - (dl ? px : -px), 124, 710 + (dl ? px : -px), 124, pc, 12); g.text(m(W) + ' W', 710, 166, { size: 24, bold: true, align: 'center', color: dl ? '#a85a04' : C.green }); g.text(dl ? 'to the machine' : 'to the battery', 710, 191, { size: 17, align: 'center', color: dl ? '#a85a04' : C.green });
+    const loop = [[b, yt], [mx, yt], [mx, yb], [b, yb]]; g.flow(I > 0 ? loop : loop.slice().reverse(), fl, C.red, 26, 4.6); for (const z of [[[bx, yt], [a, yt]], [[a, yb], [bx, yb]]]) g.flow(dl ? z : z.slice().reverse(), fl * Math.abs(W) / 48 / 16, C.red, 26, 4.6);
+    g.text(up ? '+' : '−', 802, 98, { color: C.blue, size: 24, align: 'center', bold: true }); g.text('V_o = ' + m(V) + ' V', 794, my, { size: 23, color: C.blue, bold: true }); g.text(up ? '−' : '+', 802, 170, { color: C.blue, size: 24, align: 'center', bold: true });
+    g.arrow(I > 0 ? 796 : 852, 50, I > 0 ? 852 : 796, 50, C.red, 4); g.text('I_o = ' + m(I) + ' A', 790, 26, { size: 22, color: C.red, bold: true });
+    // machine: brushes, turning rotor
+    g.poly([[mx - 13, 92], [mx + 13, 92], [mx + 13, 106], [mx - 13, 106]], '#555'); g.poly([[mx - 13, 162], [mx + 13, 162], [mx + 13, 176], [mx - 13, 176]], '#555'); g.circle(mx, my, 34, '#fff', C.ink, 2.4); g.text('E', mx, my, { size: 23, math: true, align: 'center', color: C.blue }); g.text(E > 0 ? '+' : '−', mx + 24, 90, { color: C.blue, size: 22, align: 'center' }); g.text(E > 0 ? '−' : '+', mx + 24, 180, { color: C.blue, size: 22, align: 'center' });
+    g.text('E = ' + m(E) + ' V', mx + 52, my - 13, { size: 22, color: C.blue }); g.text('from the speed', mx + 52, my + 13, { size: 17, color: C.grey });
+    // --- car: front to the right
+    const X = 700, Y = 372, th = dir * t * 3.2, x = g.ctx; g.line([[480, Y + 1], [1190, Y + 1]], C.ink, 2.4); x.save(); x.beginPath(); x.rect(480, Y + 2, 710, 14); x.clip(); for (let k = -1; k < 16; k++) { const u = 480 + (((k * 50 - dir * t * 58) % 800) + 800) % 800 - 50; g.line([[u, Y + 10], [u + 24, Y + 10]], '#aaaaaa', 4); } x.restore();
+    g.poly([[X - 92, Y - 20], [X - 94, Y - 50], [X - 72, Y - 58], [X - 44, Y - 90], [X + 24, Y - 90], [X + 58, Y - 58], [X + 98, Y - 50], [X + 104, Y - 20]], '#d9dde3', C.ink, 2.2); g.poly([[X - 60, Y - 59], [X - 38, Y - 82], [X - 10, Y - 82], [X - 10, Y - 59]], '#fff', C.ink, 1.6); g.poly([[X - 2, Y - 59], [X - 2, Y - 82], [X + 20, Y - 82], [X + 44, Y - 59]], '#fff', C.ink, 1.6); g.poly([[X - 34, Y - 44], [X + 32, Y - 44], [X + 32, Y - 28], [X - 34, Y - 28]], dl ? '#fbe3c0' : '#cfe8d0', C.ink, 1.6); g.circle(X + 98, Y - 40, 4, '#fff', C.ink, 1.5);
+    for (const w of [X - 56, X + 62]) { g.circle(w, Y - 20, 20, '#444', C.ink, 2); g.circle(w, Y - 20, 11, '#eee', C.ink, 1.2); for (let k = 0; k < 3; k++) g.line([[w - 11 * Math.cos(th + k * Math.PI / 3), Y - 20 - 11 * Math.sin(th + k * Math.PI / 3)], [w + 11 * Math.cos(th + k * Math.PI / 3), Y - 20 + 11 * Math.sin(th + k * Math.PI / 3)]], C.ink, 1.6); }
+    g.arrow(X + 10 - dir * 60, Y - 114, X + 10 + dir * 60, Y - 114, C.ink, 5); g.text('speed', X + 10 + (dir > 0 ? -72 : 72), Y - 114, { size: 20, align: dir > 0 ? 'right' : 'left' });
+    const f = Math.sign(I), fx = f > 0 ? X + 118 : X - 108; g.arrow(fx, Y - 34, fx + f * 74, Y - 34, C.red, 6); g.text('force', fx + f * 86, Y - 34, { size: 20, color: C.red, align: f > 0 ? 'left' : 'right' });
+    g.text('The car ' + DO[q] + '.', 858, 262, { size: 23, bold: true, align: 'left' }); g.text(dl ? 'speed and force: same direction' : 'the force acts against the speed', 858, 290, { size: 18, color: C.grey });
+    // --- which converter reaches this quadrant
+    const K = [['Type A', [1]], ['Type B', [2]], ['Type C', [1, 2]], ['I and IV', [1, 4]], ['Full bridge', [1, 2, 3, 4]]]; g.text('Which converter reaches this quadrant?', 480, 420, { size: 19, bold: true });
+    K.forEach(([name, set], k) => { const x0 = 508 + 141 * k, y0 = 482, ok = set.includes(q), r = 27; for (const s of set) { const [u, v] = sg[s]; g.poly([[x0, y0], [x0 + u * r, y0], [x0 + u * r, y0 + v * r], [x0, y0 + v * r]], s === q ? (q % 2 ? '#f0a63c' : '#5fae62') : '#dddddd'); } g.line([[x0 - r - 5, y0], [x0 + r + 5, y0]], C.ink, 1.6); g.line([[x0, y0 - r - 5], [x0, y0 + r + 5]], C.ink, 1.6); g.text(name, x0 + 38, y0 - 12, { size: 18, bold: ok, color: ok ? C.ink : C.grey }); g.text(ok ? 'yes' : 'no', x0 + 38, y0 + 12, { size: 18, bold: ok, color: ok ? C.green : C.grey }); });
+  },
+  info: (p) => ({ 1: 'V<sub>o</sub> is a little <b>higher</b> than E, so the current flows into the machine: it is a motor.', 2: 'V<sub>o</sub> is a little <b>lower</b> than E, so the current <b>reverses</b>: the machine is a generator, brakes the car and charges the battery.', 3: 'Both signs are reversed: V<sub>o</sub> and I<sub>o</sub> are negative, the power is positive. The car drives backwards.', 4: 'The car rolls backwards, E is negative. A smaller |V<sub>o</sub>| turns the current positive: the machine brakes and charges the battery.' })[p.q] });
+</script>
+</body>
+</html>

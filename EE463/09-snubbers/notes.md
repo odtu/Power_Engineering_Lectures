@@ -9,10 +9,12 @@ A mooring snubber for boats. A wave pulls the boat suddenly; without the rubber 
 Compare: mass corresponds to inductance, speed to current, force to voltage. Stopping a current suddenly gives a high voltage, stopping it softly gives a low one.
 
 ## 4. Why do we need snubbers in power electronics?
-- **Voltage transients:** stray inductance creates a spike at turn-off that can exceed the rating of the device.
-- **dv/dt:** a fast voltage edge pushes current through the gate-drain capacitance and can turn a MOSFET or thyristor on by accident.
+The figure shows the turn-off of the project buck, 48 V and 6 A, without a snubber (grey) and with an RC snubber of 6.8 Ω and 2 nF (blue). Compare it with the list.
+
+- **Voltage transients:** the stray inductance drives the voltage to 84 V. With the snubber the peak is 56 V.
+- **dv/dt:** a fast edge pushes current through the gate-drain capacitance and can turn a MOSFET or thyristor on by accident. The blue edge is about half as steep.
 - **Switching loss:** the snubber takes over the current while the voltage rises. The loss moves from the transistor to a resistor, which is easier to cool. The total loss does not always get smaller.
-- **EMI:** slower edges and less ringing mean less high frequency noise.
+- **EMI:** the lower plot shows the spectrum. The ringing gives a peak at 50 MHz, and the snubber lowers it by 20 dB.
 - **Arcing:** when a relay contact opens an inductive load, the snubber gives the current another path, so no arc burns the contact.
 
 ## 5. Let's tart From Your Project: the Synchronous Buck
@@ -299,14 +301,16 @@ $V_{sn}$ is the voltage of the clamp capacitor, $V_{ro}$ the output voltage refl
 The capacitance of the drain is neglected, so the edges are vertical in the graph. After $t_s$ the drain falls to $V_{in} + V_{ro}$.
 
 ## 35. Interactive: RCD Clamp Explorer
-The drain voltage has three levels: $V_{in}$, plus the reflected output voltage $V_{ro}$, plus the leakage spike up to $V_{in}+V_{sn}$. The clamp loss is
+At turn-off the current in $L_{lk}$ flows through $D_{sn}$ into $C_{sn}$, and the capacitor limits the drain voltage. The drain voltage has three levels: $V_{in}$, plus the reflected output voltage $V_{ro}$, plus the clamp level $V_{in}+V_{sn}$. The clamp loss is
 
 $$P = \tfrac12 L_{lk} I_{pk}^2 f_{sw} \cdot \frac{V_{sn}}{V_{sn}-V_{ro}}$$
 
 - Raise $R_{sn}$: the clamp voltage goes up and the loss goes down, but the MOSFET needs a higher rating.
-- Bring $V_{sn}$ close to $V_{ro}$: the loss rises steeply.
+- Lower $R_{sn}$ until $V_{sn}$ is close to $V_{ro}$: the loss rises steeply.
 - A clamp voltage of 2 to 2.5 times $V_{ro}$ is a usual compromise. The loss is then 1.7 to 2 times the leakage energy.
-- Halve $L_{lk}$: the loss halves. A better transformer is better than a better clamp.
+- Halve $L_{lk}$: for the same clamp voltage the loss halves. A better transformer is better than a better clamp.
+
+The clamp conducts only for some 70 ns. The green interval is drawn wider, so that you can see it. The capacitor, the other voltages and an off-line example are under **More**.
 
 ## 36. Summary
 Follow this order.
@@ -323,9 +327,14 @@ The output must stay within 120 mV peak to peak. Two different things appear on 
 - **Ripple** at $f_{sw}$: from the inductor current, the output capacitor and its ESR. You fix it with L, C and ESR.
 - **Spikes** at about 50 MHz: from the switching edges, coupled through stray capacitance and the probe loop. A bigger output capacitor does not remove them.
 
-Clicks 2 and 3: measure directly on the output capacitor with the ground spring and the 20 MHz limit; this is the usual way to specify ripple. Click 4 is a test for your setup: connect the tip to its own ground **on the board**. Whatever remains is picked up by the probe.
+The figure shows an example with 80 mV of ripple. The amplitudes of the ringing are typical values, not a calculation for your board.
 
-Click 5: a snubber can be added to a finished board if the leads are only millimetres long.
+- **Long ground lead, full bandwidth:** 320 mV. It looks like a failed design, but most of it is picked up by the loop of the ground lead.
+- **Ground spring:** the loop is tiny. Only the ringing that is really on the output remains.
+- **20 MHz limit:** the scope removes most of the 50 MHz ringing. Ground spring and limit together show the ripple. This is the usual way to specify it.
+- **Tip on its own ground:** the voltage must be zero. Whatever you see is pickup.
+
+The last line of the slide: a snubber can be added to a finished board if the leads are only millimetres long.
 
 ## 38. Final Exercise (40 min)
 The worksheet repeats the whole lecture on one board. Use this order.

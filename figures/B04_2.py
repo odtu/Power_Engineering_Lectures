@@ -1,12 +1,6 @@
 """Package B04, EE361/17 Review of DC machines. All numbers are those of the example motor in B04_lib."""
 from B04_lib import *
 
-@fig('EE361/B04_open_circuit')
-def open_circuit():
-    d = circuit(); H = 4.4; L = lambda *p: [d.add(elm.Line().at(a).to(b)) for a, b in zip(p[:-1], p[1:])]
-    L((0, 0), (0, 1.2)); d.add(elm.MeterV().endpoints((0, 1.2), (0, 3.2))); L((0, 3.2), (0, H), (1.4, H)); d.add(elm.Resistor().endpoints((1.4, H), (3.6, H)).label('$R_a$')); L((3.6, H), (5, H), (5, 3.3)); d.add(elm.SourceV().endpoints((5, 1.1), (5, 3.3))); L((5, 1.1), (5, 0), (0, 0)); d.add(elm.Label().at((4.15, 2.2)).label('$E_a$', color=BLUE, halign='right', valign='center')); d.add(elm.Label().at((-.75, 2.2)).label('190 V', color=BLUE, halign='right', valign='center')); d.add(elm.Label().at((2.5, H - .75)).label('$I_a = 0$', color=RED, halign='center', valign='center'))
-    for k in (-.1, .1): L((5.62, 2.2 + k), (7.3, 2.2 + k))
-    block(d, (8.5, 2.2), 2.4, 1.5, 'drive motor\n1500 rpm', color=ORANGE, fontsize=16); return d
 @fig('EE361/B04_mode_line')
 def mode_line():
     f, a = plot(8.4, 6.2, 'Armature current $I_a$ (A)', 'Induced voltage $E_a$ (V)'); i = np.linspace(-110, 110, 3); a.axvspan(-110, 0, color=BLUE, alpha=.08, lw=0); a.axvspan(0, 110, color=RED, alpha=.07, lw=0); a.plot(i, V - RA * i, color=INK); a.axvline(0, color=INK, lw=1.3); dash(a, [-110, 110], [V, V], GREY)

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Park: the same current vector seen from the stator and from the rotor</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// conductors: dot = current out of the page, cross = into it, size = present value. Coil a has its axis along α, b at 120°, c at 240°
+const D = Math.PI / 180, T = 2 * Math.PI, W = .9;
+Anim({ w: 1220, h: 470,
+  controls: { del: ['Angle of i from the d axis', 0, 150, 5, 60, '°'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, th = (W * t) % T, de = p.del * D, col = [C.a, C.c, C.b];
+    [[0, 0, 'Seen from the stator', 'the rotor and the current vector turn', ['α', 'β'], [C.green, C.purple], (u) => [Math.cos(u + de), Math.sin(u + de)], ['i_{α}', 'i_{β}'], 'two alternating currents'],
+      [620, -th, 'Seen from the rotor', 'the vector stands still, the stator turns back', ['d', 'q'], [C.red, C.blue], () => [Math.cos(de), Math.sin(de)], ['i_d', 'i_q'], 'two constant numbers']].forEach(([X, turn, title, say, an, ac, F, ns, foot]) => {
+      x.fillStyle = '#f7f7f8'; x.beginPath(); x.roundRect(X, 0, 600, 470, 10); x.fill(); g.text(title, X + 18, 24, { size: 24, bold: true }); g.text(say, X + 18, 52, { size: 19, color: C.grey });
+      const cx = X + 178, cy = 272, R = 148, P = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+      x.beginPath(); x.arc(cx, cy, R, 0, T); x.arc(cx, cy, 104, 0, T, true); x.fillStyle = '#dfe2e8'; x.fill('evenodd'); g.circle(cx, cy, R, null, C.ink, 2); g.circle(cx, cy, 104, null, C.ink, 1.6);
+      for (let k = 0; k < 6; k++) { const a = 90 * D + k * 60 * D + turn, [sx, sy] = P(126, a); g.circle(sx, sy, 14, '#fff', col[k % 3], 3); const ik = Math.cos(th + de - [0, 4, 2, 0, 4, 2][k] * 60 * D) * (k % 2 ? -1 : 1), z = Math.abs(ik); if (ik < 0) { const q = 8 * z; g.line([[sx - q, sy - q], [sx + q, sy + q]], col[k % 3], 2.6); g.line([[sx - q, sy + q], [sx + q, sy - q]], col[k % 3], 2.6); } else g.circle(sx, sy, 1 + 6 * z, col[k % 3]); }
+      const r0 = th + turn; for (const [s, c, n] of [[0, '#f3c4cb', 'N'], [Math.PI, '#c6d3ea', 'S']]) { x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, 90, -(r0 + s + Math.PI / 2), -(r0 + s - Math.PI / 2)); x.closePath(); x.fillStyle = c; x.fill(); g.text(n, ...P(68, r0 + s + .32), { size: 21, bold: true, align: 'center' }); } g.circle(cx, cy, 90, null, C.ink, 1.6);
+      [0, 1].forEach((k) => { g.arrow(...P(0, 0), ...P(102, k * 90 * D), ac[k], 1.8); g.text(an[k], ...P(168, k * 90 * D + (k ? .13 : .13)), { math: true, size: 25, color: ac[k], align: 'center' }); });
+      const v = F(th), a = th + de + turn, L = 84, V = P(L, a), A = [cx + L * v[0], cy], B = [cx, cy - L * v[1]]; g.line([A, V], C.grey, 1.4, [4, 4]); g.line([B, V], C.grey, 1.4, [4, 4]); g.arrow(cx, cy, ...A, ac[0], 6); g.arrow(cx, cy, ...B, ac[1], 6); g.arrow(cx, cy, ...V, C.ink, 4); g.text('i', V[0] + 14 * Math.cos(a), V[1] - 14 * Math.sin(a), { math: true, size: 23, bold: true, align: 'center' });
+      const f = g.axes(X + 372, 160, 190, 220, [0, T], [-1.1, 1.1], '', ''); [0, 1].forEach((k) => { f.plot((u) => F(u)[k], C.light, 1.6); f.plot((u) => F(u)[k], ac[k], 3.2, 0, Math.max(.01, th)); f.dot(th, v[k], ac[k]); g.text(ns[k], X + 392 + 70 * k, 116, { math: true, size: 25, color: ac[k] }); }); f.cursor(th); g.text(foot, X + 467, 420, { size: 20, align: 'center', bold: true });
+    });
+  },
+  info: (p) => `i<sub>d</sub> = <b>${C11.num(Math.cos(p.del * D))}</b> along the magnet flux, i<sub>q</sub> = <b>${C11.num(Math.sin(p.del * D))}</b> across it. The rotor angle θ turns one description into the other.`,
+});
+</script>
+</body>
+</html>

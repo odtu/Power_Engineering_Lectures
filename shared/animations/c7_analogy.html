@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass, spring and damper beside the RLC circuit</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c7_parts.js"></script>
+<script>
+// M x'' + B x' + K x = F and L q'' + R q' + q / C = V with the same numbers: M = 2 kg, L = 2 H, F = 20 N, V = 20 V. The force (voltage) starts at t = 0.
+const M = 2, F = 20, TT = 8, DT = .002, IN = '#1f4e9c', DM = '#d97706', SP = '#7b3fa0'; let memo, key;
+function run(B, K) { if (key === B + '/' + K) return memo; key = B + '/' + K; const x = [], v = []; let X = 0, V = 0; for (let k = 0; k <= TT / DT; k++) { x.push(X); v.push(V); V += (F - B * V - K * X) / M * DT; X += V * DT; } return memo = { x, v }; }
+Anim({ w: 1100, h: 516,
+  controls: { B: ['Damper <i>B</i> = resistance <i>R</i>', 0, 30, 1, 3, ''], K: ['Spring <i>K</i> = 1/<i>C</i>', 40, 100, 5, 50, ''] },
+  draw(g, t, p) {
+    const { C, ctx: c } = g, r = run(p.B, p.K), u = t % TT, k = Math.min(r.x.length - 1, Math.floor(u / DT)), X = r.x[k], v = r.v[k];
+    C7.panel(g, 0, 0, 440, 300); C7.panel(g, 660, 0, 440, 300);
+    // --- mechanical side; 1 m = 62 px
+    const yc = 30, ym = 132 + 62 * X, xm = 206; for (let i = 0; i < 15; i++) g.line([[70 + 19 * i, yc], [82 + 19 * i, yc - 13]], C.ink, 1.6); g.line([[64, yc], [350, yc]], C.ink, 2.6);
+    const xk = 272, xb = 140, z = [[xk, yc], [xk, yc + 12]], Ls = ym - yc - 24; for (let i = 0; i < 12; i++) z.push([xk + (i % 2 ? -15 : 15), yc + 12 + Ls * (i + .5) / 12]); z.push([xk, ym - 12], [xk, ym]); g.line(z, SP, 3.2);
+    g.line([[xb, yc], [xb, yc + 34]], DM, 3); g.line([[xb - 20, yc + 90], [xb - 20, yc + 34], [xb + 20, yc + 34], [xb + 20, yc + 90]], DM, 3); const pi = Math.max(yc + 42, Math.min(yc + 88, yc + 48 + 38 * X)); g.line([[xb - 17, pi], [xb + 17, pi]], DM, 5); g.line([[xb, pi], [xb, ym]], DM, 3);
+    g.poly([[xm - 110, ym], [xm + 110, ym], [xm + 110, ym + 52], [xm - 110, ym + 52]], '#c9d6ea', IN, 2.4); g.text('M', xm, ym + 26, { math: true, size: 27, color: IN, align: 'center' }); g.text('B', xb - 34, yc + 62, { math: true, size: 26, color: DM, align: 'right' }); g.text('K', xk + 30, yc + 56, { math: true, size: 26, color: SP });
+    { g.arrow(xm, ym + 52, xm, ym + 98, C.green, 5); g.text('F', xm + 16, ym + 84, { math: true, size: 26, color: C.green }); } g.line([[340, 132], [372, 132]], C.grey, 1.4, [4, 4]); g.arrow(358, 132, 358, 132 + 62 * X, C.ink, 2.6); g.text('x', 374, 152, { math: true, size: 25 }); if (Math.abs(v) > .03) g.arrow(74, ym + 26, 74, ym + 26 + 26 * v, C.red, 4); g.text('v', 52, ym + 26, { math: true, size: 25, color: C.red, align: 'center' });
+    // --- electrical side
+    const x0 = 712, y0 = 78, y1 = 246, xr = 1030, cc = Math.abs(v) > .02 ? C.red : C.ink, pth = [[x0, 162], [x0, y0], [xr, y0], [xr, y1], [x0, y1], [x0, 162]]; g.line(pth, C.ink, 2.6); g.ctx.fillStyle = '#f7f7f8';
+    const gap = (a, b, w, h) => { c.fillStyle = '#f7f7f8'; c.fillRect(a, b, w, h); }; gap(800, y0 - 6, 62, 12); { const q = [[800, y0]]; for (let i = 0; i < 6; i++) q.push([805 + 10.4 * i, y0 + (i % 2 ? 11 : -11)]); q.push([862, y0]); g.line(q, DM, 3.2); } gap(908, y0 - 6, 80, 12); C7.coil(g, 908, 988, y0, IN, 4); gap(xr - 8, 156, 16, 12); g.line([[xr - 26, 156], [xr + 26, 156]], SP, 4.4); g.line([[xr - 26, 168], [xr + 26, 168]], SP, 4.4);
+    g.text('V', x0 - 32, 162, { math: true, size: 26, color: C.green, align: 'right' }); g.text('R', 831, y0 - 30, { math: true, size: 26, color: DM, align: 'center' }); g.text('L', 948, y0 - 30, { math: true, size: 26, color: IN, align: 'center' }); g.text('C', xr - 38, 162, { math: true, size: 26, color: SP, align: 'right' });
+    let ph = 0; for (let j = 0; j < k; j += 20) ph += r.v[j] * DT * 20; g.flow(pth, 130 * ph, C.red, 30, 4.4); g.circle(x0, 162, 26, '#fff', C.green, 2.8); g.text('+', x0, 152, { align: 'center', size: 20, color: C.green }); g.text('−', x0, 173, { align: 'center', size: 20, color: C.green }); g.text('i', 760, y0 - 24, { math: true, size: 26, color: C.red, align: 'center' }); if (Math.abs(v) > .03) g.arrow(765, y0 + 24, 765 + 34 * v, y0 + 24, C.red, 4); const qn = Math.min(7, Math.round(Math.abs(X) * 9)); for (let i = 0; i < qn; i++) { g.text(X > 0 ? '+' : '−', xr - 21 + 7 * i, 144, { size: 17, bold: true, align: 'center', color: C.red }); g.text(X > 0 ? '−' : '+', xr - 21 + 7 * i, 181, { size: 17, bold: true, align: 'center', color: C.blue }); } g.text('q', xr + 40, 146, { math: true, size: 25, align: 'center' });
+    // --- partners
+    [['force F', 'voltage V', C.green], ['speed v', 'current i', C.red], ['mass M', 'inductance L', IN], ['damper B', 'resistance R', DM], ['spring K', '1 / C', SP]].forEach(([a, b, q], i) => { const y = 24 + 58 * i; g.text(a, 550, y, { size: 19, bold: true, align: 'center', color: q }); g.text(b, 550, y + 23, { size: 19, bold: true, align: 'center', color: q }); g.line([[452, y + 12], [486, y + 12]], q, 2.4); g.line([[614, y + 12], [648, y + 12]], q, 2.4); });
+    // equations and curves
+    const eq = (px, ws) => { let q = px; for (const [s, a] of ws) { g.text(s, q, 326, { math: true, size: 24, color: a }); c.font = 'italic 24px "Cambria Math", Cambria, "Times New Roman", serif'; q += c.measureText(s).width; } };
+    eq(70, [['F', C.green], [' = ', C.ink], ['M dv/dt', IN], [' + ', C.ink], ['B v', DM], [' + ', C.ink], ['K x', SP]]); eq(740, [['V', C.green], [' = ', C.ink], ['L di/dt', IN], [' + ', C.ink], ['R i', DM], [' + ', C.ink], ['q / C', SP]]);
+    for (const [px, a, b] of [[52, 'v', 'x'], [712, 'i', 'q']]) {
+      const A = g.axes(px, 366, 350, 126, [0, TT], [-2.4, 2.4], 't', ''); g.text(a, px - 12, 378, { math: true, size: 25, color: C.red, align: 'right' }); g.text(b, px - 12, 408, { math: true, size: 25, align: 'right' }); const cv = (d, s, col, w, to) => { const q = []; for (let j = 0; j <= to; j += 10) q.push(A.at(j * DT, d[j] * s)); if (q.length > 1) g.line(q, col, w); };
+      cv(r.x, 2.4, '#d5d5d5', 2, r.x.length - 1); cv(r.v, .9, '#eccdd2', 2, r.x.length - 1); cv(r.x, 2.4, C.ink, 2.8, k); cv(r.v, .9, C.red, 3, k); A.cursor(u); A.dot(u, X * 2.4, C.ink); A.dot(u, v * .9, C.red);
+    }
+    g.arrow(560, 430, 636, 430, C.ink, 3.4); g.arrow(540, 430, 464, 430, C.ink, 3.4); g.text('same curves', 550, 402, { size: 20, bold: true, align: 'center' });
+  },
+  info(p) { const w = Math.sqrt(p.K / M), z = p.B / 2 / Math.sqrt(p.K * M); return `Both have the natural frequency √(K/M) = 1/√(LC) = <b>${w.toFixed(1)} rad/s</b> and the damping ratio <b>${z.toFixed(2)}</b>: ` + (z < .01 ? 'the oscillation never ends.' : z < .98 ? 'the energy swings between mass and spring, coil and capacitor.' : 'no oscillation.'); },
+});
+</script>
+</body>
+</html>

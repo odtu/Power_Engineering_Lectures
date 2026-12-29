@@ -24,9 +24,9 @@ For a linear core the $\lambda$-$i$ curve is a straight line, and $\lambda/i$ an
 **The figure** is the core of the last lectures, without a gap, with 200 turns. The linear core has 1.0 H everywhere. For the core that saturates look at 1 A. The line from the origin gives $\lambda/i = 0.56$ H. The tangent gives $d\lambda/di = 0.21$ H. A small ripple on top of 1 A sees only the 0.21 H.
 
 ## 5. Inductance
-Think before you go on. A tempting answer is "twice as much". But the turns act twice.
+Both cores are the same, and the same current $i$ flows in both coils. Only the number of turns is different. Think before you go on. A tempting answer is "twice as much". But the turns act twice.
 
-With twice the turns, the same current makes twice the MMF and twice the flux. And this doubled flux passes through twice as many turns. The flux linkage per ampere is therefore four times as large: $L$ becomes $4L$.
+They make the flux, and they also collect it. Try to say what happens to the flux on the right, and then how many turns this flux passes through. The next slide gives the answer.
 
 ## 6. In linear systems (e.g. air-cored inductor)
 In a linear system the derivative may be replaced by the ratio, $L = N\Phi/I$.
@@ -36,6 +36,8 @@ In a linear system the derivative may be replaced by the ratio, $L = N\Phi/I$.
 **Click 2.** Put it in, the current cancels, and
 
 $$L = \frac{N^2}{\mathcal{R}}$$
+
+**The figure** shows why $N$ is squared. With $2N$ turns the same current makes twice the MMF, so there are four flux lines instead of two. Each of them passes through $2N$ turns instead of $N$. The flux linkage is $2N \cdot 2\Phi$, four times as large, and $L$ becomes $4L$.
 
 The current must cancel: the inductance of a linear coil is a property of its geometry and material. If your result for $L$ still contains $I$, either the core saturates or you have made a mistake.
 
@@ -70,7 +72,13 @@ Example: $N = 50$, $\mu_r = 60$ (powder core), $A = 1$ cm², $r = 2$ cm. Then $L
 ## 11. Mutual Inductance
 Put a second coil near the first. A part of the flux of coil 1 passes through coil 2. If the current in coil 1 changes, this flux changes, and a voltage appears in coil 2, although no wire connects the two.
 
-Again only change counts. With direct current in coil 1 there is flux in coil 2, but no voltage, except at the moments of switching on and off.
+**The animation** shows two equal rings in air, 20 cm in diameter, with 100 turns each. The field lines are calculated. The dark green lines pass through both coils, the light ones miss coil 2. Follow the time cursor: the blue line on the current is its slope, and this slope times $M$ is the voltage on the meter. At the peak of the current there is the largest flux, but the voltage is zero.
+
+- **Triangle:** the slope is constant between the corners, so the voltage is a square wave.
+- **DC, switched:** a voltage appears only at switching on and off. While the current stays constant, there is flux in coil 2 but no voltage.
+- **Distance:** at 5 cm, 27 % of the flux reaches coil 2 and $M = 1.1$ mH. Move the coils apart, and $M$ and the voltage fall quickly.
+
+The dots mark the terminals that belong together. A current that rises into the dot of coil 1 makes the dot of coil 2 positive.
 
 ## 12. Mutual Inductance
 Coil 1 carries $I_1$ and makes the field $\vec{B}_1$. Most lines close near coil 1. Some go up through coil 2: this is the flux $\Phi_{21}$, read "in 2 caused by 1". The flux linkage of coil 2 is $N_2\Phi_{21}$, and
@@ -160,9 +168,9 @@ This is Faraday's law with a sine in it, and the most used formula in transforme
 Read it also as a warning: if the voltage rises or the frequency falls, the area grows, and the core may saturate.
 
 ## 23. AC Excitation Non-linear B-H material
-Read the picture in three steps. The flux linkage (green) is a sine, because the voltage is one. Carry its value horizontally to the core characteristic (red). From there go down to read the current (blue).
+Read the picture in three steps. The flux (green) is a sine, because the voltage is one. Take its value at point 1 and carry it horizontally to the characteristic of the core, point 2. From there go down to read the current, point 3. The purple points show the same construction at an earlier moment.
 
-As long as the flux stays on the steep part, the current is small. When the peak passes the knee, a little more flux needs a lot more current, and sharp peaks appear.
+As long as the flux stays on the steep part, the current is small, and nearly a sine (grey). With 25 % more voltage the flux peak is 25 % higher and passes the knee. There a little more flux needs a lot more current, and sharp peaks appear: about 5 times higher in this example.
 
 Over-excitation happens when the voltage is too high or the frequency too low, since $\Phi_{max} \propto V/f$. A transformer built for 60 Hz has 20 % more flux at 50 Hz and the same voltage.
 
@@ -176,7 +184,7 @@ Then raise the voltage by 20 % or lower the frequency to 40 Hz. The current peak
 ## 25. Variation of inductance with current
 Left: $B$ against $H$, or with other scales $\lambda$ against $i$. Its slope is the inductance. In the linear region the slope is constant and large, after the knee it becomes small.
 
-Right: the same fact drawn as inductance against DC current, as you find it in the data sheet of a power inductor. The dashed line is the largest current at which the maker still guarantees a certain value, often a drop of 20 or 30 %.
+Right: the same fact drawn as inductance against DC current, as you find it in the data sheet of a power inductor. The curve is calculated from the slope of the left curve for a core with a small air gap. The dashed line is the largest current at which the maker still guarantees a certain value, here 30 % less than without current.
 
 The danger is easy to see. In a converter the current ripple is $\Delta i = V\Delta t/L$. When $L$ collapses, the ripple grows, the peak goes further into saturation, and the switch may be destroyed.
 
@@ -203,3 +211,24 @@ Example: a transformer at 230 V takes 0.5 A and 30 W without load. $I_c = 30/230
 The page now uses the model with hysteresis. The point moves around the B-H loop, and the total current is split into $i_c$ and $i_m$. The peak of the total current no longer coincides with the peak of the flux; the current is a little earlier.
 
 Change the frequency and the voltage together, so that $V/f$ stays constant. The loop keeps its size, but it is run through more often, so the power rises. Then switch back to the linear model: the loop closes to a line and $i_c$ disappears.
+## 29. Three-Phase Inductors
+A three-phase inductor has one winding on each of three limbs, and an air gap in every limb. It is used as a line reactor in front of rectifiers and motor drives, and in filters.
+
+**All three phases.** Follow the green arrows. The three currents add up to zero at every moment, so the three fluxes do the same. What goes up in one limb comes down in the other two. A single-phase inductor needs a return path for its flux. Here every limb is the return path of the others, and one core with three limbs replaces three complete cores.
+
+**Phase a only.** Now the flux of limb a has to return through limbs b and c, half in each. It passes through their windings downwards. The mutual inductance is therefore negative: $L_s = 3.02$ mH and $M = -1.51$ mH for a gap of 2 mm. In limb a there is only two thirds of the flux that balanced currents would give.
+
+**Air gap.** Twice the gap means twice the reluctance, half the flux and half the inductance. The iron is taken as ideal, so only the gap counts.
+
+## 30. Three-Phase Inductors: Inductance per Phase
+**The figure** is the magnetic circuit of the core. Every limb has its MMF $Ni$ and the reluctance of its gap, $\mathcal{R}_g = g/(\mu_0A)$. The yokes are ideal iron, so each of them is one node. $\mathcal{F}$ is the magnetic potential between the two yokes.
+
+The fluxes must add up to zero in the yoke, $\sum (Ni_k - \mathcal{F})/\mathcal{R}_g = 0$. This gives $\mathcal{F}$ as the mean of the three MMFs.
+
+**Click 1.** Put $\mathcal{F}$ into the flux linkage of phase a and sort by currents. The factor of $i_a$ is the self inductance $L_s$, the factor of the other two is the mutual inductance $M$. It is negative because the flux of one limb returns through the others.
+
+**Click 2.** With balanced currents $\mathcal{F} = 0$. The two other currents together are $-i_a$, and phase a behaves like a single inductor $L_s - M$. Because $M$ is negative, this is more than $L_s$: $\frac23 + \frac13 = 1$. One phase is enough for the calculation, with $N^2/\mathcal{R}_g$ as if the other limbs were not there.
+
+**Click 3.** $\mathcal{R}_g = 0.002/(4\pi\cdot10^{-7}\cdot 0.002) = 796$ kA/Wb and $L = 60^2/796\,000 = 4.52$ mH. The flux density $B = \mu_0 N \hat{i}/g = 0.75$ T is far below saturation.
+
+If the same current flows in all three phases, $\lambda_a = (L_s + 2M)\,i = 0$. This core has almost no inductance for a common-mode current, only leakage. A common-mode choke needs a closed return path.

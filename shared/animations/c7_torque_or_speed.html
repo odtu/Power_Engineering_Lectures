@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque control and speed control on a hill</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c7_parts.js"></script>
+<script>
+// Two electric cars, 1500 kg, 72 km/h. Force = 10.6 N per ampere of motor current; drag 0.42 v^2 + 150 N. The slope lies between 200 m and 500 m.
+// Torque control: the current stays at the value of the flat road. Speed control: PI controller on the speed error, current limit +-130 A. The time runs four times faster.
+const V0 = 20, M = 1500, KF = 10.6, drag = (v) => .42 * v * v + 150, I0 = drag(V0) / KF, DT = .05, L = 800, A0 = 200, A1 = 500, TQ = '#d97706', SP = '#00798c';
+let memo = {}, key = null;
+function run(sl) {
+  if (key === sl) return memo; key = sl; const go = (spd) => { const r = { x: [0], v: [V0], i: [I0] }; let x = 0, v = V0, z = 0; for (let k = 0; k < 2600; k++) { const e = V0 - v; z += e * DT; const i = spd ? Math.max(-130, Math.min(130, I0 + (5000 * e + 2500 * z) / KF)) : I0, hill = x > A0 && x < A1 ? sl / 100 : 0; v = Math.max(1, v + (KF * i - drag(v) - M * 9.81 * hill) / M * DT); x += v * DT; r.x.push(x); r.v.push(v); r.i.push(i); if (x > L) break; } return r; };
+  const a = go(false), b = go(true); return memo = { a, b, T: Math.max(a.x.length, b.x.length) * DT, dt: DT };
+}
+let t0 = 0, sl0 = null;
+Anim({ w: 900, h: 590, speed: 4,
+  controls: { s: ['Slope of the road', -4, 6, 1, 4, ' %'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, r = run(p.s); if (sl0 !== p.s) { sl0 = p.s; t0 = t; } const now = Math.min(r.T, (t - t0) % (r.T + 8)), at = (q, n) => q[n][Math.min(q[n].length - 1, Math.floor(now / DT))];
+    // road, the height is drawn 5 times too large
+    const X = (m) => 24 + m / L * 852, h = (m) => Math.max(0, Math.min(A1 - A0, m - A0)) * p.s / 100 * 5 * 852 / L, base = 180 + (p.s > 0 ? 24 : -50), Y = (m) => base - h(m) * .8, road = []; for (let m = -20; m <= L + 20; m += 5) road.push([X(m), Y(m)]);
+    g.poly([...road, [X(L + 20), 268], [X(-20), 268]], '#dfe6da'); g.poly([...road.map(([u, v]) => [u, v - 14]), ...road.slice().reverse()], '#8b8b8b'); g.line(road, '#555', 6);
+    const car = (m, c, name, up) => { const k = up ? 0 : 11; // the car with speed control drives on the far lane
+      m = Math.min(L, m); const a = -Math.atan2((h(m + 8) - h(m - 8)) * .8, 16 / L * 852); x.save(); x.translate(X(m), Y(m) - 3 - k); x.rotate(a); g.poly([[-38, -9], [-36, -21], [-22, -24], [-12, -37], [14, -37], [25, -24], [37, -20], [38, -9]], c, C.ink, 1.8); g.poly([[-17, -25], [-9, -34], [0, -34], [0, -25]], '#e6eef5'); g.poly([[4, -25], [4, -34], [12, -34], [20, -25]], '#e6eef5'); for (const w of [-22, 22]) { g.circle(w, -8, 9, '#333', C.ink); g.circle(w, -8, 4, '#ccc'); } x.restore(); g.text(name, Math.max(70, Math.min(830, X(m))), Y(m) + (up ? -70 : 24), { size: 20, bold: true, color: c, align: 'center' }); };
+    car(at(r.b, 'x'), SP, 'speed control', false); car(at(r.a, 'x'), TQ, 'torque control', true);
+    g.text(p.s > 0 ? 'uphill ' + p.s + ' %' : p.s < 0 ? 'downhill ' + -p.s + ' %' : 'flat road', X(350), 252, { size: 19, align: 'center' });
+    // current and speed against time
+    const TM = 60, W = 790, I = g.axes(76, 306, W - 10, 100, [0, TM], [-45, 135], '', ''), V = g.axes(76, 452, W - 10, 112, [0, TM], [0, 105], 't (s)', '');
+    const plot = (ax, q, n, f, c) => { const P = []; const end = Math.min(q[n].length - 1, Math.floor(now / DT)); for (let k = 0; k <= end; k += 4) if (k * DT <= TM) P.push(ax.at(k * DT, f(q[n][k]))); if (P.length > 1) g.line(P, c, 3.4); const u = Math.min(TM, end * DT); ax.dot(u, f(q[n][end]), c); };
+    g.text('motor current = torque', 90, 292, { size: 19, bold: true, color: C.red }); g.text('speed', 90, 438, { size: 19, bold: true, color: C.green });
+    for (const v of [0, 50, 100]) { g.line([I.at(0, v), I.at(TM, v)], '#e4e4e4', 1.2); g.text(v + (v === 100 ? ' A' : ''), 66, I.Y(v), { size: 16, align: 'right' }); } for (const v of [36, 72]) g.line([V.at(0, v), V.at(TM, v)], '#e4e4e4', 1.2); g.text('72 km/h', 68, V.Y(72), { size: 16, align: 'right' }); g.text('36', 66, V.Y(36), { size: 16, align: 'right' }); for (const q of [10, 20, 30, 40, 50]) V.tick(q, q);
+    plot(I, r.a, 'i', (v) => v, TQ); plot(I, r.b, 'i', (v) => v, SP); plot(V, r.a, 'v', (v) => v * 3.6, TQ); plot(V, r.b, 'v', (v) => v * 3.6, SP);
+  },
+  info(p) {
+    const r = run(p.s), ext = (q) => (p.s > 0 ? Math.min(...q) : Math.max(...q)) * 3.6, k = r.b.x.findIndex((m) => m > 440), i = C7.num(r.b.i[k]);
+    return p.s === 0 ? 'On the flat road both cars need the same current. Change the slope to see the difference.' : `<b style="color:${TQ}">Torque control</b> keeps ${C7.num(I0)} A: the speed ${p.s > 0 ? 'falls' : 'rises'} to <b>${C7.num(ext(r.a.v))} km/h</b>. <b style="color:${SP}">Speed control</b> holds 72 km/h with <b>${i} A</b>.`;
+  },
+});
+</script>
+</body>
+</html>

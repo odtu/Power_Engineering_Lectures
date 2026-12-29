@@ -829,22 +829,20 @@
 
 <section class="slide" data-added data-title="Back to the First Question: Which One Is Better?">
   <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Back to the First Question: Which One Is Better?</h2></div></div>
-  <div class="body l-text" style="--fs:1.05">
+  <div class="body l-stack" style="--fs:0.9; gap:12px; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c8_which_is_better.html?embed" title="Which waveform is better? Two DC supplies, two AC supplies" allowfullscreen></iframe></div>
+    </div>
     <div class="txt">
-      <table class="tb"> <thead> <tr> <th>Waveform</th> <th></th> <th data-step="1">Peak to peak</th> <th data-step="2">RMS of the unwanted part</th> <th data-step="2">relative to the wanted part</th> </tr> </thead> <tbody>
-        <tr> <td><img src="../img/B10_mini1.svg" alt="5 + 0.5 sin(x)" style="height:76px;display:block"></td> <td>5 + 0.5 sin(x)</td> <td data-step="1">1.00</td> <td data-step="2">0.354</td> <td data-step="2"><b>7.1 %</b></td> </tr>
-        <tr> <td><img src="../img/B10_mini2.svg" alt="5 + 0.25 sin(x) + 0.25 sin(10x)" style="height:76px;display:block"></td> <td>5 + 0.25 sin(x) + 0.25 sin(10x)</td> <td data-step="1">0.99</td> <td data-step="2">0.250</td> <td data-step="2"><b>5.0 %</b></td> </tr>
-        <tr> <td><img src="../img/B10_mini3.svg" alt="sin(x) + 0.3 sin(3x)" style="height:76px;display:block"></td> <td>sin(x) + 0.3 sin(3x)</td> <td data-step="1">1.84</td> <td data-step="2">0.212</td> <td data-step="2"><b>30 %</b></td> </tr>
-        <tr> <td><img src="../img/B10_mini4.svg" alt="sin(x) − 0.3 sin(3x)" style="height:76px;display:block"></td> <td>sin(x) − 0.3 sin(3x)</td> <td data-step="1">2.60</td> <td data-step="2">0.212</td> <td data-step="2"><b>30 %</b></td> </tr>
-      </tbody> </table>
-      <div class="callout" data-step="3">DC output: ripple / DC value. AC output: THD. Always state the measure.</div>
+      <div class="callout" data-step="1">DC output: ripple / DC value. AC output: THD. Always state the measure.</div>
     </div>
   </div>
   <aside class="notes">
     <p>The lecture started its waveform part with a question to the eye. Now we have the numbers.</p>
-    <p><strong>Click 1.</strong> The two DC voltages have practically the same peak-to-peak ripple. By this measure they are equal. The two AC waves differ a lot in their peak.</p>
-    <p><strong>Click 2.</strong> The RMS value of the unwanted part gives the opposite answer. For the DC voltages it is <span class="tex">0.5/\sqrt2 = 0.354</span> against <span class="tex">\sqrt{2\cdot0.25^2/2} = 0.25</span>, so the second one is better. For the AC waves it is <span class="tex">0.3/\sqrt2 = 0.212</span> in both cases. Divided by the fundamental, <span class="tex">1/\sqrt2</span>, this gives a THD of 30 % for both.</p>
-    <p><strong>Click 3.</strong> Which measure matters depends on the load. A heater follows the RMS value. Insulation and a filter capacitor follow the peak. A processor accepts only a certain peak-to-peak ripple. In a data sheet or a lab report, always write which one you mean.</p>
+    <p>Each waveform (blue) is a wanted part (black) plus an unwanted part (orange). For a DC supply the wanted part is the average, 5. For an AC supply it is the fundamental, <span class="tex">\sin(x)</span>. The orange bar at the time cursor is the same in both plots.</p>
+    <p><strong>Two DC supplies.</strong> The peak-to-peak values are practically equal, 1.00 and 0.99. The RMS values of the ripple are not: <span class="tex">0.5/\sqrt2 = 0.354</span> against <span class="tex">\sqrt{2\cdot0.25^2/2} = 0.25</span>. Divided by 5 this is 7.1 % and 5.0 %. So the second one is better.</p>
+    <p><strong>Two AC supplies.</strong> The third harmonic has the same size in both, <span class="tex">0.3/\sqrt2 = 0.212</span>. Divided by the fundamental, <span class="tex">1/\sqrt2</span>, the THD is 30 % for both. But the sign of the harmonic changes the peak: 0.92 on the left and 1.30 on the right.</p>
+    <p><strong>Click 1.</strong> Which measure matters depends on the load. A heater follows the RMS value. Insulation and a diode that must block follow the peak. In a data sheet or a lab report, always write which measure you mean.</p>
   </aside>
 </section>
 

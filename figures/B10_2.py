@@ -62,21 +62,6 @@ def sym_half():
 def sym_quarter(): f, a = sym(lambda t: np.where(np.abs((t + .5) % 1 - .5) < 1 / 6, 1., 0) - np.where(np.abs(t % 1 - .5) < 1 / 6, 1., 0), ()); return f
 
 def Tx(d, xy, s, color=INK, ha='center'): T(d, xy, s, color, ha, fs=22)
-def comm(state):
-    """the two-diode circuit; parts without current are light grey. state 0: D2, 1: both, 2: D1"""
-    d = circuit(); h = 4; m = 2; a = INK if state else LIGHT; b = INK if state < 2 else LIGHT; al = '#cfe6d0'
-    if state: seg(d, SegC((5.1, h), .7, fill=al, color=al, lw=.5, zorder=-3))
-    if state < 2: seg(d, SegC((6.9, m), .7, fill=al, color=al, lw=.5, zorder=-3))
-    W(d, (0, 0), (0, h), (.6, h), color=a); W(d, (3.1, h), (4.3, h), color=a); d.add(elm.Diode().endpoints((4.1, h), (6.1, h)).color(a)); W(d, (6, h), (6.9, h), color=a); W(d, (6.9, h), (9.6, h), (9.6, 0), (6.9, 0)); W(d, (6.9, 0), (0, 0), color=a); d.add(elm.Diode().endpoints((6.9, 0), (6.9, h)).color(b))
-    r = .23; k = np.linspace(PI, 0, 16); W(d, (.4, h), *[(.88 + (2 * i + 1) * r + r * np.cos(q), h + 1.25 * r * np.sin(q)) for i in range(4) for q in k], (3.2, h), color=a); ac(d, (0, m), color=a); isrc(d, (9.6, m)); dot(d, (6.9, 0), (6.9, h)); Tx(d, (-.75, m), '$v_s$', BLUE if state else LIGHT, 'right'); Tx(d, (5.1, h + 1.1), '$D_1$', a); Tx(d, (6.05, m), '$D_2$', b, 'right'); Tx(d, (10.35, m), '$I_d$', RED, 'left')
-    if state: AR(d, (1.1, h - .55), (2.5, h - .55), color=RED); Tx(d, (1.8, h - 1.3), '$i_s$' if state == 1 else '$i_s = I_d$', RED)
-    Tx(d, (1.8, h + .85), {0: '$i_s = 0$', 1: '$v_L = v_s$', 2: '$v_L = 0$'}[state], RED if not state else BLUE); Tx(d, (8.3, m + 1.05), {0: '$v_d = 0$', 1: '$v_d = 0$', 2: '$v_d = v_s$'}[state], BLUE); Tx(d, (4.8, -1), {0: '$v_s < 0$', 1: '$0 < \\omega t < u$', 2: '$u < \\omega t < \\pi$'}[state]); return d
-@fig('EE463/B10_comm_0')
-def comm0(): return comm(0)
-@fig('EE463/B10_comm_1')
-def comm1(): return comm(1)
-@fig('EE463/B10_comm_2')
-def comm2(): return comm(2)
 
 XL = wt * 5e-3
 def zoom(k):

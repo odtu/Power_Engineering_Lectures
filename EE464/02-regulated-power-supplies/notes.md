@@ -154,7 +154,7 @@ The page shows the circuit, the flux in the core and the $B$-$H$ characteristic 
 Try these steps:
 
 - Follow the ampere-turns at the moment of turn-off: $N_1i_1$ disappears and $N_2i_2$ appears with the same value.
-- Reduce the air gap. $L_m$ becomes larger and the ripple smaller, but $B$ comes closer to saturation.
+- Reduce the air gap (button *More*). $L_m$ becomes larger and the ripple smaller, but $B$ comes closer to saturation.
 - See how much energy is in the gap: more than 90%.
 
 ## 27. Flyback Converter
@@ -265,11 +265,13 @@ Take a buck converter and insert a transformer between the switch and the diode.
 $D_2$ is the free-wheeling diode of the buck converter and $L$ its output inductor. The transformer only scales the voltage and isolates. It should store as little energy as possible, so its core has no air gap. That is the main difference to the flyback, where the transformer *is* the energy store.
 
 ## 42. Forward Converter
-Use the volt-second balance of $L$. While the switch is on, the secondary voltage is $V_dN_2/N_1$ and
+The red parts carry current. The gray parts carry none. Read $v_L$ from the two circuits, draw it into the empty axes and use the volt-second balance.
+
+**Switch on:** the secondary voltage is $V_dN_2/N_1$, the upper diode conducts and
 
 $$v_L=\frac{N_2}{N_1}V_d-V_o$$
 
-While it is off, $L$ free-wheels through $D_2$ and $v_L=-V_o$. The average must be zero:
+**Switch off:** $L$ free-wheels through $D_2$ and $v_L=-V_o$. The average must be zero:
 
 $$\left(\frac{N_2}{N_1}V_d-V_o\right)D=V_o(1-D)$$
 
@@ -283,12 +285,20 @@ Example: from 48 V to 5 V a buck converter needs $D=0.10$, with narrow pulses an
 **The figure** is drawn for this example. $v_x$ is the voltage across $D_2$: 12 V while the switch is on and zero while $D_2$ conducts. $V_o$ is its average. In $v_L$ the two areas A are equal, $7\,\text{V}\cdot0.42=5\,\text{V}\cdot0.58$.
 
 ## 44. Forward Converter
-A real transformer has a magnetizing current. While the switch is on, it rises to $\hat i_m=\frac{V_dDT_s}{L_m}$ on top of the reflected load current.
+A real transformer has a magnetizing inductance $L_m$ (purple). While the switch is on, its current rises to $\hat i_m=\frac{V_dDT_s}{L_m}$ beside the load current. With 48 V, 4 µs and 1 mH this is 192 mA.
 
-When the switch opens, $i_m$ must continue, but there is no path: the switch is open, and $D_1$ cannot conduct the reversed current, because the dots are at the same ends. The voltage across the switch rises until something breaks down. A flyback does not have this problem, since its secondary diode takes over the current.
+When the switch opens, $i_m$ must continue. The load current has a path through $D_2$, but $i_m$ has none. Its voltage turns around, so $D_1$ blocks. A flyback does not have this problem, because its secondary diode takes over the current.
+
+**In the page** the moment of turn-off runs in slow motion. The only way for $i_m$ is the small output capacitance of the transistor, here $C_{oss}=100$ pF. The voltage passes the rating of 150 V after 57 ns. Without a limit it would reach
+
+$$V_d+\hat i_m\sqrt{L_m/C_{oss}}=655\ \text{V}$$
+
+The transistor breaks down and carries $i_m$ itself at 150 V. This costs 26 µJ in every period, or 2.6 W at 100 kHz, inside the transistor. A larger $L_m$ makes $i_m$ smaller, but the voltage still passes 150 V.
 
 ## 45. Forward Converter
 $L_m$ must be discharged in every period. The volt-seconds of the on interval have to be removed by a negative voltage in the off interval. Otherwise the flux starts each period from a higher value and the core saturates after a few cycles.
+
+**In the page** a third winding $N_3=N_1$ with the diode $D_3$ gives this path. At turn-off $D_3$ conducts and connects $N_3$ to the source. The transformer reflects $-V_d$ to $L_m$. So the switch sees $2V_d=96$ V and not more, and $i_m$ falls to zero in the same 4 µs in which it has risen. The energy of 18 µJ returns to the source. Press *None* to compare.
 
 There are three common solutions: burn the energy in a resistor (RCD circuit), return it to the source with a third winding, or return it with two switches and two diodes. The next slides treat them in this order.
 
@@ -301,6 +311,8 @@ The resistor discharges the capacitor continuously, and $V_{sn}$ settles where t
 Three cheap parts and no extra winding: that is the advantage. The disadvantage is the loss. All magnetizing and leakage energy becomes heat:
 
 $$P\approx\tfrac12L_m\hat i_m^2f_s+\tfrac12L_{lk}\hat i^2f_s$$
+
+**The curves** use 48 V, $D=0.4$, 100 kHz and $L_m=1$ mH, with $V_{sn}=40$ V on the capacitor. After turn-off the switch sees $V_{DC}+V_{sn}=88$ V until $I_M$ is zero. This takes $192\,\text{mA}\cdot1\,\text{mH}/40\,\text{V}=4.8$ µs, less than the 6 µs that are left. The orange current goes into $R_{sn}$: 18 µJ in every period, 1.8 W in total. The leakage energy comes on top.
 
 The loss grows with the switching frequency. Therefore the circuit is used at low power, or where a wide input range asks for a duty ratio above 0.5.
 
@@ -459,9 +471,13 @@ It is robust as well: the two switches in series can never short-circuit the sou
 **The figure** shows the voltage of one switch in both circuits for $D=0.35$. During the reset the two clamp diodes put $V_d$ across each open switch. After the reset the winding voltage is zero, and the two switches share $V_d$. The plot is ideal: the single switch would show an additional spike from the leakage inductance, while the clamp diodes of the two-switch circuit prevent it.
 
 ## 68. Two-switch forward converter
-The circuit needs a second transistor and two fast diodes. The upper transistor has its source terminal at a moving potential, so it needs a floating gate drive: a gate transformer or a bootstrap circuit.
+Orange marks what the single-switch circuit does not have.
 
-The current passes two transistors in series, which adds conduction loss. The duty ratio is limited to 0.5. In the range of about 150 to 750 W these points usually cost less than the snubber and the high-voltage transistor of the single-switch version.
+- **A second transistor.** The primary current passes $Q_1$ and $Q_2$ in series, so there are two on-state losses.
+- **A floating gate drive.** The source of $Q_1$ is connected to the transformer. It is at $V_d$ while the switches are on and near 0 during the reset. The driver must follow this voltage, with a gate transformer or a bootstrap circuit.
+- **A second clamp diode.** The first one replaces the diode of the reset winding.
+
+The third winding of the single-switch circuit disappears. The duty ratio is limited to 0.5. In the range of about 150 to 750 W these points usually cost less than the snubber and the high-voltage transistor of the single-switch version.
 
 ## 69. Interleaved forward converter
 Two forward converters work with a phase shift of half a period on the same output filter. Each has its own transformer, reset winding (middle winding, dot at the lower end) and diode to the positive rail.

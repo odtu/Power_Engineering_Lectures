@@ -216,11 +216,13 @@ Example: a flat plate of 10 cm × 10 cm, cooled on one side with $h = 7$ W/(m²�
 ## 29. h: Convection Heat Transfer Coefficient
 $h$ is not a material constant. It describes a situation: surface, fluid, geometry and flow speed together.
 
-- **Reynolds number:** laminar or turbulent flow.
-- **Prandtl number:** how the fluid spreads momentum compared with heat. About 0.7 for air.
-- **Nusselt number:** convection compared with pure conduction, $Nu = \dfrac{hL}{k}$. Correlations give $Nu$ from the other two, and then $h = Nu\,k/L$.
+The figure shows a fluid that flows along a warm plate. At the wall the fluid stands still, and the layer above it is slow (dashed line). Heat must be conducted through this layer, so a thin warm layer gives a large $h$.
 
-For a first design you do not need them. Use the estimate on the next slide or the ranges on the one after it.
+- **Reynolds number:** $Re = vL/\nu$, from speed, length and viscosity. It tells how thin the slow layer is, and whether the flow is laminar or turbulent.
+- **Prandtl number:** a property of the fluid. It compares the slow layer with the warm layer. In air both are equal, in oil the warm layer is much thinner.
+- **Nusselt number:** convection compared with pure conduction, $Nu = \dfrac{hL}{k}$. For laminar flow $Nu = 0.664\sqrt{Re}\,\sqrt[3]{Pr}$, and then $h = Nu\,k/L$.
+
+Start values: 2 m/s of air along 100 mm gives $h=17$ W/(m²·K). Increase the speed four times: $h$ doubles. Change to water: $h$ is about 200 times larger.
 
 ## 30. h: A First Estimate
 This is the simplest useful correlation, for air that flows along a flat plate or a fin.
@@ -300,9 +302,11 @@ Most heat sinks are black because they are **anodized**. The process grows a lay
 The parts on the photo are small clip-on heat sinks for transistor packages in natural convection, where radiation matters.
 
 ## 39. Emissivity of Materials
-Polished aluminium radiates only 4 to 10 % of what an ideal black surface does. Anodized aluminium reaches 86 %.
+Both heat sinks in the picture have the same size and the same temperature, 80 °C in a room at 25 °C. The black anodized one radiates 373 W/m², the polished one only 22 W/m². The arrows show this difference.
 
 With a fan, $h_c$ may be 50 W/(m²·K) or more, and the 6 to 7 W/(m²·K) from radiation hardly matters. In natural convection $h_c$ is only 5 to 10, so radiation is of the same size. Use anodized heat sinks when there is no fan.
+
+The values hold for a surface that sees only the room. Neighbouring fins see mostly each other, so a finned heat sink gains less.
 
 ## 40. Radiation vs Natural Convection: Numbers
 Check the numbers with $h_R = \epsilon\,\sigma\,(T_1^4-T_2^4)/(T_1-T_2)$, with 353 K and 298 K:
@@ -318,8 +322,8 @@ Against $h_c = 5$ to 10, the black surface gives off 40 to 58 % of its heat by r
 Design an aluminium heat sink and watch $R_{sa}$.
 
 - Increase the **number of fins**. The area grows, but the gaps become narrow and the air cannot flow. $R_{sa}$ has a minimum; for the starting values it is at 13 fins.
-- Switch from **black anodized** to **polished** and see how much radiation contributed.
-- Switch to **forced** air. The best fin count goes up, because the fan pushes air through narrow gaps, and the surface colour stops to matter.
+- Switch to **Fan**. The best fin count goes up, because the fan pushes air through narrow gaps, and radiation hardly matters any more.
+- Under **More**, change **Black anodized** to **Polished** and see how much radiation contributed. The dashed curve shows the heat sink without any radiation.
 
 The page is a first-cut tool with about ±25 % accuracy. The green target of 1.45 K/W belongs to the design exercise later in this lecture.
 
@@ -373,15 +377,15 @@ One percent more efficiency halves the heat sink.
 This is the procedure for the exam and for your project.
 
 1. Choose the devices.
-2. Calculate conduction and switching loss, with hot datasheet values.
+2. Calculate conduction and switching loss.
 3. Read $R_{jc}$ from the datasheet, and choose the interface for $R_{cs}$.
 4. Calculate the largest allowed $R_{sa}$ for your $T_{j}$ limit and the highest ambient temperature.
 5. Pick a heat sink with a smaller $R_{sa}$, with or without a fan.
 6. Calculate $T_j$ again. The losses change with temperature, so repeat until the values settle.
 
-If step 4 gives a negative or tiny number, the heat sink cannot save you. Take a better device or share the loss between two.
+The figure does step 6 for a MOSFET of 50 mΩ at 20 A. Round 1 uses the resistance at 25 °C: 20 W, which gives 70 °C. At 70 °C the loss is 28 W, which gives 81 °C. After four rounds the values stay at 86 °C and 30 W. In the graph this is the point where the loss curve meets the cooling line.
 
-The flow chart shows the loop of the last step. The arrow returns to the losses because they depend on $T_j$. If $T_j$ is too high, go back further, to another heat sink or another device.
+Increase $R_{sa}$ to 3 K/W: the two lines do not meet any more, and every round is hotter than the one before. This is thermal runaway. Then go back further, to another heat sink or another device.
 
 ## 50. Typical Thermal Circuit
 The left side shows a cut through a screw-mounted package, the right side its thermal circuit.
@@ -429,7 +433,7 @@ Design for 125 to 150 °C. Datasheet values, losses and air flow are uncertain, 
 **The staircase** is an example with 50 W and $0.3 + 0.2 + 1.5 = 2.0$ K/W. The total rise is 100 K, and the heat sink takes three quarters of it, because it has three quarters of the resistance. Start at the ambient temperature and climb from right to left.
 
 ## 55. Design Exercise
-Open the datasheet of the STGW40H120DF2 and look for these values before you continue.
+The picture shows an open TO-247 with two chips on one copper base. Open the datasheet of the STGW40H120DF2 and look for the three values with a question mark before you continue.
 
 - **Package:** TO-247 with three leads, IGBT and freewheeling diode in one case.
 - **Junction to case:** in the table "Thermal data", 0.32 K/W for the IGBT and 1.3 K/W for the diode. The diode chip is smaller, so its value is higher.
@@ -481,9 +485,10 @@ The page draws the network as a staircase: the height of each node is its temper
 
 Try this:
 
-- Change **Grease** to **Mica** and press "Set $R_{sa}$ to the largest allowed".
-- Set the ambient to 70 °C. How much smaller must $R_{sa}$ be?
-- Put a second device on the same sink. All the heat sink steps double.
+- Change **Grease** to **Mica**: the step at $R_{cs}$ becomes four times higher, and both chips are too hot. Lower $R_{sa}$ until they are at 150 °C again. You need about 0.85 K/W.
+- Choose **No heat sink**: the package alone can only dissipate 2.7 W at 40 °C.
+- Under **More**, set the ambient to 70 °C. How much smaller must $R_{sa}$ be?
+- Put a second device on the same sink. The step at the heat sink doubles.
 - Switch on "IGBT loss rises with $T_j$" and increase $R_{sa}$ until the temperature runs away.
 
 ## 61. Choose a Heatsink

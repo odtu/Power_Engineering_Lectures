@@ -1,10 +1,12 @@
 ## 2. DC-Machine Equations
 The two equations for all problems of this recitation. In most of them you do not need $K_a$ and $\Phi$ separately, only the product $K_a\Phi$, which you find from one known operating point.
 
+**The figure** does this for a motor with 200 V, 50 A and 1500 rpm: $E_a=200-50\cdot0.2=190$ V at 157 rad/s, so $K\Phi=190/157=1.21$. The torque follows with the same number: $1.21\cdot50=60$ Nm. Move the sliders and check one more point by hand.
+
 A second useful form is the power balance $E_aI_a = T\omega_m$. Use it when power is given instead of torque.
 
 ## 3. DC Machine Types
-Decide first which type you have, because it tells you the currents:
+Decide first which type you have, because it tells you the currents. The arrows of the figure show motor operation; the field winding is orange.
 
 - Separately excited: $I_f$ is given by its own circuit, $I_t = I_a$.
 - Shunt motor: $I_t = I_a + I_f$. Shunt generator: $I_a = I_t + I_f$.

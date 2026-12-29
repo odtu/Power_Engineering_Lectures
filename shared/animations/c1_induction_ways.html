@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four ways to change the flux through a coil</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// flux through one turn and its voltage e = −dΦ/dt; period T = 1 in the drawing, 20 ms on the axes; peak flux 1 mWb
+const TAU = 2 * Math.PI, tri = (u) => { u = ((u % 1) + 1) % 1; return u < .5 ? 2 * u : 2 - 2 * u; };
+const W = {
+  time: [(u) => Math.sin(TAU * u), (u) => -TAU * Math.cos(TAU * u)],
+  move: [(u) => .3 + .7 * tri(u), (u) => ((((u % 1) + 1) % 1) < .5 ? -1.4 : 1.4)],
+  rot: [(u) => Math.sin(TAU * u), (u) => -TAU * Math.cos(TAU * u)],
+  area: [(u) => .7 + .3 * Math.cos(TAU * u), (u) => .3 * TAU * Math.sin(TAU * u)] };
+const K = 1e-3 / .02; // V per unit slope
+Anim({ w: 700, h: 508,
+  controls: { m: { label: '', options: { time: 'Field varies', move: 'Conductor moves', rot: 'Rotation', area: 'Area changes' }, value: 'time' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, [F, E] = W[p.m], u = (t / 5) % 2, k = F(u), e = E(u); c1.tint(g, 0, 0, 700, 246, '#f7f7f8'); const co = C.orange, B = '#6aa36d', into = (X, Y) => { g.circle(X, Y, 8, null, B, 1.8); g.line([[X - 5, Y - 5], [X + 5, Y + 5]], B, 1.8); g.line([[X - 5, Y + 5], [X + 5, Y - 5]], B, 1.8); }, fill = (a) => `rgba(46,125,50,${.08 + .42 * Math.abs(a)})`, leads = (pts) => pts.forEach((q) => g.tube(q, co));
+    if (p.m === 'time') {
+      const cx = 220, cy = 128, P = []; for (let i = -4; i <= 4; i++) P.push(i); const ar = (i, back) => { const X = cx + i * 34, off = 34 * Math.sqrt(1 - (i / 4.6) ** 2) * (i % 2 ? 1 : -1); if ((off < 0) !== back) return; const L = 82 * k; if (Math.abs(L) > 6) g.arrow(X, cy + off * .5 + L / 2, X, cy + off * .5 - L / 2, C.green, 3.6); };
+      x.beginPath(); x.ellipse(cx, cy, 168, 46, 0, 0, TAU); x.fillStyle = fill(k); x.fill(); P.forEach((i) => ar(i, true)); const ring = (a0, a1) => { const q = []; for (let i = 0; i <= 60; i++) { const a = a0 + (a1 - a0) * i / 60; q.push([cx + 168 * Math.cos(a), cy + 46 * Math.sin(a)]); } g.tube(q, co, 6); }; ring(Math.PI, TAU); P.forEach((i) => ar(i, false)); ring(.09, Math.PI); g.tube([[cx + 167, cy - 4], [470, cy - 24]], co); g.tube([[cx + 167, cy + 5], [470, cy + 24]], co); g.text('B grows and reverses, the coil rests', 220, 226, { size: 20, align: 'center' });
+    } else if (p.m === 'move') {
+      const x0 = 60, y0 = 52, y1 = 190, X = x0 + 340 * F(u); x.fillStyle = fill(k); x.fillRect(x0, y0, X - x0, y1 - y0); for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) into(x0 + 24 + 41 * i, y0 + 20 + 33 * j); g.tube([[470, 104], [440, 104], [440, 24], [x0, 24], [x0, y0]], co, 4); g.tube([[470, 152], [448, 152], [448, 210], [x0, 210], [x0, y1]], co, 4);
+      g.line([[x0, y0], [430, y0]], '#6b7280', 5); g.line([[x0, y1], [430, y1]], '#6b7280', 5); g.tube([[X, y0 - 10], [X, y1 + 10]], co, 9); const d = (u % 1) < .5 ? 1 : -1; g.arrow(X + 8 * d, 121, X + 54 * d, 121, C.ink, 4); g.text('v', X + 68 * d, 121, { size: 23, math: true, align: 'center', bold: true }); g.text('The bar moves, B is constant', 220, 230, { size: 20, align: 'center' });
+    } else if (p.m === 'rot') {
+      const cx = 222, cy = 118, a = TAU * u, r = 58, dx = 44, dy = -30, box = (X, c, s) => { g.poly([[X, 58], [X + 62, 58], [X + 62 + 30, 38], [X + 30, 38]], c1.mix(c, '#ffffff', .45), C.ink); g.poly([[X + 62, 58], [X + 92, 38], [X + 92, 168], [X + 62, 188]], c1.mix(c, '#000000', .25), C.ink); g.poly([[X, 58], [X + 62, 58], [X + 62, 188], [X, 188]], c, C.ink); g.text(s, X + 31, 123, { size: 28, bold: true, color: '#fff', align: 'center' }); };
+      box(34, '#d6455d', 'N'); for (const y of [78, 104, 130, 156]) g.arrow(130, y, 338, y, B, 2.2); const c = Math.cos(a), s = Math.sin(a), f1 = [cx - 22 + r * c, cy + 14 - r * s], f2 = [cx - 22 - r * c, cy + 14 + r * s], b1 = [f1[0] + dx, f1[1] + dy], b2 = [f2[0] + dx, f2[1] + dy]; g.poly([f1, f2, b2, b1], fill(k)); g.line([[cx - 64, cy + 43], [cx + 72, cy - 50]], C.ink, 1.6, [8, 5]); g.tube([f1, b1, b2, f2, f1], co, 5.4); box(344, '#4c74bd', 'S');
+      g.arc(cx - 22, cy + 14, 76, a + .15, a + .8, C.ink, 2.4); { const q = a + .84, X = cx - 22 + 76 * Math.cos(q), Y = cy + 14 - 76 * Math.sin(q); g.poly([[X - 11 * Math.sin(q), Y - 11 * Math.cos(q)], [X + 6 * Math.cos(q), Y - 6 * Math.sin(q)], [X - 6 * Math.cos(q), Y + 6 * Math.sin(q)]], C.ink); } g.text('The coil turns, B is constant', 220, 229, { size: 20, align: 'center' });
+    } else {
+      const cx = 210, cy = 116, A = F(u), h = 84 * (1 - Math.sqrt(1 - A * A) * .72), w = 84 * 84 * A / h; for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) into(cx - 160 + 40 * i, cy - 80 + 40 * j); x.beginPath(); x.ellipse(cx, cy, w, h, 0, 0, TAU); x.fillStyle = fill(k * .9); x.fill(); const q = []; for (let i = 0; i <= 80; i++) { const a = .05 + (TAU - .1) * i / 80; q.push([cx + w * Math.cos(a), cy - h * Math.sin(a)]); } g.tube(q, co, 6); g.tube([q[0], [470, cy - 14]], co, 4); g.tube([q[80], [470, cy + 14]], co, 4);
+      const d = (u % 1) < .5 ? 1 : -1; g.arrow(cx, cy - h - (d > 0 ? 40 : 8), cx, cy - h - (d > 0 ? 8 : 40), C.ink, 4); g.arrow(cx, cy + h + (d > 0 ? 40 : 8), cx, cy + h + (d > 0 ? 8 : 40), C.ink, 4); g.text('The coil is squeezed, B is constant', 220, 230, { size: 20, align: 'center' });
+    }
+    // --- voltmeter
+    const mx = 574, my = 142, mE = p.m === 'move' ? 1.4 : p.m === 'area' ? .3 * TAU : TAU, z = Math.max(-1, Math.min(1, e / mE)); c1.tint(g, 474, 60, 200, 126, '#ffffff', 10, C.ink); g.arc(mx, my + 22, 78, Math.PI * .2, Math.PI * .8, '#888', 2); for (let i = -2; i <= 2; i++) { const a = Math.PI / 2 - i * .47; g.line([[mx + 72 * Math.cos(a), my + 22 - 72 * Math.sin(a)], [mx + 82 * Math.cos(a), my + 22 - 82 * Math.sin(a)]], C.ink, 2); } { const a = Math.PI / 2 - z * .94; g.line([[mx, my + 22], [mx + 70 * Math.cos(a), my + 22 - 70 * Math.sin(a)]], C.blue, 4); g.circle(mx, my + 22, 6, C.ink); } g.text('−', 494, 168, { size: 22, color: C.blue }); g.text('+', 642, 168, { size: 22, color: C.blue }); g.text('e = ' + c1.num(e * K * 1e3) + ' mV', mx, 212, { size: 21, bold: true, color: C.blue, align: 'center' });
+    // --- flux and voltage
+    const rng = { time: [-1.15, 1.15], move: [0, 1.15], rot: [-1.15, 1.15], area: [0, 1.15] }[p.m], a1 = g.axes(80, 284, 580, 78, [0, 2], rng, '', ''), a2 = g.axes(80, 404, 580, 78, [0, 2], [-1.15, 1.15], 't', ''); g.text('Φ (mWb)', 92, 270, { size: 20, math: true, color: C.green }); g.text('e (mV)', 92, 390, { size: 20, math: true, color: C.blue }); g.text('1', 70, a1.Y(1), { size: 17, align: 'right' }); const lim = mE * K * 1e3; g.text(c1.num(lim), 70, a2.Y(1), { size: 17, align: 'right' }); g.text('−' + c1.num(lim), 70, a2.Y(-1), { size: 17, align: 'right' });
+    a1.plot(F, C.green, 3.2); if (p.m === 'move') g.line([[0, -1], [.5, -1], [.5, 1], [1, 1], [1, -1], [1.5, -1], [1.5, 1], [2, 1]].map(([q, v]) => a2.at(q, v)), C.blue, 3.2); else a2.plot((q) => E(q) / mE, C.blue, 3.2);
+    const d = .13; g.line([a1.at(u - d, k + e * d), a1.at(u + d, k - e * d)], C.blue, 4); a1.cursor(u); a2.cursor(u); a1.dot(u, k, C.green); a2.dot(u, e / mE, C.blue); g.text('slope of Φ, sign reversed', 660, 390, { size: 18, color: C.blue, align: 'right' });
+  },
+  info: (p) => ({ time: 'The field changes in time: <b>transformer voltage</b>.', move: 'The area grows with constant speed: <b>constant voltage</b>, e = B l v.', rot: 'The angle changes: a <b>sine</b>. This is how generators work.', area: 'The coil changes its shape: again a voltage, because the <b>flux</b> changes.' })[p.m] });
+</script>
+</body>
+</html>

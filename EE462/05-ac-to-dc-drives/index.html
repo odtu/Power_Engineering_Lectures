@@ -230,10 +230,12 @@
   <aside class="notes">
     <p>This page shows the commutation of a diode bridge. It is the case <span class="tex">\alpha=0</span> of our circuit, and the mechanism is the same.</p>
     <ul>
+    <li>During the overlap all four diodes conduct (purple). The output voltage is zero, and the whole source voltage turns the current of <span class="tex">L_s</span> around. The purple area is missing in <span class="tex">v_d</span>.</li>
     <li>Set <span class="tex">L_s=0</span>. The current is an ideal square wave and <span class="tex">u=0</span>.</li>
-    <li>Increase <span class="tex">L_s</span> or <span class="tex">I_d</span>. The interval in which all four diodes conduct becomes longer, the purple area grows, and the average voltage falls.</li>
-    <li>Compare the harmonics. More inductance gives a smoother current and a lower THD.</li>
+    <li>Increase <span class="tex">L_s</span> or <span class="tex">I_d</span>. The overlap becomes longer, the purple area grows, and the average voltage falls.</li>
+    <li>Open <em>More</em> and choose <em>Harmonics</em>. More inductance gives a smoother current and a lower THD.</li>
     </ul>
+    <p>With 5 mH and 20 A: <span class="tex">u=36.2°</span> and 20 V are lost.</p>
     <p>With thyristors and <span class="tex">\alpha</span> near 90°, <span class="tex">u</span> is smaller for the same current, because the commutating voltage <span class="tex">v_s</span> is higher at this instant.</p>
   </aside>
 </section>
@@ -379,22 +381,24 @@
 
 <section class="slide" data-title="3-Phase Thyristor Rectifiers">
   <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>3-Phase Thyristor Rectifiers</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1; grid-template-columns:3fr 9fr">
     <div class="txt">
       <p class="t1">Can you plot the waveforms?</p>
       <p class="t2">for a firing angle of 0 degrees.</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C7_draw_here.svg" alt="Three phase voltages and empty axes for the output voltage and the line current" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>With <span class="tex">\alpha=0</span> the thyristors behave like diodes. A way to draw the waveforms:</p>
+    <p>With <span class="tex">\alpha=0</span> the thyristors behave like diodes. The axes are prepared: the angle starts at the crossing of <span class="tex">v_{cn}</span> and <span class="tex">v_{an}</span>. A way to draw the waveforms:</p>
     <ol>
-    <li>Draw the three phase voltages.</li>
-    <li>Mark the highest one at each instant. This is <span class="tex">v_{Pn}</span>.</li>
+    <li>Mark the highest of the three phase voltages at each instant. This is <span class="tex">v_{Pn}</span>.</li>
     <li>Mark the lowest one. This is <span class="tex">v_{Nn}</span>.</li>
-    <li>The distance between both is <span class="tex">v_d</span>. It has six pulses per period.</li>
-    <li>Phase <span class="tex">a</span> carries <span class="tex">+I_d</span> while it is the highest, 120° long, <span class="tex">-I_d</span> while it is the lowest, and zero in between.</li>
+    <li>The distance between both is <span class="tex">v_d</span>. Draw it in the second plot. It has six pulses per period and touches <span class="tex">\sqrt2V_{l-l}</span> at every peak.</li>
+    <li>Phase <span class="tex">a</span> carries <span class="tex">+I_d</span> while it is the highest, 120° long, <span class="tex">-I_d</span> while it is the lowest, and zero in between. Draw it in the third plot.</li>
     </ol>
-    <p>The angle <span class="tex">\alpha</span> is counted from the crossing of two phase voltages, the natural firing point, and not from the zero crossing of a phase. This is the most common mistake.</p>
+    <p>The angle <span class="tex">\alpha</span> is counted from the crossing of two phase voltages, the natural firing point, and not from the zero crossing of a phase. This is the most common mistake. The next slide shows the solution.</p>
   </aside>
 </section>
 
@@ -775,22 +779,22 @@
 
 <section class="slide" data-added data-title="Thyristor Bridge or Diode Bridge with Chopper?">
   <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Thyristor Bridge or Diode Bridge with Chopper?</h2></div></div>
-  <div class="body l-text" style="--fs:1.1">
-    <div class="txt">
-      <table class="tb"><tbody><tr><th></th><th>Three-phase thyristor bridge</th><th>Diode bridge + chopper</th></tr>
-      <tr data-step="1"><td><b>Ripple frequency</b></td><td>300 Hz</td><td>some kHz, small ripple</td></tr>
-      <tr data-step="1"><td><b>Reaction time</b></td><td>up to 3.3 ms, 1.7 ms on average</td><td>about 0.1 ms</td></tr>
-      <tr data-step="2"><td><b>Power factor</b></td><td><span class="tex">0.955\cos\alpha</span>, poor at low speed</td><td>up to 0.955 at every speed</td></tr>
-      <tr data-step="2"><td><b>Energy back to the grid</b></td><td>yes, with <span class="tex">\alpha &gt; 90°</span></td><td>no, braking resistor needed</td></tr>
-      <tr data-step="3"><td><b>Losses, robustness</b></td><td>two thyristor drops, very robust</td><td>conduction and switching losses</td></tr>
-      <tr data-step="3"><td><b>Best for</b></td><td>high power: mills, hoists</td><td>low and medium power, servo drives</td></tr></tbody></table>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c7_two_dc_drives.html?embed" title="Thyristor bridge or diode bridge with chopper" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>This table answers the question &quot;Pros and cons?&quot; of the previous slide.</p>
-    <p><strong>Click 1.</strong> The thyristor bridge can change its voltage only at the next firing. At 50 Hz a firing occurs every 3.3 ms, so a new command waits 1.7 ms on average. A current controller cannot be faster than several times this delay. The chopper corrects its duty cycle in every switching period.</p>
-    <p><strong>Click 2.</strong> The two lines are opposite. The thyristor bridge takes much reactive power but can return energy. The diode bridge has a good displacement factor but blocks the way back. Only a bridge with transistors on the grid side has both advantages.</p>
-    <p><strong>Click 3.</strong> Thyristors exist for several kilovolts and kiloamperes and survive high surge currents. This is why the largest dc drives are still built with them.</p>
+    <p>This picture answers the question &quot;Pros and cons?&quot; of the previous slide. The same hoist motor hangs on both converters. The torque is constant, so the average motor current is always 50 A. The slider sets the speed, negative values lower the load.</p>
+    <p><strong>Voltage and ripple.</strong> Both converters give the same average voltage, the green line. The thyristor bridge makes it from pieces of the line voltage, six per period. The chopper makes it from short pulses, here with 2 kHz. With the same inductance of 10 mH the ripple at 40 % speed is about three times smaller.</p>
+    <p><strong>Reaction time.</strong> The purple mark is the time between two corrections. The thyristor bridge can change its voltage only at the next firing, up to 3.3 ms later. The chopper can do it in the next pulse, after 0.5 ms or less.</p>
+    <p><strong>Line current.</strong> At low speed the thyristor bridge needs a firing angle near 90°. Its line current keeps the full height and moves away from the phase voltage: <span class="tex">PF\approx0.955\cos\alpha</span>. The current of the diode bridge stays in phase and becomes smaller with the power. The line current is drawn as a block, because a large choke in the dc link is assumed.</p>
+    <p><strong>Lowering the load.</strong> Move the slider below zero. The load drives the motor.</p>
+    <ul>
+    <li>The thyristor bridge works with <span class="tex">\alpha&gt;90°</span>. The voltage becomes negative, the current keeps its direction, and the power returns to the mains.</li>
+    <li>The diodes cannot carry current back. The dc voltage rises until the brake chopper switches on, here at 700 V, and the resistor turns the energy into heat.</li>
+    </ul>
+    <p>Thyristors exist for several kilovolts and kiloamperes and survive high surge currents. This is why the largest dc drives are still built with them. Servo drives need the fast reaction and use the chopper.</p>
   </aside>
 </section>
 

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Series resonant inverter: the frequency sets the power</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// full bridge ±Vdc on a series R-L-C circuit. x = fs/f0, Q = ω0 L/R. Current from the odd harmonics of the square wave, in units of 4Vdc/(πR)
+const T = 2 * Math.PI, gain = (x, Q) => 1 / Math.hypot(1, Q * (x - 1 / x)), cur = (th, x, Q) => { let s = 0; for (let h = 1; h < 40; h += 2) { const X = Q * (h * x - 1 / (h * x)); s += Math.sin(h * th - Math.atan(X)) / h / Math.hypot(1, X); } return s; };
+Anim({ w: 1220, h: 510,
+  controls: { x: ['f<sub>s</sub> / f<sub>0</sub>', .5, 2, .01, 1.2, ''], Q: ['Q = ω<sub>0</sub>L/R', 1, 10, .5, 3, ''] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, th = (t * .9) % T, i = cur(th, p.x, p.Q), a = th < Math.PI ? 1 : 0, ph = Math.atan(p.Q * (p.x - 1 / p.x)), G = gain(p.x, p.Q), s = 60 * t, k = Math.min(1, Math.abs(i) * 1.3), way = i >= 0, sw = (a ? i : -i) >= 0;
+    C11.bridge(g, { xs: 70, xa: 170, xb: 560, yt: 40, yb: 300, A: a, B: 1 - a, i, s, imax: .75, names: ['S_1', 'S_4', 'S_3', 'S_2'], vd: 'V_{dc}' });
+    C11.el(g, 'L', 170, 170, 330, 170); C11.el(g, 'C', 330, 170, 420, 170); C11.el(g, 'R', 420, 170, 560, 170); g.text('L', 250, 144, { math: true, size: 22, align: 'center' }); g.text('C', 375, 140, { math: true, size: 22, align: 'center' }); g.text('R', 490, 144, { math: true, size: 22, align: 'center' }); C11.path(g, way ? [[170, 170], [560, 170]] : [[560, 170], [170, 170]], s, k);
+    g.text('v_i = ' + (a ? '+' : '−') + 'V_{dc}', 365, 82, { size: 22, bold: true, align: 'center', color: C.blue }); g.text(sw ? 'the closed switches carry the current' : 'the diodes carry the current', 365, 262, { size: 19, align: 'center', color: sw ? C.green : C.purple, bold: true });
+    // --- frequency response
+    const f = g.axes(100, 352, 470, 125, [.5, 2], [0, 1.08], '', ''); f.X0 = 100; f.X1 = 570; C11.grid(g, f, .5, '0.5'); C11.grid(g, f, 1, '1.0'); x.globalAlpha = .1; g.poly([f.at(.5, 0), f.at(1, 0), f.at(1, 1.08), f.at(.5, 1.08)], C.orange); g.poly([f.at(1, 0), f.at(2, 0), f.at(2, 1.08), f.at(1, 1.08)], C.green); x.globalAlpha = 1; f.plot((q) => gain(q, p.Q), C.ink, 3); f.cursor(p.x); f.dot(p.x, G, C.red); g.text('V_o/V_i', 118, 334, { size: 19 }); g.text('capacitive', 118, 366, { size: 18, color: C.orange }); g.text('inductive', 556, 366, { size: 18, color: C.green, align: 'right' }); for (const q of [.5, 1, 1.5, 2]) g.text(q.toFixed(1), f.X(q), 494, { size: 17, align: 'center' }); g.text('f_s/f_0', 606, 494, { size: 18, align: 'center' });
+    // --- waveforms
+    const A = g.axes(720, 60, 440, 150, [0, 2 * T], [-1.1, 1.1], '', ''), B = g.axes(720, 290, 440, 150, [0, 2 * T], [-1.1, 1.1], '', ''); C11.steps(g, A, [[0, .8], [Math.PI, -.8], [T, .8], [1.5 * T, -.8], [2 * T, .8]], C.blue, 3); A.plot((q) => 3.2 / Math.PI * Math.sin(q), C.ink, 1.8); g.text('v_i', 700, 100, { math: true, size: 23, color: C.blue, align: 'right' }); g.text('blue: square wave of the bridge, black: its fundamental', 720, 24, { size: 18 }); g.text('i', 700, 332, { math: true, size: 23, color: C.red, align: 'right' }); 
+    const n = 400, D = []; let sg = null; for (let q = 0; q <= n; q++) { const u = 2 * T * q / n, v = cur(u, p.x, p.Q), d = (u % T < Math.PI ? v : -v) < -1e-4; if (d !== sg) { if (D.length) D[D.length - 1][1].push([u, v]); D.push([d, []]); sg = d; } D[D.length - 1][1].push([u, v]); } for (const [d, q] of D) { if (d && q.length > 1) C11.fill(g, B, q, C.purple, .25); g.line(q.map(([u, v]) => B.at(u, v)), d ? C.purple : C.red, 3.2); } A.cursor(th); B.cursor(th); A.dot(th, a ? .8 : -.8, C.blue); B.dot(th, i, sw ? C.red : C.purple); g.text('red: through the switches, purple: through the diodes', 720, 254, { size: 18 });
+    if (Math.abs(ph) > .12) { const z = T, e = T + ph, y = 456; g.line([[B.X(z), 290], [B.X(z), y + 8]], C.grey, 1.3, [4, 4]); g.line([[B.X(e), B.Y(0)], [B.X(e), y + 8]], C.grey, 1.3, [4, 4]); g.arrow(B.X(z), y, B.X(e), y, C.purple, 2.4); g.text((ph > 0 ? 'the current lags by ' : 'the current leads by ') + Math.abs(ph * 180 / Math.PI).toFixed(0) + '°', 940, 486, { size: 20, align: 'center', bold: true, color: C.purple }); } else g.text('the current is in phase', 940, 486, { size: 20, align: 'center', bold: true, color: C.purple });
+    this.G = G; this.ph = ph;
+  },
+  info(p) { const s = this.ph > .12 ? 'The diode conducts before its switch: the switches <b>turn on at zero voltage</b>.' : this.ph < -.12 ? 'The current is already in the diode: the switches <b>turn off at zero current</b>, but turn on hard.' : 'At resonance L and C cancel. The load gets the <b>largest power</b>.'; return `V<sub>o</sub>/V<sub>i</sub> = <b>${this.G.toFixed(2)}</b>, power ${(100 * this.G ** 2).toFixed(this.G < .3 ? 1 : 0)} % of the maximum. ${s}`; },
+});
+</script>
+</body>
+</html>

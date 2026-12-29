@@ -143,17 +143,6 @@ def icon(ax, x, y, kind, w=1.7, h=.62):
     elif kind == 'pwm':
         for k, c in enumerate(PHASE): u = 2 * np.pi * (t * 1.2 - k / 3); r = [np.sin(2 * np.pi * (t * 1.2 - j / 3)) for j in range(3)]; ax.plot(x + .9 * w * t, y + .8 * h * (r[k] - (np.max(r, 0) + np.min(r, 0)) / 2) / .87, color=c, lw=1.8)
     else: [ax.plot(x + .9 * w * t, y + .8 * h * np.sin(2 * np.pi * (t * 1.2 - k / (3 if kind == 'abc' else 4))), color=c, lw=1.8) for k, c in enumerate(PHASE if kind == 'abc' else (RED, BLUE))]
-@fig('EE464/foc_workflow')
-def foc_flow():
-    f, ax = canvas(15, 5.6, (0, 30), (-.4, 10.6)); X = lambda a, b, y, t='', c=INK: (wire(ax, (a, y), (b, y), color=c, lw=1.8, head=True), ax.text((a + b) / 2 - .15, y + .42, t, ha='center', va='center', color=c))
-    for x, w, t in ((2.6, 3.7, '3-phase\nto\n2-phase'), (7.6, 3.6, 'Stationary\nto\nrotating'), (17.1, 3.6, 'Rotating\nto\nstationary'), (22, 3.5, 'SVM')): box(ax, x, 4.1, w, 4, t, fill='#f3ead6')
-    ax.add_patch(Rectangle((12.4, 4.1), 3.6, 4, fill=False, ec=INK, lw=1.8)); box(ax, 12.6, 6.35, 3.2, 1.45, '$d$ controller', fill='#f3ead6', fontsize=15); box(ax, 12.6, 4.4, 3.2, 1.45, '$q$ controller', fill='#f3ead6', fontsize=15)
-    for k, (y, n) in enumerate(((7.4, 'A'), (6.1, 'B'), (4.8, 'C'))): X(.1, 2.6, y, 'Phase ' + n, PHASE[k]); X(25.5, 28.6, y, 'Phase ' + n, PHASE[k])
-    for y, p, q, c in ((7.1, r'$\alpha$', '$d$', RED), (5.1, r'$\beta$', '$q$', BLUE)): X(6.3, 7.6, y, p, c); X(11.2, 12.6, y, q, c); X(15.8, 17.1, y, q, c); X(20.7, 22, y, p, c)
-    for x, k in ((.4, 'abc'), (6.1, 'ab'), (11, 'dc'), (15.6, 'dc'), (20.5, 'ab'), (26, 'pwm')): icon(ax, x, 9.55, k)
-    for y, r in ((2.1, ((0, 6.7, '3-phase system', ORANGE, '#f4f4f4'), (6.7, 22.5, '2-phase system', ORANGE, '#e9e9e9'), (22.5, 30, '3-phase system', ORANGE, '#f4f4f4'))), (.4, ((0, 11.6, 'Stationary reference frame', BLUE, '#e6ecf6'), (11.6, 16.5, 'Rotating frame', RED, '#fbe8eb'), (16.5, 30, 'Stationary reference frame', BLUE, '#e6ecf6')))):
-        for a, b, t, c, fc in r: ax.add_patch(Rectangle((a, y), b - a, 1.5, fc=fc, ec='white', lw=2)); ax.text((a + b) / 2, y + .75, t, color=c, ha='center', va='center')
-    return f
 
 def summ(ax, x, y, minus='b', r=.34):
     ax.add_patch(Circle((x, y), r, fc='white', ec=INK, lw=1.8, zorder=3)); q = r * .7; [ax.plot([x - q, x + q], [y - s * q, y + s * q], color=INK, lw=1.4, zorder=4) for s in (1, -1)]

@@ -23,9 +23,11 @@ A bare magnet has a long return path through air. A steel backplate gives the fl
 Magnets attract when opposite poles face each other, because the flux can pass from one to the other and the reluctance falls when they come closer. With equal poles the fluxes are pressed sideways; the energy falls when the distance grows, so they repel.
 
 ## 6. Mechanical Power & Energy
-Each linear quantity has a rotational partner: $x \leftrightarrow \theta$, $v \leftrightarrow \omega$, $F \leftrightarrow T$. The product force times speed becomes torque times angular speed.
+Each linear quantity has a rotational partner: $x \leftrightarrow \theta$, $v \leftrightarrow \omega$, $F \leftrightarrow T$, and the mass $m$ becomes the inertia $J$. The product force times speed becomes torque times angular speed.
 
-Use radians per second: $\omega = 2\pi n/60$ with $n$ in rpm. Example: 10 N·m at 1500 rpm gives $10 \cdot 157 = 1571$ W.
+**The figure** has one example of each. A force of 100 N that pulls a body at 2 m/s gives 200 W. A torque of 10 N·m on a shaft that turns at 157 rad/s gives 1571 W.
+
+Use radians per second: $\omega = 2\pi n/60$ with $n$ in rpm. The 157 rad/s of the figure are 1500 rpm.
 
 The forms $W = Fx$ and $W = T\theta$ hold only for constant force and torque. Otherwise the integral must be used, and in reluctance machines the torque depends strongly on the angle.
 
@@ -49,19 +51,32 @@ $$T = \frac{i^2}{2}\frac{dL}{d\theta} = -L_2\, i^2 \sin 2\theta$$
 For small positive $\theta$ the torque is negative, so it pulls back to alignment. It is zero at $0^\circ$ (stable) and at $90^\circ$ (unstable), and largest at $45^\circ$. The factor 2 appears because the rotor looks the same after half a turn.
 
 ## 10. Rotational Systems
-The two forms from the last lecture, as a reminder. With the flux held constant, use the stored energy and a minus sign. With the MMF held constant, use the co-energy and no minus sign. Both give the same force.
+The two forms from the last lecture, as a reminder, next to the plunger they were used for. The plunger moves along $x$, and the force acts in the direction of $x$.
+
+With the flux held constant, use the stored energy and a minus sign. With the MMF held constant, use the co-energy and no minus sign. Both give the same force.
 
 The constant quantity is part of the calculation, not of the machine: it tells you which variable to keep when you differentiate.
 
 ## 11. Rotational Systems
-Mechanical work is now $T\,d\theta$ instead of $f\,dx$, and nothing else in the energy balance changes. So the derivative with respect to $\theta$ gives the torque directly in N·m, provided that $\theta$ is in radians.
+Now the moving part turns. Its position is the angle $\theta$ between the stator axis and the rotor axis.
+
+Mechanical work is $T\,d\theta$ instead of $f\,dx$, and nothing else in the energy balance changes. So the derivative with respect to $\theta$ gives the torque directly in N·m, provided that $\theta$ is in radians.
 
 There is no need to find the forces on the rotor surface and multiply by the radius. The energy method includes this already.
 
 ## 12. Rotational Systems
 For linear systems insert $W = \tfrac12 \mathcal R\,\Phi^2$ or $W' = \tfrac12 L i^2$. The second form is the one you will use most.
 
-Check that they agree: $L = N^2/\mathcal R$, so $\dfrac{dL}{d\theta} = -\dfrac{N^2}{\mathcal R^2}\dfrac{d\mathcal R}{d\theta}$, and with $\Phi = Ni/\mathcal R$ the second form turns into the first.
+**The figure** shows that both give the same torque. The small pictures above show the rotor at five angles, with the poles above and below it. In line with the poles ($\theta = 0$) the reluctance is smallest and the inductance is largest.
+
+The example has 100 turns and 5 A. At $\theta = 30^\circ$ the inductance is 0.4 H, so $\Phi = Li/N = 20$ mWb.
+
+- **Upper curve:** the reluctance rises by $21.7 \cdot 10^3$ 1/H per radian. $T = -\tfrac12 \cdot 0.02^2 \cdot 21700 = -4.3$ N·m.
+- **Lower curve:** the inductance falls by 0.35 H per radian. $T = \tfrac12 \cdot 5^2 \cdot (-0.35) = -4.3$ N·m.
+
+The minus sign means against $\theta$: the rotor turns back to the aligned position.
+
+In general: $L = N^2/\mathcal R$, so $\dfrac{dL}{d\theta} = -\dfrac{N^2}{\mathcal R^2}\dfrac{d\mathcal R}{d\theta}$, and with $\Phi = Ni/\mathcal R$ the second form turns into the first.
 
 No torque without a change of inductance: a round iron rotor in a round stator gives $dL/d\theta = 0$ and no reluctance torque.
 
@@ -154,7 +169,9 @@ The figure shows both cases, computed over five periods. At synchronous speed al
 ## 25. Try it: Reluctance Motor
 Begin with direct current and turn the rotor by hand: the torque changes sign four times per turn. Then choose "AC sine". With the speed ratio $\omega_m/\omega = 1$ the average torque is not zero, and it changes with the angle $\delta$. At any other speed the turning rotor gives no average torque.
 
-With "Pulsed" the current flows only during rising inductance, and the machine works at any speed. This is the step from a synchronous reluctance machine to a switched one. The round rotor gives no torque in any mode.
+With "Pulsed" the current flows only during rising inductance, and the machine works at any speed. This is the step from a synchronous reluctance machine to a switched one.
+
+"Rotor shape" opens three other rotors. The round rotor gives no torque in any mode.
 
 ## 26. Summary
 The rotor moves to the position with the largest inductance and the smallest reluctance. At constant flux this lowers the stored energy, at constant current it raises the co-energy.

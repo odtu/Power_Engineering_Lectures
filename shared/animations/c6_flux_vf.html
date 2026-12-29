@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voltage, frequency and flux: the area of the half wave</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// line voltage v = √2 V sin(2πft), flux = ∫ v dt / N: its peak is proportional to V/f. Rated: 400 V, 50 Hz = 8 V/Hz
+const TAU = 2 * Math.PI, S2 = Math.SQRT2;
+Anim({ w: 1000, h: 470, speed: .012,
+  controls: { f: ['Frequency', 10, 60, 1, 25, ' Hz'], V: ['Voltage', 40, 400, 5, 400, ' V'], m: { label: 'Voltage set', options: { hand: 'by hand', vf: 'with f' }, value: 'hand' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g; if (p.m === 'vf') { p.V = Math.min(400, 8 * p.f); const e = document.querySelectorAll('.sl input')[1]; if (e) { e.value = p.V; e.nextElementSibling.innerHTML = p.V + ' V'; } }
+    const w = TAU * p.f, phi = p.V / p.f / 8, bad = phi > 1.1, weak = phi < .9, col = bad ? C.red : weak ? C.orange : C.green, T = .1, now = t % T, v = (u) => S2 * p.V * Math.sin(w * u), F = (u) => -phi * Math.cos(w * u);
+    const a = g.axes(62, 46, 520, 158, [0, T], [-600, 600], 't', ''), b = g.axes(62, 278, 520, 168, [0, T], [-2.6, 2.6], 't', '');
+    // the area of one half wave carries the flux from one peak to the other
+    const h = .5 / p.f, k = Math.min(1, Math.max(0, now / h)), z = [a.at(0, 0)]; for (let i = 0; i <= 60; i++) z.push(a.at(h * i / 60, v(h * i / 60))); x.globalAlpha = .28; g.poly(z, col); x.globalAlpha = 1;
+    a.plot(v, C.blue, 3, 0, T, 700); a.cursor(now); a.dot(now, v(now), C.blue); g.text('voltage v', 74, 24, { size: 20, bold: true, color: C.blue }); g.text('area of the half wave = change of the flux', 176, 24, { size: 18, color: col });
+    x.globalAlpha = .1; g.poly([b.at(0, 1.1), b.at(T, 1.1), b.at(T, 2.6), b.at(0, 2.6)], C.red); g.poly([b.at(0, -1.1), b.at(T, -1.1), b.at(T, -2.6), b.at(0, -2.6)], C.red); x.globalAlpha = 1; for (const q of [1, -1]) g.line([b.at(0, q), b.at(T, q)], C.grey, 1.4, [6, 5]); g.text('rated', 54, b.Y(1), { size: 16, align: 'right', color: C.grey });
+    x.save(); x.beginPath(); x.rect(62, 270, 522, 184); x.clip(); b.plot(F, col, 3.6, 0, T, 700); x.restore(); b.cursor(now); if (Math.abs(F(now)) < 2.6) b.dot(now, F(now), col); g.text('flux Φ', 74, 254, { size: 20, bold: true, color: C.green }); g.text('red: the core saturates', 176, 254, { size: 18, color: C.red });
+    if (phi < 2.6) { g.line([b.at(0, -phi), b.at(h, -phi)], col, 1.4, [3, 4]); g.arrow(b.X(h), b.Y(-phi), b.X(h), b.Y(phi) + 2, col, 2.6); }
+    // voltage against frequency
+    const X = (f) => 690 + 270 * f / 60, Y = (V) => 340 - 270 * V / 400, line = [[X(0), Y(0)], [X(50), Y(400)], [X(60), Y(400)]]; x.globalAlpha = .1; g.poly([[X(0), Y(0)], [X(50), Y(400)], [X(0), Y(400)]], C.red); g.poly([[X(0), Y(0)], [X(50), Y(400)], [X(60), Y(400)], [X(60), Y(0)]], C.orange); x.globalAlpha = 1;
+    g.line(line.slice(0, 2), C.green, 4); g.arrow(X(0), Y(0), X(60) + 18, Y(0), C.ink, 1.6); g.arrow(X(0), Y(0), X(0), 46, C.ink, 1.6); for (const f of [25, 50]) { g.line([[X(f), Y(0) - 4], [X(f), Y(0) + 4]], C.ink, 1.4); g.text(f + ' Hz', X(f), Y(0) + 18, { size: 16, align: 'center' }); } for (const V of [200, 400]) { g.line([[X(0) - 4, Y(V)], [X(0) + 4, Y(V)]], C.ink, 1.4); g.text(V + ' V', X(0) - 9, Y(V), { size: 16, align: 'right' }); }
+    g.text('V', X(0) + 14, 44, { size: 20, math: true, color: C.blue }); g.text('f', X(60) + 14, Y(0) + 20, { size: 20, math: true }); x.save(); x.translate(X(0) + 14, Y(330)); x.rotate(-Math.PI / 2); g.text('too much flux', 0, 0, { size: 17, color: C.red, align: 'center' }); x.restore(); g.text('weak flux', X(59), Y(15), { size: 17, color: '#a85a00', align: 'right' });
+    x.save(); x.translate(X(38) + 18, Y(304) + 15); x.rotate(-Math.atan2(270 * 400 / 400, 270 * 50 / 60)); g.text('8 V per Hz', 0, 0, { size: 18, color: C.green, bold: true, align: 'center' }); x.restore();
+    const want = Math.min(400, 8 * p.f); if (Math.abs(p.V - want) > 12) g.arrow(X(p.f), Y(p.V), X(p.f), Y(want), C.purple, 4); g.circle(X(p.f), Y(p.V), 8, col, '#fff', 2.4);
+    g.text('Φ = ' + (100 * phi).toFixed(0) + ' %', 825, 402, { size: 32, bold: true, align: 'center', color: col }); g.text(`${p.V} V / ${p.f} Hz = ${(p.V / p.f).toFixed(1)} V/Hz`, 825, 440, { size: 19, align: 'center' });
+  },
+  info: (p) => { const q = p.V / p.f / 8, w = Math.min(400, 8 * p.f); return q > 1.1 ? `Each half wave lasts longer and has a larger area: the core saturates. Lower the voltage to <b>${w} V</b>.` : q < .9 ? (p.V >= 400 ? 'The voltage is at its limit of 400 V. Above 50 Hz the flux must fall.' : `The area is too small: weak flux and little torque. Raise the voltage to <b>${w} V</b>.`) : p.m === 'hand' ? `${p.V} V fits ${p.f} Hz: the half wave has the same area as at 400 V, 50 Hz, and the flux is rated.` : 'The voltage follows the frequency: the area of the half wave, and so the flux, stays the same.'; },
+});
+</script>
+</body>
+</html>

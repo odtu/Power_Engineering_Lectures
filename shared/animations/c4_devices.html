@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diode, thyristor, MOSFET, IGBT: what turns them on and off?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// All four carry about 30 A in a 10 Ω load. Diode and thyristor: 230 V, 50 Hz. MOSFET and IGBT: 300 V DC, 20 kHz. On-state models of typical 600 V parts.
+const R = 10, AC = 325, DC = 300, V0 = [.8, 1, 0, .9], RD = [.01, .012, .04, .025];
+Anim({ w: 1000, h: 474, speed: .16,
+  controls: { al: ['Thyristor: firing angle α', 0, 150, 5, 60, '°'], D: ['MOSFET, IGBT: on-time D', .1, .9, .05, .5, ''] },
+  draw(g, t, p) {
+    const K = C4(g), { C } = g, u = t % 1, al = p.al / 360;
+    const cur = [(q) => Math.max(0, AC * Math.sin(4 * Math.PI * q)) / R, (q) => { const f = (2 * q) % 1; return f >= al && f < .5 ? AC * Math.sin(2 * Math.PI * f) / R : 0; }, (q) => ((3 * q) % 1 < p.D ? DC / R : 0), (q) => ((3 * q) % 1 < p.D ? DC / R : 0)];
+    const gate = [null, (q) => { const f = (2 * q) % 1; return f >= al && f < al + .035 ? 1 : 0; }, (q) => ((3 * q) % 1 < p.D ? 1 : 0), (q) => ((3 * q) % 1 < p.D ? 1 : 0)];
+    const name = ['Diode', 'Thyristor (SCR)', 'MOSFET', 'IGBT'], on1 = ['the voltage itself, v > 0', 'a short gate pulse, if v > 0', 'gate voltage about 15 V', 'gate voltage about 15 V'], off1 = ['when i falls to zero', 'when i falls to zero', 'gate voltage 0', 'gate voltage 0'], st = ['about 1 V', 'about 1 to 2 V', 'R_{DS} · i, a resistance', 'about 1 to 2 V'];
+    K.card(0, 0, 490, 34, '#eef1f7'); K.card(502, 0, 498, 34, '#fbeef0');
+    K.say('**The circuit turns them off** (50 Hz AC source)', 247, 17, { size: 20 }); K.say('**The gate turns them off** (DC source, 20 kHz)', 753, 17, { size: 20 });
+    for (let k = 0; k < 4; k++) {
+      const x0 = k * 250 + 4, i = cur[k](u), on = i > .05, cx = x0 + 66, cy = 126, gt = gate[k] && gate[k](u) > 0;
+      g.text(name[k], x0 + 4, 54, { size: 23, bold: true });
+      // symbol, current downwards
+      if (k < 2) { g.line([[cx, 76], [cx, 176]], on ? C.red : K.OFF, on ? 4 : 3); (k ? K.scr : K.diode)([cx, 90], [cx, 162], on, k ? gt : C.red, k ? C.red : 18, k ? 18 : undefined, -1); }
+      else { (k === 2 ? K.mos : K.igbt)(cx, cy, 100, on); }
+      if (on) g.flow(k < 2 ? [[cx, 76], [cx, 176]] : k === 2 ? [[cx, 76], [cx, cy - 18], [cx - 22, cy - 18], [cx - 22, cy + 18], [cx, cy + 18], [cx, 176]] : [[cx, 76], [cx, cy - 26], [cx - 22, cy - 8], [cx - 22, cy + 8], [cx, cy + 26], [cx, 176]], 260 * t, C.red, 26, 5.5);
+      if (k === 1) g.text('gate', cx + 32, 168, { size: 17, color: C.purple }); if (k > 1) g.text('gate', cx - 34, k === 2 ? 164 : 146, { size: 17, color: C.purple, align: 'right' });
+      g.text(on ? 'ON' : 'OFF', cx + (k === 2 ? 34 : 14), 82, { size: 18, bold: true, color: on ? C.red : C.grey });
+      // on-state characteristic
+      const ax = x0 + 154, ay = 172, X = (v) => ax + v * 36, Y = (q) => ay - q * 2.6; g.arrow(ax, ay, ax + 82, ay, C.ink, 1.4); g.arrow(ax, ay, ax, 74, C.ink, 1.4); g.text('i', ax - 8, 80, { math: true, size: 18, align: 'right', color: C.red }); g.text('v', ax + 80, ay - 14, { math: true, size: 18, align: 'center', color: C.blue });
+      g.line([[ax, ay], [X(V0[k]), ay], [X(V0[k] + 34 * RD[k]), Y(34)]], C.ink, 3); for (const q of [1, 2]) { g.line([[X(q), ay - 3], [X(q), ay + 3]], C.ink, 1.4); g.text(q + ' V', X(q), ay + 14, { size: 16, align: 'center' }); } if (on) g.circle(X(V0[k] + i * RD[k]), Y(i), 6, C.red, '#fff', 2);
+      // gate signal
+      const L = x0 + 36, W = 194, P = (q) => L + q * W, gy = 232; g.text('gate', L - 4, gy - 10, { size: 16, align: 'right', color: C.purple });
+      if (gate[k]) { const q = []; for (let j = 0; j <= 600; j++) q.push([P(j / 600), gy - 28 * gate[k](j / 600)]); g.line(q, C.purple, 2.6); } else g.text('has no gate', L + W / 2, gy - 12, { size: 17, align: 'center', color: C.grey });
+      // current, with the current that a plain wire would carry
+      const z = k < 2 ? 306 : 348, s = k < 2 ? 1.6 : 2.6; g.arrow(L, 356, L, 250, C.ink, 1.4); g.arrow(L, z, L + W + 12, z, C.ink, 1.4); g.text('i', L - 9, 260, { math: true, size: 20, align: 'right', color: C.red });
+      const w = [], q = []; for (let j = 0; j <= 600; j++) { const f = j / 600; w.push([P(f), z - s * (k < 2 ? AC * Math.sin(4 * Math.PI * f) / R : DC / R)]); q.push([P(f), z - s * cur[k](f)]); } g.line(w, '#a5a5a5', 1.8, [5, 5]); g.poly([[P(0), z], ...q, [P(1), z]], 'rgba(207,10,44,.13)'); g.line(q, C.red, 3);
+      g.text(k < 2 ? '40 ms' : '150 µs', L + W, z + 14, { size: 16, align: 'right', color: C.grey }); if (k === 0) g.text('source', L + 68, 368, { size: 16, align: 'center', color: C.grey });
+      g.line([[P(u), k ? 200 : 246], [P(u), 356]], C.grey, 1.2, [4, 4]); g.circle(P(u), z - s * i, 5.5, C.red, '#fff', 2);
+      // words
+      [['On:', on1[k], C.red], ['Off:', off1[k], C.ink], ['Drop:', st[k], C.blue]].forEach(([a, b, c], j) => { const y = 396 + 28 * j; g.text(a, x0 + 2, y, { size: 18, bold: true, color: c }); g.text(b, x0 + 50, y, { size: 18 }); });
+      if (k) g.line([[x0 - 8, 46], [x0 - 8, 466]], '#dcdcdc', 1.2);
+    }
+  } });
+</script>
+</body>
+</html>

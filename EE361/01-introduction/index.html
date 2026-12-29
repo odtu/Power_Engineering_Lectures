@@ -114,26 +114,26 @@
 
 <section class="slide" data-title="Course Outline">
   <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>Course Outline</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
-    <div class="txt">
-      <table class="tb" data-step="1"> <tbody><tr> <td> Weeks: </td> <td>Subject</td> </tr> <tr> <td>1</td> <td>Introduction</td> </tr> <tr> <td>2-3</td> <td>AC Electric Circuits</td> </tr> <tr> <td>4-6</td> <td>Magnetic Circuits</td> </tr> <tr> <td>7-8</td> <td>Transformers</td> </tr> <tr> <td>9-12</td> <td>Electromechanical Energy Conversion</td> </tr> <tr> <td>13-14</td> <td>Introduction to Power Electronics</td> </tr> </tbody></table>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C1_outline.svg" alt="The five chapters of the course and their weeks" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>Each block needs the one before it:</p>
+    <p>The course has five chapters. Each one needs the one before it.</p>
     <ul>
-    <li><strong>AC circuits</strong> (weeks 2 and 3): phasors, power and three-phase systems, the language of the rest of the course.</li>
-    <li><strong>Magnetic circuits</strong> (weeks 4 to 6): how current makes flux in iron and air.</li>
-    <li><strong>Transformers</strong> (weeks 7 and 8): two coils on one magnetic circuit.</li>
-    <li><strong>Electromechanical energy conversion</strong> (weeks 9 to 12): what happens when part of the magnetic circuit can move. This gives force and torque, and with them DC machines.</li>
-    <li><strong>Power electronics</strong> (weeks 13 and 14): changing voltage and frequency with switches.</li>
+    <li><strong>I. Introduction to Power Systems</strong>, weeks 1 to 3: power and energy, single-phase AC, three-phase AC. These are the tools for the rest of the course.</li>
+    <li><strong>II. Magnetic Circuits</strong>, weeks 4 to 6: fields and materials, then cores with DC excitation and with AC excitation. How current makes flux in iron and air.</li>
+    <li><strong>III. Transformers</strong>, weeks 7 to 9: single-phase and three-phase. Two coils on one magnetic circuit.</li>
+    <li><strong>IV. Electromechanical Energy Converters Basics</strong>, weeks 10 to 12: what happens when a part of the magnetic circuit can move. This gives force and torque, and with them the DC machine.</li>
+    <li><strong>V. Power Electronics</strong>, weeks 13 and 14: changing the form of the voltage with switches and diodes.</li>
     </ul>
   </aside>
 </section>
 
 <section class="slide" data-title="Scope of EE361 (and 362)">
   <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>Scope of EE361 (and 362)</h2></div></div>
-  <div class="body l-split even" style="--fs:1">
+  <div class="body l-split" style="--fs:1">
     <div class="txt">
       <h3>Electromechanical Energy Conversion(EMEC):</h3>
       <ul><li class="t2"> Electrical Energy to Mechanical Energy (i.e. <strong>Motors</strong>) </li>
@@ -142,13 +142,14 @@
         <li class="t2"> Introduction to <strong>Power Electronics</strong> (Static Energy Conversion) </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/B01_energy_scope.svg" alt="Machine between electrical and mechanical energy, transformer and power electronics between electrical and electrical energy" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c1_scope.html?embed" title="Motor, generator, transformer and power electronics" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>Electromechanical energy conversion means changing electrical energy into mechanical energy or back. A motor and a generator are the same kind of machine; only the direction of the power flow differs. In the figure the same machine works along both arrows.</p>
-    <p>A transformer has no moving part and changes electrical energy into electrical energy at another voltage, so it is not a conversion device in this sense. It is in the course because its physics, coils coupled by flux in an iron core, is the physics of machines without the motion. Power electronics is called static conversion because nothing moves there either. EE362 continues with AC machines: synchronous and induction.</p>
-    <p>The three rows of the figure sort the devices by what goes in and what comes out. The machine changes the form of the energy. The transformer changes only the voltage, the frequency stays. A converter can change both, and it can also make DC.</p>
+    <p><strong>Motor and generator.</strong> The same machine works in both directions. As a motor it takes 240 V and 5 A, which is 1.2 kW, and lifts a weight of 1000 N at 1 m/s, which is 1 kW. The rest becomes heat. As a generator it is driven by the falling weight. 1 kW goes in and 0.8 kW comes out at the lamp. Look at the current: its direction changes, the polarity of the voltage does not.</p>
+    <p><strong>Transformer.</strong> It changes electrical energy into electrical energy at another voltage. Nothing moves, so it is not an electromechanical converter. It is in the course because its physics, coils coupled by flux in an iron core, is the physics of machines without the motion. The frequency stays the same.</p>
+    <p><strong>Power electronics.</strong> Four switches connect the load to the source in one direction or the other. The thin line is the voltage at the load, the thick line its mean value: a sine of 25 Hz made from a DC source. A converter can change voltage and frequency, and it can also make DC. It is called static conversion because nothing moves here either.</p>
+    <p>The widths of the arrows are to scale. EE362 continues with AC machines: synchronous and induction.</p>
   </aside>
 </section>
 
@@ -292,6 +293,30 @@
     <p><span class="tex d">1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3.6\ \text{MJ}</span></p>
     <p>The usual mistake is to write kW when kWh is meant, or to say &quot;kW per hour&quot;. A 2 kW heater uses 2 kWh in one hour, not 2 kW per hour.</p>
     <p>The figure shows an example hour in a kitchen. The base load is 0.15 kW, the kettle adds 2 kW for 4 minutes and the oven 1.5 kW for 24 minutes. The areas are <span class="tex">0.15</span>, <span class="tex">2 \cdot \tfrac{4}{60} = 0.13</span> and <span class="tex">1.5 \cdot \tfrac{24}{60} = 0.60</span> kWh, together 0.88 kWh. The kettle has the highest power, but the oven uses more energy. The lower curve is steep where the power is high.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="DC Circuit: Power and Energy">
+  <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>DC Circuit: Power and Energy</h2></div></div>
+  <div class="body l-split" style="--fs:1.05">
+    <div class="txt">
+      <p class="t1">Power at one instant:</p>
+      <p class="t1"><span class="tex d">P = V I</span></p>
+      <p class="t1" data-step="1">In a resistor, with <span class="tex">V = I R</span>:</p>
+      <p class="t1" data-step="1"><span class="tex d">P = I^2 R = \dfrac{V^2}{R}</span></p>
+      <p class="t1" data-step="2">Energy: the area under <span class="tex">P(t)</span></p>
+      <p class="t1" data-step="2"><span class="tex d">W = \int P\,dt</span></p>
+    </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c1_dc_power.html?embed" title="DC Circuit: Power and Energy" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A DC source feeds a heater of 24 Ω. At 120 V the current is 5 A and the power is</p>
+    <p><span class="tex d">P = VI = 120 \cdot 5 = 600\ \text{W}</span></p>
+    <p><strong>Click 1.</strong> Put Ohm's law into <span class="tex">VI</span> and you get two other forms, <span class="tex">I^2R</span> and <span class="tex">V^2/R</span>. All three give the same number. The line below the figure shows it for every position of the sliders. Move the voltage to 240 V: the current doubles too, so the power is four times as large, 2400 W.</p>
+    <p><strong>Click 2.</strong> The lower graph records the power for one hour. The coloured area is the energy. When the power is constant the area is a rectangle, <span class="tex">W = P \cdot t</span>. In the recording 2.4 kW for 8 minutes give <span class="tex">2.4 \cdot \tfrac{8}{60} = 0.32</span> kWh. The 600 W before and after need 32 minutes for the same energy.</p>
+    <p><span class="tex">P = I^2R</span> is the form for wires, because there you know the current. <span class="tex">P = V^2/R</span> is the form for devices at the grid, because there you know the voltage.</p>
   </aside>
 </section>
 
@@ -645,7 +670,7 @@
 
 <section class="slide" data-title="Direct-Current Grid">
   <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>Direct-Current Grid</h2></div></div>
-  <div class="body l-split even" style="--fs:0.95">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <ul><li class="t1" data-step="1">Transformers don't work with DC</li>
         <li class="t1" data-step="2">The magnitude of voltage could not be increased or reduced (without power electronic circuits, which they don't have at that time).</li>
@@ -655,19 +680,46 @@
         <li class="t3" data-step="4"><a href="https://library.e.abb.com/public/aff841e25d8986b5c1257d380045703f/140818%20ABB%20SR%2060%20years%20of%20HVDC_72dpi.pdf" target="_blank" rel="noopener">60 years of HVDC</a></li></ul>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B01_dc_transformer.svg" alt="Primary voltage, flux and secondary voltage of a transformer on DC and on AC" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c1_dc_transformer.html?embed" title="A transformer on DC and on AC" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p><strong>Click 1.</strong> A transformer needs a changing flux: <span class="tex">v = N\,d\Phi/dt</span>. With DC the flux is constant, the second winding gets no voltage, and the first one is almost a short circuit. In the figure the DC voltage is switched on at <span class="tex">t=0</span>. While the flux builds up, the second winding gives one short pulse. Then the flux is constant and <span class="tex">v_2 = 0</span>, although <span class="tex">v_1</span> is still there. With AC the flux never stops changing. The curves are calculated for a linear core, with a time constant <span class="tex">L/R</span> of 12 ms for DC and 60 ms for AC, so that both can be seen; the AC curves are the steady state.</p>
-    <p><strong>Click 2 and 3.</strong> Without a transformer the generator, the line and the lamp all work at the same low voltage. The current is large, and the loss <span class="tex">I^2 R</span> grows with its square.</p>
+    <p><strong>Click 1.</strong> A transformer needs a changing flux: <span class="tex">v_2 = N_2\,d\Phi/dt</span>. In the figure the switch closes at 5 ms and puts 100 V DC on the first winding. While the flux grows, the second winding gives a short pulse and the lamp flashes. Then the flux is constant and <span class="tex">v_2 = 0</span>, although <span class="tex">v_1</span> is still there. The first winding is now almost a short circuit, because only the resistance of its wire limits the current.</p>
+    <p>Choose AC. The flux never stops changing. With 2 : 1 turns the second winding gives half the voltage all the time. The flux is largest where the voltage is zero, because the voltage is its slope. The curves are calculated for a linear core. The time constant <span class="tex">L/R</span> is 8 ms on DC; on AC the resistance is neglected.</p>
+    <p><strong>Click 2 and 3.</strong> Without a transformer the generator, the line and the lamp all work at the same low voltage. The current is large, and the loss <span class="tex">I^2 R</span> grows with its square. The next slide calculates an example.</p>
     <p><strong>Click 4.</strong> Power electronics can now change DC voltages. High voltage DC is used for very long lines, for sea cables and between grids that do not run in step, because DC needs no charging current and no common frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Example: A DC Line">
+  <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>Example: A DC Line</h2></div></div>
+  <div class="body l-split even" style="--fs:1">
+    <div class="txt">
+      <p class="t2">110 V lamps, 50 A, two wires of 0.1 Ω each:</p>
+      <p class="t2" data-step="1">Drop: <span class="tex">2 \cdot 0.1 \cdot 50 = 10</span> V, so the source needs 120 V</p>
+      <p class="t2" data-step="2">Lamps: <span class="tex">110 \cdot 50 = 5.5</span> kW</p>
+      <p class="t2" data-step="2">Wires: <span class="tex">I^2 R = 50^2 \cdot 0.2 = 0.5</span> kW</p>
+      <div class="callout" data-step="3"><span class="tex">\eta = \dfrac{P_{out}}{P_{in}} = \dfrac{5.5}{6.0} = 91.7\ \%</span></div>
+      <p class="t2" data-step="4">Five hours: 27.5 kWh for the lamps, <b>2.5 kWh lost</b></p>
+      <p class="t2" data-step="5">Ten times the distance: 100 V drop, 5 kW lost</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C1_dc_line.svg" alt="Source of 120 V, two wires with resistance, 100 lamps at 110 V, and the power flow to scale" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is about the size of a street in the time of Edison: 100 lamps of 0.5 A at 110 V. The current goes out through one wire and comes back through the other, so both resistances count.</p>
+    <p><strong>Click 1.</strong> Each wire takes <span class="tex">0.1 \cdot 50 = 5</span> V. The source must give <span class="tex">110 + 10 = 120</span> V. This is Kirchhoff's voltage law around the loop.</p>
+    <p><strong>Click 2.</strong> The lamps get <span class="tex">110 \cdot 50 = 5500</span> W. The wires become warm with <span class="tex">I^2R = 2500 \cdot 0.2 = 500</span> W. Check with the source: <span class="tex">120 \cdot 50 = 6000</span> W.</p>
+    <p><strong>Click 3.</strong> The efficiency is the useful power divided by the power of the source. In the figure the height of the bands is to scale.</p>
+    <p><strong>Click 4.</strong> Energy is power times time: <span class="tex">5.5 \cdot 5 = 27.5</span> kWh and <span class="tex">0.5 \cdot 5 = 2.5</span> kWh. The customer pays for the first, the company must also produce the second.</p>
+    <p><strong>Click 5.</strong> With the same wires and ten times the distance the resistance is 2 Ω. The loss is <span class="tex">50^2 \cdot 2 = 5</span> kW, almost as much as the lamps use, and the source would need 210 V. This is why a DC grid at 110 V could only reach about one or two kilometres from the power station.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Alternating-Current Grid">
   <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>Alternating-Current Grid</h2></div></div>
-  <div class="body l-split even" style="--fs:1">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <ul><li class="t1" data-step="1">Transformers can be used to step-up voltage</li>
         <li class="t1" data-step="2">Thinner/Cheaper transmission cables</li>
@@ -676,13 +728,13 @@
       <div class="callout" data-step="5"><span class="tex">I = \dfrac{P}{\sqrt{3}\,V} \;\Rightarrow\; P_{loss} = 3I^2R = \dfrac{P^2 R}{V^2}</span></div>
     </div>
     <div class="med">
-      <figure class="fig" data-step="4"><img loading="lazy" src="../img/B01_line_voltage.svg" alt="10 MW over the same line at 15.4 kV and at 154 kV with the line losses" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c1_grid_loss.html?embed" title="The same line at different voltages" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>For a given power, <span class="tex">I = P/(\sqrt{3}\,V)</span>: ten times the voltage needs a tenth of the current. The loss <span class="tex">3 I^2 R</span> then falls to one hundredth with the same wire. You can also keep the loss and use a wire with one hundredth of the cross-section.</p>
-    <p>A large transformer loses less than 1 % of its power. Two of them, one at each end, cost far less than what the line saves. The upper limit comes from the insulation: higher voltage needs taller towers and longer insulators.</p>
-    <p><strong>Click 4.</strong> The figure sends 10 MW to a city over the same line, 5 Ω per phase, about 27 km of 150 mm² aluminium. At 15.4 kV the current is 375 A and the loss <span class="tex">3 \cdot 375^2 \cdot 5 = 2.1</span> MW. At 154 kV it is 37.5 A and 21 kW. The widths of the bands are to scale; at 154 kV the loss is too thin to see.</p>
+    <p>For a given power, <span class="tex">I = P/(\sqrt{3}\,V)</span>: ten times the voltage needs a tenth of the current. The loss <span class="tex">3 I^2 R</span> then falls to one hundredth with the same wire. You can also keep the loss and use a wire with one hundredth of the cross-section; the next slide shows this.</p>
+    <p>The figure sends 10 MW to a city over the same line, 5 Ω per phase, about 27 km of 150 mm² aluminium. At 15.4 kV the current is 375 A and the loss <span class="tex">3 \cdot 375^2 \cdot 5 = 2.1</span> MW, so the plant must send 12.1 MW. At 154 kV it is 37.5 A and 21 kW. The bars below compare all four voltages. Double the power of the city: the current doubles, the loss becomes four times as large, and its share of the power doubles.</p>
+    <p><strong>Click 4.</strong> A large transformer loses less than 1 % of its power. Two of them, one at each end, cost far less than what the line saves. The figure shows only the loss of the line. The upper limit comes from the insulation: higher voltage needs taller towers and longer insulators.</p>
     <p><strong>Click 5.</strong> Put the current into the loss, and the factor 3 cancels:</p>
     <p><span class="tex d">P_{loss} = 3\left(\frac{P}{\sqrt3\,V}\right)^2 R = \frac{P^2 R}{V^2}</span></p>
     <p>Assumptions: unity power factor, and <span class="tex">V</span> is the line voltage at the city. The factor <span class="tex">\sqrt 3</span> comes with the lecture on three-phase systems.</p>

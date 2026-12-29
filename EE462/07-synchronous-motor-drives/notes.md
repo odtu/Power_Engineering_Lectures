@@ -164,13 +164,15 @@ The current $I$ flows along a thin plate, the field $B$ passes through it. The f
 **Click 2:** the chip contains an amplifier and a comparator. The output turns on at +12 mT and off at −12 mT in this example. The hysteresis avoids several pulses during one zero crossing, and it shifts each edge by a few degrees: $\arcsin(12/60) = 11.5^\circ$ for a field with a 60 mT peak. The shift is in the same direction for every edge when the motor turns in one direction, and it reverses with the direction of rotation.
 
 ## 27. Position Sensor Comparison
-Choose from the needs of the drive, not from the best resolution.
+Three sensors on the same shaft. The shaft stands at 70° when the drive is switched on, then it turns twice. The grey line in the lowest plots is the real angle, the purple line is the angle that the controller knows.
 
-- **Resolver:** for heat, vibration and dirt. It gives the absolute angle. It needs excitation and a converter circuit.
-- **Optical encoder:** for the highest resolution and precise motion. It is mechanically delicate. The incremental type does not know the position after power-up.
-- **Hall sensors:** cheap and small, but they know only the 60° sector. This is exactly what six-step commutation requires. For smooth sinusoidal currents it is too coarse, especially at low speed, where the angle between two edges must be estimated.
+- **Resolver.** The rotor coil carries an alternating current of some kilohertz. The two stator coils give voltages with the amplitudes $\sin\theta$ and $\cos\theta$. Their ratio gives the angle at once, also at standstill. There are no electronics in the sensor, so heat, vibration and dirt do little harm. It needs an excitation and a converter circuit.
+- **Incremental encoder.** Light passes the slots of the disc. The tracks A and B are shifted by a quarter of a slot, and the controller counts all four edges. It counts only changes. After switching on it starts from zero, here with an error of 70°, until the index pulse Z comes for the first time. Real discs have some thousand slots, so the steps are not visible. An absolute encoder reads a code and has no such error.
+- **Hall sensors.** Each switch gives 1 while the north pole is above it. Three switches give six different codes, one for each sector of 60°. The controller knows the sector at once, but the angle inside it only with an error of up to 30°.
 
-The original table is no longer available. This one contains general properties, and individual products may differ.
+Change the number of slots: the steps of the encoder are $360°/4N$. The Hall sensors always have six steps per electrical period.
+
+Choose from the needs of the drive. Six-step commutation needs only the sector, so Hall sensors are enough. Sinusoidal currents need a continuous angle: a resolver for rough conditions, an encoder for the highest resolution. The original table of this slide is no longer available. Individual products may differ from these general properties.
 
 ## 28. Brushless DC Motors (BLDC)
 The picture shows an outrunner. The stator with the wound teeth is inside, and the bell with the permanent magnets turns around it. The large radius of the air gap gives high torque for the size, and the magnets are pressed against the ring by the centrifugal force. Such motors drive fans, model aircraft and washing machines.

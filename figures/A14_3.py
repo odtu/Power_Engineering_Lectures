@@ -89,19 +89,6 @@ def buck_average_results():
         ax.plot(t * 1e3, i, color=RED, lw=1.8); ax.plot(t * 1e3, u, color=BLUE); ax.set_ylim(0, 4); ax.set_xlim(0, 8); ax.set_yticks([0, 2, 4], ['0', '2.0', '4.0']); ax.set_xticks([0, 2, 4, 6, 8], ['0 s', '2.0 ms', '4.0 ms', '6.0 ms', '8.0 ms']); ax.grid(color=SOFT, lw=1.2); ax.spines[['top', 'right']].set_visible(False); ax.text(4, 3.45, n, ha='center'); ax.text(7, 2.25, 'OUTPUT VOLTAGE', color=BLUE, ha='right'); ax.text(7, .17 if n[0] == 'S' else .45, 'INDUCTOR CURRENT', color=RED, ha='right')
     return f
 
-@fig('EE464/average_models')
-def average_models():
-    f, ax = cv(-1, 13.2, -10.9, 4.6, .6)
-    y = 3.4; term(ax, (2.6, y), (9.8, y), (6.1, -.6)); dep(ax, (2.7, y), (6.1, y), .9, 'i'); L(ax, (6.1, y), (6.6, y)); src(ax, (9.7, y), (6.6, y), 1, '+-'); dep(ax, (6.1, -.5), (6.1, y), .95, 'v'); dots(ax, (6.1, y)); T(ax, 2.6, y + .4, '$a$', fs=19); T(ax, 9.8, y + .4, '$c$', fs=19); T(ax, 6.45, -.6, '$p$', fs=19); T(ax, 4.4, y + .8, '$D i_C$', RED, fs=18); ar(ax, (7.7, y + .6), (8.6, y + .6), RED); T(ax, 8.15, y + .95, '$i_C$', RED, fs=18); T(ax, 8.15, y - .75, '0 V'); T(ax, 6.75, 1.45, '$D v_{ap}$', BLUE, ha='left', fs=18); T(ax, 6.1, -1.15, '(a)', fs=16)
-    def cell(o, b, k):
-        t = b + 2.9; src(ax, (o, b), (o, t), .85); T(ax, o - .35, b + 2.15, '+', BLUE, fs=15); T(ax, o - .35, b + .75, '\u2212', BLUE, fs=15); L(ax, (o, b), (o + 5.6, b)); cap(ax, (o + 4.7, b), (o + 4.7, t), .85); res(ax, (o + 5.6, b), (o + 5.6, t), .85); L(ax, (o + 4.7, t), (o + 5.6, t)); dots(ax, (o + 4.7, t), (o + 4.7, b)); T(ax, o + 2.8, b - .5, f'({k})', fs=16); Q = lambda x, yy, s: T(ax, o + x, yy, f'${s}$', fs=18)
-        if k in 'bd': bx(ax, o + 1.9, t - .75, 1.7, 2.1); L(ax, (o, t), (o + 1.05, t)); Q(1.3, t, 'a')
-        if k == 'b': Q(2.5, t, 'c'); Q(1.9, t - 1.5, 'p'); L(ax, (o + 1.9, t - 1.8), (o + 1.9, b)); dots(ax, (o + 1.9, b)); ind(ax, (o + 2.75, t), (o + 4.7, t), .95)
-        if k == 'd': Q(2.5, t, 'p'); Q(1.9, t - 1.5, 'c'); ind(ax, (o + 1.9, t - 1.8), (o + 1.9, b), .75); dots(ax, (o + 1.9, b)); L(ax, (o + 2.75, t), (o + 4.7, t))
-        if k == 'c': ind(ax, (o, t), (o + 2.05, t), .95); bx(ax, o + 2.9, t - .75, 1.7, 2.1); Q(2.3, t, 'c'); Q(3.5, t, 'p'); Q(2.9, t - 1.5, 'a'); L(ax, (o + 2.9, t - 1.8), (o + 2.9, b)); L(ax, (o + 3.75, t), (o + 4.7, t)); dots(ax, (o + 2.9, b))
-        if k == 'e':
-            ind(ax, (o, t), (o + 1.7, t), .9); cap(ax, (o + 1.7, t), (o + 3.1, t), .85); ind(ax, (o + 3.1, t), (o + 4.7, t), .9); bx(ax, o + 2.4, t - 1.45, 2.0, 1.5); Q(1.7, t - 1.0, 'a'); Q(3.1, t - 1.0, 'p'); Q(2.4, t - 1.9, 'c'); L(ax, (o + 1.7, t), (o + 1.7, t - .7)); L(ax, (o + 3.1, t), (o + 3.1, t - .7)); L(ax, (o + 2.4, t - 2.2), (o + 2.4, b)); dots(ax, (o + 1.7, t), (o + 3.1, t), (o + 2.4, b))
-    cell(0, -5, 'b'); cell(7.2, -5, 'c'); cell(0, -10, 'd'); cell(7.2, -10, 'e'); return f
 
 @fig('EE464/buck_small_signal')
 def buck_small_signal():

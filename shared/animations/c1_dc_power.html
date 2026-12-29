@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DC power and energy</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// a heater on a DC source; the power is recorded for one hour (60 min in 15 s), the area below it is the energy
+const SPEED = 4; let hist = [[0, 600], [8, 600], [8, 2400], [16, 2400], [16, 600]], now = 24, last = null, way = 0;
+const area = (h, end) => { let e = 0; for (let i = 1; i <= h.length; i++) { const t1 = i < h.length ? h[i][0] : end; e += h[i - 1][1] * (t1 - h[i - 1][0]); } return e / 60; }; // W min -> Wh
+Anim({ w: 700, h: 560,
+  controls: { V: ['Voltage', 60, 240, 10, 120, ' V'], R: ['Heater R', 20, 100, 1, 24, ' Ω'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, I = p.V / p.R, P = p.V * I, dt = last === null ? 0 : Math.max(0, t - last); last = t; now += dt * SPEED; way += dt * I * 9;
+    if (now >= 60) { now = 0; hist = [[0, P]]; }
+    if (Math.abs(hist.at(-1)[1] - P) > .01) { if (now - hist.at(-1)[0] < .05) hist.at(-1)[1] = P; else hist.push([now, hist.at(-1)[1]], [now, P]); }
+    // --- circuit
+    const y0 = 52, y1 = 208, a = 120, b = 460, m = 130; c1.tint(g, 0, 0, 700, 256, '#f7f7f8');
+    c1.glow(g, b, m, 118, P / 2600); g.line([[a, y0], [b, y0], [b, 84]], C.ink, 3); g.line([[b, 176], [b, y1], [a, y1], [a, y0]], C.ink, 3); c1.res(g, b, m, true, C.red, 92, 3.6, 15);
+    g.flow([[a, m - 30], [a, y0], [b, y0], [b, 82]], way, C.red, 28, 4.6); g.flow([[b, 178], [b, y1], [a, y1], [a, m + 30]], way + 6, C.red, 28, 4.6);
+    g.circle(a, m, 31, '#fff', C.ink, 2.8); g.text('+', a, m - 13, { size: 23, align: 'center' }); g.text('−', a, m + 13, { size: 23, align: 'center' });
+    g.text(p.V + ' V', a + 44, m, { size: 25, bold: true, color: C.blue }); g.text('I = ' + c1.num(I, 1) + ' A', 290, y0 + 26, { size: 25, bold: true, color: C.red, align: 'center' }); g.text(p.R + ' Ω', b - 30, m, { size: 23, align: 'right' });
+    g.text('Heat', 606, m - 30, { size: 20, align: 'center' }); g.text(P < 1000 ? c1.num(P) + ' W' : c1.num(P / 1e3, 2) + ' kW', 606, m + 4, { size: 32, bold: true, color: C.orange, align: 'center' });
+    // --- power over time
+    const X = (v) => 66 + v / 60 * 600, Y = (w) => 512 - w / 3000 * 190; g.text('Power (kW)', 66, 294, { size: 20, bold: true, color: C.orange });
+    for (const w of [0, 1000, 2000, 3000]) { g.line([[66, Y(w)], [666, Y(w)]], '#e6e6e6', 1.2); g.text(w / 1000 + '', 54, Y(w), { size: 18, align: 'right' }); } for (const v of [0, 15, 30, 45, 60]) g.text(v + (v === 60 ? ' min' : ''), X(v), 532, { size: 18, align: 'center' });
+    const q = [...hist, [now, hist.at(-1)[1]]].map(([u, w]) => [X(u), Y(w)]); x.globalAlpha = .28; g.poly([[X(0), Y(0)], ...q, [X(now), Y(0)]], C.orange); x.globalAlpha = 1; g.line(q, C.orange, 3.6); g.line([[66, 318], [66, Y(0)], [672, Y(0)]], C.ink, 1.6); g.circle(...q.at(-1), 7, C.orange, '#fff', 2);
+    g.text('Area = energy = ' + c1.num(area(hist, now) / 1000, 2) + ' kWh', 666, 294, { size: 23, bold: true, align: 'right' });
+  },
+  info(p) { const I = p.V / p.R, P = p.V * I; return `V·I = ${p.V} · ${c1.num(I, 2)} &nbsp;=&nbsp; I²R = ${c1.num(I, 2)}² · ${p.R} &nbsp;=&nbsp; V²/R = ${p.V}²/${p.R} &nbsp;=&nbsp; <b>${c1.num(P)} W</b>`; } });
+</script>
+</body>
+</html>

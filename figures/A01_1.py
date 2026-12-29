@@ -107,14 +107,14 @@ def c_core1():
     f, ax = canvas(9.5, 6, (-3.6, 11.6), (-.4, 7.4))
     solid(ax, [(0, 0), (6, 0), (6, 6), (0, 6)], [[(1.4, 1.4), (4.6, 1.4), (4.6, 4.6), (1.4, 4.6)]])
     ax.add_patch(Polygon([(4.6, 3), (6, 3), (7.1, 3.75), (5.7, 3.75)], fc=RED, alpha=.13, ec='none', zorder=4)); ax.add_patch(Polygon([(4.6, 3), (6, 3), (7.1, 3.75), (5.7, 3.75)], fc='none', ec=INK, lw=1.4, ls=(0, (4, 3)), zorder=4))
-    ax.plot([.7, 5.3, 5.3, .7, .7], [.7, .7, 5.3, 5.3, .7], color=BLUE, ls=(0, (5, 4)), lw=2, zorder=2.15)
-    for x0, x1, y in ((3.2, 3.6, 5.3), (3.2, 2.8, .7)): ax.annotate('', (x1, y), (x0, y), arrowprops=dict(arrowstyle='-|>', color=BLUE, mutation_scale=18), zorder=4)
-    ax.text(3, 5.62, r'$\Phi$', color=BLUE, ha='center', va='center', zorder=4)
+    ax.plot([.7, 5.3, 5.3, .7, .7], [.7, .7, 5.3, 5.3, .7], color=GREEN, ls=(0, (5, 4)), lw=2, zorder=2.15)
+    for x0, x1, y in ((3.2, 3.6, 5.3), (3.2, 2.8, .7)): ax.annotate('', (x1, y), (x0, y), arrowprops=dict(arrowstyle='-|>', color=GREEN, mutation_scale=18), zorder=4)
+    ax.text(3, 5.62, r'$\Phi$', color=GREEN, ha='center', va='center', zorder=4)
     lo, hi = coil3d(ax, 0, 1.4, 1.75, 4.35, 7)
     for (x, y), s in ((lo, '\u2212'), (hi, '+')): ax.plot(x, y, 'o', mfc='white', mec=ORANGE, ms=9, mew=2, zorder=5); ax.text(x - .4, y, s, ha='center', va='center')
     ax.text(lo[0] - .4, (lo[1] + hi[1]) / 2, r'$\lambda$', ha='center', va='center'); vec(ax, (-1.35, hi[1] + .35), (-.35, hi[1] + .35), '$i$', RED, at=.5, off=(0, 13)); ax.text(-2, 1.2, 'Winding,\n$N$ turns', ha='center', va='top')
     note(ax, 'Mean core length $l_c$', (5.3, 4.9), (7.6, 5.6), ha='left', zorder=6); note(ax, 'Cross-sectional\narea $A_c$', (6.2, 3.4), (7.6, 3.5), ha='left', zorder=6); note(ax, 'Magnetic core:\npermeability $\\mu$', (6.5, 1.4), (7.6, 1.3), ha='left', zorder=6)
-    ax.text(3.6, 3.95, 'Magnetic\nflux lines', color=BLUE, ha='center', va='center', fontsize=15, zorder=5)
+    ax.text(3.6, 3.95, 'Magnetic\nflux lines', color=GREEN, ha='center', va='center', fontsize=15, zorder=5)
     return f
 
 @fig('EE361/c_core3')
@@ -126,5 +126,5 @@ def c_core3():
             z = np.linspace(-.6, .6, 8); ax.plot([x + w] * 2, [y - .6, y + .6], color='white', lw=5, zorder=3); q = np.array([0, *(.24 * (-1) ** k for k in range(6)), 0]); ax.plot(x + w + q, y + z, color=INK, lw=2.2, zorder=4, solid_joinstyle='round'); _t(ax, x + w + .35, y, r, ha='left', fontsize=20)
         ax.add_patch(Circle((x, 2.25), .52, fc='white', ec=INK, lw=2.2, zorder=4)); _t(ax, x - .38, 3.05, '+', cs); _t(ax, x - .38, 1.45, '\u2212', cs); _t(ax, x - .72, 2.25, src, cs, ha='right', fontsize=20)
         vec(ax, (x + 1.2, 4.95), (x + 2.3, 4.95), i, ci, at=.5, off=(0, 14)); _t(ax, x + w / 2, -1.05, eq, fontsize=22)
-    loop(1.1, '$V$', '$I$', '$R_1$', '$R_2$', RED, BLUE, r'$I = \dfrac{V}{R_1 + R_2}$'); loop(7.4, r'$\mathcal{F}$', r'$\phi$', r'$\mathcal{R}_c$', r'$\mathcal{R}_g$', BLUE, INK, r'$\phi = \dfrac{\mathcal{F}}{\mathcal{R}_c + \mathcal{R}_g}$')
+    loop(1.1, '$V$', '$I$', '$R_1$', '$R_2$', RED, BLUE, r'$I = \dfrac{V}{R_1 + R_2}$'); loop(7.4, r'$\mathcal{F}$', r'$\phi$', r'$\mathcal{R}_c$', r'$\mathcal{R}_g$', GREEN, INK, r'$\phi = \dfrac{\mathcal{F}}{\mathcal{R}_c + \mathcal{R}_g}$')
     return f

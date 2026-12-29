@@ -57,14 +57,20 @@ The second line of each block gives the local quantity: field strength per metre
 The analogy has limits. A current in a resistor produces heat all the time. A constant flux in a reluctance needs no power at all: it stores energy. And the permeability of iron changes with the flux, while a resistor stays nearly constant.
 
 ## 11. Conducting Materials
-**Electric:** copper where space is short, aluminium where weight and price matter.
+The figure shows both circuits in one device. The current stays in the winding, the flux stays in the core.
 
-**Magnetic:** iron is the base. Electrical steel is iron with a few percent of silicon. The silicon raises the electrical resistance, so an alternating flux drives smaller eddy currents. It is used in thin insulated sheets for the same reason. Magnetic losses are the subject of a later lecture.
+**Electric (click 1 and 2):** copper where space is short, aluminium where weight and price matter.
+
+**Magnetic (click 3 and 4):** iron is the base. Electrical steel is iron with a few percent of silicon. The silicon raises the electrical resistance, so an alternating flux drives smaller eddy currents. It is used in thin insulated sheets for the same reason. Magnetic losses are the subject of a later lecture.
+
+A current that enters the upper end of the winding crosses the front to the right. With the right-hand rule it drives the flux upwards in the left limb.
 
 ## 12. Insulating Materials
-Look at the two lists: copper and aluminium are the best conductors for current and "insulators" for flux.
+**Electric (click 1 and 2):** the circle shows one wire of the winding in cross-section. A thin layer of plastic is enough to keep the current inside the copper.
 
-There is a bigger difference. Air is an excellent electric insulator, but only a poor magnetic one, since its permeability is not zero. For flux there is no real insulator at normal temperatures; only superconductors keep a field out. Some flux always takes the way through the air. We call it leakage flux.
+**Magnetic (click 3 and 4):** copper and aluminium are the best conductors for current, but for flux they are no better than air.
+
+There is a bigger difference. Air is an excellent electric insulator, but only a poor magnetic one, since its permeability is not zero. For flux there is no real insulator at normal temperatures; only superconductors keep a field out. The flux crosses the air gap, and it spreads there. Some of it (dashed) always takes the way through the air beside the core. We call it leakage flux.
 
 ## 13. Magnetic vs Electric Circuit
 The numbers are orders of magnitude. The conductivity of copper is $6 \cdot 10^7$ S/m, of sea water about 5 S/m, and of dry air around $10^{-15}$ S/m.
@@ -141,6 +147,8 @@ Reluctances add in series and in parallel like resistors. Remember that $\mu$ of
 ## 22. Current Density vs. Magnetic Flux Density
 Both lines say the same: density = material constant × field. $\vec J$ and $\vec E$ belong to the current, $\vec B$ and $\vec H$ to the flux.
 
+The figure keeps the field the same and changes the material. Above, 0.05 V/m drive 2.9 A/mm² in copper, 1.8 A/mm² in aluminium and almost nothing in sea water. Below, 100 A/m give 0.50 T in steel, 0.25 T in ferrite and 0.00013 T in air. The number of lines shows the density.
+
 This is Ohm's law without the geometry. Multiply the density by the area and the field by the length, and you are back at $I = V/R$ and $\Phi = \mathcal F/\mathcal R$.
 
 Students often mix up $B$ and $H$. $H$ is the cause; it comes from the ampere-turns. $B$ is the effect; it depends on the material. $\sigma$ is nearly constant for copper, but $\mu$ of iron depends on $B$.
@@ -203,7 +211,7 @@ The rule is careful. In the field calculation the flux across the gap region is 
 Fringing flux also enters the windings and heats them with eddy currents when it alternates, so keep the copper away from the gap.
 
 ## 29. Leakage Flux
-The whole core is calculated here as a field, in two dimensions, with 50 A·turns on the left limb, $\mu_r = 4000$ and 3 mm gap. The blue lines cross the gap between the faces. The orange ones cross beside it, that is the fringing flux of the last slide. The purple ones leave the iron and return to the winding without passing the gap at all. There is little fringing and leakage flux, so its lines are drawn four times denser than the blue ones.
+The whole core is calculated here as a field, in two dimensions, with 50 A·turns on the left limb, $\mu_r = 4000$ and 3 mm gap. The green lines cross the gap between the faces. The orange ones cross beside it, that is the fringing flux of the last slide. The purple ones leave the iron and return to the winding without passing the gap at all. There is little fringing and leakage flux, so its lines are drawn four times denser than the green ones.
 
 **Click 1.** In the equivalent circuit the leakage path is a reluctance $\mathcal R_l$ in parallel with the gap. The winding must drive both fluxes. The calculation gives 64.4 µWb in the limb with the winding and 60.2 µWb through the gap region, so 7 % is lost on the way.
 

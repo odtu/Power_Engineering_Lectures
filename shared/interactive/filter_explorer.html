@@ -51,10 +51,11 @@
     <div class="fill"><svg id="sp" role="img" aria-label="Plot of the selected effect"></svg></div>
   </div>
   <div class="controls">
-    <div class="buttons" id="els"><button id="play"></button><span class="lbl">&nbsp;Electrolytic:</span><button data-e="0">None</button><button data-e="1">47 µF</button><button data-e="2">100 µF</button><button data-e="3">220 µF</button><button data-e="4">Polymer</button></div>
+    <div class="buttons" id="els"><button id="play"></button><span class="lbl">&nbsp;Electrolytic:</span><button data-e="0">None</button><button data-e="1">47 µF</button><button data-e="2">100 µF</button><button data-e="3">220 µF</button><button data-e="4" class="page">Polymer</button></div>
     <div class="slider"><label for="c">Ceramic = <span id="cv"></span></label><input id="c" type="range" min="0" step="1"></div>
     <button id="more">More</button>
     <div class="more" id="morebox">
+      <div class="buttons emb" id="v2"></div>
       <div class="slider" id="mbox"><label for="m">Cable = <span id="mv"></span></label><input id="m" type="range" min="0.5" max="3" step="0.5" value="1"></div>
       <div class="slider circ"><label for="vin">V<sub>in</sub> = <span id="vinv"></span></label><input id="vin" type="range" min="20" max="48" step="1"></div>
       <div class="slider circ"><label for="io">I<sub>o</sub> = <span id="iov"></span></label><input id="io" type="range" min="1" max="7.5" step="0.5"></div>
@@ -116,6 +117,7 @@
   const CS = [2.2, 4.7, 10, 15, 22, 33, 47, 68];                          // µF, real value
   const EL = [{ n: 'none', C: 0, R: 1, I: Infinity, p: 0 }, { n: '47 µF', C: 47, R: 0.6, I: 0.5, p: 4 }, { n: '100 µF', C: 100, R: 0.3, I: 0.8, p: 6 }, { n: '220 µF', C: 220, R: 0.15, I: 1.3, p: 10 }, { n: '100 µF polymer', C: 100, R: 0.03, I: 3, p: 30 }];
   const near = (a, x) => a.reduce((b, v, i) => Math.abs(Math.log(v / x)) < Math.abs(Math.log(a[b] / x)) ? i : b, 0);
+  if (EMB) { $('v2').append(...$('views').childNodes); $('views').remove(); } else $('v2').remove(); // in a slide the other views are under More
   $('c').max = CS.length - 1; $('c').value = near(CS, num('C', 10)); $('m').value = num('m', 1);
   $('vin').value = num('vin', 24); $('io').value = num('io', 5); $('fs').value = num('fsw', 100);
   let el = Math.max(0, Math.min(4, Math.round(num('el', 0)))), view = ['ripple', 'cable', 'hotplug', 'supply'].includes(q.get('view')) ? q.get('view') : 'ripple', G = null, tries = 0, last = null;

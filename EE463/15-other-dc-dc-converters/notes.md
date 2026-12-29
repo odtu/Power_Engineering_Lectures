@@ -240,13 +240,16 @@ The coupling also affects the oscillation between $L_1$, $L_2$ and $C_1$. In pra
 The core must carry the flux of both dc currents, $I_{in}+I_o$. The energy to store is the same as for two inductors, so the core is larger than one of them but smaller and cheaper than two.
 
 ## 31. Buck-Boost, Ćuk, SEPIC: Compared
-All four converters can step up and down. The table shows what you pay for each property.
+All four converters can step up and down. They work here with the same input of 24 V, the same load of 3 A and the same duty cycle $D=\dfrac{V_o}{V_d+V_o}$. The coloured bands show the current from the source (red) and the current to the output side (orange).
 
-- **Click 1:** only the Ćuk converter is quiet at both ports.
-- **Click 2:** it needs two inductors and a capacitor that carries the full power. The SEPIC has the same number of parts, but its capacitor sees only the input voltage.
-- **Click 3:** with a single switch the voltage stress is always the sum of input and output. Four switches divide it. This is why the four-switch converter is preferred at higher power, although it needs four gate drivers.
+- **Buck-boost:** the switch interrupts the input current, the diode the output current. Both are chopped, and both sides need a large filter capacitor.
+- **Ćuk:** there is an inductor at the input and at the output, so both currents are smooth. The price is a second inductor and the capacitor $C_1$, which carries the full power at $V_d+V_o$.
+- **SEPIC:** smooth input, chopped output, and the output is positive. Its capacitor sees only $V_d$.
+- **Four-switch:** one inductor and a positive output. Each switch blocks only $V_d$ or $V_o$, not the sum. This is why it is preferred at higher power, although it needs four gate drivers.
 
-In the four-switch converter the chopped currents belong to the buck-boost mode. In buck mode its output current is smooth, and in boost mode its input current.
+Move the output voltage to 48 V: the duty cycle and the current peaks grow, but smooth stays smooth and chopped stays chopped.
+
+The four-switch converter is shown with all four switches in operation. In buck mode its output current is smooth, and in boost mode its input current.
 
 ## 32. Interleaved Converters
 Two buck converters share the source, the output capacitor and the load. Each has its own switch, diode and inductor. The switches have the same duty cycle but operate half a period apart.

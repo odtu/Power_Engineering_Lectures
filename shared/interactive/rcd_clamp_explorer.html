@@ -45,14 +45,14 @@
   <div class="curves"><svg id="wp" role="img" aria-label="Drain voltage over one switching period, and clamp loss versus clamp voltage"></svg></div>
 
   <div class="controls">
-    <div class="buttons"><button id="play"></button><button id="dsg">Set V<sub>sn</sub> = 2·V<sub>ro</sub></button></div>
+    <div class="buttons"><button id="play"></button><button id="dsg" class="page">Set V<sub>sn</sub> = 2·V<sub>ro</sub></button></div>
     <div class="slider"><label for="r">R<sub>sn</sub> = <span id="rv"></span></label><input id="r" type="range" min="0" step="1"></div>
     <div class="slider"><label for="llk">L<sub>lk</sub> = <span id="llkv"></span></label><input id="llk" type="range" min="-1" max="1.7" step="0.01"></div>
-    <div class="slider"><label for="c">C<sub>sn</sub> = <span id="cv"></span></label><input id="c" type="range" min="0" step="1"></div>
     <button id="more">More</button>
     <div class="more" id="morebox">
       <div class="buttons"><button data-pre="48">48 V project flyback</button><button data-pre="230">230 V AC off-line</button></div>
       <div class="buttons"><span class="lbl">MOSFET:</span><button data-rat="100">100 V</button><button data-rat="150">150 V</button><button data-rat="600">600 V</button><button data-rat="650">650 V</button><button data-rat="800">800 V</button></div>
+      <div class="slider"><label for="c">C<sub>sn</sub> = <span id="cv"></span></label><input id="c" type="range" min="0" step="1"></div>
       <div class="slider"><label for="vin">V<sub>in</sub> = <span id="vinv"></span></label><input id="vin" type="range" min="20" max="400" step="1"></div>
       <div class="slider"><label for="vro">V<sub>ro</sub> = n·V<sub>o</sub> = <span id="vrov"></span></label><input id="vro" type="range" min="10" max="200" step="1"></div>
       <div class="slider"><label for="ipk">I<sub>pk</sub> = <span id="ipkv"></span></label><input id="ipk" type="range" min="0.2" max="8" step="0.1"></div>
@@ -118,6 +118,7 @@
   let rating = 650, pre = '48';
   const setL = uH => { $('llk').value = Math.log10(uH); };
   function reset(which) { pre = which;
+    if (EMB) $('llk').max = which === '230' ? 1.7 : .7;
     if (which === '230') { $('vin').value = 325; $('vro').value = 100; setL(10); $('ipk').value = 1.5; $('fs').value = 65; $('r').value = nearest(RR, 27e3); $('c').value = nearest(CC, 5.6e-9); rating = 650; }
     else { $('vin').value = 48; $('vro').value = 36; setL(0.5); $('ipk').value = 5; $('fs').value = 100; $('r').value = nearest(RR, 3.9e3); $('c').value = nearest(CC, 27e-9); rating = 150; } }
   reset(q.get('preset') === '230' ? '230' : '48');
@@ -157,14 +158,14 @@
   let S = null, u = .3;
   function curves(p, s) {
     const svg = $('wp'), [W, H] = size(svg, 480), X0 = 52, X1 = W - 8, Y0 = 26, Y1 = 26 + (H - 26 - 26 - 34 - 44) * .56, T0 = 1 / p.fs, tw = 1.25 * T0, xs = t => X0 + t / tw * (X1 - X0);
-    const vtop = Math.max(rating * 1.08, s.Vpk * 1.08), st = [10, 20, 25, 50, 100, 200, 250, 500, 1000].find(v => vtop / v <= 5) || 2000, Ymax = Math.max(vtop, Math.ceil(vtop / st - .4) * st), pn = panel(X0, X1, Y0, Y1, 0, Ymax, { step: st, title: sb('v', 'DS', ' drain voltage (V), sketch'), c: BL }), Y = pn.y;
+    const vtop = Math.max(rating * 1.08, s.Vpk * 1.08), st = [10, 20, 25, 50, 100, 200, 250, 500, 1000].find(v => vtop / v <= 5) || 2000, Ymax = Math.max(vtop, Math.ceil(vtop / st - .4) * st), pn = panel(X0, X1, Y0, Y1, 0, Ymax, { step: st, title: sb('v', 'DS', ' drain voltage (V)'), c: BL }), Y = pn.y;
     const ton = s.D * T0, ts = Math.min(Math.max(s.ts, 0.03 * T0), (1 - s.D) * T0 * 0.9), dV = Math.min(s.dV, s.Vsn), vcPk = s.Vsn + dV / 2, vcMin = s.Vsn - dV / 2, tau = p.R * p.C;
     // clamp capacitor voltage: rises during ts after turn-off, decays otherwise
     const at = t => { const tm = t % T0, since = tm >= ton ? tm - ton : tm + T0 - ton, vc = since <= ts ? vcMin + dV * since / ts : Math.max(vcMin, vcPk * Math.exp(-(since - ts) / tau)); if (tm < ton) return [0, vc]; if (tm - ton <= ts) return [p.Vin + vc, vc]; const tt = tm - ton - ts, fr = 12 / T0; return [Math.max(0, p.Vin + p.Vro + (vc - p.Vro) * 0.35 * Math.exp(-tt * fr * 0.9) * Math.cos(2 * Math.PI * fr * tt)), vc]; };
     let g = rc(xs(ton), Y0, xs(ton + ts) - xs(ton), Y1 - Y0, '#dcebdd') + pn.s; const lev = (v, t, dx = 0) => ln(X0, Y(v), X1, Y(v), '#8a8a8a', 1.2, '3 4') + T(X0 + 6 + dx, Y(v) - 6, t, { c: MU }), side = Y(p.Vin) - Y(p.Vin + p.Vro) < 23 ? 70 : 0;
     g += lev(p.Vin, sb('V', 'in'), side) + lev(p.Vin + p.Vro, sb('V', 'in', ' + ') + sb('V', 'ro')) + ln(X0, Y(rating), X1, Y(rating), RD, 1.8, '7 5') + T(X1, Y0 - 8, `MOSFET rating ${rating} V`, { a: 'end', c: RD, w: 700 });
     const a = [], b = []; for (let i = 0; i <= 900; i++) { const t = i / 900 * tw, [v, vc] = at(t); a.push([xs(t), Y(v)]); b.push([xs(t), Y(p.Vin + vc)]); }
-    g += pa(poly(b), PU, 1.8, '6 4') + pa(poly(a), BL, 3); const yl = Math.max(Y(p.Vin + vcPk) - 8, Y0 + 14), xe = Math.max(xs(ton + ts) + 8, Math.abs(yl - Y(p.Vin + p.Vro) + 6) < 20 ? X0 + 80 + side / 2 : 0); g += T(xe, yl, sb('D', 'sn', ` conducts for ${(s.ts * 1e9).toFixed(0)} ns`), { c: GN, w: 700 });
+    g += pa(poly(b), PU, 1.8, '6 4') + pa(poly(a), BL, 3); const yl = Math.max(Y(p.Vin + vcPk) - 8, Y0 + 14), xe = Math.max(xs(ton + ts) + 8, Math.abs(yl - Y(p.Vin + p.Vro) + 6) < 20 ? X0 + 80 + side / 2 : 0); g += T(xe, yl, sb('D', 'sn', ` conducts for ${(s.ts * 1e9).toFixed(0)} ns${s.ts < .03 * T0 ? ' (drawn wider)' : ''}`), { c: GN, w: 700 });
     if (Y(p.Vin) - Y(p.Vin + vcMin) > 46) g += T(X1 - 4, Math.max(Y(p.Vin + vcMin) + 20, 0), sb('V', 'in', ' + ') + sb('V', 'Csn'), { a: 'end', c: PU });
     if (Y(p.Vin) < Y1 - 34) g += T(Math.max(xs(ton / 2), X0 + 22), Y1 - 8, 'Q on', { a: 'middle', c: RD, w: 700 }); const stp = tw * 1e6 > 30 ? 10 : tw * 1e6 > 14 ? 5 : tw * 1e6 > 7 ? 2 : 1; for (let t = 0; t <= tw * 1e6 + 1e-9; t += stp) g += T(xs(t * 1e-6), Y1 + 19, t + (t + stp > tw * 1e6 ? ' µs' : ''), { a: t ? 'middle' : 'start', fs: 15, c: MU }).replace('text-anchor="middle"', xs(t * 1e-6) > X1 - 20 ? 'text-anchor="end"' : 'text-anchor="middle"');
     // loss against clamp voltage
@@ -216,7 +217,7 @@
     key3([['Peak drain voltage', s.Vpk.toFixed(0) + ' V', marg < 0 ? `above the ${rating} V rating!` : `${(marg * 100).toFixed(0)} % below ${rating} V`, marg < .1 ? RD : GN], ['Clamp voltage', s.Vsn.toFixed(0) + ' V', `${x.toFixed(2)} × V<sub>ro</sub>`, x < 1.4 ? RD : PU], ['Clamp loss', fmtP(s.Pc), `${(s.Pc / s.k).toFixed(1)} × leakage energy`, OR]]);
     if (x < 1.4) ex = `V<sub>sn</sub> is only ${x.toFixed(2)} × V<sub>ro</sub>: just ${(s.Vsn - p.Vro).toFixed(0)} V drive the leakage current down. The clamp conducts too long and also swallows energy meant for the output: ${(s.Pc / s.k).toFixed(1)} × the leakage energy.`;
     else if (marg < 0.1) ex = `The drain peak of ${s.Vpk.toFixed(0)} V ${marg < 0 ? '<b>is above the rating</b> of' : 'leaves under 10 % margin on'} a ${rating} V MOSFET. Lower R<sub>sn</sub> (more loss), reduce L<sub>lk</sub>, or use a higher-voltage device.`;
-    else ex = small && EMB ? '' : `Loss = ½L<sub>lk</sub>I<sub>pk</sub>²f<sub>sw</sub> · V<sub>sn</sub>/(V<sub>sn</sub> − V<sub>ro</sub>) = ${fmtP(s.Pc)}. A lower clamp voltage protects Q better but burns more. A common starting point is V<sub>sn</sub> ≈ 2–2.5 × V<sub>ro</sub>.`;
+    else ex = small && EMB ? '' : `At turn-off the leakage current has no other way than D<sub>sn</sub>, so C<sub>sn</sub> limits the drain voltage. A smaller R<sub>sn</sub> lowers the peak but burns more. Usual: V<sub>sn</sub> ≈ 2–2.5 × V<sub>ro</sub>.`;
     if (small) ex += ` <b>C<sub>sn</sub> is too small:</b> ${rip > 1 ? 'it empties between the pulses' : `it discharges between the pulses (ripple ${(rip * 100).toFixed(0)} %)`}, so the clamp voltage is not steady.`;
     say(ex);
   }

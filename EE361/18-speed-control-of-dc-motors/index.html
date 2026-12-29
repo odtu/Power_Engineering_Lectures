@@ -24,14 +24,22 @@
 
 <section class="slide" data-title="Motor = Generator">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>Motor = Generator</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1">
     <div class="txt">
-      <p class="t1">No difference between a <a href="http://www.youtube.com/watch?v=6kgzrXFSDwA" target="_blank" rel="noopener">DC motor and generator</a></p>
-      <p class="t1">Richard Feynman in <a href="https://youtu.be/qhh32JYkQPk?t=23s" target="_blank" rel="noopener">Electric Motors</a></p>
+      <p class="t2">No difference between a <a href="http://www.youtube.com/watch?v=6kgzrXFSDwA" target="_blank" rel="noopener">DC motor and generator</a></p>
+      <p class="t2">Richard Feynman in <a href="https://youtu.be/qhh32JYkQPk?t=23s" target="_blank" rel="noopener">Electric Motors</a></p>
+    </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_motor_generator.html?embed" title="The same machine as motor and as generator" allowfullscreen style="--z:1.15"></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>The machine does not know whether it is a motor or a generator. The direction of the energy depends on the operating point, and the machine can change it at any moment. This lecture uses that fact: braking is nothing but running the motor as a generator.</p>
+    <p><strong>The live figure</strong> is the one from the first DC machine lecture. Speed, field and EMF have the same direction on both sides. Only the current is reversed, and with it the torque and the power.</p>
+    <ul>
+    <li><strong>Motor:</strong> <span class="tex">E &lt; V</span>, the current flows in, and <span class="tex">T</span> acts with the rotation.</li>
+    <li><strong>Generator:</strong> <span class="tex">E &gt; V</span>, the current flows out, and <span class="tex">T</span> acts against the rotation. For the shaft this torque is a brake.</li>
+    </ul>
     <p>The first video shows two connected DC motors, one driving the other. In the second one Feynman talks about electric motors and what they do with the forces of nature.</p>
   </aside>
 </section>
@@ -82,29 +90,31 @@
 
 <section class="slide" data-title="DC Machine Types">
   <div class="sh"><div><div class="kicker"><b>Speed Control of DC Motors</b></div><h2>DC Machine Types</h2></div></div>
-  <div class="body l-text" style="--fs:1.1">
+  <div class="body l-split" style="--fs:1; grid-template-columns:29fr 71fr">
     <div class="txt">
       <h3>Different ways to supply and control the field winding</h3>
-      <table class="tb"><tbody>
-        <tr><th></th><th>Field current</th><th>Flux when the load grows</th></tr>
-        <tr><td><b>Separately Excited</b> (The most common type)</td><td><span class="tex">I_f = V_f/R_f</span></td><td>constant, adjustable</td></tr>
-        <tr><td><b>Permanent Magnet</b> (same equations, fixed flux)</td><td>none</td><td>constant, not adjustable</td></tr>
-        <tr><td><b>Shunt Excited</b></td><td><span class="tex">I_f = V_t/R_f</span></td><td>constant if <span class="tex">V_t</span> is constant</td></tr>
-        <tr><td><b>Series Excited</b></td><td><span class="tex">I_f = I_a</span></td><td>grows with the load</td></tr>
-        <tr><td><b>Compound Machines</b></td><td>both windings</td><td>grows (or falls) a little</td></tr>
-      </tbody></table>
+      <ul><li class="t2"><b>Separately Excited</b> (The most common type)</li>
+        <li class="t2"><b>Permanent Magnet</b> (same equations, fixed flux)</li>
+        <li class="t2"><b>Shunt Excited</b></li>
+        <li class="t2"><b>Series Excited</b></li>
+        <li class="t2"><b>Compound Machines</b></li></ul>
+    </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c3_dc_types.html?embed" title="DC machine types: field connection, flux and speed" allowfullscreen style="--z:1.0"></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>All types have the same armature and the same equations. They differ in where the field current comes from.</p>
+    <p>All types have the same armature and the same equations. They differ in where the field current comes from. <strong>The live figure</strong> answers three questions for each type: how is the field connected, what happens to the flux when the load current grows, and what happens to the speed?</p>
     <ul>
-    <li><strong>Separately excited:</strong> own supply, flux independent of the armature.</li>
-    <li><strong>Permanent magnet:</strong> as before, but the flux cannot be changed.</li>
-    <li><strong>Shunt:</strong> field parallel to the armature, many turns of thin wire.</li>
-    <li><strong>Series:</strong> field in series with the armature, few turns of thick wire, because it carries the full current.</li>
-    <li><strong>Compound:</strong> both windings on the same poles.</li>
+    <li><strong>Separately excited:</strong> own supply, <span class="tex">I_f = V_f/R_f</span>. The flux is constant and can be adjusted. The speed falls only a little.</li>
+    <li><strong>Permanent magnet:</strong> the same curves, but the flux cannot be changed.</li>
+    <li><strong>Shunt:</strong> the field is parallel to the armature, many turns of thin wire, <span class="tex">I_f = V_t/R_f</span>. The flux is constant if <span class="tex">V_t</span> is constant.</li>
+    <li><strong>Series:</strong> the field is in series with the armature, few turns of thick wire, because it carries the full current, <span class="tex">I_f = I_a</span>. The flux grows with the load.</li>
+    <li><strong>Compound:</strong> both windings on the same poles. The flux grows a little with the load, or falls if the series winding is connected the other way round.</li>
     </ul>
-    <p>The table answers one question for each type: where does the field current come from, and what happens to the flux when the load current grows? Everything else in this lecture follows from the answer. A flux that grows with load makes the speed fall more, a constant flux keeps it nearly constant.</p>
+    <p>Move the load torque and watch the green poles of the series motor: with little load there is little flux, and the speed runs up. This is why a series motor must never run without load. At high load its flux is above the rated value, so it gives a high torque with less current than the others.</p>
+    <p>Lower the supply voltage to 100 V. The speed of the separately excited motor falls to about one half. The shunt motor loses flux together with the voltage, so its speed falls much less. This is why a shunt motor is not a good choice for speed control with the armature voltage.</p>
+    <p>The four machines have the same rated point: 200 V, 50 A, 60 N·m, about 1500 rpm. The curves include the saturation of the iron.</p>
   </aside>
 </section>
 
@@ -469,13 +479,13 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Start with coasting, then compare the three braking methods with the same load and inertia.</p>
+    <p>The motor brakes when the slide opens. Press &quot;Brake&quot; to repeat it. Start with coasting, then compare the three braking methods with the same load and inertia.</p>
     <ul>
     <li><strong>Dynamic:</strong> change <span class="tex">R_b</span>. A small value stops faster, but look at the peak current.</li>
     <li><strong>Plugging:</strong> the current is the largest, and the resistors burn more energy than the rotor had.</li>
     <li><strong>Regenerative:</strong> energy returns to the supply.</li>
     </ul>
-    <p>Switch to the four quadrants and follow the operating point: it jumps from quadrant I to II at constant speed, because the current can change quickly and the speed cannot. Then double the inertia: the stopping time doubles.</p>
+    <p>Open &quot;More&quot; and choose the four quadrants. Follow the operating point: it jumps from quadrant I to II at constant speed, because the current can change quickly and the speed cannot. Then double the inertia: the stopping time doubles.</p>
   </aside>
 </section>
 

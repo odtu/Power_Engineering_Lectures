@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One switch cell in four converters</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// ideal converters, Vd = 12 V, R = 6 Ω. a, p, c = terminals of the cell: v_cp = d·v_ap and i_a = d·i_c on average
+const VD = 12, RL = 6, T = 40, B = 190, K = {
+  buck: { n: 'Buck', a: [220, T], c: [370, T], p: [370, B], box: [205, 14, 235, 202], M: (d) => d, vap: (d, V) => VD, ic: (d, V) => V / RL, dio: 'pc',
+    parts: [['V', 70, T, 70, B], ['L', 370, T, 560, T], ['C', 580, T, 580, B], ['R', 700, T, 700, B]], w: [[[70, T], [220, T]], [[560, T], [700, T]], [[70, B], [700, B]]], dots: [[370, T], [370, B], [580, T], [580, B]], L: [465, 72],
+    on: [[[70, B], [70, T], [700, T], [700, B], [70, B]]], off: [[[370, B], [370, T], [700, T], [700, B], [370, B]]], say: 'Average of v<sub>L</sub> is zero, so V<sub>o</sub> = v<sub>cp</sub> = d·V<sub>d</sub>' },
+  boost: { n: 'Boost', a: [320, B], c: [320, T], p: [470, T], box: [236, 14, 250, 202], M: (d) => 1 / (1 - d), vap: (d, V) => -V, ic: (d, V) => -V / RL / (1 - d), dio: 'cp',
+    parts: [['V', 70, T, 70, B], ['L', 90, T, 270, T], ['C', 580, T, 580, B], ['R', 700, T, 700, B]], w: [[[70, T], [90, T]], [[270, T], [320, T]], [[470, T], [700, T]], [[70, B], [700, B]]], dots: [[320, T], [320, B], [580, T], [580, B]], L: [180, 72],
+    on: [[[70, B], [70, T], [320, T], [320, B], [70, B]], [[580, B], [580, T], [700, T], [700, B], [580, B]]], off: [[[70, B], [70, T], [700, T], [700, B], [70, B]]], say: 'Average of v<sub>L</sub> is zero, so V<sub>d</sub> = V<sub>o</sub> − d·V<sub>o</sub>' },
+  bb: { n: 'Buck-boost', a: [220, T], c: [370, T], p: [520, T], box: [205, 14, 330, 76], M: (d) => -d / (1 - d), vap: (d, V) => VD - V, ic: (d, V) => -V / RL / (1 - d), dio: 'pc',
+    parts: [['V', 70, T, 70, B], ['L', 370, T, 370, B], ['C', 600, T, 600, B], ['R', 700, T, 700, B]], w: [[[70, T], [220, T]], [[520, T], [700, T]], [[70, B], [700, B]]], dots: [[370, T], [370, B], [600, T], [600, B]], L: [400, 128],
+    on: [[[70, B], [70, T], [370, T], [370, B], [70, B]], [[600, T], [600, B], [700, B], [700, T], [600, T]]], off: [[[370, T], [370, B], [700, B], [700, T], [370, T]]], say: 'Average of v<sub>L</sub> is zero, so −V<sub>o</sub> = d·(V<sub>d</sub> − V<sub>o</sub>)' },
+  cuk: { n: 'Ćuk', a: [260, T], c: [350, B], p: [440, T], box: [226, 60, 248, 158], M: (d) => -d / (1 - d), vap: (d, V) => VD - V, ic: (d, V) => -V / RL / (1 - d), dio: 'pc',
+    parts: [['V', 70, T, 70, B], ['L', 80, T, 226, T], ['C', 260, T, 440, T], ['L', 474, T, 610, T], ['C', 620, T, 620, B], ['R', 715, T, 715, B]], w: [[[70, T], [80, T]], [[226, T], [260, T]], [[440, T], [474, T]], [[610, T], [715, T]], [[70, B], [715, B]]], dots: [[260, T], [440, T], [260, B], [440, B], [350, B], [620, T], [620, B]], L: [150, 72],
+    on: [[[70, B], [70, T], [260, T], [260, B], [70, B]], [[440, T], [260, T], [260, B], [715, B], [715, T], [440, T]]], off: [[[70, B], [70, T], [440, T], [440, B], [70, B]], [[440, T], [440, B], [715, B], [715, T], [440, T]]], say: 'Average voltage of both inductors is zero, so −V<sub>o</sub> = d·(V<sub>d</sub> − V<sub>o</sub>)' },
+};
+Anim({ w: 890, h: 580,
+  controls: { k: { label: '', options: { buck: '(b) Buck', boost: '(c) Boost', bb: '(d) Buck-boost', cuk: '(e) Ćuk' }, value: 'buck' }, d: ['Duty cycle d', .1, .7, .05, .6, ''] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, k = K[p.k], V = VD * k.M(p.d), vap = k.vap(p.d, V), ic = k.ic(p.d, V), on = (t * .45) % 1 < p.d, sa = p.k === 'cuk' ? [[260, T], [260, B]] : [k.a, k.c], sd = p.k === 'cuk' ? [[440, T], [440, B]] : [k.p, k.c], num = (v) => C11.num(v, 1);
+    const half = (oy, avg) => {
+      x.save(); x.translate(50, oy); x.fillStyle = avg ? '#f1ebf6' : '#eceef2'; x.beginPath(); x.roundRect(...k.box, 12); x.fill();
+      for (const w of k.w) g.line(w, C.ink, 2.4); for (const [ty, ...q] of k.parts) C11.el(g, ty, ...q); g.text('+', 70, 106, { size: 18, align: 'center' }); g.text('−', 70, 125, { size: 18, align: 'center' }); g.text('V_d', 38, 104, { size: 21, math: true, color: C.blue, align: 'right' }); g.text('12 V', 38, 130, { size: 18, color: C.blue, align: 'right' }); x.fillStyle = '#fff';
+      if (avg) { C11.el(g, 'J', ...sa[0], ...sa[1], { c: C.red }); C11.el(g, 'U', ...sd[1], ...sd[0], { c: C.blue }); }
+      else { C11.el(g, 'S', ...sa[0], ...sa[1], { closed: on, c: on ? C.green : C.ink }); const [q, r] = k.dio === 'pc' ? sd : [sd[1], sd[0]]; C11.el(g, 'D', ...q, ...r, { fill: on ? '#fff' : C.red }); (on ? k.on : k.off).forEach((q) => C11.path(g, q, 60 * t, .9)); }
+      C11.dots(g, ...k.dots); for (const [n, q, dx, dy] of [['a', k.a, p.k === 'boost' ? -18 : p.k === 'cuk' ? -16 : 0, p.k === 'boost' ? 14 : p.k === 'cuk' ? 36 : -14], ['c', k.c, p.k === 'cuk' ? 0 : 6, p.k === 'cuk' ? 16 : -14], ['p', k.p, p.k === 'buck' ? 18 : p.k === 'cuk' ? 18 : 12, p.k === 'buck' ? 14 : p.k === 'cuk' ? 36 : -14]]) g.text(n, q[0] + dx, q[1] + dy, { math: true, size: 23, bold: true, align: 'center', color: C.purple });
+      if (avg) {
+        const h = sa[0][1] === sa[1][1], mid = (q) => [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2], [ax, ay] = mid(sa), [ux, uy] = mid(sd), dh = sd[0][1] === sd[1][1];
+        const I = 'd i_c = ' + num(p.d * ic) + ' A', U = 'd v_{ap} = ' + num(p.d * vap) + ' V'; if (h) g.text(I, ax - 14, ay + 42, { size: 19, color: C.red, align: 'center' }); else g.text(I, ax - 34, ay, { size: 19, color: C.red, align: 'right' }); if (dh) g.text(U, ux + 12, uy + 42, { size: 19, color: C.blue, align: 'center' }); else g.text(U, ux + 34, uy, { size: 19, color: C.blue });
+        g.text('V_o', p.k === 'cuk' ? 746 : 732, 102, { size: 22, math: true, color: C.blue }); g.text(num(V) + ' V', p.k === 'cuk' ? 746 : 732, 130, { size: 20, bold: true, color: C.blue });
+      } else { g.text(p.k === 'cuk' ? 'L_1' : 'L', ...k.L, { math: true, size: 21, align: 'center' }); g.text('R', p.k === 'cuk' ? 746 : 732, 116, { math: true, size: 21 }); }
+      x.restore();
+    };
+    g.text(k.n + ' converter: ' + (on ? 'switch on, a joins c' : 'diode on, p joins c'), 20, 16, { size: 21, bold: true, color: on ? C.green : C.red }); half(38, false);
+    g.text('Averaged: model (a) in the same place', 20, 306, { size: 21, bold: true, color: C.purple }); half(330, true);
+  },
+  info(p) { const k = K[p.k]; return `${k.say}: &nbsp;<b>V<sub>o</sub> = ${C11.num(VD * k.M(p.d), 1)} V</b>.`; },
+});
+</script>
+</body>
+</html>

@@ -56,6 +56,9 @@
   #murRow.off{opacity:.35;pointer-events:none}
   #plate{cursor:grab;touch-action:none}
   .drag #plate{cursor:grabbing}
+  /* in a slide the sentence stands under the curves, where it has room for two lines */
+  body.embed .pl > .curves{display:flex;flex-direction:column;gap:6px} body.embed .pl > .curves > svg{flex:1 1 0;min-height:0} body.embed .curves > .explain{flex:none;min-height:58px}
+  body.embed .controls #coreBtns .lbl{display:none} body.embed .sep{display:none}
 </style>
 <script src="../js/embed.js"></script>
 </head>
@@ -68,7 +71,7 @@
 
   <div class="vis"><svg id="svgG" viewBox="0 0 488 334" role="img" aria-label="U-core electromagnet above a steel plate"></svg></div>
   <div class="curves">
-    <div class="buttons"><span class="lbl">Core:</span><button id="mInf"><svg class="smp" viewBox="0 0 28 6"><path d="M0 3H28" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>μ → ∞</button><button id="mLin"><svg class="smp" viewBox="0 0 28 6"><path d="M0 3H28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="8 5"/></svg>Linear μ<sub>r</sub></button><button id="mSat"><svg class="smp" viewBox="0 0 28 6"><path d="M0 3H28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 4"/></svg>Saturating steel</button></div>
+    <div class="buttons" id="coreBtns"><span class="lbl">Core:</span><button id="mInf"><svg class="smp" viewBox="0 0 28 6"><path d="M0 3H28" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>μ → ∞</button><button id="mLin"><svg class="smp" viewBox="0 0 28 6"><path d="M0 3H28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="8 5"/></svg>Linear μ<sub>r</sub></button><button id="mSat"><svg class="smp" viewBox="0 0 28 6"><path d="M0 3H28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 4"/></svg>Saturating steel</button></div>
     <svg id="svgP" viewBox="0 0 597 440" role="img" aria-label="Force versus air gap"></svg>
   </div>
 
@@ -106,7 +109,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const q = new URLSearchParams(location.search), EMB = q.has('embed');
-  if (EMB) document.body.classList.add('embed');
+  if (EMB) { document.body.classList.add('embed'); document.querySelector('.curves').append($('explain')); $('svgP').setAttribute('viewBox', '0 0 597 414'); document.querySelector('.controls').insertBefore($('coreBtns'), document.querySelector('.controls .slider')); const r = document.createElement('div'); r.className = 'buttons'; r.innerHTML = '<span class="lbl">Move the plate with</span>'; r.append($('hI'), $('hL')); $('morebox').prepend(r); $('mInf').lastChild.data = 'Ideal, μ → ∞'; }
   if ($('more')) $('more').onclick = () => $('morebox').classList.toggle('open');
   document.addEventListener('pointerdown', e => { if ($('more') && !e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
   // SVG as text; sizes in px. sb: subscript, and the text after it returns to the baseline
@@ -264,7 +267,7 @@
       if (Fk <= fmax) h += `<g opacity="${lam ? 1 : 0.4}">${ln(x0, Y(Fk), x1, Y(Fk), C.fl, lam ? 3.4 : 1.6)}</g>`;
       h += Fk > fmax ? head(X(S.gmm) + (S.gmm < 1 ? 10 : 0), y0 - 4, -Math.PI / 2, C.force, 18) : ln(X(S.gmm), Y(Fk), X(S.gmm), y1, C.force, 1.6, '4 4') + `<circle cx="${X(S.gmm)}" cy="${Y(Fk)}" r="8" fill="${C.force}" stroke="#fff" stroke-width="2"/>`;
     }
-    h += T(x0, 430, !S.i ? 'No current, no force' : lam ? `Flux held at B = ${fmt(S.B)} T: F does not depend on g` : `Current held at ${fmt(S.i)} A: F falls fast as the gap opens`, {fs: 18, w: 700, c: lam ? C.fl : C.fi});
+    if (!EMB) h += T(x0, 430, !S.i ? 'No current, no force' : lam ? `Flux held at B = ${fmt(S.B)} T: F does not depend on g` : `Current held at ${fmt(S.i)} A: F falls fast as the gap opens`, {fs: 18, w: 700, c: lam ? C.fl : C.fi});
     $('svgP').innerHTML = h;
   }
 

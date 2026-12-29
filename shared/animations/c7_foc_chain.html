@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field oriented control: the whole chain with its signals</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c7_parts.js"></script>
+<script>
+// PMSM with magnets on the surface, two poles, i_d* = 0; per unit: R = 0.08, omega L = 0.35 and omega lambda = 0.8 at full speed. The current loops are first order (0.12 s here, some ms in reality).
+// The motion is slow: full speed = 0.8 turns per second on the screen. After 4 s the torque reference steps from 30 % to the value of the slider.
+const TAU = 2 * Math.PI, S = { t: 0, th: .6, id: 0, iq: .3, h: [] }, DT = .01, WIN = 3.2;
+function sim(t, p) {
+  if (t < S.t - .5) Object.assign(S, { t: 0, th: .6, id: 0, iq: .3, h: [] });
+  while (S.t + DT <= t) {
+    S.t += DT; const u = p.n / 100, ref = S.t < 4 ? .3 : p.q / 100, dq = (ref - S.iq) / .12; S.iq += dq * DT; S.th += TAU * .8 * u * DT;
+    const vd = -.35 * u * S.iq, vq = .08 * S.iq + .8 * u + .03 * dq, c = Math.cos(S.th), s = Math.sin(S.th), ab = (d, q) => [d * c - q * s, d * s + q * c], abc = ([a, b]) => [a, -a / 2 + .866 * b, -a / 2 - .866 * b], ia = ab(S.id, S.iq), va = ab(vd, vq);
+    S.h.push({ t: S.t, ref, idq: [S.id, S.iq], iab: ia, iabc: abc(ia), vdq: [vd, vq], vab: va, vabc: abc(va) }); if (S.h.length > WIN / DT) S.h.shift();
+  }
+}
+Anim({ w: 1200, h: 520,
+  controls: { q: ['Torque reference i<sub>q</sub>*', 10, 100, 5, 90, ' %'], n: ['Motor speed', 20, 100, 10, 60, ' %'] },
+  draw(g, t, p) {
+    sim(t, p); const { C, ctx: x } = g, h = S.h, TQ = '#00798c', d3 = [C.a, C.b, C.c], ab2 = [C.green, C.purple], dq2 = [C.red, C.blue], T0 = h.length ? h[0].t : 0, X = [218, 482, 746], W = 176, yT = 96, yB = 318, H = 92;
+    // three columns, one for each reference frame, with its axes
+    const names = ['turning axes d, q', 'fixed axes α, β', 'three phases a, b, c'], bg = ['#eef3fb', '#f3eef7', '#fbf0ee'];
+    X.forEach((u, i) => { C7.panel(g, u - 34, 30, W + 58, 442, bg[i]); g.text(names[i], u + W / 2 - 5, 50, { size: 20, bold: true, align: 'center' }); });
+    const scope = (i, y, key, cols, labs) => {
+      const A = g.axes(X[i], y, W, H, [0, WIN], [-1.12, 1.12], '', ''); labs.forEach((s, k) => g.text(s, X[i] - 8, y + 10 + 25 * k, { math: true, size: 21, align: 'right', color: cols[k] })); if (h.length < 2) return A;
+      cols.forEach((c, k) => { const q = []; for (let j = 0; j < h.length; j += 2) q.push(A.at(h[j].t - T0, h[j][key][k])); g.line(q, c, 2.8); const e = h.at(-1); A.dot(e.t - T0, e[key][k], c); }); return A;
+    };
+    scope(0, yT, 'vdq', dq2, ['v_d', 'v_q']); scope(1, yT, 'vab', ab2, ['v_{α}', 'v_{β}']); scope(2, yT, 'vabc', d3, ['v_a', 'v_b', 'v_c']);
+    const A0 = scope(0, yB, 'idq', dq2, ['i_d', 'i_q']); scope(1, yB, 'iab', ab2, ['i_{α}', 'i_{β}']); scope(2, yB, 'iabc', d3, ['i_a', 'i_b', 'i_c']);
+    if (h.length > 1) { const q = []; h.forEach((e, j) => { if (j && e.ref !== h[j - 1].ref) q.push(A0.at(e.t - T0, h[j - 1].ref)); q.push(A0.at(e.t - T0, e.ref)); }); g.line(q, C.ink, 1.8, [6, 5]); }
+    // transformations between the columns: voltages to the right, currents to the left
+    const lab = (u, y, a, dir) => { g.arrow(dir > 0 ? u - 26 : u + 26, y, dir > 0 ? u + 28 : u - 28, y, C.ink, 4); a.forEach((s, k) => g.text(s, u, y - 34 + 19 * k, { size: 17, bold: true, align: 'center' })); };
+    lab(438, yT + 126, ['inverse', 'Park'], 1); lab(702, yT + 126, ['inverse', 'Clarke'], 1); lab(702, yB + 124, ['', 'Clarke'], -1); lab(438, yB + 124, ['', 'Park'], -1);
+    // the angle feeds both Park blocks
+    const ym = 268, xr = 1086, yr = 330; g.line([[1030, 304], [1030, ym], [438, ym]], TQ, 2.6); g.arrow(438, ym, 438, yT + 138, TQ, 2.6); g.line([[438, ym], [438, yB + 84]], TQ, 2.6, [2, 6]); g.arrow(438, yB + 66, 438, yB + 90, TQ, 2.6); g.circle(438, ym, 4.5, TQ); g.text('rotor angle θ', 596, ym - 14, { size: 19, bold: true, color: TQ, align: 'center' });
+    // controllers
+    const box = (u, y, w, q, s, c = C.ink, f = '#fff') => { x.beginPath(); x.roundRect(u, y, w, q, 5); x.fillStyle = f; x.fill(); x.strokeStyle = c; x.lineWidth = 2; x.stroke(); g.text(s, u + w / 2, y + q / 2, { size: 19, align: 'center', color: c, bold: true }); };
+    const pi = (y, c, name, val) => { g.text(name, 6, y - 16, { math: true, size: 21, color: c }); g.text(val, 44, y - 16, { size: 18, color: c, bold: true }); g.arrow(4, y, 56, y, c, 2.6); g.circle(68, y, 11, '#fff', C.ink, 2); g.text('+', 53, y + 13, { size: 16 }); g.arrow(79, y, 102, y, C.ink, 2.4); box(102, y - 17, 48, 34, 'PI'); g.arrow(150, y, 180, y, c, 2.6); };
+    const er = S.t < 4 ? 30 : p.q; pi(118, C.blue, 'i_{q}*', er + ' %'); pi(188, C.red, 'i_{d}*', '0'); g.line([[182, yB + 34], [84, yB + 34], [84, 216]], C.blue, 2.4); g.line([[182, yB + 60], [68, yB + 60], [68, 216]], C.red, 2.4); g.arrow(68, 216, 68, 201, C.red, 2.4); g.line([[84, 216], [84, 146], [68, 146]], C.blue, 2.4); g.arrow(68, 146, 68, 131, C.blue, 2.4); g.text('−', 56, 212, { size: 19 }); g.text('−', 54, 141, { size: 19 });
+    g.text('measured currents', 6, yB + 82, { size: 17, color: C.grey });
+    // inverter and motor
+    const yi = 150, xi = [1036, 1082, 1128]; g.text('PWM inverter', xr, 50, { size: 20, bold: true, align: 'center' }); g.arrow(952, yi, 1000, yi, C.ink, 4); g.line([[1016, 82], [1146, 82]], C.ink, 2.2); g.line([[1016, 200], [1146, 200]], C.ink, 2.2);
+    xi.forEach((u, k) => { g.line([[u, 82], [u, 92]], C.ink, 1.8); C7.igbt(g, u, 107, 30); g.line([[u, 122], [u, 160]], C.ink, 1.8); C7.igbt(g, u, 175, 30); g.line([[u, 190], [u, 200]], C.ink, 1.8); g.circle(u, 141, 3.6, C.ink); });
+    const Ro = 74; xi.forEach((u, k) => { const w = u + 23; g.line([[u, 141], [w, 141], [w, yr + 22 - Math.sqrt(Math.max(0, Ro * Ro - (w - xr) ** 2))]], d3[k], 2.6); });
+    g.circle(xr, yr + 22, Ro, C.steel, C.ink, 2); g.circle(xr, yr + 22, 52, '#fff', C.ink, 1.6); const cy = yr + 22, P = (r, a) => [xr + r * Math.cos(a), cy - r * Math.sin(a)], cur = h.length ? h.at(-1).iabc : [0, 0, 0];
+    d3.forEach((c, k) => { const a = k * TAU / 3 + Math.PI / 2; for (const s of [1, -1]) g.wire(...P(63, a + (s > 0 ? 0 : Math.PI)), 8, Math.abs(cur[k]) < .06 ? 0 : s * Math.sign(cur[k]), c); }); // phase a: magnetic axis at angle 0
+    const half = (a0, c) => { const q = []; for (let i = 0; i <= 30; i++) q.push(P(42, a0 + Math.PI * i / 30)); g.poly(q, c, C.ink, 1.6); }; half(S.th - Math.PI / 2, '#f3c3ca'); half(S.th + Math.PI / 2, '#c3d0e6'); g.text('N', ...P(24, S.th), { size: 18, bold: true, align: 'center' }); g.text('S', ...P(-24, S.th), { size: 18, bold: true, align: 'center' });
+    if (S.iq > .02) g.arrow(xr, cy, ...P(48 * S.iq + 6, S.th + Math.PI / 2), C.red, 4); g.text('PMSM', xr, cy + Ro + 18, { size: 20, bold: true, align: 'center' }); g.text('current vector', 1194, cy + Ro + 40, { size: 17, color: C.red, align: 'right' }); g.text('90° ahead of N', 1194, cy + Ro + 60, { size: 17, color: C.red, align: 'right' });
+    g.arrow(1008, cy, 954, cy, C.ink, 4); g.text('sensors', 984, cy - 18, { size: 17, align: 'center' });
+  },
+  info: () => S.t < 4 ? 'All control happens in the left column, where the signals are constant. Wait for the step of the torque reference.' : 'A step of i<sub>q</sub>* changes one constant on the left. On the right it changes the <b>amplitude</b> of all sine waves; their frequency comes from the rotor angle.',
+});
+</script>
+</body>
+</html>

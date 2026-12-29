@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three circuits with the same law</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// nominal values: 2 bar, 0.2 bar per l/s; 12 V, 6 Ω; 500 A, gap 0.63 mm with 1000 mm² (the reluctance of the iron is neglected)
+let way = 0, last = null; const T = [[92, 332], [438, 332], [784, 346]];
+Anim({ w: 1130, h: 462,
+  controls: { u: ['Push', 50, 200, 10, 100, ' %'], r: ['Limit', 50, 200, 10, 100, ' %'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, u = p.u / 100, r = p.r / 100, f = u / r, dt = last === null ? 0 : Math.max(0, t - last); last = t; way += dt * 60 * f; const wc = '#2f7fc1';
+    [['Water', '#eef5fb', wc], ['Electric', '#fbeef0', C.red], ['Magnetic', '#edf5ee', C.green]].forEach(([n, bg, c], j) => { c1.tint(g, T[j][0], 0, T[j][1], 258, bg); g.text(n, T[j][0] + 14, 22, { size: 21, bold: true, color: c }); });
+    // --- water: pump, pipe, narrow place
+    { const a = 152, b = 366, y0 = 74, y1 = 212, w = 26, n = Math.max(6, Math.min(24, 15 / Math.sqrt(r))), m = 143; x.lineJoin = 'round'; const loop = [[a, m], [a, y0], [b, y0], [b, 108]], back = [[b, 178], [b, y1], [a, y1], [a, m]]; for (const q of [loop, back]) g.line(q, C.ink, w + 4); g.line([[b, 108], [b, 178]], C.ink, n + 4); for (const q of [loop, back]) g.line(q, '#bcdcf4', w); g.line([[b, 98], [b, 188]], '#bcdcf4', n); x.lineCap = 'butt';
+      g.flow([[a, m - 40], [a, y0], [b, y0], [b, 112]], way, wc, 30, 5); g.flow([[b, 118], [b, 172]], way * 1.4, wc, 24, Math.min(4.5, n * .32)); g.flow([[b, 184], [b, y1], [a, y1], [a, m + 40]], way, wc, 30, 5);
+      g.circle(a, m, 34, '#fff', C.ink, 2.8); const an = -way * .05; for (let k = 0; k < 3; k++) { const q = an + k * 2.094; x.beginPath(); x.moveTo(a, m); x.quadraticCurveTo(a + 20 * Math.cos(q + .7), m - 20 * Math.sin(q + .7), a + 28 * Math.cos(q), m - 28 * Math.sin(q)); x.strokeStyle = wc; x.lineWidth = 4; x.stroke(); } g.circle(a, m, 5, C.ink); g.text('pump', a + 46, m, { size: 19 }); g.text('narrow', b - 26, m - 11, { size: 19, align: 'right' }); g.text('pipe', b - 26, m + 11, { size: 19, align: 'right' }); }
+    // --- electric circuit
+    { const a = 498, b = 712, y0 = 74, y1 = 212, m = 143; g.line([[a, y0], [b, y0], [b, 108]], C.ink, 3); g.line([[b, 178], [b, y1], [a, y1], [a, y0]], C.ink, 3); g.flow([[a, m - 38], [a, y0], [b, y0], [b, 106]], way, C.red, 30, 5); g.flow([[b, 180], [b, y1], [a, y1], [a, m + 38]], way, C.red, 30, 5);
+      g.circle(a, m, 34, '#fff', C.ink, 2.8); g.text('+', a, m - 14, { size: 24, align: 'center' }); g.text('−', a, m + 14, { size: 24, align: 'center' }); c1.res(g, b, m, true, C.ink, 72, 3, 7 + 7 * r); g.text('source', a + 46, m, { size: 19 }); g.text('resistor', b - 28, m, { size: 19, align: 'right' }); }
+    // --- magnetic circuit
+    { const X = 868, Y = 62, W = 186, H = 180, q = 46, dx = 34, dy = -24, a = X + q, b = X + W - q, R = X + W, top = Y + q, bot = Y + H - q, s = 5 + 13 * r, g0 = Y + H / 2 - s / 2, g1 = g0 + s, side = '#b4bac4', lid = '#eef0f3', face = (P, c) => g.poly(P, c, C.ink, 1.6), yt = top - dy - 6, yb = bot - 2;
+      g.tube([[812, yb], [X + 12, yb]], C.orange); face([[a, top], [a + dx, top], [a + dx, bot + dy], [a, bot]], side); face([[a, bot], [a + dx, bot + dy], [b, bot + dy], [b, bot]], lid); face([[b, g1], [R, g1], [R + dx, g1 + dy], [b + dx, g1 + dy]], lid); face([[R, g1], [R + dx, g1 + dy], [R + dx, Y + H + dy], [R, Y + H]], side); face([[R, Y], [R + dx, Y + dy], [R + dx, g0 + dy], [R, g0]], side); face([[X, Y], [R, Y], [R + dx, Y + dy], [X + dx, Y + dy]], lid);
+      g.poly([[X, Y], [R, Y], [R, g0], [b, g0], [b, top], [a, top], [a, bot], [b, bot], [b, g1], [R, g1], [R, Y + H], [X, Y + H]], C.steel, C.ink, 1.6);
+      const n = Math.max(1, Math.round(3 * f)), L = Math.min(8, n); for (let k = 0; k < L; k++) { const o = 5 + 36 * (k + .5) / L, l = X + o, m = R - o, y0 = Y + o, y1 = Y + H - o; g.line([[l, y0], [m, y0], [m, y1], [l, y1], [l, y0]], C.green, 2.4); } for (const [yy, d] of [[Y + q / 2, 1], [Y + H - q / 2, -1]]) g.poly([[X + W / 2 + 13 * d, yy], [X + W / 2 - 9 * d, yy - 9], [X + W / 2 - 9 * d, yy + 9]], C.green);
+      const ys = Array.from({ length: 5 }, (_, j) => yt + j * (yb - yt) / 5); g.tube([[812, yt], [X, yt]], C.orange); g.turns(X, a, ys, { dx, dy }); g.arrow(812, yt - 20, 846, yt - 20, C.red, 3.2); g.text('I', 829, yt - 38, { size: 21, math: true, color: C.red, align: 'center' }); g.text('gap', b - 8, (g0 + g1) / 2, { size: 19, align: 'right' }); }
+    // --- the same three roles
+    const n1 = c1.num, rows = [['Push', ['Pressure', n1(2 * u, 1) + ' bar'], ['Voltage V', n1(12 * u, 1) + ' V'], ['MMF ℱ = N I', n1(500 * u) + ' A']], ['Limit', ['Narrow pipe', n1(.2 * r, 2) + ' bar per l/s'], ['Resistance R', n1(6 * r, 1) + ' Ω'], ['Reluctance ℛ', n1(500 * r) + ' kA/Wb']], ['Flow', ['Water flow', n1(10 * f, 1) + ' l/s'], ['Current I = V / R', n1(2 * f, 2) + ' A'], ['Flux Φ = ℱ / ℛ', n1(f, 2) + ' mWb']], ['Inside', ['Speed of the water', ''], ['Density J = σ E', ''], ['Density B = μ H', '']]];
+    rows.forEach((q, i) => { const y = 286 + 48 * i; if (i === 2) c1.tint(g, 0, y - 21, 1130, 42, '#f1f1f3', 8); g.text(q[0], 10, y, { size: 21, bold: true }); for (let j = 0; j < 3; j++) { g.text(q[j + 1][0], T[j][0] + 14, y, { size: 20 }); g.text(q[j + 1][1], T[j][0] + T[j][1] - 14, y, { size: 21, bold: true, align: 'right', color: i === 2 ? [wc, C.red, C.green][j] : C.ink }); } if (i !== 1 && i !== 2 && i < 3) g.line([[0, y + 24], [1130, y + 24]], '#dddddd', 1.2); });
+  },
+  info: (p) => { const f = p.u / p.r; return Math.abs(f - 1) < .001 ? 'Flow = push / limit. The same law three times.' : `Push ${p.u} %, limit ${p.r} %: the flow is <b>${c1.num(100 * f)} %</b> in all three circuits.`; } });
+</script>
+</body>
+</html>

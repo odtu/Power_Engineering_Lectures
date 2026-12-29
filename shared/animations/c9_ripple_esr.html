@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Output ripple of a buck converter: the capacitor and its ESR</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// 48 V to 12 V, 100 kHz, 47 µH: the inductor ripple Δi = Vo (1 − D)/(L f) = 1.915 A flows through the output capacitor.
+const T = 10, D = .25, DI = 12 * .75 * T / 47, LIM = 120, N = 800;                // µs, A, mV
+const iL = (s) => { s = ((s % 1) + 1) % 1; return DI * (s < D ? s / D - .5 : .5 - (s - D) / (1 - D)); };
+const CAPV = (() => { const q = [0]; for (let i = 0; i < N; i++) q.push(q[i] + (iL(i / N) + iL((i + 1) / N)) / 2 * T / N); const m = q.reduce((a, b) => a + b) / q.length; return q.map((v) => v - m); })(); // charge in µC
+const vc = (s, c) => 1000 * CAPV[Math.round((((s % 1) + 1) % 1) * N)] / c;        // mV
+const pp = (r, c) => { let a = 1e9, b = -1e9; for (let i = 0; i < N; i++) { const v = vc(i / N, c) + r * iL(i / N); a = Math.min(a, v); b = Math.max(b, v); } return b - a; };
+Anim({ w: 1200, h: 495, speed: 1,
+  controls: { r: ['ESR', 0, 120, 1, 50, ' mΩ'], c: ['C', 47, 470, 1, 100, ' µF'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, P = Parts(g), u = (t / 4) % 2, i = iL(u), a = vc(u, p.c), b = p.r * i, tot = pp(p.r, p.c), ok = tot <= LIM;
+    // circuit
+    const y0 = 70, y1 = 330, xl = 34, xc = 160, xr = 262;
+    P.ind([xl, y0], [xc, y0]); g.text('L', 96, y0 - 26, { math: true, size: 22, align: 'center' }); P.wire([xc, y0], [xr, y0]); P.wire([xl, y1], [xr, y1]); P.res([xc, y0 + 20], [xc, y0 + 120], C.orange); P.wire([xc, y0], [xc, y0 + 20]); P.cap([xc, y0 + 120], [xc, y1], C.purple); P.res([xr, y0], [xr, y1]); P.dot([xc, y0], [xc, y1]);
+    g.text('ESR', xc - 22, y0 + 58, { size: 19, align: 'right', color: C.orange, bold: true }); g.text(p.r + ' mΩ', xc - 22, y0 + 82, { size: 18, align: 'right', color: C.orange }); g.text('C', xc - 28, y0 + 178, { size: 21, math: true, align: 'right', color: C.purple }); g.text(p.c + ' µF', xc - 28, y0 + 203, { size: 18, align: 'right', color: C.purple }); g.text('load', xr + 16, 188, { size: 18 }); g.text('5 A', xr + 16, 212, { size: 18 });
+    const h = 34 * i; if (Math.abs(h) > 3) g.arrow(xc + 20, 218 - h, xc + 20, 218 + h, C.red, 4); g.text('i_L − 5 A', xc + 30, 252, { size: 19, math: true, color: C.red });
+    g.text('48 V to 12 V, 100 kHz, 47 µH', 24, 372, { size: 17, color: C.grey }); g.text('Only the ripple of i_L', 24, 402, { size: 18, color: C.red }); g.text('flows through C and its ESR', 24, 426, { size: 18, color: C.red });
+    // waveforms: current, two parts, sum
+    const X = 400, W = 400, ax1 = g.axes(X, 34, W, 84, [0, 2], [-1.1, 1.1], '', ''), Y = 150; x.fillStyle = 'rgba(207,10,44,.06)'; for (const n of [0, 1]) x.fillRect(ax1.X(n), 30, W / 2 * D, 460);
+    ax1.plot(iL, C.red, 3, 0, 1.999); g.text('current into the capacitor', X + 8, 18, { size: 18, color: C.red, bold: true }); g.text('±0.96 A', X + W, 18, { size: 17, color: C.red, align: 'right' });
+    const ax2 = g.axes(X, Y + 8, W, 122, [0, 2], [-120, 120], '', ''); ax2.plot((s) => vc(s, p.c), C.purple, 3, 0, 1.999); ax2.plot((s) => p.r * iL(s), C.orange, 3, 0, 1.999);
+    g.text('voltage on C', X + 8, Y - 8, { size: 18, color: C.purple, bold: true }); g.text('voltage on the ESR', X + 128, Y - 8, { size: 18, color: C.orange, bold: true }); g.text('100 mV', X - 8, ax2.Y(100), { size: 16, align: 'right' }); g.text('−100', X - 8, ax2.Y(-100), { size: 16, align: 'right' }); g.line([[X - 4, ax2.Y(100)], [X + 4, ax2.Y(100)]], C.ink, 1.4); g.line([[X - 4, ax2.Y(-100)], [X + 4, ax2.Y(-100)]], C.ink, 1.4);
+    const ax3 = g.axes(X, 330, W, 158, [0, 2], [-155, 155], 't', ''); x.fillStyle = 'rgba(46,125,50,.13)'; x.fillRect(X, ax3.Y(60), W, ax3.Y(-60) - ax3.Y(60)); ax3.plot((s) => vc(s, p.c) + p.r * iL(s), C.blue, 3.6, 0, 1.999);
+    g.text('output ripple = sum', X + 8, 314, { size: 18, color: C.blue, bold: true }); g.text('allowed: 120 mV p-p', X + W, 314, { size: 17, color: C.green, align: 'right' }); g.text('+60', X - 8, ax3.Y(60), { size: 16, align: 'right' }); g.text('−60', X - 8, ax3.Y(-60), { size: 16, align: 'right' });
+    g.line([[ax1.X(u), 34], [ax1.X(u), 488]], C.grey, 1.2, [5, 5]); ax1.dot(u, i, C.red); ax2.dot(u, a, C.purple); ax2.dot(u, b, C.orange); ax3.dot(u, a + b, C.blue);
+    // ripple against ESR
+    const q = g.axes(900, 60, 250, 370, [0, 120], [0, 260], '', ''), col = ok ? C.green : C.red; x.fillStyle = 'rgba(46,125,50,.13)'; x.fillRect(900, q.Y(120), 250, q.Y(0) - q.Y(120));
+    q.plot((r) => pp(r, p.c), C.blue, 3.4, 0, 120, 60); for (const v of [0, 50, 100]) { g.line([[q.X(v), 430], [q.X(v), 436]], C.ink, 1.4); g.text(String(v), q.X(v), 450, { size: 16, align: 'center' }); } for (const v of [0, 120, 200]) g.text(String(v), 892, q.Y(v), { size: 16, align: 'right' });
+    g.text('ESR (mΩ)', 1025, 476, { size: 18, align: 'center' }); g.text('ripple (mV p-p)', 868, 26, { size: 18, color: C.blue, bold: true }); g.text('limit', 1146, q.Y(120) - 13, { size: 17, align: 'right', color: C.green }); q.dot(p.r, tot, col); g.circle(q.X(p.r), q.Y(tot), 9, col, '#fff', 2.4);
+    const low = p.r < 25; g.text(tot.toFixed(0) + ' mV', low ? q.X(p.r) + 24 : q.X(p.r) - 14, low ? Math.min(q.Y(tot) + 8, 414) : q.Y(tot) - 22, { size: 22, bold: true, color: col, align: low ? 'left' : 'right' });
+  } });
+</script>
+</body>
+</html>

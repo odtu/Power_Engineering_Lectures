@@ -51,11 +51,6 @@ def energy_slope():
     k = MU0 * 1000 ** 2 * .1 / (2 * .002); d = .15; lam = k * d * 2; x = np.linspace(0, .1, 300); W = lam ** 2 / (2 * k * (d - x)); x0 = .05; W0 = lam ** 2 / (2 * k * (d - x0)); s = lam ** 2 / (2 * k * (d - x0) ** 2); i0 = lam / (k * (d - x0)); print('lam', lam, 'W0', W0, 'slope N', s, 'i', i0, 'half i2 dL/dx', .5 * i0 ** 2 * k, 'W at 0', W[0])
     f, ax = plot(7.6, 5.4, 'Position $x$ (cm), plunger moves out', r'$W_{mag}$ (J) at constant $\lambda$', grid=False); ax.plot(x * 100, W, color=BLUE); t = np.array([.015, .088]); ax.plot(t * 100, W0 + s * (t - x0), color=RED, ls=DASH, lw=2); ax.plot(x0 * 100, W0, 'o', color=INK, ms=9); ax.set_ylim(5, 30); ax.set_xlim(0, 10); ax.text(4.7, W0 + 3, f'slope {s:.0f} N', color=RED, ha='right'); ar(ax, (4.7, 8), (2.2, 8), GREEN, 3); ax.text(4.9, 8, '$f = -\\partial W/\\partial x$', color=GREEN, va='center', ha='left'); return f
 
-@fig('EE361/B03_energy_split')
-def energy_split():
-    f, ax = cv(-3.2, 9.6, -2.6, 2.6, .55); ax.add_patch(Polygon([(0, 1.5), (3, 1.5), (5.2, 2.1), (6.4, 2.1), (6.4, 2.5), (7.5, 1.35), (6.4, .2), (6.4, .6), (5, .6), (3.6, .02), (3.6, -.02), (5, -.6), (6.4, -.6), (6.4, -.2), (7.5, -1.35), (6.4, -2.5), (6.4, -2.1), (5.2, -2.1), (3, -1.5), (0, -1.5)], fc='#f6d7ad', ec=ORANGE, lw=2.2, joinstyle='round'))
-    T(ax, 1.5, 0, r'$i\,\Delta\lambda = i^2\Delta L$', fontsize=19); T(ax, -.25, 0, 'from the\nsource\n6.28 J', ha='right'); T(ax, 7.7, 1.35, 'work\n3.14 J', GREEN, ha='left'); T(ax, 7.7, -1.35, 'field\n3.14 J', BLUE, ha='left'); return f
-
 N, l, A, G = 500, .6, 25e-4, 1e-3
 H = lambda B: 150 * B + 6 * B ** 13
 def flux_density(i, g=G): return brentq(lambda B: H(B) * l + 2 * g * B / MU0 - N * i, 0, 4)

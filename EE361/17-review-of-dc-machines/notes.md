@@ -28,7 +28,7 @@ The induced voltage is proportional to the speed and to the flux per pole. $K_a$
 
 Example: a machine with $K_a\Phi = 1.4$ V·s/rad at 1500 rpm has $E_a = 1.4\cdot157.1 = 220$ V.
 
-**Click 3** shows how to measure the constant. Another motor drives the machine at a known speed, and only a voltmeter is connected to the armature. No current flows, so $R_a$ has no drop and the voltmeter shows $E_a$ itself. For a motor with a field winding the field current must have the value that is used later. The numbers belong to the example motor of this lecture: 200 V, 50 A, 1500 rpm, $R_a = 0.2\ \Omega$.
+**Click 3** shows how to measure the constant. Another motor drives the machine under test over a coupling at a known speed, and only a voltmeter is connected to the armature. No current flows, so $R_a$ has no drop and the voltmeter shows $E_a$ itself. For a motor with a field winding the field current must have the value that is used later. The numbers belong to the example motor of this lecture: 200 V, 50 A, 1500 rpm, $R_a = 0.2\ \Omega$.
 
 ## 6. DC Machines
 Every DC machine can do both. The direction of the power depends on the operating point: if the terminal voltage is above $E_a$, current flows in and the machine is a motor. If you drive the shaft until $E_a$ is above the terminal voltage, the current reverses and the machine is a generator.
@@ -79,9 +79,9 @@ With $V_t = 200$ V and $R_a = 0.24\ \Omega$ the starting current would be 833 A,
 **The figure** is for the example motor (200 V, 0.2 Ω, rated 50 A). At full voltage the current starts at 1000 A and falls in proportion to the speed (dashed). A converter holds it at 100 A instead. For this it starts with only $100\cdot0.2 = 20$ V and raises the voltage as $V_t = K_a\Phi\,\omega + 20$ V. At 1421 rpm the full voltage is reached, and from there on the current falls along the dashed line.
 
 ## 13. DC motor start-up, live
-Press "Start from rest" and watch the current: it jumps to its maximum at zero speed and decays as the speed and $E_a$ grow. Then switch the current limit on. The start takes longer, but the current stays within a safe value and the torque is constant during the acceleration.
+The start begins when the slide opens. Press "Start again" to repeat it. Watch the current: it jumps to its maximum at zero speed and decays as the speed and $E_a$ grow. Then switch the current limit on. The start takes longer, but the current stays within a safe value and the torque is constant during the acceleration.
 
-In the torque-speed view, the point where the line meets the torque axis is the starting torque, $K_a\Phi V_a/R_a$. Raise $R_a$ and see it shrink while the no-load speed stays.
+Choose "Torque–speed". The point where the line meets the torque axis is the starting torque, $K_a\Phi V_a/R_a$. Raise $R_a$ under "More" and see it shrink while the no-load speed stays.
 
 ## 14. Speed-Torque Characteristic: Derivation
 Now combine the three equations of this lecture into one. The motor has a constant supply voltage and a constant flux.

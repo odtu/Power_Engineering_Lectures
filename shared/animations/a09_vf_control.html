@@ -18,10 +18,10 @@ function solve(f, n, m) { // returns torque (pu of rated), stator current, air-g
   const d = r2 * r2 + (x2 + xm) ** 2, zr = r2 * xm * xm / d, zx = xm * (r2 * r2 + x2 * (x2 + xm)) / d, a = Rs + zr, b = X1 * f + zx, I = V / Math.hypot(a, b); return { T: I * I * zr / f / Tn, I, F: I * Math.hypot(zr, zx) / f };
 }
 let Tn = 1; Tn = solve(1, .972, 'v').T; const F1 = solve(1, .972, 'v').F, I1 = solve(1, .972, 'v').I;
-const load = (n, p) => p.L * (p.ld === 'fan' ? n * Math.abs(n) : Math.min(1, n * 60));
+const load = (n, p) => p.L * Math.min(1, n * 60); // constant torque
 Anim({
   w: 1000, h: 430,
-  controls: { m: { label: '', options: { v: 'Constant V/f', b: 'V/f + boost', cv: 'Constant V' }, value: 'v' }, ld: { label: 'Load', options: { fan: 'Fan, T ∝ n²', c: 'Constant torque' }, value: 'c' }, f: ['Frequency set', 2, 90, 1, 30, ' Hz'], L: ['Load torque', 0, 1.5, .05, .8, ' pu'] },
+  controls: { m: { label: '', options: { v: 'Constant V/f', b: 'V/f + boost', cv: 'Constant V' }, value: 'v' }, f: ['Frequency set', 2, 90, 1, 30, ' Hz'], L: ['Load torque', 0, 1.5, .05, .8, ' pu'] },
   draw(g, t, p) {
     const { C } = g; let dt = Math.max(0, Math.min(6, t - S.t)); S.t = t; const N = Math.ceil(dt / .004);
     for (let k = 0; k < N; k++) { const h = dt / N, fs = p.f / 50; S.f += Math.max(-.22 * h, Math.min(.22 * h, fs - S.f)); S.n = Math.max(0, S.n + h * (solve(S.f, S.n, p.m).T - load(S.n, p)) / .9); }

@@ -7,14 +7,12 @@ Five references, each with its own strength. Mohan gives a short textbook chapte
 Read one of them completely before you start a project, and do not mix formulas from two: some use the peak value of $B$, others the peak-to-peak value $\Delta B$.
 
 ## 4. Inductor Design
-The four steps depend on each other, so a design is a loop, not a straight line.
+The four steps depend on each other, so a design is a loop, not a straight line. The numbers in the figure belong to the inductor of this lecture: 100 µH and 5 A dc on an E32 core.
 
-- **Click 1, magnetic:** choose a core and check that $B$ stays below saturation. The stored energy $\tfrac12 L I^2$ sits almost completely in the air gap.
-- **Click 2, electrical:** the turns follow from $N \ge L\hat I/(B_{max}A_c)$, the copper area from the window.
-- **Click 3, parameters:** calculate inductance, leakage and resistance of what you have designed.
-- **Click 4, thermal:** add copper loss and core loss and check the temperature. If it is too hot, take a larger core and start again.
-
-The figure gives the key formula of each step: the smallest number of turns, the copper area of one turn, the values that follow, and the losses that decide. The red arrow is the normal case. Most designs need two or three rounds.
+- **Click 1, magnetic:** choose a core and check that $B$ stays below saturation. The turns follow from $N\ge L\hat I/(B_{max}A_c)$, here 24. The stored energy sits almost completely in the air gap $g$.
+- **Click 2, electrical:** the window must hold all turns. With a fill factor of 0.5 each turn gets 3.2 mm² of copper.
+- **Click 3, parameters:** calculate what a meter would show, here 100 µH and 10 mΩ. For a transformer the leakage inductance is part of this step.
+- **Click 4, thermal:** add copper loss and core loss, here 0.26 W and 0.04 W, and check the temperature. If it is too hot, take a larger core and start again (red arrow). Most designs need two or three rounds.
 
 ## 5. Typical Core
 The most common construction uses two E-shaped halves. The winding is wound on a plastic bobbin first, on a machine. Then the two halves are pushed into the bobbin from both ends and held with glue, tape or a clip.

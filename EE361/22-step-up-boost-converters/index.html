@@ -154,17 +154,20 @@
 
 <section class="slide" data-title="Step-Up (Boost) Converter">
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t1" data-step="1">Can you plot the voltage &amp; current waveforms?</p>
       <p class="t1" data-step="2">Can you find the relation between <span class="tex">V_o</span>  and <span class="tex">V_d</span>?</p>
       <p class="t1" data-step="3"><a href="https://www.plexim.com/academy/power-electronics/boost-conv" target="_blank" rel="noopener">Plexim Simulation</a></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C4_boost_question.svg" alt="Boost converter with the switch on and off, above empty axes for the inductor voltage and current" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Try both questions on paper before you look at the next slides.</p>
+    <p>Try both questions on paper before you look at the next slides. The figure gives you the two circuits and empty axes. Red is the path of the inductor current. While the switch is on, the capacitor alone feeds the load (orange).</p>
     <ul>
-    <li>Draw <span class="tex">v_L</span> first: it has only two values, one for each state of the switch.</li>
+    <li>Draw <span class="tex">v_L</span> first: it has only two values, one for each state of the switch. Read them from the two circuits.</li>
     <li>Then draw <span class="tex">i_L</span>: a straight line up while <span class="tex">v_L&gt;0</span>, a straight line down while <span class="tex">v_L&lt;0</span>.</li>
     <li>Use the condition that the average of <span class="tex">v_L</span> is zero.</li>
     </ul>
@@ -176,12 +179,13 @@
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/boost_on_off_voltage.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C4_boost_modes.svg" alt="Boost converter with the switch on and off, above the inductor voltage and current of each interval" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>The inductor voltage is <span class="tex">V_d</span> during <span class="tex">t_{on}</span> and <span class="tex">V_d-V_o</span>, a negative value, during <span class="tex">t_{off}</span>. The current rises and falls between two limits, and the areas A and B are equal.</p>
-    <p>The circuits below show why. On the left the switch short-circuits the right end of the inductor, and the output lives on its capacitor. On the right the inductor is connected to the output.</p>
+    <p>Here is the answer to the last slide. Each circuit stands above its part of the period.</p>
+    <p><strong>Left, switch on.</strong> The switch connects the right end of the inductor to the negative line, so <span class="tex">v_L=V_d</span> and the current rises. The output lives on its capacitor (orange).</p>
+    <p><strong>Right, switch off.</strong> The inductor is connected to the output through the diode, so <span class="tex">v_L=V_d-V_o</span>. The current must fall here, so this value is negative: <span class="tex">V_o</span> is larger than <span class="tex">V_d</span>. The areas A and B are equal.</p>
     <p>Compare it with the buck converter: here the dashed average <span class="tex">I_L</span> is the <strong>input</strong> current <span class="tex">I_d</span>, not the output current. The input current of a boost converter is smooth, and the diode current that feeds the output comes in pulses.</p>
   </aside>
 </section>
@@ -249,7 +253,7 @@
 
 <section class="slide" data-title="Example: Toyota Prius">
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Example: Toyota Prius</h2></div></div>
-  <div class="body l-stack" style="--fs:1.1">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t2">Battery: about 200 V. Motor drive: up to 650&nbsp;V</p>
       <p class="t2" data-step="1">What is the duty cycle at 650 V?</p>
@@ -257,14 +261,15 @@
       <p class="t2" data-step="3">Higher voltage: less current for the same motor power, so thinner wires and less loss</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="3"><img loading="lazy" src="../img/B05_prius.svg" alt="Battery, boost converter, inverter and motor with the voltages and currents at 50 kW" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c4_prius.html?embed" title="Battery, boost converter, inverter and motor: currents over the voltage of the motor side" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>A hybrid car needs a small battery and a powerful motor. The battery has about 200 V, the motor drive works with up to 650 V, and a boost converter connects them.</p>
     <p><span class="tex d">\frac{V_o}{V_d}=\frac{1}{1-D} \;\Rightarrow\; 1-D=\frac{200}{650}=0.31 \;\Rightarrow\; D=0.69</span></p>
-    <p><strong>Click 3.</strong> Why the effort? For 50 kW the motor side carries <span class="tex">50\,000/650=77</span> A of DC current instead of 250 A at 200 V. Losses grow with <span class="tex">I^2</span>, so the same wires lose about ten times less. The higher voltage also lets the motor reach a higher speed. The battery side still carries the large current, but over a short distance.</p>
-    <p>The figure shows the DC currents at 50 kW without losses. The thickness of the lines follows the current. The power is the same at every point of the chain.</p>
+    <p><strong>The figure</strong> shows the real circuit for 25 kW, about the power that this battery can give. The thickness of the lines follows the current, losses are neglected. The battery always gives 125 A.</p>
+    <p>Move the motor side voltage. At 200 V the motor side also needs 125 A. At 650 V it needs only 38 A. Losses grow with <span class="tex">I^2</span>, so the same wires lose 9 % of the first value, about ten times less. The higher voltage also lets the motor reach a higher speed. The battery side still carries the large current, but over a short distance.</p>
+    <p>In the car a second transistor lies parallel to the diode, so that power can also flow back to the battery when the car brakes.</p>
   </aside>
 </section>
 
@@ -351,20 +356,23 @@
 
 <section class="slide" data-title="Summary">
   <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Summary</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.0">
     <div class="txt">
-      <p class="t1">Buck converters step down voltage</p>
+      <p class="t2">Buck converters step down voltage</p>
       <h3>Boost converters step up voltage</h3>
-      <table class="tb"> <thead> <tr> <th></th> <th>Buck</th> <th>Boost</th> </tr> </thead> <tbody> <tr> <td>Output voltage</td> <td><span class="tex">V_o = D V_d</span></td> <td><span class="tex">V_o = V_d / (1-D)</span></td> </tr> <tr> <td>Output current</td> <td><span class="tex">I_o = I_d / D</span></td> <td><span class="tex">I_o = (1-D) I_d</span></td> </tr> <tr> <td>Inductor is at the</td> <td>output</td> <td>input</td> </tr> </tbody> </table>
-      <p class="t2">Both: the average of <span class="tex">v_L</span> is zero, <span class="tex">P_{in} = P_{out}</span> (ideal)</p>
+    </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c4_buck_boost.html?embed" title="Buck and boost converter side by side" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>Both converters follow from one method: write <span class="tex">v_L</span> for each state of the switch, set its average to zero, and use the power balance for the currents.</p>
+    <p><strong>The figure</strong> shows them with the same source of 100 V and the same average inductor current of 10 A. The parts are the same: one switch, one diode, one inductor (orange) and one capacitor. Only the order is different.</p>
     <ul>
-    <li>The <strong>buck</strong> has the inductor at the output: smooth output current, pulsed input current.</li>
-    <li>The <strong>boost</strong> has the inductor at the input: smooth input current, pulsed current into the output capacitor.</li>
+    <li>The <strong>buck</strong> has the inductor at the output: smooth output current, chopped input current. <span class="tex">V_o=DV_d</span> and <span class="tex">I_o=I_d/D</span>.</li>
+    <li>The <strong>boost</strong> has the inductor at the input: smooth input current, chopped current into the output capacitor and the load. <span class="tex">V_o=V_d/(1-D)</span> and <span class="tex">I_o=(1-D)I_d</span>.</li>
     </ul>
+    <p>Move <span class="tex">D</span>. In both circuits the side with the inductor keeps 10 A, and the average on the other side changes. Input and output power are always equal, because all parts are ideal.</p>
     <p>A quick check for an exam: for <span class="tex">D\to0</span> the buck gives 0 and the boost gives <span class="tex">V_d</span>. For <span class="tex">D\to1</span> the buck gives <span class="tex">V_d</span>, and the ideal boost has no limit. Both formulas assume continuous inductor current.</p>
   </aside>
 </section>

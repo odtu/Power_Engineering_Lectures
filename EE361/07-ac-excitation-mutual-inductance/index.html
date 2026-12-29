@@ -76,25 +76,31 @@
 
 <section class="slide" data-title="Inductance">
   <div class="sh"><div><div class="kicker"><b>AC Excitation, Mutual Inductance</b></div><h2>Inductance</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.2">
     <div class="txt">
       <p class="t1">If the inductance of an inductor with N turns is L.</p>
       <p class="t1">What happens to inductance if number of turns is doubled?</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C2_turns_question.svg" alt="The same core with N turns and with 2N turns, the same current" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Think before you go on. A tempting answer is &quot;twice as much&quot;. But the turns act twice.</p>
-    <p>With twice the turns, the same current makes twice the MMF and twice the flux. And this doubled flux passes through twice as many turns. The flux linkage per ampere is therefore four times as large: <span class="tex">L</span> becomes <span class="tex">4L</span>.</p>
+    <p>Both cores are the same, and the same current <span class="tex">i</span> flows in both coils. Only the number of turns is different. Think before you go on. A tempting answer is &quot;twice as much&quot;. But the turns act twice.</p>
+    <p>They make the flux, and they also collect it. Try to say what happens to the flux on the right, and then how many turns this flux passes through. The next slide gives the answer.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="In linear systems (e.g. air-cored inductor)">
   <div class="sh"><div><div class="kicker"><b>AC Excitation, Mutual Inductance</b></div><h2>In linear systems (e.g. air-cored inductor)</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.12; grid-template-columns:4fr 8fr">
     <div class="txt">
       <p class="t1"><span class="tex">L =   \dfrac{d \lambda}{d I} =N \dfrac{\Phi}{I}</span></p>
       <p class="t1" data-step="1"><span class="tex">\Phi =   \dfrac{ N I}{\mathcal{R}}</span></p>
       <p class="t1" data-step="2"><span class="tex">L =  N \dfrac{\Phi}{I} = N \dfrac{N I }{I \mathcal{R}} =  \dfrac{N^2 }{\mathcal{R}}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/C2_turns_answer.svg" alt="Twice the turns make twice the flux, and the flux passes through twice as many turns" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -102,6 +108,7 @@
     <p><strong>Click 1.</strong> The flux comes from the magnetic circuit, <span class="tex">\Phi = NI/\mathcal{R}</span>.</p>
     <p><strong>Click 2.</strong> Put it in, the current cancels, and</p>
     <p><span class="tex d">L = \frac{N^2}{\mathcal{R}}</span></p>
+    <p><strong>The figure</strong> shows why <span class="tex">N</span> is squared. With <span class="tex">2N</span> turns the same current makes twice the MMF, so there are four flux lines instead of two. Each of them passes through <span class="tex">2N</span> turns instead of <span class="tex">N</span>. The flux linkage is <span class="tex">2N \cdot 2\Phi</span>, four times as large, and <span class="tex">L</span> becomes <span class="tex">4L</span>.</p>
     <p>The current must cancel: the inductance of a linear coil is a property of its geometry and material. If your result for <span class="tex">L</span> still contains <span class="tex">I</span>, either the core saturates or you have made a mistake.</p>
   </aside>
 </section>
@@ -181,16 +188,25 @@
 
 <section class="slide" data-title="Mutual Inductance">
   <div class="sh"><div><div class="kicker"><b>AC Excitation, Mutual Inductance</b></div><h2>Mutual Inductance</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1; grid-template-columns:27fr 73fr">
     <div class="txt">
       <p class="t1">Magnetic Interaction between two coils.</p>
       <p class="t1">Exists if current in one coil induces voltage in another coil.</p>
       <p><a href="https://www.miniphysics.com/uy1-mutual-inductance.html" target="_blank" rel="noopener">Example</a></p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c2_mutual.html?embed" title="Mutual inductance: only a changing current induces a voltage" allowfullscreen style="--z:1.12"></iframe></div>
+    </div>
   </div>
   <aside class="notes">
     <p>Put a second coil near the first. A part of the flux of coil 1 passes through coil 2. If the current in coil 1 changes, this flux changes, and a voltage appears in coil 2, although no wire connects the two.</p>
-    <p>Again only change counts. With direct current in coil 1 there is flux in coil 2, but no voltage, except at the moments of switching on and off.</p>
+    <p><strong>The animation</strong> shows two equal rings in air, 20 cm in diameter, with 100 turns each. The field lines are calculated. The dark green lines pass through both coils, the light ones miss coil 2. Follow the time cursor: the blue line on the current is its slope, and this slope times <span class="tex">M</span> is the voltage on the meter. At the peak of the current there is the largest flux, but the voltage is zero.</p>
+    <ul>
+    <li><strong>Triangle:</strong> the slope is constant between the corners, so the voltage is a square wave.</li>
+    <li><strong>DC, switched:</strong> a voltage appears only at switching on and off. While the current stays constant, there is flux in coil 2 but no voltage.</li>
+    <li><strong>Distance:</strong> at 5 cm, 27 % of the flux reaches coil 2 and <span class="tex">M = 1.1</span> mH. Move the coils apart, and <span class="tex">M</span> and the voltage fall quickly.</li>
+    </ul>
+    <p>The dots mark the terminals that belong together. A current that rises into the dot of coil 1 makes the dot of coil 2 positive.</p>
   </aside>
 </section>
 
@@ -398,12 +414,12 @@
   <div class="sh"><div><div class="kicker"><b>AC Excitation, Mutual Inductance</b></div><h2>AC Excitation Non-linear B-H material</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/81/Power_Transformer_Over-Excitation.gif" alt="AC Excitation Non-linear B-H material" style="--w:855px"><a class="credit" href="http://upload.wikimedia.org/wikipedia/commons/8/81/Power_Transformer_Over-Excitation.gif" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C2_over_excitation.svg" alt="The current is found from the flux and the characteristic of the core, at rated voltage and at 25 % more" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>Read the picture in three steps. The flux linkage (green) is a sine, because the voltage is one. Carry its value horizontally to the core characteristic (red). From there go down to read the current (blue).</p>
-    <p>As long as the flux stays on the steep part, the current is small. When the peak passes the knee, a little more flux needs a lot more current, and sharp peaks appear.</p>
+    <p>Read the picture in three steps. The flux (green) is a sine, because the voltage is one. Take its value at point 1 and carry it horizontally to the characteristic of the core, point 2. From there go down to read the current, point 3. The purple points show the same construction at an earlier moment.</p>
+    <p>As long as the flux stays on the steep part, the current is small, and nearly a sine (grey). With 25 % more voltage the flux peak is 25 % higher and passes the knee. There a little more flux needs a lot more current, and sharp peaks appear: about 5 times higher in this example.</p>
     <p>Over-excitation happens when the voltage is too high or the frequency too low, since <span class="tex">\Phi_{max} \propto V/f</span>. A transformer built for 60 Hz has 20 % more flux at 50 Hz and the same voltage.</p>
   </aside>
 </section>
@@ -430,7 +446,7 @@
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med c2">
       <figure class="fig"><img loading="lazy" src="../img/Magnetization-curve-of-the-non-linear-inductor.svg" alt="Variation of inductance with current" style="--w:100%"></figure>
-      <figure class="fig"><img loading="lazy" src="https://industrial.panasonic.com/content/data/common/ss-files/tech19-07_ww.png" alt="Variation of inductance with current" style="--w:751px"><a class="credit" href="https://industrial.panasonic.com/content/data/common/ss-files/tech19-07_ww.png" target="_blank" rel="noopener">industrial.panasonic.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C2_inductance_bias.svg" alt="Inductance against DC bias current: it falls when the core saturates" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">If the core saturates with current, inductance value (proportional with the slope of BH curve) get smaller!</p>
@@ -438,7 +454,7 @@
   </div>
   <aside class="notes">
     <p>Left: <span class="tex">B</span> against <span class="tex">H</span>, or with other scales <span class="tex">\lambda</span> against <span class="tex">i</span>. Its slope is the inductance. In the linear region the slope is constant and large, after the knee it becomes small.</p>
-    <p>Right: the same fact drawn as inductance against DC current, as you find it in the data sheet of a power inductor. The dashed line is the largest current at which the maker still guarantees a certain value, often a drop of 20 or 30 %.</p>
+    <p>Right: the same fact drawn as inductance against DC current, as you find it in the data sheet of a power inductor. The curve is calculated from the slope of the left curve for a core with a small air gap. The dashed line is the largest current at which the maker still guarantees a certain value, here 30 % less than without current.</p>
     <p>The danger is easy to see. In a converter the current ripple is <span class="tex">\Delta i = V\Delta t/L</span>. When <span class="tex">L</span> collapses, the ripple grows, the peak goes further into saturation, and the switch may be destroyed.</p>
   </aside>
 </section>
@@ -497,6 +513,47 @@
   <aside class="notes">
     <p>The page now uses the model with hysteresis. The point moves around the B-H loop, and the total current is split into <span class="tex">i_c</span> and <span class="tex">i_m</span>. The peak of the total current no longer coincides with the peak of the flux; the current is a little earlier.</p>
     <p>Change the frequency and the voltage together, so that <span class="tex">V/f</span> stays constant. The loop keeps its size, but it is run through more often, so the power rises. Then switch back to the linear model: the loop closes to a line and <span class="tex">i_c</span> disappears.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Three-Phase Inductors">
+  <div class="sh"><div><div class="kicker"><b>AC Excitation, Mutual Inductance</b></div><h2>Three-Phase Inductors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c2_three_phase_inductor.html?embed" title="Three-phase inductor: three fluxes that need no return limb" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A three-phase inductor has one winding on each of three limbs, and an air gap in every limb. It is used as a line reactor in front of rectifiers and motor drives, and in filters.</p>
+    <p><strong>All three phases.</strong> Follow the green arrows. The three currents add up to zero at every moment, so the three fluxes do the same. What goes up in one limb comes down in the other two. A single-phase inductor needs a return path for its flux. Here every limb is the return path of the others, and one core with three limbs replaces three complete cores.</p>
+    <p><strong>Phase a only.</strong> Now the flux of limb a has to return through limbs b and c, half in each. It passes through their windings downwards. The mutual inductance is therefore negative: <span class="tex">L_s = 3.02</span> mH and <span class="tex">M = -1.51</span> mH for a gap of 2 mm. In limb a there is only two thirds of the flux that balanced currents would give.</p>
+    <p><strong>Air gap.</strong> Twice the gap means twice the reluctance, half the flux and half the inductance. The iron is taken as ideal, so only the gap counts.</p>
+  </aside>
+</section>
+
+<section class="slide" data-added data-title="Three-Phase Inductors: Inductance per Phase">
+  <div class="sh"><div><div class="kicker"><b>AC Excitation, Mutual Inductance</b></div><h2>Three-Phase Inductors: Inductance per Phase</h2></div></div>
+  <div class="body l-split even" style="--fs:.98">
+    <div class="txt">
+      <p class="t2">Fluxes add to zero in the yoke: <span class="tex">\mathcal{F} = \tfrac13 N\,(i_a+i_b+i_c)</span></p>
+      <p class="t2" data-step="1"><span class="tex">\lambda_a = N\,\dfrac{Ni_a-\mathcal{F}}{\mathcal{R}_g} = L_s i_a + M i_b + M i_c</span></p>
+      <p class="t2" data-step="1"><span class="tex">L_s = \dfrac23\,\dfrac{N^2}{\mathcal{R}_g}, \qquad M = -\dfrac13\,\dfrac{N^2}{\mathcal{R}_g}</span></p>
+      <p class="t2" data-step="2">Balanced: <span class="tex">i_b+i_c=-i_a \;\Rightarrow\; \lambda_a=(L_s-M)\,i_a</span></p>
+      <div class="callout" data-step="2"><span class="tex">L_{phase} = L_s - M = \dfrac{N^2}{\mathcal{R}_g}</span></div>
+      <p class="t3" data-step="3">60 turns, 20 cm², <span class="tex">g</span> = 2 mm: <span class="tex">\mathcal{R}_g = 796</span> kA/Wb, <span class="tex">L_{phase}</span> = <b>4.52 mH</b></p>
+      <p class="t3" data-step="3">At 50 Hz: <span class="tex">X = 1.42\ \Omega</span>. At 20 A peak: <span class="tex">B = 0.75</span> T</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C2_three_phase_magnetic_circuit.svg" alt="Magnetic circuit with three limbs between the upper and the lower yoke" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>The figure</strong> is the magnetic circuit of the core. Every limb has its MMF <span class="tex">Ni</span> and the reluctance of its gap, <span class="tex">\mathcal{R}_g = g/(\mu_0A)</span>. The yokes are ideal iron, so each of them is one node. <span class="tex">\mathcal{F}</span> is the magnetic potential between the two yokes.</p>
+    <p>The fluxes must add up to zero in the yoke, <span class="tex">\sum (Ni_k - \mathcal{F})/\mathcal{R}_g = 0</span>. This gives <span class="tex">\mathcal{F}</span> as the mean of the three MMFs.</p>
+    <p><strong>Click 1.</strong> Put <span class="tex">\mathcal{F}</span> into the flux linkage of phase a and sort by currents. The factor of <span class="tex">i_a</span> is the self inductance <span class="tex">L_s</span>, the factor of the other two is the mutual inductance <span class="tex">M</span>. It is negative because the flux of one limb returns through the others.</p>
+    <p><strong>Click 2.</strong> With balanced currents <span class="tex">\mathcal{F} = 0</span>. The two other currents together are <span class="tex">-i_a</span>, and phase a behaves like a single inductor <span class="tex">L_s - M</span>. Because <span class="tex">M</span> is negative, this is more than <span class="tex">L_s</span>: <span class="tex">\frac23 + \frac13 = 1</span>. One phase is enough for the calculation, with <span class="tex">N^2/\mathcal{R}_g</span> as if the other limbs were not there.</p>
+    <p><strong>Click 3.</strong> <span class="tex">\mathcal{R}_g = 0.002/(4\pi\cdot10^{-7}\cdot 0.002) = 796</span> kA/Wb and <span class="tex">L = 60^2/796\,000 = 4.52</span> mH. The flux density <span class="tex">B = \mu_0 N \hat{i}/g = 0.75</span> T is far below saturation.</p>
+    <p>If the same current flows in all three phases, <span class="tex">\lambda_a = (L_s + 2M)\,i = 0</span>. This core has almost no inductance for a common-mode current, only leakage. A common-mode choke needs a closed return path.</p>
   </aside>
 </section>
 

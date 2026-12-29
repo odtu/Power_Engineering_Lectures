@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buck and boost: the same three parts in another order</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// Both: 100 V input, average inductor current 10 A, ripple 3 A at D = 0.5 (ΔI = v·D·Ts/L), ideal parts, large C.
+const VD = 100, IL = 10, wave = (f, D, dI) => (f < D ? IL - dI / 2 + dI * f / D : IL + dI / 2 - dI * (f - D) / (1 - D));
+Anim({ w: 1000, h: 486, speed: .3,
+  controls: { D: ['Duty cycle D', .1, .8, .05, .5, ''] },
+  draw(g, t, p) {
+    const K = C4(g), { C } = g, D = p.D, f = (2 * t) % 1, on = f < D, u = t % 1;
+    const Vk = D * VD, Vb = VD / (1 - D), dk = 12 * D * (1 - D), db = 6 * D, ph = 170 * t, bg = '#f8f8f9';
+    [[0, 'Buck: steps down', Vk, 'V_o = D · V_d'], [510, 'Boost: steps up', Vb, 'V_o = V_d / (1 − D)']].forEach(([o, s, v, e]) => { K.card(o, 0, 490, 484, bg); g.text(s, o + 16, 21, { size: 23, bold: true }); g.text(e, o + 474, 21, { size: 21, align: 'right', color: C.blue }); });
+    const T = 78, B = 196, H = 137, W = (q, o, d = 1) => K.wire(q, o, d * ph, C.red, 3), clr = (a, b, c, d) => { g.ctx.fillStyle = bg; g.ctx.fillRect(a, b, c, d); };
+    const io = (o, v) => { K.dc([o + 74, B], [o + 74, T], C.ink, 20); g.text('V_d', o + 48, 124, { math: true, size: 21, color: C.blue, align: 'right' }); g.text('100 V', o + 50, 150, { size: 18, color: C.blue, align: 'right' }); clr(o + 379, H - 30, 26, 60); K.res([o + 392, T], [o + 392, B], C.ink, 3, 28); g.text('V_o', o + 412, 124, { math: true, size: 21, color: C.blue }); g.text(v.toFixed(0) + ' V', o + 412, 150, { size: 24, bold: true, color: C.blue }); K.cap([o + 330, T], [o + 330, B], C.ink, 3, 15); g.text('C', o + 310, 158, { math: true, size: 19, align: 'right' }); K.dot([o + 330, T], [o + 330, B]); };
+    { // buck: switch, diode, inductor
+      const o = 0, k = 196; W([[74, B], [74, T], [110, T]], on); W([[k, B], [74, B]], on); K.sw([106, T], [166, T], on); W([[164, T], [k, T]], on); W([[k, B], [k, T]], !on); K.diode([k, H + 16], [k, H - 16], !on, C.red, 12); W([[k, T], [392, T], [392, B], [k, B]], true); clr(222, T - 12, 80, 24); K.ind([216, T], [308, T], C.orange, 4, 1, 10); g.text('L', 262, T - 28, { math: true, size: 20, align: 'center', color: C.orange }); K.dot([k, T], [k, B]); io(o, Vk);
+    }
+    { // boost: inductor, switch, diode
+      const o = 510, k = o + 206; W([[o + 74, B], [o + 74, T], [k, T]], true); W([[k, B], [o + 74, B]], true); clr(o + 100, T - 12, 80, 24); K.ind([o + 94, T], [o + 186, T], C.orange, 4, 1, 10); g.text('L', o + 140, T - 28, { math: true, size: 20, align: 'center', color: C.orange }); W([[k, T], [k, H - 28]], on); W([[k, H + 28], [k, B]], on); K.sw([k, H - 30], [k, H + 30], on); W([[k, T], [o + 330, T]], !on); W([[o + 330, B], [k, B]], !on); K.diode([k + 42, T], [k + 76, T], !on, C.red, 12); W([[o + 330, T], [o + 392, T], [o + 392, B], [o + 330, B]], true); K.dot([k, T], [k, B]); io(o, Vb);
+    }
+    // currents: into the converter and out of it (into C and R)
+    [[0, dk, [(q) => (q < D ? wave(q, D, dk) : 0), (q) => wave(q, D, dk)], [IL * D, IL], ['chopped', 'smooth']], [510, db, [(q) => wave(q, D, db), (q) => (q < D ? 0 : wave(q, D, db))], [IL, IL * (1 - D)], ['smooth', 'chopped']]].forEach(([o, , fs, av, w]) => fs.forEach((fn, j) => {
+      const L = o + 66, wd = 290, z = 318 + 128 * j, h = 5.6, X = (q) => L + q * wd, q = []; g.arrow(L, z, L + wd + 14, z, C.ink, 1.4); g.arrow(L, z, L, z - 92, C.ink, 1.4);
+      for (let n = 0; n < 2; n++) { const a = fn(0), b = fn(D - 1e-6), c = fn(D), d = fn(1 - 1e-6); q.push([X(n / 2), z - h * a], [X((n + D) / 2), z - h * b], [X((n + D) / 2), z - h * c], [X((n + 1) / 2), z - h * d]); }
+      const smooth = w[j] === 'smooth'; g.poly([[X(0), z], ...q, [X(1), z]], smooth ? 'rgba(217,119,6,.16)' : 'rgba(207,10,44,.12)'); g.line(q, smooth ? C.orange : C.red, 3); g.line([[L, z - h * av[j]], [L + wd, z - h * av[j]]], C.ink, 1.8, [7, 5]);
+      g.text(j ? 'i_{out}' : 'i_{in}', L - 9, z - 78, { math: true, size: 22, align: 'right', color: smooth ? C.orange : C.red }); g.text(w[j], o + 372, z - 68, { size: 20, bold: true, color: smooth ? C.orange : C.red }); g.text('average', o + 372, z - 42, { size: 17, color: C.grey }); g.text(av[j].toFixed(1) + ' A', o + 372, z - 18, { size: 22, bold: true });
+      g.line([[X(u), z], [X(u), z - 86]], C.grey, 1.2, [4, 4]); g.circle(X(u), z - h * fn((2 * u) % 1), 5.5, smooth ? C.orange : C.red, '#fff', 2);
+    }));
+    [[0, IL * Vk], [510, VD * IL]].forEach(([o, P]) => K.say('in = out = **' + P.toFixed(0) + ' W**', o + 211, 466, { size: 20 }));
+  } });
+</script>
+</body>
+</html>

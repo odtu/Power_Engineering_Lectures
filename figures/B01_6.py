@@ -50,7 +50,7 @@ def decades():
 def flux_density():
     """one flux, two cross-sections"""
     f, ax = canvas(8.8, 6.4, (-3, 11.4), (-.9, 7.6)); solid(ax, [(0, 0), (5.95, 0), (5.95, 1.5), (5.2, 1.5), (5.2, 4.5), (5.95, 4.5), (5.95, 6), (0, 6)], [[(1.5, 1.5), (4.45, 1.5), (4.45, 4.5), (1.5, 4.5)]])
-    ax.plot([.75, 4.82, 4.82, .75, .75], [.75, .75, 5.25, 5.25, .75], color=BLUE, ls=(0, (5, 4)), lw=2, zorder=2.15); ax.annotate('', (3.4, 5.25), (3.0, 5.25), arrowprops=dict(arrowstyle='-|>', color=BLUE, mutation_scale=18), zorder=4); _t(ax, 2.9, 5.62, r'$\Phi = 1.25$ mWb', BLUE, fontsize=15, zorder=4)
+    ax.plot([.75, 4.82, 4.82, .75, .75], [.75, .75, 5.25, 5.25, .75], color=GREEN, ls=(0, (5, 4)), lw=2, zorder=2.15); ax.annotate('', (3.4, 5.25), (3.0, 5.25), arrowprops=dict(arrowstyle='-|>', color=GREEN, mutation_scale=18), zorder=4); _t(ax, 2.9, 5.62, r'$\Phi = 1.25$ mWb', GREEN, fontsize=15, zorder=4)
     lo, hi = coil3d(ax, 0, 1.5, 1.8, 4.3, 6); _t(ax, -1.9, 5.2, r'$\mathcal{F} = NI$', ORANGE, fontsize=19)
     note(ax, 'wide limb\n$A = 2500$ mm²\n$B = 0.5$ T', (.4, 1.2), (-1.9, .35), zorder=6, fontsize=15); note(ax, 'narrow limb\n$A = 1250$ mm²\n$B = 1.0$ T', (5.0, 3), (9.2, 3), zorder=6); return f
 
@@ -65,14 +65,14 @@ def magnet_cut():
 def flux_node():
     """flux at the node of a three-limb core"""
     f, ax = canvas(8.4, 5, (-2.4, 11.2), (-.4, 7.2)); solid(ax, [(0, 0), (8, 0), (8, 6), (0, 6)], [[(1.3, 1.3), (3.35, 1.3), (3.35, 4.7), (1.3, 4.7)], [(4.65, 1.3), (6.7, 1.3), (6.7, 4.7), (4.65, 4.7)]])
-    for p, n, o in ((((.65, 5.35), (2.9, 5.35)), r'$\Phi_1$', (1.7, 5.0)), (((4.9, 5.35), (7.2, 5.35)), r'$\Phi_3$', (6.0, 5.0)), (((4, 4.6), (4, 2.6)), r'$\Phi_2$', (4, 2.2))): vec(ax, *p, color=BLUE, lw=3); ax.texts[-1].set_zorder(4); _t(ax, *o, n, BLUE, fontsize=19, zorder=5)
+    for p, n, o in ((((.65, 5.35), (2.9, 5.35)), r'$\Phi_1$', (1.7, 5.0)), (((4.9, 5.35), (7.2, 5.35)), r'$\Phi_3$', (6.0, 5.0)), (((4, 4.6), (4, 2.6)), r'$\Phi_2$', (4, 2.2))): vec(ax, *p, color=GREEN, lw=3); ax.texts[-1].set_zorder(4); _t(ax, *o, n, GREEN, fontsize=19, zorder=5)
     ax.add_patch(Circle((4, 5.35), 1.02, fc=RED, alpha=.1, ec='none', zorder=4)); ax.add_patch(Circle((4, 5.35), 1.02, fc='none', ec=RED, lw=1.8, ls=(0, (4, 3)), zorder=5)); coil3d(ax, 0, 1.3, 1.6, 4.3, 6, lead=1.3); note(ax, 'closed\nsurface', (4.75, 6.05), (9.9, 6.2), RED, zorder=7); return f
 
 @fig('EE361/B01_bars')
 def bars():
     """the same bar as a resistor and as a reluctance"""
     f, ax = canvas(8.8, 7.2, (-1.4, 12), (-.2, 10.6))
-    for y, fc, end, c, flow, drive, mat, eq in ((7.6, COPPER, '#f3cfa8', RED, '$I$', '$V$', r'copper, $\sigma$', r'$R = \dfrac{l}{\sigma A}$'), (2.6, STEEL, STEEL_TOP, BLUE, r'$\Phi$', r'$\mathcal{F}$', r'iron, $\mu$', r'$\mathcal{R} = \dfrac{l}{\mu A}$')):
+    for y, fc, end, c, flow, drive, mat, eq in ((7.6, COPPER, '#f3cfa8', RED, '$I$', '$V$', r'copper, $\sigma$', r'$R = \dfrac{l}{\sigma A}$'), (2.6, STEEL, STEEL_TOP, GREEN, r'$\Phi$', r'$\mathcal{F}$', r'iron, $\mu$', r'$\mathcal{R} = \dfrac{l}{\mu A}$')):
         cylinder(ax, 1, 7, y, .95, fc=fc, end=end); vec(ax, (-1.1, y), (.55, y), flow, c, at=.4, off=(0, 17), lw=3.2); vec(ax, (7.35, y), (8.8, y), '', c, lw=3.2); ax.texts[-1].set_zorder(8); _t(ax, 3.9, y, mat, zorder=8); _t(ax, 7, y, '$A$', zorder=8)
         dim(ax, 1, 7, y - 1.45, '$l$', above=False); ax.annotate('', (7, y + 1.4), (1, y + 1.4), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.6, mutation_scale=15)); _t(ax, 4, y + 1.95, drive, fontsize=21); _t(ax, 10.5, y, eq, fontsize=23)
     return f

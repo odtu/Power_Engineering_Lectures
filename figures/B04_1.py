@@ -28,14 +28,6 @@ def rel(): return inductance('L')
 @fig('EE361/B04_mutual_torque')
 def mut(): return inductance('M')
 
-@fig('EE361/B04_coupling')
-def coupling():
-    f, ax = canvas(9, 6, (0, 12), (0, 8)); X = (.1, 4.6, 9.1); W = 2.8
-    for x, t, s, c in zip(X, ('Electrical', 'Coupling', 'Mechanical'), ('$R,\\ L$', 'magnetic field\n$W\'_{mag}$', '$M,\\ B,\\ K$'), (BLUE, INK, ORANGE)): box(ax, x, 3, W, 2.6, '', color=c); ax.text(x + W / 2, 4.95, t, ha='center', va='center', fontweight='bold', color=c); ax.text(x + W / 2, 3.95, s, ha='center', va='center', color=c)
-    for x, a, b, ca, cb in ((2.9, '$i$', '$e$', RED, BLUE), (7.4, '$T$', r'$\omega$', ORANGE, INK)): vec(ax, (x + .05, 4.9), (x + 1.65, 4.9), color=ca); ax.text(x + .82, 5.25, a, color=ca, ha='center'); vec(ax, (x + 1.65, 3.7), (x + .05, 3.7), color=cb); ax.text(x + .82, 3.45, b, color=cb, ha='center', va='top')
-    vec(ax, (1.5, 7.3), (1.5, 5.65), color=BLUE); ax.text(1.75, 6.7, '$V_o$', color=BLUE); vec(ax, (10.5, 7.3), (10.5, 5.65), color=ORANGE); ax.text(10.75, 6.7, 'load', color=ORANGE)
-    vec(ax, (1.5, 2.95), (1.5, 1.6), color=GREY, lw=2); ax.text(1.5, 1.4, 'heat $i^2R$', color=GREY, ha='center', va='top'); vec(ax, (10.5, 2.95), (10.5, 1.6), color=GREY, lw=2); ax.text(10.5, 1.4, 'friction', color=GREY, ha='center', va='top'); return f
-
 # ---------- force on a wire ----------
 @fig('EE361/B04_wire_force')
 def wire_force():
@@ -113,37 +105,6 @@ def ripple():
     a.set_xlim(0, 360); a.set_ylim(0, 1.68); a.set_xticks(range(0, 361, 90)); a.set_xlabel('Rotor angle (°)'); a.set_ylabel('$T$ / mean'); a.legend([f'{n} coil{"s" * (n > 1)}' for n in (1, 2, 4, 12)], ncol=4, loc='lower center', bbox_to_anchor=(.5, 1.0), frameon=False, handlelength=1.3, columnspacing=1.4, fontsize=16)
     n = np.arange(1, 17); r = 100 * np.pi / 2 / n * np.tan(np.pi / 4 / n); b.semilogy(n, r, 'o', color=INK, ms=7); x = np.linspace(1, 16, 200); b.semilogy(x, 100 * np.pi ** 2 / 8 / x ** 2, color=GREY, lw=1.6, ls=(0, (5, 4))); b.set_xlabel('Number of coils $n$'); b.set_ylabel('Ripple (%)'); b.set_yticks([1, 10, 100], ['1', '10', '100']); b.set_ylim(.35, 250); b.set_xticks([1, 2, 4, 8, 12, 16]); b.minorticks_off()
     b.text(6.2, 11, r'$\approx\pi^2/8n^2$', color=GREY); [(q.spines[['top', 'right']].set_visible(False), q.grid(color=SOFT), q.set_axisbelow(True)) for q in (a, b)]; return f
-
-# ---------- commutation ----------
-@fig('EE361/B04_commutation_steps')
-def commutation_steps():
-    """one coil between two commutator segments while the brush passes. Each of the two paths brings the current I_c"""
-    f, axs = plt.subplots(3, 1, figsize=(7.4, 8.6), gridspec_kw=dict(hspace=.06))
-    for ax, s, n, i in zip(axs, (0, .5, 1), ('before', 'short-circuited', 'after'), (1, 0, -1)):
-        ax.set_xlim(-.4, 11.2); ax.set_ylim(-.75, 3.35); ax.set_aspect('equal'); ax.axis('off'); W = 1.8; x0 = 1.0; hot = int(s == .5)
-        for k in range(3): ax.add_patch(Rectangle((x0 + k * W, .75), W - .12, .5, fc=COPPER, ec=INK, lw=1.4))
-        c = [x0 + k * W + (W - .12) / 2 for k in range(3)]; mid = lambda k: (c[k] + c[k + 1]) / 2
-        for k in range(2):
-            m = mid(k); col = RED if k == 0 else INK; ax.plot([c[k], c[k], m - .5], [1.25, 1.9, 1.9], color=col, lw=2.4); ax.plot([m + .5, c[k + 1], c[k + 1]], [1.9, 1.9, 1.25], color=col, lw=2.4)
-            u = np.linspace(0, 3 * np.pi, 120); ax.plot(m - .5 + u / (3 * np.pi), 1.9 + .28 * abs(np.sin(u)), color=col, lw=2.4)
-        ax.plot([x0 - .75, c[0]], [1.9, 1.9], color=INK, lw=2.4); ax.plot([c[2], c[2] + 1.4], [1.9, 1.9], color=INK, lw=2.4)
-        b = c[1] - .84 - s * W; b = {0: c[1] - .84, .5: mid(0) - .84, 1: c[0] - .84}[s]; ax.add_patch(Rectangle((b, .16), W - .12, .56, fc='#555555', ec=INK, lw=1.4)); ax.annotate('', (b + .84, -.62), (b + .84, .14), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.4, mutation_scale=18, shrinkA=0, shrinkB=0)); ax.text(b + 1.05, -.42, '$2I_c$', color=RED, ha='left', va='center')
-        if i: ax.annotate('', (mid(0) + i * .55, 2.55), (mid(0) - i * .55, 2.55), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.6, mutation_scale=19, shrinkA=0, shrinkB=0)); ax.text(mid(0), 2.98, '$i=+I_c$' if i > 0 else '$i=-I_c$', color=RED, ha='center', va='center')
-        else: ax.text(mid(0), 2.62, '$i\\rightarrow 0$', color=RED, ha='center', va='center')
-        ax.text(8.3, 1.9, n, ha='left', va='center', fontweight='bold')
-        if s == 0: ax.annotate('', (9.6, .85), (7.9, .85), arrowprops=dict(arrowstyle='-|>', color=GREY, lw=2, mutation_scale=16)); ax.text(8.75, .62, 'rotation', color=GREY, ha='center', va='top', fontsize=15)
-    return f
-def commutate(beta, n=200000, e=0.):
-    """L di/dt + R_b [(I+i)/(1-x) - (I-i)/x] = -e, x = t/T: brush contact resistance shared by the two contact areas; beta = R_b T / L"""
-    from scipy.integrate import solve_ivp
-    g = lambda x, i: -beta * ((1 + i) / (1 - x) - (1 - i) / x) - e
-    x0, x1 = 1e-6, 1 - 1e-5; s = solve_ivp(g, (x0, x1), [1 - 2 * x0], method='Radau', rtol=1e-8, atol=1e-10, dense_output=True); x = np.linspace(x0, x1, 4000); return x, s.sol(x)[0]
-@fig('EE361/B04_commutation')
-def commutation():
-    n, D, wb, Lc, Ic = 1500, .1, .010, 60e-6, 12.5; v = np.pi * D * n / 60; T = wb / v; Rb = 1. / (2 * Ic); beta = Rb * T / Lc; print('T_c ms', T * 1e3, 'beta', beta, 'reactance voltage', Lc * 2 * Ic / T)
-    f, ax = plot(8.2, 6.6, 'Time / commutation time $T_c$', 'Coil current $i\\,/\\,I_c$'); x = np.linspace(0, 1, 5); ax.plot([-.25, 0], [1, 1], color=RED); ax.plot([1, 1.3], [-1, -1], color=RED); ax.plot(x, 1 - 2 * x, color=GREEN); q, i = commutate(beta); ax.plot(q, i, color=RED); ax.plot([1, 1], [i[-1], -1], color=RED, ls=(0, (2, 2))); q2, i2 = commutate(beta / 3); ax.plot(q2, i2, color=ORANGE); ax.plot([1.0, 1.0], [i2[-1], -1], color=ORANGE, lw=1.6, ls=(0, (2, 2)))
-    print('left at the end', i[-1], i2[-1]); ax.axvspan(0, 1, color=GREY, alpha=.09, lw=0); ax.axhline(0, color=INK, lw=1); ax.set_xlim(-.25, 1.3); ax.set_ylim(-1.2, 1.25); ax.set_yticks([-1, 0, 1]); ax.set_xticks([0, .5, 1])
-    note(ax, 'ideal, or with interpoles', (.7, -.4), (.36, -.82), GREEN); note(ax, 'with coil inductance', (.75, np.interp(.75, q, i)), (.2, -.3), RED); note(ax, 'three times the speed', (.55, np.interp(.55, q2, i2)), (.62, 1.1), ORANGE); note(ax, 'spark', (1.0, (i2[-1] - 1) / 2), (1.17, -.1), PURPLE); return f
 
 # ---------- machine constant ----------
 @fig('EE361/B04_pole_flux')

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resonant dc link: the voltage returns to zero in every cycle</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// Vs = 1, Z0 = 1, ω0 = 1, load current Io = 0.7. S stays closed until iL = Io + dI; then vC swings; at vC = 0 the diode conducts and S closes again
+const IO = .7; let key = '', M;
+function solve(dI, r) {
+  const k = dI + '/' + r; if (k === key) return M; key = k; const h = .004, S = []; let i = IO + dI, v = 0, on = false, t = 0, hard = 0, cyc = 0, up = false, wait = 0, vmin = 0;
+  for (let n = 0; n < 90000 && cyc < 4; n++) {
+    if (on) { v = 0; i += h * (1 - r * i); if (i >= IO + dI) { on = false; up = false; cyc++; } }
+    else { const a = 1 - r * i - v; i += h * a; const dv = i - IO; v += h * dv; if (dv < 0) up = true; if (v <= 0 && up) { v = 0; on = true; } else if (up && dv > 0 && v > 0) { hard = v; on = true; } }
+    if (n % 5 === 0 || on !== (S.length && S[S.length - 1][3])) S.push([t, i, v, on]); t += h; }
+  return (M = { S, hard, end: t, top: Math.max(...S.map((s) => s[2])) });
+}
+Anim({ w: 1220, h: 480,
+  controls: { d: ['Extra current when S opens', 0, .8, .05, .6, ' V<sub>s</sub>/Z<sub>0</sub>'], r: ['Loss R / Z<sub>0</sub>', 0, .2, .02, .06, ''] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, m = solve(p.d, p.r), T = (t * 2.2) % (m.end + 1.5), k = Math.max(0, m.S.findIndex((s) => s[0] >= Math.min(T, m.S[m.S.length - 1][0]))), [, i, v, on] = m.S[k], net = i - IO, yt = 70, yb = 320, s = 60 * t;
+    C11.el(g, 'V', 60, yt, 60, yb); g.text('+', 60, 185, { size: 18, align: 'center' }); g.text('−', 60, 206, { size: 18, align: 'center' }); g.text('V_s', 34, 195, { math: true, size: 23, color: C.blue, align: 'right' }); C11.el(g, 'R', 60, yt, 160, yt); C11.el(g, 'L', 160, yt, 290, yt); g.line([[290, yt], [560, yt]], C.ink, 2.4); g.line([[60, yb], [560, yb]], C.ink, 2.4); C11.el(g, 'C', 290, yt, 290, yb); C11.el(g, 'S', 385, yt, 385, yb, { closed: on, c: on ? C.green : C.ink }); C11.el(g, 'D', 470, yb, 470, yt, { fill: on && net < 0 ? C.red : '#fff' }); C11.el(g, 'I', 560, yt, 560, yb, { c: C.red }); C11.dots(g, [290, yt], [385, yt], [470, yt], [290, yb], [385, yb], [470, yb]);
+    g.text('R', 110, 42, { math: true, size: 22, align: 'center' }); g.text('L_r', 225, 42, { math: true, size: 22, align: 'center' }); g.text('C_r', 262, 195, { math: true, size: 22, align: 'right' }); g.text('S', 364, 195, { math: true, size: 23, align: 'right', color: on ? C.green : C.ink }); g.text('I_o', 592, 195, { math: true, size: 23, color: C.red, align: 'center' }); g.text('inverter and load', 560, 348, { size: 18, align: 'center' }); g.text(on ? 'link voltage 0: the inverter switches without loss' : 'S open: L_r and C_r swing', 290, 392, { size: 21, bold: true, align: 'center', color: on ? C.green : C.purple });
+    const br = on ? (net >= 0 ? 385 : 470) : 290, il = [[br, yb], [60, yb], [60, yt], [br, yt]]; C11.path(g, i >= 0 ? il : il.reverse(), s, Math.min(1, Math.abs(i) / 1.4)); C11.path(g, [[br, yt], [560, yt], [560, yb], [br, yb]], s, .5); C11.path(g, net >= 0 ? [[br, yt], [br, yb]] : [[br, yb], [br, yt]], s, Math.min(1, Math.abs(net) / 1.1));
+    const X = 720, W = 440, E = Math.max(22, m.end), a = g.axes(X, 34, W, 190, [0, E], [0, 2.5], '', ''), b = g.axes(X, 275, W, 170, [0, E], [-.6, 2.1], 't', ''); let z = null; const bands = []; for (const q of m.S) { if (q[3] && z === null) z = q[0]; if (!q[3] && z !== null) { bands.push([z, q[0]]); z = null; } } if (z !== null) bands.push([z, m.end]); x.globalAlpha = .16; for (const [q, r] of bands) g.poly([[a.X(q), 34], [a.X(r), 34], [a.X(r), 445], [a.X(q), 445]], C.green); x.globalAlpha = 1;
+    for (const [f, y, n] of [[a, 1, 'V_s'], [a, 2, '2V_s'], [b, IO, 'I_o'], [b, IO + p.d, '']]) { g.line([f.at(0, y), f.at(E, y)], C.light, 1.4, [5, 5]); if (n) g.text(n, X - 10, f.Y(y), { math: true, size: 20, align: 'right' }); }
+    const done = m.S.slice(0, k + 1); g.line(m.S.map((q) => a.at(q[0], q[2])), C.light, 1.8); g.line(m.S.map((q) => b.at(q[0], q[1])), C.light, 1.8); g.line(done.map((q) => a.at(q[0], q[2])), C.blue, 3.2); g.line(done.map((q) => b.at(q[0], q[1])), C.red, 3.2); a.dot(m.S[k][0], v, C.blue); b.dot(m.S[k][0], i, C.red); g.text('v_C', X + 18, 24, { math: true, size: 24, color: C.blue }); g.text('i_L', X + 18, 264, { math: true, size: 24, color: C.red }); g.text('green: S closed, v_C = 0', X + W, 24, { size: 18, align: 'right', color: C.green });
+    this.m = m;
+  },
+  info() { const m = this.m; return m.hard > .02 ? `<b style="color:#cf0a2c">Too little stored current:</b> the losses stop v<sub>C</sub> at ${m.hard.toFixed(2)} V<sub>s</sub>. It does not reach zero, and closing S short-circuits the charged capacitor.` : `The extra current covers the loss, v<sub>C</sub> returns to <b>zero</b>. The price is the peak: <b>${m.top.toFixed(2)} V<sub>s</sub></b> across every inverter switch.`; },
+});
+</script>
+</body>
+</html>

@@ -33,7 +33,10 @@
   html body.embed .wrap.pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   body.embed .plot svg,body:not(.embed) .plot svg{height:100%}
   body.embed .controls .buttons{flex-wrap:nowrap} body.embed .more .buttons{flex-wrap:wrap}
-  @media (max-height:535px){ body.embed #svgC{max-height:calc(100vh - 262px)} }
+  @media (max-height:535px){ body.embed #svgC{max-height:calc(100vh - 194px)} }
+  /* in a slide the sentence stands under the curves; the picture gets the room */
+  body.embed .curves > .explain{flex:none;min-height:58px}
+  body.embed .more .lbl{min-width:40px}
   #svgP{flex:none}
   #iV,#iL,#iN,#iF{min-width:60px}
 </style>
@@ -88,7 +91,7 @@
 (function () {
   // ---------- page and drawing helpers (SVG as text, one unit = one pixel in the slide) ----------
   const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), EMB = q.has('embed');
-  if (EMB) document.body.classList.add('embed');
+  if (EMB) { document.body.classList.add('embed'); document.querySelector('.curves').append($('explain')); $('morebox').prepend($('loadBtns')); }
   $('more').onclick = () => $('more').classList.toggle('on', $('morebox').classList.toggle('open'));
   const D2R = Math.PI / 180, r1 = v => Math.round(v * 10) / 10;
   const sb = (a, b, c = '') => `${a}<tspan dy="4" font-size="80%">${b}</tspan><tspan dy="-4">${c || '&#8203;'}</tspan>`;
@@ -284,7 +287,7 @@
     g += T(4, A[0] - 10, sb('Current I', 'a', ' (A)'), {w: 700, c: CI}) + T(4, B[0] - 10, 'Speed (rpm)', {w: 700, c: CN});
     if (sim) {
       const p = sim.pts.filter(a => a[0] <= S.simT + 1e-9), e = p[p.length - 1];
-      g += L(X0, Yi(cur.I), X1, Yi(cur.I), CI, 1.4, '5 5') + (cur.I > .06 * top ? T(X1 - 4, Yi(cur.I) - 7, `running ${fmt(cur.I, 3)} A`, {a: 'end', c: CI}) : '');
+      g += L(X0, Yi(cur.I), X1, Yi(cur.I), CI, 1.4, '5 5') + (cur.I > .06 * top ? T(X0 + 14, Yi(cur.I) - 6, `running ${fmt(cur.I, 3)} A`, {c: CI}) : '');
       if (S.lim && cur.I < 16) g += L(X0, Yi(ILIM), X1, Yi(ILIM), '#222', 1.4, '3 4') + T(X1 - 4, Yi(ILIM) - 7, `limit ${ILIM} A`, {a: 'end'});
       g += PL_(p.map(a => [X(a[0]), Yi(a[1])]), CI, 3) + PL_(p.map(a => [X(a[0]), Yn(a[2] * RPM)]), CN, 3);
       if (e[0] > 0.12 && !S.lim) g += T(X(0.03) + 14, Yi(sim.ipk) + 14, `peak ${fmt(sim.ipk, 3)} A`, {w: 700, c: CI});

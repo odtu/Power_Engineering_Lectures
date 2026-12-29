@@ -200,16 +200,22 @@
 
 <section class="slide" data-title="Clarke Transformation">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2><a href="https://en.wikipedia.org/wiki/Edith_Clarke" target="_blank" rel="noopener">Clarke</a> Transformation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t1">(a-b-c) to <span class="tex">\alpha \beta</span> Transformation</p>
       <h3>From three-phase to two orthogonal phase transformation</h3>
       <p class="t2" data-step="1">Main Idea: In a balanced three-phase system, <span class="tex">I_a + I_b + I_c =0</span>  so there is redundant information and system can be reduced to two variables.</p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_clarke_plane.html?embed" title="Three currents with the sum zero lie in one plane" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
-    <p>In a star connection without neutral wire the third current is known from the other two, <span class="tex">I_c=-I_a-I_b</span>. Three numbers carry the information of only two. Two numbers are the components of a vector in a plane, so we can replace the three phases by two orthogonal axes.</p>
-    <p>This saves a current sensor and one controller. The name comes from Edith Clarke; the link leads to her biography.</p>
+    <p>In a star connection without neutral wire the third current is known from the other two, <span class="tex">I_c=-I_a-I_b</span>. Three numbers carry the information of only two.</p>
+    <p>The figure shows this in space. Each current has its own axis, and the three values together are one point. The coloured path goes <span class="tex">i_a</span> along the red axis, then <span class="tex">i_b</span> parallel to the orange axis, then <span class="tex">i_c</span> parallel to the blue axis. Because the sum is zero, the point always stays in the purple plane. With balanced currents it moves on a circle.</p>
+    <p>In a plane two axes are enough. Clarke chooses <span class="tex">\alpha</span> along phase <span class="tex">a</span> and <span class="tex">\beta</span> at <span class="tex">90°</span> to it.</p>
+    <p>Move the slider and look straight down on the plane. The axes <span class="tex">a</span>, <span class="tex">b</span> and <span class="tex">c</span> now appear <span class="tex">120°</span> apart. This is the usual vector diagram of a three-phase system.</p>
+    <p>The transformation saves a current sensor and one controller. The name comes from Edith Clarke; the link leads to her biography.</p>
   </aside>
 </section>
 
@@ -278,13 +284,22 @@
 
 <section class="slide" data-title="Park Transformation">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Park Transformation</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.1">
     <div class="txt">
       <p class="t1">(or D-Q Transformation)</p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_park_frames.html?embed" title="The current vector seen from the stator and from the rotor" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
-    <p>The Park transformation goes one step further: it looks at the vector from a coordinate system that turns with the rotor. The axis <span class="tex">d</span> (direct) lies on the rotor flux, the axis <span class="tex">q</span> (quadrature) is <span class="tex">90°</span> ahead. The transformed quantities are often called <span class="tex">dq</span> quantities.</p>
+    <p>The Park transformation looks at the current vector from a coordinate system that turns with the rotor. The axis <span class="tex">d</span> (direct) lies on the rotor flux, the axis <span class="tex">q</span> (quadrature) is <span class="tex">90°</span> ahead.</p>
+    <p>Both sides of the figure show the same machine at the same moment.</p>
+    <ul>
+    <li><strong>Left, seen from the stator:</strong> the magnet turns, and the current vector <span class="tex">i</span> turns with it. Its projections <span class="tex">i_\alpha</span> and <span class="tex">i_\beta</span> alternate.</li>
+    <li><strong>Right, seen from the rotor:</strong> the magnet and the vector stand still, and the stator turns backwards. The projections <span class="tex">i_d</span> and <span class="tex">i_q</span> are two constant numbers.</li>
+    </ul>
+    <p>The dots and crosses are the present currents in the three phase windings. The slider changes the angle between the vector and the <span class="tex">d</span> axis. At <span class="tex">90°</span> only <span class="tex">i_q</span> is left.</p>
   </aside>
 </section>
 
@@ -381,14 +396,19 @@
 
 <section class="slide" data-title="Clarke and Park Transformations">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Clarke and Park Transformations</h2></div></div>
-  <div class="body l-fig">
+  <div class="body l-fig" style="--fs:1.1">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/5866535e414fb5c4d35ed4cb/1483101083243/ClarkePark_Animation?format=500w" alt="Clarke and Park Transformations" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/5866535e414fb5c4d35ed4cb/1483101083243/ClarkePark_Animation?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/a09_clarke_park.html?embed" title="Clarke and Park transformations" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The animation shows the same rotating vector three times. In the first row it is built from the three phase currents. In the second row it has the components <span class="tex">i_\alpha</span> and <span class="tex">i_\beta</span>. In the third row the axes turn together with the vector, and its components are flat lines.</p>
-    <p>Follow one row from left to right: the projections in the circle are the values of the curves.</p>
+    <p>The figure shows the same rotating vector in three descriptions, one below the other.</p>
+    <ul>
+    <li><strong>a b c:</strong> the vector is built from the three phase currents along their axes.</li>
+    <li><strong>α β:</strong> it has two components on fixed axes. They still alternate.</li>
+    <li><strong>d q:</strong> the axes turn together with the vector, and its components are flat lines.</li>
+    </ul>
+    <p>The slider &quot;Frame speed&quot; shows what happens if the axes do not turn with the current. At 0 % the frame stands still, and <span class="tex">d</span> and <span class="tex">q</span> alternate just like <span class="tex">\alpha</span> and <span class="tex">\beta</span>. At 90 % they alternate slowly, with the difference frequency. Only at 100 % are they constant. This is why the transformation needs the angle of the rotor.</p>
   </aside>
 </section>
 
@@ -511,23 +531,23 @@
 
 <section class="slide" data-title="Whole Workflow">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>Whole Workflow</h2></div></div>
-  <div class="body l-fig">
+  <div class="body l-fig" style="--fs:1.1">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" alt="Whole Workflow" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
-      <figure class="fig"><img loading="lazy" src="../img/foc_workflow.svg" alt="Whole Workflow" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_foc_chain.html?embed" title="Whole workflow of field oriented control with all signals" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>Read the chain from left to right:</p>
+    <p>The figure is the whole loop with the signals at every point. It is a simulation of a permanent magnet motor. At the middle of each window the torque command <span class="tex">i_q^*</span> steps from 4 A to 10 A. The dashed line in the window of <span class="tex">i_d</span> and <span class="tex">i_q</span> is the command.</p>
+    <p>Start at the motor and follow the arrows:</p>
     <ol>
-    <li>Measure the phase currents.</li>
-    <li>Clarke: three AC values become two.</li>
-    <li>Park: two AC values become two DC values.</li>
-    <li>Two PI controllers compare <span class="tex">i_d</span> and <span class="tex">i_q</span> with their references.</li>
+    <li>Measure the phase currents <span class="tex">i_a</span>, <span class="tex">i_b</span>, <span class="tex">i_c</span>.</li>
+    <li>Clarke: three alternating values become two.</li>
+    <li>Park: with the rotor angle <span class="tex">\theta</span> the two alternating values become <span class="tex">i_d</span> and <span class="tex">i_q</span>.</li>
+    <li>Two PI controllers compare <span class="tex">i_d</span> and <span class="tex">i_q</span> with the commands and give <span class="tex">v_d</span> and <span class="tex">v_q</span>.</li>
     <li>Inverse Park: back to the stationary frame.</li>
     <li>Inverse Clarke and PWM, or space vector modulation directly from <span class="tex">\alpha\beta</span>.</li>
     </ol>
-    <p>The bars at the bottom show in which frame each step works. Only the controllers are in the rotating frame. All of this runs in a microcontroller in each switching period, for example 10 000 times per second.</p>
+    <p>Only the purple part works in the rotating frame. There the command is a step, and the PI controller has no error after a short time. Increase the frequency: the curves on the right become faster, those on the left keep their shape. All of this runs in every switching period, typically every 50 to 100 µs.</p>
   </aside>
 </section>
 
@@ -990,14 +1010,20 @@
 
 <section class="slide" data-title="PWM Generation">
   <div class="sh"><div><div class="kicker"><b>Other PWM Techniques-FOC</b></div><h2>PWM Generation</h2></div></div>
-  <div class="body l-fig">
+  <div class="body l-fig" style="--fs:1.1">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58feacf5d482e9da38497463/1493085606567/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58feacf5d482e9da38497463/1493085606567/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_svpwm_period.html?embed" title="One switching period of space vector PWM" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The animation shows everything together: the reference vector, its two neighbours, the three control voltages with the carrier, the gate signals and the circuit in its present state.</p>
-    <p>Watch what happens when the vector passes <span class="tex">60°</span>, <span class="tex">120°</span> and so on. One of the two neighbours is replaced by the next one, and another leg becomes the one with the longest or the shortest pulse. No jump occurs in the duty ratios.</p>
+    <p>The figure shows one switching period in slow motion.</p>
+    <ul>
+    <li><strong>Left:</strong> the present state of the three legs. Each leg connects its phase to the upper or to the lower rail.</li>
+    <li><strong>Right:</strong> the pulses of the three legs. The line moves through the period.</li>
+    <li><strong>Middle:</strong> the average of all vectors applied so far. During <span class="tex">v_1</span> it moves to the right, during <span class="tex">v_3</span> in the direction of <span class="tex">60°</span>. During the zero vectors <span class="tex">v_0</span> and <span class="tex">v_7</span> it waits.</li>
+    </ul>
+    <p>At the end of the period the average is exactly at <span class="tex">v_{ref}</span>. The motor inductance reacts only to this average.</p>
+    <p>Change the angle: at <span class="tex">60°</span>, <span class="tex">120°</span> and so on one of the two neighbours is replaced by the next one. At exactly <span class="tex">60°</span> one vector alone is enough. Reduce the length: the active vectors become shorter and the zero vectors longer. The sequence always starts and ends with <span class="tex">v_0</span> and has <span class="tex">v_7</span> in the middle, so each leg switches on and off only once.</p>
   </aside>
 </section>
 

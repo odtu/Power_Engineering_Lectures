@@ -65,7 +65,7 @@
     <div class="buttons" id="pres"><button id="pA">Buck filter</button><button id="pB">High ripple</button><button id="pC">AC, no DC</button></div>
     <div class="buttons" id="corebar"><span class="lbl">Core</span><span id="cores" class="buttons"></span></div>
     <div class="slider"><label for="N">Turns N = <span id="Nv"></span></label><input id="N" type="range" min="1" max="150" step="1"></div>
-    <div class="buttons"><button id="bMin">N = N<sub>min</sub></button><button id="bOpt">Lowest loss</button></div>
+    <div class="buttons" id="picks"><button id="bMin">N = N<sub>min</sub></button><button id="bOpt">Lowest loss</button></div>
     <button id="more">More</button>
     <div class="more" id="morebox">
       <div class="slider"><label for="L">L = <span id="Lv"></span></label><input id="L" type="range" min="1" max="3" step="any"></div>
@@ -144,7 +144,7 @@
   let playing = q.get('play') !== '0', ph = 0, last = null;
   const VIEW = q.get('view');                            // 'core': flux density and gap over N instead of the losses
   // settings used less often go behind "More": the cores, or the presets when the page is about the core
-  if (EMB) $('morebox').prepend($(VIEW === 'core' ? 'pres' : 'corebar'));
+  if (EMB) { $('morebox').prepend($('picks')); $('morebox').prepend($(VIEW === 'core' ? 'pres' : 'corebar')); }
   const CF = 'var(--vx)', CC = 'var(--cu)', CR = 'var(--on)';                     // flux and core loss, winding, limits
   const W = v => v >= 1 ? v.toFixed(2) + ' W' : (v * 1e3).toFixed(v >= 0.1 ? 0 : 1) + ' mW';
 
@@ -359,10 +359,11 @@
   $('cores').addEventListener('click', e => { const k = e.target.closest('button')?.dataset.c; if (k) { coreKey = k; compute(); } });
   $('bMin').onclick = () => { autoN = 'min'; compute(); };
   $('bOpt').onclick = () => { autoN = 'opt'; compute(); };
-  const preset = (o) => { setL(o.L); IIn.value = o.I; dIIn.value = o.dI; FIn.value = o.f; coreKey = o.c; autoN = o.n; compute(); };
-  $('pA').onclick = () => preset({L: 100, I: 5, dI: 1.5, f: 100, c: 'E32', n: 'min'});
-  $('pB').onclick = () => preset({L: 100, I: 4, dI: 8, f: 100, c: 'E32', n: 'opt'});
-  $('pC').onclick = () => preset({L: 300, I: 0, dI: 4, f: 50, c: 'E25', n: 'opt'});
+  const preset = (o) => { setL(o.L); IIn.value = o.I; dIIn.value = o.dI; FIn.value = o.f; coreKey = o.c; autoN = o.n; compute(); ['pA', 'pB', 'pC'].forEach(id => $(id).classList.toggle('on', id === o.b)); };
+  [LIn, IIn, dIIn, FIn].forEach(el => el.addEventListener('input', () => ['pA', 'pB', 'pC'].forEach(id => $(id).classList.remove('on')))); if (location.search.replace(/[?&](embed|view=\w+)/g, '') === '') $('pA').classList.add('on');
+  $('pA').onclick = () => preset({b: 'pA', L: 100, I: 5, dI: 1.5, f: 100, c: 'E32', n: 'min'});
+  $('pB').onclick = () => preset({b: 'pB', L: 100, I: 4, dI: 8, f: 100, c: 'E32', n: 'opt'});
+  $('pC').onclick = () => preset({b: 'pC', L: 300, I: 0, dI: 4, f: 50, c: 'E25', n: 'opt'});
 
   // ---------- quiz ----------
   const QZ = [

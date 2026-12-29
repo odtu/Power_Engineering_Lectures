@@ -23,13 +23,13 @@ Anim({
     const s = state(p), ox = 40, oy = 250, k = 235, V = [ox + k * s.V, oy], E = [ox + k * s.E * Math.cos(s.d), oy - k * s.E * Math.sin(s.d)], ki = 120, I = [ox + ki * p.I * Math.cos(s.th), oy + ki * p.I * Math.sin(s.th)];
     g.arc(ox, oy, k * s.E, -.12, 1.0, C.light, 1.6); g.line([[ox + k, oy - 12], [ox + k, oy + 12]], C.grey, 1.4); if (Math.abs(s.V - 1) > .2) g.text('1 pu', ox + k, oy + 26, { size: 15, align: 'center', color: C.grey });
     g.arrow(...[ox, oy], ...V, C.blue, 4); g.arrow(...V, ...E, C.purple, 3); g.arrow(ox, oy, ...E, C.blue, 4); g.arrow(ox, oy, ...I, C.red, 4);
-    g.text('V_t', V[0] - 26, oy + 22, { math: true, color: C.blue, size: 24, align: 'center' }); g.text('E_f', E[0] + 6, E[1] - 20, { math: true, color: C.blue, size: 24 });
+    g.text('V_t', s.V < .5 && s.th > 0 ? 20 : V[0] - 26, oy + 22, { math: true, color: C.blue, size: 24, align: 'center' }); g.text('E_f', E[0] + 6, E[1] - 20, { math: true, color: C.blue, size: 24 });
     if (p.I > .1) { g.text('I_a', I[0] + 10, I[1] + (s.th >= 0 ? 14 : -12), { math: true, color: C.red, size: 24 }); g.text('jX_sI_a', (V[0] + E[0]) / 2 + 12, (V[1] + E[1]) / 2 + 4, { math: true, color: C.purple, size: 21 }); }
     if (s.d > .06) { g.arc(ox, oy, 90, 0, s.d, C.ink, 1.6); g.text('δ', ox + 104 * Math.cos(s.d / 2), oy - 104 * Math.sin(s.d / 2), { math: true, size: 21, align: 'center' }); }
     g.text(s.avr ? 'The tip of E_f moves so that V_t keeps its length' : 'The tip of E_f stays on the circle', 40, 24, { size: 18, color: C.grey });
-    const a = g.axes(610, 60, 330, 310, [0, 1.25], [0, 1.6], 'I_a', s.avr ? 'E_f' : 'V_t'), f = s.avr ? Ef : (I, th) => Math.max(0, Vt(I, th));
+    const a = g.axes(610, 60, 300, 310, [0, 1.25], [0, 1.6], 'I_a', s.avr ? 'E_f' : 'V_t'), f = s.avr ? Ef : (I, th) => Math.max(0, Vt(I, th));
     g.line([a.at(0, 1), a.at(1.25, 1)], C.grey, 1.2, [5, 5]); g.text('1', 600, a.Y(1), { size: 16, align: 'right' });
-    for (const [q, n, dy] of [[36.87, '0.8 lagging', s.avr ? 0 : 30], [0, 'unity', 0], [-36.87, '0.8 leading', 0]]) { a.plot((x) => f(x, q * rad), C.light, 2.2, 0, 1.2); const y = a.Y(f(1.2, q * rad)); g.text(n, a.X(1.2) + 2, y - 13 + dy, { size: 15, color: C.grey, align: 'right' }); }
+    for (const [q, n] of [[36.87, '0.8 lagging'], [0, 'unity'], [-36.87, '0.8 leading']]) { a.plot((x) => f(x, q * rad), C.light, 2.2, 0, 1.2); const y = a.Y(f(1.2, q * rad)); g.text(n, a.X(1.2) + 12, y, { size: 17, color: C.grey }); }
     a.plot((x) => f(x, s.th), C.blue, 3.2, 0, 1.2); a.dot(p.I, s.avr ? s.E : s.V, C.red);
   },
   info: (p) => { const s = state(p); return `V<sub>t</sub> = <b>${s.V.toFixed(2)} pu</b> &emsp; E<sub>f</sub> ∝ I<sub>f</sub> = <b>${s.E.toFixed(2)} pu</b> &emsp; δ = <b>${(s.d / rad).toFixed(0)}°</b> &emsp; power factor <b>${Math.cos(s.th).toFixed(2)} ${p.th > 0 ? 'lagging' : p.th < 0 ? 'leading' : ''}</b> &emsp; X<sub>s</sub> = 0.7 pu, R<sub>a</sub> neglected`; },

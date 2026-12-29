@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Separately excited generator: why does the terminal voltage fall?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// 230 V without load, Ra = 0.2 Ω, full load 50 A. Armature reaction takes 5 V at 50 A and grows with the square of the current. Engine speed is constant.
+const RA = .2, E0 = 230, st = { th: 0, ph: 0, t: 0 };
+Anim({ w: 1000, h: 372, speed: 1,
+  controls: { I: ['Load current I<sub>a</sub>', 0, 60, 2, 50, ' A'], n: ['Engine speed', 80, 100, 5, 100, ' %'] },
+  draw(g, t, p) {
+    const K = C4(g), { C, ctx: x } = g, I = p.I, s = p.n / 100, ar = (i) => 5 * s * (i / 50) ** 2, E = E0 * s - ar(I), V = E - RA * I, w = 157.08 * s, dt = Math.max(0, Math.min(.1, t - st.t)); st.t = t; st.th += dt * w / 60; st.ph += dt * I * 1.8;
+    const T = 74, B = 262, M = 168, on = I > 0; K.card(0, 0, 584, 372, '#f8f8f9');
+    // engine, shaft, armature between the poles
+    const shaft = [[118, M - 7], [236, M - 7], [236, M + 7], [118, M + 7]]; g.poly(shaft, '#b4bac4', C.ink, 1.6); g.poly([[30, 108], [118, 108], [118, 228], [30, 228]], C.steel, C.ink, 2); for (let k = 0; k < 3; k++) { const y = 128 + 34 * k, d = 9 * Math.sin(st.th + k * 2.1); g.poly([[38, y - 9], [76 + d, y - 9], [76 + d, y + 9], [38, y + 9]], '#fff', C.ink, 1.5); g.line([[76 + d, y], [106, y]], C.ink, 2); } g.text('Engine', 74, 88, { size: 20, bold: true, align: 'center' }); g.text((w * 30 / Math.PI).toFixed(0) + ' rpm', 74, 250, { size: 20, bold: true, align: 'center' }); g.text('T = ' + (E * I / w).toFixed(0) + ' Nm', 164, 142, { size: 18, align: 'center', color: C.orange, bold: true });
+    K.wire([[284, T], [540, T], [540, B], [284, B], [284, T]], on, st.ph, C.red, 3); for (const [q, c, n] of [[-1, '#e7a0ab', 'N'], [1, '#a3b8dc', 'S']]) { const z = []; for (let j = -12; j <= 12; j++) { const a = j / 12 * .8; z.push([284 + q * 54 * Math.cos(a), M + 54 * Math.sin(a)]); } if (q < 0) g.poly([...z, [284 + q * 74, M + 34], [284 + q * 74, M - 34]], c, C.ink, 1.5); else g.poly([...z, [284 + q * 74, M + 34], [284 + q * 74, M - 34]], c, C.ink, 1.5); g.text(n, 284 + q * 64, M, { size: 17, bold: true, align: 'center' }); }
+    K.arm(284, M, 45, C.ink, st.th); g.text('E_a', 284, M, { math: true, size: 23, align: 'center', color: C.green, bold: true }); g.text('separate field, constant I_f', 284, 316, { size: 18, align: 'center', color: C.orange }); K.wire([[190, 338], [252, 338]], true, null, C.orange, 2.6); K.wire([[316, 338], [378, 338]], true, null, C.orange, 2.6); K.ind([250, 338], [318, 338], C.orange, 3, 1, 8); K.term([190, 338], [378, 338]);
+    x.fillStyle = '#f8f8f9'; x.fillRect(370, T - 13, 80, 26); K.res([362, T], [458, T], C.ink, 3, 30); g.text('R_a = 0.2 Ω', 410, T + 27, { size: 18, align: 'center' }); g.text((RA * I).toFixed(1).replace('.0', '') + ' V', 410, T - 26, { size: 20, bold: true, color: C.red, align: 'center' }); g.arrow(476, T - 16, 520, T - 16, C.red, 3); g.text(I + ' A', 498, T - 38, { size: 21, bold: true, color: C.red, align: 'center' });
+    x.fillStyle = '#f8f8f9'; x.fillRect(527, 130, 26, 76); K.res([540, T], [540, B], C.ink, 3, 30); g.arrow(520, 192, 560, 144, C.ink, 2.2); g.text('load', 540, B + 20, { size: 18, align: 'center', color: C.grey }); g.text('+', 500, T + 26, { size: 22, color: C.blue, align: 'center' }); g.text('−', 500, B - 22, { size: 22, color: C.blue, align: 'center' }); g.text('V_t', 478, M - 16, { math: true, size: 25, color: C.blue, align: 'center' }); g.text(V.toFixed(0) + ' V', 474, M + 16, { size: 24, bold: true, color: C.blue, align: 'center' });
+    // characteristic
+    const a = g.axes(660, 36, 262, 282, [0, 60], [160, 240], '', ''), v = (i) => E0 * s - ar(i) - RA * i; for (const q of [180, 200, 220, 240]) { g.line([a.at(0, q), a.at(60, q)], '#ececec', 1.2); g.text(q + ' V', 652, a.Y(q), { size: 17, align: 'right' }); } for (const q of [20, 40, 60]) { g.line([[a.X(q), 314], [a.X(q), 322]], C.ink, 1.4); g.text(q + (q === 60 ? ' A' : ''), a.X(q), 336, { size: 17, align: 'center' }); } g.text('Load current I_a', a.X(30), 358, { size: 19, align: 'center', color: C.red }); g.text('Terminal voltage V_t', 660, 12, { size: 19, color: C.blue, bold: true });
+    g.line([a.at(0, E0 * s), a.at(60, E0 * s)], C.ink, 1.8, [7, 5]); a.plot((i) => E0 * s - ar(i), C.green, 2, 0, 60); a.plot(v, C.blue, 3.6); g.line([a.at(50, 160), a.at(50, 168)], C.grey, 2); g.text('full load', a.X(48.6), a.Y(164), { size: 17, color: C.grey, align: 'right' });
+    if (I >= 6) { const X = a.X(I); g.line([[X, a.Y(E0 * s)], [X, a.Y(E)]], C.green, 7); g.line([[X, a.Y(E)], [X, a.Y(V)]], C.red, 7); } g.circle(...a.at(I, V), 7, C.blue, '#fff', 2);
+    if (I >= 20) { g.text((E0 * s - E).toFixed(1) + ' V', 934, a.Y(E0 * s) - 12, { size: 19, color: C.green, bold: true }); g.text((RA * I).toFixed(1) + ' V', 934, a.Y(E0 * s) + 14 + 24, { size: 19, color: C.red, bold: true }); g.text('field', 934, a.Y(E0 * s) + 8, { size: 16, color: C.green }); g.text('I_aR_a', 934, a.Y(E0 * s) + 58, { size: 17, color: C.red }); }
+    const base = 312; g.text('V_t = ' + E0 * s + ' − ' + ar(I).toFixed(1) + ' − ' + (RA * I).toFixed(1) + ' = ' + V.toFixed(1) + ' V', a.X(3), a.Y(236), { size: 19, bold: true });
+  } });
+</script>
+</body>
+</html>

@@ -10,7 +10,9 @@ Regulation is the change of voltage divided by the full-load voltage, usually gi
 
 $$\mathrm{Reg} = \frac{V_{2,NL} - V_{2,FL}}{V_{2,FL}} \times 100$$
 
-Small is good, because the customer sees a constant voltage. An ideal transformer has zero.
+**The figure** shows how to measure it. The source voltage stays the same. With the switch open the voltmeter reads 238.4 V. Close the switch, and the load current makes a voltage drop inside the transformer: the reading falls to 230 V. The regulation is 3.65 %. The values are calculated for a 10 kVA transformer with 4 % impedance at 0.8 power factor lagging.
+
+**Click 1.** Small is good, because the customer sees a constant voltage. An ideal transformer has zero.
 
 Use magnitudes here, not phasors. The phase angle between the two voltages does not matter to the load. A typical mistake is to calculate the complex difference first and then take its magnitude; this gives the drop on the impedance, not the regulation.
 
@@ -35,7 +37,11 @@ Take the part of the drop that lies along $V_R$, with $\varphi$ positive for a l
 
 $$\mathrm{Reg} \approx \frac{I\,(R_{eq}\cos\varphi + X_{eq}\sin\varphi)}{V}$$
 
-For inductive and resistive loads both terms are positive or zero, so the regulation is positive. For a capacitive load $\sin\varphi$ is negative. The regulation is still positive for a slightly leading load, becomes zero when $\tan|\varphi| = R_{eq}/X_{eq}$, and is negative beyond that point. So the answer to the question mark is: it can have either sign.
+For inductive loads and for resistive loads (**click 1**) both terms are positive or zero, so the regulation is positive. For a capacitive load (**click 2**) $\sin\varphi$ is negative. Think about the sign before the next click.
+
+**Click 3** shows the output voltage of the same transformer with the three loads. The source voltage is constant. The inductive load pulls the voltage down by almost 4 % at rated current, the resistive load by 2 %. With the capacitive load the voltage rises above its no-load value, so the regulation is negative.
+
+A capacitive load does not always give a negative value. The regulation is still positive for a slightly leading load, becomes zero when $\tan|\varphi| = R_{eq}/X_{eq}$, and is negative beyond that point.
 
 ## 7. Voltage Regulation: Approximate Formula
 The exact calculation needs complex numbers. This formula needs only the two projections, and it shows at once what matters.
@@ -85,9 +91,11 @@ The second form is the practical one. Transformer efficiency is often above 95 %
 The figure shows the power flow of the 10 kVA transformer of the last lecture at rated current and 0.8 power factor: $\eta = 8000/8290 = 96.5\ \%$. The loss branches are drawn much too wide; to scale they would be thin lines. The core loss leaves the flow first, because the parallel branch is at the input.
 
 ## 13. Transformer Efficiency
-The same definition written from the input side: output equals input minus losses. Use this form when the input is known, and the form with $P_{out} + \mathrm{Losses}$ when the load is known.
+The same definition written from the input side: output equals input minus losses. Use this form when the input is known, and the form with $P_{out} + \mathrm{Losses}$ when the load is known. Both give the same number. Do not mix them in one calculation.
 
-Both give the same number. Choose the one that uses the data you have, and do not mix them in one calculation.
+**The figure** shows why we write the losses at all. The transformer of the last slide gives 8000 W and loses 290 W. Suppose every reading may be wrong by 1 %. If you divide two wattmeter readings, the result lies anywhere between 94.6 and 98.5 %. If you measure the losses instead, a 1 % error of 290 W is only 3 W, and the efficiency is known within less than 0.1 points.
+
+This is the reason why the efficiency of a transformer is found from the open-circuit and the short-circuit test, not by loading it.
 
 ## 14. Transformer Efficiency
 Two losses matter in a transformer.

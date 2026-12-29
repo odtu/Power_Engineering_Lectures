@@ -45,7 +45,7 @@ After both steps the ac machine looks like a dc machine to the controller. Nothi
 ## 9. Clarke Transformation
 Three axes at 120° in a plane are more than necessary, because every vector in a plane has only two independent components. The $\alpha$ axis is placed on the axis of phase a, the $\beta$ axis 90° ahead of it.
 
-**Click 1:** in a motor without neutral wire the sum of the currents is zero. The third current contains nothing new: $I_c = -(I_a+I_b)$. A drive therefore needs only two current sensors. If a neutral wire is connected, the sum can differ from zero, and a third variable, the zero sequence component, must be added.
+**Click 1:** in a motor without neutral wire the sum of the currents is zero. The third current contains nothing new: $I_c = -(I_a+I_b)$. At the dashed line the sensors measure $-3.1$ A and 9.8 A, so the third current must be $-6.7$ A. A drive therefore needs only two current sensors. If a neutral wire is connected, the sum can differ from zero, and a third variable, the zero sequence component, must be added.
 
 ## 10. Clarke Transformation
 On the left the three currents are drawn along their own axes, one after the other. At this instant $i_c$ is negative, so its arrow points away from the c axis. The sum is 1.5 times longer than the peak value of a phase current. The factor $\frac23$ corrects this, so that the vector $\vec i_s$ has the amplitude of the phase currents.
@@ -154,11 +154,19 @@ The three results always add up to zero, as they must: $1-\frac12-\frac12 = 0$ f
 No factor $\frac23$ appears here. It belongs to the forward transformation with constant amplitude.
 
 ## 24. Whole Workflow
-Read the chain from left to right and look at the small signals above it. Three measured alternating currents become two by Clarke and two constant values by Park. The control process compares them with the references $i_q^*$ and $i_d^*$. Inverse Park and inverse Clarke turn the result into three alternating signals, and the modulation produces the pulses for the inverter.
+The whole control loop of a synchronous motor with magnets, with the signals at every point. Each coloured column is one way to look at the same quantities.
 
-All control takes place in the middle, where the signals are constant. The step in the middle diagram is a change of the reference; the amplitudes to the right of it change accordingly.
+**Lower row, from right to left.** The sensors measure three alternating currents. Clarke makes two alternating currents out of them, on fixed axes. Park uses the rotor angle $\theta$ and turns the axes with the rotor. The result is two constant values, $i_d$ and $i_q$.
 
-The whole chain is calculated once in every switching period, typically every 50 to 200 µs.
+**Left side.** Two PI controllers compare them with the references $i_q^*$ and $i_d^*$. The reference $i_d^*$ is zero, because the magnets already give the flux. The outputs are two constant voltages $v_d$ and $v_q$.
+
+**Upper row, from left to right.** Inverse Park and inverse Clarke turn them into three alternating voltages. The modulation makes the pulses for the inverter.
+
+After four seconds the torque reference makes a step. In the left column one constant changes. In the right column the amplitudes of all sine waves change. The current vector in the motor becomes longer and stays 90° ahead of the north pole.
+
+Change the motor speed: the sine waves become faster, but the left column still shows constants. $v_q$ grows with the speed, because of the back emf. This is why simple PI controllers are enough.
+
+The motion is slowed down. In a drive the whole chain is calculated once in every switching period, typically every 50 to 200 µs, and the currents follow in some milliseconds.
 
 ## 25. Classical Vector Control Diagram
 Two identical loops. Red is the flux axis, blue the torque axis. In each one the measured current is subtracted from the reference, and a PI controller gives the voltage. The integral part removes the steady error completely, since the signals are constant.
@@ -289,7 +297,7 @@ Ordered by angle the sequence is 001, 011, 010, 110, 100, 101. Neighbours differ
 The chart shows the three phase voltages in units of $V_{DC}$ for this sequence. Follow phase U: it has $+\frac23$ in state 001, where it is alone at the positive rail, $\frac13$ where it shares the rail with another phase, and the negative values in the complementary states. The three values add up to zero in every column. The result is the staircase of the six-step inverter.
 
 ## 39. Switching states and voltage vectors, live
-Let the page step through the states and compare the current path with the hexagon. Then choose *By hand* and set the three legs yourself.
+The page steps through the states. Compare the current path with the hexagon. Move the slider to stop at one state and to go from one to the next.
 
 - The coloured arrows are the three phase voltages on their own axes, scaled by $\frac23$. Their sum is the black vector. A negative voltage gives an arrow against the axis.
 - Check a state on paper before you select it. For 110: W and V high, U low, so $v_U = -\frac23V_{DC}$ and the vector points to 180°.

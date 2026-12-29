@@ -29,7 +29,7 @@ Anim({
     const a = g.axes(520, 50, 430, 290, [-PI, PI], [-1.1, 1.1], 'θ', 'MMF');
     if (parts) { a.plot((x) => .5 * Math.cos(x - f), C.blue); a.plot((x) => .5 * Math.cos(x - b), C.green); const w = (q) => ((q + PI) % TAU + TAU) % TAU - PI; a.dot(w(f), .5, C.blue); a.dot(w(b), .5, C.green); }
     if (sum) { a.plot((x) => Math.cos(x), C.light, 1.4); a.plot((x) => -Math.cos(x), C.light, 1.4); a.plot((x) => i * Math.cos(x), C.red, 3.6); for (const q of [-PI / 2, PI / 2]) a.dot(q, 0, C.ink); }
-    a.tick(-PI, '−180°'); a.tick(-PI / 2, '−90°'); a.tick(PI / 2, '90°'); a.tick(PI, '180°');
+    const low = (u, s) => { g.line([[a.X(u), a.Y(0) - 4], [a.X(u), a.Y(0) + 4]], C.ink, 1.4); g.text(s, a.X(u), 355, { size: 17, align: 'center' }); }; low(-PI, '−180°'); low(-PI / 2, '−90°'); low(0, '0'); low(PI / 2, '90°'); low(PI, '180°');
     if (sum) g.text('pulsating: F_m cos θ sin ωt', 520, 385, { color: C.red, size: 18 });
     if (parts) { g.text('forward: ½F_m sin(ωt − θ)', 520 + (sum ? 235 : 0), 385, { color: C.blue, size: 18 }); g.text('backward: ½F_m sin(ωt + θ)', 520 + (sum ? 235 : 0), 412, { color: C.green, size: 18 }); }
   },

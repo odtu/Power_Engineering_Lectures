@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three position sensors on the same shaft</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c7_parts.js"></script>
+<script>
+// Two turns after switching on. The shaft starts at 70 degrees. Two-pole machine, so mechanical angle = electrical angle. The disc is drawn with N slots; index slot at 0 degrees.
+const D = Math.PI / 180, T0 = 70, TT = 720, mod = (a, n) => ((a % n) + n) % n, cur = (t) => TT * (t / 16 % 1.12);
+const known = {
+  res: (x) => mod(T0 + x, 360), // decoded from the amplitudes of the sine and cosine winding
+  enc: (x, N) => { const q = 90 / N, c = Math.floor((T0 + x) / q) - Math.floor(T0 / q); return T0 + x < 360 ? c * q : mod(Math.floor((T0 + x) / q + 1e-9) * q, 360); }, // counts from 0; the index pulse sets the counter
+  hall: (x) => 60 * Math.floor(mod(T0 + x + 30, 360) / 60) % 360, // middle of the 60 degree sector
+};
+const err = (a, b) => { const e = mod(a - b + 180, 360) - 180; return e; };
+Anim({ w: 1200, h: 522,
+  controls: { N: ['Slots on the encoder disc', 8, 32, 4, 16, ''] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, now = Math.min(TT, cur(t)), a = (T0 + now) * D, N = p.N, n = C7.num, hold = cur(t) > TT;
+    const cols = [
+      { k: 'res', name: 'Resolver', say: 'two amplitudes give the angle at once', f1: 'heat, dirt, vibration: very good', f2: 'needs excitation and converter IC' },
+      { k: 'enc', name: 'Incremental encoder', say: now + T0 < 360 ? 'counts from an unknown start' : 'the index pulse has set the counter', f1: 'highest resolution, thousands of slots', f2: 'sensitive to dust, shock and heat' },
+      { k: 'hall', name: 'Hall effect sensors', say: 'only the 60° sector is known', f1: 'three cheap switches, small', f2: 'enough for six-step control' }];
+    cols.forEach((c, j) => {
+      const X = 404 * j, cx = X + 128, cy = 118, xa = X + 52, wa = 316; g.text(c.name, X + 4, 13, { size: 23, bold: true }); C7.panel(g, X, 30, 392, 176);
+      const P = (r, d) => [cx + r * Math.cos(d), cy - r * Math.sin(d)], A = (y, h, lo = -1.15, hi = 1.15) => g.axes(xa, y, wa, h, [0, TT], [lo, hi], '', '');
+      const past = (ax, f, col, lw = 2.4, m = 700) => { ax.plot(f, '#dadada', lw * .7, 0, TT, m); if (now > .5) ax.plot(f, col, lw, 0, now, Math.max(4, Math.ceil(m * now / TT))); };
+      if (c.k === 'res') {
+        // rotor coil with ac current, two stator coils at 90 degrees
+        const coil = (r0, r1, d, w, col, lit) => { const u = [Math.cos(d), -Math.sin(d)], v = [Math.sin(d), Math.cos(d)], q = (s, m) => [cx + s * u[0] + m * v[0], cy + s * u[1] + m * v[1]]; g.poly([q(r0, -w), q(r1, -w), q(r1, w), q(r0, w)], C.steel, C.ink, 1.8); for (let i = 1; i <= 4; i++) { const s = r0 + (r1 - r0) * i / 5; x.globalAlpha = .25 + .75 * lit; g.line([q(s - 2, -w - 3), q(s + 2, w + 3)], col, 4.4); x.globalAlpha = 1; } };
+        g.circle(cx, cy, 82, '#fff', C.light, 1.6); coil(50, 80, 0, 13, C.blue, Math.abs(Math.cos(a))); coil(50, 80, Math.PI / 2, 13, C.red, Math.abs(Math.sin(a)));
+        g.circle(cx, cy, 45, '#f1f3f6', C.grey, 1.4); coil(-36, 36, a, 10, C.orange, 1); g.arrow(...P(8, a + Math.PI), ...P(42, a), C.green, 3.4);
+        g.text('cos θ', X + 226, cy, { math: true, size: 22, color: C.blue }); g.text('sin θ', X + 226, 56, { math: true, size: 22, color: C.red }); g.text('rotor coil:', X + 262, 160, { size: 17, color: C.orange }); g.text('some kHz', X + 262, 181, { size: 17, color: C.orange }); 
+        for (const [y, f, col, s] of [[226, Math.sin, C.red, 'u_1'], [286, Math.cos, C.blue, 'u_2']]) { const ax = A(y, 46), carrier = (v) => f((T0 + v) * D) * Math.sin(v * D * 12); past(ax, carrier, col, 1.8, 1100); past(ax, (v) => Math.abs(f((T0 + v) * D)), C.ink, 1.2, 200); g.text(s, xa - 12, y + 12, { math: true, align: 'right', size: 21, color: col }); ax.cursor(now); }
+      }
+      if (c.k === 'enc') {
+        g.circle(cx, cy, 80, '#3a3a3a', C.ink, 1.5); for (let i = 0; i < N; i++) { const b = a + i * 2 * Math.PI / N, w = Math.PI / N / 2; g.poly([P(54, b - w), P(74, b - w), P(74, b + w), P(54, b + w)], '#fff'); } const wi = Math.PI / N / 2; g.poly([P(34, a - wi * 1.6), P(48, a - wi * 1.6), P(48, a + wi * 1.6), P(34, a + wi * 1.6)], '#fff'); g.circle(cx, cy, 8, C.steel, C.ink);
+        const inA = Math.cos(a * N) > 0, q = Math.PI / 2 / N, inB = Math.cos(a * N - Math.PI / 2) > 0, z = Math.abs(err(a / D, 0)) < 90 / N * 1.6; // A at angle 0, B a quarter of a slot further
+        const see = (r, d, on, col) => { const [u, v] = P(r, d); g.circle(u, v, 7, on ? col : '#fff', col, 2.6); }; see(64, 0, inA, C.red); see(64, 2 * Math.PI / N * Math.round(N / 8) + q, inB, C.blue); see(41, 0, z, C.green);
+        const pB = P(64, 2 * Math.PI / N * Math.round(N / 8) + q); g.text('A', X + 218, cy, { math: true, size: 22, color: C.red }); g.text('B', Math.max(pB[0] + 26, X + 208), pB[1] - 14, { math: true, size: 22, color: C.blue }); g.text('index Z:', X + 262, 160, { size: 17, color: C.green }); g.text('once per turn', X + 262, 181, { size: 17, color: C.green });
+        const sq = (v, s) => Math.cos((T0 + v) * D * N - s) > 0 ? 1 : 0; for (const [y, s, col, nm] of [[222, 0, C.red, 'A'], [262, Math.PI / 2, C.blue, 'B']]) { const ax = A(y, 24, 0, 1.05); past(ax, (v) => sq(v, s), col, 1.7, 1440); g.text(nm, xa - 14, y + 12, { math: true, align: 'right', size: 21, color: col }); ax.cursor(now); }
+        const az = A(302, 24, 0, 1.05); past(az, (v) => (Math.abs(err(T0 + v, 0)) < 90 / N * 1.6 ? 1 : 0), C.green, 2, 1440); g.text('Z', xa - 14, 314, { math: true, align: 'right', size: 21, color: C.green }); az.cursor(now);
+      }
+      if (c.k === 'hall') {
+        g.circle(cx, cy, 82, '#fff', C.light, 1.6); const half = (d0, col) => { const q = []; for (let i = 0; i <= 40; i++) q.push(P(50, d0 + Math.PI * i / 40)); g.poly(q, col, C.ink, 1.8); }; half(a - Math.PI / 2, '#f3c3ca'); half(a + Math.PI / 2, '#c3d0e6'); g.text('N', ...P(27, a), { size: 21, bold: true, align: 'center' }); g.text('S', ...P(-27, a), { size: 21, bold: true, align: 'center' });
+        [C.a, C.b, C.c].forEach((col, i) => { const d = i * 120 * D, on = Math.cos(a - d) > 0, [u, v] = P(68, d); g.poly([[u - 10, v - 10], [u + 10, v - 10], [u + 10, v + 10], [u - 10, v + 10]], on ? col : '#fff', col, 3); const y = 222 + 40 * i, ax = A(y, 24, 0, 1.05), L = P(91, d); past(ax, (z) => (Math.cos((T0 + z) * D - d) > 0 ? 1 : 0), col, 2.4, 1440); g.text('H_' + (i + 1), xa - 12, y + 12, { math: true, align: 'right', size: 20, color: col }); ax.cursor(now); g.text('H_' + (i + 1), i ? u - 18 : L[0] + 8, i ? v : L[1], { math: true, size: 20, color: col, align: i ? 'right' : 'left' }); });
+        g.text('magnet above:', X + 262, 160, { size: 17 }); g.text('output 1', X + 262, 181, { size: 17 });
+      }
+      // what the controller knows
+      const ax = g.axes(xa, 372, wa, 72, [0, TT], [0, 380], '', ''), f = known[c.k], e = err(f(now, N), T0 + now), bad = Math.abs(e) > 35; g.text('θ', xa - 14, 380, { math: true, align: 'right', size: 22 });
+      const curve = (fn, col, lw, to) => { let q = []; const m = 1440; let pr = null; for (let i = 0; i <= m; i++) { const v = i / m * TT; if (v > to) break; const y = fn(v); if (pr !== null && y < pr - 180) { g.line(q, col, lw); q = []; } else if (pr !== null && y !== pr && c.k !== 'res') q.push([ax.X(v), ax.Y(pr)]); q.push([ax.X(v), ax.Y(y)]); pr = y; } if (q.length > 1) g.line(q, col, lw); };
+      curve((v) => mod(T0 + v, 360), '#b9b9b9', 4.4, TT); curve((v) => f(v, N), C.purple, 2.6, now); ax.cursor(now); ax.dot(now, f(now, N), C.purple);
+      g.text(c.k === 'res' ? 'error < 0.5°' : c.k === 'enc' ? (now + T0 < 360 ? 'error 70°' : 'step ' + n(90 / N, 1) + '°') : 'error up to 30°', X + 386, 361, { size: 20, bold: true, align: 'right', color: c.k === 'res' || (c.k === 'enc' && !bad) ? C.green : C.red }); g.text('known angle', xa + 14, 361, { size: 17, color: C.purple });
+      g.text(c.f1, X + 4, 472, { size: 19 }); g.text(c.f2, X + 4, 499, { size: 19, color: C.grey });
+    });
+  },
+  info: (p, t) => cur(t) + T0 < 360 ? 'Just switched on at 70°. Resolver and Hall sensors know the position at once, the encoder starts to count from zero: <b>70° wrong</b>.' : 'After the index pulse the encoder is right. The Hall sensors still know only the sector, so the angle jumps in steps of <b>60°</b>.',
+});
+</script>
+</body>
+</html>

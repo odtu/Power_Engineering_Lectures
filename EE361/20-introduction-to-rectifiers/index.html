@@ -141,7 +141,7 @@
     </div>
   </div>
   <aside class="notes">
-    <p>The red path carries the current, the grey diodes block. Use &quot;Slow&quot; and follow the current once around the loop in each half period. In the load it always flows downwards; in the source it reverses.</p>
+    <p>The red path carries the current, the grey diodes block. Press <em>More</em>, then <em>Slow motion</em>, and follow the current once around the loop in each half period. In the load it always flows downwards; in the source it reverses.</p>
     <p>Then select the load with the large inductor. The output voltage does not change, but the load current is now constant. The source current becomes a square wave: <span class="tex">+I_o</span> while <span class="tex">D_1</span>, <span class="tex">D_4</span> conduct and <span class="tex">-I_o</span> while <span class="tex">D_2</span>, <span class="tex">D_3</span> conduct. It is no longer sinusoidal, and this means harmonics in the grid.</p>
   </aside>
 </section>
@@ -318,17 +318,20 @@
 
 <section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
   <div class="sh"><div><div class="kicker"><b>Introduction to Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.2">
     <div class="txt">
       <p class="t2">Average Output Voltage?</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C4_three_phase_question.svg" alt="Output voltage of the three-phase bridge with one of its six equal pieces marked" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Try it before you go on. The method is the one you used for the single-phase bridge: area divided by length.</p>
+    <p>Try it before you go on. The method is the one you used for the single-phase bridge: area divided by length. The figure shows the output voltage (blue), made of the tops of the six line-to-line voltages (grey).</p>
     <ul>
-    <li>Choose one of the six equal pieces. It is 60° long, which is <span class="tex">\pi/3</span>.</li>
-    <li>Put the origin at the peak of the curve. The piece is then a cosine from <span class="tex">-\pi/6</span> to <span class="tex">+\pi/6</span> with the peak <span class="tex">\sqrt{2}V_{l-l}</span>.</li>
-    <li>Integrate and divide by <span class="tex">\pi/3</span>.</li>
+    <li>Choose one of the six equal pieces, for example the shaded one. How wide is it, if six of them fill one period of <span class="tex">2\pi</span>?</li>
+    <li>Put the origin at the peak of the curve. The piece is then a cosine with the peak <span class="tex">\sqrt{2}V_{l-l}</span>. What are the limits of the integral?</li>
+    <li>Integrate and divide by the width.</li>
     </ul>
   </aside>
 </section>
@@ -358,22 +361,19 @@
 
 <section class="slide" data-added data-title="Three Rectifiers, One Comparison">
   <div class="sh"><div><div class="kicker"><b>Introduction to Rectifiers</b></div><h2>Three Rectifiers, One Comparison</h2></div></div>
-  <div class="body l-stack" style="--fs:0.95; grid-template-rows:minmax(0,1fr) auto">
+  <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/B05_three_rectifiers.svg" alt="Output voltage of half-wave, bridge and three-phase bridge rectifier over one grid period" style="--w:100%"></figure>
-    </div>
-    <div class="txt">
-      <table class="tb"><thead><tr><th></th><th>Half-wave</th><th>Bridge</th><th>Three-phase bridge</th></tr></thead><tbody>
-        <tr><td>Average</td><td><span class="tex">0.45\,V_s</span></td><td><span class="tex">0.9\,V_s</span></td><td><span class="tex">1.35\,V_{l-l}</span></td></tr>
-        <tr data-step="1"><td>Ripple frequency (50 Hz grid)</td><td>50 Hz</td><td>100 Hz</td><td>300 Hz</td></tr>
-        <tr data-step="1"><td>Ripple (rms) / average</td><td>121 %</td><td>48 %</td><td><b>4.2 %</b></td></tr>
-        <tr data-step="2"><td>Diodes, each must block</td><td>1, <span class="tex">\sqrt{2}\,V_s</span></td><td>4, <span class="tex">\sqrt{2}\,V_s</span></td><td>6, <span class="tex">\sqrt{2}\,V_{l-l}</span></td></tr></tbody></table>
+      <div class="embed live"><iframe data-src="../../shared/animations/c4_three_rectifiers.html?embed" title="Half-wave, bridge and three-phase bridge rectifier compared" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>All three curves have the same scale and show one grid period with a resistive load: 230 V for the first two, 400 V line to line for the third.</p>
-    <p><strong>Click 1.</strong> Two things improve together. The ripple becomes smaller, and its frequency becomes higher. The higher the frequency, the smaller the inductor or capacitor that removes the rest. The ripple in the table is <span class="tex">\sqrt{V_{rms}^2-V_{DC}^2}/V_{DC}</span>.</p>
-    <p><strong>Click 2.</strong> The diodes must block the peak of the voltage that is applied to the bridge: 325 V for a 230 V socket and 566 V for a 400 V three-phase supply. With a margin for surges in the grid one takes 600 V to 800 V diodes in the first case and 1200 V to 1600 V diodes in the second.</p>
+    <p>The three circuits run at the same time with a resistive load: 230 V for the first two, 400 V line to line for the third. The conducting diodes are red. All voltage curves have the same scale.</p>
+    <p><strong>What changes from left to right?</strong> The gaps of the half-wave circuit disappear in the bridge, because the second pair of diodes uses the negative half-wave. In the three-phase bridge there is always a line-to-line voltage near its peak, so the output never comes near zero.</p>
+    <ul>
+    <li>The average (green) is <span class="tex">0.45\,V_s</span>, <span class="tex">0.9\,V_s</span> and <span class="tex">1.35\,V_{l-l}</span>.</li>
+    <li>The ripple becomes smaller and its frequency higher: 50, 100 and 300 Hz. The higher the frequency, the smaller the inductor or capacitor that removes the rest. The ripple is <span class="tex">\sqrt{V_{rms}^2-V_{DC}^2}/V_{DC}</span>.</li>
+    </ul>
+    <p><strong>Press &quot;Voltage across D1&quot;.</strong> While the diode conducts, its voltage is zero. While it is off, it must block the peak of the applied voltage: 325 V for a 230 V socket and 566 V for a 400 V three-phase supply. With a margin for surges in the grid one takes 600 V to 800 V diodes in the first case and 1200 V to 1600 V diodes in the second.</p>
     <p>This explains the choice in practice: the half-wave circuit only for a few watts, the single-phase bridge up to a few kilowatts, the three-phase bridge above.</p>
   </aside>
 </section>

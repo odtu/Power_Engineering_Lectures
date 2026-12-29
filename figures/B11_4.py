@@ -54,14 +54,6 @@ def series_string():
         pm(d, (-1.7, y - .5), (-1.7, y - 2.4), n)
     y = -2 * h; [d.add(elm.Dot(radius=.05).at((0, y - q))) for q in (.25, .5, .75)]; d += elm.Dot(open=True).at((0, .1)); d += elm.Dot(open=True).at((0, -3 * h - 1.1)); d += elm.Label().at((2.2, .35)).label('dc sharing', color=S, halign='center', fontsize=17); d += elm.Label().at((4.9, .35)).label('switching', color=S, halign='center', fontsize=17); return d
 
-@fig('EE463/B11_frequency_conversion')
-def frequency_conversion():
-    """two ways from 50 Hz to a low frequency"""
-    f, ax = canvas(10.4, 6.4, (0, 13), (0, 8)); t = np.linspace(0, 1, 300)
-    def s(x, y, n, c): ax.plot(x + 1.5 * t, y + .55 * np.sin(2 * np.pi * n * t), color=c, lw=2.2)
-    ax.text(0, 7.6, 'With a dc link', fontweight='bold', fontsize=19, va='center'); s(.1, 5.6, 4, BLUE); wire(ax, (1.8, 5.6), (2.6, 5.6), head=True); box(ax, 2.6, 4.8, 2.1, 1.6, 'rectifier'); wire(ax, (4.7, 6.1), (7.9, 6.1)); wire(ax, (4.7, 5.1), (7.9, 5.1)); wire(ax, (6.3, 6.1), (6.3, 5.7)); wire(ax, (6.3, 5.5), (6.3, 5.1)); wire(ax, (5.95, 5.7), (6.65, 5.7), lw=3.4); wire(ax, (5.95, 5.5), (6.65, 5.5), lw=3.4); ax.text(6.3, 6.35, 'dc link', ha='center', va='bottom', color=PURPLE); box(ax, 7.9, 4.8, 2.1, 1.6, 'inverter'); wire(ax, (10, 5.6), (10.8, 5.6), head=True); s(11.1, 5.6, 1, RED)
-    ax.text(0, 3.3, 'Cycloconverter', fontweight='bold', fontsize=19, va='center'); s(.1, 1.4, 4, BLUE); wire(ax, (1.8, 1.4), (2.6, 1.4), head=True); box(ax, 2.6, .35, 7.4, 2.1); box(ax, 3.0, .75, 2.9, 1.3, 'converter P', color=RED, lw=1.5); box(ax, 6.7, .75, 2.9, 1.3, 'converter N', color=BLUE, lw=1.5); wire(ax, (10, 1.4), (10.8, 1.4), head=True); s(11.1, 1.4, 1, RED); return f
-
 @fig('EE463/B11_cyclo_alpha')
 def cyclo_alpha():
     """firing angle of converter P for full and half output voltage"""

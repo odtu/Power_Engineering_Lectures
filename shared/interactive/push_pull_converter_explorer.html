@@ -268,6 +268,10 @@ const meter = (x, y, w, frac, c) => `<rect x="${x}" y="${y}" width="${w}" height
 function setView(v) { document.body.classList.toggle('view-mag', v === 'mag'); document.body.classList.toggle('view-wf', v !== 'mag'); $('vM').classList.toggle('on', v === 'mag'); $('vW').classList.toggle('on', v !== 'mag'); }
 const isMag = () => document.body.classList.contains('view-mag');
 setView(['mag', 'ckt'].includes(q.get('view')) ? 'mag' : 'wf');
+if (EMB) { // in a slide only Play, one group of choices and two sliders; the rest is under More
+  const row = document.createElement('div'); row.className = 'buttons'; row.append($('slow'), $('step'));
+  document.querySelector('.controls .sep').remove(); $('morebox').prepend(document.querySelector('.tabs'), row);
+}
 $('more').onclick = () => $('morebox').classList.toggle('open');
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
 const keys = a => { $('key').innerHTML = a.map(([n, v, c, u]) => `<div><small>${n}</small><b${c ? ` style="color:${c}"` : ''}>${v}</b><small>${u}</small></div>`).join(''); };

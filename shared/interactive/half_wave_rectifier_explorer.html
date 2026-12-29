@@ -63,7 +63,7 @@
 
   <div class="controls">
     <div class="buttons" id="presets">
-      <button id="play">▶ Play</button><button id="slow">Slow</button>
+      <button id="play">▶ Play</button>
       <span class="sep"></span>
       <button data-r="10" data-l="0" data-e="0">R</button>
       <button data-r="10" data-l="40" data-e="0">R–L</button>
@@ -74,6 +74,7 @@
     <div class="slider"><label for="E">E<sub>d</sub> = <span id="Ev"></span></label><input id="E" type="range" min="0" max="300" step="5"></div>
     <button id="more">More</button>
     <div class="more" id="morebox">
+      <div class="buttons"><button id="slow">Slow motion</button></div>
       <div class="slider"><label for="R">R = <span id="Rv"></span></label><input id="R" type="range" min="0" max="20" step="0.5"></div>
       <div class="slider"><label for="tc">ωt = <span id="tcv"></span></label><input id="tc" type="range" min="0" max="720" step="1"></div>
       <label class="chk"><input type="checkbox" id="vdio"> Show the diode voltage</label>
@@ -277,7 +278,7 @@
     for (let k = 0; k < N;) { if (!S.on[k]) { k++; continue; } const a = k; while (k < N && S.on[k]) k++; P.forEach(p => g += box(xs(a), p[0], xs(k - 1) - xs(a), p[1] - p[0], '#2e7d32', .07)); }
     const A1 = axes(x0, x1, P[0][0], P[0][1], -VM * 1.08, VM * 1.08, [-300, 0, 300]);
     g += A1.g + poly(curve(S.vs, A1), 'var(--vs)', 1.8, '6 5');
-    if (s.E > 0) g += Ln(x0, A1.y(s.E), x1, A1.y(s.E), 'var(--e)', 1.8, '9 5') + T(x1 - 5, A1.y(s.E) + (s.E > 210 ? 18 : -6), sb('E', 'd'), {a: 'end', c: 'var(--e)', w: 700});
+    if (s.E > 0) g += Ln(x0, A1.y(s.E), x1, A1.y(s.E), 'var(--e)', 1.8, '9 5') + T(x1 - 5, A1.y(s.E) + (s.E > 210 || s.Vd > s.E + 1 ? 19 : -7), sb('E', 'd'), {a: 'end', c: 'var(--e)', w: 700});
     g += Ln(x0, A1.y(s.Vd), x1, A1.y(s.Vd), 'var(--v)', 1.6, '3 5') + poly(curve(S.vd, A1), 'var(--v)', 3);
     g += T(x0, P[0][0] - 8, `<tspan fill="var(--v)">${sb('v', 'd')}</tspan>&#160;&#160;<tspan fill="var(--vs)">${sb('v', 's', ' (V)')}</tspan>`, {w: 700}) + T(x1, P[0][0] - 8, 'dotted: average ' + sb('V', 'd', ` = ${f1(s.Vd)} V`), {a: 'end', c: 'var(--v)', w: 700});
     const im = nice(Math.max(s.imax, .5) * 1.08), A2 = axes(x0, x1, P[1][0], P[1][1], -im * .05, im, [0, im / 2, im]);

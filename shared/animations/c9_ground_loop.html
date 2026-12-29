@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ground loop: the return current takes the way through the signal ground</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// Each wire of the loop has 10 mΩ. The pulsed return current I of the power stage enters at the ground of device B and finds two ways to earth:
+// B's own wire (10 mΩ), or signal ground + A's wire (20 mΩ). One third takes the long way: A's ground is I/3 · 10 mΩ lower than B's, so B receives signal − I/3 · 10 mΩ.
+const SIG = (s) => 10 * Math.sin(2 * Math.PI * s), PUL = (s) => ((s * 9) % 1 < .5 ? 1 : 0);   // sensor signal ±10 mV, pulses
+let ph = 0, ph2 = 0, last = 0;
+Anim({ w: 1200, h: 520, speed: 1,
+  controls: { w: { label: 'Device A', options: { loop: 'Own earth wire', star: 'Earthed only through B' }, value: 'loop' }, I: ['Return current', 0, 9, 1, 6, ' A'] },
+  info: (p) => (p.w === 'loop' ? `Two ways to earth form a loop: ${(p.I / 3).toFixed(p.I % 3 ? 1 : 0)} A flows through the signal ground and puts the ground of A <b>${(p.I / 3 * 10).toFixed(0)} mV below</b> the ground of B. B receives signal + error.` : 'The loop is open: no return current in the signal ground, so both devices have <b>the same ground</b>. B receives the clean signal.'),
+  draw(g, t, p) {
+    const { C, ctx: x } = g, loop = p.w === 'loop', s = (t / 6) % 1, on = PUL(s), i = p.I * on, il = loop ? i / 3 : 0, ib = i - il, dt = Math.min(.1, Math.max(0, t - last)); last = t; ph += dt * 40 * il; ph2 += dt * 40 * ib;
+    const xa = 130, xb = 560, yS = 96, yG = 170, yE = 400;
+    if (loop) { x.fillStyle = 'rgba(207,10,44,.08)'; x.fillRect(xa, yG, xb - xa, yE - yG); g.text('ground loop', (xa + xb) / 2, 268, { size: 26, bold: true, align: 'center', color: C.red }); } else g.text('no loop', (xa + xb) / 2, 290, { size: 26, bold: true, align: 'center', color: C.green });
+    const w = (pts, c = C.ink, d = 3) => g.line(pts, c, d); w([[xa + 70, yS], [xb - 70, yS]], C.blue); w([[xa, yG], [xb, yG]], C.green, 5); if (loop) w([[xa, yG], [xa, yE]], C.green, 5); else { g.line([[xa, yG], [xa, yG + 36]], C.light, 5); g.line([[xa, yE - 60], [xa, yE]], C.light, 5); g.text('removed', xa + 14, 300, { size: 18, color: C.grey }); }
+    w([[xb, yG], [xb, yE]], C.green, 5); w([[60, yE], [650, yE]], C.green, 6); [22, 14, 6].forEach((q, k) => g.line([[345 - q, yE + 16 + 9 * k], [345 + q, yE + 16 + 9 * k]], C.green, 3)); w([[345, yE], [345, yE + 16]], C.green, 4); g.text('earth', 376, yE + 26, { size: 18, color: C.green });
+    const res = (px, py, up) => { const q = []; for (let k = 0; k <= 6; k++) { const u = -21 + 7 * k, v = k === 0 || k === 6 ? 0 : k % 2 ? -8 : 8; q.push(up ? [px + v, py + u] : [px + u, py + v]); } g.line(up ? [[px, py - 21], [px, py + 21]] : [[px - 21, py], [px + 21, py]], '#fff', 8); g.line(q, C.purple, 3); };
+    const M = loop ? .85 : 1; res((xa + xb) / 2, yG, false); g.text('10 mΩ', (xa + xb) / 2, yG + 28, { size: 18, color: C.purple, align: 'center' }); if (loop) { res(xa, 340, true); g.text('10 mΩ', xa + 18, 340, { size: 18, color: C.purple }); } res(xb, 340, true); g.text('10 mΩ', xb - 18, 340, { size: 18, color: C.purple, align: 'right' });
+    const flow = (pts, a, f) => { if (a < .01) return; x.globalAlpha = .28; g.line(pts, C.red, 5 + 1.6 * a); x.globalAlpha = 1; g.flow(pts, f, C.red, 26, 4.4); }; flow([[xb, yG], [xa, yG], [xa, yE], [345, yE]], il, ph); flow([[xb, yG], [xb, yE], [345, yE]], ib, ph2);
+    const box3 = (bx, y, wd, h, name, sub, c) => { g.poly([[bx, y], [bx + wd, y], [bx + wd + 18, y - 12], [bx + 18, y - 12]], '#eef0f3', C.ink, 1.6); g.poly([[bx + wd, y], [bx + wd + 18, y - 12], [bx + wd + 18, y + h - 12], [bx + wd, y + h]], '#b4bac4', C.ink, 1.6); g.poly([[bx, y], [bx + wd, y], [bx + wd, y + h], [bx, y + h]], c, C.ink, 1.8); g.text(name, bx + wd / 2, y + 26, { size: 21, bold: true, align: 'center' }); g.text(sub, bx + wd / 2, y + 54, { size: 18, align: 'center' }); };
+    box3(xa - 75, 60, 145, 84, 'Device A', 'sensor', '#e9f0fa'); box3(xb - 70, 60, 145, 84, 'Device B', 'power stage', '#fbeaec'); for (const q of [xa, xb]) { w([[q, 144], [q, yG]], C.green, 5); g.circle(q, yG, 6, C.green); } g.text('signal', 330, yS - 18, { size: 19, color: C.blue, align: 'center' }); g.text('signal ground', 270, yG - 18, { size: 18, color: C.green, align: 'center' });
+    if (i) { g.text(`${ib.toFixed(ib % 1 ? 1 : 0)} A`, xb + 16, 240, { size: 23, bold: true, color: C.red }); if (loop) g.text(`${il.toFixed(il % 1 ? 1 : 0)} A`, xa - 16, 240, { size: 23, bold: true, color: C.red, align: 'right' }); }
+    // waveforms
+    const X = 800, W = 350, rows = [[70, 'signal sent by A', C.blue, SIG], [225, 'ground of A against ground of B', C.purple, (u) => (loop ? -p.I / 3 * 10 * PUL(u) : 0)], [380, 'received by B = sum', C.red, (u) => SIG(u) - (loop ? p.I / 3 * 10 * PUL(u) : 0)]];
+    rows.forEach(([y, n, c, f], k) => { const h = 100, a = g.axes(X, y, W, h, [0, 1], k === 0 ? [-20, 20] : [-42, 14], k === 2 ? 't' : '', ''), col = k === 2 && !loop ? C.green : c; a.plot(f, col, 3.2, 0, 1, 1800); if (k === 2 && loop) { const q = []; for (let m = 0; m <= 200; m++) q.push(a.at(m / 200, SIG(m / 200))); g.line(q, C.blue, 1.6, [6, 5]); } g.text(n, X + 8, y - 22, { size: 20, bold: true, color: col }); a.cursor(s); a.dot(s, f(s), col); for (const v of k ? [0, -30] : [-10, 10]) { g.line([[X - 5, a.Y(v)], [X, a.Y(v)]], C.ink, 1.4); g.text(String(v).replace('-', '−'), X - 10, a.Y(v), { size: 16, align: 'right' }); } g.text('mV', X - 10, y - 14, { size: 16, align: 'right', color: C.grey }); });
+  } });
+</script>
+</body>
+</html>

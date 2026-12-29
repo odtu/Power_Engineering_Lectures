@@ -125,20 +125,27 @@ $$v_L=0-V_o=-V_o<0 \quad\Rightarrow\quad \frac{di_L}{dt}=-\frac{V_o}{L}$$
 The current keeps its direction but falls. The inductor now works as a source and gives back the energy it has stored. The input current is zero in this interval, so the source current of a buck converter has steps, while the output current is smooth.
 
 ## 18. Operating Modes
-Everything on one page. The upper curve is the inductor voltage: $V_d-V_o$ during $t_{on}$ and $-V_o$ during $t_{off}$. The lower curve is the inductor current: it rises during $t_{on}$ and falls during $t_{off}$, because $v_L=L\,di_L/dt$. The two circuits below show the state in each interval.
+Each circuit stands above its own part of the period. The current path is red, parts without current are grey.
 
-The **areas A and B are equal**. If A were larger, the current would end each period higher than it started and would grow without limit.
+**Left, switch on.** The diode blocks. The inductor lies between source and output, so $v_L=V_d-V_o$. This is positive and the current rises.
+
+**Right, switch off.** The inductor current must continue, so it takes the path through the diode. Now $v_L=-V_o$ and the current falls. The slopes follow from $v_L=L\,di_L/dt$.
+
+The **areas A and B are equal**. If A were larger, the current would end each period higher than it started and would grow without limit. The figure is drawn for $D=0.5$; for another $D$ the heights change, but the areas stay equal.
 
 The dashed line is the average inductor current. It equals the load current, $I_L=I_o$, because a capacitor carries no DC current in steady state.
 
 ## 19. Voltage and Current Waveforms
 The two assumptions make the analysis simple. In **steady state** every period looks like the one before, so $i_L(0)=i_L(T)$. With a **large capacitor** $V_o$ is constant, so all voltages are steps and all currents are straight lines.
 
-Read the diagram from top to bottom: switch state, voltages, current. It uses $V_i$ for the input voltage. The black curve $V_D$ is the voltage across the diode, the red curve is the inductor voltage. The yellow area equals the orange area.
+Read the figure from top to bottom. It is drawn for $D=0.4$.
 
-In this example $t_{on}$ is about one third of the period, so $V_o\approx V_i/3$, and $v_L$ is $+\frac23V_i$ for one third and $-\frac13V_i$ for two thirds of the time.
+- **Switch:** on for $DT_s$, off for the rest of the period.
+- **Diode voltage** $v_D$: equal to $V_d$ while the switch is on and zero while the diode conducts. Its average is $V_o=DV_d$, here 40 % of $V_d$.
+- **Inductor voltage** $v_L=v_D-V_o$: the same curve, moved down by $V_o$. So its average is zero, and area A equals area B. A is high and short, B is low and long.
+- **Inductor current:** it rises during A, falls during B, and moves between $I_{min}$ and $I_{max}$ around $I_o$.
 
-The ripple of the current is $\Delta i_L=\dfrac{(V_d-V_o)\,D\,T_s}{L}$: a larger inductor or a higher frequency makes it smaller.
+The ripple is $I_{max}-I_{min}=\Delta i_L=\dfrac{(V_d-V_o)\,D\,T_s}{L}$: a larger inductor or a higher frequency makes it smaller.
 
 ## 20. Voltage Output Characteristics
 This balance is the main tool for all DC/DC converters.
@@ -215,4 +222,10 @@ Watch the slopes of $i_L$. With a small $D$ the current rises steeply for a shor
 ## 26. Summary
 Four sentences to remember. A resistor or a linear transistor pays for the voltage difference with heat. A switch chops the voltage instead, and the average follows the duty cycle. The inductor and the capacitor make it smooth, and the diode gives the inductor current a path when the switch is open. The converter then behaves like an ideal DC transformer.
 
+**The figure** gives both circuits the same task: 100 V source, 5 Ω load. Move the output voltage.
+
+- **Above:** the resistor takes the rest of the voltage and carries the full current. At 50 V it burns 500 W, as much as the load receives. The efficiency is always $V_o/V_d$, so at 10 V only 10 % arrive.
+- **Below:** the switch is never between on and off. When it is on, it has no voltage; when it is off, it has no current. So its loss is zero in the ideal case, at every output voltage. Only the width of the pulses changes. A real converter for 50 V loses about 12 W.
+
 The answer to the last question is yes. If the same parts are arranged in another order, so that the inductor sits at the input, the voltage rises.
+

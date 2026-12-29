@@ -1,6 +1,11 @@
 ## 2. Motor = Generator
 The machine does not know whether it is a motor or a generator. The direction of the energy depends on the operating point, and the machine can change it at any moment. This lecture uses that fact: braking is nothing but running the motor as a generator.
 
+**The live figure** is the one from the first DC machine lecture. Speed, field and EMF have the same direction on both sides. Only the current is reversed, and with it the torque and the power.
+
+- **Motor:** $E < V$, the current flows in, and $T$ acts with the rotation.
+- **Generator:** $E > V$, the current flows out, and $T$ acts against the rotation. For the shaft this torque is a brake.
+
 The first video shows two connected DC motors, one driving the other. In the second one Feynman talks about electric motors and what they do with the forces of nature.
 
 ## 3. DC-Machine Equations
@@ -24,15 +29,19 @@ The last equation is Newton's law for rotation. The motor torque minus the load 
 - In both steady states the current is 25 A, because the load torque is the same. Only the speed is different.
 
 ## 5. DC Machine Types
-All types have the same armature and the same equations. They differ in where the field current comes from.
+All types have the same armature and the same equations. They differ in where the field current comes from. **The live figure** answers three questions for each type: how is the field connected, what happens to the flux when the load current grows, and what happens to the speed?
 
-- **Separately excited:** own supply, flux independent of the armature.
-- **Permanent magnet:** as before, but the flux cannot be changed.
-- **Shunt:** field parallel to the armature, many turns of thin wire.
-- **Series:** field in series with the armature, few turns of thick wire, because it carries the full current.
-- **Compound:** both windings on the same poles.
+- **Separately excited:** own supply, $I_f = V_f/R_f$. The flux is constant and can be adjusted. The speed falls only a little.
+- **Permanent magnet:** the same curves, but the flux cannot be changed.
+- **Shunt:** the field is parallel to the armature, many turns of thin wire, $I_f = V_t/R_f$. The flux is constant if $V_t$ is constant.
+- **Series:** the field is in series with the armature, few turns of thick wire, because it carries the full current, $I_f = I_a$. The flux grows with the load.
+- **Compound:** both windings on the same poles. The flux grows a little with the load, or falls if the series winding is connected the other way round.
 
-The table answers one question for each type: where does the field current come from, and what happens to the flux when the load current grows? Everything else in this lecture follows from the answer. A flux that grows with load makes the speed fall more, a constant flux keeps it nearly constant.
+Move the load torque and watch the green poles of the series motor: with little load there is little flux, and the speed runs up. This is why a series motor must never run without load. At high load its flux is above the rated value, so it gives a high torque with less current than the others.
+
+Lower the supply voltage to 100 V. The speed of the separately excited motor falls to about one half. The shunt motor loses flux together with the voltage, so its speed falls much less. This is why a shunt motor is not a good choice for speed control with the armature voltage.
+
+The four machines have the same rated point: 200 V, 50 A, 60 N·m, about 1500 rpm. The curves include the saturation of the iron.
 
 ## 6. DC Machine Types
 Follow the wires from the terminals.
@@ -174,13 +183,13 @@ The value of the resistor does not appear in the result. A larger $R_B$ makes th
 **Click 4.** $\frac12\cdot0.4\cdot165.3^2 = 5.5$ kJ. A drive that is plugged once per minute has to get rid of 273 W on average only for this.
 
 ## 24. Try it: Braking a DC Motor
-Start with coasting, then compare the three braking methods with the same load and inertia.
+The motor brakes when the slide opens. Press "Brake" to repeat it. Start with coasting, then compare the three braking methods with the same load and inertia.
 
 - **Dynamic:** change $R_b$. A small value stops faster, but look at the peak current.
 - **Plugging:** the current is the largest, and the resistors burn more energy than the rotor had.
 - **Regenerative:** energy returns to the supply.
 
-Switch to the four quadrants and follow the operating point: it jumps from quadrant I to II at constant speed, because the current can change quickly and the speed cannot. Then double the inertia: the stopping time doubles.
+Open "More" and choose the four quadrants. Follow the operating point: it jumps from quadrant I to II at constant speed, because the current can change quickly and the speed cannot. Then double the inertia: the stopping time doubles.
 
 ## 25. Speed Control of DC Motors
 Write the speed as a function of the torque:

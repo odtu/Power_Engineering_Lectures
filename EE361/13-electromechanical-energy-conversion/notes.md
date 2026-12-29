@@ -69,7 +69,17 @@ Without losses, the terminal voltage equals the induced voltage, $V = d\lambda/d
 
 $$dW_{mag} = i\,d\lambda - f_{mech}\,dx$$
 
-Two useful special cases follow. If nothing moves ($dx = 0$), all electrical input is stored. If the flux linkage is constant ($d\lambda = 0$), no electrical energy enters, and the mechanical work comes only from the stored energy.
+**The live figure** is a relay that is switched on. The winding has a resistance, but its heat is left out of the balance, as the slide says. Follow the three numbers.
+
+- **The armature still rests:** $dx = 0$, so all the energy taken in is stored in the field.
+- **The armature moves:** the magnetic force pulls it over a distance, so a part of the energy becomes mechanical work. For a moment the field energy even falls.
+- **The relay is closed:** $dx = 0$ again. No more work is done, and the field takes in energy until the current is steady.
+
+At every moment the red bar is as long as the green and the purple bar together. After closing at 24 V the work is 22 mJ, and it stays 22 mJ.
+
+Choose "Stuck open": the work is zero and everything goes into the field.
+
+There is one more special case. If the flux linkage is constant ($d\lambda = 0$), no electrical energy enters, and the work comes only from the stored energy.
 
 ## 13. Energy Balance
 Dividing the energy balance by $dt$ gives powers: the stored energy grows by the electrical power minus the mechanical power.
@@ -168,7 +178,9 @@ Compare the two ways of moving the plunger.
 - **Constant current:** the operating point moves from one straight line to the other at the same $i$. The source delivers $i\,\Delta\lambda$. Half of it becomes mechanical work, the other half is stored.
 - **Constant flux linkage:** no electrical energy enters. The work comes from the stored energy.
 
-For a small step the coloured area that represents the work is the same in both cases. The force at a given position does not know what the source will do next.
+The green area is the work in both cases. Make $\Delta x$ small: the two areas become equal. The force at a given position does not know what the source will do next.
+
+"More" opens the number of turns and the gap $g$.
 
 ## 27. Example: Junkyard Magnet
 Two poles of area $WD$ face the plate, each with gap $g$, and the iron has $\mu \to \infty$. The gaps are in series:
@@ -178,9 +190,9 @@ $$L(g) = \frac{\mu_0 N^2 W D}{2g}, \qquad f = \frac{I^2}{2}\frac{dL}{dg} = -\fra
 The minus sign shows that the force acts to close the gap. It grows with $1/g^2$: half the gap gives four times the force. Without the reluctance of the iron the formula goes to infinity at $g = 0$; in reality the iron limits the flux and the force stays finite.
 
 ## 28. Try it: Junkyard Magnet
-Start with $\mu \to \infty$ and reduce the gap: the force follows $1/g^2$. Then choose the saturating core. At small gaps the force levels off, because more current no longer produces more flux.
+Start with the ideal core, $\mu \to \infty$, and reduce the gap: the force follows $1/g^2$. Then choose the saturating steel. At small gaps the force levels off, because more current no longer produces more flux.
 
-Also compare constant $i$ with constant $\lambda$. With constant flux the force does not depend on the gap at all, since $F = B^2 A/(2\mu_0)$ per pole and $B$ does not change.
+Under "More" you can hold $\lambda$ constant instead of $i$. With constant flux the force does not depend on the gap at all, since $F = B^2 A/(2\mu_0)$ per pole and $B$ does not change.
 
 ## 29. Practical Magnet: Saturation
 The junkyard magnet with real iron: $N = 500$, core length 0.6 m, pole area 25 cm², gap 1 mm at each pole. The steel is described by $H = 150B + 6B^{13}$ (A/m, T), which gives about 1.4 kA/m at 1.5 T and 13 kA/m at 1.8 T.
@@ -215,6 +227,14 @@ At constant current the stored energy *rises* while the magnet does work. This l
 - **Click 2:** the energy formula $\tfrac12 Li^2$ gives the part that stays in the field.
 - **Click 3:** the difference is mechanical work. In a linear system it is always exactly half, independent of the shape of the device.
 - **Click 4:** the plunger of the example with 2 A. $dL/dx = 31.4$ H/m, so 5 cm give $\Delta L = 1.57$ H. The force is $\tfrac12 \cdot 2^2 \cdot 31.4 = 62.8$ N, and $62.8\ \mathrm{N} \cdot 0.05\ \mathrm{m} = 3.14$ J.
+
+**The live figure** shows the same three energies as areas in the $\lambda$-$i$ plane. The black line belongs to the start position, the purple line to the position now.
+
+- **Left:** the energy from the source is the rectangle with the width $i$ and the height $\Delta\lambda$.
+- **Middle:** the field energy is the triangle between the line and the $\lambda$ axis. The dashed triangle is the energy before the move.
+- **Right:** the work is the area between the two lines.
+
+Change to constant flux linkage: the coil is closed on itself and has no resistance, so $\lambda$ cannot change. The source gives nothing. The field energy falls by 2.09 J, and this is the work. The current falls from 2 A to 1.33 A, and the force falls with it.
 
 When the current is switched off, the field energy comes back to the circuit and must go somewhere, usually into a freewheeling diode or back to the supply. The loss in the winding resistance comes on top and is not in this balance. When the core saturates, the share of the work can be larger than one half.
 

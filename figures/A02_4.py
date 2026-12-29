@@ -84,13 +84,6 @@ def koolmu_loss():
         ax.grid(which='both', color=LIGHT, lw=.8); ax.set_axisbelow(True); ax.set_xlim(50, 200); ax.set_ylim(10, 200); ax.minorticks_on(); ax.set_xticks([50, 100, 200], ['50', '100', '200']); ax.set_xticks([60, 70, 80, 90], [''] * 4, minor=True); ax.set_yticks([10, 100, 200], ['10', '100', '200']); ax.set_yticks([20, 30, 40, 50, 60, 70, 80, 90], [''] * 8, minor=True); ax.set_xlabel('Flux density (mT)'); ax.text(.04, .93, 'at ' + n, transform=ax.transAxes, va='center', fontsize=20, bbox=dict(fc='white', ec='none', pad=2)); ax.tick_params(labelleft=True)
     axs[0].set_ylabel('Core loss (mW/cm³)'); axs[1].set_ylabel('Core loss (mW/cm³)'); f.legend(*axs[0].get_legend_handles_labels(), loc='upper center', ncol=3, frameon=False, bbox_to_anchor=(.5, 1.0), fontsize=18); f.subplots_adjust(wspace=.22, top=.87); return f
 
-@fig('EE361/A02_powder_matrix')
-def powder_matrix():
-    f, ax = canvas(8.6, 6.8, (-1.3, 8.1), (-.1, 7.6))
-    for x, y, n in ((.4, 2.6, 'MPP'), (4.2, 2.6, 'Kool Mµ'), (.4, 0, 'High Flux'), (4.2, 0, 'XFlux')): box(ax, x, y, 3.6, 2.4, n, fill=SOFT, fontsize=26)
-    for y, a, b, n, h in ((7.2, 2.7, 7.8, 'Lower cost', 'left'), (6.4, 4.3, .4, 'Lower core losses', 'right'), (5.6, 2.9, .4, 'Wider permeability selection', 'right')): ax.annotate('', (b, y), (a, y), arrowprops=dict(arrowstyle='-|>', color=RED, lw=4, mutation_scale=26, shrinkA=0, shrinkB=0)); ax.text(.4 if h == 'left' else 7.8, y, n, ha=h, va='center', fontsize=19)
-    ax.annotate('', (-.15, 0), (-.15, 5), arrowprops=dict(arrowstyle='-|>', color=RED, lw=4, mutation_scale=26, shrinkA=0, shrinkB=0)); ax.text(-.75, 2.5, 'Better DC bias performance', rotation=90, ha='center', va='center', fontsize=19); return f
-
 @fig('EE361/A02_gap_fringing')
 def gap_fringing():
     f, ax = canvas(13, 6.6, (-.2, 16.6), (-1.0, 7.5)); w = dict(ec=INK, lw=1.8); g = dict(color=BLUE, lw=1.7, zorder=4)

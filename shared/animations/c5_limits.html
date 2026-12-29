@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operating limits of a synchronous generator</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a07_sweep.js"></script>
+<script>
+// per unit, Vt = Xs = 1, Ra = 0: P = E sin δ, Q = E cos δ − 1. Rated 0.8 lagging: E = 1.79. Turbine 0.9. Stability margin: 0.1 pu below the pull-out power E.
+const auto = Sweep(), EM = Math.hypot(1.6, .8), PT = .9, MG = .1, STOPS = [[.6, 1.45], [.4, 1.86], [.86, 1.78], [.96, 1.35], [.5, .56]], NS = STOPS.length;
+const st = (P, E) => { const lost = P >= E, Q = lost ? -1 : Math.sqrt(E * E - P * P) - 1, S = Math.hypot(P, Q); return { P, E, lost, Q, S, d: lost ? 90 : Math.asin(P / E) * 180 / Math.PI, r: [S, E / EM, P / PT, E > MG ? P / (E - MG) : 9] }; };
+const tour = (t) => { const T = t % (4.5 * NS), k = Math.floor(T / 4.5), u = Math.max(0, Math.min(1, (T - 4.5 * k - 3) / 1.5)), v = u * u * (3 - 2 * u), a = STOPS[k], b = STOPS[(k + 1) % NS]; return a.map((q, i) => q + v * (b[i] - q)); };
+let ph = 0, old = 0, tell = '';
+Anim({
+  w: 1000, h: 432,
+  controls: { P: ['Turbine power P', 0, 1, .01, .6, ' pu'], E: ['Field current, E<sub>f</sub>', .4, 2, .01, 1.45, ' pu'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, a = tour(t); auto(p, 'P', 0, a[0]); auto(p, 'E', 1, a[1]); const s = st(p.P, p.E), dt = Math.max(0, Math.min(.1, t - old)); old = t; ph += dt * 5;
+    const O = C.orange, V = C.purple, G = C.green, COL = [C.red, O, G, V], over = s.r.map((v) => v > 1.0001);
+    const rect = (a, b, c, d, f, l = C.ink, lw = 1.8) => g.poly([[a, b], [c, b], [c, d], [a, d]], f, l, lw), mix = (k, c0, c1) => { k = Math.max(0, Math.min(1, k)); return `rgb(${c0.map((v, i) => Math.round(v + k * (c1[i] - v))).join()})`; };
+    const glow = (cx, cy, rx, ry, on) => { if (!on) return; x.save(); x.translate(cx, cy); x.scale(rx, ry); const q = x.createRadialGradient(0, 0, .3, 0, 0, 1); q.addColorStop(0, 'rgba(235,60,20,.75)'); q.addColorStop(1, 'rgba(235,60,20,0)'); x.fillStyle = q; x.fillRect(-1, -1, 2, 2); x.restore(); };
+    // turbine and generator, cut open
+    const ay = 118, heat = (r) => mix((r - .5) / .5, [240, 198, 141], [207, 10, 44]);
+    rect(4, ay - 6, 440, ay + 6, '#c3c8d0');
+    g.poly([[14, ay - 34], [146, ay - 76], [146, ay + 76], [14, ay + 34]], '#f4f5f7', over[2] ? C.red : C.ink, over[2] ? 4 : 2.4);
+    for (let k = 0; k < 6; k++) { const bx = 24 + 20 * k, hh = 26 + 6 * k; rect(bx, ay - hh, bx + 11, ay + hh, '#c3c8d0', C.ink, 1.3); for (let j = 0; j < 12; j++) { const u = ph + j * Math.PI / 6 + k; if (Math.sin(u) > 0) g.line([[bx + 1, ay - hh * Math.cos(u)], [bx + 10, ay - hh * Math.cos(u) + 3]], C.ink, 1.2); } }
+    rect(196, ay - 92, 402, ay + 92, '#eef0f3', C.ink, 2.4);
+    for (const m of [-1, 1]) { const y0 = ay + m * 34, y1 = ay + m * 78; rect(228, Math.min(y0, y1), 370, Math.max(y0, y1), C.steel, C.ink, 1.6); for (let u = 236; u < 369; u += 8) g.line([[u, y0], [u, y1]], '#aeb5c0', 1); glow(299, ay + m * 48, 125, 34, over[0]); const f = heat(s.r[0]); for (const [e, d] of [[228, -1], [370, 1]]) g.poly([[e, ay + m * 39], [e + d * 20, ay + m * 46], [e + d * 20, ay + m * 66], [e, ay + m * 57]], f, '#5b3204', 1.6); g.poly([[228, ay + m * 39], [370, ay + m * 39], [370, ay + m * 57], [228, ay + m * 57]], f, '#5b3204', 1.4); }
+    rect(222, ay - 28, 376, ay + 28, '#b4bac4', C.ink, 1.8); glow(299, ay, 120, 46, over[1]); x.save(); x.beginPath(); x.rect(223, ay - 27, 152, 54); x.clip(); for (let j = 0; j < 10; j++) { const u = ph + (j % 5 - 2) * .3 + (j > 4 ? Math.PI : 0); if (Math.sin(u) > 0) g.line([[230, ay - 27 * Math.cos(u)], [368, ay - 27 * Math.cos(u)]], heat(s.r[1]), 3.6); } x.restore();
+    g.text('Turbine', 80, 216, { size: 18, align: 'center' }); g.text('Stator and rotor winding', 262, 224, { size: 18, align: 'center' });
+    // four gauges: load in percent of each limit
+    const NM = ['Stator current I_a', 'Field current I_f', 'Turbine power P', s.lost ? 'Stability is lost' : 'Stability, δ = ' + s.d.toFixed(0) + '°']; g.line([[372, 254], [372, 424]], C.ink, 1.6, [5, 4]); g.text('limit', 372, 243, { size: 17, align: 'center' });
+    NM.forEach((n, i) => { const y = 260 + 43 * i, w = Math.min(1.25, s.r[i]) * 180; g.text(n, 0, y + 14, { size: 19, bold: over[i], color: over[i] ? C.red : C.ink }); x.fillStyle = '#eeeeee'; x.fillRect(192, y, 225, 27); x.fillStyle = COL[i]; x.fillRect(192, y, w, 27); if (over[i]) { x.strokeStyle = C.red; x.lineWidth = 3; x.strokeRect(192, y, 225, 27); } });
+    // P-Q diagram
+    const k = 226, ox = 734, oy = 340, X = (q) => ox + k * q, Y = (v) => oy - k * v, N = 60, stab = [], stat = [], rot = [];
+    for (let i = 0; i <= N; i++) { const P = i / N * 1, E = P + MG; stab.push([Math.sqrt(E * E - P * P) - 1, P]); }
+    const area = stab.filter(([q, v]) => v <= PT && Math.hypot(q, v) <= 1).map(([q, v]) => [q, v]); const top = []; for (let i = 0; i <= 400; i++) { const q = area.at(-1)[0] + i / 400 * (.80 - area.at(-1)[0]); if (q > EM - 1) break; top.push([q, Math.min(PT, Math.sqrt(Math.max(0, 1 - q * q)), Math.sqrt(Math.max(0, EM * EM - (q + 1) ** 2)))]); }
+    g.poly([...area, ...top, [EM - 1, 0], [area[0][0], 0]].map(([q, v]) => [X(q), Y(v)]), '#e3f0e5');
+    const L = (f, a0, a1, i) => { const q = []; for (let j = 0; j <= 120; j++) q.push(f(a0 + (a1 - a0) * j / 120)); g.line(q.map(([u, v]) => [X(u), Y(v)]), COL[i], over[i] ? 5.5 : 3); };
+    L((u) => [Math.cos(u), Math.sin(u)], .02, 2.95, 0); L((u) => [EM * Math.cos(u) - 1, EM * Math.sin(u)], 0, .66, 1); L((u) => [u, PT], -.62, .72, 2); g.line(stab.slice(0, 57).map(([q, v]) => [X(q), Y(v)]), V, over[3] ? 5.5 : 3);
+    g.arrow(X(-1.14), oy, X(1.13), oy, C.ink, 1.6); g.arrow(ox, oy, ox, 46, C.ink, 1.6); g.text('P', ox + 16, 46, { math: true, size: 22 }); g.text('Q', X(1.13), oy - 18, { math: true, size: 22, align: 'center' });
+    g.text('takes Q', X(-.55), oy + 24, { size: 18, align: 'center', color: C.grey }); g.text('supplies Q', X(.45), oy + 24, { size: 18, align: 'center', color: C.grey }); g.text('A', X(-1), oy + 20, { math: true, size: 21, align: 'center' }); g.text('0', X(0), oy + 20, { math: true, size: 21, align: 'center' });
+    g.text('stator heating', X(-.05), Y(1) - 18, { size: 19, color: C.red, align: 'right', bold: over[0] }); g.text('turbine', X(.80), Y(PT), { size: 19, color: G, bold: over[2] }); g.text('rotor heating', X(.49), Y(1.1), { size: 19, color: O, bold: over[1] }); g.text('stability', X(-.62), Y(.97), { size: 19, color: V, align: 'right', bold: over[3] });
+    const z = [X(s.Q), Y(s.P)], bad = over.some(Boolean); if (!s.lost) { g.arrow(X(-1), oy, ...z, O, 2.6); g.arrow(X(0), oy, ...z, C.red, 2.6); g.circle(...z, 9, bad ? C.red : G, '#fff', 2.5); } else { x.fillStyle = '#fff'; x.fillRect(ox - 128, Y(.5) - 18, 256, 36); } if (s.lost) g.text('no steady operating point', ox, Y(.5), { size: 22, bold: true, color: C.red, align: 'center' }); if (!s.lost && s.d > 7) { g.arc(X(-1), oy, 44, 0, s.d * Math.PI / 180, C.ink, 1.5); const m = s.d * Math.PI / 360; g.text('δ', X(-1) + 58 * Math.cos(m), oy - 58 * Math.sin(m), { math: true, size: 19, align: 'center' }); }
+    g.text(s.lost ? 'P is larger than E_f V_t / X_s = ' + s.E.toFixed(2) + ' pu' : `P = ${s.P.toFixed(2)}, Q = ${s.Q.toFixed(2).replace('-', '−')} pu`, ox, 408, { size: 20, bold: true, align: 'center', color: bad ? C.red : G });
+    tell = s.lost ? '<b>Out of step:</b> the turbine power is larger than the pull-out power. The rotor slips over the poles.' : !bad ? '<b>Allowed:</b> all four quantities are below their limits.' : over.filter(Boolean).length > 1 ? '<b>Not allowed:</b> more than one limit is exceeded.' : over[0] ? '<b>Stator too hot:</b> the current is above its rated value. Reduce P or Q.' : over[1] ? '<b>Rotor too hot:</b> the field current is above its rated value. Supply less Q.' : over[2] ? '<b>Turbine limit:</b> the prime mover cannot give this power, although the generator could.' : '<b>Too close to 90°:</b> the field is weak, and a small disturbance is enough to lose synchronism.';
+  },
+  info: () => tell,
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One factor KΦ links both sides of the machine</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<style>.bar { gap: 6px 14px; } .sl input { width: 120px; }</style>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// The motor of this lecture: 200 V, Ra = 0.2 Ω, rated 50 A at 1500 rpm, so KΦ = 190 V / 157.1 rad/s = 1.21. Steady state, friction neglected.
+const RA = .2, K0 = 190 / (1500 * Math.PI / 30);
+const st = { th: 0, ph: 0, t: 0 }; // angle of the rotor and way of the current dots
+Anim({ w: 1000, h: 770, speed: 1,
+  controls: { V: ['Supply V<sub>a</sub>', 100, 240, 10, 200, ' V'], T: ['Load torque T', 0, 100, 5, 60, ' Nm'], F: ['Flux Φ', 60, 100, 5, 100, ' %'] },
+  draw(g, t, p) {
+    const K = C4(g), { C, ctx: x } = g, k = K0 * p.F / 100, I = p.T / k, E = p.V - RA * I, w = E / k;
+    st.th += Math.max(0, Math.min(.1, t - st.t)) * w / 60; st.ph += Math.max(0, Math.min(.1, t - st.t)) * I * 2.4; st.t = t;
+    K.card(0, 0, 440, 330, '#eef1f7'); K.card(560, 0, 440, 330, '#fdf3e7'); g.text('Electrical side', 20, 26, { size: 27, bold: true }); g.text('Mechanical side', 980, 26, { size: 27, bold: true, align: 'right' });
+    // circuit
+    const T = 92, B = 272, on = I > .1; K.wire([[70, B], [70, T], [500, T], [500, B], [70, B]], on, st.ph, C.red, 3.4); x.fillStyle = '#eef1f7'; x.fillRect(166, T - 14, 88, 28); K.res([160, T], [260, T], C.ink, 3.8, 36); K.dc([70, B], [70, T], C.ink, 25);
+    g.text('V_a', 104, 172, { math: true, size: 28, color: C.blue }); g.text(p.V + ' V', 104, 206, { size: 25, bold: true, color: C.blue }); g.text('R_a = 0.2 Ω', 210, T + 34, { size: 21, align: 'center' }); g.arrow(300, T - 22, 356, T - 22, C.red, 3.4); g.text('I_a = ' + I.toFixed(0) + ' A', 328, T + 32, { size: 25, bold: true, color: C.red, align: 'center' });
+    g.text('E_a', 404, 172, { math: true, size: 28, color: C.blue, align: 'right' }); g.text(E.toFixed(0) + ' V', 404, 206, { size: 25, bold: true, color: C.blue, align: 'right' });
+    // poles with the flux, armature, shaft with load
+    x.globalAlpha = p.F / 100; for (const [s, c, n] of [[-1, '#e7a0ab', 'N'], [1, '#a3b8dc', 'S']]) { const cy = 182, q = []; for (let j = -12; j <= 12; j++) { const a = j / 12 * .8; q.push([500 + s * 62 * Math.cos(a), cy + 62 * Math.sin(a)]); } g.poly([...q, [500 + s * 84, cy + 40], [500 + s * 84, cy - 40]], c, C.ink, 1.6); g.text(n, 500 + s * 73, cy, { size: 18, bold: true, align: 'center' }); } x.globalAlpha = 1;
+    K.arm(500, 182, 52, C.ink, st.th); for (const j of [-24, 0, 24]) g.arrow(462, 182 + j, 540, 182 + j, C.green, 1.2 + 2.4 * (p.F - 50) / 50); g.text('Φ', 500, 304, { math: true, size: 28, color: C.green, align: 'center' });
+    g.poly([[586, 175], [740, 175], [740, 189], [586, 189]], '#b4bac4', C.ink, 1.6); // drum
+    const cx = 740, r = 62; g.poly([[cx, 182 - r], [cx + 74, 182 - r], [cx + 74, 182 + r], [cx, 182 + r]], C.steel, C.ink, 1.8); x.beginPath(); x.ellipse(cx + 74, 182, 20, r, 0, 0, 7); x.fillStyle = '#eef0f3'; x.fill(); x.strokeStyle = C.ink; x.lineWidth = 1.8; x.stroke(); for (let j = 0; j < 6; j++) { const a = st.th + j * Math.PI / 3, s = Math.sin(a); if (Math.cos(a) > 0) g.line([[cx + 2, 182 + r * s], [cx + 72, 182 + r * s]], '#9aa2ae', 2); } g.text('load', cx + 37, 182 + r + 24, { size: 21, align: 'center', color: C.grey });
+    g.text('ω', 856, 112, { math: true, size: 30 }); g.text(w.toFixed(0) + ' rad/s', 856, 144, { size: 25, bold: true }); g.text((w * 30 / Math.PI).toFixed(0) + ' rpm', 856, 172, { size: 21, color: C.grey }); g.text('T', 856, 224, { math: true, size: 28, color: C.orange }); g.text(p.T + ' Nm', 856, 256, { size: 25, bold: true, color: C.orange });
+    K.card(300, 338, 400, 50, '#f1eaf6'); g.text('KΦ = ' + k.toFixed(2), 500, 363, { size: 28, bold: true, align: 'center', color: C.purple });
+    // the two straight lines
+    [[86, 'E_a = KΦ · ω', 'speed gives voltage', w, E, 250, 260, [100, 200], [100, 200], ' rad/s', ' V', C.blue], [606, 'T = KΦ · I_a', 'current gives torque', I, p.T, 150, 110, [50, 100, 150], [50, 100], ' A', ' Nm', C.orange]].forEach(([L, s, u, a, b, ax, ay, tx, ty, ux, uy, c]) => {
+      const W = 330, H = 236, z = 706, X = (q) => L + q / ax * W, Y = (q) => z - q / ay * H; g.text(s, L + 12, 424, { size: 28, bold: true, color: c }); g.text(u, L + W + 30, 424, { size: 21, color: C.grey, align: 'right' }); g.arrow(L, z, L + W + 22, z, C.ink, 1.6); g.arrow(L, z, L, 452, C.ink, 1.6);
+      for (const q of tx) { g.line([[X(q), z - 5], [X(q), z + 5]], C.ink, 1.6); g.text(q + (q === tx.at(-1) ? ux : ''), X(q), z + 22, { size: 21, align: 'center' }); } for (const q of ty) { g.line([[L - 5, Y(q)], [L + 5, Y(q)]], C.ink, 1.6); g.text(q + uy, L - 9, Y(q), { size: 20, align: 'right' }); }
+      const m = Math.min(ax, ay / k), f = Math.min(ax, ay / K0); if (p.F < 100) g.line([[X(0), Y(0)], [X(f), Y(f * K0)]], '#c4c4c4', 2, [6, 5]); g.line([[X(0), Y(0)], [X(m), Y(m * k)]], C.purple, 4); if (a <= ax && b <= ay) { g.line([[X(a), z], [X(a), Y(b)], [L, Y(b)]], c, 2, [6, 5]); g.circle(X(a), Y(b), 9, c, '#fff', 2.4); }
+    });
+    K.say('Eₐ · Iₐ = T · ω = **' + (E * I / 1000).toFixed(1) + ' kW**: electrical power becomes mechanical power', 500, 752, { size: 24 });
+  } });
+</script>
+</body>
+</html>

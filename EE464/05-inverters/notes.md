@@ -4,16 +4,21 @@ An inverter converts DC into AC. The photo shows a string inverter of a solar in
 In a rectifier the grid voltage decides when the devices conduct. In an inverter there is no AC voltage to help, at least not in a motor drive. The switches must be turned on and off by a controller, and the AC waveform is built out of pieces of the DC voltage.
 
 ## 3. Block Diagram
-This is the structure of most motor drives. A diode rectifier turns the 60 Hz mains into DC, a capacitor keeps the DC voltage $V_d$ stiff, and a switch-mode inverter makes a new AC voltage whose frequency and amplitude are both free. The speed of the motor follows that frequency.
+This is the structure of most motor drives. The figure shows the circuit and, below each part, its waveform.
+
+- **Diode rectifier:** at any moment the phase with the highest voltage feeds the upper rail and the phase with the lowest voltage takes the current back. Phase $a$ is connected only part of the time, so its current consists of two humps per half cycle.
+- **DC link:** the capacitor keeps $V_d$ stiff. From a 400 V grid $V_d$ is about 540 V.
+- **Inverter:** six switches make the line voltage $v_{AB}$ from pulses of the height $V_d$. The black curve is the fundamental. Its frequency and amplitude are free, and the speed of the motor follows the frequency.
 
 Power can flow only from the grid to the motor, because diodes do not conduct backwards. If the motor brakes, its energy charges the capacitor and $V_d$ rises. Such drives need a braking resistor across the DC link, or they must brake slowly.
 
 ## 4. Block Diagram
-Replace the diode rectifier by a second switch-mode converter and power can flow both ways. The machine-side converter controls the motor, the grid-side converter controls the DC voltage and the grid current.
+Replace the diode rectifier by a second bridge with six switches and power can flow both ways. The machine-side converter controls the motor. The grid-side converter controls the DC voltage and the grid current. It needs an inductor in each phase, because it switches the pulses of its legs against the sine voltage of the grid.
+
+**Click 1** shows the circuit and the waveforms. The grid current is a sine wave. While the motor drives the load, $i_a$ is in phase with $v_a$. While it brakes, $i_a$ is reversed and the energy goes back to the grid.
 
 - **Back-to-back converter** and **active front end** are names of this arrangement and of its grid side.
-- Braking energy goes back to the grid. Cranes, lifts, trains and wind turbines use this.
-- The grid current is close to a sine wave, with a power factor that can be chosen.
+- Cranes, lifts, trains and wind turbines use it.
 
 The price is six more controlled switches, a filter on the grid side and higher switching losses.
 
@@ -26,9 +31,11 @@ One leg has two switches in series across $V_d$, each with an anti-parallel diod
 The voltage depends only on which switch is on, not on the direction of $i_o$. If $i_o$ is positive while $T_{A+}$ is on, the switch carries it; if $i_o$ is negative, $D_{A+}$ does. Both switches must never be on together, because that short-circuits the DC link. Two legs make a full bridge and three legs make a three-phase inverter.
 
 ## 6. PWM Generation
-PWM switches at a high frequency and changes the width of the pulses, so that the average over each switching period follows a slow sine wave. In sinusoidal PWM the widths come from comparing a sine wave with a triangle.
+The upper figure is the voltage of one inverter leg. It has only two values, $+V_d/2$ and $-V_d/2$. The switching frequency is fixed, but the width of the pulses changes.
 
-Other methods (six-step, hysteresis, third harmonic injection, space vector PWM) come in later lectures. They differ in harmonics, in the use of the DC voltage and in the number of switchings.
+The lower figure takes the average over each switching period. Between the two dashed lines the leg is at $+V_d/2$ most of the time, so the average there is high. The averages follow the wanted sine wave step by step. With more pulses the steps become finer.
+
+**Click 1:** in sinusoidal PWM the widths come from the comparison of a sine wave with a triangle. Other methods (six-step, hysteresis, third harmonic injection, space vector PWM) come in later lectures. They differ in harmonics, in the use of the DC voltage and in the number of switchings.
 
 ## 7. Sinusoidal PWM (SPWM)
 Two signals are compared. The slow one, the sine wave, is the voltage we want: its frequency $f_1$ and its amplitude are commands. The fast one, the triangular carrier, has a fixed amplitude and the switching frequency $f_s$.
@@ -299,12 +306,16 @@ Why: the carrier components of $v_{AN}$ and $v_{BN}$ at $m_f$ are equal in ampli
 A filter designed for the double frequency can be much smaller.
 
 ## 43. Harmonics Comparison
-The tables give peak values relative to $V_{dc}$. Compare the column $m_a=0.8$:
+The same full bridge, the same load and the same $m_a$, switched in two ways. Both sides are calculated from the exact switching angles with $m_f=15$. All values are peak values relative to $V_{dc}$. The sideband values given here hold for every large $m_f$.
 
-- Bipolar: 0.82 at $m_f$ and 0.22 at $m_f\pm 2$
-- Unipolar: nothing at $m_f$, 0.31 at $2m_f\pm 1$ and 0.14 at $2m_f\pm 3$
+Start with $m_a=0.8$:
 
-The fundamental is the same in both. The unipolar harmonics are smaller, and at twice the frequency the impedance of an inductive load is twice as large. At low $m_a$ the difference is greater still: for $m_a=0.1$ the bipolar component at $m_f$ is 1.27, more than ten times the fundamental.
+- **Bipolar:** 0.82 at $m_f$ and 0.22 at $m_f\pm 2$.
+- **Unipolar:** nothing at $m_f$, because this harmonic is the same in both legs and cancels in the difference $v_{AN}-v_{BN}$. The first group is 0.31 at $2m_f\pm 1$ and 0.14 at $2m_f\pm 3$.
+
+The fundamental is the same in both. The red curve is the current of an R-L load. The unipolar harmonics are smaller, and at twice the frequency the impedance of the inductance is twice as large. So the distortion of the current falls from 13 % to 3 %.
+
+Move $m_a$ to 0.1: the bipolar harmonic at $m_f$ grows to 1.27, more than ten times the fundamental. The unipolar harmonics become small together with the fundamental.
 
 ## 44. Output Filter
 An inverter for a house or a UPS must deliver a sine voltage, not pulses. An inductor and a capacitor form a low-pass filter. The formula is the voltage divider of $L_f$ and $C_f$ without load; the load adds some damping. Far above $f_0$ the gain is $(f_0/f)^2$.
@@ -421,16 +432,20 @@ The curves are $|\cos(h\alpha/2)|/h$, relative to the fundamental of the full sq
 One angle can remove one harmonic. With more switching angles per period, more harmonics can be removed: this is selective harmonic elimination, SHE.
 
 ## 58. Voltage cancellation, live
-Move $\alpha$ and compare the coloured bars with the grey ones of the full square wave.
+The circuit shows which switches are closed and where the current flows. Both legs make a square wave. Leg $B$ is shifted, so that for the angle $\alpha$ both upper or both lower switches are closed. In these purple intervals $v_o=0$ and the current circles through one rail without the source.
 
-- At $\alpha=60°$ the bars 3 and 9 vanish.
-- At $\alpha=36°$ bar 5 vanishes, at $26°$ bar 7 almost does.
-- Beyond about $140°$ the fundamental is small and the third harmonic is of similar size.
+The bars show the harmonics of $v_o$, the grey ones belong to $\alpha=0$, the full square wave. Each harmonic is multiplied by $\cos(h\alpha/2)$. Harmonic $h$ vanishes for $\alpha=180°/h$.
 
-The line below names the two switches that are on. In the zero intervals both upper or both lower switches conduct.
+- $\alpha=60°$: harmonics 3 and 9 are zero, the THD is 31 %. The fundamental is $1.10\,V_d$ instead of $1.27\,V_d$.
+- $\alpha=36°$: harmonic 5 is zero.
+- $\alpha=150°$: the fundamental is only $0.33\,V_d$ and the third harmonic is almost as large. This method is not suited for a low output voltage.
+
+Watch the current at the zero crossing. For a short time the load feeds the source, and the current flows through the diodes.
 
 ## 59. Example 8.8 (Hart-Power Electronics)
-**Voltage.** Bipolar PWM in the linear region: $\hat V_1=m_aV_{dc}=0.8\cdot 100=80$ V, that is 56.6 V rms.
+The figure is the circuit of the slide "Inverter Connected to R-L Load". S1 and S2 switch together, S3 and S4 also: this is bipolar PWM.
+
+**Voltage.** In the linear region $\hat V_1=m_aV_{dc}=0.8\cdot 100=80$ V, that is 56.6 V rms.
 
 **Impedance at 60 Hz.**
 $$Z_1=\sqrt{10^2+(2\pi\,60\cdot 0.02)^2}=\sqrt{10^2+7.54^2}=12.52\ \Omega$$

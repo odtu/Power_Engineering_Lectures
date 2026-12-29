@@ -12,12 +12,14 @@
 <script>
 // bits in the order W V U as on the slides: 001 = leg U high = v1 at 0 deg; axes U 0, V 120, W 240 deg; phase voltages to the star point in units of V_DC
 const D = Math.PI / 180, SEQ = [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 0, 0], [1, 0, 1], [1, 1, 1], [0, 0, 0]], NAME = { '000': 0, '001': 1, '010': 2, '011': 3, 100: 4, 101: 5, 110: 6, 111: 7 };
-const st = (p, t) => (p.how === 'auto' ? SEQ[Math.floor(t / 2.5) % 8] : [+p.w, +p.v, +p.u]), pv = (s) => { const m = (s[0] + s[1] + s[2]) / 3; return s.map((x) => x - m); };
-const frac = (v) => { const n = Math.round(3 * v); return n === 0 ? '0' : (n < 0 ? '−' : '+') + (Math.abs(n) === 2 ? '⅔' : '⅓') + ' V_{DC}'; }, two = { options: { 0: '0', 1: '1' } };
+let off = 0, now = 0; // off: time shift, so that the steps go on from the state that was chosen by hand
+const st = (p, t) => SEQ[p.s], pv = (s) => { const m = (s[0] + s[1] + s[2]) / 3; return s.map((x) => x - m); };
+const frac = (v) => { const n = Math.round(3 * v); return n === 0 ? '0' : (n < 0 ? '−' : '+') + (Math.abs(n) === 2 ? '⅔' : '⅓') + ' V_{DC}'; };
 Anim({
   w: 1000, h: 430,
-  controls: { how: { label: '', options: { auto: 'Step through', man: 'By hand:' }, value: 'auto' }, w: { label: 'Leg W', ...two, value: '1' }, v: { label: 'Leg V', ...two, value: '0' }, u: { label: 'Leg U', ...two, value: '1' } },
+  controls: { s: ['State W V U', 0, 7, 1, 0, ''] },
   draw(g, t, p) {
+    const run = document.querySelector('.play').textContent === 'Pause', sl = document.querySelector('.sl input'); now = t; if (run) { p.s = Math.floor(((t - off) % 20 + 20) % 20 / 2.5); sl.value = p.s; } document.querySelector('.sl b').textContent = SEQ[p.s].join(' ');
     const { C } = g, s = st(p, t), v = pv(s), col = [C.c, C.b, C.a], X = [120, 215, 310], Y = [290, 220, 150], Yt = 50, Yb = 400, xs = 40, xn = 590, on = v.some((x) => Math.abs(x) > .01);
     g.line([[xs, 218], [xs, Yt], [310, Yt]]); g.line([[xs, 232], [xs, Yb], [310, Yb]]); g.line([[xs - 20, 218], [xs + 20, 218]], C.ink, 3); g.line([[xs - 20, 232], [xs + 20, 232]], C.ink, 3); g.text('V_{DC}', 66, 206, { math: true, size: 19, color: C.blue }); g.text('+', xs - 14, 200, { size: 19, align: 'center' });
     X.forEach((x, k) => {
@@ -33,6 +35,8 @@ Anim({
   },
   info(p, t) { const s = st(p, t), id = s.join(''), n = NAME[id]; return `State W V U = <b>${id}</b>: vector <b>v<sub>${n}</sub></b>. ` + (n === 0 || n === 7 ? 'All three terminals sit on the same rail, the motor sees zero voltage.' : 'Coloured arrows: ⅔ of each phase voltage on its own axis. They add up to the black vector of length ⅔ V<sub>DC</sub>.'); },
 });
+// the slider stops the steps; Play goes on from the chosen state
+document.addEventListener('input', (e) => { off = now - 2.5 * +e.target.value; const b = document.querySelector('.play'); if (b.textContent === 'Pause') b.click(); }, true);
 </script>
 </body>
 </html>

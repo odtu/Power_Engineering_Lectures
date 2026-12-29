@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three rectifiers on the same 400 V grid</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c8_parts.js"></script>
+<script>
+// 230 V for the single phase, 400 V line to line for the three phases, as in the table of the slide; ideal diodes, no line inductance. Phase a = sin(th), b and c 120 degrees later.
+const V1 = 230 * Math.SQRT2, V = 400 * Math.sqrt(2 / 3), TP = 2 * Math.PI, ph = (k, th) => V * Math.sin(th - k * TP / 3);
+const F = [(th) => Math.abs(V1 * Math.sin(th)), (th) => Math.max(ph(0, th), ph(1, th), ph(2, th)), (th) => Math.max(ph(0, th), ph(1, th), ph(2, th)) - Math.min(ph(0, th), ph(1, th), ph(2, th))];
+const AV = [2 / Math.PI * V1, 3 * Math.sqrt(3) / TP * V, 3 * Math.sqrt(3) / Math.PI * V];
+Anim({ w: 1110, h: 336, speed: 1,
+  draw(g, t) {
+    const S = C8(g), { C, ctx: x } = g, th = (t * .9) % TP, col = [C.red, C.orange, C.blue], v = [0, 1, 2].map((k) => ph(k, th)), hi = v.indexOf(Math.max(...v)), lo = v.indexOf(Math.min(...v)), s = 40 * t;
+    const load = (X, y0, y1) => { S.res([X, y0], [X, y1]); g.text('+', X + 20, y0 + 16, { align: 'center', color: C.blue }); g.text('v_o', X + 14, (y0 + y1) / 2, { math: true, color: C.blue }); g.text('−', X + 20, y1 - 16, { align: 'center', color: C.blue }); };
+    [368, 740].forEach((X) => g.line([[X, 4], [X, 330]], '#dddddd', 1.2));
+    { const X = 40, a = X + 110, b = X + 180, L = X + 262, y0 = 14, y1 = 158, ya = 62, yb = 112, pos = v[0] >= 0; // single-phase bridge
+      S.path(pos ? [[X, yb], [X, ya], [a, ya], [a, y0], [L, y0], [L, y1], [b, y1], [b, yb], [X, yb]] : [[X, ya], [X, yb], [b, yb], [b, y0], [L, y0], [L, y1], [a, y1], [a, ya], [X, ya]], s, C.red);
+      S.wire([X, ya], [a, ya]); S.wire([X, yb], [a - 8, yb]); g.arc(a, yb, 8, 0, Math.PI, C.ink, 2.3); S.wire([a + 8, yb], [b, yb]); S.wire([X, ya], [X, yb]); S.wire([a, y0], [L, y0], [L, y1], [a, y1], [a, y0]); S.wire([b, y0], [b, y1]); S.dots();
+      S.ac(X, 87, 16); S.diode([a, 54], [a, 18], pos, C.red); S.diode([b, 84], [b, 34], !pos, C.red); S.diode([a, 156], [a, 118], !pos, C.red); S.diode([b, 156], [b, 118], pos, C.red); S.node([a, ya], [b, yb], [b, y0], [b, y1]); load(L, y0, y1); }
+    { const X = 412, n = X + 6, L = X + 262, y = [34, 74, 114], y1 = 158, k = X + 170; // half wave
+      S.path([[n, y[hi]], [k, y[hi]], [k, y[0]], [L, y[0]], [L, y1], [n, y1], [n, y[hi]]], s, col[hi]);
+      S.wire([n, y[0]], [n, y1], [L, y1], [L, y[0]], [k, y[0]]); S.wire([k, y[0]], [k, y[2]]); y.forEach((q) => S.wire([n, q], [k, q])); S.dots();
+      y.forEach((q, i) => { S.ac(n + 44, q, 15, col[i]); g.text('abc'[i], n + 74, q - 14, { size: 18, bold: true, color: col[i] }); S.diode([n + 106, q], [n + 150, q], i === hi, col[i]); }); S.node([n, y[1]], [n, y[2]], [k, y[0]], [k, y[1]]); g.text('n', n - 14, 158, { math: true, align: 'center' }); load(L, y[0], y1); }
+    { const X = 786, n = X, L = X + 282, y0 = 14, y1 = 158, y = [54, 86, 118], a = [X + 116, X + 166, X + 216]; // bridge
+      S.path([[n, y[hi]], [a[hi], y[hi]], [a[hi], y0], [L, y0], [L, y1], [a[lo], y1], [a[lo], y[lo]], [n, y[lo]], [n, y[hi]]], s, C.red);
+      S.wire([n, y[0]], [n, y[2]]); S.wire([a[0], y0], [L, y0], [L, y1], [a[0], y1]); a.forEach((q) => S.wire([q, y0], [q, y1]));
+      y.forEach((q, i) => { let z = n; for (let k = 0; k < i; k++) { S.wire([z, q], [a[k] - 6, q]); g.arc(a[k], q, 6, 0, Math.PI, C.ink, 2.3); z = a[k] + 6; } S.wire([z, q], [a[i], q]); }); S.dots();
+      y.forEach((q, i) => { S.ac(n + 40, q, 13, col[i]); g.text('abc'[i], n + 66, q - 11, { size: 17, bold: true, color: col[i] }); });
+      a.forEach((q, i) => { S.diode([q, 48], [q, 18], i === hi, C.red); S.diode([q, 156], [q, 126], i === lo, C.red); S.node([q, y[i]], [q, y0], [q, y1]); }); load(L, y0, y1); }
+    // outputs, one voltage scale
+    [0, 1, 2].forEach((k) => { const X = [50, 422, 796][k], w = 262, a = g.axes(X, 194, w, 124, [0, TP], [0, 600], '', ''), f = F[k], N = 240, q = [], mn = [0, V / 2, V * 1.5][k], mx = [V1, V, V * Math.sqrt(3)][k];
+      x.fillStyle = 'rgba(123,63,160,.10)'; x.fillRect(X, a.Y(mx), w, a.Y(mn) - a.Y(mx));
+      if (k !== 2) for (let j = 0; j < (k ? 3 : 1); j++) a.plot((u) => Math.max(0, k ? ph(j, u) : 0), col[j], 1.3);
+      a.plot(f, C.blue, 3); g.line([a.at(0, AV[k]), a.at(TP, AV[k])], C.ink, 1.6, [7, 5]); a.cursor(th); a.dot(th, f(th), C.blue);
+      for (const z of [0, 200, 400, 600]) g.text(z + (z === 600 ? ' V' : ''), X - 8, a.Y(z), { size: 15, align: 'right', color: C.grey });
+      g.text('average ' + AV[k].toFixed(0) + ' V', X + 14, k === 2 ? 252 : 206, { size: 18, bold: true }); g.text('ripple ' + (mx - mn).toFixed(0) + ' V', X + w, k === 2 ? 252 : 206, { size: 18, bold: true, align: 'right', color: C.purple }); });
+  } });
+</script>
+</body>
+</html>

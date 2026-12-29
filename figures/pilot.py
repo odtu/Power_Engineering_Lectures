@@ -24,8 +24,8 @@ def park():
 def c_core2():
     f, ax = canvas(9.5, 6, (-3.6, 11.6), (-.4, 7.4))
     solid(ax, [(0, 0), (6, 0), (6, 2.6), (4.6, 2.6), (4.6, 1.4), (1.4, 1.4), (1.4, 4.6), (4.6, 4.6), (4.6, 3.3), (6, 3.3), (6, 6), (0, 6)])
-    ax.plot([.7, 5.3, 5.3], [.7, .7, 2.6], [5.3, 5.3, .7, .7], [3.3, 5.3, 5.3, .7], color=BLUE, ls=(0, (5, 4)), lw=2, zorder=2.15)
-    ax.annotate('', (3.6, 5.3), (3.2, 5.3), arrowprops=dict(arrowstyle='-|>', color=BLUE, mutation_scale=18), zorder=4); ax.text(3, 5.62, r'$\Phi$', color=BLUE, ha='center', va='center', zorder=4)
+    ax.plot([.7, 5.3, 5.3], [.7, .7, 2.6], [5.3, 5.3, .7, .7], [3.3, 5.3, 5.3, .7], color=GREEN, ls=(0, (5, 4)), lw=2, zorder=2.15)
+    ax.annotate('', (3.6, 5.3), (3.2, 5.3), arrowprops=dict(arrowstyle='-|>', color=GREEN, mutation_scale=18), zorder=4); ax.text(3, 5.62, r'$\Phi$', color=GREEN, ha='center', va='center', zorder=4)
     lo, hi = coil3d(ax, 0, 1.4, 1.75, 4.35, 7)
     for (x, y), s in ((lo, '\u2212'), (hi, '+')): ax.plot(x, y, 'o', mfc='white', mec=ORANGE, ms=9, mew=2, zorder=5); ax.text(x - .4, y, s, ha='center', va='center')
     ax.text(lo[0] - .4, (lo[1] + hi[1]) / 2, r'$\lambda$', ha='center', va='center'); vec(ax, (-1.35, hi[1] + .35), (-.35, hi[1] + .35), '$i$', RED, at=.5, off=(0, 13))
@@ -34,10 +34,3 @@ def c_core2():
     note(ax, 'Mean core length $l_c$', (5.3, 4.9), (7.6, 5.6), ha='left', zorder=6); note(ax, 'Air gap: permeability $\\mu_0$,\narea $A_g$', (6.4, 3.1), (7.6, 3.5), ha='left', zorder=6); note(ax, 'Core: permeability $\\mu$,\narea $A_c$', (6.5, 1.4), (7.6, 1.3), ha='left', zorder=6)
     return f
 
-@fig('EE464/inverter_unidirectional')
-def inv_uni():
-    d = circuit(); a = block(d, (0, 0), 2.4, 2.4, ''); b = block(d, (6, 0), 2.4, 2.4, '')
-    d += elm.Diode().at((0, -.8)).to((0, .8)); d += elm.Label().at((0, -1.7)).label('Diode rectifier', halign='center'); d += elm.Label().at((6, -1.7)).label('Switch-mode inverter', halign='center')
-    d += elm.Switch().at((6, -.8)).to((6, .8))
-    for y in (.9, -.9): d += elm.Line().at((1.2, y)).to((4.8, y))
-    d += elm.Capacitor().at((3, .9)).to((3, -.9)).label('$V_d$', loc='bottom', color=BLUE); arrow(d, (-3.4, 0), (-1.2, 0), label='60 Hz ac'); d += elm.Line().at((7.2, 0)).to((8.4, 0)); d += elm.Motor().at((8.4, 0)).right().length(1).label('AC motor', loc='bottom') ; return d

@@ -79,11 +79,15 @@ Three equal sinusoids, each 120° after the one before. Phase 1 peaks at 90°, p
 Take any vertical line and add the three values: the sum is zero. At 90°, for example, $1 - 0.5 - 0.5 = 0$. At 120° the values are 0.87, 0 and $-0.87$. So at every instant the current of one phase returns through the other two.
 
 ## 18. WHY 3-PHASE?
-**Click 1.** Three separate single-phase circuits need six wires. Joined in a balanced system they need three, for the same power. Compared with one single-phase line of the same voltage between the wires and the same loss, three phases need 75 % of the conductor material.
+The figure compares lines with one, two, three and five phases. All carry the same power over the same distance with the same loss, and the largest voltage between two wires is the same.
 
-**Click 2.** The power of one phase pulsates between zero and a maximum at 100 Hz. The three pulsations are 120° apart and cancel, so the total is constant: $p(t) = 3VI\cos\theta$. A three-phase motor therefore has a smooth torque.
+**Click 1.** Copper. With one phase two thick wires are needed. With three phases three thinner ones are enough, 75 % of the material. More phases do not help: with five the neighbouring wires are closer in voltage, and 90 % is needed. The next slide derives the 75 %.
 
-**Click 3.** Three coils placed 120° apart make a magnetic field that rotates. This is the basis of all large AC machines.
+**Click 2.** The power of one phase pulsates between zero and a maximum at 100 Hz. With two or more phases that are shifted equally, the pulsations cancel and the total is constant: for three phases $p(t) = 3VI\cos\theta$. A motor therefore has a smooth torque. The graph is drawn for a resistive load.
+
+**Click 3.** Coils placed around a machine and fed with shifted currents make a magnetic field that rotates. One phase cannot do this. It is the basis of all large AC machines.
+
+So three is the smallest number with all advantages: constant power, a rotating field and the least copper. Two phases also give constant power and a rotating field, but they need four wires and save no copper.
 
 ## 19. WHY 3-PHASE? Less Conductor Material
 The comparison is only fair if both lines do the same job: the same power $P$, the same voltage $V$ between the wires, the same length and the same loss.
@@ -104,11 +108,13 @@ The black arrow is the sum of the three. Its length stays at $\tfrac32$ of the m
 Change the phase order from a b c to a c b. The field turns the other way, which is how you reverse a motor. EE362 explains the mathematics.
 
 ## 21. Voltages & Currents
-The voltages have the same amplitude and frequency. $V_b$ reaches its peak a third of a period after $V_a$, and $V_c$ another third later. At 50 Hz a third of a period is 6.67 ms.
+The voltages have the same amplitude and frequency. $V_b$ reaches its peak a third of a period after $V_a$, and $V_c$ another third later. $2\pi/3$ of $\omega t$ is 120°, and at 50 Hz that is 6.67 ms.
 
 $-4\pi/3$ is the same angle as $+2\pi/3$, so you may also say that $V_c$ leads $V_a$ by 120°.
 
-$V_{max}$ belongs to the time function. The phasor of $V_a$ has the length $V_{max}/\sqrt2$.
+Look at any vertical line in the graph: the three values add up to zero. At the peak of $V_a$ the other two are both at $-V_{max}/2$.
+
+$V_{max}$ belongs to the time function. The phasor of $V_a$ has the length $V_{max}/\sqrt2$, the purple line. For the grid these are 325 V and 230 V.
 
 ## 22. Voltages & Currents
 The three phasors have equal lengths and are 120° apart. They rotate anticlockwise together. Stand at one point and watch them pass: $a$, then $b$, then $c$. That is the positive sequence.
@@ -124,9 +130,9 @@ Stop it in your mind at any moment and add the three heights: the sum is always 
 Start with the balanced load. The three phase powers in the lower graph pulsate, and the green total is a straight line. Then try:
 
 - Reduce the load of phase a. The total power starts to pulsate, and a neutral current appears.
-- Turn on the line voltages. They are longer by $\sqrt 3$ and turned by 30°.
-- Change between star and delta. With the same impedances, delta takes three times the power.
-- Change the sequence to acb and see which phasor follows which.
+- Change the angle $\theta$. The total stays constant, only its value changes.
+- Change between star and delta. With the same impedances, delta takes three times the power, 38.4 kW instead of 12.8 kW.
+- Under More: show the line voltages in the phasor diagram. They are longer by $\sqrt 3$ and turned by 30°. Or change the sequence to acb and see which phasor follows which.
 
 ## 25. Why Is the Total Power Constant?
 $V$ and $I$ are the RMS values of one phase. The voltages are the sines of the earlier slide, so $p_a = 2VI\sin\omega t\,\sin(\omega t - \theta)$, and $2\sin a\sin b = \cos(a-b) - \cos(a+b)$ gives the first line. In the last lecture the voltage was a cosine; there the sign of the second term is plus. The average is the same.
@@ -177,9 +183,13 @@ $$V\angle0° - V\angle{-120°} = V\left(1 + \tfrac12 + j\tfrac{\sqrt3}{2}\right)
 The line voltage is $\sqrt3$ times larger and leads by 30°. The other two follow with $-120°$ and $+120°$. For the sequence acb the angle would be $-30°$.
 
 ## 31. Where do √3 and 30° come from?
-Go through the steps with the buttons. First come the three phase voltages. Then $V_{bn}$ is reversed to get $-V_{bn}$, and added to $V_{an}$. The two arrows have equal length with 60° between them. Half of the sum is the height of an equilateral triangle, $\tfrac{\sqrt3}{2}V$, so the sum is $\sqrt3\,V$, and it lies in the middle, at 30°.
+The line voltage is measured between two wires: $V_{ab} = V_{an} - V_{bn}$. To subtract $V_{bn}$, turn it around and put it at the tip of $V_{an}$. The black arrow closes the triangle.
 
-The waveforms show the same thing in time: $v_{ab}$ peaks 30°, or 1.67 ms, earlier than $v_{an}$. The $\Delta$ mode does the same for the currents.
+The triangle has two sides of length $V$ with 120° between them. The other two angles are therefore 30° each. The dashed line cuts it into two equal halves. Half of $V_{ab}$ is $V\cos 30° = \tfrac{\sqrt3}{2}V$, so $|V_{ab}| = \sqrt3\,V$: 230 V give 398 V. The angle at the origin is the phase shift, 30°.
+
+The waveforms show the same thing in time. The two grey bars at the cursor have the same length: the distance between $v_{an}$ and $v_{bn}$ is the value of $v_{ab}$. The peak of $v_{ab}$ comes 30°, or 1.67 ms, before that of $v_{an}$.
+
+Choose $\Delta$. The same triangle appears for the currents: the line current is the difference of two phase currents, $\sqrt3$ times larger, and it lags by 30°. Under More you can show all three lines, or the sequence acb. With acb the shift changes its sign.
 
 ## 32. What is the Grid Voltage Level?
 220 V alone does not say what is meant. By custom it is an RMS value, and for homes it is line to neutral.
@@ -189,9 +199,9 @@ The waveforms show the same thing in time: $v_{ab}$ peaks 30°, or 1.67 ms, earl
 The two factors have nothing to do with each other: $\sqrt2$ goes from RMS to peak of a sinusoid, $\sqrt3$ goes from phase to line voltage.
 
 ## 33. What is the Grid Voltage Level?
-230 V is the nominal value. With $\pm10$ % the allowed range is 207 to 253 V, and it includes the old 220 V as well as the old 240 V. So the change needed almost no work on the networks.
+230 V is the nominal value. With $\pm10$ % the allowed range is 207 to 253 V. The green band in the figure shows it. The old 220 V and the old 240 V are both inside. So the change needed almost no work on the networks: the transformers stayed as they were, only the name of the voltage changed.
 
-A grid is synchronous when all its generators run with the same frequency and are locked in phase. Turkey's connection with the European system means that a disturbance in one place is shared by all, and that power can be traded across the border.
+**Click 1.** A grid is synchronous when all its generators run with the same frequency and are locked in phase. Turkey's connection with the European system means that a disturbance in one place is shared by all, and that power can be traded across the border.
 
 ## 34. What is the Grid Voltage Level?
 Four numbers describe the same socket and its three-phase network:
@@ -225,12 +235,14 @@ The right drawing repeats the star for comparison: there the voltage has the fac
 Example: 400 V and $Z_\Delta = 30\ \Omega$ give 13.3 A in each branch and 23.1 A in the lines. The line currents are the same as for $Z_Y = 10\ \Omega$ in star.
 
 ## 38. Power Relations
-Three phases give three times the power of one. To use line values, replace the phase values. **Click 3** shows it side by side.
+Three phases give three times the power of one. To use line values, replace the phase values. **Click 3** shows two loads that take the same current from the same line.
 
-- Star: $V_{phase} = V_{LL}/\sqrt3$ and $I_{phase} = I_{line}$.
-- Delta: $V_{phase} = V_{LL}$ and $I_{phase} = I_{line}/\sqrt3$.
+- **Star.** An impedance lies between a line and the star point, so it gets $V_{LL}/\sqrt3 = 231$ V. The line current has no other way than through it: 10 A.
+- **Delta.** An impedance lies between two lines, so it gets the full 400 V. At the corner the line current splits into two phase currents. Each is $I_{line}/\sqrt3 = 5.77$ A.
 
-Both give $3/\sqrt3 = \sqrt3$, so the second formula is right for both. It is the practical one, because line values can be measured without opening the machine. Example: 400 V and 10 A give $\sqrt3 \cdot 400 \cdot 10 = 6.93$ kVA.
+One value has the $\sqrt3$ in the voltage, the other in the current. The product is the same: $3/\sqrt3 = \sqrt3$. So the second formula is right for both. It is the practical one, because line values can be measured without opening the machine. Here $\sqrt3 \cdot 400 \cdot 10 = 6.93$ kVA.
+
+The two loads are not made of the same impedances. For the same line current the delta needs impedances three times as large, 69.3 Ω instead of 23.1 Ω.
 
 ## 39. Power Relations
 $\theta$ is the angle of the load impedance, the angle between the voltage **across** one phase and the current **through** it. In a star the line voltage is turned by another 30°. If you measure the angle between $V_{ab}$ and $I_a$ and put it into the formula, the result is wrong. The figure shows a star load with PF 0.8: $\theta = 36.9°$, but from $V_{ab}$ to $I_a$ there are 66.9°. The cosine of that angle is 0.39 instead of 0.8, so the power would come out at half its value.
@@ -270,5 +282,53 @@ Check with line values: $\sqrt3 \cdot 400 \cdot 23.1 \cdot 0.8 = 12.8$ kW. The t
 
 The figure follows the example. The delta becomes a star with a third of the impedance. The marked branch of the star with its source from line to neutral is the circuit that you solve.
 
-## 43. Examples
+## 43. Short Line Model
+The three conductors carry equal currents, 120° apart. As in the per-phase analysis we take one conductor and the neutral. No current flows in the neutral, so it has no voltage drop. This is why only one $R$ and one $X$ appear, not two as in the DC line with its return wire.
+
+**Click 1.** The current heats the metal: that is $R$. It also makes a magnetic field around the conductor. The field alternates and induces a voltage along the wire: that is $X = \omega L$. The value of $L$ depends on the distance between the conductors, and it contains the effect of the other two phases.
+
+**Click 2.** The conductor and the earth form a capacitor. Its current is small on a short line. Longer lines need a model with capacitors at the ends.
+
+**Click 3.** This is Kirchhoff's voltage law. $\mathbf V_S$ and $\mathbf V_R$ are line-to-neutral voltages. $S$ stands for the sending end, $R$ for the receiving end; do not mix it up with the resistance.
+
+**Click 4.** The values per kilometre are typical for a medium voltage overhead line. Multiply by the length. The next slides use this line.
+
+## 44. Voltage Drop of a Line
+Start with $\mathbf V_R$ on the horizontal axis. The current lags by $\theta$. The drop $R\mathbf I$ is parallel to the current, and $jX\mathbf I$ is turned by 90° forward from it. Their sum leads from $\mathbf V_R$ to $\mathbf V_S$. The drops are drawn much larger than in a real line.
+
+**Click 1.** We want the difference of the two lengths. The circle carries the length of $\mathbf V_S$ to the horizontal axis. It meets the axis almost below the tip of $\mathbf V_S$, so the horizontal parts of the two drops are a good approximation. They are the two purple arrows.
+
+**Click 2.** Replace $I\cos\theta$ by $P/V_R$ and $I\sin\theta$ by $Q/V_R$. All values belong to one phase. You may also put in the three-phase $P$ and $Q$ and the line-to-line voltage. Then the result is the line-to-line drop.
+
+**Click 3.** $R$ is multiplied by $P$, and $X$ by $Q$. An overhead line of 400 kV has an $X$ about ten times as large as its $R$, so its voltage is controlled with reactive power. In a low voltage cable $R$ is larger than $X$, and there $P$ decides. For a leading load $Q$ is negative, and the voltage at the end can be higher than at the source.
+
+## 45. Voltage Regulation: Example
+**Click 1.** The power is the three-phase power and 34.5 kV is a line-to-line voltage, so the formula with $\sqrt3$ gives the line current.
+
+**Click 2.** From here on everything is per phase. $\cos\theta = 0.8$ and $\sin\theta = 0.6$. The two parts of the drop are 0.67 kV from $R$ and 0.88 kV from $X$.
+
+**Click 3.** The exact value contains the part at a right angle too:
+
+$$|V_S| = \sqrt{(19.92 + 1.55)^2 + 0.67^2} = 21.48\ \text{kV}$$
+
+The approximation was wrong by only 10 V. Multiply by $\sqrt3$ to get 37.2 kV.
+
+**Click 4.** Voltage regulation compares the voltage at the load without and with the load, while the source stays the same. Without a load there is no current and no drop, so the load end has $V_S$: $(37.2 - 34.5)/34.5 = 7.8\ \%$. Small is good. The same definition is used for transformers.
+
+**Click 5.** $3 \cdot 209.2^2 \cdot 4 = 525$ kW, and $\eta = 10/10.525 = 95\ \%$.
+
+The figure shows the line voltage along the 20 km. The purple case has a capacitor of 7.5 Mvar at the load, $Q = P\tan\theta = 10 \cdot 0.75$. The line then carries only 167 A. The source needs 35.7 kV, the regulation is 3.5 % and the loss 336 kW.
+
+## 46. Voltage Regulation, live
+The page starts with the worked example. The source is held at 37.2 kV. The load of 10 MW with PF 0.8 lagging gets 34.5 kV. The phasors are cut on the left and enlarged, because the drop is small compared with the voltage.
+
+- **Load.** Move it from 0 to 15 MW. The voltage at the load falls, and the loss grows with the square of the current.
+- **PF.** At PF 1 the arrow $jX\mathbf I$ stands almost at a right angle to $\mathbf V_R$ and hardly changes its length. The drop comes from $R$ alone. With a leading load the drop is almost zero.
+- **Capacitor.** Go back to 0.8 lagging and add 7.5 Mvar. The capacitor delivers the reactive power beside the load, so it does not flow through the line. The current falls from 209 A to 160 A, the loss from 525 kW to 307 kW, and the regulation from 7.8 % to 2.8 %.
+
+Now set the load to zero with the capacitor still connected. The voltage is higher than at the source. Capacitors are therefore switched with the load.
+
+The numbers with the capacitor differ a little from the last slide. There the load voltage was given, here the source voltage is given. In both cases $\%VR = (|V_S| - |V_R|)/|V_R|$. The green band is an example of an allowed range.
+
+## 47. Examples
 Solve the three problems yourself before you look at the solutions. Use the same order each time: draw one phase, change delta to star, mark all values as line or phase, use RMS values, calculate the current, then the powers. At the end check that $P^2 + Q^2 = S^2$.

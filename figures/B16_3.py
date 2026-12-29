@@ -32,17 +32,6 @@ def zvs_zcs():
     for y, n, c in ((.95, '$v$', BLUE), (-.95, '$i$', RED), (-3.6, 'gate', INK)): lab(ax, -.2, y, n, c, ha='right', fontsize=20)
     note(ax, 'diode conducts', (2.85, -2.0), (1.3, -2.75), PURPLE); note(ax, 'diode conducts', (7.6 + 2.6, -2.05), (7.6 + 1.1, -2.75), PURPLE); return f
 
-@fig('EE464/B16_tank_position')
-def tank_position():
-    """where the LC circuit sits in the three groups"""
-    f, ax = canvas(10, 8.6, (0, 11), (0, 9.4)); w, h = 2.1, 1.15
-    def row(y, title, items):
-        ax.text(.1, y + 1.15, title, fontsize=19, fontweight='bold', va='center'); x = .1
-        for k, (n, c) in enumerate(items):
-            ww = w if n else 0; ax.add_patch(FancyBboxPatch((x, y - h / 2), ww, h, boxstyle='round,pad=0,rounding_size=.08', fc='#f3ecf7' if c == PURPLE else 'white', ec=c, lw=2.6 if c == PURPLE else 1.9)); ax.text(x + ww / 2, y, n, ha='center', va='center', color=c, fontsize=17)
-            if k < len(items) - 1: wire(ax, (x + ww, y), (x + ww + .78, y), head=True)
-            x += ww + .78
-    T_ = '$L_r$, $C_r$'; row(7.4, 'Resonant switch', (('dc source', INK), ('switch\nwith ' + T_, PURPLE), ('$LC$ filter', INK), ('load', INK))); row(4.2, 'Load resonant', (('inverter', INK), ('tank\n' + T_, PURPLE), ('rectifier', INK), ('load', INK))); row(1.0, 'Resonant dc link', (('dc source', INK), ('link with\n' + T_, PURPLE), ('inverter', INK), ('ac load', INK))); return f
 
 @fig('EE464/B16_rlc_impedance')
 def rlc_impedance():

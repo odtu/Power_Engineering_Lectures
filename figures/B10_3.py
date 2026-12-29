@@ -45,11 +45,6 @@ def line_current():
     f, (a, b) = plt.subplots(2, 1, figsize=(8, 7), sharex=True, gridspec_kw=dict(hspace=.2, height_ratios=(1.5, 1))); a.plot(t, i, color=RED); a.plot(t, i1, color=INK, lw=2, ls=(0, (5, 3))); bare(a); axis(a, '$i_a$', x=(0, 2 * PI), y=(-1.1, 1.1), color=RED); ymark(a, 1, '$I_d$', x1=PI / 6, color=RED); a.text(2.75, .72, '$i_{a1}$'); [a.annotate('', (x + 2 * PI / 3, y), (x, y), arrowprops=dict(arrowstyle='<|-|>', color=GREY, lw=1.2, mutation_scale=12, shrinkA=0, shrinkB=0)) for x, y in ((PI / 6, .18),)]; a.text(PI / 2, .24, '120°', ha='center', va='bottom', color=GREY)
     b.plot(t, i ** 2, color=ORANGE); shade(b, t, i ** 2, color=ORANGE, alpha=.22); bare(b); axis(b, '$i_a^2$', x=(0, 2 * PI), y=(0, 1.1), color=ORANGE); b.plot([0, 2 * PI], [r2, r2], color=INK, lw=2, ls=(0, (6, 4)), zorder=5); b.text(PI / 2, r2 - .06, r'average $\frac{2}{3}I_d^2$', ha='center', va='top', fontsize=20); return f
 
-@fig('EE463/B10_compare_outputs')
-def compare_outputs():
-    f, ax = plt.subplots(1, 3, figsize=(14.6, 4.3), sharey=True, gridspec_kw=dict(wspace=.1)); t = np.linspace(0, 2 * PI, 6001); v = [ph(k, t) for k in range(3)]; g = t * 1e3 / wt
-    for a, y, n, c in zip(ax, (230 * 2 ** .5 * np.abs(np.cos(t)), np.max(v, 0), np.max(v, 0) - np.min(v, 0)), ('Single phase', 'Three-phase half-wave', 'Three-phase bridge'), (GREEN, ORANGE, BLUE)): open_axes(a); a.plot(g, y, color=c, lw=3); m = y[:-1].mean(); shade(a, g, y, y.min(), color=c, alpha=.15); a.plot([0, 20], [m, m], color=INK, lw=1.8, ls=(0, (6, 4))); a.text(10, 40 if y.min() > 100 else 385, f'{m:.0f} V, ripple {np.ptp(y):.0f} V', ha='center', va='center', fontsize=19, color=c); a.set_title(n, fontsize=19, fontweight='bold'); a.set_xlim(0, 20); a.set_ylim(0, 620); a.set_xticks([0, 5, 10, 15, 20]); a.set_xlabel('Time (ms)')
-    ax[0].set_ylabel('$v_d$ (V)'); return f
 
 LS, ID = 2e-3, 40; XX = wt * LS; U = np.arccos(1 - 2 * XX * ID / VL)
 @fig('EE463/B10_comm_angle')

@@ -55,6 +55,9 @@
   .chip{border-radius:4px;padding:0 5px;font-weight:600}
   #plunger{cursor:grab;touch-action:none}
   .drag #plunger{cursor:grabbing}
+  /* in a slide the sentence stands under the curves, where it has room for two lines */
+  body.embed .pl > .curves{display:flex;flex-direction:column;gap:6px} body.embed .pl > .curves > svg{flex:1 1 0;min-height:0} body.embed .curves > .explain{flex:none;min-height:58px}
+  body.embed .slider label small{display:none}
 </style>
 <script src="../js/embed.js"></script>
 </head>
@@ -103,7 +106,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const q = new URLSearchParams(location.search), EMB = q.has('embed');
-  if (EMB) document.body.classList.add('embed');
+  if (EMB) { document.body.classList.add('embed'); document.querySelector('.curves').append($('explain')); $('svgP').setAttribute('viewBox', '0 0 597 458'); }
   if ($('more')) $('more').onclick = () => $('morebox').classList.toggle('open');
   document.addEventListener('pointerdown', e => { if ($('more') && !e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
   // SVG as text; sizes in px. sb: subscript, and the text after it returns to the baseline
@@ -115,7 +118,7 @@
   const head = (x, y, ang, c, s = 11) => `<polygon points="${pts([[x, y], [x + s * Math.cos(ang + 2.7), y + s * Math.sin(ang + 2.7)], [x + s * Math.cos(ang - 2.7), y + s * Math.sin(ang - 2.7)]])}" fill="${c}"/>`;
   // white dots that run along a wire: class "cur", moved by the page through stroke-dashoffset
   const dots = p => `<polyline class="cur" points="${pts(p)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 13"/>`;
-  const C = {w: '#d97706', wc: '#1f4e9c', mech: '#2e7d32', fg: '#222222', warn: '#cf0a2c'};
+  const C = {w: '#1f4e9c', wc: '#d97706', mech: '#2e7d32', fg: '#222222', warn: '#cf0a2c'};
   const MU0 = 4e-7 * Math.PI, D = 0.15, LD = 0.10, BMAX = 1.5;   // current limited so B_gap ≤ BMAX
 
   const iX = $('iX'), iI = $('iI'), iN = $('iN'), iG = $('iGp'), iD = $('iD');
@@ -234,7 +237,7 @@
       }
       h += `<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="6" fill="${C.fg}"/>` + T(X(a[0]) + 13, Y(a[1]) + 14, 'a', {fs: 19, w: 700}) + (S.moved ? `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7.5" fill="${C.mech}" stroke="#fff" stroke-width="2"/>` : '');
     }
-    h += T(x0, 474, S.moved && S.i > 0 ? `a → b at constant ${hold === 'i' ? 'i' : 'λ'}: the green area is the mechanical work` : +iD.value > 0 ? (S.i > 0 ? 'The plunger is at the end of its travel: no move' : 'No current: no flux, no energy') : 'Set Δx > 0 to see a move', {fs: 18, w: 700, c: S.moved && S.i > 0 ? C.mech : 'var(--muted)'});
+    if (!EMB) h += T(x0, 474, S.moved && S.i > 0 ? `a → b at constant ${hold === 'i' ? 'i' : 'λ'}: the green area is the mechanical work` : +iD.value > 0 ? (S.i > 0 ? 'The plunger is at the end of its travel: no move' : 'No current: no flux, no energy') : 'Set Δx > 0 to see a move', {fs: 18, w: 700, c: S.moved && S.i > 0 ? C.mech : 'var(--muted)'});
     $('svgP').innerHTML = h;
   }
 
@@ -278,8 +281,8 @@
     $('explain').innerHTML = !S.i ? 'No current: no flux and no force. Raise i.'
       : S.xcm < 0 ? '<b>Fully under the poles:</b> moving further does not change L, so dL/dx = 0 and the force is zero (fringing ignored).'
       : S.B >= BMAX - 0.02 ? `<b class="warn">Current limit:</b> B in the gap is ${fmt(S.B)} T. With more current the steel would saturate and this linear model would fail.`
-      : hold === 'i' ? '<b>Constant i:</b> the source gives twice the mechanical work. The other half is stored in the field.'
-      : `<b>Constant λ:</b> no electrical input. The work comes out of the stored energy, and i drops to ${fmt(S.i2)} A.`;
+      : hold === 'i' ? '<b>Constant i:</b> the green area is the work done on the plunger. The source gives twice as much. The other half is stored in the field.'
+      : `<b>Constant λ:</b> no electrical input. The work (green area) comes out of the stored energy, and i drops to ${fmt(S.i2)} A.`;
   }
 
   function readout() {

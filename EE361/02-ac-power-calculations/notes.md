@@ -2,7 +2,9 @@
 The War of Currents ended with AC for one main reason: a transformer can change an AC voltage easily and with little loss. DC had nothing similar at that time. This lecture gives you the tools for calculating with AC: sinusoids, phasors, impedance, and active and reactive power.
 
 ## 3. Alternating-Current Grid
-This is the short form of the argument from the first lecture. Power is voltage times current. A higher voltage carries the same power with less current, and the line loss $I^2 R$ falls with the square of the current. Thinner wires, longer distances and higher efficiency all follow from this one fact.
+This is the short form of the argument from the first lecture. Power is voltage times current. A higher voltage carries the same power with less current, and the line loss falls with the square of the current. Thinner wires, longer distances and higher efficiency all follow from this one fact.
+
+The figure sends 10 MW over the same line, 5 Ω per phase. At 15.4 kV the current is 375 A and the wires turn 2.1 MW into heat. Choose 154 kV: the current is ten times smaller, and the loss is a hundred times smaller, 21 kW. Only a transformer can change the voltage so easily, and a transformer needs AC.
 
 ## 4. Why do we need AC?
 The sentence is usually attributed to Nikola Tesla, but nobody has found it in his writings. For this course it is still good advice. Energy is what we transport, and frequency decides how: at 50 Hz every voltage and current is a sinusoid, and inductors, capacitors, transformers and AC motors all depend on it.
@@ -38,11 +40,15 @@ The usual mistake is to read "further to the left" as "later". The horizontal ax
 You can compare the phase of two signals only when they have the same frequency. In time, the shift is $\Delta t = \phi/\omega$; at 50 Hz, 90° are 5 ms.
 
 ## 9. Can you answer the following?
-- $\cos(\omega t - \pi) = -\cos(\omega t)$: a shift by half a period turns the curve upside down.
-- $\cos(\omega t - \pi/2) = \sin(\omega t)$: delay the cosine by a quarter period and it peaks at $\pi/2$, which is the sine.
-- $\sin(\omega t + \pi/2) = \cos(\omega t)$: advance the sine by a quarter period and you get the cosine.
+**Click 1 and 2.** $\cos(\omega t - \pi) = -\cos(\omega t)$: a shift by half a period turns the curve upside down.
 
-So the sine lags the cosine by 90°. Test an identity by putting in $\omega t = 0$ and looking at the slope there; that is quicker than remembering a table.
+**Click 3 and 4.** $\cos(\omega t - \pi/2) = \sin(\omega t)$: delay the cosine by a quarter period and it peaks at $\pi/2$, which is the sine.
+
+**Click 5 and 6.** $\sin(\omega t + \pi/2) = \cos(\omega t)$: advance the sine by a quarter period and you get the cosine.
+
+The figure appears with the first answer. Choose the identity with the buttons. The grey curve is the function without the shift, the red one moves by the angle in the brackets. Minus means later, so the curve moves to the right. The circle shows the same with an arrow. The cosine points to the right, the sine points down, because it lags by 90°. Minus turns the arrow clockwise, plus turns it anticlockwise. The next slide uses these axes.
+
+A quick test without a figure: put in $\omega t = 0$ and look at the slope there.
 
 ## 10. Phase Difference
 The axes are a graphical memory aid. $+\cos\omega t$ points to the right and $+\sin\omega t$ points **down**, because the sine lags the cosine by 90°, and lagging means turning clockwise.
@@ -211,7 +217,9 @@ $$\tfrac{1}{2}\,V_m I_m\cos\theta = \tfrac12\cdot\sqrt2\,V\cdot\sqrt2\,I\,\cos\t
 Impedances do not change either, because the factor $\sqrt 2$ cancels in $V/I$. Trouble starts only when you mix the conventions. Write "rms" beside your first phasor and stay with it.
 
 ## 34. Peak vs RMS
-Move the slider for the RMS voltage and compare the two boxes at the lower left. The length of the arrow differs by $\sqrt 2$, the power is the same. The lower waveform is $v^2$; its average gives the RMS value.
+Read the two boxes at the lower left. The length of the arrow differs by $\sqrt 2$, the power is the same. With peak values the formula has the factor ½, with RMS values it has none. The buttons change the length of the arrow.
+
+The lower waveform is $v^2$, the heating power. The parts above the mean value fill the hatched parts below it. The mean value is $V_{rms}^2$. This is true for every position of the slider.
 
 Look also at the heating box: for a 10 Ω resistor at 230 V, $V_{rms}^2/R = 5.29$ kW is right. Using the peak value gives 10.58 kW, twice too much. That is the first mistake on the next slide.
 
@@ -277,9 +285,9 @@ Now the current crosses zero first and its phasor points above the voltage. The 
 Inductive and capacitive reactive currents have opposite signs, so they cancel when both loads are in parallel. This is the idea behind power factor correction. Too much capacitance is also bad: the power factor becomes low again, now leading, and the voltage at the load rises.
 
 ## 43. Explore: Phasors, Waveforms & Power
-Choose the RL preset: $R = 8\ \Omega$ and $X = 6\ \Omega$ give a current of 23 A that lags by 36.9°, and the power triangle on the lower left.
+The page starts with the RL load of the example: $R = 8\ \Omega$ and $X = 6\ \Omega$ give a current of 23 A that lags by 36.9°, and the power triangle on the lower left. A small part of the power curve is red: this energy goes back to the source in each half period.
 
-Then try the others and watch the power curve. With R alone it stays above zero. With L or C alone the green and the red areas are equal, and $P = 0$. With RL a small part is red: this energy goes back to the source in each half period. Move $X$ from the inductive to the capacitive side and see $Q$ change its sign, while the current changes from lagging to leading.
+Then choose the other loads and watch the power curve. With R alone it stays above zero. With L or C alone the green and the red areas are equal, and $P = 0$. Move $X$ from the inductive to the capacitive side and see $Q$ change its sign, while the current changes from lagging to leading.
 
 ## 44. S = sqrtP^2 + Q^2
 The three powers form a right triangle, because $P$ belongs to the part of the current in phase with the voltage and $Q$ to the part 90° away. Therefore
@@ -320,13 +328,17 @@ The phasor diagram is a check: the resistor voltage $23 \cdot 8 = 184$ V lies al
 ## 48. Why do we care about power factor?
 For 10 kW the current is $I = P/(V\cos\theta)$: 43.5 A at unity and 54.3 A at 0.8. The customer gets the same useful power, but the line carries 25 % more current.
 
-**Click 1.** Loss goes with $I^2$: $1.25^2 = 1.56$.
+In the figure the green arrow is the part of the current that does the work. It is always 43.5 A. The purple arrow is the reactive part. At 0.8 it is 32.6 A. The cable must carry both, and together they are 54.3 A, not the sum, because the two parts are 90° apart.
 
-**Click 3.** The capacitor must supply $Q = 3174$ var from the last example at 230 V:
+**Click 1.** Loss goes with $I^2$: $1.25^2 = 1.56$. With 0.1 Ω in the cable the heat rises from 189 W to 295 W. Move the slider to 0.5: twice the current, four times the heat.
+
+**Click 3.** Switch the capacitor on. Its current is opposite to the reactive part of the motor, so the reactive current flows only between the two. The motor still takes 54.3 A, the cable carries 43.5 A.
+
+For the previous example the capacitor must supply $Q = 3174$ var at 230 V:
 
 $$C = \frac{Q}{\omega V^2} = \frac{3174}{314.16 \cdot 230^2} = 191\ \mu\text{F}$$
 
-The grid current falls from 23 A to 18.4 A, while the load current remains 23 A. The 191 µF belong to that 4.2 kW load. A 10 kW load at 0.8 needs 7.5 kvar and 451 µF; the next two slides calculate it.
+The 191 µF belong to that 4.2 kW load. The 10 kW load of the figure needs 7.5 kvar and 451 µF; the next two slides calculate it.
 
 ## 49. Power Factor Correction: the Capacitor
 The load is not changed: it still takes its 54.3 A and its 7.5 kvar. Only the way of the reactive power changes. It now swings between the load and the capacitor beside it, and no longer through the line.

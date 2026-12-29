@@ -570,19 +570,21 @@
 
 <section class="slide" data-added data-title="Buck-Boost, Ćuk, SEPIC: Compared">
   <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Buck-Boost, Ćuk, SEPIC: Compared</h2></div></div>
-  <div class="body l-text" style="--fs:1.15">
-    <div class="txt">
-      <table class="tb"><thead><tr><th></th><th>Buck-boost</th><th>Ćuk</th><th>SEPIC</th><th>Four-switch</th></tr></thead><tbody><tr><td><b>Output polarity</b></td><td>inverted</td><td>inverted</td><td>positive</td><td>positive</td></tr><tr data-step="1"><td><b>Input current</b></td><td>chopped</td><td>smooth</td><td>smooth</td><td>chopped</td></tr><tr data-step="1"><td><b>Output current</b></td><td>chopped</td><td>smooth</td><td>chopped</td><td>chopped</td></tr><tr data-step="2"><td><b>Switches + diodes</b></td><td>1 + 1</td><td>1 + 1</td><td>1 + 1</td><td>4 + 0</td></tr><tr data-step="2"><td><b>Inductors</b></td><td>1</td><td>2</td><td>2</td><td>1</td></tr><tr data-step="2"><td><b>Coupling capacitor at</b></td><td>none</td><td><span class="tex">V_d + V_o</span></td><td><span class="tex">V_d</span></td><td>none</td></tr><tr data-step="3"><td><b>Switch blocks</b></td><td><span class="tex">V_d + V_o</span></td><td><span class="tex">V_d + V_o</span></td><td><span class="tex">V_d + V_o</span></td><td><span class="tex">V_d</span> or <span class="tex">V_o</span></td></tr></tbody></table>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_buckboost_family.html?embed" title="Buck-boost, Ćuk, SEPIC and four-switch converter with input and output currents" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>All four converters can step up and down. The table shows what you pay for each property.</p>
+    <p>All four converters can step up and down. They work here with the same input of 24 V, the same load of 3 A and the same duty cycle <span class="tex">D=\dfrac{V_o}{V_d+V_o}</span>. The coloured bands show the current from the source (red) and the current to the output side (orange).</p>
     <ul>
-    <li><strong>Click 1:</strong> only the Ćuk converter is quiet at both ports.</li>
-    <li><strong>Click 2:</strong> it needs two inductors and a capacitor that carries the full power. The SEPIC has the same number of parts, but its capacitor sees only the input voltage.</li>
-    <li><strong>Click 3:</strong> with a single switch the voltage stress is always the sum of input and output. Four switches divide it. This is why the four-switch converter is preferred at higher power, although it needs four gate drivers.</li>
+    <li><strong>Buck-boost:</strong> the switch interrupts the input current, the diode the output current. Both are chopped, and both sides need a large filter capacitor.</li>
+    <li><strong>Ćuk:</strong> there is an inductor at the input and at the output, so both currents are smooth. The price is a second inductor and the capacitor <span class="tex">C_1</span>, which carries the full power at <span class="tex">V_d+V_o</span>.</li>
+    <li><strong>SEPIC:</strong> smooth input, chopped output, and the output is positive. Its capacitor sees only <span class="tex">V_d</span>.</li>
+    <li><strong>Four-switch:</strong> one inductor and a positive output. Each switch blocks only <span class="tex">V_d</span> or <span class="tex">V_o</span>, not the sum. This is why it is preferred at higher power, although it needs four gate drivers.</li>
     </ul>
-    <p>In the four-switch converter the chopped currents belong to the buck-boost mode. In buck mode its output current is smooth, and in boost mode its input current.</p>
+    <p>Move the output voltage to 48 V: the duty cycle and the current peaks grow, but smooth stays smooth and chopped stays chopped.</p>
+    <p>The four-switch converter is shown with all four switches in operation. In buck mode its output current is smooth, and in boost mode its input current.</p>
   </aside>
 </section>
 

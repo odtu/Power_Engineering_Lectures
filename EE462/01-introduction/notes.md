@@ -147,15 +147,17 @@ Read the chart like a map: the year on the horizontal axis, the rated power on t
 "Must be >IE4" means IE4 or better. The rule covers 2, 4 and 6-pole three-phase motors in this chart. Higher classes need more copper, better steel, or a permanent magnet or synchronous reluctance rotor.
 
 ## 23. Main Elements of Electric Drives
-An electric drive controls the motion of a load. It has five parts:
+An electric drive controls the motion of a load. The picture shows a fan drive with its five parts:
 
-1. The **controller** compares the measured speed or position with the desired value.
-2. The **converter** adjusts voltage, current and frequency for the motor.
-3. The **motor** turns electrical into mechanical power.
-4. The **load** decides which torque is needed at which speed.
-5. The **supply** gives the energy.
+1. The **controller** compares the measured speed or position with the desired value. Its output is only signals, some volts and milliamperes.
+2. The **converter** adjusts voltage, current and frequency for the motor. Here it consists of a diode rectifier, a capacitor and an inverter with six transistors.
+3. The **motor** turns electrical into mechanical power. The end shield is taken off, so the three-phase winding and the turning rotor can be seen.
+4. The **load** decides which torque is needed at which speed. The torque of a fan grows with the square of the speed.
+5. The **supply** gives the energy with fixed voltage and fixed frequency.
 
 Two feedback paths return to the controller. The current feedback is fast; it controls the torque and protects the converter. The speed or position feedback is slower, because the inertia of the load lets the speed change only slowly. This is the usual cascade: a fast inner loop inside a slow outer loop.
+
+The curves below belong to the parts above them. The mains voltage always stays the same. The motor voltage consists of pulses, and its average over one pulse is the green sine wave. Change the speed reference: during the acceleration the current is high, then the frequency and the current settle at the values that the load needs.
 
 ## 24. Main Elements of Electric Drives
 The same system, now with two kinds of lines. **Red lines carry power**: from the source through the converter and the motor to the load, up to megawatts. **Black lines carry signals**: a few volts and milliamperes.
@@ -212,7 +214,9 @@ The figure shows the machine as a box with two ports. On the left voltage times 
 ## 31. Specific Loadings of an Electric Machine
 How hard is the iron of a machine used? The magnetic loading $\bar B$ is the average flux density in the air gap, taken over the whole cylindrical surface.
 
-The table gives usual values. The teeth carry the highest flux density, because the slots leave only about half of the width for iron: the flux of the whole gap is squeezed into the teeth. With 0.8 T in the gap and teeth of half the width, the teeth have 1.6 T.
+The left picture shows a part of the cross-section. The green flux lines leave the rotor, cross the air gap and close through the stator yoke. The bars on the right give the usual range of the flux density in each part (Say), the red marks the largest value (Lipo).
+
+The teeth carry the highest flux density, because the slots leave only about half of the width for iron: the flux of the whole gap is squeezed into the teeth. With 0.8 T in the gap and teeth of half the width, the teeth have 1.6 T.
 
 Iron saturates near 2 T, so $\bar B$ cannot grow much. A machine of today and one of fifty years ago have nearly the same flux density.
 
@@ -228,11 +232,11 @@ The lower rows give the current density $J$ in the copper. Compare it with a hou
 The product of both loadings is a force per area on the rotor surface, the tangential stress $\sigma$. For sinusoidal quantities
 $$\sigma=\frac{\hat B\,A\cos\varphi}{\sqrt2}$$
 
-Check the first column with average values: $0.8\times47\,500\times0.8/\sqrt2=21\,500$ Pa. This is the number in the table.
+Each bar goes from the minimum to the maximum, the dot is the average. Check the first row with average values: $0.8\times47\,500\times0.8/\sqrt2=21\,500$ Pa. This is the dot at 21.5 kPa.
 
-So one square metre of the surface of a normal induction motor produces about 21 500 N, the weight of 2.2 tonnes. It is a small stress compared with hydraulics, which works with some 20 MPa, a thousand times more. This is why hydraulic cylinders are so compact, and why slow electric machines are large.
+The columns on the left show the reason for the differences. The flux density is nearly the same in all machines, because iron saturates. The electric loading $A$ differs by a factor of five, because it is limited by the cooling. Better cooling, from air to hydrogen to water inside the conductors, moves the turbogenerator to the right.
 
-Large turbogenerators with water cooling reach 114 500 Pa on average.
+One square metre of the surface of a normal induction motor produces about 21 500 N, the weight of 2.2 tonnes. It is a small stress compared with hydraulics, which works with some 20 MPa, a thousand times more. This is why hydraulic cylinders are so compact, and why slow electric machines are large.
 
 ## 34. Can you guess the rated power of the following motors?
 **Click 2.** 4 kW. The motor is an ordinary industrial induction motor with an aluminium frame; the fins carry the heat to the air, which a fan on the shaft end blows over them.
@@ -267,7 +271,7 @@ $$T=2\,\bar B\bar A\,V_{rotor}$$
 
 **Click 1.** The loadings are limited by saturation and by heat and are similar for all machines of one type. Therefore the torque, not the power, sets the size.
 
-**Click 2.** The power is torque times speed. A machine of the same size delivers twice the power at twice the speed. This is why the motors of electric cars and turbo compressors run very fast, with a gearbox if necessary. The speed is limited by the centrifugal force on the rotor, by the bearings and by the iron losses.
+**Click 2.** The power is torque times speed. The picture shows the same rotor of 0.64 litre twice. The torque is 25.5 N·m in both cases, but at 3000 rpm it delivers 8 kW instead of 4 kW. This is why the motors of electric cars and turbo compressors run very fast, with a gearbox if necessary. The speed is limited by the centrifugal force on the rotor, by the bearings and by the iron losses.
 
 ## 39. Torque of an Electric Machine: Example
 With one number, the tangential stress, you can estimate the size of any machine. This is the first step of a real design.
@@ -298,7 +302,7 @@ The drawing is to scale, with a person of 1.75 m beside the machine. It uses the
 
 - Start with 7.5 MW at 12 rpm: $T=6$ MN·m, a rotor volume of 124 m³ and, for $D/L=10$, a diameter of 11.7 m.
 - Change the speed to 1500 rpm. The torque is 125 times smaller and so is the volume: 1 m³ for the same power.
-- Raise $\bar A$, as with better cooling: the machine shrinks in proportion.
+- Raise $\bar A$, as with better cooling: the machine shrinks in proportion. $\bar B$ is fixed at 0.6 T, because saturation limits it.
 - Change $D/L$: the volume stays the same, only the shape changes. A large diameter needs less length because the torque grows with $r^2$.
 
 The surface speed turns red above 200 m/s, where the centrifugal force becomes a serious limit for ordinary rotors.

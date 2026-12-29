@@ -34,12 +34,6 @@ def half_full():
         axs[0, c].set_title(n, fontweight='bold', pad=12)
     return f
 
-@fig('EE464/B13_switch_stress')
-def switch_stress():
-    """blocking voltage of the switch from a 400 V dc link, without spikes"""
-    r = [('Flyback, $D$ = 0.4', 1 / .6), ('Forward, $N_3=N_1$', 2), ('Push-pull', 2), ('Half bridge', 1), ('Full bridge', 1)]; f, a = plt.subplots(figsize=(7.4, 6.2)); a.spines[['top', 'right']].set_visible(False); y = np.arange(5)[::-1]; v = np.array([400 * q for _, q in r]); a.barh(y, v, .56, color=['#e48a99'] * 3 + ['#b9cbe8'] * 2, ec=[RED] * 3 + [BLUE] * 2, lw=1.6); a.axvline(400, color=INK, lw=1.4, ls=DASH, zorder=3); a.text(400, 4.62, 'dc link', ha='center', va='bottom')
-    [a.text(q + 14, k, f'{q:.0f} V', va='center', fontweight='bold') for q, k in zip(v, y)]; a.set_yticks(y, [n for n, _ in r]); a.set_xlabel('Switch blocks (V), without spikes'); a.set_xlim(0, 960); a.set_ylim(-.6, 4.6); a.tick_params(axis='y', length=0); return f
-
 @fig('EE464/B13_currentfed_gain')
 def currentfed_gain():
     f, (a, b) = plt.subplots(2, 1, figsize=(8, 7.4), gridspec_kw=dict(height_ratios=[1, 1.5], hspace=.35)); D = .67; g = 1 / 2 / (1 - D); t = np.linspace(0, .99999, 6000); h = t % .5; ov = h < D - .5; v = np.where(ov, 1, 1 - g); a.spines[:].set_visible(False); a.set_xticks([]); a.set_yticks([]); a.plot(t, v, color=BLUE); shade(a, t, np.maximum(v, 0), color=BLUE); shade(a, t, np.minimum(v, 0), color=RED); axis(a, '$v_{L_x}$', '$t$', x=(0, 1), y=(1 - g, 1.5), color=BLUE); ymark(a, 1, '$V_s$'); ymark(a, 1 - g, r'$V_s-V_o\frac{N_P}{N_S}$')

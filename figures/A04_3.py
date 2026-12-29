@@ -61,15 +61,6 @@ def tilt(shift=0, ia=None):
     g, F, C = solve(shift); t, b = gapfield(g, F + (IA if ia is None else ia) * C, RG - .02); q = np.degrees(t); k = np.nonzero((q[:-1] > 25) & (q[1:] < 150) & (b[:-1] * b[1:] <= 0))[0]
     return 90 - q[k[0]] if len(k) else np.nan
 
-@fig('EE361/A04_armature_reaction')
-def reaction():
-    f = plt.figure(figsize=(14, 7.9)); g, F, C = solve(); k = norm(); F, C = F * k, IA * C * k; d = tilt()
-    a = f.add_axes([.0, .5, .4, .5]); b = f.add_axes([.0, .0, .4, .5]); c = f.add_axes([.4, .06, .6, .86]); lv = np.arange(-1.5, 1.5, .115) + .0575
-    for ax in (a, b, c): ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-2.15, 2.15); ax.set_ylim(-1.75, 1.72)
-    poles(a); rotor(a, cur=0); lines(a, g, F, lv, GREEN, [(-1.04, y) for y in (-.3, 0.02, .3)] + [(1.04, y) for y in (-.3, .02, .3)]); a.plot([0, 0], [-1.35, 1.35], color=INK, lw=1.3, ls=(0, (6, 4)), zorder=4); a.text(0, 1.42, 'GNA = MNA', ha='center', va='bottom'); a.text(0, -1.45, 'Main field flux', ha='center', va='top', fontweight='bold')
-    poles(b, fade=True); rotor(b); lines(b, g, C, lv, PURPLE, [(0, -.6), (0, .6), (-.35, .1), (.35, .1)]); b.plot([0, 0], [-1.35, 1.35], color=INK, lw=1.3, ls=(0, (6, 4)), zorder=4); b.text(0, 1.42, 'GNA', ha='center', va='bottom'); b.text(0, -1.45, 'Armature flux', ha='center', va='top', fontweight='bold')
-    poles(c); rotor(c); lines(c, g, F + C, lv, GREEN, [(0, .02 + y) for y in (-.45, .45)] + [(-.5, .3), (.5, -.3), (-1.04, .55), (1.04, -.55)]); c.plot([0, 0], [-1.35, 1.35], color=INK, lw=1.3, ls=(0, (6, 4)), zorder=4); t = np.radians(90 - d); c.plot([-1.4 * np.cos(t), 1.4 * np.cos(t)], [-1.4 * np.sin(t), 1.4 * np.sin(t)], color=RED, lw=2, ls=(0, (6, 4)), zorder=4); c.text(-.06, 1.4, 'GNA', ha='right', va='bottom'); c.text(1.43 * np.cos(t) + .05, 1.4, 'MNA', ha='left', va='bottom', color=RED); c.text(0, -1.5, 'Total: main field distorted by the armature flux', ha='center', va='top', fontweight='bold')
-    return f
 @fig('EE361/A04_brush_shift')
 def brush():
     f, ax = canvas(9.4, 6.2, (-2.3, 2.3), (-1.7, 1.75)); d = tilt()

@@ -24,12 +24,15 @@
 
 <section class="slide" data-title="DC/DC Converters">
   <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>DC/DC Converters</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <p class="t1" data-step="1">Can be used to:</p>
       <div class="callout" data-step="2">Step down the input voltage</div>
       <div class="callout" data-step="3">Step up the input voltage</div>
       <div class="callout" data-step="4">or Both</div>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="4"><img loading="lazy" src="../img/C8_step_up_down.svg" alt="Three examples: 19 V to 1.1 V, 35 V to 400 V, and a phone battery that crosses 3.3 V" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -39,6 +42,7 @@
     <li><strong>Click 3:</strong> step up, the boost converter</li>
     <li><strong>Click 4:</strong> both, the buck-boost converter and its relatives</li>
     </ul>
+    <p>The figure gives one example for each case. A laptop supply of 19 V feeds a processor with about 1 V. A solar panel of 35 V feeds the 400 V input of a grid inverter. The battery of a phone starts at 4.2 V and ends at 3.0 V, but a circuit needs 3.3 V all the time. At the violet point the converter must change from step down to step up.</p>
     <p>In all of them power is conserved apart from losses. When the voltage goes down, the current goes up by the same factor.</p>
   </aside>
 </section>
@@ -525,11 +529,11 @@
   <aside class="notes">
     <p>This page shows all waveforms together. Try the following:</p>
     <ul>
-    <li>Lower the load until the inductor current reaches zero. The output voltage then rises above <span class="tex">DV_d</span>, and the interval with zero current appears.</li>
+    <li>Choose <em>Boundary</em> and then <em>DCM</em>. The load resistance grows, the inductor current reaches zero, and an interval with zero current appears. The output voltage rises above <span class="tex">DV_d</span>.</li>
     <li>Compare the areas A and B of the inductor voltage. They stay equal in every mode.</li>
     <li>Halve the inductance or the frequency and watch the ripple double.</li>
     </ul>
-    <p>The inductance, the frequency and the output ripple are under &quot;More&quot;.</p>
+    <p>The inductance, the frequency, the output ripple and a slow motion are under &quot;More&quot;.</p>
   </aside>
 </section>
 
@@ -1061,9 +1065,9 @@
 
 <section class="slide" data-title="Generalized Version: 4-switch buck-boost">
   <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Generalized Version: 4-switch buck-boost</h2></div></div>
-  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+  <div class="body l-stack" style="--fs:0.88; gap:12px; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/4_switch.svg" alt="Generalized Version: 4-switch buck-boost" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c8_four_switch.html?embed" title="One converter, three modes: the four-switch buck-boost" allowfullscreen></iframe></div>
     </div>
     <div class="txt">
       <ul><li class="t2" data-step="1"> Buck Mode: Q1, Q2 are controlled, Q3 is OFF, Q4 is ON </li>
@@ -1072,13 +1076,14 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Both diodes are replaced by MOSFETs, as in the synchronous buck.</p>
+    <p>Both diodes are replaced by MOSFETs, as in the synchronous buck. The left leg, <span class="tex">Q_1</span> and <span class="tex">Q_2</span>, connects the inductor to the input. The right leg, <span class="tex">Q_3</span> and <span class="tex">Q_4</span>, connects it to the output. Red marks the time in which the inductor current rises, green the time in which it falls.</p>
     <ul>
-    <li><strong>Buck mode:</strong> <span class="tex">Q_1</span> and <span class="tex">Q_2</span> alternate, <span class="tex">Q_4</span> stays on, <span class="tex">Q_3</span> off.</li>
-    <li><strong>Boost mode:</strong> <span class="tex">Q_3</span> and <span class="tex">Q_4</span> alternate, <span class="tex">Q_1</span> stays on, <span class="tex">Q_2</span> off.</li>
-    <li><strong>Buck-boost mode:</strong> <span class="tex">Q_1</span> and <span class="tex">Q_3</span> conduct together, then <span class="tex">Q_2</span> and <span class="tex">Q_4</span>.</li>
+    <li><strong>Buck mode:</strong> <span class="tex">Q_1</span> and <span class="tex">Q_2</span> alternate, <span class="tex">Q_4</span> stays on, <span class="tex">Q_3</span> off. With <span class="tex">D = 0.5</span> the output is 12 V.</li>
+    <li><strong>Boost mode:</strong> <span class="tex">Q_3</span> and <span class="tex">Q_4</span> alternate, <span class="tex">Q_1</span> stays on, <span class="tex">Q_2</span> off. With <span class="tex">D = 0.5</span> the output is 48 V.</li>
+    <li><strong>Buck-boost mode:</strong> <span class="tex">Q_1</span> and <span class="tex">Q_3</span> conduct together, then <span class="tex">Q_2</span> and <span class="tex">Q_4</span>. With <span class="tex">D = 0.5</span> the output is 24 V, equal to the input and not inverted.</li>
     </ul>
-    <p>Without diodes the current can flow both ways, so power can go in either direction. This suits battery chargers and USB power supplies. The buck-boost mode has the highest losses, so controllers use it only when input and output voltage are nearly equal.</p>
+    <p>In the first two modes only two switches work, and in one part of the period the source feeds the output directly. In the buck-boost mode all four switch, and all the energy first goes into the inductor. This mode has the highest losses, so controllers use it only when input and output voltage are nearly equal.</p>
+    <p>Without diodes the current can flow both ways, so power can go in either direction. This suits battery chargers and USB power supplies.</p>
   </aside>
 </section>
 
@@ -1102,15 +1107,21 @@
 
 <section class="slide" data-added data-title="Buck, Boost, Buck-Boost: Compared">
   <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Buck, Boost, Buck-Boost: Compared</h2></div></div>
-  <div class="body l-text" style="--fs:1.12">
-    <div class="txt">
-      <table class="tb"><thead><tr><th></th><th>Buck</th><th>Boost</th><th>Buck-boost</th></tr></thead><tbody><tr><td><b>Gain</b> <span class="tex">V_o/V_d</span></td><td><span class="tex">D</span></td><td><span class="tex">\dfrac{1}{1-D}</span></td><td><span class="tex">\dfrac{D}{1-D}</span>, inverted</td></tr><tr data-step="1"><td><b>Switch blocks</b></td><td><span class="tex">V_d</span></td><td><span class="tex">V_o</span></td><td><span class="tex">V_d + V_o</span></td></tr><tr data-step="1"><td><b>Switch current</b> (on)</td><td><span class="tex">I_o</span></td><td><span class="tex">I_d</span></td><td><span class="tex">I_d + I_o</span></td></tr><tr data-step="2"><td><b>Input current</b></td><td>chopped</td><td>smooth</td><td>chopped</td></tr><tr data-step="2"><td><b>Output current</b></td><td>smooth</td><td>chopped</td><td>chopped</td></tr><tr data-step="3"><td><b>24 V to 24 V, 5 A:</b> switch</td><td>cannot regulate</td><td>cannot regulate</td><td>48 V, 10 A</td></tr><tr data-step="3"><td><b>24 V to 12 V, 5 A:</b> switch</td><td>24 V, 5 A</td><td>not possible</td><td>36 V, 7.5 A</td></tr></tbody></table>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c8_three_converters.html?embed" title="Buck, boost and buck-boost at the same duty cycle" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The table collects the results of the lecture for continuous conduction. The ripple is neglected.</p>
-    <p><strong>Click 1:</strong> the stress of the switch. In the buck-boost converter the inductor carries <span class="tex">I_d+I_o</span>, because it is connected to the input and the output one after the other. The switch blocks the sum of the voltages.</p>
-    <p><strong>Click 3:</strong> two examples. For 24 V to 12 V at 5 A the buck switch handles 24 V and 5 A. The buck-boost switch needs <span class="tex">24+12=36</span> V and <span class="tex">2.5+5=7.5</span> A, more than twice the product. So use a buck-boost converter only if the output must lie above and below the input. For equal voltages a buck or a boost converter would have to work at the end of its range, <span class="tex">D=1</span> or <span class="tex">D=0</span>, without any reserve.</p>
+    <p>The three converters have the same input voltage, 24 V, the same power, 60 W, and the same duty cycle. So all of them take 2.5 A on average from the source. The vertical scales are the same in all columns.</p>
+    <ul>
+    <li><strong>Switch voltage.</strong> In the off state the buck switch blocks <span class="tex">V_d</span>, the boost switch <span class="tex">V_o</span>, and the buck-boost switch <span class="tex">V_d + V_o</span>.</li>
+    <li><strong>Input current.</strong> It is smooth only in the boost converter, because there the inductor sits at the input.</li>
+    <li><strong>Output current.</strong> This is the current into the capacitor and the load. It is smooth only in the buck converter.</li>
+    <li><strong>Switch current.</strong> In the on state it is <span class="tex">I_o</span> in the buck, <span class="tex">I_d</span> in the boost and <span class="tex">I_d + I_o</span> in the buck-boost converter.</li>
+    </ul>
+    <p>The last line multiplies voltage and current of the switch. At <span class="tex">D = 0.5</span> the buck and the boost switch need 120 VA, the buck-boost switch 240 VA. With <span class="tex">P</span> the power, the values are <span class="tex">P/D</span>, <span class="tex">P/(1-D)</span> and their sum. So use a buck-boost converter only if the output must lie above and below the input.</p>
+    <p>Move <span class="tex">D</span> to 0.2: the boost converter gives 30 V with a small switch, but the buck converter needs a large one. A converter works best when input and output voltage are close to each other.</p>
   </aside>
 </section>
 

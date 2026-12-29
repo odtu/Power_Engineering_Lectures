@@ -205,31 +205,17 @@
 
 <section class="slide" data-added data-title="Isolated Converters: Comparison">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Isolated Converters: Comparison</h2></div></div>
-  <div class="body l-split even" style="--fs:0.95">
-    <div class="txt">
-      <table class="tb">
-        <tr><th></th><th><span class="tex">V_o/V_d</span></th><th>Flux</th><th>Usual power</th></tr>
-        <tr><td><b>Flyback</b></td><td><span class="tex">n\frac{D}{1-D}</span></td><td>one direction, stores energy</td><td>below 150 W</td></tr>
-        <tr><td><b>Forward</b></td><td><span class="tex">nD</span></td><td>one direction</td><td>100 to 500 W</td></tr>
-        <tr><td><b>Push-pull</b></td><td><span class="tex">2nD</span></td><td>both directions</td><td>up to 1 kW, low <span class="tex">V_d</span></td></tr>
-        <tr><td><b>Half bridge</b></td><td><span class="tex">nD</span></td><td>both directions</td><td>150 W to 1 kW</td></tr>
-        <tr><td><b>Full bridge</b></td><td><span class="tex">2nD</span></td><td>both directions</td><td>above 500 W</td></tr>
-      </table>
-      <p class="t3"><span class="tex">n=N_2/N_1</span>, continuous conduction</p>
-      <p class="t3" data-step="1">Behind a 400 V dc link the bridges can use 600 V transistors, the others need 900 V or more</p>
-    </div>
+  <div class="body l-fig">
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/B13_switch_stress.svg" alt="Blocking voltage of the switch in five isolated converters from a 400 V dc link" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c10_isolated.html?embed" title="Five isolated converters behind the same dc link" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>This slide collects the isolated converters of this lecture and the lecture on regulated power supplies.</p>
-    <ul>
-    <li><strong>Flux:</strong> flyback and forward converter magnetize the core in one direction only. The other three use both directions and need a smaller core for the same volt-seconds. At high frequency the core loss limits the swing, and the advantage becomes smaller.</li>
-    <li><strong>Power:</strong> the ranges are rules of thumb, not limits. Low power favours few parts, high power favours low stress.</li>
-    </ul>
-    <p><strong>Click 1:</strong> the bars show the ideal blocking voltage from a 400 V dc link, <span class="tex">V_d/(1-D)</span> for the flyback and <span class="tex">2V_d</span> for forward and push-pull converter. A margin for the leakage spike comes on top. In the bridges the switches are clamped to the dc link, so transistors for 600 or 650 V are enough. This is why offline supplies above a few hundred watts use bridges, while the push-pull converter is found behind batteries of 12 to 48 V. There it has another advantage: only one switch lies in the current path.</p>
-    <p>The two-switch versions of flyback and forward converter also block only <span class="tex">V_d</span>.</p>
+    <p>Five converters behind the same 400 V dc link, with the same core and 60 primary turns. The output filter is not drawn. Red is the first switch, orange the second switch or the reset, green the diodes alone.</p>
+    <p><strong>Switch voltage.</strong> The curve belongs to <span class="tex">S_1</span>. The flyback switch blocks <span class="tex">V_d/(1-D)</span>, the switches of forward and push-pull converter block <span class="tex">2V_d</span>. In the bridges the open switch is clamped to the dc link, so transistors for 650 V (dashed line) are enough. A margin for the leakage spike comes on top. This is why offline supplies above a few hundred watts use bridges, while the push-pull converter is found behind batteries of 12 to 48 V. There it has another advantage: only one switch lies in the current path.</p>
+    <p><strong>Flux density.</strong> Flyback and forward converter use one direction only. The flyback core never becomes empty here, because it stores the energy for the output. The other three use both directions and stay further away from <span class="tex">B_{sat}</span>. The half bridge puts only <span class="tex">V_d/2</span> on the primary, so its swing is half as large. It could use half the turns.</p>
+    <p><strong>Move <span class="tex">D</span>.</strong> The flyback voltage changes, the others do not. The flux swing grows with <span class="tex">D</span> in all of them.</p>
+    <p><span class="tex">V_o/V_d</span> is valid for continuous conduction with <span class="tex">n=N_2/N_1</span>. The power ranges are rules of thumb, not limits. The two-switch versions of flyback and forward converter also block only <span class="tex">V_d</span>.</p>
   </aside>
 </section>
 
@@ -582,7 +568,7 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Use the three buttons for <em>No PFC</em>, <em>CCM</em> and <em>CrM</em> at the same power. In CCM the width of the orange band is the ripple; reduce <span class="tex">L</span> or <span class="tex">f_s</span> and it becomes wider. In CrM the band reaches from zero to twice the average.</p>
+    <p>Use the three buttons for <em>No PFC</em>, <em>CCM</em> and <em>CrM</em> at the same power. In CCM the width of the orange band is the ripple; reduce <span class="tex">L</span> or <span class="tex">f_s</span> (button <em>More</em>) and it becomes wider. In CrM the band reaches from zero to twice the average.</p>
     <p>The lowest plot shows something that no PFC can avoid. The power from a single-phase grid pulsates with <span class="tex">\sin^2\omega t</span>, while the load takes constant power. The output capacitor takes the difference, so <span class="tex">v_o</span> has a ripple with 100 Hz.</p>
   </aside>
 </section>
@@ -760,12 +746,19 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Multi-Quadrant DC Converters</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://www.kepcopower.com/hdbfig09.gif" alt="Multi-Quadrant DC Converters" style="--w:1041px"><a class="credit" href="https://www.kepcopower.com/hdbfig09.gif" target="_blank" rel="noopener">kepcopower.com</a></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c10_quadrants.html?embed" title="Four quadrants of a dc converter" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The vertical axis is the output voltage, the horizontal axis the output current. In quadrants 1 and 3 voltage and current have the same sign: the supply <strong>delivers</strong> power (source). In quadrants 2 and 4 the signs differ: the supply <strong>absorbs</strong> power (sink).</p>
-    <p>For a dc motor the voltage corresponds to speed and the current to torque. Quadrant 1 is motoring forwards, 2 braking forwards, 3 motoring backwards, 4 braking backwards. How many quadrants a converter reaches depends on how its switches and diodes allow the current and the voltage to reverse.</p>
+    <p>The vertical axis is the output voltage, the horizontal axis the output current. The example is an electric car with a dc machine. <span class="tex">V_o</span> sets the speed and <span class="tex">I_o</span> the force.</p>
+    <ul>
+    <li><strong>I:</strong> <span class="tex">V_o=48</span> V is higher than <span class="tex">E=40</span> V. The current flows into the machine, and the car drives forwards.</li>
+    <li><strong>II:</strong> the car still moves forwards, so <span class="tex">E</span> is still 40 V. The converter lowers <span class="tex">V_o</span> to 32 V. Now the current reverses, the force brakes the car, and 512 W flow back to the battery.</li>
+    <li><strong>III:</strong> both signs change. The car drives backwards, and the power is positive again.</li>
+    <li><strong>IV:</strong> the car moves backwards and brakes.</li>
+    </ul>
+    <p>In I and III the converter <strong>delivers</strong> power, in II and IV it <strong>takes power back</strong>.</p>
+    <p>The small planes at the bottom show which converter reaches the chosen quadrant. Type A is a buck converter, type B a boost converter from the load to the source, type C both together. Only the full bridge reaches all four. The next slides show these circuits.</p>
   </aside>
 </section>
 
@@ -878,15 +871,19 @@
 
 <section class="slide" data-title="Control of Full-Bridge Converter">
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Control of Full-Bridge Converter</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.2">
     <div class="txt">
       <ul><li class="t1"> Bi-polar Voltage Switching </li>
         <li class="t1"> Uni-polar Voltage Switching </li></ul>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C10_pwm_preview.svg" alt="Leg voltages and output voltage with bipolar and with unipolar switching" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Both methods compare a control voltage with a triangular carrier and give the same average output voltage. They differ in how the two legs are driven.</p>
-    <p><strong>Bipolar:</strong> both legs switch at the same instant, the output jumps between <span class="tex">+V_d</span> and <span class="tex">-V_d</span>. <strong>Unipolar:</strong> each leg has its own comparison, the output jumps between <span class="tex">0</span> and <span class="tex">+V_d</span>, or between <span class="tex">0</span> and <span class="tex">-V_d</span>. The next slides compare the waveforms and the ripple.</p>
+    <p>Both methods compare a control voltage with a triangular carrier and give the same average output voltage <span class="tex">V_o</span> (red). They differ in how the two legs are driven. In the figure <span class="tex">V_o=0.4V_d</span> in both cases.</p>
+    <p><strong>Bipolar:</strong> both legs switch at the same instant, always in opposite directions. The output jumps between <span class="tex">+V_d</span> and <span class="tex">-V_d</span>.</p>
+    <p><strong>Unipolar:</strong> each leg has its own comparison. When both legs are high or both are low, the output is zero. So the output jumps only between <span class="tex">0</span> and <span class="tex">+V_d</span>, and there are two pulses in every period. The next slides compare the waveforms and the ripple.</p>
   </aside>
 </section>
 
@@ -1107,14 +1104,16 @@
   <div class="sh"><div><div class="kicker"><b>Half/Full Bridge Converters</b></div><h2>Dead Time (Blanking Time)</h2></div></div>
   <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://cdn.hackaday.io/images/1427301433803767342.png" alt="Dead Time (Blanking Time)" style="--w:1040px"><a class="credit" href="https://cdn.hackaday.io/images/1427301433803767342.png" target="_blank" rel="noopener">cdn.hackaday.io</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C10_dead_time.svg" alt="Gate signals and conduction of the two switches of a leg without and with dead time" style="--w:100%"></figure>
     </div>
     <div class="txt">
       <p class="t2">Off periods are added to compensate with non-zero turn-off time</p>
     </div>
   </div>
   <aside class="notes">
-    <p>A transistor needs time to turn off. If the other transistor of the leg turned on at the same instant, both would conduct for a moment and short-circuit the dc link (<strong>shoot-through</strong>). So each turn-on is delayed by the dead time, the gray areas. Turn-off is not delayed.</p>
+    <p>A transistor needs time to turn off. The upper curves are the gate signals, the lower curves show when the devices really conduct.</p>
+    <p><strong>Left:</strong> both gates change at the same instant. The new device turns on before the old one is off. For a moment both conduct and short-circuit the dc link (<strong>shoot-through</strong>, orange).</p>
+    <p><strong>Right:</strong> each turn-on is delayed by the dead time <span class="tex">t_\Delta</span>. Turn-off is not delayed. Now one device is off before the other turns on. The dead time must be longer than the turn-off time.</p>
     <p>Typical values are a few microseconds for IGBTs, some hundred nanoseconds for silicon MOSFETs and less for SiC and GaN. During the dead time both transistors are off, and one of the diodes carries the load current.</p>
   </aside>
 </section>

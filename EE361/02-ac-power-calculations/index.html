@@ -39,16 +39,20 @@
 
 <section class="slide" data-title="Alternating-Current Grid">
   <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Alternating-Current Grid</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.1">
     <div class="txt">
       <ul><li class="t1">Transformers can be used to step-up voltage</li>
         <li class="t1">Thinner/Cheaper transmission cables</li>
         <li class="t1">Energy can be transferred to long distances</li>
         <li class="t1">More Efficient (Including the extra power loss of the transformer)</li></ul>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c1_grid_loss.html?embed" title="The same line at different voltages" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
-    <p>This is the short form of the argument from the first lecture. Power is voltage times current. A higher voltage carries the same power with less current, and the line loss <span class="tex">I^2 R</span> falls with the square of the current. Thinner wires, longer distances and higher efficiency all follow from this one fact.</p>
+    <p>This is the short form of the argument from the first lecture. Power is voltage times current. A higher voltage carries the same power with less current, and the line loss falls with the square of the current. Thinner wires, longer distances and higher efficiency all follow from this one fact.</p>
+    <p>The figure sends 10 MW over the same line, 5 Ω per phase. At 15.4 kV the current is 375 A and the wires turn 2.1 MW into heat. Choose 154 kV: the current is ten times smaller, and the loss is a hundred times smaller, 21 kW. Only a transformer can change the voltage so easily, and a transformer needs AC.</p>
   </aside>
 </section>
 
@@ -146,20 +150,22 @@
 
 <section class="slide" data-title="Can you answer the following?">
   <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Can you answer the following?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.15">
     <div class="txt">
       <p class="t1" data-step="1"><span class="tex">cos (\omega t - \pi)</span> = <span data-step="2"><span class="tex">- cos (\omega t)</span></span></p>
       <p class="t1" data-step="3"><span class="tex">cos (\omega t - \pi /2)</span> = <span data-step="4"><span class="tex">sin (\omega t)</span></span></p>
       <p class="t1" data-step="5"><span class="tex">sin (\omega t + \pi /2)</span> = <span data-step="6"><span class="tex">cos (\omega t)</span></span></p>
     </div>
+    <div class="med">
+      <div class="embed live" data-step="2"><iframe data-src="../../shared/animations/c1_shift.html?embed" title="Shifted sine and cosine" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
-    <ul>
-    <li><span class="tex">\cos(\omega t - \pi) = -\cos(\omega t)</span>: a shift by half a period turns the curve upside down.</li>
-    <li><span class="tex">\cos(\omega t - \pi/2) = \sin(\omega t)</span>: delay the cosine by a quarter period and it peaks at <span class="tex">\pi/2</span>, which is the sine.</li>
-    <li><span class="tex">\sin(\omega t + \pi/2) = \cos(\omega t)</span>: advance the sine by a quarter period and you get the cosine.</li>
-    </ul>
-    <p>So the sine lags the cosine by 90°. Test an identity by putting in <span class="tex">\omega t = 0</span> and looking at the slope there; that is quicker than remembering a table.</p>
+    <p><strong>Click 1 and 2.</strong> <span class="tex">\cos(\omega t - \pi) = -\cos(\omega t)</span>: a shift by half a period turns the curve upside down.</p>
+    <p><strong>Click 3 and 4.</strong> <span class="tex">\cos(\omega t - \pi/2) = \sin(\omega t)</span>: delay the cosine by a quarter period and it peaks at <span class="tex">\pi/2</span>, which is the sine.</p>
+    <p><strong>Click 5 and 6.</strong> <span class="tex">\sin(\omega t + \pi/2) = \cos(\omega t)</span>: advance the sine by a quarter period and you get the cosine.</p>
+    <p>The figure appears with the first answer. Choose the identity with the buttons. The grey curve is the function without the shift, the red one moves by the angle in the brackets. Minus means later, so the curve moves to the right. The circle shows the same with an arrow. The cosine points to the right, the sine points down, because it lags by 90°. Minus turns the arrow clockwise, plus turns it anticlockwise. The next slide uses these axes.</p>
+    <p>A quick test without a figure: put in <span class="tex">\omega t = 0</span> and look at the slope there.</p>
   </aside>
 </section>
 
@@ -591,7 +597,8 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Move the slider for the RMS voltage and compare the two boxes at the lower left. The length of the arrow differs by <span class="tex">\sqrt 2</span>, the power is the same. The lower waveform is <span class="tex">v^2</span>; its average gives the RMS value.</p>
+    <p>Read the two boxes at the lower left. The length of the arrow differs by <span class="tex">\sqrt 2</span>, the power is the same. With peak values the formula has the factor ½, with RMS values it has none. The buttons change the length of the arrow.</p>
+    <p>The lower waveform is <span class="tex">v^2</span>, the heating power. The parts above the mean value fill the hatched parts below it. The mean value is <span class="tex">V_{rms}^2</span>. This is true for every position of the slider.</p>
     <p>Look also at the heating box: for a 10 Ω resistor at 230 V, <span class="tex">V_{rms}^2/R = 5.29</span> kW is right. Using the peak value gives 10.58 kW, twice too much. That is the first mistake on the next slide.</p>
   </aside>
 </section>
@@ -769,8 +776,8 @@
     </div>
   </div>
   <aside class="notes">
-    <p>Choose the RL preset: <span class="tex">R = 8\ \Omega</span> and <span class="tex">X = 6\ \Omega</span> give a current of 23 A that lags by 36.9°, and the power triangle on the lower left.</p>
-    <p>Then try the others and watch the power curve. With R alone it stays above zero. With L or C alone the green and the red areas are equal, and <span class="tex">P = 0</span>. With RL a small part is red: this energy goes back to the source in each half period. Move <span class="tex">X</span> from the inductive to the capacitive side and see <span class="tex">Q</span> change its sign, while the current changes from lagging to leading.</p>
+    <p>The page starts with the RL load of the example: <span class="tex">R = 8\ \Omega</span> and <span class="tex">X = 6\ \Omega</span> give a current of 23 A that lags by 36.9°, and the power triangle on the lower left. A small part of the power curve is red: this energy goes back to the source in each half period.</p>
+    <p>Then choose the other loads and watch the power curve. With R alone it stays above zero. With L or C alone the green and the red areas are equal, and <span class="tex">P = 0</span>. Move <span class="tex">X</span> from the inductive to the capacitive side and see <span class="tex">Q</span> change its sign, while the current changes from lagging to leading.</p>
   </aside>
 </section>
 
@@ -853,7 +860,7 @@
 
 <section class="slide" data-title="Why do we care about power factor?">
   <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Why do we care about power factor?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:0.95">
     <div class="txt">
       <p class="t1">A 10 kW load on a 230 V supply:</p>
       <h3>PF = 1.0 → I = 43.5 A, PF = 0.8 → I = 54.3 A</h3>
@@ -861,13 +868,18 @@
       <p class="t2" data-step="2">That's why industrial consumers pay penalties for reactive energy</p>
       <p class="t2" data-step="3">Solution: a parallel capacitor supplies Q locally. For the previous example, about 191 µF brings PF to 1.</p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c1_power_factor.html?embed" title="What a low power factor costs" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
     <p>For 10 kW the current is <span class="tex">I = P/(V\cos\theta)</span>: 43.5 A at unity and 54.3 A at 0.8. The customer gets the same useful power, but the line carries 25 % more current.</p>
-    <p><strong>Click 1.</strong> Loss goes with <span class="tex">I^2</span>: <span class="tex">1.25^2 = 1.56</span>.</p>
-    <p><strong>Click 3.</strong> The capacitor must supply <span class="tex">Q = 3174</span> var from the last example at 230 V:</p>
+    <p>In the figure the green arrow is the part of the current that does the work. It is always 43.5 A. The purple arrow is the reactive part. At 0.8 it is 32.6 A. The cable must carry both, and together they are 54.3 A, not the sum, because the two parts are 90° apart.</p>
+    <p><strong>Click 1.</strong> Loss goes with <span class="tex">I^2</span>: <span class="tex">1.25^2 = 1.56</span>. With 0.1 Ω in the cable the heat rises from 189 W to 295 W. Move the slider to 0.5: twice the current, four times the heat.</p>
+    <p><strong>Click 3.</strong> Switch the capacitor on. Its current is opposite to the reactive part of the motor, so the reactive current flows only between the two. The motor still takes 54.3 A, the cable carries 43.5 A.</p>
+    <p>For the previous example the capacitor must supply <span class="tex">Q = 3174</span> var at 230 V:</p>
     <p><span class="tex d">C = \frac{Q}{\omega V^2} = \frac{3174}{314.16 \cdot 230^2} = 191\ \mu\text{F}</span></p>
-    <p>The grid current falls from 23 A to 18.4 A, while the load current remains 23 A. The 191 µF belong to that 4.2 kW load. A 10 kW load at 0.8 needs 7.5 kvar and 451 µF; the next two slides calculate it.</p>
+    <p>The 191 µF belong to that 4.2 kW load. The 10 kW load of the figure needs 7.5 kvar and 451 µF; the next two slides calculate it.</p>
   </aside>
 </section>
 

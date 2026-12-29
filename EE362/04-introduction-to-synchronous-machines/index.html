@@ -91,7 +91,7 @@
 
 <section class="slide" data-title="Synchronous Machines">
   <div class="sh"><div><div class="kicker"><b>Introduction to Synchronous Machines</b></div><h2>Synchronous Machines</h2></div></div>
-  <div class="body l-split" style="--fs:0.92">
+  <div class="body l-split" style="--fs:0.92; grid-template-columns:2fr 3fr">
     <div class="txt">
       <h3>Armature:</h3>
       <ul><li class="t2"> 3-phase cylindrical stator. </li>
@@ -720,18 +720,21 @@
 
 <section class="slide" data-title="Electrical Speed is not equal to Mechanical Speed!">
   <div class="sh"><div><div class="kicker"><b>Introduction to Synchronous Machines</b></div><h2>Electrical Speed is not equal to Mechanical Speed!</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.1">
     <div class="txt">
       <p class="t1"><span class="tex">\omega_{elec} = (\dfrac{p}{2}) \omega_{mech}</span></p>
       <p class="t1"><span class="tex">p</span> : Number of poles (always an even number)</p>
       <p class="t1"><span class="tex">\dfrac{p}{2}</span> : Number of pole pairs</p>
       <div class="callout"><span class="tex">\theta_{elec} = (\dfrac{p}{2}) \theta_{mech}</span></div>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C5_pole_pairs.svg" alt="Rotors with 2, 4 and 6 poles after 60 mechanical degrees, and the voltage of one coil over one turn" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
     <p>One pair of poles is one electrical period of <span class="tex">360^\circ</span>. A machine with <span class="tex">p</span> poles has <span class="tex">p/2</span> pairs, so <span class="tex">p/2</span> electrical periods fit into one mechanical turn.</p>
-    <p>Example: in an 8-pole machine, <span class="tex">90^\circ</span> mechanical is <span class="tex">360^\circ</span> electrical. The coils of the three phases are <span class="tex">120^\circ</span> electrical apart, which is <span class="tex">30^\circ</span> mechanical.</p>
-    <p>All phasors, load angles and phase shifts are in electrical degrees. Usual mistake: using <span class="tex">\omega_{elec}</span> in <span class="tex">P = T\omega</span>. The torque needs the mechanical speed.</p>
+    <p><strong>The figure</strong> shows three rotors that have turned by the same mechanical angle of <span class="tex">60^\circ</span>. The red conductor at the top belongs to phase a, and the curves show its voltage over one full turn. The purple area is the passed angle. It is <span class="tex">60^\circ</span> electrical with 2 poles, <span class="tex">120^\circ</span> with 4 poles and <span class="tex">180^\circ</span> with 6 poles. With 6 poles a south pole has already arrived at the conductor, and the voltage is at its negative peak.</p>
+    <p>The coils of the three phases are <span class="tex">120^\circ</span> electrical apart. In a 6-pole machine this is <span class="tex">40^\circ</span> mechanical. All phasors, load angles and phase shifts are in electrical degrees. Usual mistake: using <span class="tex">\omega_{elec}</span> in <span class="tex">P = T\omega</span>. The torque needs the mechanical speed.</p>
   </aside>
 </section>
 
@@ -784,7 +787,7 @@
 
 <section class="slide" data-title="Induced Voltage">
   <div class="sh"><div><div class="kicker"><b>Introduction to Synchronous Machines</b></div><h2>Induced Voltage</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.05">
     <div class="txt">
       <h3>Cause <span class="tex">\rightarrow</span>Effect</h3>
       <p class="t1" data-step="1"><span class="tex">I_{field(DC)}</span> <span data-step="2"><span class="tex">\rightarrow MMF_{field}</span></span> <span data-step="3"><span class="tex">\rightarrow \Phi_f \rightarrow</span></span></p>
@@ -793,15 +796,22 @@
       <p class="t2" data-step="8">Resultant MMF:</p>
       <p class="t1" data-step="8"><span class="tex">\Phi_{R}= \Phi_f + \Phi_{ar}</span></p>
     </div>
+    <div class="med c2">
+      <figure class="fig" data-step="3"><img loading="lazy" src="../img/C5_chain_field.svg" alt="Rotor with field current and its flux" style="--w:100%"></figure>
+      <figure class="fig" data-step="4"><img loading="lazy" src="../img/C5_chain_emf.svg" alt="Voltages in the stator conductors" style="--w:100%"></figure>
+      <figure class="fig" data-step="7"><img loading="lazy" src="../img/C5_chain_current.svg" alt="Currents in the stator conductors and their flux" style="--w:100%"></figure>
+      <figure class="fig" data-step="8"><img loading="lazy" src="../img/C5_chain_sum.svg" alt="Sum of the two fluxes" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>The chain of cause and effect, step by step:</p>
+    <p>The chain of cause and effect, step by step. Each picture shows the machine from the front at the same instant. The rotor turns anticlockwise.</p>
     <ul>
-    <li>Clicks 1 to 4: the field current creates an MMF, the MMF drives the flux <span class="tex">\Phi_f</span>, and the rotating flux induces the three phase voltages.</li>
-    <li>Clicks 5 to 7: if a load is connected, currents flow. They create their own rotating MMF and the flux <span class="tex">\Phi_{ar}</span>.</li>
-    <li>Click 8: both fluxes rotate at the same speed, so they add as vectors to the resultant air gap flux <span class="tex">\Phi_R</span>. The line above calls it resultant MMF, but the equation adds fluxes. This is allowed only without saturation.</li>
+    <li><strong>Clicks 1 to 3, first picture:</strong> the field current creates an MMF, and the MMF drives the flux <span class="tex">\Phi_f</span> along the rotor.</li>
+    <li><strong>Click 4, second picture:</strong> the rotating flux induces voltages in the stator conductors. They are largest where the poles are. Dot means out of the page, and a larger symbol means a larger voltage.</li>
+    <li><strong>Clicks 5 to 7, third picture:</strong> if a load is connected, currents flow. They lag the voltages by <span class="tex">30^\circ</span> in this example, so the pattern stands <span class="tex">30^\circ</span> behind the pole. The currents create their own flux <span class="tex">\Phi_{ar}</span>, which turns at the same speed.</li>
+    <li><strong>Click 8, fourth picture:</strong> both fluxes add as vectors to the resultant air gap flux <span class="tex">\Phi_R</span>. It is smaller than <span class="tex">\Phi_f</span> and stands behind the rotor. The angle between them is the load angle, <span class="tex">41^\circ</span> here.</li>
     </ul>
-    <p>At no load <span class="tex">\Phi_{ar}=0</span> and <span class="tex">\Phi_R = \Phi_f</span>.</p>
+    <p>The line above the equation calls it resultant MMF, but the equation adds fluxes. This is allowed only without saturation. At no load <span class="tex">\Phi_{ar}=0</span> and <span class="tex">\Phi_R = \Phi_f</span>.</p>
   </aside>
 </section>
 
@@ -1177,10 +1187,13 @@
 
 <section class="slide" data-title="Most important definitions">
   <div class="sh"><div><div class="kicker"><b>Introduction to Synchronous Machines</b></div><h2>Most important definitions</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split even" style="--fs:1.12">
     <div class="txt">
       <ul><li class="t1"> Load Angle (<span class="tex">\delta</span>): Angle between phase voltage and field voltage </li>
         <li class="t1"> Power Factor Angle (<span class="tex">\theta</span>): Angle between phase voltage and current. </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/B07_vi_waves.svg" alt="Field voltage, phase voltage and current over time with load angle and power factor angle" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
@@ -1188,6 +1201,7 @@
     <li>Load angle <span class="tex">\delta</span>: from <span class="tex">V_{ph}</span> to <span class="tex">E_f</span>. It decides the active power, <span class="tex">P = 3\frac{V_{ph}E_f}{X_s}\sin\delta</span>.</li>
     <li>Power factor angle <span class="tex">\theta</span>: from <span class="tex">V_{ph}</span> to <span class="tex">I_a</span>. It decides the ratio of active and reactive power, <span class="tex">P = 3V_{ph}I_a\cos\theta</span> and <span class="tex">Q = 3V_{ph}I_a\sin\theta</span>.</li>
     </ul>
+    <p><strong>The figure</strong> shows both angles between the peaks of the waveforms. The field voltage <span class="tex">e_f</span> (solid blue) reaches its peak first. The phase voltage <span class="tex">v_t</span> (dashed) follows after <span class="tex">\delta</span>, and the current <span class="tex">i_a</span> follows after <span class="tex">\theta</span>. This is a generator with a lagging current.</p>
     <p>Both angles use the terminal voltage as reference but have different meanings. Without resistance and leakage, the electrical angle between <span class="tex">V</span> and <span class="tex">E_f</span> equals the space angle between the resultant field and the rotor field.</p>
   </aside>
 </section>

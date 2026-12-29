@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resistor or switch: where does the remaining voltage go?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// 100 V source, 5 Ω load, ideal parts. Series resistor (or linear transistor): it takes the rest of the voltage with the full current. Buck converter: ripple not drawn to scale (L = 250 µH, 50 kHz).
+Anim({ w: 1000, h: 770, speed: .22,
+  controls: { V: ['Wanted output V<sub>o</sub>', 10, 90, 5, 50, ' V'] },
+  draw(g, t, p) {
+    const K = C4(g), { C } = g, V = p.V, D = V / 100, I = V / 5, Po = V * I, Pl = (100 - V) * I, on = (4 * t) % 1 < D, u = t % 1;
+    const col = (s, x, y, sz = 24, o = {}) => g.text(s, x, y, { size: sz, ...o });
+    [[0, 'Resistor (or linear transistor)'], [388, 'Switch, with L and C']].forEach(([y, s]) => { K.card(0, y, 1000, 372, '#f8f8f9'); col(s, 20, y + 26, 27, { bold: true }); });
+    // --- series resistor
+    let T = 104, B = 268, x = 60, r = 470; const f = 26 * t * 6;
+    K.wire([[x, B], [x, T], [r, T], [r, B], [x, B]], true, f * I / 10, C.red, 3.2); K.dc([x, B], [x, T], C.ink, 26); g.ctx.fillStyle = '#f8f8f9'; g.ctx.fillRect(212, T - 14, 86, 28); K.glow(255, T, Pl / 420, 74); K.res([200, T], [310, T], C.red, 4, 40); g.ctx.fillStyle = '#f8f8f9'; g.ctx.fillRect(r - 14, 146, 28, 80); K.res([r, T], [r, B], C.ink, 4, 36);
+    col('100 V', x - 6, T - 22, 22, { align: 'center' }); col('+', 208, T + 28, 22, { color: C.blue }); col((100 - V) + ' V', 255, T + 30, 24, { color: C.blue, align: 'center', bold: true }); col('−', 296, T + 28, 22, { color: C.blue }); col(I.toFixed(0) + ' A', 390, T - 22, 24, { color: C.red, bold: true, align: 'center' }); col('5 Ω', r - 20, 186, 22, { align: 'right' }); col('+', r + 20, 128, 22, { color: C.blue }); col(V + ' V', r + 20, 186, 24, { color: C.blue, bold: true }); col('−', r + 20, 244, 22, { color: C.blue });
+    // --- switch
+    const y0 = 388; T += y0; B += y0; const d = 210, c = 378; g.ctx.fillStyle = '#f8f8f9';
+    K.wire([[x, B], [x, T], [120, T]], on, f, C.red, 3.2); K.wire([[d, B], [x, B]], on, f, C.red, 3.2); K.sw([110, T], [180, T], on); K.wire([[178, T], [d, T]], on, f, C.red, 3.2); K.wire([[d, B], [d, T]], !on, f, C.red, 3.2); K.diode([d, B - 60], [d, B - 100], !on, C.red, 14); K.wire([[d, T], [r, T], [r, B], [d, B]], true, f, C.red, 3.2);
+    g.ctx.fillStyle = '#f8f8f9'; g.ctx.fillRect(248, T - 14, 92, 28); K.ind([240, T], [348, T], C.ink, 4, 1, 12); K.cap([c, T], [c, B], C.ink, 3.4, 20); g.ctx.fillStyle = '#f8f8f9'; g.ctx.fillRect(r - 14, 146 + y0, 28, 80); K.res([r, T], [r, B], C.ink, 4, 36); K.dc([x, B], [x, T], C.ink, 26); K.dot([d, T], [d, B], [c, T], [c, B]);
+    col('100 V', x - 6, T - 22, 22, { align: 'center' }); col(on ? 'ON' : 'OFF', 140, T + 30, 22, { bold: true, align: 'center', color: on ? C.red : C.grey }); col('L', 294, T - 34, 22, { math: true, align: 'center' }); col('C', c - 26, B - 82, 22, { math: true, align: 'right' }); col('+', r + 20, 128 + y0, 22, { color: C.blue }); col(V + ' V', r + 20, 186 + y0, 24, { color: C.blue, bold: true }); col('−', r + 20, 244 + y0, 22, { color: C.blue });
+    // --- voltages over time
+    [0, y0].forEach((y, k) => {
+      const L = 650, w = 318, z = y + 240, h = 1.5, X = (q) => L + q * w; g.arrow(L, z, L + w + 16, z, C.ink, 1.6); g.arrow(L, z, L, y + 62, C.ink, 1.6); g.line([[L - 5, z - 100 * h], [L + 5, z - 100 * h]], C.ink, 1.6); col('100 V', L - 10, z - 100 * h, 20, { align: 'right' });
+      if (k) { const q = [], n = 4; for (let i = 0; i < n; i++) q.push([X(i / n), z - 100 * h], [X((i + D) / n), z - 100 * h], [X((i + D) / n), z], [X((i + 1) / n), z]); g.poly([[X(0), z], ...q], 'rgba(31,78,156,.13)'); g.line(q, '#8fa9d6', 2.6); g.line([[L, z - V * h], [L + w, z - V * h]], C.green, 4); K.say('average = **D · 100 V**, D = **' + D.toFixed(2) + '**', L + w / 2, z + 26, { size: 23, color: C.green }); }
+      else { g.poly([[L, z], [L, z - V * h], [L + w, z - V * h], [L + w, z]], 'rgba(46,125,50,.13)'); g.poly([[L, z - V * h], [L, z - 100 * h], [L + w, z - 100 * h], [L + w, z - V * h]], 'rgba(240,90,20,.22)'); g.line([[L, z - 100 * h], [L + w, z - 100 * h]], '#a5a5a5', 2, [6, 5]); g.line([[L, z - V * h], [L + w, z - V * h]], C.green, 4); if (V < 88) col('burnt in the resistor', L + w - 14, z - (100 + V) / 2 * h, 22, { align: 'right', color: '#c2410c' }); }
+      col('v_o', L - 12, z - V * h + (V > 86 ? 26 : 0), 25, { math: true, color: C.green, align: 'right' }); if (k) g.line([[X(u), z], [X(u), z - 100 * h - 6]], C.grey, 1.3, [4, 4]); if (k) g.circle(X(u), z - V * h, 7, C.green, '#fff', 2);
+      // power
+      const by = y + 306, s = .47, loss = k ? 0 : Pl; col('Load', 20, by + 14, 22); g.ctx.fillStyle = C.green; g.ctx.fillRect(76, by, Math.min(Po, 1700) * s / 2, 28); col(Po.toFixed(0) + ' W', 84 + Po * s / 2, by + 14, 23, { bold: true, color: C.green }); col('Heat', 586, by + 14, 22); g.ctx.fillStyle = '#e8641b'; g.ctx.fillRect(640, by, loss * s / 2, 28); col(loss.toFixed(0) + ' W', 648 + loss * s / 2, by + 14, 23, { bold: true, color: '#c2410c' }); col('η = ' + (100 * Po / (Po + loss)).toFixed(0) + (k ? ' % (ideal)' : ' %'), 980, by + 14, 25, { bold: true, align: 'right' });
+    });
+  } });
+</script>
+</body>
+</html>

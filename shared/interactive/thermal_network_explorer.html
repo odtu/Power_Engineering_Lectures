@@ -45,16 +45,17 @@
   <div class="curves"><svg id="net" role="img" aria-label="Thermal ladder drawn as a temperature staircase from ambient to the junctions"></svg></div>
 
   <div class="controls">
-    <div class="buttons"><button data-tim="grease">Grease</button><button data-tim="dry">Dry</button><button data-tim="pad">Pad</button><button data-tim="mica">Mica</button><button id="nohs">No heat sink</button></div>
+    <div class="buttons"><button data-tim="grease">Grease</button><button data-tim="pad">Pad</button><button data-tim="mica">Mica</button><button id="nohs">No heat sink</button></div>
     <div class="slider"><label for="pq"><span id="pql" style="font-weight:400">P<sub>IGBT</sub></span> = <span id="pqv"></span></label><input id="pq" type="range" min="0" max="100" step="1"></div>
     <div class="slider" id="rsabox"><label for="rsa">R<sub>sa</sub> = <span id="rsav"></span></label><input id="rsa" type="range" min="-1" max="0.7" step="0.005"></div>
     <button id="more">More</button>
     <div class="more" id="morebox">
+      <div class="buttons"><span class="lbl">Badly mounted:</span><button data-tim="dry">Dry, no grease</button></div>
       <div class="buttons"><span class="lbl">Ambient:</span><button data-ta="25">25 °C lab</button><button data-ta="40">40 °C cabinet</button><button data-ta="70">70 °C commercial</button><button data-ta="85">85 °C industrial</button></div>
       <div class="slider"><label for="pd">P<sub>diode</sub> = <span id="pdv"></span></label><input id="pd" type="range" min="0" max="40" step="1"></div>
       <div class="slider"><label for="nd">devices on sink = <span id="ndv"></span></label><input id="nd" type="range" min="1" max="6" step="1"></div>
       <div class="slider"><label for="tt">target T<sub>j</sub> = <span id="ttv"></span></label><input id="tt" type="range" min="100" max="175" step="5"></div>
-      <div class="buttons"><button id="tdep">IGBT loss rises with T<sub>j</sub>: off</button><button id="solve">Set R<sub>sa</sub> to the largest allowed</button><button id="reset">Slide example</button></div>
+      <div class="buttons"><button id="tdep">IGBT loss rises with T<sub>j</sub>: off</button><button id="solve" class="page">Set R<sub>sa</sub> to the largest allowed</button><button id="reset" class="page">Slide example</button></div>
     </div>
   </div>
 
@@ -150,7 +151,7 @@
     const rsaMax = Pt > 0 ? (tsMax - S.ta) / (N * Pt) : Infinity;
     return {runaway: false, gain, rcs, tjq, tjd, tc, ts, PQ, P, rsaMax, limit};
   }
-  const f0 = x => x.toFixed(0), f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
+  const f0 = x => x.toFixed(0), fT = x => x > 400 ? '> 400' : x.toFixed(0), f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
   // temperature colours: grey-blue 25 °C, yellow, orange, red, dark red 175 °C (the limit)
   const SC = [[25, 205, 216, 228], [55, 246, 214, 122], [90, 240, 150, 50], [135, 214, 40, 40], [175, 115, 8, 30]];
   const tcol = (T, k = 1) => { const t = Math.max(25, Math.min(175, T)); let j = 0; while (j < 3 && t > SC[j + 1][0]) j++; const a = SC[j], b = SC[j + 1], u = (t - a[0]) / (b[0] - a[0]); return 'rgb(' + [1, 2, 3].map(i => { const c = a[i] + (b[i] - a[i]) * u; return Math.round(k > 1 ? c + (255 - c) * (k - 1) : c * k); }).join() + ')'; };
@@ -168,7 +169,7 @@
       g += block(bx, yB + 8, bw, 20, ts) + block(bx + bw * .03, yB, bw * .94, 8, LAY[S.tim], .94);
       if (S.tim === 'dry') g += pa(`M${bx + bw * .03} ${yB + 4}` + 'l5 -3l5 6'.repeat(Math.floor(bw * .94 / 10)), '#999', 1.4);
       for (let k = 1; k < nf; k += 2) { const x = bx + k * (bw - fw) / (nf - 1) + fw / 2; dots.push(F('f' + k, `M${x} ${yB + 14}V${yB + 26 + len}`)); }
-      g += lab(yB + 40, 'heat sink', hot ? '–' : f0(ts) + ' °C', bx + bw + 40, yB + 4) + lab(yB + 92, 'air', S.ta + ' °C', bx + bw + 30, yB + 60);
+      g += lab(yB + 40, 'heat sink', hot ? '–' : fT(ts) + ' °C', bx + bw + 40, yB + 4) + lab(yB + 92, 'air', S.ta + ' °C', bx + bw + 30, yB + 60);
       g += T(lx, yB - 8, LNAME[S.tim], { fs: 15, c: MU }) + T(lx, yB + 10, sb('R', 'cs', ' ' + m.rcs.toFixed(1)), {}) + ln(lx - 5, yB - 12, bx + bw + 32, yB - 18, '#8a8a8a', 1);
     }
     const pw = (bw * .9 + 8) / N - 8;
@@ -176,10 +177,10 @@
       const x = bx + bw * .05 + k * (pw + 8), cq = x + pw * .1, wq = pw * .42, cd = x + pw * .64, wd = pw * .24, h = 18, dd = .8;
       g += block(x, yB - h, pw, h, tc, dd) + block(cq + 13, yB - h - 15, wq, 8, tq, .42) + block(cd + 13, yB - h - 15, wd, 8, td, .42);
       dots.push(F('q' + k, `M${cq + 13 + wq / 2} ${yB - h - 11}V${yB + (S.nohs ? 0 : 14)}`), F('d' + k, `M${cd + 13 + wd / 2} ${yB - h - 11}V${yB + (S.nohs ? 0 : 14)}`));
-      if (N === 1) g += T(cq + 13 + wq / 2, yB - 74, 'IGBT chip', { a: 'middle', fs: 15, c: MU }) + T(cq + 13 + wq / 2, yB - 54, hot ? '–' : f0(tq) + ' °C', { a: 'middle', w: 700, fs: 18 }) + T(cd + 30 + wd / 2, yB - 74, 'diode chip', { a: 'middle', fs: 15, c: MU }) + T(cd + 30 + wd / 2, yB - 54, hot ? '–' : f0(td) + ' °C', { a: 'middle', w: 700, fs: 18 });
+      if (N === 1) g += T(cq + 13 + wq / 2, yB - 74, 'IGBT chip', { a: 'middle', fs: 15, c: MU }) + T(cq + 13 + wq / 2, yB - 54, hot ? '–' : fT(tq) + ' °C', { a: 'middle', w: 700, fs: 18 }) + T(cd + 30 + wd / 2, yB - 74, 'diode chip', { a: 'middle', fs: 15, c: MU }) + T(cd + 30 + wd / 2, yB - 54, hot ? '–' : fT(td) + ' °C', { a: 'middle', w: 700, fs: 18 });
     }
     if (N > 1) g += T(bx, yB - 74, `${N} devices share the heat sink`, {}) + T(bx, yB - 54, `each ${hot ? S.pq : f0(m.PQ)} W + ${S.pd} W`, { w: 700, c: OR });
-    g += lab(yB - 64, 'case', hot ? '–' : f0(tc) + ' °C', bx + bw * .95 + 30, yB - 30);
+    g += lab(yB - 64, 'case', hot ? '–' : fT(tc) + ' °C', bx + bw * .95 + 30, yB - 30);
     if (S.nohs) g += T(bx, yB + 40, 'No heat sink: only the package gives heat to the air.', {}) + T(bx, yB + 62, sb('R', 'ja', ' = 50 K/W'), { w: 700 });
     svg.innerHTML = g + dots.join('');
   }
@@ -191,7 +192,7 @@
     const lim = (t, c, s) => ln(x0, Y(t), x1, Y(t), c, 1.8, '7 5') + T(x0 + 6, Y(t) - 6, s, { c, w: 700 });
     if (m.runaway) { svg.innerHTML = g + pn.s + lim(TJMAX, RD, sb('T', 'j,max', ' 175 °C')) + T((x0 + x1) / 2, H * .42, 'Thermal runaway', { a: 'middle', fs: 28, w: 700, c: RD }) + T((x0 + x1) / 2, H * .42 + 32, `loop gain α·P·R = ${f2(m.gain)}, above 1: no steady state`, { a: 'middle', fs: 17 }); return; }
     const step = (a, b, t) => rc(X(a), Y(t), X(b) - X(a), y0 - Y(t), tcol(t, 1.84)), plats = [], ris = []; let L = '';
-    const plat = (a, b, t, name, at) => { g += step(a, b, t); plats.push(ln(X(a), Y(t), X(b), Y(t), INK, 9) + ln(X(a), Y(t), X(b), Y(t), tcol(t), 6)); L += T(X(at ?? (a + b) / 2), Y(t) - 11, `${name} <tspan font-weight="700" font-size="18">${f0(t)}°${t > top ? ' ↑' : ''}</tspan>`, { a: 'middle' }); };
+    const plat = (a, b, t, name, at) => { g += step(a, b, t); plats.push(ln(X(a), Y(t), X(b), Y(t), INK, 9) + ln(X(a), Y(t), X(b), Y(t), tcol(t), 6)); L += T(X(at ?? (a + b) / 2), Y(t) - 11, `${name} <tspan font-weight="700" font-size="18">${fT(t)}°${t > top ? ' ↑' : ''}</tspan>`, { a: 'middle' }); };
     const riser = (u, a, b, name, val, p) => { const x = X(u), ya = Y(a), yb = Y(b), h = ya - yb; let s = ln(x, ya, x, yb, INK, 2); if (h > 26) s += zig(x, (ya + yb) / 2, INK, Math.min(44, h - 8)); ris.push(s); L += ln(x, y0, x, y0 + 5, '#9a9a9a', 1) + T(x, y0 + 21, name, { a: 'middle', w: 700 }) + T(x, y0 + 40, val + ' K/W', { a: 'middle', fs: 15 }) + T(x, y0 + 59, `${f0(p)} W: +${f0(b - a)}°`, { a: 'middle', fs: 15, c: OR, w: 700 }); };
     if (S.nohs) { plat(46, 150, S.ta, 'air', 92); riser(150, S.ta, m.tc, sb('R', 'ca'), '49.5', m.P); plat(150, 470, m.tc, 'case', 235); }
     else { plat(46, 140, S.ta, 'air', 92); riser(140, S.ta, m.ts, sb('R', 'sa'), f2(S.rsa), m.P * S.n); plat(140, 245, m.ts, 'sink'); riser(245, m.ts, m.tc, sb('R', 'cs'), f2(m.rcs), m.P); plat(245, 470, m.tc, 'case', 292); }
@@ -208,9 +209,9 @@
   function texts(m) {
     let t;
     if (m.runaway) t = `<b>Thermal runaway.</b> Hotter → more loss → hotter. The loop gain α·P<sub>IGBT</sub>·R (α = 0.56 %/K, R from junction to ambient) is ${f2(m.gain)}: every extra degree comes back as more than one degree. Use a bigger heat sink or reduce the losses.`;
-    else if (Math.max(m.tjq, m.tjd) > TJMAX) t = `<b>Above T<sub>j,max</sub>:</b> the ${m.tjq > m.tjd ? 'IGBT' : 'diode'} reaches ${f0(Math.max(m.tjq, m.tjd))} °C. The device will fail.` + (S.nohs ? ` In free air (R<sub>ja</sub> = 50 K/W) the package can only dissipate (175 − ${S.ta})/50 = ${f1((175 - S.ta) / 50)} W.` : '');
+    else if (Math.max(m.tjq, m.tjd) > TJMAX) t = `<b>Above T<sub>j,max</sub>:</b> the ${m.tjq > m.tjd ? 'IGBT' : 'diode'} would reach ${fT(Math.max(m.tjq, m.tjd))} °C. The device will fail.` + (S.nohs ? ` In free air (R<sub>ja</sub> = 50 K/W) the package can only dissipate (175 − ${S.ta})/50 = ${f1((175 - S.ta) / 50)} W.` : '');
     else if (S.nohs) t = `In free air, R<sub>ja</sub> = 50 K/W: the package dissipates only (175 − T<sub>a</sub>)/50 = ${f1((175 - S.ta) / 50)} W at T<sub>j,max</sub>.`;
-    else if (m.gain > 0.3) t = `Losses feed back: at T<sub>j</sub> = ${f0(m.tjq)} °C the IGBT loses ${f1(m.PQ)} W instead of ${S.pq} W. Loop gain ${f2(m.gain)}: close to 1 means close to runaway.`;
+    else if (m.gain > 0.3) t = `Losses feed back: at T<sub>j</sub> = ${fT(m.tjq)} °C the IGBT loses ${f1(m.PQ)} W instead of ${S.pq} W. Loop gain ${f2(m.gain)}: close to 1 means close to runaway.`;
     else if (S.tim === 'dry') t = `Dry contact: air (k = 0.026 W/(m·K)) fills the gaps between the rough surfaces, so R<sub>cs</sub> ≈ 1 K/W, five times grease. Never mount without a thermal interface.`;
     else if (S.n > 1) t = `${S.n} devices heat the same sink: it carries ${f0(m.P * S.n)} W, so the sink rise is ${S.n}× larger. For the same T<sub>j</sub>, R<sub>sa</sub> must be about ${S.n}× smaller.`;
     else if (m.limit === 'diode' && S.pd > 0) t = `The <b>diode</b> sets the limit: it has a smaller die, R<sub>jc</sub> = 1.3 K/W (4× the IGBT). Both chips sit on the same case, so the case must stay cool enough for the diode.`;
@@ -218,11 +219,11 @@
     say(t);
     if (m.runaway) { key3([['IGBT T<sub>j</sub>', '–', 'limit 175 °C', RD], ['Diode T<sub>j</sub>', '–', 'no steady state', RD], ['Loop gain α·P·R', f2(m.gain), 'must stay below 1', RD]]); $('out').innerHTML = `<div><span class="k">loop gain α·P·R:</span> <span class="warn">${f2(m.gain)}</span></div><div><span class="k">needed:</span> &lt; 1</div>`; return; }
     const tmax = Math.max(m.tjq, m.tjd), cls = tmax > S.tt ? 'warn' : 'good', col = v => v > S.tt + .05 ? RD : GN, no = S.nohs || m.rsaMax <= 0, r3 = !S.nohs && isFinite(m.rsaMax);
-    key3([['IGBT T<sub>j</sub>', f0(m.tjq) + ' °C', `target ${S.tt}, limit 175`, col(m.tjq)], ['Diode T<sub>j</sub>', f0(m.tjd) + ' °C', `target ${S.tt}, limit 175`, col(m.tjd)], ['Largest R<sub>sa</sub>', !r3 ? '–' : no ? 'impossible' : f2(m.rsaMax) + ' K/W', !r3 ? S.nohs ? 'no heat sink' : 'no loss' : no ? 'even an ideal sink fails' : `${m.limit === 'IGBT' ? 'IGBT' : 'diode'} at ${S.tt} °C`]]);
+    key3([['IGBT T<sub>j</sub>', fT(m.tjq) + ' °C', `target ${S.tt}, limit 175`, col(m.tjq)], ['Diode T<sub>j</sub>', fT(m.tjd) + ' °C', `target ${S.tt}, limit 175`, col(m.tjd)], ['Largest R<sub>sa</sub>', !r3 ? '–' : no ? 'impossible' : f2(m.rsaMax) + ' K/W', !r3 ? S.nohs ? 'no heat sink' : 'no loss' : no ? 'even an ideal sink fails' : `${m.limit === 'IGBT' ? 'IGBT' : 'diode'} at ${S.tt} °C`]]);
     const rsaTxt = !r3 ? '–' : m.rsaMax <= 0 ? '<span class="warn">impossible: even an ideal heat sink is too hot</span>' : `<b>${f2(m.rsaMax)} K/W</b> (${m.limit} limits)`;
     $('out').innerHTML =
-      `<div><span class="k">T<sub>j</sub> IGBT / diode:</span> <span class="${cls}">${f0(m.tjq)} / ${f0(m.tjd)} °C</span></div>` +
-      `<div><span class="k">T<sub>case</sub>${S.nohs ? '' : ' / T<sub>sink</sub>'}:</span> ${f0(m.tc)}${S.nohs ? '' : ' / ' + f0(m.ts)} °C</div>` +
+      `<div><span class="k">T<sub>j</sub> IGBT / diode:</span> <span class="${cls}">${fT(m.tjq)} / ${fT(m.tjd)} °C</span></div>` +
+      `<div><span class="k">T<sub>case</sub>${S.nohs ? '' : ' / T<sub>sink</sub>'}:</span> ${fT(m.tc)}${S.nohs ? '' : ' / ' + fT(m.ts)} °C</div>` +
       `<div><span class="k">max R<sub>sa</sub> for ${S.tt} °C:</span> ${rsaTxt}</div>` +
       `<div><span class="k">loss per device:</span> ${f1(m.PQ)} + ${S.pd} = ${f1(m.P)} W${S.tdep ? ` (loss gain ${f2(m.gain)})` : ''}</div>` +
       `<div><span class="k">heat into the ${S.nohs ? 'air' : 'heat sink'}:</span> ${f0(m.P * (S.nohs ? 1 : S.n))} W</div>` +

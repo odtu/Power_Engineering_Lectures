@@ -9,32 +9,6 @@ def sweep(ax, r, t0, t1, color=INK, c=(0, 0), lw=1.6):
     """arc with an arrow head at t1"""
     t = np.radians(np.linspace(t0, t1, 40)); x, y = c[0] + r * np.cos(t), c[1] + r * np.sin(t); ax.plot(x[:-3], y[:-3], color=color, lw=lw); arr(ax, (x[-5], y[-5]), (x[-1], y[-1]), color, lw, ms=14)
 
-@fig('EE362/p_q_flow')
-def pq():
-    f, ax = canvas(10.4, 9.4, (0, 20.8), (0, 18.8)); xs, ys = (0, 3.8, 12.3, 20.8), (18.8, 16.4, 8.2, 0)
-    for x in xs: ax.plot([x, x], [0, 18.8], color=INK, lw=1.8, clip_on=False)
-    for y in ys: ax.plot([0, 20.8], [y, y], color=INK, lw=1.8, clip_on=False)
-    ax.add_patch(Rectangle((3.8, 16.4), 17, 2.4, fc='#f3f5f9', ec='none', zorder=0)); ax.add_patch(Rectangle((0, 0), 3.8, 16.4, fc='#f3f5f9', ec='none', zorder=0))
-    for x, t, q in ((3.8, 'Supply\nreactive power $Q$', '>'), (12.3, 'Consume\nreactive power $Q$', '<')): ax.text(x + 2.4, 17.6, t, ha='center', va='center'); ax.text(x + 6.5, 17.6, r'$E_A\cos\delta %s V_\phi$' % q, ha='center', va='center')
-    for y, a, b, c in ((8.2, 'Supply\npower $P$', 'Generator', 'leads'), (0, 'Consume\npower $P$', 'Motor', 'lags')):
-        ax.text(1.9, y + 6.8, a, ha='center', va='center'); ax.text(1.9, y + 4.2, b, ha='center', va='center', weight='bold'); ax.text(1.9, y + 1.7, '$E_A$ %s\n$V_\\phi$' % c, ha='center', va='center')
-    for i, gen in enumerate((True, False)):
-        for j, sup in enumerate((True, False)):
-            X0, Y0 = xs[j + 1], ys[i + 2]; o = np.array([X0 + 1.2, Y0 + (5.1 if gen else 6.2)]); V = 4.7
-            ip, iq = 1.75, (1.0 if sup else -1.0)                                      # current components: P = V ip, supplied Q = V iq
-            E = np.array([V + (.75 if sup else -.55), 1.7 if gen else -1.7])           # E = V + jX I, sign of I according to the generator direction
-            if gen: I = np.array([ip, -(E[0] - V) * ip / 1.7])
-            else: I = np.array([ip, (E[0] - V) * ip / 1.7])                            # motor: E = V - jX I
-            I = I * 1.25
-            vec(ax, o, o + (V, 0), color=BLUE, lw=2.2); vec(ax, o, o + E, color=BLUE, lw=2.2); vec(ax, *((o + (V, 0), o + E) if gen else (o + E, o + (V, 0))), color=BLUE, lw=2.2); vec(ax, o, o + I, color=RED, lw=2.6)
-            ax.text(*(o + E + (.45, .3 if gen else -.35)), '$E_A$', color=BLUE, ha='center', va='center'); ax.text(*(o + (V + .5, -.35 if gen else .4)), r'$V_\phi$', color=BLUE, ha='center', va='center')
-            ax.text(*(o + I + ((-.55, -.5) if I[1] < 0 else (-.55, .5))), '$I_A$', color=RED, ha='center', va='center')
-            d = ang(E); r = 3.1; angle(ax, o, r, 0, d); m = np.radians(d / 2); ax.text(o[0] + r + .4, o[1] + .5 * r * np.tan(np.radians(d)) , r'$\delta$', ha='center', va='center')
-            ax.text(X0 + 1.55, Y0 + 1.5, 'Electro-\nmechanical\nsystem', ha='center', va='center', fontsize=15); ax.text(X0 + 7.05, Y0 + 1.5, 'Electrical\nsystem', ha='center', va='center', fontsize=15)
-            a, b = X0 + 3.1, X0 + 5.6; arr(ax, *(((a, Y0 + 1.9), (b, Y0 + 1.9)) if gen else ((b, Y0 + 1.9), (a, Y0 + 1.9))), color=INK); arr(ax, *(((a, Y0 + .9), (b, Y0 + .9)) if sup else ((b, Y0 + .9), (a, Y0 + .9))), color=GREEN)
-            ax.text(X0 + 4.35, Y0 + 2.0, '$P$', ha='center', va='bottom'); ax.text(X0 + 4.35, Y0 + 1.0, '$Q$', color=GREEN, ha='center', va='bottom')
-    return f
-
 @fig('EE362/generator_v_curve')
 def gen_v():
     f, ax = canvas(9.4, 7, (-2.4, 11.4), (-4.4, 6)); V, h, k = 7, 4, .875; D = (0, (6, 4))
@@ -67,19 +41,6 @@ def hatch(ax, x, y, step=.32, L=.3, side=1, color=INK, lean=.5):
     s = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(y)))]
     for d in np.arange(step / 2, s[-1], step):
         i = min(np.searchsorted(s, d), len(x) - 1); u = np.array([x[i] - x[i - 1], y[i] - y[i - 1]]); u /= np.hypot(*u); n = np.array([-u[1], u[0]]) * side + lean * u; p = np.array([np.interp(d, s, x), np.interp(d, s, y)]); ax.plot(*zip(p, p + L * n), color=color, lw=1.3)
-@fig('EE362/synch_limits')
-def limits():
-    f, ax = canvas(9.4, 7.2, (-5.2, 5.6), (-1.1, 7.2)); a, S, Pm, R, m = 4.35, 4.87, 4.1, 7.78, .18                       # A = (-a, 0): centre of the circles E = constant
-    y = np.linspace(0, Pm, 200); xs = -a + np.sqrt(2 * m * y + m * m); t = np.radians(np.linspace(43, 145, 200)); sx, sy = S * np.cos(t), S * np.sin(t); q = np.radians(np.linspace(0, 47, 200)); rx, ry = -a + R * np.cos(q), R * np.sin(q)
-    c1 = np.arccos(((R ** 2 - S ** 2 - a ** 2) / (2 * a)) / S); xr = -a + np.sqrt(R ** 2 - Pm ** 2); lim_l = -np.sqrt(S ** 2 - Pm ** 2)
-    px = [*np.linspace(-a + m, a * 0, 2)]; yy = np.linspace(0, Pm, 300); left = np.maximum(-a + np.sqrt(2 * m * yy + m * m), -np.sqrt(S ** 2 - yy ** 2)); right = np.minimum(-a + np.sqrt(R ** 2 - yy ** 2), np.sqrt(S ** 2 - yy ** 2)); ax.fill_betweenx(yy, left, right, color='#e4efe5', lw=0)
-    for x, yv, c, s in ((xs, y, PURPLE, 1), (sx, sy, RED, -1), (rx, ry, ORANGE, -1), (np.linspace(-4.3, 3.6, 100), np.full(100, Pm), GREEN, 1)): ax.plot(x, yv, color=c, lw=2.6); hatch(ax, x, yv, side=s, color=c)
-    arr(ax, (-a, 0), (4.3, 0), INK, 1.8); arr(ax, (0, -.35), (0, 6.6), INK, 1.8); ax.text(-.2, 6.5, 'Watts', ha='right', va='center'); ax.text(4.4, -.1, 'VARs', ha='left', va='center')
-    A, p = np.array([-a, 0]), np.array([1.85, 3.2]); ax.plot(*zip(A, p, (0, 0)), color=BLUE, lw=2.4); ax.plot([0, p[0], p[0]], [p[1], p[1], 0], color=GREY, lw=1.4, ls=(0, (5, 4))); ax.plot(*p, 'o', color=BLUE, ms=9)
-    ax.text(p[0] + .22, p[1] + .12, '$P$', color=BLUE, va='center'); angle(ax, A, 1.5, 0, ang(p - A), r'$\delta$', rl=1.8); angle(ax, (0, 0), .9, ang(p), 90, r'$\varphi$', rl=1.2)
-    ax.text(-a, -.4, '$A$', ha='center', va='center'); ax.text(0.2, -.4, '$O$', ha='center', va='center'); ax.text(-2.2, -.45, 'Absorb VARs', ha='center', va='center'); ax.text(1.9, -.45, 'Generate VARs', ha='center', va='center')
-    note(ax, 'Prime-mover\nlimit', (-3.5, Pm), (-4.2, 5.6), color=GREEN); note(ax, 'Stator heating limit', (S * np.cos(np.radians(77)), S * np.sin(np.radians(77))), (3.6, 6.3), color=RED); ax.text(-2.75, 2.75, 'Practical\nstability limit', color=PURPLE, va='center'); note(ax, 'Rotor\nheating\nlimit', (-a + R * np.cos(.3), R * np.sin(.3)), (4.5, 3.4), color=ORANGE); return f
-
 @fig('EE362/A07_v_curves_motor')
 def v_curves():
     f, ax = plot(8.4, 6.4, grid=False); ax.set_xticks([]); ax.set_yticks([]); X = .62; occ = lambda e: .9 * e + .02 * e ** 7   # field current for the voltage e, with saturation

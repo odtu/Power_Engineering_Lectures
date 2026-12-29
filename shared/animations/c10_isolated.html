@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Five isolated converters behind the same 400 V dc link</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// Same dc link, power, frequency, core (Ae = 100 mm2) and 60 primary turns. Ideal parts, continuous conduction, no leakage spikes. Flyback: Lm = 0.8 mH (gapped core).
+const VD = 400, PO = 220, TS = 10e-6, NA = 60 * 100e-6, LM = .8e-3, BS = .4;
+// state u = 0..1 of one period: s = 0 first switch(es) on, 1 second switch(es) or reset or secondary, 2 nothing drives the core; v = voltage of the first switch; b = flux density
+function st(k, u, D) {
+  if (k === 0) { const d = VD * D * TS / NA, b0 = LM * PO / VD / D / NA; return u < D ? { s: 0, v: 0, b: b0 - d / 2 + d * u / D } : { s: 1, v: VD / (1 - D), b: b0 + d / 2 - d * (u - D) / (1 - D) }; }
+  if (k === 1) { const d = VD * D * TS / NA; return u < D ? { s: 0, v: 0, b: d * u / D } : u < 2 * D ? { s: 1, v: 2 * VD, b: d * (2 * D - u) / D } : { s: 2, v: VD, b: 0 }; }
+  const V1 = k === 3 ? VD / 2 : VD, m = V1 * D * TS / NA / 2, off = k === 2 ? 2 * VD : VD, w = u % .5, h = u < .5 ? 1 : -1;
+  return w < D ? { s: h > 0 ? 0 : 1, v: h > 0 ? 0 : off, b: h * (-m + 2 * m * w / D) } : { s: 2, v: off / 2, b: h * m };
+}
+const NAME = ['Flyback', 'Forward', 'Push-pull', 'Half bridge', 'Full bridge'], COUNT = ['1 switch', '1 switch, reset N_3', '2 switches', '2 switches, 2 capacitors', '4 switches'], GAIN = ['n D / (1 − D)', 'n D', '2 n D', 'n D', '2 n D'], POW = ['below 150 W', '100 to 500 W', 'up to 1 kW, low V_d', '150 W to 1 kW', 'above 500 W'];
+Anim({ w: 1240, h: 566, speed: 1,
+  controls: { D: ['Duty cycle D of each switch', .25, .45, .01, .4, ''] },
+  draw(g, t, p) {
+    const { C } = g, P = Parts(g), u = (t / 8) % 1, ph = 46 * t, W = 2.4, SOFT = ['#f6c3cb', '#f8dcb4', '#bfe0c1'], COL = [C.red, C.orange, C.green];
+    const wind = (x, y0, y1, face) => { const r = (y1 - y0) / 8, c = g.ctx; c.beginPath(); for (let i = 0; i < 4; i++) c.arc(x, y0 + (2 * i + 1) * r, r, -Math.PI / 2, Math.PI / 2, face < 0); c.strokeStyle = C.ink; c.lineWidth = W; c.stroke(); };
+    const hop = (x, y) => { g.poly([[x - 8, y - 2], [x + 8, y - 2], [x + 8, y + 2], [x - 8, y + 2]], '#fff'); g.arc(x, y, 8, 0, Math.PI, C.ink, W); };
+    for (let k = 0; k < 5; k++) {
+      const X = 248 * k + 6, s = st(k, u, p.D), q = (a, b) => [X + a, b], T = 44, B = 206, ds = (x, y) => g.circle(X + x, y, 4.6, C.ink);
+      if (k) g.line([[248 * k - 2, 8], [248 * k - 2, 556]], '#dddddd', 1.4);
+      g.text(NAME[k], X + 4, 16, { size: 23, bold: true });
+      // --- loops that carry current now
+      const L = (...z) => z.map((a) => q(...a)), sec2 = [L([228, 125], [156, 125], [156, 66], [214, 66], [228, 66]), L([228, 125], [156, 125], [156, 184], [212, 184], [212, 66], [228, 66])];
+      let on = [], c = s.s;
+      if (k === 0) on = s.s === 0 ? [L([18, B], [18, T], [112, T], [112, B], [18, B])] : [L([228, 150], [156, 150], [156, 76], [228, 76])];
+      if (k === 1) on = s.s === 0 ? [L([18, B], [18, T], [112, T], [112, B], [18, B]), L([228, 150], [156, 150], [156, 76], [228, 76])] : s.s === 1 ? [L([66, B], [66, T], [18, T], [18, B], [66, B])] : [];
+      if (k === 2) on = s.s === 0 ? [L([18, B], [18, 100], [112, 100], [112, B], [18, B]), sec2[0]] : s.s === 1 ? [L([18, B], [18, 100], [112, 100], [112, T], [62, T], [62, B], [18, B]), sec2[1]] : sec2;
+      if (k === 3) on = s.s === 0 ? [L([50, 148], [50, T], [86, T], [86, 104], [118, 104], [118, 148], [50, 148]), L([50, 148], [50, B], [14, B], [14, T], [50, T]), sec2[0]] : s.s === 1 ? [L([50, B], [50, 148], [118, 148], [118, 104], [86, 104], [86, B], [50, B]), L([50, B], [14, B], [14, T], [50, T], [50, 148]), sec2[1]] : sec2;
+      if (k === 4) on = s.s === 0 ? [L([16, B], [16, T], [50, T], [50, 104], [118, 104], [118, 148], [88, 148], [88, B], [16, B]), sec2[0]] : s.s === 1 ? [L([16, B], [16, T], [88, T], [88, 148], [118, 148], [118, 104], [50, 104], [50, B], [16, B]), sec2[1]] : sec2;
+      if (k === 0 && s.s === 1) c = 2;
+      on.forEach((z) => g.line(z, SOFT[c], 10));
+      // --- circuit
+      const w = (...z) => P.wire(...L(...z)), d = (a, b) => P.diode(q(...a), q(...b)), sw = (a, b, closed) => { P.sw(a, b, closed); if (closed) { const m = (a[1] + b[1]) / 2; g.line([[a[0], m - 20], [a[0], m + 20]], COL[c], 4); } };
+      if (k < 2) {
+        P.src(q(18, B), q(18, T)); w([18, T], [112, T], [112, 60]); wind(X + 112, 60, 124, 1); w([112, 124], [112, 134]); sw(q(112, 134), q(112, B), s.s === 0); w([18, B], [112, B]); ds(100, 60);
+        wind(X + 156, 82, 144, -1); w([156, 82], [156, 76]); w([156, 144], [156, 150], [228, 150]); d([156, 76], [228, 76]); ds(168, k ? 84 : 142);
+        if (k) { w([66, T], [66, 60]); wind(X + 66, 60, 124, -1); d([66, B], [66, 124]); ds(78, 124); P.dot(q(66, T), q(66, B)); g.text('N_3', X + 50, 92, { size: 17, math: true, align: 'right' }); }
+        g.text('+', X + 230, 92, { size: 18, color: C.blue, align: 'center' }); g.text('−', X + 230, 136, { size: 18, color: C.blue, align: 'center' });
+      } else {
+        wind(X + 156, 72, 119, -1); wind(X + 156, 131, 178, -1); w([156, 72], [156, 66]); w([156, 119], [156, 131]); w([156, 178], [156, 184]); w([156, 125], [228, 125]); d([156, 66], [212, 66]); d([156, 184], [212, 184]); w([228, 66], [212, 66], [212, 184]); hop(X + 212, 125); P.dot(q(212, 66), q(156, 125)); ds(168, 73); ds(168, 133);
+        g.text('+', X + 230, 81, { size: 18, color: C.blue, align: 'center' }); g.text('−', X + 230, 110, { size: 18, color: C.blue, align: 'center' });
+      }
+      if (k === 2) { P.src(q(18, B), q(18, 100)); w([18, 100], [112, 100]); w([112, T], [62, T], [62, 120]); w([112, T], [112, 48]); wind(X + 112, 48, 96, 1); w([112, 96], [112, 104]); wind(X + 112, 104, 146, 1); sw(q(112, 146), q(112, B), s.s === 0); sw(q(62, 124), q(62, B), s.s === 1); hop(X + 62, 100); w([18, B], [112, B]); P.dot(q(112, 100), q(62, B)); ds(100, 52); ds(100, 110); }
+      if (k === 3) { P.src(q(14, B), q(14, T)); w([14, T], [86, T]); w([14, B], [86, B]); P.cap(q(50, T), q(50, 148)); P.cap(q(50, 148), q(50, B)); sw(q(86, T), q(86, 104), s.s === 0); w([86, 104], [86, 156]); sw(q(86, 156), q(86, B), s.s === 1); w([86, 104], [118, 104]); w([50, 148], [118, 148]); hop(X + 86, 148); wind(X + 118, 104, 148, 1); P.dot(q(86, 104), q(50, 148), q(50, T), q(50, B)); ds(106, 114); }
+      if (k === 4) { P.src(q(14, B), q(14, T)); w([14, T], [88, T]); w([14, B], [88, B]); sw(q(50, T), q(50, 104), s.s === 0); w([50, 104], [50, 152]); sw(q(50, 152), q(50, B), s.s === 1); sw(q(88, T), q(88, 100), s.s === 1); w([88, 100], [88, 152]); sw(q(88, 152), q(88, B), s.s === 0); w([50, 104], [118, 104]); hop(X + 88, 104); w([88, 148], [118, 148]); wind(X + 118, 104, 148, 1); P.dot(q(50, 104), q(88, 148), q(50, T), q(50, B)); ds(106, 116); }
+      g.text('S_1', X + [116, 116, 116, 93, 55][k], [160, 160, 164, 76, 90][k], { size: 16, math: true });
+      const hot = Math.min(1, Math.abs(s.b) / BS); g.poly([q(133, 56), q(143, 56), q(143, 196), q(133, 196)], `rgba(46,125,50,${(.06 + .75 * hot).toFixed(2)})`); g.line(L([133, 56], [133, 196]), C.ink, 2); g.line(L([143, 56], [143, 196]), C.ink, 2);
+      if (Math.abs(s.b) > .01) { const l = 14 + 46 * hot, n = Math.sign(s.b); g.arrow(X + 138, 126 + n * l, X + 138, 126 - n * l, C.green, 4); }
+      on.forEach((z) => g.flow(z, ph, COL[c], 25, 4.2));
+      // --- voltage of the first switch and flux density, one period
+      const N = 1, cut = k === 0 ? [0, p.D, N] : k === 1 ? [0, p.D, 2 * p.D, N] : [0, p.D, .5, .5 + p.D, N], a = g.axes(X + 34, 258, 178, 100, [0, N], [0, 960], '', ''), b = g.axes(X + 34, 400, 178, 84, [0, N], [-.17, .42], '', ''), ve = [], be = [];
+      for (let i = 0; i + 1 < cut.length; i++) { const l = cut[i] + 1e-9, r = cut[i + 1] - 1e-9, z = st(k, l, p.D); ve.push(a.at(l, z.v), a.at(r, z.v)); be.push(b.at(l, z.b), b.at(r, st(k, r, p.D).b)); }
+      const vm = k === 0 ? VD / (1 - p.D) : k < 3 ? 2 * VD : VD, bad = vm > 520; g.poly([a.at(0, 0), ...ve, a.at(N, 0)], bad ? '#fadfe3' : '#dbe4f3'); g.line([a.at(0, 650), a.at(N, 650)], C.grey, 1.6, [6, 5]); g.line(ve, C.blue, 3);
+      g.line([a.at(u, 0), a.at(u, 900)], C.grey, 1.3, [4, 5]); const vx = a.X(k === 0 ? (1 + p.D) / 2 : k === 1 ? 1.5 * p.D : .5 + p.D / 2), vy = a.Y(vm) - 15; g.poly([[vx - 28, vy - 10], [vx + 28, vy - 10], [vx + 28, vy + 9], [vx - 28, vy + 9]], '#fff'); a.dot(u, s.v, C.blue); g.text(vm.toFixed(0) + ' V', vx, vy, { size: 21, bold: true, color: bad ? C.red : C.blue, align: 'center' }); g.text('t', X + 234, a.Y(0) - 13, { size: 17, math: true, align: 'center' });
+      g.poly([b.at(0, 0), ...be, b.at(N, 0)], '#d5e8d6'); g.line([b.at(0, BS), b.at(N, BS)], C.red, 1.6, [6, 5]); g.line(be, C.green, 3); g.line([b.at(u, -.17), b.at(u, .42)], C.grey, 1.3, [4, 5]); b.dot(u, s.b, C.green);
+      const lo = Math.min(...cut.slice(0, -1).map((z) => st(k, z + 1e-9, p.D).b)), hi = Math.max(...cut.slice(1).map((z) => st(k, z - 1e-9, p.D).b)); g.text(k < 2 ? (lo > .004 ? lo.toFixed(2) : '0') + ' to ' + hi.toFixed(2) + ' T' : '± ' + hi.toFixed(2) + ' T', X + 212, k < 2 ? b.Y(-.1) : b.Y(.27), { size: 18, bold: true, color: C.green, align: 'right' });
+      if (!k) { g.text('switch voltage', X + 42, 236, { size: 18, color: C.blue, bold: true }); g.text('flux density', X + 42, 382, { size: 18, color: C.green, bold: true }); }
+      g.text('650', X + 28, a.Y(650), { size: 16, color: C.grey, align: 'right' }); g.text('B_{sat}', X + 30, b.Y(BS), { size: 16, color: C.red, align: 'right' }); g.text('0', X + 28, b.Y(0), { size: 16, color: C.grey, align: 'right' });
+      // --- facts
+      g.text(COUNT[k], X + 4, 506, { size: 18, bold: true }); g.text('V_o / V_d = ' + GAIN[k], X + 4, 529, { size: 18, math: true, color: C.blue }); g.text(POW[k], X + 4, 552, { size: 18, color: C.grey });
+    }
+  },
+  info: (p) => `400 V dc link, D = ${p.D.toFixed(2)}, same core and 60 primary turns: flyback <b>${(VD / (1 - p.D)).toFixed(0)} V</b>, forward and push-pull <b>800 V</b>. Only the bridges stay at <b>400 V</b>, safe for 650 V transistors.` });
+</script>
+</body>
+</html>

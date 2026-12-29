@@ -1,32 +1,40 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voltage cancellation: two square waves and a phase shift</title>
+<title>Voltage cancellation in a full bridge</title>
 <link rel="stylesheet" href="anim.css">
 </head>
 <body>
 <script src="../js/embed.js"></script>
 <script src="anim.js"></script>
+<script src="c11_parts.js"></script>
 <script>
-const D = Math.PI / 180, on = (u, a) => ((((u - a) % 360) + 360) % 360 < 180 ? 1 : 0);
-Anim({
-  w: 1000, h: 430, speed: 1,
-  controls: { al: ['Overlap angle α', 0, 175, 1, 30, '°'] },
+// two square waves, leg B shifted by 180° − α; load R = 1, ωL = 0.8. Vd = 1
+const T = 2 * Math.PI, D = Math.PI / 180, XL = .8, sq = (d) => { d = ((d % T) + T) % T; return d < 1e-9 ? [[0, 1], [Math.PI, 0]] : d <= Math.PI ? [[0, 0], [d, 1], [d + Math.PI, 0]].filter(([u]) => u < T - 1e-9) : [[0, 1], [d - Math.PI, 0], [d, 1]]; };
+let key = '', M; const solve = (al) => { if (key === al) return M; key = al; const A = sq(0), B = sq((180 - al) * D), S = C11.mix(A, B, (a, b) => a - b); return (M = { A, B, S, i: C11.current(S, XL), H: Array.from({ length: 16 }, (_, h) => h ? C11.harm(S, h) : 0) }); };
+Anim({ w: 1220, h: 500,
+  controls: { al: ['Overlap angle α', 0, 150, 1, 60, '°'] },
   draw(g, t, p) {
-    const { C } = g, u0 = (45 * t) % 360, sh = 180 - p.al, A = (u) => on(u, 0), B = (u) => on(u, sh), rows = [[30, 80, [0, 1], A, 'v_{AN}', C.a], [160, 80, [0, 1], B, 'v_{BN}', C.blue], [290, 120, [-1, 1], (u) => A(u) - B(u), 'v_o', C.ink]];
-    for (const [y, h, r, f, n, c] of rows) {
-      const a = g.axes(70, y, 470, h, [0, 540], r, 'ωt', ''), e = [...new Set([0, 180, 360, 540, sh, sh + 180, sh + 360, sh - 180].filter((x) => x >= 0 && x <= 540))].sort((x, y) => x - y), q = [];
-      for (let i = 0; i + 1 < e.length; i++) { const v = f((e[i] + e[i + 1]) / 2); q.push(a.at(e[i], v), a.at(e[i + 1], v)); } if (r[0] < 0) { a.plot((u) => 4 / Math.PI * Math.cos(p.al / 2 * D) * Math.sin((u + p.al / 2) * D), C.orange, 2, 0, 540); }
-      g.line(q, c, 3); a.cursor(u0); a.dot(u0, f(u0), c); g.text(n, 62, y + (r[0] < 0 ? 6 : 4), { math: true, size: 21, align: 'right', color: c }); if (r[0] < 0) for (const k of [180, 360, 540]) a.tick(k, k + '°');
+    const { C } = g, m = solve(p.al), u = (t * .75) % T, a = C11.at(m.A, u), b = C11.at(m.B, u), i = m.i(u), v = a - b;
+    this.say = C11.bridge(g, { xs: 60, xa: 180, xb: 420, yt: 50, yb: 370, A: a, B: b, i, s: 70 * t, imax: .7 });
+    g.poly([[262, 192], [338, 192], [338, 228], [262, 228]], '#fff', C.ink, 2.4); g.line([[180, 210], [262, 210]], C.ink, 2.4); g.line([[338, 210], [420, 210]], C.ink, 2.4); g.text('R, L', 300, 210, { size: 18, align: 'center' });
+    C11.path(g, i > 0 ? [[180, 210], [262, 210]] : [[262, 210], [180, 210]], 70 * t, Math.min(1, Math.abs(i) / .7)); C11.path(g, i > 0 ? [[338, 210], [420, 210]] : [[420, 210], [338, 210]], 70 * t, Math.min(1, Math.abs(i) / .7));
+    g.text('A', 162, 200, { math: true, size: 21, align: 'right' }); g.text('B', 438, 200, { math: true, size: 21 });
+    g.text('v_o = ' + (v > 0 ? '+V_d' : v < 0 ? '−V_d' : '0'), 300, 166, { size: 25, bold: true, align: 'center', color: v ? C.blue : C.purple }); g.text(v ? (this.say === 'feeds' ? 'the source feeds the load' : 'the load feeds the source') : `the current circles in the ${this.say} rail`, 260, 405, { size: 19, align: 'center', color: v ? C.ink : C.purple });
+    const X = 590, W = 320, rows = [[40, 62, [0, 1], m.A, 'v_{AN}', C.red], [150, 62, [0, 1], m.B, 'v_{BN}', C.orange], [275, 175, [-1.28, 1.28], m.S, 'v_o', C.blue]];
+    for (const [y, h, r, S, n, c] of rows) {
+      const f = g.axes(X, y, W, h, [0, T], r, '', ''), big = r[0] < 0, q = [...S, [T, S[0][1]]];
+      if (big) { for (const [s, e] of [[Math.PI - p.al * D, Math.PI], [T - p.al * D, T]]) if (p.al) { g.ctx.globalAlpha = .13; g.poly([[f.X(s), 40], [f.X(e), 40], [f.X(e), y + h], [f.X(s), y + h]], C.purple); g.ctx.globalAlpha = 1; } f.plot((w) => 4 / Math.PI * Math.cos(p.al / 2 * D) * Math.sin(w + p.al / 2 * D), C.ink, 2); f.plot((w) => m.i(w), C.red, 2.2); g.text('i_o', X - 12, f.Y(0) + 36, { math: true, size: 22, align: 'right', color: C.red }); }
+      C11.steps(g, f, q, c, 3); g.text(n, X - 12, big ? f.Y(0) : y + h / 2, { math: true, size: 22, align: 'right', color: c }); f.dot(u, C11.at(S, u), c); if (big) f.dot(u, i, C.red); g.line([[f.X(u), y - 4], [f.X(u), y + h]], C.grey, 1.2, [5, 5]);
     }
-    const f = g.axes(630, 50, 330, 300, [0, 14.5], [0, 1.05], '', ''); for (const y of [.5, 1]) { g.line([f.at(0, y), f.at(14, y)], C.soft, 1.4); g.text(y.toFixed(1), 622, f.Y(y), { size: 16, align: 'right' }); }
-    const bar = (h, v, c) => g.poly([f.at(h - .3, 0), f.at(h - .3, v), f.at(h + .3, v), f.at(h + .3, 0)], c);
-    for (let h = 1; h < 15; h += 2) { bar(h, 1 / h, C.light); bar(h, Math.abs(Math.cos(h * p.al / 2 * D)) / h, h === 1 ? C.orange : C.red); f.tick(h, '' + h); }
-    g.text('harmonics of v_o / (4V_d/π), grey: α = 0', 640, 20, { size: 18 }); g.text('harmonic order h', 795, 402, { size: 18, align: 'center' });
+    if (p.al >= 14) g.text('α', X + W * (1 - p.al / 720), 232, { math: true, size: 22, color: C.purple, align: 'center', bold: true });
+    g.text('180°', X + W / 2, 470, { size: 17, align: 'center' }); g.text('360°', X + W, 470, { size: 17, align: 'center' }); g.text('black: fundamental', X - 6, 470, { size: 17 });
+    const f = g.axes(990, 90, 215, 330, [0, 14.4], [0, 1.3], '', ''); f.X0 = 990; f.X1 = 1205; for (const y of [.5, 1]) C11.grid(g, f, y, y.toFixed(1)); const bar = (h, y, c) => g.poly([f.at(h - .62, 0), f.at(h - .62, y), f.at(h + .62, y), f.at(h + .62, 0)], c);
+    for (let h = 1; h < 14; h += 2) { bar(h, 4 / Math.PI / h, '#dcdcdc'); if (m.H[h] > .004) bar(h, m.H[h], h === 1 ? C.ink : C.red); else g.text('0', f.X(h), f.Y(0) - 12, { size: 20, bold: true, color: C.green, align: 'center' }); g.text('' + h, f.X(h), 438, { size: 17, align: 'center' }); }
+    g.text('Harmonics of v_o in V_d', 955, 30, { size: 20, bold: true }); g.text('grey: α = 0', 955, 54, { size: 17, color: C.grey }); g.text('harmonic order', 1098, 470, { size: 17, align: 'center' });
   },
-  info: (p, t) => { const u = (45 * t) % 360, a = on(u, 0), b = on(u, 180 - p.al), v1 = 8 / Math.PI ** 2 * Math.cos(p.al / 2 * D) ** 2, thd = Math.sqrt(Math.max(0, (1 - p.al / 180) / v1 - 1)); return `T<sub>A${a ? '+' : '−'}</sub> and T<sub>B${b ? '+' : '−'}</sub> on: v<sub>o</sub> = <b>${a === b ? '0' : a ? '+V<sub>d</sub>' : '−V<sub>d</sub>'}</b> &nbsp; fundamental = <b>${(4 / Math.PI * Math.cos(p.al / 2 * D)).toFixed(2)}</b> V<sub>d</sub> &nbsp; THD = <b>${(100 * thd).toFixed(0)} %</b> &nbsp; h-th harmonic is zero at α = 180°/h`; },
+  info(p) { const m = solve(p.al), v1 = m.H[1], z = [3, 5, 7, 9, 11, 13].filter((h) => m.H[h] < .004), rms = 1 - p.al / 180, thd = Math.sqrt(Math.max(0, rms / (v1 * v1 / 2) - 1)); return `The legs overlap for α = ${p.al}°, there v<sub>o</sub> = 0. Fundamental <b>${v1.toFixed(2)} V<sub>d</sub></b>, THD <b>${(100 * thd).toFixed(0)} %</b>` + (z.length ? `; harmonic${z.length > 1 ? 's' : ''} <b>${z.join(', ')}</b> vanish${z.length > 1 ? '' : 'es'}.` : '. Order h vanishes at α = 180°/h.'); },
 });
 </script>
 </body>

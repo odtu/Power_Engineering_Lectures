@@ -9,6 +9,7 @@
 <body>
 <script src="../js/embed.js"></script>
 <script src="anim.js"></script>
+<script src="c6_parts.js"></script>
 <script>
 const TAU = 2 * Math.PI, r2 = .13, r1 = .05; let th = 0, last = 0;
 const T = (n) => { const s = 1 - n || 1e-9, q = r2 / s; return q / ((r1 + q) ** 2 + 1); }, Tm = T(1 - r2);
@@ -16,20 +17,23 @@ Anim({
   w: 1000, h: 440,
   controls: { n: ['Rotor speed', -100, 200, 1, 85, ' % of n<sub>s</sub>'] },
   draw(g, t, p) {
-    const { C } = g, n = p.n / 100, s = 1 - n, wf = .9, cx = 165, cy = 215; th += Math.min(.1, Math.max(0, t - last)) * wf * n; last = t; const fa = wf * t, tq = T(n) / Tm;
-    g.circle(cx, cy, 150, C.steel, C.ink); g.circle(cx, cy, 112, '#fff', C.ink); g.circle(cx, cy, 104, '#e9edf3', C.ink);
-    for (let k = 0; k < 24; k++) { const a = k * TAU / 24, i = Math.sin(a - fa); g.wire(cx + 131 * Math.cos(a), cy - 131 * Math.sin(a), 9, Math.abs(i) > .3 ? Math.sign(i) : 0, C.red); } // stator currents: out of the page 90 degrees ahead of the field
-    for (let k = 0; k < 12; k++) { const a = th + k * TAU / 12; g.circle(cx + 88 * Math.cos(a), cy - 88 * Math.sin(a), 9, k ? '#e2a87a' : C.blue, C.ink, 1.4); }
-    g.arrow(cx, cy, cx + 74 * Math.cos(fa), cy - 74 * Math.sin(fa), C.red, 5); const ra = th; g.arrow(cx, cy, cx + 50 * Math.cos(ra), cy - 50 * Math.sin(ra), C.blue, 4); g.text('field, n_s', cx - 62, 392, { color: C.red, align: 'center', size: 19 }); g.text('rotor, n', cx + 66, 392, { color: C.blue, align: 'center', size: 19 });
-    const a = g.axes(370, 40, 330, 330, [-1, 2], [-1.55, 1.1], 'n/n_s', ''), col = n < 0 ? C.orange : n < 1 ? C.green : C.purple;
-    for (const [x0, x1, c, m] of [[-1, 0, C.orange, 'Braking'], [0, 1, C.green, 'Motoring'], [1, 2, C.purple, 'Generating']]) { g.ctx.globalAlpha = .1; g.poly([a.at(x0, -1.55), a.at(x1, -1.55), a.at(x1, 1.1), a.at(x0, 1.1)], c); g.ctx.globalAlpha = 1; g.text(m, a.X((x0 + x1) / 2), a.Y(-1.42), { color: c, align: 'center', size: 18 }); }
-    a.plot((x) => T(x) / Tm, C.ink, 3, -1, 2, 700); g.text('T', a.X(-1) - 14, a.Y(1), { math: true, align: 'right' }); a.tick(0, '0'); a.tick(1, '1'); a.tick(-1, '−1'); a.cursor(n, col); a.dot(n, tq, col);
-    // powers in units of the largest air-gap power
-    const Pag = tq, Pm = tq * n, Pcu = tq * s, L = 66, X = 868; g.text('Stator', X, 60, { align: 'center', size: 19 }); g.poly([[X - 56, 76], [X + 56, 76], [X + 56, 104], [X - 56, 104]], C.steel, C.ink); g.poly([[X - 56, 196], [X + 56, 196], [X + 56, 224], [X - 56, 224]], '#e9edf3', C.ink); g.text('Rotor', X - 66, 210, { align: 'right', size: 19 }); g.poly([[X - 56, 316], [X + 56, 316], [X + 56, 344], [X - 56, 344]], '#fff', C.ink); g.text('Shaft', X - 66, 330, { align: 'right', size: 19 });
-    const wd = (v) => 2 + 11 * Math.min(1.6, Math.abs(v)); if (Math.abs(Pag) > .004) { const d = Pag > 0; g.arrow(X, d ? 108 : 192, X, d ? 190 : 110, C.blue, wd(Pag)); } if (Math.abs(Pm) > .004) { const d = Pm > 0; g.arrow(X, d ? 228 : 312, X, d ? 310 : 230, C.green, wd(Pm)); } if (Pcu > .004) g.arrow(X + 58, 210, X + 58 + L, 210, C.red, wd(Pcu));
-    const f = (v) => v.toFixed(2).replace('-', '−'); g.text('P_{ag} = ' + f(Pag), X + 32, 150, { size: 18, color: C.blue }); g.text('P_m = ' + f(Pm), X + 32, 270, { size: 18, color: C.green }); g.text('P_{cu}', X + 70, 178, { size: 18, color: C.red }); g.text('= ' + f(Pcu), X + 64, 242, { size: 18, color: C.red }); g.text(`s = ${s.toFixed(2).replace('-', '−')}`, X, 392, { size: 26, bold: true, align: 'center', color: col });
+    const { C, ctx: x } = g, n = p.n / 100, s = 1 - n, wf = .9, cx = 138, cy = 200; th += Math.min(.1, Math.max(0, t - last)) * wf * n; last = t; const fa = wf * t, tq = T(n) / Tm;
+    g.circle(cx, cy, 134, C.steel, C.ink); g.circle(cx, cy, 100, '#fff', C.ink); g.circle(cx, cy, 93, '#e9edf3', C.ink);
+    for (let k = 0; k < 24; k++) { const a = k * TAU / 24, i = Math.sin(a - fa); g.wire(cx + 117 * Math.cos(a), cy - 117 * Math.sin(a), 8.5, Math.abs(i) > .3 ? Math.sign(i) : 0, C.red); } // stator currents: out of the page 90 degrees ahead of the field
+    for (let k = 0; k < 12; k++) { const a = th + k * TAU / 12; g.circle(cx + 78 * Math.cos(a), cy - 78 * Math.sin(a), 8.5, k ? '#e2a87a' : C.blue, C.ink, 1.4); }
+    g.arrow(cx, cy, cx + 66 * Math.cos(fa), cy - 66 * Math.sin(fa), C.green, 5); g.arrow(cx, cy, cx + 44 * Math.cos(th), cy - 44 * Math.sin(th), C.blue, 4); g.text('field, n_s', cx - 58, 360, { color: C.green, align: 'center', size: 19 }); g.text('rotor, n', cx + 58, 360, { color: C.blue, align: 'center', size: 19 });
+    // torque over the speed
+    const a = g.axes(330, 40, 300, 330, [-1, 2], [-1.55, 1.1], 'n/n_s', ''), col = n < 0 ? C.red : n < 1 ? C.blue : n > 1 ? C.purple : C.ink;
+    for (const [x0, x1, c, m] of [[-1, 0, C.red, 'Braking'], [0, 1, C.blue, 'Motoring'], [1, 2, C.purple, 'Generating']]) { x.globalAlpha = .09; g.poly([a.at(x0, -1.55), a.at(x1, -1.55), a.at(x1, 1.1), a.at(x0, 1.1)], c); x.globalAlpha = 1; g.text(m, a.X((x0 + x1) / 2), 388, { color: c, align: 'center', size: 18, bold: c === col }); }
+    a.plot((v) => T(v) / Tm, C.ink, 3, -1, 2, 700); g.text('T', a.X(-1) - 14, a.Y(1), { math: true, align: 'right' }); for (const [v, q] of [[-1, -1], [0, 0], [1, 1]]) { g.line([[a.X(v), a.Y(0) - 4], [a.X(v), a.Y(0) + 4]], C.ink, 1.4); g.text(String(q).replace('-', '−'), a.X(v) + (v === 1 ? 13 : v < 0 ? -14 : 0), a.Y(0) + (v === 1 ? -15 : 17), { size: 16, align: 'center' }); } a.cursor(n, col); a.dot(n, tq, col);
+    // the machine cut along its shaft: three powers meet in the rotor. Widths in units of the largest air-gap power, numbers in percent of the air-gap power
+    const X = 828, Y = 206, big = Math.abs(tq), wd = (v) => 3 + 27 * Math.min(1.7, Math.abs(v)), zero = big < .004;
+    C6.section(g, X, Y, { w: 124, r: 46, h: 34, left: 38, right: 74, heat: Math.min(1, tq * s / 1.1) }); g.poly([[X + 136, Y - 44], [X + 162, Y - 44], [X + 162, Y + 44], [X + 136, Y + 44]], C.steel, C.ink, 1.6);
+    if (!zero) { const up = tq < 0, sh = tq * n; C6.power(g, X, up ? Y - 14 : 34, X, up ? 34 : Y - 14, wd(tq), C.blue); if (Math.abs(sh) > .004) { const out = sh > 0; C6.power(g, out ? X + 14 : X + 134, Y, out ? X + 134 : X + 14, Y, wd(sh), C.green); } C6.power(g, X, Y + 14, X, 340, wd(tq * s), C.orange); }
+    const pc = (v) => (100 * Math.abs(v)).toFixed(0) + ' %', o = { size: 19, bold: true }; g.text('Grid', X, 17, { size: 19, align: 'center' });
+    if (zero) g.text('no torque, no power', X, 362, { ...o, align: 'center' }); else { g.text('100 %', X + 32, 62, { ...o, color: C.blue }); g.text('air gap', X + 32, 84, { size: 17, color: C.blue }); g.text('shaft', X + 128, 118, { size: 17, color: C.green, align: 'center' }); g.text(pc(n), X + 128, 140, { ...o, color: C.green, align: 'center' }); g.text('rotor heat ' + pc(s), X, 362, { ...o, color: '#b45309', align: 'center' }); } g.text(`s = ${s.toFixed(2).replace('-', '−')}`, X, 402, { size: 26, bold: true, align: 'center', color: col }); g.text(n < 0 ? 'Inertia' : n > 1 ? 'Turbine' : 'Load', X + 142, Y + 60, { size: 17, align: 'center' });
   },
-  info(p) { const n = p.n / 100; return n < 0 ? 'Slip above 1: the shaft and the grid <b>both</b> feed the rotor, and all of it becomes heat.' : n === 0 ? 'Standstill: slip 1, the whole air-gap power is rotor copper loss.' : n < 1 ? `Motoring: of the air-gap power, ${(100 * n).toFixed(0)} % reaches the shaft and ${(100 * (1 - n)).toFixed(0)} % heats the rotor.` : n === 1 ? 'Synchronous speed: nothing is induced in the rotor, no torque.' : 'Slip below 0: the shaft power crosses the air gap backwards into the grid.'; },
+  info(p) { const n = p.n / 100; return n < 0 ? 'Braking, slip above 1: the shaft and the grid <b>both</b> feed the rotor, and all of it becomes heat.' : n === 0 ? 'Standstill, slip 1: the whole air-gap power heats the rotor.' : n < 1 ? `Motoring: of the air-gap power, ${(100 * n).toFixed(0)} % reaches the shaft and ${(100 * (1 - n)).toFixed(0)} % heats the rotor.` : n === 1 ? 'Synchronous speed: nothing is induced in the rotor, no torque.' : 'Generating, slip below 0: the shaft power crosses the air gap backwards into the grid.'; },
 });
 </script>
 </body>

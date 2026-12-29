@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why an induction motor cannot run at synchronous speed</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c6_parts.js"></script>
+<script>
+// 15 kW, 4-pole example motor near 1500 rpm. The picture turns with the field, so the rotor falls behind with the slip speed, in real time.
+const TAU = 2 * Math.PI, tq = (n) => (n > 1499.9999 ? 0 : C6.motor(n / 1500).T), S = { t: 0, a: 0 };
+const speed = (T) => { let a = 1400, b = 1500; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (tq(m) > T) a = m; else b = m; } return a; };
+Anim({ w: 1000, h: 440,
+  controls: { T: ['Load torque', 2, 98, 2, 20, ' N·m'], m: { label: 'Rotor', options: { run: 'runs with its load', sync: 'held at 1500 rpm' }, value: 'run' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, dt = Math.max(0, Math.min(.1, t - S.t)), run = p.m === 'run', n = run ? speed(p.T) : 1500, slip = 1500 - n, k = slip / 45, cx = 222, cy = 222; S.t = t; S.a -= slip / 60 * TAU * dt;
+    g.circle(cx, cy, 205, C.steel, C.ink); for (let q = 0; q < 4; q++) { const a0 = q * TAU / 4 - .56, z = []; for (let i = 0; i <= 20; i++) z.push([cx + 205 * Math.cos(a0 + 1.12 * i / 20), cy - 205 * Math.sin(a0 + 1.12 * i / 20)]); for (let i = 20; i >= 0; i--) z.push([cx + 152 * Math.cos(a0 + 1.12 * i / 20), cy - 152 * Math.sin(a0 + 1.12 * i / 20)]); g.poly(z, q % 2 ? '#c3d2ec' : '#f3c3cb', C.ink, 1.4); g.text(q % 2 ? 'S' : 'N', cx + 180 * Math.cos(q * TAU / 4), cy - 180 * Math.sin(q * TAU / 4), { size: 24, bold: true, align: 'center', color: q % 2 ? C.blue : C.red }); }
+    g.circle(cx, cy, 152, '#fff', C.ink); g.circle(cx, cy, 128, '#eef0f3', C.ink);
+    for (let i = 0; i < 32; i++) { const a = i * TAU / 32, B = -Math.cos(2 * a), L = 9 * Math.abs(B), c = Math.cos(a), s = Math.sin(a), d = Math.sign(B); if (Math.abs(B) > .3) g.arrow(cx + (140 - d * L) * c, cy - (140 - d * L) * s, cx + (140 + d * L) * c, cy - (140 + d * L) * s, C.green, 2.2); } // flux leaves the N poles of the stator and enters the S poles
+    for (let i = 0; i < 20; i++) { const a = S.a + i * TAU / 20, c = -Math.cos(2 * a) * k, X = cx + 108 * Math.cos(a), Y = cy - 108 * Math.sin(a), m = Math.abs(c); g.circle(X, Y, 14, i ? '#fff' : '#ffe9a8', C.ink, 1.5); if (m > .003) g.wire(X, Y, 3 + 9 * Math.min(1, m), Math.sign(c), C.red); } // bar under outward flux: current out of the page
+    g.circle(cx, cy, 24, '#c3c9d2', C.ink); g.text(slip > .01 ? 'falls behind' : 'stands still', cx, cy + 46, { size: 19, align: 'center', color: C.grey });
+    // torque curve close to 1500 rpm
+    const a = g.axes(560, 60, 380, 240, [1452, 1504], [0, 115], 'n', 'T'); a.plot((v) => tq(v), C.blue, 3.6, 1452, 1500); g.line([a.at(1452, p.T), a.at(1502, p.T)], C.orange, 2.2, [7, 5]); g.text('load ' + p.T + ' N·m', a.X(p.T > 60 ? 1498 : 1454), a.Y(p.T) - 14, { size: 18, color: '#a85a00', align: p.T > 60 ? 'right' : 'left' });
+    for (const v of [1460, 1470, 1480, 1490, 1500]) a.tick(v, v); g.line([a.at(1500, 0), a.at(1500, 115)], C.grey, 1.4, [5, 5]); g.text('n_s', a.X(1500), a.Y(115) - 12, { size: 20, math: true, align: 'center', color: C.grey }); g.text('motor torque', a.X(1466), a.Y(tq(1466)) - 14, { size: 18, color: C.blue });
+    if (run) { g.poly([[a.X(n), a.Y(0) - 7], [a.X(1500), a.Y(0) - 7], [a.X(1500), a.Y(0) - 1], [a.X(n), a.Y(0) - 1]], C.purple); a.cursor(n); a.dot(n, p.T, C.red); } else { g.arrow(a.X(1500), a.Y(p.T), a.X(1500), a.Y(0) - 7, C.red, 4); a.dot(1500, 0, C.red); }
+    [['Rotor speed', n.toFixed(1) + ' rpm', C.ink], ['Slip speed', slip.toFixed(1) + ' rpm', C.purple], ['Bar current', slip ? (100 * slip / (1500 - speed(98))).toFixed(0) + ' %' : '0', C.red], ['Torque', (run ? p.T : 0) + ' N·m', C.blue]].forEach(([s, v, c], i) => { const X = 590 + 114 * i; g.text(s, X, 372, { size: 17, align: 'center', color: C.grey }); g.text(v, X, 400, { size: 20, bold: true, align: 'center', color: c }); });
+  },
+  info: (p) => p.m === 'sync' ? 'At 1500 rpm no flux line passes a bar: no voltage, no current, no torque. The load slows the rotor down at once.' : p.T <= 4 ? 'Only friction is left, and the rotor is still a little slower than the field. Without slip there is no torque.' : 'The picture turns with the field at 1500 rpm. The rotor falls behind just enough to make the torque of its load.',
+});
+</script>
+</body>
+</html>

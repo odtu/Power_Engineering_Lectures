@@ -24,17 +24,24 @@
 
 <section class="slide" data-title="Introduction to Power Processing">
   <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>Introduction to Power Processing</h2></div></div>
-  <div class="body l-stack" style="--fs:1.1">
+  <div class="body l-stack" style="--fs:1.0; gap:10px">
     <div class="txt">
-      <p class="t1" data-step="1">Fundamental Block Diagram</p>
+      <p class="t1">Fundamental Block Diagram</p>
     </div>
     <div class="med">
-      <figure class="fig" data-step="1"><img loading="lazy" src="../img/power_processing.svg" alt="Introduction to Power Processing" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c8_power_processing.html?embed" title="Power processing: a small control signal shapes the power" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>A power converter stands between a source and a load and changes the form of the electrical power: its voltage, current or frequency. Power flows along the thick path from input to output. The control input carries only a signal, which decides when the switches inside turn on and off.</p>
-    <p>The word <em>switching</em> matters. The semiconductor devices work only fully on or fully off, because in both states they lose very little power. The next lecture shows this with numbers.</p>
+    <p>A power converter stands between a source and a load and changes the form of the electrical power: its voltage, current or frequency.</p>
+    <p>The figure shows one example, four switches between a 48 V battery and a load of 4 Ω.</p>
+    <ul>
+    <li><strong>Power input and output.</strong> Almost all of the input power reaches the load. The orange arrows show it, here for an efficiency of 96 %.</li>
+    <li><strong>Switching converter.</strong> At every moment two switches are closed. They connect the load to <span class="tex">+48</span> V or to <span class="tex">-48</span> V. The filter keeps only the average of these pulses.</li>
+    <li><strong>Control input.</strong> This is only a signal. It decides when the switches open and close.</li>
+    </ul>
+    <p>Change the control input and leave everything else as it is. <em>Constant</em> gives a positive DC voltage, <em>Negative</em> a negative one, <em>Sine</em> gives AC. <em>Size</em> sets the amplitude. The circuit is the same in all cases.</p>
+    <p>The semiconductor devices work only fully on or fully off, because in both states they lose very little power. The next lecture shows this with numbers. The switching frequency is drawn very low here, to make the pulses visible.</p>
   </aside>
 </section>
 
@@ -338,20 +345,26 @@
   <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>You need to consider many aspects</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/A10_interdisciplinary.svg" alt="Fields that meet in power electronics" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C8_fields.svg" alt="One motor drive and the nine fields that meet in it" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>Each field supplies one part of a converter design.</p>
+    <p>The figure shows one motor drive. Each part of it belongs to a field that you study in another course.</p>
+    <p>Follow the power in the lower row, from left to right:</p>
     <ul>
-    <li><strong>Circuit theory</strong> and <strong>electronics:</strong> topology, gate drivers, sensors.</li>
-    <li><strong>Solid state physics:</strong> the limits of diodes and transistors.</li>
-    <li><strong>Electromagnetics:</strong> inductors, transformers, stray fields, interference.</li>
-    <li><strong>Control theory</strong> and <strong>signal processing:</strong> regulation, estimation, digital control.</li>
-    <li><strong>Electric machines</strong> and <strong>power systems:</strong> the load on one side, the grid on the other.</li>
-    <li><strong>Simulation and computing:</strong> testing a design before building it.</li>
+    <li><strong>Power systems:</strong> the three-phase grid. The converter must not disturb it.</li>
+    <li><strong>Electromagnetics:</strong> the inductors in the three phases, their core and their stray fields.</li>
+    <li><strong>Circuit theory:</strong> the diode rectifier, the DC capacitor and the inverter with six transistors.</li>
+    <li><strong>Electric machines:</strong> the motor, which is the load.</li>
+    <li><strong>Solid state physics:</strong> the layers inside each transistor. They set its limits.</li>
     </ul>
-    <p>Thermal and mechanical design belong on this list too.</p>
+    <p>Then follow the green signals back, from right to left:</p>
+    <ul>
+    <li><strong>Signal processing:</strong> the motor current is measured and sampled.</li>
+    <li><strong>Systems and control:</strong> the controller compares it with the wanted value.</li>
+    <li><strong>Electronics:</strong> the gate driver turns the transistors on and off.</li>
+    </ul>
+    <p><strong>Simulation and computing</strong> tests the whole design before it is built. Thermal and mechanical design belong on this list too.</p>
   </aside>
 </section>
 
@@ -449,17 +462,18 @@
   <div class="sh"><div><div class="kicker"><b>Introduction</b></div><h2>Power Electronics in an Electric Car</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/electric_car.svg" alt="Power Electronics in an Electric Car" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C8_car.svg" alt="Electric car from above: battery, charger, four inverters with machines, dc-dc converter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>This concept has one motor with its own inverter at each wheel, which gives independent torque control.</p>
+    <p>The car is seen from above, with its front on the left. This concept has one motor with its own inverter at each wheel, which gives independent torque control.</p>
     <ul>
-    <li>The <strong>battery charger</strong> is a rectifier fed from the three-phase line.</li>
-    <li>Each <strong>inverter</strong> makes AC with variable frequency and voltage from the battery bus. When the car brakes, the power flows back and the battery is charged.</li>
-    <li>The <strong>DC-DC converter</strong> feeds the low-voltage bus for the electronics.</li>
+    <li>The <strong>battery</strong> feeds the orange bus. All converters are connected to it.</li>
+    <li>Each <strong>inverter</strong> makes three-phase AC with variable frequency and voltage. When the car brakes, the power flows back and the battery is charged.</li>
+    <li>The <strong>charger</strong> at the back is a rectifier fed from the three-phase line.</li>
+    <li>The <strong>dc-dc converter</strong> feeds the green low-voltage bus for the electronics.</li>
     </ul>
-    <p>The dotted control bus connects the system controller with every converter. Many real cars use one or two motors instead of four, but the blocks are the same.</p>
+    <p>The dotted control bus connects the system controller with every converter. Many real cars use one or two motors instead of four, but the converters are the same.</p>
   </aside>
 </section>
 

@@ -244,9 +244,9 @@ Click 1: the speed for 50 Hz is $n = 6000/p$. If the rotor had 24 poles, the spe
 ## 41. Electrical Speed is not equal to Mechanical Speed!
 One pair of poles is one electrical period of $360^\circ$. A machine with $p$ poles has $p/2$ pairs, so $p/2$ electrical periods fit into one mechanical turn.
 
-Example: in an 8-pole machine, $90^\circ$ mechanical is $360^\circ$ electrical. The coils of the three phases are $120^\circ$ electrical apart, which is $30^\circ$ mechanical.
+**The figure** shows three rotors that have turned by the same mechanical angle of $60^\circ$. The red conductor at the top belongs to phase a, and the curves show its voltage over one full turn. The purple area is the passed angle. It is $60^\circ$ electrical with 2 poles, $120^\circ$ with 4 poles and $180^\circ$ with 6 poles. With 6 poles a south pole has already arrived at the conductor, and the voltage is at its negative peak.
 
-All phasors, load angles and phase shifts are in electrical degrees. Usual mistake: using $\omega_{elec}$ in $P = T\omega$. The torque needs the mechanical speed.
+The coils of the three phases are $120^\circ$ electrical apart. In a 6-pole machine this is $40^\circ$ mechanical. All phasors, load angles and phase shifts are in electrical degrees. Usual mistake: using $\omega_{elec}$ in $P = T\omega$. The torque needs the mechanical speed.
 
 ## 42. Synchronous Machines
 The rotor field is fixed to the rotor. Only if the rotor turns with the stator field is the angle between the two constant, and only then is the average torque different from zero.
@@ -266,13 +266,14 @@ From here on, the machine is replaced by a circuit for one phase. The steps are:
 The result is a voltage source $E_f$ behind an impedance $R_a + jX_s$.
 
 ## 45. Induced Voltage
-The chain of cause and effect, step by step:
+The chain of cause and effect, step by step. Each picture shows the machine from the front at the same instant. The rotor turns anticlockwise.
 
-- Clicks 1 to 4: the field current creates an MMF, the MMF drives the flux $\Phi_f$, and the rotating flux induces the three phase voltages.
-- Clicks 5 to 7: if a load is connected, currents flow. They create their own rotating MMF and the flux $\Phi_{ar}$.
-- Click 8: both fluxes rotate at the same speed, so they add as vectors to the resultant air gap flux $\Phi_R$. The line above calls it resultant MMF, but the equation adds fluxes. This is allowed only without saturation.
+- **Clicks 1 to 3, first picture:** the field current creates an MMF, and the MMF drives the flux $\Phi_f$ along the rotor.
+- **Click 4, second picture:** the rotating flux induces voltages in the stator conductors. They are largest where the poles are. Dot means out of the page, and a larger symbol means a larger voltage.
+- **Clicks 5 to 7, third picture:** if a load is connected, currents flow. They lag the voltages by $30^\circ$ in this example, so the pattern stands $30^\circ$ behind the pole. The currents create their own flux $\Phi_{ar}$, which turns at the same speed.
+- **Click 8, fourth picture:** both fluxes add as vectors to the resultant air gap flux $\Phi_R$. It is smaller than $\Phi_f$ and stands behind the rotor. The angle between them is the load angle, $41^\circ$ here.
 
-At no load $\Phi_{ar}=0$ and $\Phi_R = \Phi_f$.
+The line above the equation calls it resultant MMF, but the equation adds fluxes. This is allowed only without saturation. At no load $\Phi_{ar}=0$ and $\Phi_R = \Phi_f$.
 
 ## 46. Armature Reaction
 The stator currents create a rotating MMF with the same speed as the rotor. It changes the size and the direction of the air gap field. This influence is called armature reaction.
@@ -430,6 +431,8 @@ A given delta machine can be replaced by a wye with $Z_Y = Z_\Delta/3$ for calcu
 ## 66. Most important definitions
 - Load angle $\delta$: from $V_{ph}$ to $E_f$. It decides the active power, $P = 3\frac{V_{ph}E_f}{X_s}\sin\delta$.
 - Power factor angle $\theta$: from $V_{ph}$ to $I_a$. It decides the ratio of active and reactive power, $P = 3V_{ph}I_a\cos\theta$ and $Q = 3V_{ph}I_a\sin\theta$.
+
+**The figure** shows both angles between the peaks of the waveforms. The field voltage $e_f$ (solid blue) reaches its peak first. The phase voltage $v_t$ (dashed) follows after $\delta$, and the current $i_a$ follows after $\theta$. This is a generator with a lagging current.
 
 Both angles use the terminal voltage as reference but have different meanings. Without resistance and leakage, the electrical angle between $V$ and $E_f$ equals the space angle between the resultant field and the rotor field.
 

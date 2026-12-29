@@ -17,10 +17,10 @@ Shift a harmonic of order 3 by 120° of the fundamental and it moves by $3 \cdot
 **Delta:** the three equal currents flow around the triangle. At each corner the current that arrives from one winding continues into the next, so nothing goes into the line. This is one reason why distribution transformers have a delta winding.
 
 ## 4. What Type of Filters?
-First ask **where** the filter sits and **what frequency** it has to remove.
+First ask **where** the filter sits and **what frequency** it has to remove. Each row shows the circuit, the waveform before the filter and the one after it. All waveforms are calculated.
 
-- **Rectifier output:** 100 Hz from a 50 Hz single-phase bridge. Low frequency, so L and C are large.
-- **AC side:** harmonics of 50 Hz at fixed frequencies. A trap can be tuned to each of them, or an active filter compensates all.
+- **Rectifier output:** 100 Hz from a 50 Hz single-phase bridge. Low frequency, so L and C are large. Typical filter: L, C or LC.
+- **AC side:** harmonics of 50 Hz at fixed frequencies. A trap can be tuned to each of them, or an active filter compensates all. The current from the grid is not perfect, but much closer to a sine.
 - **DC/DC input:** pulses at 100 kHz. L and C are small, but the converter itself reacts with the filter, so damping is essential.
 
 The rest of the lecture follows these three rows.
@@ -33,7 +33,7 @@ Click 3 asks for the waveforms without a filter. The load sees $v_L = |v_s|$, ha
 So without a filter the **grid** current is ideal, but the **load** voltage drops to zero 100 times per second. Every filter improves the load voltage; watch what it does to $i_s$.
 
 ## 6. Filters
-Before you go on, draw $v_L$ and $i_s$ for an inductor in series with the load.
+Before you go on, draw $v_L$, $i_1$ and $i_s$ in the three empty axes for an inductor in series with the load. The grey curve is the rectified source voltage.
 
 Two hints: the average voltage across the inductor is zero in steady state, so the average load voltage stays $2V_m/\pi$. And an inductor resists changes of its current, so the current becomes smoother.
 
@@ -47,7 +47,7 @@ $i_1$ is the load current during the positive half cycle. $i_s$ is the same curr
 L filter: good for the current stress of the diodes, average output only $0.64\,V_m$.
 
 ## 8. Filters
-Now try a capacitor in parallel with the load. Hint: the diodes conduct only when the source voltage is higher than the capacitor voltage. At all other times the capacitor feeds the load alone.
+Now draw the same three waveforms for a capacitor in parallel with the load. Hint: the diodes conduct only when the source voltage (grey) is higher than the capacitor voltage. At all other times the capacitor feeds the load alone.
 
 ## 9. Filters
 The capacitor charges to the peak and then discharges slowly through R, until the next half wave rises above it. The diodes conduct only in the short interval between the dashed lines.
@@ -59,7 +59,7 @@ The current jumps up when the diodes start, because the source voltage is steep 
 C filter: output close to the peak $V_m$, but THD above 100 % and stressed diodes.
 
 ## 10. Filters
-Each filter alone has a weakness: the inductor gives a lower voltage, the capacitor a bad current. Together, the inductor carries the smooth current from the bridge, and the capacitor gives the remaining ripple a path past the load.
+Each filter alone has a weakness: the inductor gives a lower voltage, the capacitor a bad current. In this circuit both are present. The inductor carries the smooth current from the bridge, and the capacitor gives the remaining ripple a path past the load. Draw the three waveforms before you go on.
 
 ## 11. Filters
 With an LC filter the inductor current is still continuous, so $i_1$ and $i_s$ look like those of the L filter: blocks with some ripple. The ripple current now flows mostly into C instead of R, so $v_L$ is smoother than with L alone.
@@ -116,11 +116,13 @@ Above $f_o$ all three curves meet and fall with 40 dB per decade: more damping b
 ## 16. The LC Filter in Your Project: The Output
 The output filter of your buck is this LC filter. $f_o = \dfrac{1}{2\pi\sqrt{47\mu \cdot 100\mu}} = 2.3$ kHz, about 43 times below 100 kHz.
 
-Click 1: the ripple is largest at 48 V, where $D = 0.25$. $\Delta i_L = \dfrac{12 \cdot 0.75}{47\mu \cdot 10^5} = 1.9$ A.
+The ripple is largest at 48 V, where $D = 0.25$. $\Delta i_L = \dfrac{12 \cdot 0.75}{47\mu \cdot 10^5} = 1.9$ A. The load takes the average current, so only this ripple flows through the capacitor (red curve).
 
-Click 2: an ideal capacitor gives $\dfrac{\Delta i_L}{8 f C} = 24$ mV. The ESR adds $\Delta i_L \cdot ESR$: 50 mΩ gives 96 mV, 100 mΩ gives 191 mV. The two parts do not simply add, because the voltage across the ESR follows the current and that of the capacitor its integral. Above a few 10 mΩ the ESR part dominates.
+- The voltage on **C** (purple) is the integral of the current: $\dfrac{\Delta i_L}{8 f C} = 24$ mV for 100 µF.
+- The voltage on the **ESR** (orange) follows the current: $\Delta i_L \cdot ESR$ = 96 mV for 50 mΩ.
+- The output ripple (blue) is their sum. The peaks of the two parts are at different times, so the values do not simply add.
 
-For 120 mV the limit is about $120/1.9 = 63$ mΩ. Look for the ESR at 100 kHz in the datasheet, not only for the capacitance.
+The curve on the right shows the ripple against the ESR: 24 mV at 0, 29 mV at 10 mΩ, 96 mV at 50 mΩ and 191 mV at 100 mΩ. For 120 mV the limit is about $120/1.9 = 63$ mΩ. Set C to 470 µF at 50 mΩ: almost nothing changes. Look for the ESR at 100 kHz in the datasheet, not only for the capacitance.
 
 ## 17. Your Hardware Project: The Input Side
 Now the other end of the converter. A buck needs an input filter, and most project boards have only capacitors there.
@@ -236,7 +238,7 @@ The graph shows the highest gain at any frequency for each choice of $R_d$. If $
 **Click 3.** The electrolytic of the project gives $n = 4.5$ and $R_d = 1.4\sqrt{L/C}$. The curve is flat, so an ESR between 0.1 and 0.4 Ω is fine. At low temperature the ESR of an electrolytic can be several times higher; check the datasheet.
 
 ## 31. How Much Ceramic?
-Look at the second row from the bottom. With 22 µF of real ceramic capacitance the electrolytic carries 0.6 A, below its rating of 0.8 A, and the ripple is 0.6 V.
+Both curves start at the left with almost no ceramic. The dashed lines are the values without any ceramic: 2.3 A in the electrolytic and 2.6 V of ripple. With 22 µF of real ceramic capacitance (green) the electrolytic carries 0.6 A, below its rating of 0.8 A, and the ripple is 0.6 V. With 10 µF it is still overloaded with 1.3 A.
 
 Click 1 explains it by current division at 100 kHz: the ceramic has $\dfrac{1}{2\pi f C} = 0.07$ Ω, the electrolytic 0.3 Ω. The ripple current prefers the smaller impedance. For 4.7 µF the reactance is 0.34 Ω, similar to the ESR, and the electrolytic takes most of the current.
 
@@ -252,14 +254,16 @@ Do not forget the voltage effect: to get 22 µF at 48 V you may need parts with 
 **The graph** is the last point, solved for 1 m of cable (1 µH, 30 mΩ) and 10 µF of ceramic. The voltage reaches 89 V after 10 µs. With the electrolytic of 100 µF and 0.3 Ω in parallel it stays at 54 V. The current also rises to more than 100 A for some microseconds, which burns the contacts of the connector.
 
 ## 33. Interactive: Input Capacitor Explorer
-This page contains all the effects of the previous slides for your own values.
+This page contains the effects of the previous slides for your own values. The starting view shows the voltage ripple at the input and the currents of both capacitors.
 
-- **Voltage:** the ripple at the input. Start with 10 µF and 100 µF: 1.1 V, and the electrolytic is overloaded with 1.26 A. Increase the ceramic until the warning disappears.
-- **Cable:** remove the electrolytic and set the ceramic near 2.5 µF. The cable current explodes at resonance.
+- Start with 10 µF and 100 µF: 1.1 V, and the electrolytic is overloaded with 1.26 A. Increase the **ceramic** until the value turns green.
+- Choose **None** for the electrolytic: the ripple grows, because nothing damps the cable.
+
+Under **More** you find other views and your own values:
+
+- **Cable:** without electrolytic, set the ceramic near 2.5 µF. The cable current explodes at resonance.
 - **Supply:** the current against the input voltage.
 - **Live plug:** the voltage when you connect a live 48 V cable, with and without electrolytic.
-
-Enter your own output current and frequency under "Converter values".
 
 ## 34. Series Damped LC Filter
 Here the damping branch $R_d$, $L_d$ is in parallel with the **inductor**. At low frequency the DC current flows through L, so $R_d$ has no DC loss. At $f_o$ part of the current goes through $R_d$ and the resonance is damped. $L_d$ must be much smaller than L for this.
@@ -401,11 +405,16 @@ Click 3: around a single wire you see the load current plus both kinds of noise.
 So one tool separates the modes. To measure DM alone, pass one wire through the clamp in the reverse direction: the common mode cancels and the differential current counts twice.
 
 ## 49. EMI Filters: Two Kinds of Noise
-The table collects the last slides. Read it by columns: the path tells you the source, and the source tells you the filter.
+The two halves show the same two wires with two different noises. The dots show the path of the noise current, the bar the part that reaches the grid at 1 MHz.
 
-Click 1: an input capacitor connects plus and minus. For common mode both have the same potential, so no current flows in it.
+- **None:** everything reaches the grid. The differential noise comes from the pulsed input current. The common-mode noise comes from the switch node, which jumps and drives current through the stray capacitance to earth.
+- **X capacitor:** it connects the two wires and closes the loop for the differential noise. For common mode both wires have the same potential, so no current flows in it.
+- **Choke + Y:** the windings of the choke are on one core. Common-mode currents magnetize it in the same direction, so it has 2 mH and blocks them. The Y capacitors lead them back to the source. For the differential current the two fluxes cancel, and only the leakage inductance of 20 µH remains.
+- **Both:** a mains filter needs both parts.
 
-Click 2: Y capacitors connect the mains to the metal case. At 50 Hz they carry a small current all the time. If the earth wire is broken, this current flows through the person who touches the case, so safety standards limit it.
+Click 1: your input capacitors work like the X capacitor. Click 2: Y capacitors connect the mains to the metal case. At 50 Hz they carry a small current all the time, so safety standards limit it.
+
+The numbers use 100 Ω of grid impedance between the wires and 25 Ω to earth, as in an EMI measurement, and parts of 0.47 µF and 2 × 2.2 nF.
 
 ## 50. Filtering DM: The X Capacitor
 Clicks 1 and 2: the X capacitor gives the DM noise a short path between L and N. Film capacitors are used because they heal themselves after a small breakdown.
@@ -440,12 +449,14 @@ Click 4: $2\pi \cdot 50 \cdot 2.2 \cdot 10^{-9} \cdot 230 = 0.16$ mA. This is ha
 Because C is limited, the attenuation must come from the inductance of the common-mode choke.
 
 ## 54. What If They Fail?
-Look at what happens if the part becomes a short circuit.
+The figure shows what happens if a capacitor becomes a short circuit.
 
-- **X capacitor:** a short between L and N. The fuse blows. Unpleasant, but nobody is hurt, as long as the part does not burn.
-- **Y capacitor:** a short from L to the metal case. If the earth connection is poor, the case is live and can kill.
+- **Y fails short, earth wire broken:** the line touches the metal case. 230 V drive about 115 mA through a person of 2 kΩ. This can kill, and it is far too little to blow a 10 A fuse.
+- **Y fails short, earth wire connected:** the earth wire carries the fault current and the fuse blows.
+- **X fails short:** a short between L and N. The fuse blows. The case was never connected to the line, so nobody is hurt, as long as the part does not burn.
+- **Healthy:** the Y capacitor on the line carries $2\pi f C V = 0.16$ mA to earth. If the earth wire is broken, this small current flows through the person who touches the case. This is why Y capacitors must be small.
 
-So Y capacitors are built and tested to fail **open**, with thicker insulation. A normal capacitor of the same value and voltage works in the same way until the day it fails. The two sizes are limited by different things: leakage current for Y, volume and discharge time for X.
+So Y capacitors are built and tested to fail **open**, with thicker insulation. A normal capacitor of the same value works in the same way until the day it fails. The size of an X capacitor is limited by its volume and by the bleed resistor that must empty it.
 
 ## 55. The Whole EMI Filter
 Follow the filter from the grid on the left to the converter on the right.

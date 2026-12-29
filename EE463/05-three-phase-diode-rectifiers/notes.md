@@ -20,7 +20,7 @@ Then draw the voltage of the diode in phase $a$. While it conducts, the voltage 
 ## 5. 3-Phase Half Wave Rectifier, live
 Check your drawing against the live waveform. The page shows the values for a 400 V grid: an average of 270 V and a ripple of 163 V.
 
-Look at the phase current at the bottom. It is a positive block of 120° and never becomes negative. The spectrum (button *Harmonics*) therefore has a DC bar and even harmonics. This is the real weakness of the circuit, and it is the subject of slide 8.
+Look at the phase current at the bottom. It is a positive block of 120° and never becomes negative. The spectrum (*More*, then *Harmonics*) therefore has a DC bar and even harmonics. This is the real weakness of the circuit, and it is the subject of slide 8.
 
 ## 6. 3-Phase Half Wave Rectifier
 Each output pulse is a 120° slice of a sine around its peak. Average it with the origin at the peak:
@@ -151,15 +151,15 @@ Switch to single phase and back. The bars at 3, 9 and 15 vanish, while the other
 The lowest harmonic is now the fifth, at 250 Hz. A filter for it is smaller than one for 150 Hz.
 
 ## 22. Comparison of Rectifiers
-The table uses a 400 V grid with 230 V per phase. $\Delta V_{out}$ is the peak-to-peak ripple.
+The table uses a 400 V grid with 230 V per phase. $\Delta V_{out}$ is the peak-to-peak ripple. The figure shows the three circuits with the same voltage scale and the same time cursor. The red path is the current at this moment.
 
-- **Single phase:** 207 V, and the output falls to zero twice per period, so the ripple equals the peak, 325 V.
-- **Half-wave:** 270 V, ripple 163 V at 150 Hz.
-- **Full bridge:** 540 V, ripple 76 V at 300 Hz.
+- **Single phase:** two diodes conduct. The average is 207 V, and the output falls to zero twice per period, so the ripple equals the peak, 325 V.
+- **Half-wave:** the phase with the highest voltage conducts, and the current returns through the neutral. The average is 270 V with a ripple of 163 V at 150 Hz.
+- **Full bridge:** the highest phase feeds the load, and the current returns to the lowest phase. The output is a line-to-line voltage: 540 V with a ripple of 76 V at 300 Hz.
 
 Look at the relative ripple: 157 %, 60 % and 14 % of the average. In addition the frequency rises, and an LC filter attenuates with the square of the frequency. The three-phase bridge therefore needs only a small filter, or none.
 
-The plots show the three outputs on the same scale. The dashed line is the average, and the coloured band is the ripple.
+The dashed line is the average, and the violet band is the ripple.
 
 ## 23. Commutation in 3-Phase Rectifiers
 Now we bring back the line inductance $L_s$. The phase current cannot jump from $I_d$ to zero, so when one diode takes over from another, both conduct for the angle $u$.

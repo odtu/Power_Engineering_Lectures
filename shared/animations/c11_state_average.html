@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>State-space averaging: two circuits, one average</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// buck converter in the state plane, normalised: Vd = 1, L = C = 1, R = 1.6. x = (i, v): on: i' = 1 − v, off: i' = −v, both: v' = i − v/R
+const R = 1.6, END = 17; let key = '', M;
+const f = (x, s) => [s - x[1], x[0] - x[1] / R], step = (x, s, h) => { const a = f(x, s), b = f([x[0] + h / 2 * a[0], x[1] + h / 2 * a[1]], s), c = f([x[0] + h / 2 * b[0], x[1] + h / 2 * b[1]], s), d = f([x[0] + h * c[0], x[1] + h * c[1]], s); return [x[0] + h / 6 * (a[0] + 2 * b[0] + 2 * c[0] + d[0]), x[1] + h / 6 * (a[1] + 2 * b[1] + 2 * c[1] + d[1])]; };
+function solve(d, n) { // piecewise exact enough: 12 steps per interval
+  const k = d + '/' + n; if (k === key) return M; key = k; const Ts = 2 * Math.PI / n, S = [[0, 0, 0, 1]], A = [[0, 0, 0]]; let x = [0, 0], y = [0, 0];
+  for (let t0 = 0; t0 < END; t0 += Ts) for (const [s, w] of [[1, d * Ts], [0, (1 - d) * Ts]]) for (let i = 0; i < 12; i++) { x = step(x, s, w / 12); S.push([S[S.length - 1][0] + w / 12, ...x, s]); }
+  for (let t = 0; t < END; t += .05) { y = step(y, d, .05); A.push([t + .05, ...y]); } return (M = { S, A, Ts });
+}
+Anim({ w: 790, h: 610,
+  controls: { d: ['Duty cycle d', .3, .8, .05, .6, ''], n: ['Switchings per oscillation', 6, 30, 1, 10, ''] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, m = solve(p.d, p.n), T = (t * 1.1) % (END + 2.5), u = Math.min(T, END); let k = m.S.findIndex((q) => q[0] > u); if (k < 0) k = m.S.length - 1; const s = m.S[k][3], q = m.S[k], P = [q[1], q[2]];
+    // --- the circuit in its present state
+    x.fillStyle = s ? '#edf5ee' : '#fcedef'; x.beginPath(); x.roundRect(0, 0, 790, 158, 10); x.fill(); const on = s ? C.green : C.red;
+    g.text(s ? 'Switch on' : 'Switch off', 14, 24, { size: 21, bold: true, color: on }); g.text(s ? 'ẋ = A_1 x + B_1 V_d' : 'ẋ = A_2 x + B_2 V_d', 14, 52, { size: 20, color: on });
+    x.save(); x.translate(110, 0); const yt = 38, yb = 138, w = { c: C.ink }; C11.el(g, 'V', 232, yt, 232, yb, w); g.text('V_d', 200, 88, { math: true, size: 20, align: 'right', color: C.blue }); g.text('+', 232, 80, { size: 16, align: 'center' }); g.text('−', 232, 97, { size: 16, align: 'center' });
+    C11.el(g, 'S', 232, yt, 340, yt, { closed: s === 1, c: s ? C.green : C.ink }); C11.el(g, 'D', 340, yb, 340, yt, { c: C.ink, fill: s ? '#fff' : C.red }); C11.el(g, 'L', 340, yt, 470, yt, w); g.line([[470, yt], [570, yt], [570, yt]], C.ink, 2.4); C11.el(g, 'C', 470, yt, 470, yb, w); C11.el(g, 'R', 570, yt, 570, yb, w); g.line([[232, yb], [570, yb]], C.ink, 2.4); C11.dots(g, [340, yt], [340, yb], [470, yt], [470, yb]);
+    if (P[0] > .02) C11.path(g, s ? [[232, yb], [232, yt], [570, yt], [570, yb], [232, yb]] : [[340, yb], [340, yt], [570, yt], [570, yb], [340, yb]], 60 * t, Math.min(1, P[0]), on); g.text('i_L', 405, 66, { math: true, size: 20, align: 'center', color: C.red }); g.text('v_C', 502, 88, { math: true, size: 20, color: C.blue }); g.text('R', 590, 88, { math: true, size: 20 });
+    x.restore();
+    // --- the state plane
+    const a = g.axes(56, 205, 690, 375, [0, 1.18], [-.32, .92], '', ''), foc = (v, c, n, dx, al) => { const [X, Y] = a.at(v, v / R); g.line([[X - 8, Y - 8], [X + 8, Y + 8]], c, 3); g.line([[X - 8, Y + 8], [X + 8, Y - 8]], c, 3); g.text(n, X + dx, Y - 22, { size: 18, color: c, align: al }); };
+    g.text('i_L', 34, 196, { math: true, size: 22, color: C.red, align: 'center' }); g.text('v_C', 762, a.Y(0) + 20, { math: true, size: 22, color: C.blue, align: 'center' });
+    g.line([a.at(0, 0), a.at(1, 1 / R)], C.light, 1.4, [5, 5]); foc(1, C.green, 'end of “always on”', 40, 'right'); foc(0, C.red, '', 0, 'left'); g.text('end of “always off”', a.X(0) + 14, a.Y(0) + 52, { size: 18, color: C.red });
+    g.line(m.A.map((r) => a.at(r[2], r[1])), C.purple, 3, [9, 6]);
+    for (let i = 1; i <= k; ) { const c = m.S[i][3], z = [a.at(m.S[i - 1][2], m.S[i - 1][1])]; while (i <= k && m.S[i][3] === c) { z.push(a.at(m.S[i][2], m.S[i][1])); i++; } g.line(z, c ? C.green : C.red, 3); }
+    foc(p.d, C.purple, '', 0, 'center'); { const [X, Y] = a.at(p.d, p.d / R); x.font = '18px Calibri'; x.strokeStyle = '#fff'; x.lineWidth = 5; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeText('end of the average', X, Y + 92); g.text('end of the average', X, Y + 92, { size: 18, color: C.purple, align: 'center' }); g.line([[X, Y + 80], [X, Y + 12]], C.purple, 1.2); }
+    if (T < END) { const [X, Y] = a.at(P[1], P[0]), F = (r) => [X + r[1] * 150, Y - r[0] * 150], v1 = f(P, 1), v2 = f(P, 0), v = f(P, p.d); g.ctx.globalAlpha = s ? 1 : .4; g.arrow(X, Y, ...F(v1), C.green, 4); g.ctx.globalAlpha = s ? .4 : 1; g.arrow(X, Y, ...F(v2), C.red, 4); g.ctx.globalAlpha = 1; g.line([F(v1), F(v2)], C.grey, 1.4, [4, 4]); g.arrow(X, Y, ...F(v), C.purple, 5); g.circle(X, Y, 6.5, C.ink, '#fff', 2); }
+  },
+  info: (p) => (p.n < 9 ? 'Too few switchings: large steps around the average.' : 'The path zigzags along the average.') + `<br>The <b style="color:#7b3fa0">average velocity</b> is <b>${p.d.toFixed(2)}</b> × <b style="color:#2e7d32">on</b> + <b>${(1 - p.d).toFixed(2)}</b> × <b style="color:#cf0a2c">off</b>.`,
+});
+</script>
+</body>
+</html>

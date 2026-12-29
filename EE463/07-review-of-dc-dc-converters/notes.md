@@ -5,6 +5,8 @@ A dc/dc converter changes one dc voltage into another by switching, not by dissi
 - **Click 3:** step up, the boost converter
 - **Click 4:** both, the buck-boost converter and its relatives
 
+The figure gives one example for each case. A laptop supply of 19 V feeds a processor with about 1 V. A solar panel of 35 V feeds the 400 V input of a grid inverter. The battery of a phone starts at 4.2 V and ends at 3.0 V, but a circuit needs 3.3 V all the time. At the violet point the converter must change from step down to step up.
+
 In all of them power is conserved apart from losses. When the voltage goes down, the current goes up by the same factor.
 
 ## 3. DC/DC Converter Applications
@@ -215,11 +217,11 @@ Only the ratio of corner frequency to switching frequency matters. Example: $f_c
 ## 29. Buck Converter, live
 This page shows all waveforms together. Try the following:
 
-- Lower the load until the inductor current reaches zero. The output voltage then rises above $DV_d$, and the interval with zero current appears.
+- Choose *Boundary* and then *DCM*. The load resistance grows, the inductor current reaches zero, and an interval with zero current appears. The output voltage rises above $DV_d$.
 - Compare the areas A and B of the inductor voltage. They stay equal in every mode.
 - Halve the inductance or the frequency and watch the ripple double.
 
-The inductance, the frequency and the output ripple are under "More".
+The inductance, the frequency, the output ripple and a slow motion are under "More".
 
 ## 30. Effect of Capacitor ESR
 A real capacitor has an equivalent series resistance $r_C$. The whole ripple current of the inductor flows through it, so it adds the voltage $\Delta i_L\,r_C$, in phase with the current.
@@ -444,13 +446,15 @@ With $Q_1$ always on, the inductor is connected to the input permanently, the fi
 A battery-powered device can use this well. While the battery is full, its voltage is above the output and the circuit works as a buck. When the battery is nearly empty, the controller changes to boost. $Q_1$ also has a useful side effect: it can disconnect the output from the input, which a simple boost converter cannot do.
 
 ## 59. Generalized Version: 4-switch buck-boost
-Both diodes are replaced by MOSFETs, as in the synchronous buck.
+Both diodes are replaced by MOSFETs, as in the synchronous buck. The left leg, $Q_1$ and $Q_2$, connects the inductor to the input. The right leg, $Q_3$ and $Q_4$, connects it to the output. Red marks the time in which the inductor current rises, green the time in which it falls.
 
-- **Buck mode:** $Q_1$ and $Q_2$ alternate, $Q_4$ stays on, $Q_3$ off.
-- **Boost mode:** $Q_3$ and $Q_4$ alternate, $Q_1$ stays on, $Q_2$ off.
-- **Buck-boost mode:** $Q_1$ and $Q_3$ conduct together, then $Q_2$ and $Q_4$.
+- **Buck mode:** $Q_1$ and $Q_2$ alternate, $Q_4$ stays on, $Q_3$ off. With $D = 0.5$ the output is 12 V.
+- **Boost mode:** $Q_3$ and $Q_4$ alternate, $Q_1$ stays on, $Q_2$ off. With $D = 0.5$ the output is 48 V.
+- **Buck-boost mode:** $Q_1$ and $Q_3$ conduct together, then $Q_2$ and $Q_4$. With $D = 0.5$ the output is 24 V, equal to the input and not inverted.
 
-Without diodes the current can flow both ways, so power can go in either direction. This suits battery chargers and USB power supplies. The buck-boost mode has the highest losses, so controllers use it only when input and output voltage are nearly equal.
+In the first two modes only two switches work, and in one part of the period the source feeds the output directly. In the buck-boost mode all four switch, and all the energy first goes into the inductor. This mode has the highest losses, so controllers use it only when input and output voltage are nearly equal.
+
+Without diodes the current can flow both ways, so power can go in either direction. This suits battery chargers and USB power supplies.
 
 ## 60. Can you compare the input/output noise level?
 The rule: a current that flows through an inductor is smooth, and a current that flows through a switch or a diode is chopped.
@@ -462,11 +466,16 @@ The rule: a current that flows through an inductor is smooth, and a current that
 A chopped current needs a good capacitor directly at that side. This raises a question for later: is there a converter with an inductor on both sides? The Ćuk converter is the answer.
 
 ## 61. Buck, Boost, Buck-Boost: Compared
-The table collects the results of the lecture for continuous conduction. The ripple is neglected.
+The three converters have the same input voltage, 24 V, the same power, 60 W, and the same duty cycle. So all of them take 2.5 A on average from the source. The vertical scales are the same in all columns.
 
-**Click 1:** the stress of the switch. In the buck-boost converter the inductor carries $I_d+I_o$, because it is connected to the input and the output one after the other. The switch blocks the sum of the voltages.
+- **Switch voltage.** In the off state the buck switch blocks $V_d$, the boost switch $V_o$, and the buck-boost switch $V_d + V_o$.
+- **Input current.** It is smooth only in the boost converter, because there the inductor sits at the input.
+- **Output current.** This is the current into the capacitor and the load. It is smooth only in the buck converter.
+- **Switch current.** In the on state it is $I_o$ in the buck, $I_d$ in the boost and $I_d + I_o$ in the buck-boost converter.
 
-**Click 3:** two examples. For 24 V to 12 V at 5 A the buck switch handles 24 V and 5 A. The buck-boost switch needs $24+12=36$ V and $2.5+5=7.5$ A, more than twice the product. So use a buck-boost converter only if the output must lie above and below the input. For equal voltages a buck or a boost converter would have to work at the end of its range, $D=1$ or $D=0$, without any reserve.
+The last line multiplies voltage and current of the switch. At $D = 0.5$ the buck and the boost switch need 120 VA, the buck-boost switch 240 VA. With $P$ the power, the values are $P/D$, $P/(1-D)$ and their sum. So use a buck-boost converter only if the output must lie above and below the input.
+
+Move $D$ to 0.2: the boost converter gives 30 V with a small switch, but the buck converter needs a large one. A converter works best when input and output voltage are close to each other.
 
 ## 62. Ways to Reduce Noise
 The measurement shows two kinds of noise. The slow, wavy part is the ripple at the switching frequency, from the capacitor and its ESR. The narrow spikes come from the switching edges. They contain very high frequencies.

@@ -330,20 +330,25 @@ The positive pole of the source is connected to the centre tap.
 $D_1$ and $D_2$ carry the current when the load returns energy. When $T_1$ turns off with an inductive load, the current continues through $D_2$: the magnetic coupling moves it to the other half winding.
 
 ## 47. Push-Pull Inverter
-Between the primary half and the secondary the turns ratio is $n:1$. So the output switches between $+V_d/n$ and $-V_d/n$, the same as bipolar PWM of a full bridge with a transformer. The fundamental in the linear region is
+The figure shows the push-pull inverter with sinusoidal PWM. $T_1$ and $T_2$ are closed in turn.
+
+- **$T_1$ closed:** the battery drives the upper half of the primary winding. The output is $+V_d/n$.
+- **$T_2$ closed:** the battery drives the lower half, in the opposite direction. The output is $-V_d/n$.
+- The other half of the winding has the same voltage by induction. It adds to the battery voltage, so the open switch must hold $2V_d$, here 24 V.
+- When the load current has not yet changed its sign, it flows through the diode of the closed switch back to the battery.
+
+The output has only two levels, like bipolar PWM of a full bridge. With $n:1$ as the ratio of one primary half to the secondary, the fundamental in the linear region is
 
 $$\hat V_{o1}=m_a\frac{V_d}{n}\qquad(m_a\le1)$$
 
-**Click 3:** a 12 V battery and a 230 V output (325 V peak) with $m_a=0.9$ need $n=0.9\cdot 12/325=0.033$: the secondary has 30 times the turns of one primary half. In overmodulation the limit is $\frac{4}{\pi}\frac{V_d}{n}$.
+**Click 3:** a 12 V battery and a 230 V output (325 V peak) with $m_a=0.9$ need $n=0.9\cdot 12/325=0.033$: the secondary has 30 times the turns of one primary half. The slider sets this number $1/n$.
 
 ## 48. Push-Pull Inverter
 - The current passes through one transistor. In a full bridge it passes through two in series.
-- **Example:** with a 12 V battery and a drop of 1 V per switch, the push-pull loses 8 % of the voltage, the full bridge 17 %. At 400 V this difference would not matter.
+- **Example in the figure:** a 12 V battery and a drop of 1 V per closed switch. In the full bridge 10 V are left for the load, 17 % is lost. In the push-pull 11 V are left for the winding, 8 % is lost. At 400 V this difference would not matter.
 - Both transistors are connected to the negative rail. One gate supply serves both, without isolation or bootstrap circuit.
 
 Typical applications are small inverters fed from a battery.
-
-**Figure.** The conducting path in both circuits, with 1 V for each switch that is on. In the full bridge the battery voltage loses 2 V, in the push-pull 1 V. The winding gets 10 V or 11 V. The current is the same everywhere in the loop, so these percentages are also the share of the power that is lost by conduction.
 
 ## 49. Push-Pull Inverter
 When $T_1$ is on, $V_d$ is across the upper half winding. The lower half has the same number of turns and is coupled to it, so the same voltage appears there. The open transistor $T_2$ sees the sum: $V_T=2V_d$, plus the spike of the leakage inductance.
@@ -377,6 +382,8 @@ $$\frac{\dfrac{4}{\pi\sqrt 2}\dfrac{V_d}{2}\,I_o}{2\cdot V_d\cdot\sqrt 2\,I_o}=\
 
 $V_d$ and $I_o$ cancel, so the result depends only on the topology.
 
+**Click 3** shows the same as areas. Each red rectangle is the rating of one switch: its height is the peak voltage $V_T$, its width the peak current $I_T$. The green rectangle is the output power $V_{o1}I_o$ in the same scale. It is 0.16 of the red area.
+
 ## 53. Switch Utilization in Full Bridge Inverter
 Each switch blocks $V_d$ and carries $\sqrt 2I_o$, as in the half bridge. There are four switches and the output voltage is twice as high. Both the output and the capacity double:
 
@@ -384,8 +391,12 @@ $$\frac{\frac{4}{\pi\sqrt 2}V_dI_o}{4\cdot V_d\cdot\sqrt 2I_o}=\frac{1}{2\pi}\ap
 
 So with the same devices the full bridge delivers twice the power, but it does not use each device better.
 
+The areas of the last click are drawn for the same output power as on the previous slide. The voltage is twice as high, so half the current is enough. There are four switches of half the size. The red area together is the same.
+
 ## 54. Switch Utilization in Push-Pull Inverter
-- **Voltage:** the open transistor sees $2V_{d,max}$, as derived before.
+The switch that is open is drawn in red.
+
+- **Voltage:** it sees $2V_{d,max}$, the battery voltage and the induced voltage of its winding half.
 - **Current:** the load current is divided by the turns ratio. The peak in the primary is $\sqrt 2\,I_{o,max}/n$.
 - **Output:** a square wave of $\pm V_d/n$ has the fundamental $\frac{4}{\pi\sqrt 2}\frac{V_{d,max}}{n}$ rms.
 
@@ -394,16 +405,16 @@ The transistors have twice the voltage rating of those in a full bridge, but the
 ## 55. Switch Utilization in Push-Pull Inverter
 $$\frac{\dfrac{4}{\pi\sqrt 2}\dfrac{V_d}{n}I_o}{2\cdot 2V_d\cdot\sqrt 2\,\dfrac{I_o}{n}}=\frac{4}{8\pi}=\frac{1}{2\pi}\approx 0.16$$
 
-The turns ratio cancels. All three inverters have the same utilization, so the choice depends on other points: input voltage, gate drive, transformer and voltage drop.
+The turns ratio cancels. In the figure each of the two rectangles is twice as high as in the full bridge, because each transistor holds $2V_d$. Two of them give the same red area as the four switches of the full bridge.
 
 ## 56. Switch Utilization: Comparison
-The table collects the last slides. Multiply $V_{o1,max}$ by $I_o$ and divide by $q\,V_TI_T$ in each row, and you obtain $\frac{1}{2\pi}$ each time.
+The three circuits are drawn for the same dc voltage $V_d$ and the same output of 1 kVA. The red rectangles are the ratings $V_T\times I_T$ of the switches, the green one is the output $V_{o1}\times I_o$. All areas have the same scale.
 
-- The half bridge has half the voltage of the full bridge from the same DC link, but also half the switches.
-- The full bridge doubles the output with the same devices. It is the usual choice above some hundred watts.
-- The push-pull has twice the voltage per switch, but only one switch in the current path. This is an advantage at 12 or 24 V and a drawback at 400 V.
+- **Half bridge:** half the output voltage, so twice the current. Two switches with a high current rating.
+- **Full bridge:** four switches with half of this current. It is the usual choice above some hundred watts.
+- **Push-pull:** two switches with the same current as in the full bridge, for $n=1$, but twice the voltage. Only one switch is in the current path, so it suits batteries.
 
-$n$ is the turns ratio of one primary half to the secondary. All values are for square-wave operation, the best case.
+The red area is always 6.28 kVA. The switches are cut in a different way, but you pay for the same amount. The choice therefore depends on the voltage drop, the gate drive, the split dc link and the transformer.
 
 ## 57. Switch Utilization in Linear Region
 With SPWM the fundamental is smaller than that of the square wave by the factor $m_a\big/\frac{4}{\pi}=\frac{\pi}{4}m_a$. The ratings of the switches stay the same, so

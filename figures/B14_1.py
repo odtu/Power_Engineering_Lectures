@@ -7,15 +7,6 @@ MU0, RHO = 4e-7 * np.pi, 2.3e-8                                      # copper at
 AE, LE, AW, MLT, MUR, L0, N0 = 83e-6, 74e-3, 6.6e-3 * 23e-3, 2 * (9.5e-3 + 9.5e-3) + np.pi * 6.6e-3, 2000, 100e-6, 24
 CU = '#e8a050'
 
-@fig('EE464/B14_design_loop')
-def design_loop():
-    f, ax = cv(-.4, 11.6, -.7, 10.6, .72); s = [('Magnetic', r'$N \geq \dfrac{L\,\hat{I}}{B_{max}A_c}$'), ('Electrical', r'$A_{wire} = \dfrac{k_{cu}A_w}{N} \geq \dfrac{I_{rms}}{J}$'), ('Parameters', r'$g,\;\; R,\;\; L_{leak}$'), ('Thermal', r'$P_{cu} + P_{fe} \;\Rightarrow\; \Delta T$')]
-    for k, (n, q) in enumerate(s):
-        y = 9.4 - 2.75 * k; bx(ax, 5.2, y, 7.4, 1.75, lw=1.8, r=.12); ax.add_patch(FancyBboxPatch((1.5, y - .875), 2.6, 1.75, boxstyle='round,pad=0,rounding_size=.12', fc=SOFT, ec=INK, lw=1.8, zorder=4.1)); T(ax, 2.8, y, n, fs=19, fontweight='bold'); T(ax, 6.5, y, q, fs=19 if k != 1 else 18)
-        if k < 3: ar(ax, (5.2, y - .875), (5.2, y - 1.875), lw=2.2, ms=18)
-    L(ax, (8.9, 1.15), (10.4, 1.15), (10.4, 9.4), color=RED, lw=2.4); ar(ax, (10.4, 9.4), (8.9, 9.4), RED, lw=2.4, ms=18); T(ax, 10.85, 5.3, 'too hot: larger core, again', RED, rotation=90, fs=19)
-    ar(ax, (1.5, 1.15), (.1, 1.15), GREEN, lw=2.4, ms=18); T(ax, .55, .6, 'done', GREEN, fs=19); return f
-
 def _ring(ax, x, y, R, r, sq, h, z=2, fc=STEEL, top=STEEL_TOP, side=STEEL_SIDE):
     """flat ring (toroid) lying on its side face, seen from above"""
     t = np.linspace(np.pi, 2 * np.pi, 80); ax.add_patch(Polygon(np.r_[np.c_[x + R * np.cos(t), y - h + R * sq * np.sin(t)], np.c_[x + R * np.cos(t[::-1]), y + R * sq * np.sin(t[::-1])]], fc=side, ec=INK, lw=1.6, zorder=z))

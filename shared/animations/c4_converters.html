@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The four converters: circuit, input and output</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// One tile per converter on a 500 × 236 field; the slide shows one tile large, or all four with ?all.
+// Time u = 0 … 1 is two grid periods (40 ms) for AC/DC and DC/AC, three for AC/AC, and four switching periods for DC/DC.
+const ALL = /[?&]all/.test(location.search), PI2 = 2 * Math.PI, S = Math.sin;
+// capacitor behind the bridge: ωRC = 9, ideal diodes, steady state over one half period
+const CAP = (() => { const n = 720, v = new Float32Array(n), id = new Uint8Array(n); let c = 1; for (let k = 0; k < 3; k++) for (let i = 0; i < n; i++) { const s = Math.abs(S(Math.PI * i / n)); c *= 1 - Math.PI / n / 9; if (s >= c) { c = s; id[i] = 1; } else id[i] = 0; v[i] = c; } return (q) => { const i = Math.floor((((4 * q) % 1) + 1) % 1 * n); return [v[i], id[i]]; }; })();
+const tri = (x) => 4 * Math.abs(((x % 1) + 1) % 1 - .5) - 1, MF = 9, hb = (q) => { const m = .85 * S(PI2 * 2 * q), c = tri(2 * q * MF); return [m > c ? 1 : 0, -m > c ? 1 : 0]; };
+// load current of the H-bridge: R–L with ωL/R = 1, solved over the periods until it repeats
+const IL = (() => { const n = 7200, a = new Float32Array(n); let i = 0; for (let k = 0; k < 6; k++) for (let j = 0; j < n; j++) { const [x, y] = hb(j / n); i += (x - y - i) * PI2 * 2 / n; a[j] = i; } return (q) => a[Math.floor(((q % 1) + 1) % 1 * n)]; })();
+const DB = .4, cyc = (q) => { const v = S(PI2 * 3 * q), want = q % 1 < .5 ? 1 : -1; return [v, want * Math.abs(v)]; };
+const NAME = { acdc: ['AC/DC', 'Rectifier'], dcac: ['DC/AC', 'Inverter'], dcdc: ['DC/DC', 'Step-down (buck) converter'], acac: ['AC/AC', 'Cycloconverter'] }, SAY = { acdc: 'Diodes turn the negative half-wave over, the capacitor fills the gaps', dcac: 'Switches apply + or − the DC voltage; wider pulses give a higher average', dcdc: 'The switch chops the voltage, L and C pass only its average', acac: 'Thyristors pick or reverse each half-wave: here 50 Hz becomes 16.7 Hz' };
+const run = (g, kind, u, t) => {
+  const K = C4(g), { C } = g, T = 58, B = 208, M = (T + B) / 2, W = (p, on, d = 1, c = C.red) => K.wire(p, on, d * 30 * t, c, 2.6);
+  g.text(NAME[kind][0], 8, 14, { size: 22, bold: true, color: C.red }); g.text(NAME[kind][1], 84, 14, { size: 19 });
+  const hopw = (x, y, on, cv) => { const x2 = g.ctx; x2.fillStyle = '#fff'; x2.fillRect(x - 6, y - 8, 12, 10); g.line([[x, y - 9], [x, y + 3]], cv, 2.6); x2.beginPath(); x2.arc(x, y, 6, Math.PI, 0); x2.strokeStyle = on ? C.red : K.OFF; x2.lineWidth = 2.6; x2.stroke(); };
+  let fin, fout, extra = null, inName = 'v_{in}', out = 'v_o', tl = '40 ms', nin = '', nout = '';
+  if (kind === 'acdc') {
+    const [vc, id] = CAP(u), P = S(PI2 * 2 * u) >= 0, a = id && P, b = id && !P, x = 24, l = 82, m = 128, c = 176, r = 222, yu = 108, yl = 156;
+    W([[x, 116], [x, yu], [l, yu]], id, P ? 1 : -1); W([[x, 150], [x, yl], [l - 6, yl]], id, P ? -1 : 1); W([[l + 6, yl], [m, yl]], id, P ? -1 : 1);
+    W([[l, yu], [l, T]], a); W([[l, B], [l, yu]], b); W([[m, yl], [m, T]], b); W([[m, B], [m, yl]], a); W([[l, T], [m, T]], a); W([[m, B], [l, B]], b); W([[m, T], [c, T]], id); W([[c, B], [m, B]], id);
+    hopw(l, yl, id, b ? C.red : K.OFF); K.ac([x, 150], [x, 116], C.ink, 16); K.diode([l, 92], [l, 70], a, C.red, 9); K.diode([m, 92], [m, 70], b, C.red, 9); K.diode([l, 196], [l, 174], b, C.red, 9); K.diode([m, 196], [m, 174], a, C.red, 9);
+    W([[c, T], [r, T], [r, B], [c, B]], true); K.cap([c, T], [c, B], id ? C.red : '#e08a96', 2.6, 13); K.res([r, 90], [r, 176], C.ink, 2.8, 22); K.dot([c, T], [c, B]); g.text('C', c - 15, M + 20, { math: true, size: 17, align: 'right' });
+    fin = (q) => S(PI2 * 2 * q); fout = (q) => CAP(q)[0]; extra = (q) => Math.abs(S(PI2 * 2 * q));
+  } else if (kind === 'dcac') {
+    const [a, b] = hb(u), i = IL(u), d = i >= 0 ? 1 : -1, x = 24, l = 92, r = 210, src = a !== b;
+    W([[x, M - 16], [x, T], [l, T]], src, src ? (a ? 1 : -1) * d : 1); W([[l, B], [x, B], [x, M + 16]], src, src ? (a ? 1 : -1) * d : 1); K.battery([x, M + 16], [x, M - 16]);
+    W([[l, T], [r, T]], b === 1, a ? -d : -d); W([[l, B], [r, B]], b === 0, a ? -d : -d);
+    const sw = (p, q, on, dir) => { K.sw(p, q, on); if (on) g.flow([p, q], dir * 30 * t, C.red, 26, 4.6); };
+    sw([l, T], [l, M], a, d); sw([l, M], [l, B], !a, -d); sw([r, T], [r, M], b, -d); sw([r, M], [r, B], !b, d);
+    W([[l, M], [118, M]], true, d); W([[186, M], [r, M]], true, d); K.res([116, M], [150, M], C.ink, 2.8, 13); K.ind([148, M], [188, M], C.ink, 2.8, 1, 4.4); K.dot([l, M], [r, M]); g.text('load', 151, M + 24, { size: 16, align: 'center', color: C.grey });
+    fin = () => .85; fout = (q) => { const [x1, y1] = hb(q); return .85 * (x1 - y1); }; extra = null; nout = 'i_o';
+  } else if (kind === 'dcdc') {
+    const on = (4 * u) % 1 < DB, x = 24, k = 104, c = 184, r = 226; W([[k, T], [118, T]], true); W([[162, T], [c, T], [r, T], [r, B], [k, B]], true);
+    W([[x, M - 16], [x, T], [40, T]], on); W([[k, B], [x, B], [x, M + 16]], on); K.battery([x, M + 16], [x, M - 16]); K.sw([40, T], [k, T], on); W([[k, B], [k, T]], !on); K.diode([k, M + 11], [k, M - 11], !on, C.red, 10); K.ind([112, T], [168, T], C.ink, 2.8, 1, 6); g.text('L', 140, T - 17, { math: true, size: 17, align: 'center' }); K.cap([c, T], [c, B], C.ink, 2.6, 13); g.text('C', c - 15, M + 20, { math: true, size: 17, align: 'right' }); K.res([r, 90], [r, 176], C.ink, 2.8, 22); K.dot([k, T], [k, B], [c, T], [c, B]);
+    fin = () => .85; fout = () => .85 * DB; extra = (q) => ((4 * q) % 1 < DB ? .85 : 0); tl = '80 µs';
+  } else {
+    const [v, o] = cyc(u), dir = v * o >= 0, d = o >= 0 ? 1 : -1, x = 24, l = 92, r = 210, sd = v >= 0 ? 1 : -1; // dir: upper left and lower right pair, otherwise the other two
+    W([[x, M - 16], [x, T], [l, T]], true, sd); W([[l, B], [x, B], [x, M + 16]], true, sd); W([[l, T], [r, T]], !dir, sd); W([[r, B], [l, B]], dir, sd); K.ac([x, M + 16], [x, M - 16], C.ink, 16);
+    const pair = (y0, y1, X, on, down) => { W([[X, y0], [X, y0 + 13]], on, down); W([[X, y1 - 13], [X, y1]], on, down); const c = on ? C.red : K.OFF; for (const y of [y0 + 13, y1 - 13]) g.line([[X - 12, y], [X + 12, y]], c, 2.6); K.scr([X - 12, y0 + 13], [X - 12, y1 - 13], on && down > 0, false, C.red, 8, 1); K.scr([X + 12, y1 - 13], [X + 12, y0 + 13], on && down < 0, false, C.red, 8, 1); };
+    pair(T, M, l, dir, d); pair(M, B, l, !dir, -d); pair(T, M, r, !dir, -d); pair(M, B, r, dir, d);
+    W([[l, M], [122, M]], true, d); W([[180, M], [r, M]], true, d); K.res([120, M], [182, M], C.ink, 2.8, 20); K.dot([l, M], [r, M], [l, T], [l, B]); g.text('load', 151, M + 24, { size: 16, align: 'center', color: C.grey });
+    fin = (q) => S(PI2 * 3 * q); fout = (q) => cyc(q)[1]; tl = '60 ms';
+  }
+  // input above, output below
+  const L = 292, w = 180, X = (q) => L + q * w, H = 34;
+  [[78, fin, inName, C.blue], [176, fout, out, C.blue]].forEach(([z, f, n, c], j) => {
+    if (j && kind === 'dcdc' || j && kind === 'acdc') z += 22; const sh = !j && kind[0] === 'd' ? 22 : 0; z += sh; const h = kind === 'acdc' && j || kind === 'dcdc' || sh ? 54 : H, top = z - h - 10; g.arrow(L, z, L + w + 14, z, C.ink, 1.3); g.arrow(L, sh || (j && (kind === 'dcdc' || kind === 'acdc')) ? z : z + H + 4, L, top, C.ink, 1.3); g.text(n, L - 6, top + 8, { math: true, size: 19, align: 'right', color: c });
+    const cv = (fn, col, lw, dash) => { const q = []; for (let i = 0; i <= 720; i++) q.push([X(i / 720), z - h * fn(i / 720)]); g.line(q, col, lw, dash); };
+    if (j && extra) cv(extra, '#a5a5a5', 1.6, [4, 4]); if (j && kind === 'dcac') { cv(f, '#8fa9d6', 1.8); cv((q) => IL(q) * 1.15, C.red, 2.6); g.text('i_o', L - 6, z + 26, { math: true, size: 19, align: 'right', color: C.red }); } else cv(f, c, 2.6);
+    g.line([[X(u), top + 4], [X(u), z + (h === H ? H : 0)]], C.grey, 1.1, [4, 4]); g.circle(X(u), z - h * (j && kind === 'dcac' ? IL(u) * 1.15 : f(Math.min(u, .9999))), 4.6, j && kind === 'dcac' ? C.red : c, '#fff', 1.6);
+  }); g.text(tl, L + w + 6, 222, { size: 16, align: 'right', color: C.grey });
+};
+Anim({ w: 1000, h: ALL ? 500 : 700, speed: .1, controls: ALL ? {} : { k: { label: '', options: { acdc: 'AC/DC', dcac: 'DC/AC', dcdc: 'DC/DC', acac: 'AC/AC' }, value: 'acdc' } },
+  draw(g, t, p) {
+    const x = g.ctx, tile = (k, ox, oy, s) => { x.save(); x.translate(ox, oy); x.scale(s, s); run(g, k, t % 1, t * 10); x.restore(); };
+    if (ALL) { [['acdc', 0, 0], ['dcac', 510, 0], ['dcdc', 0, 258], ['acac', 510, 258]].forEach(([k, a, b]) => tile(k, a, b, 1)); g.line([[500, 6], [500, 494]], '#dcdcdc', 1.2); g.line([[6, 248], [994, 248]], '#dcdcdc', 1.2); }
+    else { tile(p.k, 0, 74, 2); C4(g).say(SAY[p.k], 500, 612, { size: 28 }); }
+  } });
+</script>
+</body>
+</html>

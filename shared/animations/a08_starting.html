@@ -9,14 +9,15 @@
 <body>
 <script src="../js/embed.js"></script>
 <script src="anim.js"></script>
+<script src="c6_parts.js"></script>
 <script>
-// per unit model without magnetizing branch, quasi-steady; time in seconds; fan load; torque and current in units of the full-load values
-const r1 = .03, r2 = .035, x = .2, sR = .04, J = .9, TE = 10; const raw = (w, V, f) => { const s = (f - w) / f || 1e-9, q = r2 / s, z = (r1 + q) ** 2 + (f * x) ** 2; return [V * V * q / z / f, V / Math.sqrt(z)]; }, [T0, I0] = raw(1 - sR, 1, 1);
+// the 15 kW example motor, steady-state circuit at every moment; time in seconds, fan load; torque and current in units of the rated values
+const J = .9, TE = 10, raw = (w, V, f) => { const m = C6.motor(w, V * 400 / Math.sqrt(3), f); return [m.T / C6.TN, m.I / C6.IN]; };
 const cache = {}; function run(mode, load) {
   const id = mode + load; if (cache[id]) return cache[id]; const q = []; let w = 0, sw = 0; const h = .002;
   for (let k = 0; k <= TE / h; k++) {
     const t = k * h; let V = 1, f = 1, line = 1; if (mode === 'yd') { if (!sw && (w > .85 || t > 5)) sw = t; if (!sw) { V = 1 / Math.sqrt(3); line = 1 / Math.sqrt(3); } } if (mode === 'soft') V = Math.min(1, .45 + .55 * t / 5); if (mode === 'vfd') { f = Math.min(1, .03 + .97 * t / 5); V = Math.min(1, f + .04); }
-    let [T, I] = raw(w, V, f); T /= T0; I = I / I0 * line; const TL = load / 100 * w * w + .05 * (w > .002); q.push([t, w, T, I, V, TL]); w = Math.max(0, w + (T - TL) / J * h * .45);
+    let [T, I] = raw(w, V, f); I *= line; const TL = load / 100 * w * w + .05 * (w > .002); q.push([t, w, T, I, V, TL, f]); w = Math.max(0, w + (T - TL) / J * h * .45);
   } return cache[id] = q;
 }
 Anim({
@@ -24,14 +25,14 @@ Anim({
   controls: { mode: { label: 'Start', options: { dol: 'Direct on line', yd: 'Star-delta', soft: 'Soft starter', vfd: 'V/f drive' }, value: 'dol' }, load: ['Fan load', 0, 100, 10, 60, ' %'] },
   draw(g, t, p) {
     const { C } = g, q = run(p.mode, p.load), tt = Math.min(TE, t % (TE + 1.5)), k = Math.min(q.length - 1, Math.round(tt / .002)), now = q[k];
-    const a = g.axes(60, 45, 390, 340, [0, 1], [0, 3.4], 'n/n_s', 'T'); a.plot((w) => raw(Math.min(w, .99999), 1, 1)[0] / T0, C.light, 2); a.plot((w) => p.load / 100 * w * w + .05, C.orange, 2, 0, 1); g.text('load', a.X(.62), a.Y(p.load / 100 * .38 + .05) + 16, { color: C.orange, size: 17 }); g.text('full voltage', a.X(.3), a.Y(raw(.3, 1, 1)[0] / T0) - 24, { color: C.grey, size: 17, align: 'center' });
-    const tr = []; for (let j = 0; j <= k; j += 6) tr.push(a.at(q[j][1], Math.min(3.4, q[j][2]))); g.line(tr, C.blue, 3.4); a.dot(now[1], Math.min(3.4, now[2]), C.blue); a.tick(.5, '0.5'); a.tick(1, '1'); for (const y of [1, 2, 3]) g.text(y, 50, a.Y(y), { size: 16, align: 'right' });
-    const b = g.axes(560, 45, 400, 150, [0, TE], [0, 5], 't', ''), c = g.axes(560, 250, 400, 135, [0, TE], [0, 1.1], 't', ''), lb = [], lc = [], dol = run('dol', p.load); const gl = []; for (let j = 0; j < dol.length; j += 12) gl.push(b.at(dol[j][0], dol[j][3])); g.line(gl, C.light, 2);
+    const a = g.axes(60, 45, 390, 340, [0, 1], [0, 3.4], 'n/n_s', 'T'); a.plot((w) => raw(Math.min(w, .99999), 1, 1)[0], C.light, 2); a.plot((w) => p.load / 100 * w * w + .05, C.orange, 2, 0, 1); g.text('load', a.X(.62), a.Y(p.load / 100 * .38 + .05) + 16, { color: C.orange, size: 17 }); g.text('full voltage', a.X(.27), a.Y(raw(.3, 1, 1)[0]) - 32, { color: C.grey, size: 17, align: 'center' });
+    if (p.mode !== 'dol') a.plot((w) => raw(w, now[4], now[6])[0], '#8fa7cf', 2, 0, Math.min(1, now[6]) - 1e-6); const tr = []; for (let j = 0; j <= k; j += 6) tr.push(a.at(q[j][1], Math.min(3.4, q[j][2]))); g.line(tr, C.blue, 3.4); a.dot(now[1], Math.min(3.4, now[2]), C.blue); a.tick(.5, '0.5'); a.tick(1, '1'); for (const y of [1, 2, 3]) g.text(y, 50, a.Y(y), { size: 16, align: 'right' });
+    const b = g.axes(560, 45, 400, 150, [0, TE], [0, 6], 't', ''), c = g.axes(560, 250, 400, 135, [0, TE], [0, 1.1], 't', ''), lb = [], lc = [], dol = run('dol', p.load); const gl = []; for (let j = 0; j < dol.length; j += 12) gl.push(b.at(dol[j][0], dol[j][3])); g.line(gl, C.light, 2);
     for (let j = 0; j <= k; j += 6) { lb.push(b.at(q[j][0], q[j][3])); lc.push(c.at(q[j][0], q[j][1])); } g.line(lb, C.red, 3); g.line(lc, C.green, 3); b.dot(now[0], now[3], C.red); c.dot(now[0], now[1], C.green);
-    g.text('Line current (full load = 1)', 572, 34, { color: C.red, size: 18 }); g.text('Speed n/n_s', 572, 236, { color: C.green, size: 18 }); for (const y of [1, 3, 5]) g.text(y, 550, b.Y(y), { size: 16, align: 'right' }); g.text('1', 550, c.Y(1), { size: 16, align: 'right' }); for (const u of [2, 4, 6, 8]) { b.tick(u, u); c.tick(u, u + ' s'); }
+    g.text((p.mode === 'vfd' ? 'Motor' : 'Line') + ' current (full load = 1)', 572, 34, { color: C.red, size: 18 }); g.text('Speed n/n_s', 572, 236, { color: C.green, size: 18 }); for (const y of [1, 3, 5]) g.text(y, 550, b.Y(y), { size: 16, align: 'right' }); g.text('1', 550, c.Y(1), { size: 16, align: 'right' }); for (const u of [2, 4, 6, 8]) { b.tick(u, u); c.tick(u, u + ' s'); }
     g.text(`I = ${now[3].toFixed(1)}`, 950, 70, { size: 22, bold: true, align: 'right', color: C.red }); g.text(`n = ${(100 * now[1]).toFixed(0)} %`, 950, 345, { size: 22, bold: true, align: 'right', color: C.green }); g.text('Torque (full load = 1)', 72, 34, { color: C.blue, size: 18 });
   },
-  info(p) { const q = run(p.mode, p.load), m = Math.max(...q.map((v) => v[3])), e = q[q.length - 1][1]; return ({ dol: 'Full voltage at once: the largest current and the quickest start.', yd: 'In star each winding gets 1/√3 of the voltage: line current and torque fall to one third until the switch-over.', soft: 'The SCRs raise the voltage slowly at 50 Hz. Current falls with V, torque with V².', vfd: 'Frequency and voltage rise together, so the slip stays small and the motor gives high torque at low current.' })[p.mode] + ` Peak line current <b>${m.toFixed(1)}</b> × full load.` + (e < .8 ? ' <b>The motor does not reach its speed with this load.</b>' : ''); },
+  info(p) { const q = run(p.mode, p.load), m = Math.max(...q.map((v) => v[3])), e = q[q.length - 1][1]; return ({ dol: 'Full voltage at once: the largest current and the quickest start.', yd: 'In star each winding gets 1/√3 of the voltage: line current and torque fall to one third until the switch-over.', soft: 'The SCRs raise the voltage slowly at 50 Hz. Current falls with V, torque with V².', vfd: 'Frequency and voltage rise together, so the slip stays small and the motor gives high torque at low current.' })[p.mode] + ` Peak <b>${m.toFixed(1)}</b> × full-load current.` + (e < .8 ? ' <b>The motor does not reach its speed with this load.</b>' : ''); },
 });
 </script>
 </body>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why does a hybrid car boost its battery voltage?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// Battery about 200 V, motor side up to 650 V. 25 kW from the battery (about what this battery gives), no losses.
+const P = 25000, VB = 200, IB = P / VB;
+Anim({ w: 1000, h: 770, speed: 1,
+  controls: { V: ['Motor side voltage', 200, 650, 10, 650, ' V'] },
+  draw(g, t, p) {
+    const K = C4(g), { C } = g, V = p.V, D = 1 - VB / V, I = P / V, on = D > 0 && (t * .9) % 1 < D, T = 96, B = 300, M = 198, wb = 3 + IB / 14, wm = 3 + I / 14, f = 90 * t;
+    K.card(0, 0, 396, 356, '#eef1f7'); K.card(396, 0, 604, 356, '#fbeef0'); g.text('Battery side', 20, 26, { size: 26, bold: true }); g.text('Motor side', 980, 26, { size: 26, bold: true, align: 'right' });
+    const W = (q, live, w, d = 1) => { g.line(q, live ? C.red : K.OFF, live ? w : 3); if (live) g.flow(q, d * f, '#fff', 30, Math.max(2, w * .28)); };
+    // boost
+    W([[60, M - 14], [60, T], [120, T]], true, wb); W([[330, B], [60, B], [60, M + 14]], true, wb); K.battery([60, M + 14], [60, M - 14]); W([[228, T], [330, T]], true, wb); K.ind([112, T], [236, T], C.orange, 7, 1, 14); g.text('L', 174, T - 38, { size: 24, math: true, align: 'center', color: C.orange });
+    W([[330, T], [330, M - 34]], on, wb); W([[330, M + 34], [330, B]], on, wb); if (on) { g.line([[330, M - 36], [330, M + 36]], C.red, wb); for (const q of [-19, 19]) g.circle(330, M + q, wb * .8, C.red); } else K.sw([330, M - 36], [330, M + 36], false); W([[330, T], [470, T]], !on, wm); W([[470, B], [330, B]], !on, wm); K.diode([372, T], [420, T], !on, C.red, 17); K.dot([330, T], [330, B]);
+    // capacitor, inverter, motor
+    W([[470, T], [760, T]], true, wm); W([[760, B], [470, B]], true, wm); K.cap([470, T], [470, B], C.ink, 3.4, 22); K.dot([470, T], [470, B]);
+    const col = [C.red, C.orange, C.blue], w = t * 1.6, sg = [0, 1, 2].map((k) => Math.sin(w - k * 2 * Math.PI / 3) > 0); [0, 1, 2].forEach((k) => { const x = 610 + 66 * k, y = M - 26 + 26 * k; K.sw([x, T], [x, M - 26], sg[k], C.ink); K.sw([x, M + 26], [x, B], !sg[k], C.ink); g.line([[x, M - 26], [x, M + 26]], C.ink, 3); });
+    [0, 1, 2].forEach((k) => { const x = 610 + 66 * k, y = M - 22 + 22 * k, L = [[x, y], [848, y]]; g.line(L, '#fbeef0', 9); g.line(L, col[k], 3); for (let j = k + 1; j < 3; j++) g.line([[610 + 66 * j, y - 8], [610 + 66 * j, y + 8]], C.ink, 3); g.circle(x, y, 4.5, col[k]); }); g.circle(890, M, 46, '#fff', C.ink, 3.2); g.text('M', 890, M - 6, { size: 30, bold: true, align: 'center' }); g.text('3~', 890, M + 22, { size: 20, align: 'center' });
+    g.text(VB + ' V', 86, M - 4, { size: 28, bold: true, color: C.blue }); g.text(IB.toFixed(0) + ' A', 200, B - 28, { size: 28, bold: true, color: C.red, align: 'center' }); g.text(V + ' V', 500, M - 2, { size: 28, bold: true, color: C.blue }); g.text(I.toFixed(0) + ' A', 540, B - 28, { size: 28, bold: true, color: C.red, align: 'center' });
+    g.text('Boost, D = ' + D.toFixed(2), 330, 332, { size: 24, bold: true, align: 'center' }); g.text('Inverter', 676, 332, { size: 24, align: 'center' }); g.text('Motor', 890, 332, { size: 24, align: 'center' });
+    // current and cable loss against the voltage, for the same 25 kW
+    [[70, 'Current on the motor side (A)', (v) => P / v, 150, [50, 100], C.red, I.toFixed(0) + ' A'], [580, 'Heat in the same wires (%)', (v) => 100 * (VB / v) ** 2, 120, [50, 100], '#e8641b', (100 * (VB / V) ** 2).toFixed(0) + ' %']].forEach(([x, s, fn, m, tk, c, now]) => {
+      const w = 340, y = 424, h = 270, X = (v) => x + (v - 150) / 520 * w, Y = (q) => y + h - q / m * h; g.text(s, x - 40, 392, { size: 24, bold: true, color: c }); g.arrow(x, y + h, x + w + 22, y + h, C.ink, 1.6); g.arrow(x, y + h, x, y - 8, C.ink, 1.6);
+      for (const q of tk) { g.line([[x, Y(q)], [x + w, Y(q)]], '#e4e4e4', 1.2); g.text(q, x - 9, Y(q), { size: 21, align: 'right' }); } for (const v of [200, 400, 650]) { g.line([[X(v), y + h - 4], [X(v), y + h + 4]], C.ink, 1.6); g.text(v + (v === 650 ? ' V' : ''), X(v), y + h + 20, { size: 21, align: 'center' }); }
+      const q = []; for (let v = 200; v <= 650; v += 5) q.push([X(v), Y(fn(v))]); g.line(q, c, 4); g.line([[X(V), y + h], [X(V), Y(fn(V))]], C.grey, 1.4, [5, 5]); g.circle(X(V), Y(fn(V)), 9, c, '#fff', 2.4); g.text(now, X(V) + 14, Y(fn(V)) - 22, { size: 27, bold: true, color: c, align: V > 560 ? 'center' : 'left' });
+    });
+    K.say('25 kW on both sides: ' + (V > 210 ? '**' + (V / VB).toFixed(2) + ' times** the voltage, 1 / ' + (V / VB).toFixed(2) + ' of the current' : 'the boost does nothing, D = 0'), 500, 750, { size: 25 });
+  } });
+</script>
+</body>
+</html>

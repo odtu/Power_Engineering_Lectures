@@ -11,29 +11,6 @@ def power_constant():
     for q, c in zip(p, PHASE): b.plot(t, q, color=c, lw=2)
     b.plot(t, sum(p), color=INK, lw=3); b.set_title('Three phases: the sum is constant', loc='left'); b.text(20, 3.08, r'$p_a + p_b + p_c = 3\,V I\cos\varphi$', ha='center', va='bottom'); b.set_ylim(0, 3.9); b.set_xlabel('Time (ms)'); a.set_ylabel('$p$'); b.set_ylabel('$p$'); return f
 
-def _wdg(ax, c, kind, names, dirs, r=1.05):
-    """three windings in star or delta; dirs = direction (degrees) of the voltage of each winding"""
-    c = np.array(c, float)
-    if kind == 'Y':
-        for t, q, n in zip(dirs, PHASE, names): e = np.array(P2(1.75, t)); ind(ax, c, c + e, L=1.15, color=q, lw=2.6); term(ax, c + e); T(ax, *(c + 1.24 * e), n)
-        dot(ax, c)
-    else:                                               # winding a lies between A and B, b between B and C, c between C and A; drawn nose to tail
-        L = 2.6; p = [np.zeros(2)]; names = names[0] + names[2] + names[1]; t0 = dirs[0]
-        for t in (t0, t0 + 120, t0 + 240): p.append(p[-1] + np.array(P2(L, t)))
-        o = sum(p[:3]) / 3; p = [q - o + c for q in p]
-        for k, q in enumerate((PHASE[0], PHASE[2], PHASE[1])): ind(ax, p[k], p[k + 1], L=1.3, color=q, lw=2.6)
-        for k, n in enumerate(names): term(ax, p[k + 1]); T(ax, *(c + 1.27 * (p[k + 1] - c)), n)
-def _pair(a, b, t0):
-    f, ax = cv(-2.5, 8.0, -2.4, 2.5, .4); d = [t0, t0 - 120, t0 - 240]; _wdg(ax, (0, 0), a, 'ABC', d); _wdg(ax, (5.5, 0), b, 'abc', d); ar(ax, (2.4, 0), (3.2, 0), GREY, 2.2); return f
-@fig('EE361/B03_conn_yy')
-def c1(): return _pair('Y', 'Y', 90)
-@fig('EE361/B03_conn_dd')
-def c2(): return _pair('D', 'D', 120)
-@fig('EE361/B03_conn_yd')
-def c3(): return _pair('Y', 'D', 90)
-@fig('EE361/B03_conn_dy')
-def c4(): return _pair('D', 'Y', 120)
-
 @fig('EE361/B03_shift_dy')
 def shift_dy():
     """delta-wye: V_an is parallel to V_AB (same limb), V_ab = V_an - V_bn leads it by 30 degrees"""

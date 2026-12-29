@@ -39,10 +39,6 @@ $4m_f\\pm 5$|||0.034|0.084|0.119
 $4m_f\\pm 7$||||0.017|0.050''')
     return table(['$h$   \\   $m_a$', *HEAD], r, [2.4] + [1.35] * 5, (1, 4, 7, 11), rh=.4, foot='$(\\hat{V}_{Ao})_h\\,/\\,(V_d/2)=(\\hat{V}_{AN})_h\\,/\\,(V_d/2)$ as a function of $m_a$, for a large $m_f$')
 HH = ['$m_a=1$', *'0.9 0.8 0.7 0.6 0.5 0.4 0.3 0.2 0.1'.split()]
-@fig('EE464/bipolar_harmonics2')
-def t83(): return ntable('Bipolar PWM: normalized Fourier coefficients $V_n/V_{dc}$', '$n=1$|1.00|0.90|0.80|0.70|0.60|0.50|0.40|0.30|0.20|0.10\n$n=m_f$|0.60|0.71|0.82|0.92|1.01|1.08|1.15|1.20|1.24|1.27\n$n=m_f\\pm 2$|0.32|0.27|0.22|0.17|0.13|0.09|0.06|0.03|0.02|0.00')
-@fig('EE464/unipolar_harmonics2')
-def t85(): return ntable('Unipolar PWM: normalized Fourier coefficients $V_n/V_{dc}$', '$n=1$|1.00|0.90|0.80|0.70|0.60|0.50|0.40|0.30|0.20|0.10\n$n=2m_f\\pm 1$|0.18|0.25|0.31|0.35|0.37|0.36|0.33|0.27|0.19|0.10\n$n=2m_f\\pm 3$|0.21|0.18|0.14|0.10|0.07|0.04|0.02|0.01|0.00|0.00')
 def ntable(foot, s): return table(['', *HH], tab(s), [1.7, 1.25] + [.92] * 9, rh=.46, foot=foot)
 @fig('EE464/harmonics_example')
 def t84(): return table(['$n$', '$f_n$ (Hz)', '$V_n$ (V)', '$Z_n$ ($\\Omega$)', '$I_n$ (A)', '$I_{n,\\mathrm{rms}}$ (A)', '$P_n$ (W)'], tab('1|60|80.0|12.5|6.39|4.52|204.0\n19|1140|22.0|143.6|0.15|0.11|0.1\n21|1260|81.8|158.7|0.52|0.36|1.3\n23|1380|22.0|173.7|0.13|0.09|0.1'), [1] + [1.7] * 6, rh=.5)

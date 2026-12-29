@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clarke: three currents lie in one plane</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// the point (ia, ib, ic) in space. ia + ib + ic = 0 is a plane. Screen axes: X along α, Y along β, Z towards the viewer when he looks straight at the plane
+const S6 = Math.sqrt(6), S2 = Math.SQRT2, S3 = Math.sqrt(3), D = Math.PI / 180, T = 2 * Math.PI;
+Anim({ w: 820, h: 600,
+  controls: { v: ['Look down on the plane', 0, 100, 1, 0, ' %'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, e = (1 - p.v / 100), tilt = -64 * e * D, yaw = -10 * e * D, u = (t * .8) % T, I = [0, 1, 2].map((k) => Math.cos(u - k * T / 3)), cx = 410, cy = 226, k = 118, col = [C.a, C.b, C.c];
+    const P = ([a, b, c]) => { let X = (2 * a - b - c) / S6, Y = (b - c) / S2, Z = (a + b + c) / S3; [X, Z] = [X * Math.cos(yaw) + Z * Math.sin(yaw), Z * Math.cos(yaw) - X * Math.sin(yaw)]; [Y, Z] = [Y * Math.cos(tilt) - Z * Math.sin(tilt), Z * Math.cos(tilt) + Y * Math.sin(tilt)]; return [cx + k * X, cy - k * Y]; };
+    const inPlane = (r, w) => { const a = r * Math.cos(w), b = r * Math.sin(w); return [2 * a / S6, -a / S6 + b / S2, -a / S6 - b / S2]; }, ring = (r) => Array.from({ length: 73 }, (_, i) => P(inPlane(r, i * 5 * D))), ax = (i, s) => [0, 1, 2].map((q) => (q === i ? s : 0));
+    [0, 1, 2].forEach((i) => g.line([P([0, 0, 0]), P(ax(i, -1.15))], col[i] + '66', 2, [6, 5]));   // negative halves, behind the plane
+    x.globalAlpha = .8; g.poly(ring(1.62), '#efe8f6', C.purple, 1.4); x.globalAlpha = 1; g.line(ring(Math.sqrt(1.5)), C.purple, 1.6, [6, 5]);
+    [['α', 0, C.green], ['β', 90, C.purple]].forEach(([n, w, c]) => { g.arrow(...P([0, 0, 0]), ...P(inPlane(1.5, w * D)), c, 2); g.text(n, ...P(inPlane(1.72, w * D)), { math: true, size: 25, color: c, align: 'center' }); });
+    [0, 1, 2].forEach((i) => { g.arrow(...P([0, 0, 0]), ...P(ax(i, 1.5)), col[i], 2.2); const [lx, ly] = P(ax(i, 1.74)); g.text('i_' + 'abc'[i], lx, ly + (i ? 0 : 20 * p.v / 100), { math: true, size: 25, color: col[i], align: 'center' }); });
+    let q = [0, 0, 0]; I.forEach((v, i) => { const n = [...q]; n[i] = v; g.line([P(q), P(n)], col[i], 6); q = n; }); g.arrow(...P([0, 0, 0]), ...P(I), C.ink, 4); g.circle(...P(I), 7, C.ink, '#fff', 2);
+    g.text(p.v < 60 ? 'The point (i_a, i_b, i_c) never leaves the plane' : p.v < 100 ? 'Go on until you look straight at the plane' : 'Straight view: the axes a, b, c are 120° apart', 14, 16, { size: 21, bold: true });
+    const al = I[0], be = (I[1] - I[2]) / S3, f = (X, F, cs, ns, s) => { const a = g.axes(X, 462, 330, 122, [0, T], [-1.1, 1.1], '', ''); F.forEach((h, i) => { a.plot(h, cs[i], 2.8); a.dot(u, h(u), cs[i]); g.text(ns[i], X - 24, 486 + (i + (3 - F.length) / 2) * 34, { math: true, size: 23, color: cs[i], align: 'center' }); }); a.cursor(u); g.text(s, X + 10, 446, { size: 19 }); };
+    f(52, [0, 1, 2].map((i) => (w) => Math.cos(w - i * T / 3)), col, ['i_a', 'i_b', 'i_c'], 'three currents, sum always zero'); f(470, [Math.cos, Math.sin], [C.green, C.purple], ['i_{α}', 'i_{β}'], 'the same information in two'); this.v = [...I, al, be];
+  },
+  info() { const [a, b, c, al, be] = this.v.map((v) => C11.num(v)); return `${a} ${b[0] === '−' ? '− ' + b.slice(1) : '+ ' + b} ${c[0] === '−' ? '− ' + c.slice(1) : '+ ' + c} = 0. In the plane two numbers are enough: i<sub>α</sub> = <b>${al}</b>, i<sub>β</sub> = <b>${be}</b>.`; },
+});
+</script>
+</body>
+</html>

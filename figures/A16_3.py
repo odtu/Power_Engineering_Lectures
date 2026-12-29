@@ -60,10 +60,10 @@ def sr2():
     return f
 @fig('EE464/series_resonant3')
 def sr3():
-    M = .52; f, ax, X, ky, S, (q, v, i, P) = slr_fig(M, 2.35 * np.pi, None); note(ax, '$v_c$', (X(4.4), ky * np.interp(4.4, q, v)), (X(5.9), 2.75), BLUE); note(ax, '$i_L$', (X(2.45), ky * np.interp(2.45, q, i)), (X(3.6), .85), RED)
+    M = .52; f, ax, X, ky, S, (q, v, i, P) = slr_fig(M, 2.35 * np.pi, None); note(ax, '$v_c$', (X(4.4), ky * np.interp(4.4, q, v)), (X(5.9), 2.75), BLUE); note(ax, '$i_L$', (X(P + 1.1), ky * np.interp(1.1, q, i)), (X(P) - .55, 2.6), RED)
     for y, s in ((2, '$V_d$'), (2 * M, '$2V_o$')): ax.plot([X(0), X(2 * np.pi if y < 2 else np.pi)], [ky * y] * 2, color=GREY, lw=1.1, ls=(0, (4, 4)), zorder=0); lab(ax, X(0) - .15, ky * y, s, BLUE, ha='right')
     lab(ax, X(0) - .15, -ky * 2 * M, '$V_{c0}$\n$(=-2V_o)$', BLUE, ha='right')
-    for u, n, dx, dy in ((0, r'$\omega_0t_0$', .5, -2.6), (np.pi, r'$\omega_0t_1$', -.55, -1.5), (2 * np.pi, r'$\omega_0t_2$', .95, 1.15), (2.35 * np.pi, r'$\omega_0t_3$', 1.35, .55)): ax.annotate(n, (X(u), 0), (X(u) + dx, dy), ha='center', va='center', fontsize=15, arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.1, shrinkB=0), bbox=dict(fc='white', ec='none', pad=.5))
+    for u, n, dx, dy in ((0, r'$\omega_0t_0$', .5, -2.6), (np.pi, r'$\omega_0t_1$', -.55, -1.5), (2 * np.pi, r'$\omega_0t_2$', -.95, .75), (2.35 * np.pi, r'$\omega_0t_3$', -.3, .75)): ax.annotate(n, (X(u), 0), (X(u) + dx, dy), ha='center', va='center', fontsize=15, arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.1, shrinkB=0), bbox=dict(fc='white', ec='none', pad=.5))
     for u in (np.pi / 2, 1.5 * np.pi): lab(ax, X(u), -4.42, '180°', fontsize=14, bbox=dict(fc='white', ec='none', pad=1), zorder=5)
     return f
 
@@ -78,10 +78,6 @@ def parallel():
     W(d, (12.4, 10), (14.4, 10)); E(d, elm.Inductor2, (14.4, 10), (17.4, 10), '$L_o$'); W(d, (17.4, 10), (20, 10)); W(d, (12.4, 0), (20, 0)); E(d, elm.Capacitor, (17.8, 10), (17.8, 0)); T(d, (17.3, 5), '$C_o$', ha='right'); d += elm.Resistor().endpoints((20, 10), (20, 0)); T(d, (19.5, 5), '$R_L$', ha='right'); T(d, (21, 6), '+', BLUE); T(d, (21, 5), '$V_o$', BLUE); T(d, (21, 4), MIN, BLUE); T(d, (15.1, 9.2), '+', BLUE); T(d, (15.2, 5), '$v_x$', BLUE); T(d, (15.1, .8), MIN, BLUE); ihead(d, (15.7, 9.5), (16.9, 9.5), '$I_o$', off=(0, -.5))
     dot(d, (2.3, 10), (2.3, 0), (2.3, 4.4), (4.4, 5.9), (10.2, 5.9), (10.2, 4.4), (12.4, 5.9), (14.4, 4.4), (14.4, 10), (14.4, 0), (17.8, 10), (17.8, 0)); return d
 
-@fig('EE464/resonant_dc_link_converter')
-def rdcl():
-    d = circ(20); H = 4.6; vsrc(d, (0, 0), (0, H), '$V_s$'); E(d, elm.Resistor, (0, H), (3.4, H), '$R$'); E(d, elm.Inductor2, (3.4, H), (6.4, H), '$L_r$'); ihead(d, (4.4, H - .55), (5.5, H - .55), '$i_L$', off=(0, -.5)); W(d, (6.4, H), (13.8, H)); W(d, (0, 0), (13.8, 0)); E(d, elm.Capacitor, (7, H), (7, 0)); T(d, (6.5, H / 2), '$C_r$', ha='right'); W(d, (9, 0), (9, 1)); W(d, (9, H), (9, H - 1)); contact(d, (9, 1), (9, H - 1)); d += elm.Diode().endpoints((11.2, 0), (11.2, H)); isrc(d, (13.8, H), (13.8, 0), '$I_o$')
-    T(d, (8.2, H - .8), '+', BLUE); T(d, (8.1, H / 2), '$v_C$', BLUE); T(d, (8.2, .8), MIN, BLUE); dot(d, *[(x, y) for x in (7, 9, 11.2) for y in (0, H)]); return d
 
 @fig('EE464/3ph_resonant_dc_link_converter')
 def rdcl3():

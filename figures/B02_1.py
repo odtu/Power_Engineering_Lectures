@@ -19,16 +19,16 @@ def assumptions():
         P = [(0, 0), (T, 0), (T, gx), (T - c, gx), (T - c, c), (c, c), (c, c + w), (T - c, c + w), (T - c, T - gx), (T, T - gx), (T, T), (0, T)]; ax.add_patch(Polygon(P, fc=STEEL, ec=INK, lw=1.8, zorder=1))
         for q in (-10, c + 2): ax.add_patch(Rectangle((q, c + 8), 8, w - 16, fc='#f6d9b0', ec=ORANGE, lw=1.6, zorder=1))
         if k == 0:
-            for d in np.linspace(5, 45, 5): ax.plot([d, T - d, T - d, d, d], [d, d, T - d, T - d, d], color=BLUE, lw=1.7, zorder=2)
-            for d in (5, 25, 45): tip(ax, (75, T - d), (1, 0), BLUE, 13); tip(ax, (100, d), (-1, 0), BLUE, 13)
+            for d in np.linspace(5, 45, 5): ax.plot([d, T - d, T - d, d, d], [d, d, T - d, T - d, d], color=GREEN, lw=1.7, zorder=2)
+            for d in (5, 25, 45): tip(ax, (75, T - d), (1, 0), GREEN, 13); tip(ax, (100, d), (-1, 0), GREEN, 13)
             ax.set_title('Assumed', fontweight='bold', fontsize=20)
         else:
-            A0 = abs(A).max(); lo, hi = A.min(), A.max(); st = (hi - lo) / 11; ax.contour(x * s, y * s, A, levels=np.arange(lo + st / 2, hi, st), colors=[BLUE], linewidths=1.7, linestyles='solid', zorder=2); ax.set_title('Solved field', fontweight='bold', fontsize=20, color=RED)
+            A0 = abs(A).max(); lo, hi = A.min(), A.max(); st = (hi - lo) / 11; ax.contour(x * s, y * s, A, levels=np.arange(lo + st / 2, hi, st), colors=[GREEN], linewidths=1.7, linestyles='solid', zorder=2); ax.set_title('Solved field', fontweight='bold', fontsize=20, color=RED)
             note(ax, 'leakage', (87, 92), (87, 122), RED, zorder=6, bbox=dict(fc='white', ec='none', pad=1)); note(ax, 'fringing', (T + 9, T / 2 + 2), (T + 34, T / 2 + 34), RED); ax.annotate('crowded at the\ninner corner', (T - c + 1, c - 1), (T + 38, 18), color=RED, ha='center', va='center', arrowprops=dict(arrowstyle='-', color=RED, lw=1.1), zorder=6)
         ax.set_xlim(*((-12, 190) if k == 0 else (-42, 246))); ax.set_ylim(-14, T + 14)
     return f
 
-def gaplines(ax, w, g, starts, ytop, color=BLUE, lw=1.8, step=None, F=None):
+def gaplines(ax, w, g, starts, ytop, color=GREEN, lw=1.8, step=None, F=None):
     """flux lines from the middle plane of the gap to the iron"""
     F = F or gapfield(w, g)[2]; h = step or g / 60
     for x0 in starts:
@@ -79,32 +79,6 @@ def flux_steps():
     for q, n, c in ((a, r'$\Phi$ (mWb)', GREEN), (b, '$e$ (V)', BLUE)): nocap(q); q.set_ylabel(n, color=c)
     a.set_yticks([0, 1, 2]); a.set_ylim(-.15, 2.4); b.set_yticks([-1, 0, 1, 2]); b.set_yticklabels(['\u22121', '0', '1', '2']); b.set_ylim(-1.5, 2.4); b.axhline(0, color=INK, lw=1.2); b.set_xlabel('Time (ms)'); b.set_xlim(0, 7)
     a.text(4, 2.12, 'constant flux', ha='center', va='bottom', fontsize=16); b.text(4, .12, 'no voltage', ha='center', va='bottom', fontsize=16); b.text(5.5, 1.0, '2 mWb', ha='center', va='center', color=BLUE, rotation=90, fontsize=15); b.text(2, -.5, '2 mWb', ha='center', va='center', color=BLUE, fontsize=15); return f
-
-@fig('EE361/B02_way_ac')
-def way_ac():
-    f, ax = canvas(6, 4.2, (-3.4, 3.4), (-2.3, 2.5)); oval(ax, (-.6, -.5), 1.9, .62, 180, 360, color=ORANGE, lw=5, z=3); oval(ax, (-.6, -.5), 1.9, .62, 0, 180, color=ORANGE, lw=5, z=1)
-    for x in (-1.6, -.6, .4): ax.annotate('', (x, 1.5), (x, -1.9), arrowprops=dict(arrowstyle='<|-|>', color=BLUE, lw=2.6, mutation_scale=18, shrinkA=0, shrinkB=0), zorder=2)
-    t = np.linspace(0, 1, 100); ax.plot(1.75 + 1.4 * t, 1.55 + .42 * np.sin(4 * np.pi * t), color=BLUE, lw=2.4); ax.text(2.45, .75, '$B(t)$', color=BLUE, ha='center', fontsize=20); return f
-@fig('EE361/B02_way_move')
-def way_move():
-    f, ax = canvas(6, 4.2, (-3.4, 3.4), (-2.3, 2.5))
-    for x in np.arange(-2.2, 2.6, .92):
-        for y in (-1, 0, 1): into(ax, x, y, .13)
-    ax.plot([-2.9, 2.9], [1.6, 1.6], color=GREY, lw=4); ax.plot([-2.9, 2.9], [-1.6, -1.6], color=GREY, lw=4); ax.plot([-2.9, -2.9], [-1.6, 1.6], color=GREY, lw=4); ax.plot([.55, .55], [-1.95, 1.95], color=ORANGE, lw=8, zorder=4, solid_capstyle='butt'); vec(ax, (.65, .5), (2.2, .5), '$v$', INK, off=(12, 0)); return f
-@fig('EE361/B02_way_rotate')
-def way_rotate():
-    f, ax = canvas(6, 4.2, (-3.4, 3.4), (-2.3, 2.5)); NP, SP = '#d9465c', '#4f78bd'
-    for s, c, n in ((-1, NP, 'N'), (1, SP, 'S')): solid(ax, [(s * 2.1 - .75, -1.5), (s * 2.1 + .75, -1.5), (s * 2.1 + .75, 1.3), (s * 2.1 - .75, 1.3)], depth=(.4, .3), fc=c, top=c, side=c); ax.text(s * 2.1, -.1, n, color='white', fontsize=26, fontweight='bold', ha='center', va='center', zorder=5)
-    [ax.annotate('', (1.25, y), (-1.0, y), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=1.6, mutation_scale=14, shrinkA=0, shrinkB=0), zorder=1) for y in (-1.1, -.1, .9)]
-    u = np.array([np.cos(np.radians(55)), np.sin(np.radians(55))]) * .95; c = np.array([.05, -.1]); d = np.array([.55, .42]); P = [c + u - d, c + u + d, c - u + d, c - u - d]; ax.add_patch(Polygon(P, fc='none', ec=ORANGE, lw=5, zorder=4, joinstyle='round')); oval(ax, c, 1.0, 1.55, 40, 100, INK, 1.8, (98,), z=5); ax.text(.75, 1.75, r'$\omega$', fontsize=20, ha='center', va='center'); return f
-@fig('EE361/B02_way_deform')
-def way_deform():
-    f, ax = canvas(6, 4.2, (-3.4, 3.4), (-2.3, 2.5))
-    for x in np.arange(-2.4, 2.6, .8):
-        for y in (-1.2, -.4, .4, 1.2): into(ax, x, y, .12)
-    oval(ax, (0, 0), 1.75, 1.7, color=ORANGE, lw=2.4, ls=(0, (4, 3)), z=4); oval(ax, (0, 0), 1.9, .72, color=ORANGE, lw=5, z=4)
-    for s in (1, -1): ax.annotate('', (0, s * .8), (0, s * 2.1), arrowprops=dict(arrowstyle='-|>', color=RED, lw=3, mutation_scale=22, shrinkA=0, shrinkB=0), zorder=6)
-    return f
 
 @fig('EE361/B02_blv')
 def blv():

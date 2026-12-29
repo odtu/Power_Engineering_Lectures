@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why does an air gap store the energy?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c4_parts.js"></script>
+<script>
+// The core of this lecture: 200 turns, 25 cm², 0.5 m of iron with µr = 4000 that saturates at 1.4 T. Energy = area between the curve and the λ axis; the gap part is B²/2µ0 · A · g. Fringing is left out.
+const N = 200, A = 25e-4, LF = .5, M0 = 4e-7 * Math.PI, MR = 4000, BS = 1.4, HB = (B) => B / M0 / MR + .004 * Math.log(1 + Math.exp((B - BS) / .004)) / M0, cur = (B, d) => (HB(B) * LF + B / M0 * d) / N;
+const solve = (i, d) => { let a = 0, b = 1.7; for (let k = 0; k < 50; k++) { const m = (a + b) / 2; cur(m, d) < i ? a = m : b = m; } return a; };
+Anim({ w: 1000, h: 486, still: true,
+  controls: { d: ['Air gap g', 0, 2, .25, 1, ' mm'], i: ['Current i', .25, 8, .25, 5, ' A'] },
+  draw(g, t, p) {
+    const K = C4(g), { C, ctx: x } = g, d = p.d * 1e-3, B = solve(p.i, d), lam = N * A * B, sat = B > BS - .011, GAP = '#d97706', IRON = '#7d8797';
+    let wc = 0; for (let k = 0; k < 400; k++) wc += HB((k + .5) / 400 * B) * B / 400; wc *= A * LF; const wg = B * B / 2 / M0 * A * d, W = wc + wg, Wm = BS * BS / 2 / M0 * A * (d + LF / MR);
+    // --- core
+    const X = 84, Y = 84, w = 230, h = 260, q = 56, dx = 34, dy = -24, xi = X + w - q, xo = X + w, g0 = Y + h / 2 - 2 - 6 * p.d, g1 = Y + h / 2 + 2 + 6 * p.d; g.core3d(X, Y, w, h, q, dx, dy);
+    if (sat) { x.globalAlpha = .28; g.poly([[X, Y], [xo, Y], [xo, Y + h], [xi, Y + h], [X, Y + h]], null); x.fillStyle = C.red; for (const r of [[X, Y, w, q], [X, Y + h - q, w, q], [X, Y + q, q, h - 2 * q], [xi, Y + q, q, h - 2 * q]]) x.fillRect(...r); x.globalAlpha = 1; }
+    if (p.d) { const cl = [[xi, g0], [xo, g0], [xo + dx, g0 + dy], [xo + dx, g1 + dy], [xo, g1], [xi, g1]]; g.poly(cl, '#fff'); x.save(); x.beginPath(); cl.forEach(([a, b], k) => (k ? x.lineTo(a, b) : x.moveTo(a, b))); x.clip(); g.poly([[xi, g1], [xo, g1], [xo + dx, g1 + dy], [xi + dx, g1 + dy]], '#eef0f3', C.ink, 1.6); if (wg) { x.globalAlpha = .2 + .5 * Math.min(1, B / BS); x.fillStyle = GAP; x.fillRect(xi, g0, q + dx, g1 - g0 + 2); x.globalAlpha = 1; } x.restore(); g.line([[xi, g0], [xo, g0], [xo + dx, g0 + dy]], C.ink, 1.8); g.line([[xi, g1], [xo, g1], [xo + dx, g1 + dy]], C.ink, 1.8); }
+    // flux: up the wound limb (right-hand rule), down through the gap
+    const op = .25 + .75 * Math.min(1, B / BS), c = `rgba(46,125,50,${op})`; for (const k of [.3, .7]) { const u = q * k, z = [[X + u, Y + h - u], [X + u, Y + u], [xo - u, Y + u], [xo - u, Y + h - u], [X + u, Y + h - u]]; g.line(z, c, 1.4 + 2 * B); g.arrow(X + w / 2 - 6, Y + u, X + w / 2 + 8, Y + u, C.green, 2.4); }
+    const ys = Array.from({ length: 7 }, (_, k) => Y + 76 + 18 * k); g.tube([[24, ys[0]], [X, ys[0]]]); g.tube([[24, ys[6] + 18], [X, ys[6] + 18]]); g.turns(X, X + q, ys, { dx, dy }); g.arrow(26, ys[0] - 18, 66, ys[0] - 18, C.red, 3); g.text('i', 44, ys[0] - 36, { math: true, size: 24, color: C.red, align: 'center' }); g.text('200 turns', X - 8, ys[3] + 4, { size: 17, align: 'right', color: C.orange });
+    if (p.d) g.text('g', xo + dx + 14, (g0 + g1 + dy) / 2 - 6, { math: true, size: 25, color: GAP }); g.text('Φ', X + w / 2 + 26, Y + q + 18, { math: true, size: 24, color: C.green }); g.text('B = ' + B.toFixed(2) + ' T' + (sat ? ': saturated' : ''), X + w / 2, Y + h + 30, { size: 24, bold: true, align: 'center', color: sat ? C.red : C.green }); if (p.d) g.text('gap drawn larger than it is', X + w / 2, Y + h + 56, { size: 16, align: 'center', color: C.grey });
+    // --- flux linkage over current
+    const a = g.axes(446, 62, 300, 322, [0, 8], [0, .8], '', ''), cv = (dd, i1) => { const z = []; for (let k = 0; k <= 300; k++) { const b = k / 300 * 1.5, i = cur(b, dd); if (i > i1) { z.push([i1, N * A * solve(i1, dd)]); break; } z.push([i, N * A * b]); } return z.map(([u, v]) => a.at(u, v)); };
+    for (const v of [.2, .4, .6]) { g.line([a.at(0, v), a.at(8, v)], '#ececec', 1.2); g.text(v.toFixed(1), 438, a.Y(v), { size: 17, align: 'right' }); } for (const v of [2, 4, 6, 8]) a.tick(v, v); g.text('λ (Wb)', 440, 40, { size: 20, color: C.green }); g.text('i (A)', 752, 366, { size: 20, color: C.red });
+    g.line([a.at(0, .7), a.at(8, .7)], C.red, 1.6, [7, 5]); g.text('iron saturates: 1.4 T', 742, a.Y(.745), { size: 18, color: C.red, align: 'right' });
+    if (p.d) { g.line(cv(0, 8), IRON, 2.2, [6, 4]); g.text('no gap', a.X(.9), a.Y(.655), { size: 17, color: IRON }); }
+    const now = cv(d, p.i), s = [a.at(0, 0), ...now, a.at(0, lam)]; g.poly(s, 'rgba(217,119,6,.28)'); g.line(cv(d, 8), '#c4c4c4', 2.4); g.line(now, C.ink, 3.6); g.line([a.at(0, lam), a.at(p.i, lam)], C.green, 1.6, [5, 4]); g.line([a.at(p.i, 0), a.at(p.i, lam)], C.red, 1.6, [5, 4]); g.circle(...a.at(p.i, lam), 7, C.ink, '#fff', 2);
+    const label = p.i >= 3.5 && p.d > .2; g.text(W.toFixed(2) + ' J', label ? a.X(Math.min(p.i * .36, 2.6)) : a.X(p.i) + 12, a.Y(lam * (label ? .8 : .5)), { size: 25, bold: true, color: '#a85a00', align: label ? 'center' : 'left' });
+    // --- where the energy is
+    const z = 384, k = 322 / 4.4, bx = 846, bw = 70; g.text('Energy stored', bx + 35, 26, { size: 21, bold: true, align: 'center' }); g.line([[bx - 14, z], [bx + bw + 14, z]], C.ink, 1.6);
+    x.fillStyle = IRON; x.fillRect(bx, z - k * wc, bw, k * wc); x.fillStyle = GAP; x.fillRect(bx, z - k * W, bw, k * wg); g.line([[bx - 10, z - k * Wm], [bx + bw + 10, z - k * Wm]], C.red, 2, [6, 4]); g.text('limit', bx - 16, z - k * Wm, { size: 18, color: C.red, align: 'right' }); g.text(W.toFixed(2) + ' J', bx + bw + 16, z - k * Math.max(W, .12), { size: 22, bold: true });
+    g.text('iron ' + wc.toFixed(2) + ' J', bx + 35, 408, { size: 19, color: '#5d6675', align: 'center', bold: true }); g.text('gap ' + wg.toFixed(2) + ' J', bx + 35, 434, { size: 19, color: '#a85a00', align: 'center', bold: true });
+    K.say(sat ? '**Saturated.** More current gives almost no more flux and no more useful energy.' + (p.d < 2 ? ' A longer gap helps.' : '') : p.d ? `**${(100 * wg / W).toFixed(0)} % of the energy is in the gap**, which has only ${(100 * d / (d + LF)).toFixed(1)} % of the volume` : 'Without a gap a small current already fills the core with flux', 500, 468, { size: 23 });
+  } });
+</script>
+</body>
+</html>

@@ -54,15 +54,13 @@ The figure shows voltage, current and gate signal of the switch.
 In both cases the product $v\cdot i$ is zero during the transition.
 
 ## 8. Resonant Converters
-The three groups differ in where the resonant circuit sits.
+The three groups differ in where the resonant circuit (purple) sits.
 
-- **Resonant switch converters:** a normal dc-dc converter with a small $L_r$ and $C_r$ around the switch. They shape only the switching interval.
-- **Load resonant converters:** the LC tank lies in the path of the power, between an inverter and the load. The frequency controls the power.
-- **Resonant dc-link converters:** the input voltage of an inverter oscillates and returns to zero periodically. All inverter switches change state at those zeros.
+- **Click 2, resonant switch converters:** a normal dc-dc converter, here a buck, with a small $L_r$ and $C_r$ around the switch. The current makes one resonant pulse and returns to zero, and the switch opens there. They shape only the switching interval.
+- **Click 3, load resonant converters:** the LC tank lies in the path of the power, between a bridge and the load. The bridge applies a square wave, but the current is nearly a sine wave. The frequency controls the power.
+- **Click 4, resonant dc-link converters:** the input voltage of an inverter oscillates between zero and about $2V_s$. All inverter switches change their state at the zeros, marked in green.
 
 The lecture treats the first group in detail and then the second. The third comes at the end.
-
-In the block diagrams the purple box contains $L_r$ and $C_r$. Follow the power from left to right. In the first group the tank belongs to the switch. In the second it carries the whole power. In the third it stands before the inverter and works for all its switches together.
 
 ## 9. Review: RLC Resonant Circuits
 In a series circuit all elements carry the same current. The impedance is
@@ -87,7 +85,15 @@ Both axes of the upper plot are logarithmic. The reactance of the inductor rises
 The lower plot shows the phase. Below $f_0$ the circuit behaves as a capacitor, above $f_0$ as an inductor. The change is sharper for a high $Q$. An inverter that feeds this circuit gets zero-voltage switching only on the inductive side.
 
 ## 12. Review: RLC Resonant Circuits
-The first two links are simulations of the series RLC circuit. Change the frequency and watch the current pass from leading to lagging and its amplitude peak at $\omega_0$. Then reduce $R$ and see the peak become sharper. The third link is a video about signal transmission and reflection.
+The figure shows a series RLC circuit with a source of 10 V. Move the frequency through the resonance.
+
+- **Below $f_0$:** the capacitor has the larger voltage. The current leads the source.
+- **At $f_0$:** $V_L$ and $V_C$ have the same size and opposite direction. They cancel, and the source sees only $R$. The current has its largest value $V/R$, in phase with the voltage.
+- **Above $f_0$:** the inductor has the larger voltage. The current lags.
+
+Increase $Q$ at resonance: the source still gives 10 V, but there are 60 V across $L$ and across $C$ for $Q=6$. A resonant converter needs components for this voltage.
+
+The first two links are simulations of the same circuit. The third link is a video about signal transmission and reflection.
 
 ## 13. Resonant Switch Converter: Zero Current Switching
 This is a buck converter with two small additions: $L_r$ in series with the switch and $C_r$ across the freewheeling diode. The output filter $L_o$, $C_o$ is the usual one.
@@ -311,7 +317,9 @@ Watch the capacitor branch, the diode $D_s$ and the switch take over the current
 - Raise $f_s$. The shaded area under $v_x$ shrinks and $V_o$ falls. This is the opposite of the zero-current circuit.
 
 ## 45. Resonant Switch Converter: Zero Voltage Switching
-How large is the output voltage? Two ways lead to the answer: the energy balance used for the zero-current circuit, or the average of $v_x$. Here the average is quicker, because $v_x$ consists of straight lines only. The average voltage across $L_o$ is zero in steady state, so $V_o$ is the average of $v_x$.
+How large is the output voltage? The figure shows the right part of the circuit and the voltage $v_x$ across the diode $D_1$, which the output filter sees.
+
+Two ways lead to the answer: the energy balance used for the zero-current circuit, or the average of $v_x$. Here the average is quicker, because $v_x$ consists of straight lines only. In steady state the average voltage across $L_o$ is zero, so $V_o$ is the average of $v_x$: the blue area of one period divided by $T$. The next slide calculates it.
 
 ## 46. Resonant Switch Converter: Zero Voltage Switching
 Write $v_x$ for each interval and integrate over one period.
@@ -347,12 +355,16 @@ We now move from a resonant switch to a resonant load. A full bridge applies a s
 $L$ and $C$ act as a band-pass filter. If the switching frequency is near $\omega_0$, the current is almost a pure sine wave, even though the voltage is square.
 
 ## 50. Series Resonant Inverter
-The square wave has the fundamental amplitude $4V_{dc}/\pi$ and odd harmonics $1/3, 1/5, \dots$ Near resonance the tank passes the fundamental and blocks the rest, so the phasor analysis of the next slide is accurate.
+The bridge applies a square wave to the tank and the load. Its fundamental has the amplitude $4V_{dc}/\pi$; the odd harmonics are $1/3, 1/5, \dots$ of it. Near resonance the tank passes the fundamental and blocks the rest, so the current is nearly a sine wave. The phasor analysis of the next slide is then accurate.
 
-The choice of frequency decides the type of switching:
+The switching frequency sets the power. At $f_s=f_0$ the load gets the most. Move away from $f_0$ and the voltage $V_o$ falls, faster for a high $Q$.
 
-- $f_s<f_0$: the load is capacitive and the current leads. It has already reversed when the switches open, so they turn off at zero current.
-- $f_s>f_0$: the load is inductive and the current lags. The diode conducts before its switch turns on, so the switches turn on at zero voltage.
+The frequency also decides the type of switching:
+
+- $f_s>f_0$: the load is inductive and the current lags. After each switching it still flows in the old direction, through the diodes (purple). The switches then turn on at zero voltage.
+- $f_s<f_0$: the load is capacitive and the current leads. It has already moved to the diodes when the switches open, so they turn off at zero current. But the other pair must turn on against conducting diodes, with recovery losses.
+
+This is why most of these inverters work above resonance.
 
 ## 51. Series Resonant Inverter
 Keep only the fundamental and use phasors. The resistor forms a voltage divider with the two reactances:
@@ -436,14 +448,14 @@ $$\omega_0=\frac{1}{\sqrt{L_pC_p}}=\frac{1}{\sqrt{L_sC_s}}$$
 At this frequency the self-reactances cancel, and only the voltages induced through $M$ remain. The secondary current is then set by the primary voltage, $I_s=V_p/(\omega_0M)$, so the output acts like a current source. No wire crosses the gap, so the output voltage and current are sent back to the controller by radio.
 
 ## 61. Various Configurations
-The four circuits share the same resonant tank and receiver and differ in the inverter.
+The four circuits share the same resonant tank and receiver and differ in the inverter (coloured).
 
 - **(a)** Class D half bridge: two switches, output $\pm V_{DC}/2$ around the average.
 - **(b)** Class D full bridge: four switches, twice the voltage and up to four times the power.
 - **(c)** Class DE: a half bridge with capacitors across the switches, for zero-voltage switching.
 - **(d)** Class EF$_n$: one switch only, with an extra resonant branch $L_2$, $C_2$ that lowers the peak switch voltage. It is used at very high frequencies.
 
-The linked paper reviews the options for wireless power transfer.
+$L_P$ and $L_S$ are the two coils with the mutual inductance $M$. The linked paper reviews the options for wireless power transfer.
 
 ## 62. Dunning-Kruger Effect
 A light ending for the course. People who know very little of a subject often overestimate their skill, because they cannot yet see what they are missing. With experience comes doubt, and confidence returns later on firmer ground.
@@ -546,9 +558,15 @@ In the parallel resonant converter the rectifier takes its input from the voltag
 - The disadvantage: the resonant current hardly falls at light load, so the efficiency is poor there.
 
 ## 79. Variations of the Resonant Converters
-$L_r$ and $C_r$ stand between the dc source and the inverter, and $I_o$ represents the inverter. Close the switch for a moment: $i_L$ rises above $I_o$. Open it: $v_C$ rises, swings up to about $2V_s$ and returns to zero, where the diode stops it.
+$L_r$ and $C_r$ stand between the dc source and the inverter, and $I_o$ represents the inverter with its load. $R$ is the loss resistance.
 
-The link voltage thus consists of pulses that reach zero in every cycle. $R$ is the loss resistance. The extra current stored before the switch opens must cover this loss, otherwise $v_C$ would not return to zero.
+**Click 1** shows one cycle after the other:
+
+1. $S$ is closed, $v_C=0$. The full source voltage lies across $L_r$, and $i_L$ rises above $I_o$.
+2. $S$ opens. The extra current charges $C_r$. $v_C$ swings up to about $2V_s$ and back.
+3. $v_C$ reaches zero. The diode takes the current, and $S$ closes without loss. In this green interval the inverter can change its switches, also without loss.
+
+The extra current is stored energy that covers the loss. Reduce it to zero, or increase $R$: $v_C$ does not reach zero any more, and closing $S$ short-circuits a charged capacitor. More extra current is safe, but the peak voltage rises above $2V_s$. Every switch of the inverter must hold this peak. This is the disadvantage of the circuit.
 
 ## 80. Variations of the Resonant Converters
 The three-phase inverter supplies the switch itself. To short the link, it closes both switches of a leg while $v_d$ is zero. All six switches change state only at these zeros, so they have zero-voltage switching with one small resonant circuit for the whole inverter.

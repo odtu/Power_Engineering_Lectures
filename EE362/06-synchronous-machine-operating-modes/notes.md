@@ -23,14 +23,16 @@ The leading current makes $jX_SI_A$ lean backwards. To end on the same circle, $
 Compare the three cases: lagging lowers the voltage, unity lowers it slightly, leading raises it. The generator therefore needs a field current that depends on both size and power factor of the load. This is the job of the voltage regulator.
 
 ## 6. Standalone Operation of a Synchronous Generator
-The two loops work with different quantities.
+The live figure shows a steam turbine and a generator, cut open, with ten lamps as the load. After 2 s the load jumps from 30 % to the value of the slider. The grey curves show the whole answer, and the coloured part is what has already passed.
 
-- **Speed loop:** active power out must equal mechanical power in. The governor opens the valve when the speed falls. This keeps the frequency.
-- **Voltage loop:** the AVR changes the field current when the voltage moves. This keeps $V_t$.
+- **Speed loop (orange):** a pick-up on the shaft measures the speed, and the governor moves the steam valve. After the step the load takes more power than the turbine gives, so the rotor slows down. The valve opens, and the frequency returns to 50 Hz.
+- **Voltage loop (blue):** the AVR measures the voltage of the line and feeds the field winding over two slip rings. $V_t$ dips after the step. The AVR raises the field voltage $V_f$, here to 134 % of the start value.
+- **No governor:** the valve stays, and the speed falls in a straight line. At 47 Hz the protection opens the breaker, and the lamps go out.
+- **No AVR:** the voltage falls to about 75 %, and the lamps become dim. The frequency still returns to 50 Hz.
 
-They are independent to a good approximation, because active power mainly affects $\delta$ and reactive power mainly affects the voltage. The coupling is not zero. A higher voltage makes a resistive load draw more active power, so the speed loop notices the action of the AVR.
+The loops are independent to a good approximation, because active power mainly affects $\delta$ and reactive power mainly affects the voltage. The coupling is not zero. Without AVR the lamps take less power at the lower voltage, so the valve has to open less.
 
-**The figure** follows the two loops. The red loop measures the speed and moves the valve of the prime mover. The blue loop measures the terminal voltage and moves the field current. They meet only in the generator.
+The governor in this model also corrects the remaining speed error, so no droop is left.
 
 ## 7. Parallel Operation Synchronous Generators
 Several generators feed the same three lines. The same phases are connected together: a to a, b to b, c to c. Reasons to do this:
@@ -213,12 +215,16 @@ The result of the substitution:
 
 $$P = \frac{3V_tE_f\sin\delta}{X_s}$$
 
+The figure shows the step. The vertical side of the orange triangle can be written in two ways, $E_f\sin\delta$ and $X_sI_a\cos\theta$. So $I_a\cos\theta = E_f\sin\delta/X_s$, and this replaces the current in $P = 3V_tI_a\cos\theta$.
+
 - Because $R_a$ is neglected, the same power leaves the terminals and crosses the air gap.
 - If you use line-to-line values for both voltages, the factor 3 disappears: $P = V_{LL}E_{LL}\sin\delta/X_s$.
 - For small angles $\sin\delta \approx \delta$ and the power is proportional to the angle, like a torsion spring between the rotor and the grid.
 
 ## 29. Power of a Synchronous Machine
 The torque follows from the power and the speed. All losses are neglected here, so the electrical power equals the mechanical power $T\omega_s$.
+
+**The figure** shows turbine and generator on one shaft. The turbine drives the shaft (orange arrow). The generator pulls against it with an equal torque (purple arrow). The two torques cancel, so the speed stays constant, and the power $T\omega_s$ leaves the generator as electrical power $P$.
 
 $\omega_s$ is the mechanical synchronous speed in rad/s, $\omega_s = 2\pi f/(p/2)$. For a 50 Hz machine with four poles it is 157 rad/s, not 314. Using the electrical angular frequency by mistake makes the torque too small by the factor $p/2$.
 
@@ -229,7 +235,7 @@ $$T = \frac{3V_tE_f\sin\delta}{X_s\,\omega_s}$$
 
 The speed is fixed by the grid, so power and torque have the same shape. The torque depends on the angle and not on the speed. This is a basic difference to the induction motor, where the torque needs a speed difference.
 
-**Example:** the phase voltage is $11/\sqrt{3} = 6.35$ kV. With both voltages in kV and the reactance in ohms the power comes out in MW. The synchronous speed of a four-pole machine is $2\pi\cdot 50/2 = 157$ rad/s. The machine uses half of its largest torque, 729 kNm, because $\sin 30° = 0.5$.
+**Example, in the figure:** the phase voltage is $11/\sqrt{3} = 6.35$ kV. With both voltages in kV and the reactance in ohms the power comes out in MW. The synchronous speed of a four-pole machine is $2\pi\cdot 50/2 = 157$ rad/s, or 1500 rpm. The turbine gives 364 kNm, the generator brakes with 364 kNm, and 57 MW go to the grid. The machine uses half of its largest torque, 728 kNm, because $\sin 30° = 0.5$.
 
 ## 31. Torque of a Synchronous Machine
 In the first weeks we wrote $T = K\Phi_f\Phi_R\sin\delta$ from the picture of two magnets. Now the same law appears from the circuit. Compare the terms: $E_f$ is proportional to the field flux $\Phi_f$, $V_t$ is proportional to the resultant flux $\Phi_R$, and

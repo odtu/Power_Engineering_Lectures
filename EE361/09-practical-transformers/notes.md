@@ -21,9 +21,11 @@ Two pendulums swing through the gap of a magnet.
 The current in (a) turns so that its own field opposes the field of the magnet while the plate enters. When it leaves, the current reverses. The force is against the motion both times. This is the hint for the core: cut the path of the current.
 
 ## 6. Eddy Current Losses
-The flux passes through the page. In the solid core one large loop encloses much flux and has a wide path. Cut the core into sheets that are insulated from each other, and each loop encloses less flux in a narrow path.
+**Click 1.** All three blocks are a piece of the same core. The flux runs along the block and comes out of the front face. While $B$ rises, the eddy current flows clockwise and opposes the change.
 
-**Click 1.** Count it for $n$ sheets. The flux and the voltage per loop fall to $1/n$. The path is about as long as before, but $n$ times narrower, so its resistance is $n$ times higher. The power per sheet is $V^2/R$, that is $1/n^3$, and there are $n$ sheets: in total $1/n^2$.
+In the solid core one large loop encloses much flux and has a wide path. Cut the core into sheets that are insulated from each other, and each loop encloses less flux in a narrow path.
+
+Count it for $n$ sheets. The flux and the voltage per loop fall to $1/n$. The path is about as long as before, but $n$ times narrower, so its resistance is $n$ times higher. The power per sheet is $V^2/R$, that is $1/n^3$, and there are $n$ sheets: in total $1/n^2$. The bars show this: 3 sheets leave 11 % of the loss, 12 sheets 0.7 %.
 
 The sheets lie parallel to the flux. Sheets across the flux would be useless for the current and would add many small gaps.
 
@@ -49,12 +51,16 @@ Each of these becomes one element in the equivalent circuit. Remember which ones
 Each click adds its picture: the constant core loss with the copper loss on top, the violet lines that link only one winding, the peaked current of an iron core at a sinusoidal voltage, and the loop.
 
 ## 9. Realistic Equivalent Circuit of a Transformer
-**Click 1.** The ideal transformer is still there on the right of the middle. Around it are the imperfections.
+**Click 1.** The transformer is on the left, its circuit on the right. One colour means the same effect in both. The black part in the middle of the circuit is still the ideal transformer. Around it are the imperfections.
 
-- In series: $R_P$, $X_P$ on the primary and $R_S$, $X_S$ on the secondary. They cause the voltage drop under load.
-- In parallel: $R_C$ and $X_M$. They carry the no-load current $I_0$, whether or not a load is connected.
+- **Orange, $R_P$ and $R_S$:** the copper of the windings has a resistance and gets hot.
+- **Purple, $X_P$ and $X_S$:** a part of the flux closes through the air around one winding only. It does not reach the other winding and acts like a coil in series.
+- **Brown, $R_C$:** the iron gets hot by hysteresis and eddy currents.
+- **Green, $X_M$:** the core needs a current to carry the main flux.
 
-The elements $R_C$ and $X_M$ connect to $E_P$, not to $V_P$, because the core sees the induced voltage.
+**Move the load.** The series elements $R$ and $X$ carry the load current. Their loss and their voltage drop grow with the load. The parallel elements $R_C$ and $X_M$ see the voltage, which hardly changes. They carry the no-load current whether or not a load is connected.
+
+The elements $R_C$ and $X_M$ connect to the induced voltage behind $R_P$ and $X_P$, not to $V_P$, because the core sees the induced voltage. The numbers are for 2300/230 V and 11.5 kVA with a load at 0.8 lagging. The values of the secondary are referred to the 2300 V side.
 
 ## 10. Winding Resistances: (R_1, R_2) or (R_p, R_s)
 The windings are long copper wires, so they have a resistance $R = \rho l/A$ and lose $I^2R$.

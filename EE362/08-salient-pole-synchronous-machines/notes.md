@@ -96,7 +96,7 @@ A bar of iron turns in the gap of a magnet with a single coil. Turn the rotor an
 
 - $L$ is largest when the rotor is aligned with the poles.
 - The torque is $\frac{1}{2}i^2\,dL/d\theta$. It is zero at the maximum and at the minimum of $L$. The aligned position is stable, the crosswise position is not.
-- Choose the round rotor: $L$ becomes constant and the torque disappears.
+- Choose the round rotor with the button *Rotor shape*: $L$ becomes constant and the torque disappears.
 - With a constant current the average torque over a full turn is zero. To keep the rotor turning, the current has to be switched or alternating in step with the rotor.
 
 ## 18. D-Q Axis
@@ -235,6 +235,8 @@ The figures repeat the two projections: on the left the one that gives $I_q$, on
 ## 31. Power in Salient Pole Machines: derivation
 **Click 1:** the term with $E_f$ stays alone. The other two contain $V_t^2\sin\delta\cos\delta$, once with $-1/X_d$ and once with $+1/X_q$. The difference of the two fractions is $(X_d - X_q)/(X_dX_q)$, which is the form on the next slide.
 
+**The figure** shows what this step means. The black curve is the total power, and it is the same in both diagrams. Above it is the sum of the powers of the two current components. Below the same total is cut into a part that needs the field and a part that comes from the shape of the rotor. The coloured column marks the operating point at $19.9°$. Only the cut inside the column changes.
+
 **Click 2:** a formula should pass its limiting cases. Without saliency the second bracket is zero and $P = 3V_tE_f\sin\delta/X_s$ remains. Without field current only the second term remains. It repeats after $180°$, because a rotor without excitation has no north and south pole.
 
 **Click 3:** the numbers belong to the operating point of the phasor diagrams. The per-unit formula has no factor 3. About 30 % of the power is reluctance power in this example, although the machine is over-excited.
@@ -242,16 +244,12 @@ The figures repeat the two projections: on the left the one that gives $I_q$, on
 The resistance is neglected, so the power at the terminals equals the power that crosses the air gap. Divide by $\omega_s$ to get the torque.
 
 ## 32. Power in Salient Pole Machines
-Insert the currents:
+The two terms have different causes. The figure shows a rotor for each of them, at the same load angle of $40°$. $\Phi_R$ is the field in the air gap, and the values are for $E_f = 1.3$, $X_d = 1$ and $X_q = 0.6$ per unit.
 
-$$P = 3V_t\left[\frac{E_f - V_t\cos\delta}{X_d}\sin\delta + \frac{V_t\sin\delta}{X_q}\cos\delta\right]$$
+- **First term, click 1:** the field current makes the rotor a magnet with N and S. The field pulls its north pole into line. The power follows $\sin\delta$ and is proportional to $E_f$. This is the same as in the cylindrical machine, with $X_d$ for $X_s$.
+- **Second term, click 2:** there is no field current, but the iron of the rotor still wants to stand along the field. The power follows $\sin 2\delta$: it is largest at $45°$ and zero at $90°$, where both directions are equal. It depends on $V_t^2$ and on the difference $X_d - X_q$, so it vanishes for a round rotor.
 
-Collect the terms with $\sin\delta\cos\delta = \frac{1}{2}\sin 2\delta$ and you get the formula on the slide.
-
-- **First term:** needs the field, proportional to $E_f$. Same as in the cylindrical machine with $X_d$ for $X_s$.
-- **Second term:** the reluctance power. It depends on $V_t^2$ and on the difference $X_d - X_q$. It is independent of the field current and vanishes for a round rotor.
-
-A salient machine that loses its excitation can therefore stay in step at light load.
+In both pictures the torque $T$ turns the rotor back towards the field. A salient machine that loses its excitation can therefore stay in step at light load.
 
 ## 33. Power in Salient Pole Machines
 The blue curve is the field term and has its peak at $90°$. The orange curve is the reluctance term. It has twice the frequency, its peak is at $45°$, and it is zero at $90°$. The red curve is the sum.

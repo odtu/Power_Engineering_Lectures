@@ -5,12 +5,6 @@ def hop(ax, x, y, x0, x1, r=.13, color=INK):
     """horizontal wire that jumps over a vertical one at x"""
     th = np.linspace(PI, 0, 20); L(ax, (x0, y), (x - r, y), color=color); L(ax, *zip(x + r * np.cos(th), y + r * np.sin(th)), color=color); L(ax, (x + r, y), (x1, y), color=color)
 
-@fig('EE464/multi_level_types')
-def types():
-    f, ax = cv(-.2, 13.2, -.2, 8.4, .8); B = [(6.6, 7.4, 3.6, 'Multilevel\nInverters', BLUE), (3.6, 4.2, 3.6, 'Common DC\nSources', INK), (9.9, 4.2, 3.6, 'Separate DC\nSources', INK), (1.7, 1, 3.2, 'Diode-\nClamped', INK), (5.4, 1, 3.2, 'Capacitor-\nClamped', INK), (9.9, 1, 3.6, 'Cascaded H-\nBridge', INK)]
-    for x, y, w, s, c in B: bx(ax, x, y, w, 1.6, s, c, '#e8eef7' if c == BLUE else 'white', 20, r=.12)
-    for (x0, y0), (x1, y1) in (((5.7, 6.6), (3.6, 5.0)), ((7.5, 6.6), (9.9, 5.0)), ((2.9, 3.4), (1.7, 1.8)), ((4.3, 3.4), (5.4, 1.8)), ((9.9, 3.4), (9.9, 1.8))): m = (y0 + y1) / 2 + .1; L(ax, (x0, y0), (x0, m), (x1, m), (x1, y1 + .1)); ar(ax, (x1, y1 + .3), (x1, y1), ms=18)
-    return f
 
 def _leg3(ax, xo, kind):
     """one leg of a three-level inverter: rails P and N, midpoint O, output A"""
@@ -91,14 +85,6 @@ def six():
         L(ax, (x, t), (x, up[0] + .4)); L(ax, (x, up[-1] - .4), (x, lo[0] + .4)); L(ax, (x, lo[-1] - .4), (x, 0)); dots(ax, (x, t), (x, 0), (x, yo)); L(ax, (x, yo), (21.2, yo)); T(ax, 21.35, yo, f'$V_{n}$', BLUE, ha='left', fs=17)
         for j, h in enumerate((H4, H3, H2, H1)):
             xd = x - 1.5 - .75 * j; ya, yb = up[j] - H / 2, lo[j] - H / 2; c = up[j + 1]; L(ax, (xd, ya), (x, ya)); dio(ax, (xd, c - .45), (xd, c + .45), .72, fill=INK); L(ax, (xd, c + .45), (xd, ya)); L(ax, (xd, c - .45), (xd, h)); c = lo[j]; L(ax, (xd, yb), (x, yb)); dio(ax, (xd, c - .4), (xd, c + .4), .72, fill=INK); L(ax, (xd, c - .4), (xd, yb)); L(ax, (xd, c + .4), (xd, h)); dots(ax, (xd, h)); T(ax, xd - .22, up[j + 1], f'$D_{j + 1}$', ha='right', fs=15); T(ax, xd + .2, lo[j] - .1, f'$D_{4 - j}$', ha='left', fs=15)
-    return f
-@fig('EE464/6level_diode_clamped2')
-def six_table():
-    f, ax = cv(0, 17.2, 0, 5.6, .8); w0, w, h = 3.2, 1.4, .7; bx(ax, w0 / 2, 4.9, w0, 1.4, 'Voltage $V_{a0}$', fs=19, lw=1.3, fill=SOFT); bx(ax, w0 + 5 * w, 5.25, 10 * w, h, 'Switch State', fs=19, lw=1.3, fill=SOFT)
-    for j in range(10): bx(ax, w0 + w * (j + .5), 4.55, w, h, f"$S_{{a{5 - j}}}$" if j < 5 else f"$S_{{a'{10 - j}}}$", fs=19, lw=1.3, fill=SOFT)
-    for i in range(6):
-        k = 5 - i; y = 3.85 - h * i; bx(ax, w0 / 2, y, w0, h, f'$V_{k} = {k}V_{{dc}}$' if k > 1 else '$V_1 = V_{dc}$' if k else '$V_0 = 0$', fs=19, lw=1.3)
-        for j in range(10): q = i <= j < i + 5; bx(ax, w0 + w * (j + .5), y, w, h, '', lw=1.3, fill='#dbe7f7' if q else 'white'); T(ax, w0 + w * (j + .5), y, '1' if q else '0', BLUE if q else GREY, fs=19)
     return f
 @fig('EE464/6level_diode_clamped3')
 def six_wave():

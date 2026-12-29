@@ -156,17 +156,6 @@ def eddy_pendulum():
         ax.text(P(T / 2, 0, 0)[0], -2.35, ('(a)', '(b)')[case], ha='center', va='center')
     return f
 
-@fig('EE361/eddy_lamination2')
-def eddy_lam2():
-    f, ax = canvas(11.4, 6, (-.2, 13.4), (-.9, 6.1)); h = 3.2; y = 2.6
-    def lp(cx, a, b, n=''):
-        t = np.radians(np.linspace(235, -55, 120)); e = lambda v: np.sign(v) * abs(v) ** .8; X, Y = cx + a * e(np.cos(t)), y + h / 2 + b * e(np.sin(t)); ax.plot(X, Y, color=RED, lw=2.2); tip(ax, (X[-1], Y[-1]), (X[-1] - X[-4], Y[-1] - Y[-4]), RED, 17); n and ax.text(cx, y + h / 2, '$i$', color=RED, ha='center', va='center', fontsize=19)
-    for x, k, w, n in ((.4, 1, 2.6, 'Solid\ncore'), (5, 2, 2.6, 'Thick\nlaminations'), (9.8, 6, 2.6, 'Thin\nlaminations')):
-        q = w / k
-        for j in range(k): ax.add_patch(Rectangle((x + j * q, y), q, h, fc=STEEL if j == 0 else 'white', ec=INK, lw=1.6)); lp(x + (j + .5) * q, .3 * q if k > 1 else .8, .8 if k == 1 else 1.0 if k == 2 else 1.25, 'i' if j == 0 and k < 6 else '')
-        ax.text(x + w / 2, y - .65, n, ha='center', va='center', fontsize=19, linespacing=1.05)
-    ax.annotate('', (12.6, .55), (.4, .55), arrowprops=dict(arrowstyle='simple,head_length=1.5,head_width=2,tail_width=.9', fc=RED, ec='none', mutation_scale=20)); ax.text(6.5, -.35, 'Decreasing eddy losses', color=RED, ha='center', va='center', fontsize=20); return f
-
 @fig('EE361/transformer_core')
 def transformer_core():
     f, ax = canvas(15, 6, (-1.6, 18.3), (-1.3, 6.9)); wd = lambda x, w: [ax.add_patch(Rectangle((x + k * w / 2, 1.1), w / 2, 2.6, fc=c, ec=INK, lw=1.4, hatch='///', zorder=3)) for k, c in enumerate(('#f0b65f', '#d98a2b'))]

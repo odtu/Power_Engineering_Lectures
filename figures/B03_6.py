@@ -27,25 +27,3 @@ def salient_torque():
     for x in (a, b): x.spines[['top', 'right']].set_visible(False); x.grid(color=SOFT); x.set_axisbelow(True); x.axhline(0, color=INK, lw=1.1); x.set_xlim(-180, 180); x.set_xticks(range(-180, 181, 90))
     a.plot(q, 2 + .5 * np.cos(2 * r), color=PURPLE); a.plot(q, 0 * r + 1, color=GREY); a.plot(q, 1.2 * np.cos(r), color=GREEN); a.set_ylabel('Inductance (H)'); a.set_ylim(-1.5, 3); a.text(90, 1.68, '$L_{11}$', color=PURPLE, ha='center'); a.text(172, 1.18, '$L_{22}$', color=GREY, ha='right'); a.text(112, -.95, '$M$', color=GREEN, ha='right')
     b.plot(q, Tr, color=PURPLE, lw=2, ls=(0, (6, 3))); b.plot(q, Tm, color=GREEN, lw=2, ls=(0, (6, 3))); b.plot(q, T_, color=INK, lw=3); b.plot(q[k], T_[k], 'o', color=RED, ms=9); b.set_ylabel('Torque (N·m)'); b.set_xlabel(r'Rotor angle $\theta$ (degrees)'); b.set_ylim(-23, 23); b.text(q[k] + 14, T_[k], f'{T_[k]:.1f} N·m', color=RED, va='center'); b.text(150, 9.8, 'reluctance', color=PURPLE, ha='right'); b.text(-176, 14.5, 'mutual', color=GREEN) ; b.text(84, -18.5, 'sum', color=INK); return f
-
-@fig('EE361/B03_speed_voltage')
-def speed_voltage():
-    f, (a, b) = plt.subplots(2, 1, figsize=(7.6, 6), sharex=True, gridspec_kw=dict(hspace=.2)); t = np.linspace(0, 40, 800); w = 314.16; q = w * t / 1e3; a.plot(t, .1 * np.cos(q) * 10, color=GREEN); a.set_ylabel(r'$\lambda_2 = M i_1$ (Wb)', color=GREEN); b.plot(t, -w * .1 * 10 * np.sin(q), color=BLUE); b.set_ylabel('$v_2$ (V)', color=BLUE); b.set_xlabel('Time (ms), one turn = 20 ms'); b.set_xlim(0, 40); a.set_ylim(-1.3, 1.3); b.set_ylim(-400, 400)
-    for x in (a, b): x.spines[['top', 'right']].set_visible(False); x.axhline(0, color=INK, lw=1.1); x.grid(color=SOFT); x.set_axisbelow(True); [x.axvline(k, color=GREY, ls=DASH, lw=1.2) for k in (15, 35)]
-    a.text(15.4, 1.08, 'steepest slope', color=GREY, fontsize=15); b.text(16, 335, '314 V', color=BLUE); return f
-
-@fig('EE361/B03_relay_closing')
-def relay_closing():
-    """24 V relay: L = k/(x + x0); gap x from 2 mm to 0, spring preload 4 N; Euler steps of 0.5 us"""
-    V, R, m, ks, F0, B, X, x0 = 24., 20., .015, 500., 4., .5, 2e-3, .5e-3; k = MU0 * 1e6 * 1e-4 / 2; h = 5e-7; n = int(.05 / h); t = np.arange(n) * h; I = np.zeros(n); G = np.zeros(n); Fm = np.zeros(n); x, v, lam = X, 0., 0.
-    for j in range(n):
-        i = lam * (x + x0) / k; f_ = .5 * i * i * k / (x + x0) ** 2; I[j], G[j], Fm[j] = i, x, f_; lam += h * (V - R * i); a = (-f_ + F0 + ks * (X - x) - B * v) / m
-        if x >= X and a > 0: a = 0; v = 0
-        v += h * a; x += h * v
-        if x <= 0: x = 0; v = 0
-    c = np.argmax(G <= 0); s = np.argmax(G < X * .999); print('starts', t[s] * 1e3, 'closed', t[c] * 1e3, 'i before', I[:c].max(), 'i dip', I[c - 1:c + 400].min(), 'final force', Fm[-1], 'L open', k / (X + x0), 'closed', k / x0, 'force at 1.2 A open', .5 * 1.44 * k / (X + x0) ** 2, 'B closed', np.sqrt(Fm[-1] * MU0 / 1e-4)); T_ = t * 1e3
-    f, axs = plt.subplots(3, 1, figsize=(7.8, 7.2), sharex=True, gridspec_kw=dict(hspace=.2, height_ratios=[1.3, 1, 1])); a, b, d = axs; q = slice(None, None, 100); a.plot(T_[q], I[q], color=RED); a.plot(T_[q], 1.2 * (1 - np.exp(-t[q] * R * (X + x0) / k)), color=GREY, ls=DASH, lw=1.8); a.set_ylabel('$i$ (A)', color=RED); a.set_ylim(0, 1.35); a.text(8, 1.235, 'armature held open', color=GREY, fontsize=15)
-    b.plot(T_[q], G[q] * 1e3, color=INK); b.set_ylabel('Gap $x$ (mm)'); b.set_ylim(-.15, 2.3); d.semilogy(T_[q][5:], Fm[q][5:], color=GREEN); d.set_ylim(.5, 2000); d.set_yticks([1, 10, 100, 1000]); d.set_yticklabels(['1', '10', '100', '1000']); d.minorticks_off(); d.set_ylabel('Force (N)', color=GREEN); d.set_xlabel('Time after switching on (ms)'); d.set_xlim(0, 40); d.axhline(F0, color=GREY, ls=(0, (2, 3)), lw=1.4); d.text(39.5, F0 * 1.2, 'spring', color=GREY, ha='right', va='bottom', fontsize=15)
-    note(a, 'armature closes', (T_[c], I[c]), (17, .42)); 
-    for x in axs: x.spines[['top', 'right']].set_visible(False); x.axvline(T_[c], color=GREY, ls=DASH, lw=1.2)
-    return f

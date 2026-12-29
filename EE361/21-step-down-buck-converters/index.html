@@ -321,33 +321,40 @@
   <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Operating Modes</h2></div></div>
   <div class="body l-fig">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/buck_converter_voltages.svg" alt="Operating Modes" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C4_buck_modes.svg" alt="Buck converter with the switch on and off, above the inductor voltage and current of each interval" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>Everything on one page. The upper curve is the inductor voltage: <span class="tex">V_d-V_o</span> during <span class="tex">t_{on}</span> and <span class="tex">-V_o</span> during <span class="tex">t_{off}</span>. The lower curve is the inductor current: it rises during <span class="tex">t_{on}</span> and falls during <span class="tex">t_{off}</span>, because <span class="tex">v_L=L\,di_L/dt</span>. The two circuits below show the state in each interval.</p>
-    <p>The <strong>areas A and B are equal</strong>. If A were larger, the current would end each period higher than it started and would grow without limit.</p>
+    <p>Each circuit stands above its own part of the period. The current path is red, parts without current are grey.</p>
+    <p><strong>Left, switch on.</strong> The diode blocks. The inductor lies between source and output, so <span class="tex">v_L=V_d-V_o</span>. This is positive and the current rises.</p>
+    <p><strong>Right, switch off.</strong> The inductor current must continue, so it takes the path through the diode. Now <span class="tex">v_L=-V_o</span> and the current falls. The slopes follow from <span class="tex">v_L=L\,di_L/dt</span>.</p>
+    <p>The <strong>areas A and B are equal</strong>. If A were larger, the current would end each period higher than it started and would grow without limit. The figure is drawn for <span class="tex">D=0.5</span>; for another <span class="tex">D</span> the heights change, but the areas stay equal.</p>
     <p>The dashed line is the average inductor current. It equals the load current, <span class="tex">I_L=I_o</span>, because a capacitor carries no DC current in steady state.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Voltage and Current Waveforms">
   <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Voltage and Current Waveforms</h2></div></div>
-  <div class="body l-split" style="--fs:1.2">
+  <div class="body l-split" style="--fs:1.15">
     <div class="txt">
       <h3 class="t3">Assumptions:</h3>
       <ul><li class="t3"> Converter working under steady state (<span class="tex">I_{L}(0)=I_{L}(T)</span>) </li>
         <li class="t3"> Capacitor is large so that output voltage (<span class="tex">V_{o}</span>) is constant </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/63/Buck_chronogram.png" alt="Voltage and Current Waveforms" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/6/63/Buck_chronogram.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C4_buck_waveforms.svg" alt="Switch state, diode voltage, inductor voltage and inductor current of a buck converter over two periods" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p>The two assumptions make the analysis simple. In <strong>steady state</strong> every period looks like the one before, so <span class="tex">i_L(0)=i_L(T)</span>. With a <strong>large capacitor</strong> <span class="tex">V_o</span> is constant, so all voltages are steps and all currents are straight lines.</p>
-    <p>Read the diagram from top to bottom: switch state, voltages, current. It uses <span class="tex">V_i</span> for the input voltage. The black curve <span class="tex">V_D</span> is the voltage across the diode, the red curve is the inductor voltage. The yellow area equals the orange area.</p>
-    <p>In this example <span class="tex">t_{on}</span> is about one third of the period, so <span class="tex">V_o\approx V_i/3</span>, and <span class="tex">v_L</span> is <span class="tex">+\frac23V_i</span> for one third and <span class="tex">-\frac13V_i</span> for two thirds of the time.</p>
-    <p>The ripple of the current is <span class="tex">\Delta i_L=\dfrac{(V_d-V_o)\,D\,T_s}{L}</span>: a larger inductor or a higher frequency makes it smaller.</p>
+    <p>Read the figure from top to bottom. It is drawn for <span class="tex">D=0.4</span>.</p>
+    <ul>
+    <li><strong>Switch:</strong> on for <span class="tex">DT_s</span>, off for the rest of the period.</li>
+    <li><strong>Diode voltage</strong> <span class="tex">v_D</span>: equal to <span class="tex">V_d</span> while the switch is on and zero while the diode conducts. Its average is <span class="tex">V_o=DV_d</span>, here 40 % of <span class="tex">V_d</span>.</li>
+    <li><strong>Inductor voltage</strong> <span class="tex">v_L=v_D-V_o</span>: the same curve, moved down by <span class="tex">V_o</span>. So its average is zero, and area A equals area B. A is high and short, B is low and long.</li>
+    <li><strong>Inductor current:</strong> it rises during A, falls during B, and moves between <span class="tex">I_{min}</span> and <span class="tex">I_{max}</span> around <span class="tex">I_o</span>.</li>
+    </ul>
+    <p>The ripple is <span class="tex">I_{max}-I_{min}=\Delta i_L=\dfrac{(V_d-V_o)\,D\,T_s}{L}</span>: a larger inductor or a higher frequency makes it smaller.</p>
   </aside>
 </section>
 
@@ -495,7 +502,7 @@
 
 <section class="slide" data-title="Summary">
   <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Summary</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.05">
     <div class="txt">
       <ul><li class="t2"> Resistors and linear transistors burn the voltage difference </li>
         <li class="t2"> A switch chops the voltage: the average is <span class="tex">D V_d</span> </li>
@@ -503,9 +510,17 @@
         <li class="t2"> <span class="tex">V_o = D V_d</span>, <span class="tex">I_o = I_d / D</span>, <span class="tex">P_{in} = P_{out}</span> (ideal) </li></ul>
       <p class="t2">Next: can the same parts <em>increase</em> the voltage? (Boost)</p>
     </div>
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c4_why_switch.html?embed" title="Series resistor and switching converter with the same output voltage" allowfullscreen></iframe></div>
+    </div>
   </div>
   <aside class="notes">
     <p>Four sentences to remember. A resistor or a linear transistor pays for the voltage difference with heat. A switch chops the voltage instead, and the average follows the duty cycle. The inductor and the capacitor make it smooth, and the diode gives the inductor current a path when the switch is open. The converter then behaves like an ideal DC transformer.</p>
+    <p><strong>The figure</strong> gives both circuits the same task: 100 V source, 5 Ω load. Move the output voltage.</p>
+    <ul>
+    <li><strong>Above:</strong> the resistor takes the rest of the voltage and carries the full current. At 50 V it burns 500 W, as much as the load receives. The efficiency is always <span class="tex">V_o/V_d</span>, so at 10 V only 10 % arrive.</li>
+    <li><strong>Below:</strong> the switch is never between on and off. When it is on, it has no voltage; when it is off, it has no current. So its loss is zero in the ideal case, at every output voltage. Only the width of the pulses changes. A real converter for 50 V loses about 12 W.</li>
+    </ul>
     <p>The answer to the last question is yes. If the same parts are arranged in another order, so that the inductor sits at the input, the voltage rises.</p>
   </aside>
 </section>

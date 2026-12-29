@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A transformer on DC and on AC</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// linear core, 2 : 1 turns. DC: 100 V, L/R = 8 ms, switched on at 5 ms. AC: 100 V peak, 50 Hz, steady state. The window of 60 ms is shown in 7 s
+const T = 60, ON = 5, TAU = 8, W = 2 * Math.PI / 20;
+const F = { dc: [(u) => (u < ON ? 0 : 100), (u) => (u < ON ? 0 : 1 - Math.exp(-(u - ON) / TAU)), (u) => (u < ON ? 0 : 50 * Math.exp(-(u - ON) / TAU))], ac: [(u) => 100 * Math.sin(W * u), (u) => -Math.cos(W * u), (u) => 50 * Math.sin(W * u)] };
+Anim({ w: 700, h: 536,
+  controls: { m: { label: 'Source', options: { dc: 'DC', ac: 'AC' }, value: 'dc' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, dc = p.m === 'dc', [v1, ph, v2] = F[p.m], u = (10 + t / 7 * T) % T, on = !dc || u >= ON, f = ph(u); c1.tint(g, 0, 0, 700, 246, '#f7f7f8');
+    // --- core with two windings, source on the left, lamp on the right
+    const X = 262, Y = 42, w = 178, h = 178, q = 42, ya = 88, yb = 196, m = q / 2; g.line([[108, ya], [108, 62], [150, 62]], C.ink, 2.8); g.line([[108, 160], [108, yb], [X, yb]], C.orange, 3.2);
+    if (dc) { g.circle(150, 62, 4, C.ink); g.circle(198, 62, 4, C.ink); g.line([[150, 62], on ? [198, 62] : [190, 36]], C.ink, 3.4); g.line([[198, 62], [222, 62], [222, ya], [X, ya]], C.orange, 3.2); } else g.line([[150, 62], [222, 62], [222, ya], [X, ya]], C.orange, 3.2);
+    const xl = 590; g.line([[X + w + 26, ya], [xl, ya], [xl, 114]], C.orange, 3.2); g.line([[xl, 170], [xl, yb], [X + w + 26, yb]], C.orange, 3.2); g.core3d(X, Y, w, h, q);
+    if (Math.abs(f) > .02) { x.globalAlpha = Math.min(1, .15 + .85 * Math.abs(f)); for (const o of [13, 29]) g.line([[X + o, Y + o], [X + w - o, Y + o], [X + w - o, Y + h - o], [X + o, Y + h - o], [X + o, Y + o]], C.green, 1.4 + 2.4 * Math.abs(f)); const s = f > 0 ? 1 : -1; for (const [yy, d] of [[Y + m, s], [Y + h - m, -s]]) g.arrow(X + w / 2 - 15 * d, yy, X + w / 2 + 15 * d, yy, C.green, 3.4); x.globalAlpha = 1; }
+    g.text('Φ', X + w / 2 + 14, Y + h / 2 - 4, { size: 27, math: true, color: C.green, align: 'center' }); const ys = (n) => Array.from({ length: n }, (_, k) => ya + 6 + 96 * k / n); g.turns(X, X + q, ys(8)); g.turns(X + w - q, X + w, ys(4), { from: 'right' });
+    if (dc) { g.circle(108, 124, 34, '#fff', C.ink, 2.8); g.text('+', 108, 110, { size: 23, align: 'center' }); g.text('−', 108, 138, { size: 23, align: 'center' }); } else c1.ac(g, 108, 124, 34); g.text('v_1', 62, 124, { size: 26, math: true, color: C.blue, align: 'right' });
+    const glow = dc ? (v2(u) / 50) ** 2 : 1; c1.glow(g, xl, 142, 84, .9 * glow, '255,200,40'); g.circle(xl, 142, 29, c1.mix('#e5e7eb', '#ffe08a', glow), C.ink, 2.8); for (const s of [-1, 1]) g.line([[xl - 20.5, 142 - 20.5 * s], [xl + 20.5, 142 + 20.5 * s]], C.ink, 2.4); g.text('v_2', xl + 42, 142, { size: 26, math: true, color: C.blue }); g.text(glow > .12 ? 'lamp on' : 'lamp off', xl, 222, { size: 20, bold: glow <= .12, align: 'center', color: glow > .12 ? '#b45309' : C.red });
+    // --- waveforms with a common time
+    [['v_1 (V)', v1, dc ? [0, 120] : [-120, 120], C.blue, 100], ['Φ', ph, dc ? [0, 1.2] : [-1.2, 1.2], C.green, 0], ['v_2 (V)', v2, dc ? [0, 60] : [-60, 60], C.blue, 50]].forEach(([n, fn, r, c, tick], j) => {
+      const y = 278 + 88 * j, a = g.axes(96, y, 556, 54, [0, T], r, j === 2 ? 't' : ''); g.text(n, 82, y - 8, { size: 21, math: true, color: c, align: 'right' }); if (tick) { g.line([[91, a.Y(tick)], [101, a.Y(tick)]], C.ink, 1.4); g.text(tick + '', 84, a.Y(tick) + (dc ? 6 : 8), { size: 16, align: 'right' }); }
+      if (dc && j !== 1) g.line([a.at(0, 0), a.at(ON, 0), a.at(ON, fn(ON)), ...Array.from({ length: 200 }, (_, i) => { const z = ON + (T - ON) * i / 199; return a.at(z, fn(z)); })], c, 3.2); else a.plot(fn, c, 3.2);
+      a.cursor(u); a.dot(u, fn(u), c);
+      if (dc && j === 1) g.text('constant: no change', 640, a.Y(1) + 20, { size: 18, align: 'right', color: C.green }); if (dc && j === 2) g.text('no voltage', 640, a.Y(12) - 14, { size: 18, align: 'right', color: C.red });
+    }); g.text('60 ms', 634, dc ? 526 : 516, { size: 17, align: 'center' });
+  },
+  info: (p) => (p.m === 'dc' ? 'v₂ needs a <b>changing</b> flux. On DC there is only a short pulse when the switch closes.' : 'The flux changes all the time, so v₂ has the same shape as v₁ and <b>half its size</b> (2 : 1 turns).') });
+</script>
+</body>
+</html>

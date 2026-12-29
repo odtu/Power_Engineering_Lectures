@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three ways to make the middle voltage level</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// NPC, flying capacitor and H-bridge with the same three levels +E, 0, −E; every blocking switch holds E. Current lags the reference by 30°
+const TAU = 2 * Math.PI, MF = 9, PHI = Math.PI / 6, level = (u, m) => { const r = m * Math.sin(u), c = 2 * Math.abs(((u / TAU * MF) % 1 + 1) % 1 - .5); return r > c ? 1 : r < -c ? -1 : 0; };
+let key = '', W; const wave = (m) => { if (key === m) return W; key = m; const S = []; let q; for (let k = 0; k < 7200; k++) { const u = (k + .5) / 7200 * TAU, z = level(u, m); if (z !== q) S.push([k / 7200 * TAU, z]); q = z; } return (W = S); };
+Anim({ w: 1220, h: 500,
+  controls: { mode: { label: 'Output', options: { pwm: 'PWM', P: '+E', O: '0', N: '−E' }, value: 'pwm' }, m: ['Modulation m', .3, 1, .05, .9, ''] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, u = (.3 * t) % TAU, S = wave(p.m), auto = p.mode === 'pwm', st = auto ? C11.at(S, u) : { P: 1, O: 0, N: -1 }[p.mode], i = Math.sin(u - PHI), f = i >= 0, s = 65 * t, k = .35 + .65 * Math.abs(i), alt = auto ? S.filter((q) => q[0] <= u && q[1] === 0).length % 2 : Math.floor(t / 2.5) % 2;
+    const panel = (X, w, c, s1) => { x.fillStyle = c; x.beginPath(); x.roundRect(X, 0, w, 372, 10); x.fill(); g.text(s1, X + 16, 20, { size: 20, bold: true, color: C.grey }); }; panel(0, 806, '#f5f5f6', 'Common dc source'); panel(818, 402, '#eef2f9', 'Separate dc sources');
+    const yt = 66, yb = 330, h = 66, Y = [0, 1, 2, 3, 4].map((n) => yt + n * h), ym = Y[2], src = 'E', hot = C.purple;
+    const leg = (X, on, title, say) => { // dc link with midpoint O, leg with four switches, output A
+      const xd = X + 58, xl = X + 262, xo = X + 366; g.line([[xd, yt], [xl, yt]], C.ink, 2.4); g.line([[xd, yb], [xl, yb]], C.ink, 2.4); C11.el(g, 'C', xd, yt, xd, ym); C11.el(g, 'C', xd, ym, xd, yb); g.text('E', xd - 24, (yt + ym) / 2, { math: true, size: 21, color: C.blue, align: 'right' }); g.text('E', xd - 24, (ym + yb) / 2, { math: true, size: 21, color: C.blue, align: 'right' }); g.text('O', xd - 10, ym, { math: true, size: 21, align: 'right' });
+      on.forEach((o, n) => { C11.valve(g, xl, Y[n], Y[n + 1], !!o); g.text('S_' + (n + 1), xl - 12, (Y[n] + Y[n + 1]) / 2, { math: true, size: 20, align: 'right', color: o ? C.green : C.ink, bold: !!o }); }); g.line([[xl, ym], [xo, ym]], C.ink, 2.4); C11.dots(g, [xd, yt], [xd, yb], [xd, ym], [xl, Y[1]], [xl, ym], [xl, Y[3]]); g.circle(xo, ym, 5, '#fff', C.ink, 2.2); g.text('A', xo + 2, ym + 24, { math: true, size: 21, align: 'center' });
+      g.text(title, X + 180, 48, { size: 21, bold: true, align: 'center' }); g.text(say, X + 200, 352, { size: 19, align: 'center', color: st === 0 ? hot : C.ink, bold: st === 0 }); return { xd, xl, xo };
+    };
+    const T = (xl, n) => C11.way(xl, Y[n], Y[n + 1], false), Q = (xl, n) => C11.way(xl, Y[n], Y[n + 1], true), rev = (q) => [...q].reverse(), run = (q) => C11.path(g, f ? q : rev(q), s, k);
+    // --- diode clamped. Paths are written for a current out of A; for the other direction the partner device conducts
+    { const on = [st === 1, st >= 0, st <= 0, st === -1], { xd, xl, xo } = leg(0, on, 'Diode-clamped', st === 0 ? '0: two diodes clamp A to the midpoint' : st > 0 ? '+E: A joins the upper rail' : '−E: A joins the lower rail'), xc = 146, c = (y0, a) => { g.line([[xc, y0], [xc, ym]], st === 0 ? hot : C.ink, 2.4); C11.el(g, 'D', ...(a ? [xc, y0, xl - 40, y0] : [xl - 40, y0, xc, y0]), { c: st === 0 ? hot : C.ink }); g.line([[xl - 40, y0], [xl, y0]], st === 0 ? hot : C.ink, 2.4); }; g.line([[xd, ym], [xc, ym]], st === 0 ? hot : C.ink, 2.4); c(Y[1], true); c(Y[3], false); C11.dots(g, [xc, ym]);
+      run(st === 1 ? [[xd, yt], ...(f ? [...T(xl, 0), ...T(xl, 1)] : [...Q(xl, 0), ...Q(xl, 1)]), [xo, ym]] : st === 0 ? (f ? [[xd, ym], [xc, ym], [xc, Y[1]], [xl, Y[1]], ...T(xl, 1), [xo, ym]] : [[xd, ym], [xc, ym], [xc, Y[3]], [xl, Y[3]], ...rev(T(xl, 2)), [xo, ym]]) : [[xd, yb], ...(f ? [...rev(Q(xl, 3)), ...rev(Q(xl, 2))] : [...rev(T(xl, 3)), ...rev(T(xl, 2))]), [xo, ym]]); }
+    // --- flying capacitor: 0 with S1, S3 (+2E − E) or S2, S4 (−0 + E), used in turn
+    { const on = st === 1 ? [1, 1, 0, 0] : st === -1 ? [0, 0, 1, 1] : alt ? [1, 0, 1, 0] : [0, 1, 0, 1], chg = st === 0 ? (!!alt === f ? 'charges' : 'discharges') : '', { xd, xl, xo } = leg(406, on, 'Capacitor-clamped', st === 0 ? `0: E of the capacitor ${alt ? 'is subtracted' : 'is added'}, it ${chg}` : st > 0 ? '+E: A joins the upper rail' : '−E: A joins the lower rail'), xc = 560, c = st === 0 ? hot : C.ink; g.line([[xl, Y[1]], [xc, Y[1]]], c, 2.4); g.line([[xl, Y[3]], [xc, Y[3]]], c, 2.4); C11.el(g, 'C', xc, Y[1], xc, Y[3], { c }); g.text('E', xc - 24, ym, { math: true, size: 21, color: C.blue, align: 'right' }); g.text('+', xc + 16, ym - 20, { size: 19, color: C.blue, align: 'center' });
+      run(st === 1 ? [[xd, yt], ...(f ? [...T(xl, 0), ...T(xl, 1)] : [...Q(xl, 0), ...Q(xl, 1)]), [xo, ym]] : st === -1 ? [[xd, yb], ...(f ? [...rev(Q(xl, 3)), ...rev(Q(xl, 2))] : [...rev(T(xl, 3)), ...rev(T(xl, 2))]), [xo, ym]] : alt ? [[xd, yt], ...(f ? T(xl, 0) : Q(xl, 0)), [xc, Y[1]], [xc, Y[3]], [xl, Y[3]], ...rev(f ? Q(xl, 2) : T(xl, 2)), [xo, ym]] : [[xd, yb], ...rev(f ? Q(xl, 3) : T(xl, 3)), [xc, Y[3]], [xc, Y[1]], [xl, Y[1]], ...(f ? T(xl, 1) : Q(xl, 1)), [xo, ym]]); }
+    // --- one H-bridge of the cascade
+    { const A = st === 1 ? 1 : st === -1 ? 0 : alt, B = st === 1 ? 0 : st === -1 ? 1 : alt; C11.bridge(g, { xs: 876, xa: 966, xb: 1146, yt, yb, A, B, i, s, imax: 1, names: ['S_1', 'S_4', 'S_3', 'S_2'], vd: 'E' }); g.line([[966, ym], [1146, ym]], C.ink, 2.4); g.poly([[1022, ym - 17], [1090, ym - 17], [1090, ym + 17], [1022, ym + 17]], '#fff', C.ink, 2.4); g.text('load', 1056, ym, { size: 18, align: 'center' }); for (const q of [[[966, ym], [1022, ym]], [[1090, ym], [1146, ym]]]) C11.path(g, f ? q : rev(q), s, k); g.text('Cascaded H-bridge', 1056, 48, { size: 21, bold: true, align: 'center' }); g.text(st === 0 ? `0: both ends of the load on the ${A ? 'upper' : 'lower'} rail` : st > 0 ? '+E: the source of this bridge' : '−E: the same source, reversed', 1020, 352, { size: 19, align: 'center', color: st === 0 ? hot : C.ink, bold: st === 0 }); }
+    // --- the common output voltage
+    const a = g.axes(110, 392, 1060, 96, [0, TAU], [-1.12, 1.12], '', ''); x.globalAlpha = auto ? 1 : .3; a.plot((q) => p.m * Math.sin(q), C.ink, 2.2); a.plot((q) => .8 * Math.sin(q - PHI), C.red, 2.2); C11.steps(g, a, [...S, [TAU, 0]], C.blue, 2.6); x.globalAlpha = 1; [['+E', 1], ['0', 0], ['−E', -1]].forEach(([q, v]) => g.text(q, 98, a.Y(v), { size: 18, align: 'right', color: !auto && v === st ? hot : C.ink })); g.text('v_A', 40, a.Y(.35), { math: true, size: 22, color: C.blue, align: 'center' }); g.text('i_A', 40, a.Y(-.45), { math: true, size: 22, color: C.red, align: 'center' }); a.cursor(u); a.dot(u, i * .8, C.red); if (auto) a.dot(u, st, C.blue);
+  },
+  info: () => 'The three circuits make the same voltage, and every open switch holds only <b>E</b>. They differ in where the <b>middle level</b> comes from.',
+});
+</script>
+</body>
+</html>

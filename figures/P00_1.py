@@ -37,7 +37,3 @@ def hvf():
     n = np.array([5, 7, 11, 13, 17, 19]); f, ax = plot(8, 5.2, 'Harmonic order $n$', '$V_n/n$ (% of $V_1$)'); ax.bar(range(6), 100 / n ** 2, color=RED, width=.6); ax.set_xticks(range(6)); ax.set_xticklabels(n)
     for k, q in enumerate(n): ax.text(k, 100 / q ** 2 + .08, f'{100 / q ** 2:.1f}', ha='center', color=RED)
     N = np.array([k for k in range(5, 2000) if k % 6 in (1, 5)]); h = np.sqrt(np.sum(1. / N ** 4)); ax.text(5.4, 3.6, f'six-step inverter:\nHVF = {h:.3f}', ha='right', fontsize=20); print('HVF', h); return f
-
-@fig('EE464/P00_to_be_continued')
-def tbc():
-    f, ax = canvas(9, 3.2, (0, 10), (0, 3.5)); ax.text(4.4, 1.75, 'To be continued', fontsize=44, color=RED, ha='center', va='center', fontweight='bold'); wire(ax, (8.2, 1.7), (9.7, 1.7), color=RED, lw=6, head=True); return f

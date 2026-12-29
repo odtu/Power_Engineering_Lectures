@@ -1,7 +1,15 @@
 ## 2. Review
-Read the table across. In every circuit something pushes, something flows, and something limits the flow. For the magnetic circuit these are the MMF $NI$, the flux $\Phi$ and the reluctance $\mathcal{R}$.
+Three circuits, one law. In every circuit something pushes, something limits, and something flows:
 
-Each quantity also has a local version, per metre or per square metre: $H$ belongs to the MMF as $E$ belongs to the voltage, and $B$ belongs to the flux as $J$ belongs to the current. Today we use $H$ and $B$, because the material only knows these two. Permeability plays the part of conductivity.
+$$\text{flow} = \frac{\text{push}}{\text{limit}}: \qquad I = \frac{V}{R}, \qquad \Phi = \frac{\mathcal F}{\mathcal R}$$
+
+Move the first slider to 200 %. The pressure, the voltage and the MMF double, and so do the three flows. Then make the limit larger: the pipe becomes narrower, the resistance larger and the air gap longer. All three flows become smaller by the same factor.
+
+There is one difference. Water and charge really move along the circuit. Nothing moves around the core. The flux is only a state of the iron, so a constant flux in the core needs no power.
+
+The last line gives the local version, per square metre and per metre: $B = \mu H$ belongs to the flux as $J = \sigma E$ belongs to the current. Today we use $H$ and $B$, because the material only knows these two. Permeability plays the part of conductivity.
+
+The reluctance in the figure is that of the gap alone. The iron is neglected.
 
 ## 3. Ampere's Law
 A current makes a magnetic field that closes around it in circles. If you walk once around the wire and add up $H$ along the way, the sum equals the current you have enclosed. The size and shape of the path do not matter.
@@ -11,11 +19,13 @@ Around a straight wire $H$ is constant on a circle of radius $r$, so $H \cdot 2\
 For the direction, point the right thumb along the current: the fingers curl along $H$. In the figure the current goes up, so the field runs anticlockwise when you look from above.
 
 ## 4. Ampere's Law
+The figure is a cut through the core. The path $C$ runs in the middle of the iron. The coloured area is the surface inside the path. The current goes through this area five times, once with every turn, always into the page. So the enclosed current is $5 \cdot 10 = 50$ A, not 10 A. This is why the number of turns appears in $\mathcal F = NI$. The wires on the outer side carry the same current back, but they are outside the path.
+
 In a core with constant cross-section Ampere's law reads $Hl = NI$. Put in $H = B/\mu$ and $B = \Phi/A$:
 
 $$NI = \Phi\,\frac{l}{\mu A} = \Phi\,\mathcal{R}$$
 
-This has the form of Ohm's law, with $\mathcal{F} = NI$ in the place of the voltage. The unit of $\mathcal{F}$ is the ampere (often written ampere-turn), the unit of $\mathcal{R}$ is A/Wb.
+**Click 1.** This has the form of Ohm's law, with $\mathcal{F} = NI$ in the place of the voltage. The unit of $\mathcal{F}$ is the ampere (often written ampere-turn), the unit of $\mathcal{R}$ is A/Wb.
 
 The advantage is practical: you may use all you know about series and parallel resistors, voltage dividers and node equations to solve a core with several limbs and gaps.
 
@@ -77,7 +87,20 @@ Look at the size of the numbers. A field of 2000 A/m drives good iron well into 
 
 Air never saturates. The line continues straight for any field we can make.
 
-## 12. Non-Linear B-H Characteristics
+## 12. Magnetization: What Iron Does
+Every iron atom is a small magnet. In a region called a domain all atoms point the same way. In a fresh piece of iron the domains point in all directions, so outside you notice nothing.
+
+**Click 1.** The winding makes $H$. The iron answers with $M$, the sum of all its small magnets per volume. Both together give $B$. In air $M = 0$ and $B = \mu_0 H$ is left.
+
+**Click 2.** At 200 A/m the field of the winding alone would give 0.00025 T. With the iron it is 0.79 T, about 3000 times more. Almost all of $B$ comes from the domains. The current only turns them.
+
+**Click 3.** Move the slider to 3000 A/m. Nearly all arrows point to the right. No more domains are left to turn, so $M$ cannot grow, and $B$ rises only as slowly as in air. This is saturation. For electrical steel it begins at about 1.5 to 2 T.
+
+**Click 4.** From $\mu_0\mu_r H = \mu_0(H + M)$ follows $\mu_r$. In the figure it falls from 4000 for a very small field to about 400 at 3000 A/m.
+
+In real iron the domains do not only turn. First those that already point in the right direction grow at the cost of the others. The curve here has no hysteresis; what happens when $H$ is taken away again is a subject of the next lecture.
+
+## 13. Non-Linear B-H Characteristics
 Iron consists of small magnetic domains. A small field turns many of them into its own direction, so $B$ rises steeply. When most of them are aligned, more current brings little. The iron is saturated, for electrical steel at about 1.5 to 2 T, and from there the curve climbs only with the slope of air.
 
 A curve has two slopes at each point:
@@ -87,14 +110,14 @@ A curve has two slopes at each point:
 
 In saturation the second falls much faster than the first.
 
-## 13. Saturation, live
+## 14. Saturation, live
 The core has no gap, 200 turns and saturating iron. At 4 A the field is $H = 200 \cdot 4/0.5 = 1600$ A/m and $B = 1.47$ T. The apparent relative permeability has dropped from 4000 to about 730.
 
 Raise the current to 8 A. The field doubles to 3200 A/m, and $B$ moves only to 1.54 T. The two inductances behave differently: $\lambda/i$ falls slowly, $d\lambda/di$ falls almost to nothing.
 
 Now add an air gap. The operating point moves back down to the linear part, because the gap takes most of the MMF. This is how gapped inductors avoid saturation.
 
-## 14. Faraday's Law of Induction
+## 15. Faraday's Law of Induction
 A magnetic field that changes in time creates an electric field that closes around it. The differential form says this for one point, the integral form for a whole loop: the voltage around a closed path equals the rate at which the flux through it changes.
 
 Two details are worth a second look. Only the change counts; a constant flux of any size induces nothing. And the loop does not have to be a wire. The electric field also exists in the iron itself, where it drives eddy currents.
@@ -103,7 +126,7 @@ Generators, transformers and induction motors all live from this one equation. T
 
 In the figure $\vec B$ points up and grows. By the right-hand rule the positive direction around the contour is anticlockwise, seen from above. The minus sign turns it around: $\vec E$ runs clockwise. Put a wire along $C$, and the current it drives makes a field pointing down, against the growth.
 
-## 15. Faraday's Law of Induction
+## 16. Faraday's Law of Induction
 For one turn, $e = -d\Phi/dt$. For a flat turn in a uniform field $\Phi = BA\cos\theta$, so the flux can change in three ways: $B$ changes, the area $A$ changes, or the angle $\theta$ changes.
 
 The minus sign is Lenz's law. It tells the direction: a current driven by the induced voltage makes a flux against the change. In circuit calculations we usually choose the polarity marks so that the sign is built in, and write $v = d\Phi/dt$ with the plus sign where the current enters.
@@ -112,17 +135,20 @@ The figure shows one turn. The flux rises by 2 mWb in 2 ms: $e = -1$ V. It stays
 
 **Click 1.** Both shaded areas are $2\ \text{mVs} = 2$ mWb. A fast change gives a high voltage for a short time, a slow one a low voltage for a long time, and the area is always the change of the flux.
 
-## 16. Ways to generate voltage in a coil
-All four are the same law, only the reason for the change differs.
+## 17. Ways to generate voltage in a coil
+All four are the same law, $e = -d\Phi/dt$. Only the reason for the change differs. Choose the case with the buttons. The blue line on the flux curve is its slope; with the sign reversed it is the voltage. The green colour in the coil shows how much flux passes through it.
 
-- **Flux varies in time**, coil at rest: transformers. The voltage is called transformer voltage.
-- **Conductor moves in a constant field**: $e = Blv$ for a straight wire that cuts the field at right angles. This is called motional voltage.
-- **Rotation**: the flux through the turn varies as $\cos\omega t$, so the voltage varies as $\sin\omega t$. This is how almost all electrical energy is generated.
-- **Deformation**: if the coil area shrinks or grows in the field, the flux changes too. It is rare in machines, but it is a good test of whether you have understood the law.
+**Click 1. Field varies**, the coil is at rest: transformers. The voltage is called transformer voltage. It is zero at the moment when the flux is largest.
 
-Each click adds one picture: an alternating field through a resting coil, a bar on rails, a turn between two poles, a ring that is squeezed. In the last three the field itself is constant. Ask each time what happens to the flux through the loop.
+**Click 2. Conductor moves** in a constant field: $e = Blv$ for a straight wire that cuts the field at right angles. The area grows evenly, so the flux is a straight line and the voltage is constant. When the bar comes back, the sign changes. This is called motional voltage.
 
-## 17. Moving Conductor: e = Blv
+**Click 3. Rotation:** the flux through the turn is a sine of the angle, so the voltage is a cosine. This is how almost all electrical energy is generated.
+
+**Click 4. Area changes:** if the coil is squeezed in the field, the flux changes too. It is rare in machines, but it is a good test of whether you have understood the law.
+
+The values belong to one turn with a peak flux of 1 mWb and a period of 20 ms. A coil with $N$ turns gives $N$ times the voltage.
+
+## 18. Moving Conductor: e = Blv
 The bar slides on two rails and closes a loop. The field $B$ points towards you and is constant. The flux through the loop is $B$ times the area $l\,x$.
 
 **Click 1.** In the time $dt$ the bar moves by $v\,dt$, and the area grows by the dark strip $l\,v\,dt$. $B$ and $l$ are constants and come out of the derivative.
@@ -133,7 +159,7 @@ The bar slides on two rails and closes a loop. The field $B$ points towards you 
 
 **Direction.** The flux towards you grows, so the current makes a field away from you: it runs clockwise, down in the bar. The force on this current points to the left, against $v$. You have to push, and your mechanical work becomes electrical energy. This is a generator.
 
-## 18. Faraday's Law of Induction
+## 19. Faraday's Law of Induction
 Each of the $N$ turns surrounds the same flux and gives $d\Phi/dt$. The turns are in series, so their voltages add:
 
 $$V_{coil} = N\frac{d\Phi}{dt} = \frac{d\lambda}{dt}$$
@@ -144,28 +170,28 @@ Turned around, the equation says that the voltage fixes the flux: $\lambda$ is t
 
 **The figure** is the example. The voltage is largest where the flux crosses zero, since there the flux is steepest. At the peak of the flux the slope is zero, and so is the voltage. The voltage leads the flux by a quarter period, 5 ms.
 
-## 19. Flux Linkage
+## 20. Flux Linkage
 Flux linkage counts how much flux is caught, turn by turn. If the same flux passes through all turns, $\lambda = N\Phi$. The unit is the weber, and people often say weber-turn to make clear that $N$ is included.
 
 In the drawing the current goes up at the front of each turn. By the right-hand rule the field points to the left inside the coil and returns to the right outside.
 
 Look closely at the lines near the ends. The inner lines pass through all four turns, but some lines leave the coil between two turns and link only a part of them. For such a coil $\lambda$ is the sum of the fluxes of the single turns. An iron core holds the flux together, and then $N\Phi$ is a very good approximation.
 
-## 20. Kircchoff's Voltage Law
+## 21. Kircchoff's Voltage Law
 The first law belongs to a node: no charge collects there, so what flows in flows out, $a+b+c+d = e+f$.
 
 The second law belongs to a loop: go around once, count every voltage with its sign, and you return to the same potential. In the drawing all voltages are marked in the same sense, so their sum is zero. At least one of them must then be negative.
 
 The hidden condition of the second law is that no changing flux passes through the loop. For ordinary circuits this is a good approximation, and the next slide shows where it breaks.
 
-## 21. Kircchoff's Voltage Law Out!
+## 22. Kircchoff's Voltage Law Out!
 If a changing flux passes through a loop, the electric field around it does not add up to zero. It adds up to $-d\Phi/dt$. Faraday's law is the general one, and Kirchhoff's voltage law is the special case with no changing flux.
 
 In the lectures of Walter Lewin two voltmeters are connected to the same two points of a circuit and show different values. Each voltmeter forms its own loop with its leads, and the loops enclose different amounts of changing flux.
 
 In circuit theory we save Kirchhoff's law with a trick. We put the changing flux into an element, the inductor, and count its $L\,di/dt$ as a voltage drop. Outside this element the law then works again.
 
-## 22. Two Voltmeters, the Same Two Points
+## 23. Two Voltmeters, the Same Two Points
 This is the experiment of the linked lectures. Two resistors form a loop around a coil whose flux grows by 1 Wb per second, away from you. All wires are ideal. Both voltmeters are connected to the same points A and B, with the plus terminal at A.
 
 The induced current opposes the growth, so its own flux points towards you, and it runs anticlockwise: from B up through the 900 Ω to A, then down through the 100 Ω.

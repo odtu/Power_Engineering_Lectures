@@ -39,6 +39,7 @@
   body.embed .vis{min-height:0} body.embed #svgM{height:100%} body:not(.embed) .plot{min-height:260px}
   .explain{min-height:62px} #nBtns button{padding-left:10px;padding-right:10px}
   body.embed.tabT #sSpeed,body.embed:not(.tabT) #sCur{display:none}
+  body.embed .extra{display:none}
 </style>
 <script src="../js/embed.js"></script>
 </head>
@@ -53,7 +54,7 @@
 
   <div class="vis"><svg id="svgM" viewBox="0 0 540 470" role="img" aria-label="Rotor with coils, commutator and brushes between two poles"></svg></div>
   <div class="curves">
-    <div class="tabs"><button id="tabE">Voltage at the brushes</button><button id="tabT">Torque</button></div>
+    <div class="tabs" id="viewTabs"><button id="tabE">Voltage at the brushes</button><button id="tabT">Torque</button></div>
     <div class="plot"><svg id="svgT" role="img" aria-label="Coil and brush waveforms versus rotor angle"></svg></div>
   </div>
   <div class="info">
@@ -65,8 +66,8 @@
     <button id="bGo" class="main">▶ Rotate</button>
     <div class="buttons" id="nBtns">
       <span class="lbl">Coils</span>
-      <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
-      <button data-n="4">4</button><button data-n="6">6</button><button data-n="12">12</button>
+      <button data-n="1">1</button><button data-n="2">2</button><button data-n="3" class="extra">3</button>
+      <button data-n="4">4</button><button data-n="6" class="extra">6</button><button data-n="12">12</button>
     </div>
     <div class="buttons" id="fieldBtns">
       <span class="lbl">Field</span><button data-f="u">Uniform</button><button data-f="s">Pole shoes</button>
@@ -92,7 +93,7 @@
 (function () {
   // ---------- page and drawing helpers (SVG as text, one unit = one pixel in the slide) ----------
   const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), EMB = q.has('embed');
-  if (EMB) document.body.classList.add('embed');
+  if (EMB) { document.body.classList.add('embed'); $('morebox').append($('fieldBtns'), $('viewTabs')); }
   $('more').onclick = () => $('more').classList.toggle('on', $('morebox').classList.toggle('open'));
   const D2R = Math.PI / 180, r1 = v => Math.round(v * 10) / 10;
   const sb = (a, b, c = '') => `${a}<tspan dy="4" font-size="80%">${b}</tspan><tspan dy="-4">${c || '&#8203;'}</tspan>`;

@@ -35,7 +35,7 @@ Anim({
     const a = g.axes(520, 50, 430, 320, [0, T * 1000], [-3.2, 3.2], 't (ms)', 'e'), now = (tr % T) * 1000, t0 = tr - tr % T;
     for (const y of [1, -1]) { g.line([a.at(0, y), a.at(60, y)], C.light, 1.2, [4, 5]); g.text(y > 0 ? '1' : '−1', 508, a.Y(y), { align: 'right', size: 16 }); }
     for (let k = 0; k < 3; k++) { a.plot((x) => e(k, t0 + x / 1000), col[k], 2.6); a.dot(now, e(k, tr), col[k]); }
-    a.cursor(now); for (const q of [20, 40]) a.tick(q, q);
+    a.cursor(now); const low = (u, s) => { g.line([[a.X(u), a.Y(0) - 4], [a.X(u), a.Y(0) + 4]], C.ink, 1.4); g.text(s, a.X(u), 385, { size: 17, align: 'center' }); }; for (const q of [0, 20, 40, 60]) low(q, q);
     for (let k = 0; k < 3; k++) g.text('e_' + 'abc'[k], 560 + 60 * k, 412, { math: true, color: col[k], size: 23 });
   },
   info: (p) => { const f = p.P * p.n / 120; return `f = p n / 120 = ${p.P} · ${p.n} / 120 = <b>${f.toFixed(1)} Hz</b>. The voltage grows with I<sub>f</sub> and with f: E<sub>f</sub> = <b>${(p.If * f / 50).toFixed(2)}</b> (1 = at 50 Hz, I<sub>f</sub> = 1). Shown 100 times slower.`; },

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three-phase transformer under load: regulation and efficiency</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// Nameplate of the lecture: 100 kVA, 11000/415 V, Dyn11, load loss 1750 W, no-load loss 145 W, u_k = 3.88 %. One phase, wye, LV side.
+const S = 1e5, VL = 415, V2 = VL / Math.sqrt(3), IN = S / (Math.sqrt(3) * VL), P0 = 145, PK = 1750, R = PK / 3 / IN ** 2, Z = .0388 * V2 / IN, X = Math.sqrt(Z * Z - R * R);
+const PF = [[.6, 1], [.7, 1], [.8, 1], [.9, 1], [1, 1], [.9, -1], [.8, -1], [.7, -1], [.6, -1]], num = (v, d) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+function solve(load, [c, s]) { const I = IN * load / 100, sn = Math.sqrt(1 - c * c) * s, re = V2 + I * (R * c + X * sn), im = I * (X * c - R * sn), V1 = Math.hypot(re, im), out = 3 * V2 * I * c, cu = 3 * I * I * R; return { I, c, sn, re, im, V1, reg: (V1 - V2) / V2 * 100, out, cu, eta: load ? out / (out + cu + P0) * 100 : 0 }; }
+Anim({ w: 1000, h: 520, still: true,
+  controls: { load: ['Load current', 5, 125, 5, 100, ' %'], pf: ['Power factor', 0, 8, 1, 2, ''] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, q = solve(p.load, PF[p.pf]), CORE = '#8a5a2b';
+    const tint = (a, b, w, h, c) => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); };
+    // --- one phase of the circuit
+    tint(0, 0, 575, 218, '#f7f7f8'); g.text('One of three phases, seen from the 415 V side', 18, 22, { size: 19, bold: true });
+    const y0 = 84, y1 = 184, ym = (y0 + y1) / 2, w = 2.6;
+    const res = (a, y, c) => { const z = [[a, y]]; for (let i = 0; i < 6; i++) z.push([a + 5 + 10 * i, y + (i % 2 ? 10 : -10)]); z.push([a + 60, y]); g.line(z, c, 3); }, ind = (a, y, c) => g.line(Array.from({ length: 65 }, (_, i) => [a + i / 64 * 60, y - 13 * Math.abs(Math.sin(i / 64 * 4 * Math.PI))]), c, 3);
+    g.line([[52, y0], [225, y0]], C.ink, w); g.line([[285, y0], [335, y0]], C.ink, w); g.line([[395, y0], [505, y0], [505, y1], [52, y1], [52, y0]], C.ink, w);
+    g.line([[126, y0], [126, y1]], C.ink, w); g.poly([[115, ym - 27], [137, ym - 27], [137, ym + 27], [115, ym + 27]], '#fff', CORE, 3); g.circle(126, y0, 4.5, C.ink); g.circle(126, y1, 4.5, C.ink); g.text('core loss', 146, ym - 3, { size: 18, color: CORE }); g.text(num(P0 / 3, 0) + ' W', 146, ym + 21, { size: 19, bold: true, color: CORE });
+    res(225, y0, C.orange); ind(335, y0, C.green); g.text('R_{eq}', 255, y0 - 34, { size: 22, math: true, color: C.orange, align: 'center' }); g.text(num(R * 1e3, 1) + ' mΩ', 255, y0 + 27, { size: 18, align: 'center' }); g.text('X_{eq}', 365, y0 - 34, { size: 22, math: true, color: C.green, align: 'center' }); g.text(num(X * 1e3, 1) + ' mΩ', 365, y0 + 27, { size: 18, align: 'center' });
+    g.circle(52, ym, 24, '#fff', C.ink, 2.4); g.line(Array.from({ length: 31 }, (_, i) => [39 + 26 * i / 30, ym - 8 * Math.sin(i / 30 * 2 * Math.PI)]), C.ink, 2.2); g.text('V′_1 = ' + num(q.V1, 1) + ' V', 18, y0 - 24, { size: 20, color: C.purple, bold: true });
+    g.poly([[486, ym - 30], [524, ym - 30], [524, ym + 30], [486, ym + 30]], '#fff', C.ink, 2.6); g.text('Load', 505, ym, { size: 16, align: 'center' }); g.arrow(420, y0 - 14, 470, y0 - 14, C.red, 3); g.text('I_2 = ' + num(q.I, 1) + ' A', 412, y0 - 36, { size: 20, color: C.red, bold: true }); g.text('V_2 = ' + num(V2, 1) + ' V', 474, ym, { size: 20, color: C.blue, bold: true, align: 'right' });
+
+    // --- phasors: only the tips, 12 px = 1 V
+    tint(0, 230, 575, 290, '#f7f7f8'); g.text('Phasors, enlarged at the tips', 18, 252, { size: 19, bold: true }); g.line([[26, 494], [50, 494]], C.ink, 3); for (const e of [26, 50]) g.line([[e, 488], [e, 500]], C.ink, 1.5); g.text('2 V', 58, 494, { size: 17 });
+    const k = 12, xt = 330, yt = 412, ox = xt - k * V2, tip = [ox + k * q.re, yt - k * q.im], a = [xt + k * q.I * R * q.c, yt - k * q.I * R * q.sn * 1]; // I R lies along I
+    const xl = 26, yl = yt - (yt - tip[1]) * (xl - ox) / (tip[0] - ox); a[1] = yt + k * q.I * R * q.sn;
+    g.arrow(xl, yt, xt, yt, C.blue, 3.6); g.arrow(xl, yl, tip[0], tip[1], C.purple, 3.6); for (const y of [yt, yl]) { x.fillStyle = '#f7f7f8'; x.fillRect(xl + 14, y - 8, 8, 16); g.line([[xl + 10, y + 8], [xl + 18, y - 8]], C.ink, 1.6); g.line([[xl + 18, y + 8], [xl + 26, y - 8]], C.ink, 1.6); }
+    g.arrow(xt, yt, a[0], a[1], C.orange, 4); g.arrow(a[0], a[1], tip[0], tip[1], C.green, 4);
+    const rad = k * q.V1, end = Math.atan2(yt - tip[1], tip[0] - ox); g.line(Array.from({ length: 31 }, (_, i) => { const e = end * i / 30; return [ox + rad * Math.cos(e), yt - rad * Math.sin(e)]; }), C.grey, 1.6, [6, 5]);
+    const xe = ox + rad, yd = yt + 72; g.line([[xt, yt + 4], [xt, yd + 6]], C.grey, 1.3); g.line([[xe, yt + 4], [xe, yd + 6]], C.grey, 1.3); if (Math.abs(xe - xt) > 3) g.line([[xt, yd], [xe, yd]], C.purple, 6);
+    g.text(num(q.V1 - V2, 1) + ' V', Math.max(xt, xe) + 14, yd + 2, { size: 20, color: C.purple, bold: true }); g.text('V_2', 200, yt + 22, { size: 23, math: true, color: C.blue }); g.text('V′_1', 130, yl - (yt - tip[1] < 0 ? 40 : 24), { size: 23, math: true, color: C.purple });
+    if (p.load >= 60) { const m = [(xt + a[0]) / 2, (yt + a[1]) / 2], n = [(a[0] + tip[0]) / 2, (a[1] + tip[1]) / 2], u = q.sn > 0;
+      g.text('I_2R_{eq}', (u ? xt - 8 : m[0] + (q.sn ? 14 : 0)), m[1] + (u ? 14 : q.sn ? 8 : 20), { size: 20, math: true, color: C.orange, align: u ? 'right' : q.sn ? 'left' : 'center' }); g.text('I_2X_{eq}', n[0] + (u ? -12 : 14), n[1] - 10, { size: 20, math: true, color: C.green, align: u ? 'right' : 'left' }); }
+    const ia = Math.atan2(q.sn, q.c); g.arrow(450, 306, 450 + 54 * Math.cos(ia), 306 + 54 * Math.sin(ia), C.red, 3.6); g.arrow(450, 306, 520, 306, C.blue, 2.2); g.text('I_2', 450 + 72 * Math.cos(ia), 306 + (Math.abs(ia) < .2 ? -20 : 72 * Math.sin(ia)), { size: 20, math: true, color: C.red, align: 'center' }); g.text('V_2', 528, 306, { size: 20, math: true, color: C.blue, align: 'left' });
+
+    // --- regulation and efficiency against the load
+    const A = g.axes(652, 48, 310, 150, [0, 130], [-3, 5], '', ''), B = g.axes(652, 292, 310, 150, [0, 130], [95, 99], '', '');
+    g.text('Regulation (%)', 666, 24, { size: 20, bold: true, color: C.purple }); g.text('Efficiency (%)', 666, 268, { size: 20, bold: true, color: C.blue });
+    for (const [ax, l] of [[A, [-2, 0, 2, 4]], [B, [96, 97, 98, 99]]]) for (const v of l) { g.line([[652, ax.Y(v)], [962, ax.Y(v)]], '#e6e6e6', 1); g.text(num(v, 0), 644, ax.Y(v), { size: 17, align: 'right' }); }
+    for (const v of [50, 100]) { g.line([[A.X(v), 48], [A.X(v), 198]], '#e6e6e6', 1); g.line([[B.X(v), 292], [B.X(v), 442]], '#e6e6e6', 1); g.text(v + ' %', A.X(v), 212, { size: 16, align: 'center', color: C.grey }); g.text(v + ' %', B.X(v), 458, { size: 16, align: 'center', color: C.grey }); } g.text('load current', 962, 479, { size: 17, align: 'right', color: C.grey });
+    const pf = PF[p.pf]; let from = 1; while (solve(from, pf).eta < 95) from += .25; const best = 100 * Math.sqrt(P0 / PK), eb = solve(best, pf).eta;
+    g.line([A.at(0, 0), A.at(130, 0)], C.ink, 1.4); A.plot((v) => solve(v, pf).reg, C.purple, 3.2, 0, 125); B.plot((v) => solve(v, pf).eta, C.blue, 3.2, from, 125);
+    g.line([B.at(best, eb), B.at(best, 95)], C.grey, 1.5, [5, 5]); g.text('best at ' + num(best, 0) + ' %', B.X(best) + 8, B.Y(95.35), { size: 17, color: C.grey });
+    A.dot(p.load, q.reg, C.purple); if (q.eta >= 95) B.dot(p.load, q.eta, C.blue);
+    g.text(num(q.reg, 2) + ' %', 985, 24, { size: 26, bold: true, color: C.purple, align: 'right' }); g.text(num(q.eta, 2) + ' %', 985, 268, { size: 26, bold: true, color: C.blue, align: 'right' });
+    g.text(num(q.out / 1e3, 1) + ' kW out,  loss ', 612, 506, { size: 19 }); g.text(num(P0, 0) + ' + ', 768, 506, { size: 19, bold: true, color: CORE }); g.text(num(q.cu, 0) + ' W', 816, 506, { size: 19, bold: true, color: C.orange }); g.text('(3 phases)', 990, 506, { size: 17, color: C.grey, align: 'right' });
+    const o = [...document.querySelectorAll('.sl b')].at(-1); if (o) o.textContent = pf[0] === 1 ? '1' : pf[0] + (pf[1] > 0 ? ' lagging' : ' leading');
+  } });
+</script>
+</body>
+</html>

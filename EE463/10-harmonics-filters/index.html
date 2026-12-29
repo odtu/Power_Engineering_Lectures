@@ -68,16 +68,16 @@
 
 <section class="slide" data-title="What Type of Filters?">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>What Type of Filters?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
-    <div class="txt">
-      <table class="tb"> <thead> <tr> <th>Position</th> <th>What we want to remove</th> <th>Typical filter</th> </tr> </thead> <tbody> <tr> <td>Rectifier output</td> <td>100 Hz ripple on the load</td> <td>L, C or LC</td> </tr> <tr> <td>AC side</td> <td>5th, 7th, 11th... harmonics</td> <td>Tuned traps, active filter</td> </tr> <tr> <td>DC/DC input</td> <td>Switching-frequency pulses</td> <td>Damped LC</td> </tr> </tbody> </table>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C9_filter_positions.svg" alt="Filters at the rectifier output, on the ac side and at the dc/dc input: circuit, waveform before and after" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
-    <p>First ask <strong>where</strong> the filter sits and <strong>what frequency</strong> it has to remove.</p>
+    <p>First ask <strong>where</strong> the filter sits and <strong>what frequency</strong> it has to remove. Each row shows the circuit, the waveform before the filter and the one after it. All waveforms are calculated.</p>
     <ul>
-    <li><strong>Rectifier output:</strong> 100 Hz from a 50 Hz single-phase bridge. Low frequency, so L and C are large.</li>
-    <li><strong>AC side:</strong> harmonics of 50 Hz at fixed frequencies. A trap can be tuned to each of them, or an active filter compensates all.</li>
+    <li><strong>Rectifier output:</strong> 100 Hz from a 50 Hz single-phase bridge. Low frequency, so L and C are large. Typical filter: L, C or LC.</li>
+    <li><strong>AC side:</strong> harmonics of 50 Hz at fixed frequencies. A trap can be tuned to each of them, or an active filter compensates all. The current from the grid is not perfect, but much closer to a sine.</li>
     <li><strong>DC/DC input:</strong> pulses at 100 kHz. L and C are small, but the converter itself reacts with the filter, so damping is essential.</li>
     </ul>
     <p>The rest of the lecture follows these three rows.</p>
@@ -104,13 +104,16 @@
 
 <section class="slide" data-title="Filters">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Filters</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:auto minmax(0,1fr)">
     <div class="txt">
       <p class="t1" data-step="1">What about with Inductor?</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C9_question_L.svg" alt="Single-phase bridge with an inductor as filter and empty axes for the waveforms" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Before you go on, draw <span class="tex">v_L</span> and <span class="tex">i_s</span> for an inductor in series with the load.</p>
+    <p>Before you go on, draw <span class="tex">v_L</span>, <span class="tex">i_1</span> and <span class="tex">i_s</span> in the three empty axes for an inductor in series with the load. The grey curve is the rectified source voltage.</p>
     <p>Two hints: the average voltage across the inductor is zero in steady state, so the average load voltage stays <span class="tex">2V_m/\pi</span>. And an inductor resists changes of its current, so the current becomes smoother.</p>
   </aside>
 </section>
@@ -132,13 +135,16 @@
 
 <section class="slide" data-title="Filters">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Filters</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:auto minmax(0,1fr)">
     <div class="txt">
       <p class="t1">What about with Capacitor?</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C9_question_C.svg" alt="Single-phase bridge with a capacitor as filter and empty axes for the waveforms" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Now try a capacitor in parallel with the load. Hint: the diodes conduct only when the source voltage is higher than the capacitor voltage. At all other times the capacitor feeds the load alone.</p>
+    <p>Now draw the same three waveforms for a capacitor in parallel with the load. Hint: the diodes conduct only when the source voltage (grey) is higher than the capacitor voltage. At all other times the capacitor feeds the load alone.</p>
   </aside>
 </section>
 
@@ -159,13 +165,16 @@
 
 <section class="slide" data-title="Filters">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>Filters</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:auto minmax(0,1fr)">
     <div class="txt">
       <p class="t1">Capacitor and Inductor Combined?</p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C9_question_LC.svg" alt="Single-phase bridge with an inductor and a capacitor as filter and empty axes for the waveforms" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>Each filter alone has a weakness: the inductor gives a lower voltage, the capacitor a bad current. Together, the inductor carries the smooth current from the bridge, and the capacitor gives the remaining ripple a path past the load.</p>
+    <p>Each filter alone has a weakness: the inductor gives a lower voltage, the capacitor a bad current. In this circuit both are present. The inductor carries the smooth current from the bridge, and the capacitor gives the remaining ripple a path past the load. Draw the three waveforms before you go on.</p>
   </aside>
 </section>
 
@@ -280,20 +289,28 @@
 
 <section class="slide" data-title="The LC Filter in Your Project: The Output">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>The LC Filter in Your Project: The Output</h2></div></div>
-  <div class="body l-text" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:0.9; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_ripple_esr.html?embed" title="Output ripple: capacitor and ESR" allowfullscreen></iframe></div>
+    </div>
     <div class="txt">
+      <div style="columns:2; column-gap:40px">
       <p class="t2">Limit: 120 mV p-p at 12 V, 5 A. Example: 47 µH, 100 µF, 100 kHz</p>
       <ul><li class="t3"> <span class="tex">f_o</span> = 2.3 kHz: more than 40 times below <span class="tex">f_{sw}</span>, as it should be </li>
         <li class="t3" data-step="1"> Worst case 48 V input: <span class="tex">\Delta i_L = \dfrac{V_o (1-D)}{L f_{sw}}</span> = 1.9 A p-p </li></ul>
-      <table class="tb" data-step="2"> <thead> <tr> <th>ESR of the output capacitor</th> <th>Output ripple (p-p)</th> <th></th> </tr> </thead> <tbody> <tr> <td>0</td> <td>24 mV</td> <td></td> </tr> <tr> <td>10 mΩ</td> <td>29 mV</td> <td>passes</td> </tr> <tr> <td>50 mΩ</td> <td>96 mV</td> <td>just passes</td> </tr> <tr> <td>100 mΩ</td> <td>191 mV</td> <td><strong>fails</strong></td> </tr> </tbody> </table>
       <p class="t2" data-step="2">With an electrolytic capacitor, the ESR decides. Check it with your own values</p>
+      </div>
     </div>
   </div>
   <aside class="notes">
     <p>The output filter of your buck is this LC filter. <span class="tex">f_o = \dfrac{1}{2\pi\sqrt{47\mu \cdot 100\mu}} = 2.3</span> kHz, about 43 times below 100 kHz.</p>
-    <p>Click 1: the ripple is largest at 48 V, where <span class="tex">D = 0.25</span>. <span class="tex">\Delta i_L = \dfrac{12 \cdot 0.75}{47\mu \cdot 10^5} = 1.9</span> A.</p>
-    <p>Click 2: an ideal capacitor gives <span class="tex">\dfrac{\Delta i_L}{8 f C} = 24</span> mV. The ESR adds <span class="tex">\Delta i_L \cdot ESR</span>: 50 mΩ gives 96 mV, 100 mΩ gives 191 mV. The two parts do not simply add, because the voltage across the ESR follows the current and that of the capacitor its integral. Above a few 10 mΩ the ESR part dominates.</p>
-    <p>For 120 mV the limit is about <span class="tex">120/1.9 = 63</span> mΩ. Look for the ESR at 100 kHz in the datasheet, not only for the capacitance.</p>
+    <p>The ripple is largest at 48 V, where <span class="tex">D = 0.25</span>. <span class="tex">\Delta i_L = \dfrac{12 \cdot 0.75}{47\mu \cdot 10^5} = 1.9</span> A. The load takes the average current, so only this ripple flows through the capacitor (red curve).</p>
+    <ul>
+    <li>The voltage on <strong>C</strong> (purple) is the integral of the current: <span class="tex">\dfrac{\Delta i_L}{8 f C} = 24</span> mV for 100 µF.</li>
+    <li>The voltage on the <strong>ESR</strong> (orange) follows the current: <span class="tex">\Delta i_L \cdot ESR</span> = 96 mV for 50 mΩ.</li>
+    <li>The output ripple (blue) is their sum. The peaks of the two parts are at different times, so the values do not simply add.</li>
+    </ul>
+    <p>The curve on the right shows the ripple against the ESR: 24 mV at 0, 29 mV at 10 mΩ, 96 mV at 50 mΩ and 191 mV at 100 mΩ. For 120 mV the limit is about <span class="tex">120/1.9 = 63</span> mΩ. Set C to 470 µF at 50 mΩ: almost nothing changes. Look for the ESR at 100 kHz in the datasheet, not only for the capacitance.</p>
   </aside>
 </section>
 
@@ -575,15 +592,19 @@
 
 <section class="slide" data-title="How Much Ceramic?">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>How Much Ceramic?</h2></div></div>
-  <div class="body l-text" style="--fs:1.2">
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:auto minmax(0,1fr) auto">
     <div class="txt">
       <p class="t2">100 µF electrolytic (0.3 Ω, rated 0.8 A), 24 V in, 5 A out, 100 kHz, 1 m of cable</p>
-      <table class="tb"> <thead> <tr> <th>Ceramic, real value</th> <th>Electrolytic current (rms)</th> <th>Input ripple (p-p)</th> </tr> </thead> <tbody> <tr> <td>none</td> <td>2.3 A</td> <td>2.6 V</td> </tr> <tr> <td>4.7 µF</td> <td>2.0 A</td> <td>1.5 V</td> </tr> <tr> <td>10 µF</td> <td>1.3 A</td> <td>1.1 V</td> </tr> <tr> <td><strong>22 µF</strong></td> <td><strong>0.6 A</strong></td> <td><strong>0.6 V</strong></td> </tr> <tr> <td>47 µF</td> <td>0.3 A</td> <td>0.3 V</td> </tr> </tbody> </table>
+    </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C9_how_much_ceramic.svg" alt="Electrolytic current and input ripple against the ceramic capacitance" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
       <p class="t2" data-step="1">Rule: at the switching frequency the ceramic (22 µF: 0.07 Ω) must be far below the ESR (0.3 Ω)</p>
     </div>
   </div>
   <aside class="notes">
-    <p>Look at the second row from the bottom. With 22 µF of real ceramic capacitance the electrolytic carries 0.6 A, below its rating of 0.8 A, and the ripple is 0.6 V.</p>
+    <p>Both curves start at the left with almost no ceramic. The dashed lines are the values without any ceramic: 2.3 A in the electrolytic and 2.6 V of ripple. With 22 µF of real ceramic capacitance (green) the electrolytic carries 0.6 A, below its rating of 0.8 A, and the ripple is 0.6 V. With 10 µF it is still overloaded with 1.3 A.</p>
     <p>Click 1 explains it by current division at 100 kHz: the ceramic has <span class="tex">\dfrac{1}{2\pi f C} = 0.07</span> Ω, the electrolytic 0.3 Ω. The ripple current prefers the smaller impedance. For 4.7 µF the reactance is 0.34 Ω, similar to the ESR, and the electrolytic takes most of the current.</p>
     <p>Do not forget the voltage effect: to get 22 µF at 48 V you may need parts with 47 µF printed on them.</p>
   </aside>
@@ -626,14 +647,17 @@
     </div>
   </div>
   <aside class="notes">
-    <p>This page contains all the effects of the previous slides for your own values.</p>
+    <p>This page contains the effects of the previous slides for your own values. The starting view shows the voltage ripple at the input and the currents of both capacitors.</p>
     <ul>
-    <li><strong>Voltage:</strong> the ripple at the input. Start with 10 µF and 100 µF: 1.1 V, and the electrolytic is overloaded with 1.26 A. Increase the ceramic until the warning disappears.</li>
-    <li><strong>Cable:</strong> remove the electrolytic and set the ceramic near 2.5 µF. The cable current explodes at resonance.</li>
+    <li>Start with 10 µF and 100 µF: 1.1 V, and the electrolytic is overloaded with 1.26 A. Increase the <strong>ceramic</strong> until the value turns green.</li>
+    <li>Choose <strong>None</strong> for the electrolytic: the ripple grows, because nothing damps the cable.</li>
+    </ul>
+    <p>Under <strong>More</strong> you find other views and your own values:</p>
+    <ul>
+    <li><strong>Cable:</strong> without electrolytic, set the ceramic near 2.5 µF. The cable current explodes at resonance.</li>
     <li><strong>Supply:</strong> the current against the input voltage.</li>
     <li><strong>Live plug:</strong> the voltage when you connect a live 48 V cable, with and without electrolytic.</li>
     </ul>
-    <p>Enter your own output current and frequency under &quot;Converter values&quot;.</p>
   </aside>
 </section>
 
@@ -936,17 +960,27 @@
 
 <section class="slide" data-title="EMI Filters: Two Kinds of Noise">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>EMI Filters: Two Kinds of Noise</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:0.9; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_two_noises.html?embed" title="Differential and common mode noise with the filter parts" allowfullscreen></iframe></div>
+    </div>
     <div class="txt">
-      <table class="tb"> <thead> <tr> <th></th> <th>Differential mode</th> <th>Common mode</th> </tr> </thead> <tbody> <tr> <td>Path</td> <td>Out on +, back on −</td> <td>Out on both, back through earth</td> </tr> <tr> <td>Comes from</td> <td>Pulsed input current</td> <td>dv/dt and stray capacitance to earth</td> </tr> <tr> <td>Filter</td> <td>Series L, X capacitor</td> <td>Common-mode choke, Y capacitors</td> </tr> </tbody> </table>
+      <div style="columns:2; column-gap:40px">
       <p class="t2" data-step="1">Your input capacitors only help against differential-mode noise</p>
       <p class="t2" data-step="2">Y capacitors stay small: they carry leakage current to earth</p>
+      </div>
     </div>
   </div>
   <aside class="notes">
-    <p>The table collects the last slides. Read it by columns: the path tells you the source, and the source tells you the filter.</p>
-    <p>Click 1: an input capacitor connects plus and minus. For common mode both have the same potential, so no current flows in it.</p>
-    <p>Click 2: Y capacitors connect the mains to the metal case. At 50 Hz they carry a small current all the time. If the earth wire is broken, this current flows through the person who touches the case, so safety standards limit it.</p>
+    <p>The two halves show the same two wires with two different noises. The dots show the path of the noise current, the bar the part that reaches the grid at 1 MHz.</p>
+    <ul>
+    <li><strong>None:</strong> everything reaches the grid. The differential noise comes from the pulsed input current. The common-mode noise comes from the switch node, which jumps and drives current through the stray capacitance to earth.</li>
+    <li><strong>X capacitor:</strong> it connects the two wires and closes the loop for the differential noise. For common mode both wires have the same potential, so no current flows in it.</li>
+    <li><strong>Choke + Y:</strong> the windings of the choke are on one core. Common-mode currents magnetize it in the same direction, so it has 2 mH and blocks them. The Y capacitors lead them back to the source. For the differential current the two fluxes cancel, and only the leakage inductance of 20 µH remains.</li>
+    <li><strong>Both:</strong> a mains filter needs both parts.</li>
+    </ul>
+    <p>Click 1: your input capacitors work like the X capacitor. Click 2: Y capacitors connect the mains to the metal case. At 50 Hz they carry a small current all the time, so safety standards limit it.</p>
+    <p>The numbers use 100 Ω of grid impedance between the wires and 25 Ω to earth, as in an EMI measurement, and parts of 0.47 µF and 2 × 2.2 nF.</p>
   </aside>
 </section>
 
@@ -1032,19 +1066,23 @@
 
 <section class="slide" data-title="What If They Fail?">
   <div class="sh"><div><div class="kicker"><b>Harmonics, Filters</b></div><h2>What If They Fail?</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c9_xy_failure.html?embed" title="An X or a Y capacitor fails short" allowfullscreen></iframe></div>
+    </div>
     <div class="txt">
-      <table class="tb"> <thead> <tr> <th></th> <th>X capacitor</th> <th>Y capacitor</th> </tr> </thead> <tbody> <tr> <td>Connected</td> <td>Line to line</td> <td>Line to earth</td> </tr> <tr> <td>If it fails short</td> <td>Fuse blows</td> <td><strong>The metal case can become live!</strong></td> </tr> <tr> <td>So it is designed to</td> <td>Fail short, no fire</td> <td>Fail open</td> </tr> <tr> <td>Size limited by</td> <td>Volume, bleed resistor</td> <td>Leakage current</td> </tr> </tbody> </table>
       <p class="t2" data-step="1">Never replace a Y capacitor with a normal one. Nor with an X</p>
     </div>
   </div>
   <aside class="notes">
-    <p>Look at what happens if the part becomes a short circuit.</p>
+    <p>The figure shows what happens if a capacitor becomes a short circuit.</p>
     <ul>
-    <li><strong>X capacitor:</strong> a short between L and N. The fuse blows. Unpleasant, but nobody is hurt, as long as the part does not burn.</li>
-    <li><strong>Y capacitor:</strong> a short from L to the metal case. If the earth connection is poor, the case is live and can kill.</li>
+    <li><strong>Y fails short, earth wire broken:</strong> the line touches the metal case. 230 V drive about 115 mA through a person of 2 kΩ. This can kill, and it is far too little to blow a 10 A fuse.</li>
+    <li><strong>Y fails short, earth wire connected:</strong> the earth wire carries the fault current and the fuse blows.</li>
+    <li><strong>X fails short:</strong> a short between L and N. The fuse blows. The case was never connected to the line, so nobody is hurt, as long as the part does not burn.</li>
+    <li><strong>Healthy:</strong> the Y capacitor on the line carries <span class="tex">2\pi f C V = 0.16</span> mA to earth. If the earth wire is broken, this small current flows through the person who touches the case. This is why Y capacitors must be small.</li>
     </ul>
-    <p>So Y capacitors are built and tested to fail <strong>open</strong>, with thicker insulation. A normal capacitor of the same value and voltage works in the same way until the day it fails. The two sizes are limited by different things: leakage current for Y, volume and discharge time for X.</p>
+    <p>So Y capacitors are built and tested to fail <strong>open</strong>, with thicker insulation. A normal capacitor of the same value works in the same way until the day it fails. The size of an X capacitor is limited by its volume and by the bleed resistor that must empty it.</p>
   </aside>
 </section>
 

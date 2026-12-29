@@ -14,27 +14,6 @@ def laptop():
     B(d, P(187, 101), P(292, 305), 'Charger\n\nPWM\nrectifier'); B(d, P(470, 29), P(561, 114), 'Inverter'); B(d, P(470, 154), P(561, 239), 'Buck\nconverter'); B(d, P(470, 279), P(561, 364), 'Boost\nconverter')
     B(d, P(607, 29), P(726, 114), 'Display\nbacklighting'); B(d, P(607, 148), P(752, 192), 'Microprocessor'); B(d, P(607, 192), P(752, 246), 'Power\nmanagement'); B(d, P(607, 279), P(693, 364), 'Disk\ndrive'); return d
 
-@fig('EE463/electric_car')
-def car():
-    d = circuit(); P = px(34); S = 16
-    Yt, Yb = P(0, 192)[1], P(0, 301)[1]
-    for y in (210, 246, 283): W(d, P(82, y), P(138, y))
-    T(d, P(74, 226), r'3$\phi$ ac line', ha='right', fs=S); T(d, P(74, 262), '50/60 Hz', ha='right', fs=S)
-    hopx(d, P(229, 192), P(556, 192), [P(420, 0)[0], P(543, 0)[0]], r=.2); W(d, P(556, 192), P(556, 228), P(574, 228)); hopx(d, P(229, 301), P(556, 301), [P(370, 0)[0], P(497, 0)[0]], r=.2); W(d, P(556, 301), P(556, 265), P(574, 265))
-    bat(d, P(293, 192), P(293, 301), 2); T(d, P(293, 174), 'battery', fs=S); T(d, P(262, 207), '+', BLUE); T(d, P(262, 286), '\u2212', BLUE); T(d, P(262, 246), '$v_b$', BLUE)
-    for x, up in ((370, 1), (420, 0), (497, 1), (543, 0)): W(d, P(x, 174), P(x, 320)); dot(d, P(x, 192 if up else 301))
-    dot(d, P(293, 192), P(293, 301))
-    g = dict(ls=DOT, lw=1.6, color=GREY, z=.22)
-    AR(d, P(765, 201), P(793, 201), P(793, 151), P(615, 151), P(615, 215), **g); AR(d, P(615, 151), P(566, 151), P(566, 246), P(334, 246), P(334, 337), P(184, 337), P(184, 310), **g)
-    for x in (395, 520): AR(d, P(x, 174), P(x, 320), both=True, **g)
-    T(d, P(690, 137), 'control bus', fs=S)
-    for x in (353, 479):
-        for y0, y1, wheel in ((110, 29, -1), (320, 402, 1)):
-            for k in (18, 41, 64): W(d, P(x + k, 92 if wheel < 0 else 384), P(x + k, 110 if wheel < 0 else 402))
-            B(d, P(x, y0), P(x + 82, y0 + 64), 'Inverter', fs=S); B(d, P(x, y1), P(x + 82, y1 + 64), 'ac machine', fs=S)
-            y = 29 if wheel < 0 else 466; seg(d, SegP([P(*q) for q in ((x + 37, y), (x + 37, y + 14 * wheel), (x + 18, y + 14 * wheel), (x + 18, y + 24 * wheel), (x + 64, y + 24 * wheel), (x + 64, y + 14 * wheel), (x + 45, y + 14 * wheel), (x + 45, y))], fill=LIGHT, color=INK, lw=1.8))
-    B(d, P(138, 183), P(229, 310), 'Battery\ncharger', fs=S); B(d, P(574, 215), P(656, 278), 'DC-DC\nconverter', fs=S); B(d, P(690, 169), P(772, 233), '\u00b5P system\ncontroller', fs=S); B(d, P(690, 255), P(772, 319), 'Vehicle\nelectronics', fs=S)
-    AR(d, P(656, 246), P(672, 246), P(672, 201), P(690, 201), z=.22); AR(d, P(672, 246), P(672, 287), P(690, 287), z=.22); T(d, P(630, 306), 'Low-voltage\ndc bus', fs=S); T(d, P(346, 393), 'Variable-frequency\nvariable-voltage ac', ha='right', fs=S); return d
 
 def rail_in(d, P, top, bot, x, name='$V_g$\n100 V'):
     W(d, P(x, top + 0), P(x, bot)); dc(d, P(x, (top + bot) / 2)); T(d, P(x - 38, (top + bot) / 2), name, BLUE, 'right')
@@ -128,13 +107,6 @@ def eff():
     ax.text(48, 84.1, 'SiC MOSFET', color=BLUE, ha='center'); ax.text(48, 76.7, 'Si MOSFET', color=RED, ha='center'); ax.annotate('', (73, 83.1), (73, 77.5), arrowprops=dict(arrowstyle='<|-|>', color=GREEN, lw=3, mutation_scale=22)); ax.text(71, 80.6, '6 % higher', color=GREEN, ha='right', va='center', fontsize=20)
     ax.text(2, 88.3, 'AC/DC converter, same control IC,\nonly the MOSFET is replaced (ROHM study)', va='center', fontsize=15); return f
 
-@fig('EE463/A10_interdisciplinary')
-def inter():
-    from matplotlib.patches import Ellipse
-    f, ax = canvas(10.4, 5.6, (-.2, 12.6), (0, 7)); c = (6, 3.55)
-    for x, y, s in ((1.7, 5.05, 'Circuit\ntheory'), (4.3, 6.1, 'Systems and\ncontrol theory'), (7.7, 6.1, 'Signal\nprocessing'), (10.6, 5.05, 'Simulation and\ncomputing'), (1.4, 3.3, 'Electric\nmachines'), (10.8, 3.3, 'Electronics'), (2.6, 1.45, 'Power\nsystems'), (6, .75, 'Electromagnetics'), (9.5, 1.45, 'Solid state\nphysics')):
-        e = np.array([x, y]); u = e - c; k = 1 / np.hypot(u[0] / 1.75, u[1] / 1.15); vec(ax, e, np.array(c) + 1.06 * k * u, lw=1.8); w = 2.9 if len(s) > 14 else 2.1; ax.add_patch(FancyBboxPatch((x - w / 2, y - .5), w, 1, boxstyle='round,pad=0,rounding_size=.08', fc='white', ec=INK, lw=1.8, zorder=5)); ax.text(x, y, s, ha='center', va='center', zorder=6)
-    ax.add_patch(Ellipse(c, 3.4, 2.2, fc='#e3eaf5', ec=BLUE, lw=2.2, zorder=3)); ax.text(*c, 'Power\nelectronics', ha='center', va='center', color=BLUE, fontsize=20, zorder=4); return f
 
 @fig('EE463/A10_dpf')
 def dpf():

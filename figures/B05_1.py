@@ -30,19 +30,6 @@ def outputs():
         axis(q, '$v_o$', '$t$', x=(0, 40), y=y); q.set_title(n, loc='left', fontsize=18, fontweight='bold', pad=8, x=.03)
     return f
 
-@fig('EE361/B05_blocks')
-def blocks():
-    """the four converters with their input and output"""
-    f, axs = plt.subplots(4, 3, figsize=(9.6, 9), gridspec_kw=dict(hspace=.5, wspace=.12, width_ratios=[1, .8, 1])); t = np.linspace(0, 40, 2000); w = 2 * np.pi / 20
-    ac, dc = np.sin(w * t), 0 * t + .75; hi = np.sin(6 * np.pi * t / 20); lo = np.sin(2 * np.pi * t / 40)
-    rows = (('Rectifier', 'AC', 'DC', ac, dc), ('Inverter', 'DC', 'AC', dc, .8 * np.sin(2 * np.pi * t / 27)), ('DC/DC', 'DC', 'DC', dc, 0 * t + .35), ('AC/AC', 'AC', 'AC', hi, .75 * lo))
-    for r, (n, i, o, a, b) in enumerate(rows):
-        for c, y in ((0, a), (2, b)): q = axs[r, c]; _clean(q); q.plot(t, y, color=BLUE); axis(q, '', '', x=(0, 40), y=(-1, 1))
-        q = axs[r, 1]; q.axis('off'); q.set_xlim(0, 4); q.set_ylim(0, 3); q.add_patch(Rectangle((1, .55), 2, 1.9, fc='white', ec=INK, lw=2)); q.plot([1, 3], [.55, 2.45], color=INK, lw=1.8)
-        q.text(1.45, 1.95, i, ha='center', va='center', fontsize=18, fontweight='bold'); q.text(2.52, 1.02, o, ha='center', va='center', fontsize=18, fontweight='bold'); q.text(2, 2.62, n, ha='center', va='bottom', color=RED, fontsize=17)
-        for x0, x1 in ((.1, 1), (3, 3.95)): q.annotate('', (x1, 1.5), (x0, 1.5), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.8, mutation_scale=16, shrinkA=0, shrinkB=0))
-    return f
-
 @fig('EE361/B05_efficiency')
 def efficiency():
     """heat of a 100 kW converter against its efficiency"""

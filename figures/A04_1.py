@@ -122,16 +122,6 @@ def hbridge_pwm():
     for y in (3.88, 2.32): ax.add_patch(Rectangle((X - .22, y - .13), .44, .26, fc=INK, zorder=2))
     return f
 
-@fig('EE361/A04_motor_types')
-def tree():
-    f, ax = canvas(11, 6.6, (0, 11), (0, 6.6)); P = dict(m=(5.2, 6), dc=(2, 4.1), ac=(5.9, 4.1), sp=(9, 4.1), sy=(3.4, 2.2), im=(7, 2.2), i1=(5, .4), i3=(9, .4))
-    N = dict(m='Motor', dc='DC motor', ac='AC motor', sp='Special motor', sy='Synchronous motor', im='Induction motor', i1='1-phase induction motor', i3='3-phase induction motor'); W = dict(m=1.7, dc=2, ac=2, sp=2.5, sy=3.2, im=2.9, i1=3.7, i3=3.7)
-    for p, ch in (('m', ('dc', 'ac', 'sp')), ('ac', ('sy', 'im')), ('im', ('i1', 'i3'))):
-        x, y = P[p]; ym = y - .95
-        for c in ch: cx, cy = P[c]; wire(ax, (x, y - .3), (x, ym), (cx, ym), (cx, cy + .32), lw=1.8, head=True)
-    for k, (x, y) in P.items(): hot = k in ('m', 'dc'); box(ax, x - W[k] / 2, y - .32, W[k], .64, N[k], color=RED if k == 'dc' else INK, fill='white')
-    return f
-
 @fig('EE361/A04_power_flow')
 def power_flow():
     """shunt motor: widths of the band are in proportion to the powers (losses enlarged)"""

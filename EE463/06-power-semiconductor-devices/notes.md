@@ -503,10 +503,19 @@ The advantage of wide-bandgap devices follows from one number, the critical fiel
 These are ideal limits of a vertical drift region. Real SiC MOSFETs have several times more resistance, mainly from the channel and the substrate. Superjunction silicon MOSFETs go below the silicon line. Commercial GaN transistors are lateral devices, so the GaN line shows only what the material allows. The material constants vary between sources: here $\mu$ is 1350, 950 and 1000 cm²/Vs.
 
 ## 64. Power Devices: Comparison
-The table sums up the lecture. Read the columns as three questions.
+The upper row shows for every device its symbol, its on-state curve and its gate signal. The map below shows typical ranges of products on the market. Choose an example or move the sliders. The devices that fit are highlighted.
 
-- **Can the gate turn it off?** No for the diode and the thyristor. These two need a circuit in which the current reaches zero by itself.
-- **Voltage or current control?** Thyristor and GTO need a gate current, the others only charge for a gate capacitance.
-- **Threshold voltage or pure resistance?** Devices with stored carriers have $V_0$ and switch slowly. Devices with majority carriers behave like a resistor and switch fast.
+Read the cards as three questions.
 
-The ranges are typical for products on the market. Single devices exist outside of them.
+- **Can the gate turn it off?** Not the diode and the thyristor. These two need a circuit in which the current reaches zero by itself. The GTO needs a large negative pulse.
+- **Voltage or current?** Thyristor and GTO need a gate current. The others need only the charge of a gate capacitance.
+- **Threshold voltage or only a resistance?** Devices with stored carriers have a threshold $V_0$ (orange point) and switch slowly. MOSFET and GaN behave like a resistor and switch fast.
+
+The map follows from this. High voltage needs stored carriers, so the thyristor and the IGBT are on the left. SiC and GaN need a much thinner layer, so they reach high voltage without stored carriers.
+
+- **HVDC line:** thyristors, many in series.
+- **Motor drive:** 1200 V and 8 kHz, an IGBT.
+- **Car charger:** 1200 V and 80 kHz, a SiC MOSFET.
+- **Phone charger:** 650 V and 500 kHz, a GaN transistor.
+
+The voltage is the rated voltage of the device, not the working voltage. A device can always switch slower than its range shows.

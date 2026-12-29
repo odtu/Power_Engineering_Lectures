@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The same job for buck, boost and buck-boost: what must the parts withstand?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// Same input 24 V, same output, same load for the three basic converters (ideal, L = 100 uH, 100 kHz, always continuous in the range of the sliders).
+// Both semiconductors block Vm: buck Vd, boost Vo, buck-boost Vd + Vo. Average inductor current: Io, Io/(1-D), Io/(1-D). Rating of one semiconductor = Vm x peak current.
+const VD = 24, L = 100e-6, TS = 10e-6, A = (v) => v.toFixed(v < 9.95 ? 2 : 1);
+function calc(k, Vo, Io) {
+  const ok = k === 0 ? Vo <= VD : k === 1 ? Vo >= VD : true, D = k === 0 ? Math.min(1, Vo / VD) : k === 1 ? Math.max(0, 1 - VD / Vo) : Vo / (VD + Vo);
+  const Vm = [VD, Vo, VD + Vo][k], IL = k ? Io / (1 - D) : Io, di = (k === 0 ? VD - Vo : VD) * D * TS / L, Ip = IL + di / 2;
+  return { ok, D, Vm, IL, di, Ip, VA: Vm * Ip, i: (u) => (u < D ? IL - di / 2 + di * u / (D || 1) : IL + di / 2 - di * (u - D) / ((1 - D) || 1)) };
+}
+Anim({ w: 1200, h: 548, speed: 1,
+  controls: { V: ['Output voltage V<sub>o</sub>', 6, 60, 2, 12, ' V'], I: ['Load current I<sub>o</sub>', 1, 4, .5, 2, ' A'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, P = Parts(g), S = [0, 1, 2].map((k) => calc(k, p.V, p.I)), u = (t / 6) % 1, vTop = 1.32 * (VD + p.V), iTop = 1.12 * S[2].Ip, vaTop = S[2].VA;
+    ['Buck', 'Boost', 'Buck-boost'].forEach((name, k) => {
+      const s = S[k], X = 400 * k + 14, on = u < s.D, y0 = 58, y1 = 158, q = (a, b) => [X + 24 + a, b], c = on ? C.red : C.green;
+      if (k) g.line([[400 * k + 2, 10], [400 * k + 2, 536]], '#dddddd', 1.4);
+      g.text(name, X, 18, { size: 24, bold: true, color: s.ok ? C.ink : C.grey }); g.text(s.ok ? 'D = ' + s.D.toFixed(2) : k ? 'V_o is never below V_d' : 'V_o is never above V_d', X + 368, 18, { size: 21, align: 'right', color: s.ok ? C.ink : C.red, bold: !s.ok });
+      x.globalAlpha = s.ok ? 1 : .22;
+      // --- circuit: the conducting loop has a coloured band and moving dots
+      const loops = { 0: [[[0, y1], [0, y0], [300, y0], [300, y1], [0, y1]], [[118, y1], [118, y0], [300, y0], [300, y1], [118, y1]]], 1: [[[0, y1], [0, y0], [118, y0], [118, y1], [0, y1]], [[0, y1], [0, y0], [300, y0], [300, y1], [0, y1]]], 2: [[[0, y1], [0, y0], [118, y0], [118, y1], [0, y1]], [[118, y0], [118, y1], [300, y1], [300, y0], [118, y0]]] }[k][on ? 0 : 1].map((z) => q(...z));
+      const rest = k && on ? (k === 1 ? [[236, y0], [300, y0], [300, y1], [236, y1], [236, y0]] : [[236, y1], [300, y1], [300, y0], [236, y0], [236, y1]]).map((z) => q(...z)) : null;
+      if (s.ok) { g.line(loops, on ? '#f6c3cb' : '#bfe0c1', 11); if (rest) g.line(rest, '#dcdcdc', 11); }
+      P.src(q(0, y1), q(0, y0)); g.text('V_d', X - 4, y0 + 18, { size: 19, math: true, color: C.blue, align: 'center' });
+      if (k === 0) { P.wire(q(0, y0), q(24, y0)); P.sw(q(24, y0), q(94, y0), on); P.wire(q(94, y0), q(118, y0)); P.diode(q(118, y1), q(118, y0)); P.ind(q(118, y0), q(236, y0)); }
+      if (k === 1) { P.ind(q(0, y0), q(118, y0)); P.sw(q(118, y0), q(118, y1), on); P.diode(q(118, y0), q(236, y0)); }
+      if (k === 2) { P.wire(q(0, y0), q(24, y0)); P.sw(q(24, y0), q(94, y0), on); P.wire(q(94, y0), q(118, y0)); P.ind(q(118, y0), q(118, y1), C.ink, -1); P.diode(q(236, y0), q(118, y0)); }
+      P.wire(q(236, y0), q(300, y0)); P.wire(q(300, y1), q(0, y1)); P.cap(q(236, y0), q(236, y1)); P.res(q(300, y0), q(300, y1)); P.dot(q(118, y0), q(118, y1), q(236, y0), q(236, y1));
+      g.text('L', ...(k === 0 ? q(177, y0 - 23) : k === 1 ? q(59, y0 - 23) : q(140, 108)), { size: 20, math: true, align: 'center' });
+      const m = k === 2; g.text(m ? '−' : '+', X + 348, y0 + 12, { color: C.blue, align: 'center' }); g.text('V_o', X + 350, 108, { size: 20, math: true, color: C.blue, align: 'center' }); g.text(m ? '+' : '−', X + 348, y1 - 12, { color: C.blue, align: 'center' });
+      if (s.ok) { g.flow(loops, 26 * t * (.5 + s.i(u) / 3), c, 27, 4.6); if (rest) g.flow(rest, 26 * t * (.5 + p.I / 3), C.grey, 27, 4); }
+      x.globalAlpha = 1;
+      if (!s.ok) { // the gain curve shows why this converter cannot do the job
+        const top = k ? 72 : 60, a = g.axes(X + 44, 244, 280, 206, [0, 1], [0, top], 'D', 'V_o'), f = k ? (d) => VD / (1 - d) : (d) => VD * d, dm = k ? 1 - VD / top : 1;
+        g.poly([a.at(0, k ? 0 : VD), a.at(1, k ? 0 : VD), a.at(1, k ? VD : top), a.at(0, k ? VD : top)], '#f3f3f4'); a.plot(f, C.blue, 3.4, 0, dm); g.line([a.at(0, VD), a.at(1, VD)], C.ink, 1.4, [5, 5]); g.text(VD + ' V', a.X(0) - 8, a.Y(VD), { size: 18, align: 'right' });
+        g.line([a.at(0, p.V), a.at(1, p.V)], C.red, 2.6, [9, 6]); g.text('wanted: ' + p.V + ' V', a.X(k ? .97 : .03), a.Y(p.V) + (k ? (p.V > 12 ? 15 : -14) : -14), { size: 20, bold: true, color: C.red, align: k ? 'right' : 'left' });
+        a.tick(1, '1'); g.text(k ? 'V_o = V_d / (1 − D)' : 'V_o = D V_d', a.X(.99), a.Y(k ? 32 : 6), { size: 21, math: true, color: C.blue, align: 'right' }); g.text('No duty cycle gives this voltage.', X + 184, 512, { size: 20, align: 'center' }); return;
+      }
+      // --- voltage of the two semiconductors
+      const a = g.axes(X + 34, 214, 300, 92, [0, 2], [0, vTop], 't', ''), sq = (lo, hi) => { if (s.D >= 1 || s.D <= 0) return [a.at(0, s.D ? lo : hi), a.at(2, s.D ? lo : hi)]; const z = []; for (const n of [0, 1]) z.push(a.at(n, lo), a.at(n + s.D, lo), a.at(n + s.D, hi), a.at(n + 1, hi)); return z; };
+      g.text(k ? 'v_S' : 'v_S  voltage of the switch', X + 44, 200, { size: 19, color: C.blue, bold: true });
+      for (const n of [0, 1]) if (s.D < 1) g.poly([a.at(n + s.D, 0), a.at(n + 1, 0), a.at(n + 1, s.Vm), a.at(n + s.D, s.Vm)], '#dbe4f3'); g.line([a.at(0, s.Vm), a.at(2, s.Vm)], C.blue, 1.3, [5, 5]); g.line(sq(0, s.Vm), C.blue, 3);
+      g.text(s.Vm + ' V', X + 366, a.Y(s.Vm) - 13, { size: 21, bold: true, color: C.blue, align: 'right' });
+      // --- inductor current, coloured by the part that carries it
+      const b = g.axes(X + 34, 352, 300, 100, [0, 2], [0, iTop], 't', '');
+      g.text('i_L', X + 44, 340, { size: 19, color: C.ink, bold: true }); if (!k) { g.text('in the switch', X + 72, 340, { size: 18, color: C.red }); g.text('in the diode', X + 176, 340, { size: 18, color: C.green }); }
+      for (const n of [0, 1]) { if (s.D > 0) { g.poly([b.at(n, 0), b.at(n, s.i(0)), b.at(n + s.D, s.Ip), b.at(n + s.D, 0)], '#fadfe3'); g.line([b.at(n, s.i(0)), b.at(n + s.D, s.Ip)], C.red, 3.4); } if (s.D < 1) { g.poly([b.at(n + s.D, 0), b.at(n + s.D, s.Ip), b.at(n + 1, s.IL - s.di / 2), b.at(n + 1, 0)], '#dcefdd'); g.line([b.at(n + s.D, s.Ip), b.at(n + 1, s.IL - s.di / 2)], C.green, 3.4); } }
+      g.line([b.at(0, p.I), b.at(2, p.I)], C.ink, 1.6, [6, 5]); g.text('I_o', X + 26, b.Y(p.I), { size: 18, math: true, align: 'right' }); g.text(A(s.IL) + ' A', X + 366, b.Y(s.IL) - 15, { size: 21, bold: true, align: 'right' });
+      { for (const z of [a, b]) g.line([[z.X(u), z.Y(0)], [z.X(u), z.Y(z === a ? vTop : iTop)]], C.grey, 1.4, [5, 5]); a.dot(u, on ? 0 : s.Vm, C.blue); b.dot(u, s.i(u), c); }
+      // --- rating
+      g.text((k ? '' : 'Rating:  ') + `${s.Vm} V × ${A(s.Ip)} A peak = `, X + 4, 488, { size: 19 }); g.text(s.VA.toFixed(0) + ' VA', X + 368, 488, { size: 23, bold: true, align: 'right', color: C.purple });
+      g.poly([[X + 4, 506], [X + 368, 506], [X + 368, 530], [X + 4, 530]], '#f1f1f3'); g.poly([[X + 4, 506], [X + 4 + 364 * s.VA / vaTop, 506], [X + 4 + 364 * s.VA / vaTop, 530], [X + 4, 530]], C.purple);
+    });
+  },
+  info(p) {
+    const s = [0, 1, 2].map((k) => calc(k, p.V, p.I)), W = `${VD} V to ${p.V} V, ${(p.V * p.I).toFixed(0)} W`;
+    if (p.V === VD) return `<b>${W}:</b> buck (switch always on) and boost (switch always off) only pass the voltage through. The buck-boost still processes all the power.`;
+    const k = p.V < VD ? 0 : 1; return `<b>${W}:</b> the ${['buck', 'boost'][k]} needs a switch and diode of ${s[k].VA.toFixed(0)} VA each, the buck-boost ${s[2].VA.toFixed(0)} VA, <b>${(s[2].VA / s[k].VA).toFixed(1)} times</b> as much: it blocks V<sub>d</sub> + V<sub>o</sub> at a higher current.`;
+  } });
+</script>
+</body>
+</html>

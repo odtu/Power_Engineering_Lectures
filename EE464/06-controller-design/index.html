@@ -373,23 +373,24 @@
 
 <section class="slide" data-title="Average Model of the buck converter">
   <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Average Model of the buck converter</h2></div></div>
-  <div class="body l-split" style="--fs:1.2">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t3" data-step="1">(a) Averaged model for switch and diode; (b) Buck equivalent; (c) Boost equivalent; (d) Buck-boost equivalent; (e) Ćuk equivalent</p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/average_models.svg" alt="Average Model of the buck converter" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_switch_cell.html?embed" title="One averaged switch cell in four converters" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>One switch cell, four converters. The box with the terminals <span class="tex">a</span>, <span class="tex">p</span> and <span class="tex">c</span> always contains the model (a). Only its connection changes.</p>
+    <p>One switch cell, four converters. Choose a converter. The upper circuit is the real one with switch and diode. The lower circuit is the averaged one: the switch is replaced by a current source <span class="tex">d\,i_c</span> and the diode by a voltage source <span class="tex">d\,v_{ap}</span>, in the same places. These two sources are the model (a). Only the connection of its terminals <span class="tex">a</span>, <span class="tex">p</span> and <span class="tex">c</span> changes.</p>
     <ul>
     <li><strong>Buck (b):</strong> <span class="tex">a</span> at the input, <span class="tex">c</span> at the inductor, <span class="tex">p</span> at ground.</li>
     <li><strong>Boost (c):</strong> <span class="tex">c</span> at the input inductor, <span class="tex">p</span> at the output, <span class="tex">a</span> at ground.</li>
     <li><strong>Buck-boost (d):</strong> <span class="tex">a</span> at the input, <span class="tex">p</span> at the output, <span class="tex">c</span> with the inductor to ground.</li>
     <li><strong>Ćuk (e):</strong> <span class="tex">a</span> and <span class="tex">p</span> at the two sides of the coupling capacitor, <span class="tex">c</span> at ground.</li>
     </ul>
-    <p>Check the boost: with <span class="tex">V_{ap} = -V_o</span> and <span class="tex">V_{cp} = DV_{ap}</span> you get <span class="tex">V_s = V_o - DV_o</span>, the known result.</p>
+    <p>The voltage ratio follows from one loop. Example boost: <span class="tex">V_{ap} = -V_o</span>, so <span class="tex">V_{cp} = -dV_o</span>. The average voltage of the inductor is zero, so <span class="tex">V_d = V_o - dV_o</span>, the known result. With 12 V and <span class="tex">d=0.6</span> this is 30 V.</p>
+    <p>A negative number means that the real direction is opposite to the arrow or to the signs of the source.</p>
   </aside>
 </section>
 
@@ -1185,7 +1186,7 @@
 
 <section class="slide" data-title="Linearization with State-Space Averaging">
   <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Linearization with State-Space Averaging</h2></div></div>
-  <div class="body l-split even" style="--fs:1.05">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <ul><li class="t1" data-step="1"> Represent everything in matrix form </li>
         <li class="t1" data-step="2"> Inductor current, and capacitor voltage as state variables </li>
@@ -1193,14 +1194,20 @@
         <li class="t1" data-step="4"> Find the weighted average </li></ul>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/B14_ss_flow.svg" alt="From two switch states to one averaged and linearised model" style="--w:100%"></figure>
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_state_average.html?embed" title="State-space averaging in the state plane" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p><strong>Clicks 1 to 4:</strong> the recipe in four steps.</p>
-    <p>The state variables are the inductor currents and the capacitor voltages. They describe the stored energy and cannot jump. All other quantities follow from them.</p>
-    <p>In each switch position the converter is a linear circuit with its own differential equations. The switch jumps between them many times during one oscillation of the filter. The filter therefore reacts to the average of both, weighted with the time spent in each position. The condition is that the switching frequency is far above the filter's own frequencies.</p>
-    <p>The figure shows the way from top to bottom. The last two boxes follow in the slides &quot;Use Small signal model&quot; and &quot;Small Signal Model to Get AC Transfer Function&quot;.</p>
+    <p>The state variables are the inductor current and the capacitor voltage. They describe the stored energy and cannot jump. In the figure every state is one point of the plane.</p>
+    <p>In each switch position the converter is a linear circuit with its own equation. The equation gives the velocity of the point:</p>
+    <ul>
+    <li><strong>Switch on, green:</strong> the point moves towards the green cross, the end state if the switch stayed closed.</li>
+    <li><strong>Switch off, red:</strong> it moves towards the red cross, zero voltage and zero current.</li>
+    <li><strong>Average, purple:</strong> <span class="tex">d</span> times the green velocity plus <span class="tex">1-d</span> times the red one. The arrow head lies on the line between the other two, divided in the ratio of the times.</li>
+    </ul>
+    <p>The real path zigzags along the dashed purple curve, which is the solution of the averaged equation. Increase the number of switchings per oscillation: the zigzag becomes smaller. Reduce it: the average is no longer a good description. This is why the switching frequency must be far above the resonance frequency of the filter.</p>
+    <p>Linearizing this averaged equation is the last step. It follows in the slides &quot;Use Small signal model&quot; and &quot;Small Signal Model to Get AC Transfer Function&quot;.</p>
   </aside>
 </section>
 
@@ -1325,60 +1332,72 @@
 
 <section class="slide" data-title="Steady State DC Voltage Transfer Function">
   <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Steady State DC Voltage Transfer Function</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.2">
     <div class="txt">
       <p class="t1" data-step="1"><span class="tex">\dfrac{V_o}{V_d} = -C A^{-1}B</span></p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C11_dc_gain.svg" alt="Voltage ratio of buck, boost and buck-boost from the matrix formula" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p><strong>Click 1:</strong> from <span class="tex">AX + BV_d = 0</span> follows <span class="tex">X = -A^{-1}BV_d</span>, and with <span class="tex">V_o = CX</span> you get the result on the slide.</p>
-    <p>Test it with the ideal buck: <span class="tex">A^{-1}</span> of the matrix on the example slide times <span class="tex">B = [D/L \;\; 0]^T</span> gives</p>
-    <p><span class="tex d">X = \begin{bmatrix} DV_d/R \\ DV_d \end{bmatrix}</span></p>
-    <p>The first element is the average inductor current <span class="tex">V_o/R</span>, the second is <span class="tex">V_o = DV_d</span>. The formula gives the operating point of any converter, with all losses in the resistances included.</p>
+    <p><strong>Click 1:</strong> from <span class="tex">AX + BV_d = 0</span> follows <span class="tex">X = -A^{-1}BV_d</span>, and with <span class="tex">V_o = CX</span> you get the result on the slide. The formula gives the operating point of any converter, with the losses in the resistances included.</p>
+    <p>The figure shows the formula calculated for three converters, for every duty cycle. For the buck-boost it shows the size of the voltage.</p>
+    <ul>
+    <li><strong>Dashed, no losses:</strong> the known ratios <span class="tex">D</span>, <span class="tex">1/(1-D)</span> and <span class="tex">D/(1-D)</span>.</li>
+    <li><strong>Solid, with the resistance of the coil:</strong> the ratio of the boost does not go to infinity. It has a maximum of about 3.2 near <span class="tex">D=0.84</span> and then falls to zero, because the coil current and its voltage drop become very large.</li>
+    </ul>
+    <p>The resistance is in the matrices <span class="tex">A_1</span> and <span class="tex">A_2</span>. No new derivation is necessary.</p>
   </aside>
 </section>
 
 <section class="slide" data-title="Small Signal Model to Get AC Transfer Function">
   <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Model to Get AC Transfer Function</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.0">
     <div class="txt">
       <p class="t2" data-step="1"><span class="tex">T_p(s)=\dfrac{\tilde{v}_o(s)}{\tilde{d}(s)}</span></p>
       <p class="t2" data-step="1"><span class="tex">=C[sI-A]^{-1}[(A_1-A_2)X + (B_1-B_2)V_d]</span></p>
       <p class="t2" data-step="1"><span class="tex">+ (C_1-C_2)X)]</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img loading="lazy" src="../img/C11_ac_gain.svg" alt="Bode plot of the formula for a buck and a boost converter with the same parts" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p><strong>Click 1:</strong> transform the small-signal equation with <span class="tex">s</span>: <span class="tex">(sI - A)\,\tilde x = [\dots]\,\tilde d</span>. Solve for <span class="tex">\tilde x</span> and put it into the output equation <span class="tex">\tilde v_o = C\tilde x + (C_1 - C_2)X\,\tilde d</span>:</p>
     <p><span class="tex d">T_p(s) = C[sI-A]^{-1}[(A_1-A_2)X + (B_1-B_2)V_d] + (C_1-C_2)X</span></p>
     <p>The last term stands outside the product, so ignore the extra bracket at the end of the slide. The poles of <span class="tex">T_p</span> are the eigenvalues of <span class="tex">A</span>. They belong to the averaged circuit and depend on the load and, for boost and flyback, also on <span class="tex">D</span>.</p>
+    <p>The figure shows the formula for a buck and a boost converter with the same parts (12 V, 50 µH, 100 µF, 6 Ω, <span class="tex">D=0.5</span>).</p>
+    <ul>
+    <li><strong>Buck:</strong> <span class="tex">A_1=A_2</span>. Two poles, the phase ends at <span class="tex">-180°</span>.</li>
+    <li><strong>Boost:</strong> <span class="tex">A_1\ne A_2</span>, the term <span class="tex">(A_1-A_2)X</span> stays. It brings a zero in the right half plane, at 4.8 kHz. The phase falls to <span class="tex">-270°</span> although the gain falls more slowly. The resonance is lower because the filter is connected to the output only half of the time.</li>
+    </ul>
   </aside>
 </section>
 
 <section class="slide" data-added data-title="Small Signal Model: Test with the Ideal Buck">
   <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Model: Test with the Ideal Buck</h2></div></div>
-  <div class="body l-stack" style="--fs:1.0">
+  <div class="body l-split even" style="--fs:0.92">
     <div class="txt">
-      <div style="display:grid; grid-template-columns:4fr 7fr; gap:50px; padding-top:50px">
-      <div class="txt" style="gap:30px">
       <h3 class="t2">Steady state</h3>
       <p class="t2" data-step="1"><span class="tex">X = -A^{-1}BV_d, \quad B = \begin{bmatrix} D/L \\ 0 \end{bmatrix}</span></p>
       <p class="t2" data-step="2"><span class="tex">X = \begin{bmatrix} DV_d/R \\ DV_d \end{bmatrix} \begin{matrix} \leftarrow I_L \\ \leftarrow V_o \end{matrix}</span></p>
-      </div>
-      <div class="txt" style="gap:30px">
       <h3 class="t2" data-step="3">Dynamics</h3>
       <p class="t2" data-step="3"><span class="tex">A_1 = A_2,\; C_1 = C_2 \;\Rightarrow\; T_p = C\,[sI-A]^{-1}B_1V_d</span></p>
       <p class="t2" data-step="4"><span class="tex">[sI-A]^{-1} = \dfrac{1}{\Delta}\begin{bmatrix} s + \frac{1}{RC} & -\frac{1}{L} \\[8pt] \frac{1}{C} & s \end{bmatrix}, \;\; \Delta = s^2 + \dfrac{s}{RC} + \dfrac{1}{LC}</span></p>
       <div class="callout" data-step="5"><span class="tex">T_p(s) = \dfrac{V_d}{LC}\;\dfrac{1}{s^2 + \frac{1}{RC}s + \frac{1}{LC}}</span></div>
-      <p class="t2" data-step="5">The same result as from the averaged switch</p>
-      </div>
-      </div>
+    </div>
+    <div class="med" data-step="5">
+      <div class="embed live"><iframe data-src="../../shared/animations/c11_buck_step.html?embed" title="Step response of the formula and of the switching circuit" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
     <p>A formula with matrices is easy to use wrongly. Test it with a converter whose answer you know.</p>
     <p><strong>Clicks 1 and 2:</strong> the steady state gives the average inductor current and the output voltage of the buck converter.</p>
     <p><strong>Click 3:</strong> the terms with <span class="tex">A_1 - A_2</span> and <span class="tex">C_1 - C_2</span> vanish, and <span class="tex">B_1 - B_2 = B_1 = [\,1/L \;\; 0\,]^T</span>.</p>
-    <p><strong>Clicks 4 and 5:</strong> invert the <span class="tex">2\times2</span> matrix: exchange the diagonal elements, change the sign of the others and divide by the determinant <span class="tex">\Delta</span>. The row <span class="tex">C = [\,0 \;\; 1\,]</span> selects the second line and <span class="tex">B_1</span> the first column, so only the element <span class="tex">1/C</span> remains. This is the transfer function that we found from the averaged switch and the voltage divider, with <span class="tex">V_d</span> in place of <span class="tex">V_s</span>.</p>
+    <p><strong>Click 4:</strong> invert the <span class="tex">2\times2</span> matrix: exchange the diagonal elements, change the sign of the others and divide by the determinant <span class="tex">\Delta</span>.</p>
+    <p><strong>Click 5:</strong> the row <span class="tex">C = [\,0 \;\; 1\,]</span> selects the second line and <span class="tex">B_1</span> the first column, so only the element <span class="tex">1/C</span> remains. This is the same transfer function as from the averaged switch.</p>
+    <p>The figure tests the result against a simulation of the switching circuit (8 V, 5 µH, 2 mF, here at 50 kHz so that the ripple can be seen). The duty cycle makes a small step. The dashed line is the answer of <span class="tex">T_p</span>. It passes through the middle of the ripple of <span class="tex">i_L</span> and lies on <span class="tex">v_o</span>. The final value rises by <span class="tex">V_d\,\Delta d</span>. A larger <span class="tex">R</span> means less damping, and the output rings longer.</p>
   </aside>
 </section>
 

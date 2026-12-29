@@ -1,14 +1,14 @@
 ## 2. Single Phase Induction Motors
 Three windings, 120° apart in space, carry currents that are 120° apart in time. Each MMF only pulsates along its own axis. Their sum has a constant length of $\tfrac32F_{max}$ and rotates at synchronous speed.
 
-In the animation the coloured waves go up and down at fixed places. The black sum moves along the axis: this is the travelling wave.
+The page shows the same moment in three ways. Left: the conductors with their current directions, the MMF arrow of each phase and the black sum, whose tip runs on the grey circle. Top right: the MMF along the air gap. The coloured waves go up and down at fixed places, the black sum moves along the axis. This is the travelling wave. Bottom right: the three currents.
 
 The rotation needs two things: windings at different places **and** currents with different phases. A single-phase supply gives neither.
 
 ## 3. Single Phase Induction Motors
 **Click 1.** One winding with an alternating current gives an MMF along one fixed axis. It grows, falls to zero, grows in the other direction, but it never turns.
 
-The animation shows it: the conductors at the top and bottom change their current direction together, and the arrow stays horizontal.
+The page shows it: the conductors at the top and the bottom change their current direction together, and the arrow only moves on the grey line. In the right plot the wave changes its height between the two grey limits. The two zeros, marked with dots, stay at 90° and 270°. Compare with three phases by the buttons.
 
 Most homes have only a single-phase supply. The question of this lecture is how a motor can still run there.
 
@@ -17,7 +17,9 @@ The MMF of one winding is a product of two functions:
 
 $$F(\theta,t)=F_{max}\cos(\omega t)\cos(\theta_e)$$
 
-$\cos(\theta_e)$ gives the shape along the air gap. It never moves. $\cos(\omega t)$ multiplies the whole shape by a number between $-1$ and $1$. The zero crossings stay where they are, and the peaks stay where they are too.
+- **Left, purple:** $\cos(\omega t)$ is only one number at each moment, between $-1$ and $1$. It is written below the curve.
+- **Middle, green:** $\cos(\theta_e)$ is the shape along the air gap. It never changes.
+- **Right, red:** the product. The number multiplies the whole shape, so only the height changes. The purple arrow has the same length as in the left plot. The zero crossings and the places of the peaks do not move.
 
 This is a standing wave, like a guitar string. For comparison, a travelling wave has position and time in one argument: $\cos(\theta_e-\omega t)$.
 
@@ -82,13 +84,15 @@ Two currents with a phase difference of 90°, one a sine and one a cosine. Feed 
 Yes, they make a rotating MMF. Put the first winding on the x axis and the second on the y axis: $F_x=F\cos\omega t$, $F_y=F\sin\omega t$. This is a point on a circle with radius $F$, which moves with the angular speed $\omega$.
 
 ## 13. What about two-phase configuration?
+The page shows two windings that are 90° apart in space. Their currents are 90° apart in time: one has its peak when the other is zero. The red and the orange arrow only pulsate, but the tip of the black sum runs on a circle. In the right plot the black wave keeps its height and moves.
+
 The proof with the wave equation:
 
 $$F\cos\omega t\cos\theta+F\sin\omega t\sin\theta = F\cos(\theta-\omega t)$$
 
 This is one forward wave of constant amplitude. The backward components of the two windings have opposite signs and cancel.
 
-The amplitude is $F$, not $\tfrac32F$ as in the three-phase machine. In general, $m$ phases give $\tfrac m2F$.
+The amplitude is $F$, not $\tfrac32F$ as in the three-phase machine. Use the buttons to compare the circles. In general, $m$ phases give $\tfrac m2F$.
 
 The condition is strict: equal MMF amplitudes, 90° in space and 90° in time. If one of them is missing, a part of the backward field remains.
 
@@ -229,16 +233,20 @@ Two capacitors combine the advantages.
 $C_{start}$ is a large electrolytic capacitor for a few seconds, $C_{run}$ a smaller film capacitor for continuous operation. The motor starts well and runs well, but it is the most expensive of the four types.
 
 ## 31. Single-Phase Motors Compared
-The starting torques are typical ranges in percent of the rated torque. The data sheet of the individual motor decides.
+The four columns show the same 230 V, 0.18 kW, 4-pole motor with four different auxiliary circuits. From top to bottom: the circuit, the currents of main winding $I_m$ and auxiliary winding $I_a$, and the torque against the speed in percent of the rated torque. The values belong to the speed of the slider. The dashed curves show the torque without the switch: blue with the switch always open, red with the switch always closed.
 
-- **Split phase:** the cheapest type. The phase shift is small and the starting current high.
-- **Capacitor start:** the best start for its price. In operation it is as noisy as the split-phase motor, because only the main winding works.
-- **Permanent split capacitor:** no switch, quiet, better efficiency and power factor, but a weak start. Its speed can be adjusted with the voltage when it drives a fan.
-- **Capacitor run:** the best start and the best operation, and the highest price.
+**At standstill** the torque is proportional to $I_m I_a \sin\varphi$, where $\varphi$ is the angle between the currents.
 
-**Why two capacitor values?** The impedance of the auxiliary winding depends on the speed. At standstill it is small and needs a large $C$ for the right current. Near synchronous speed it is several times larger, and a much smaller $C$ gives 90° and equal MMFs. One value cannot suit both.
+- **Split phase:** the thin auxiliary winding has a high $R/X$. The angle is only 25°.
+- **Capacitor start:** a large capacitor makes $I_a$ lead. The angle is close to 90° and the starting torque almost twice as large.
+- **Permanent split capacitor:** the small capacitor allows only a small $I_a$. The start is weak.
+- **Capacitor run:** both capacitors work in parallel at the start.
 
-A fifth type, the shaded-pole motor, has a short-circuited copper ring on a part of each pole. It is used up to some tens of watts, in small fans.
+**Above 75 % speed** the centrifugal switch is open. The first two motors now run on the main winding alone. In the other two the small capacitor stays connected and the motor runs almost like a two-phase motor. At 95 % speed the efficiency is 87 % instead of 73 %, without friction and core loss.
+
+**Why two capacitor values?** The impedance of the auxiliary winding depends on the speed. At standstill it is small and needs a large $C$. Near synchronous speed it is several times larger, and a much smaller $C$ gives an angle near 90°. One value cannot suit both.
+
+The torques of real motors differ. Typical starting torques are 100 to 175 % for split phase, 200 to 400 % for capacitor start, 30 to 150 % for the permanent split capacitor and 200 to 300 % for capacitor run. A fifth type, the shaded-pole motor, has a short-circuited copper ring on a part of each pole. It is used up to some tens of watts, in small fans.
 
 ## 32. Equivalent Circuit of Single Phase Induction Motors
 In a three-phase machine one rotating field links stator and rotor, so one rotor branch is enough. The single-phase machine has two rotating fields. Each has half of the MMF, and each induces its own voltage and current in the rotor.

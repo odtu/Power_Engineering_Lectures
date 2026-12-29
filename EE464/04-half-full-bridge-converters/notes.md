@@ -70,14 +70,15 @@ The formula looks like that of the forward converter, but the circuit is differe
 **Click 1:** the figure shows the primary side of both circuits for 1 kW, with rectangular currents. During the pulses, 80% of the time, the full bridge applies 400 V, so the current is $1000/(0.8\cdot400)=3.1$ A. The half bridge applies 200 V and needs 6.3 A.
 
 ## 13. Isolated Converters: Comparison
-This slide collects the isolated converters of this lecture and the lecture on regulated power supplies.
+Five converters behind the same 400 V dc link, with the same core and 60 primary turns. The output filter is not drawn. Red is the first switch, orange the second switch or the reset, green the diodes alone.
 
-- **Flux:** flyback and forward converter magnetize the core in one direction only. The other three use both directions and need a smaller core for the same volt-seconds. At high frequency the core loss limits the swing, and the advantage becomes smaller.
-- **Power:** the ranges are rules of thumb, not limits. Low power favours few parts, high power favours low stress.
+**Switch voltage.** The curve belongs to $S_1$. The flyback switch blocks $V_d/(1-D)$, the switches of forward and push-pull converter block $2V_d$. In the bridges the open switch is clamped to the dc link, so transistors for 650 V (dashed line) are enough. A margin for the leakage spike comes on top. This is why offline supplies above a few hundred watts use bridges, while the push-pull converter is found behind batteries of 12 to 48 V. There it has another advantage: only one switch lies in the current path.
 
-**Click 1:** the bars show the ideal blocking voltage from a 400 V dc link, $V_d/(1-D)$ for the flyback and $2V_d$ for forward and push-pull converter. A margin for the leakage spike comes on top. In the bridges the switches are clamped to the dc link, so transistors for 600 or 650 V are enough. This is why offline supplies above a few hundred watts use bridges, while the push-pull converter is found behind batteries of 12 to 48 V. There it has another advantage: only one switch lies in the current path.
+**Flux density.** Flyback and forward converter use one direction only. The flyback core never becomes empty here, because it stores the energy for the output. The other three use both directions and stay further away from $B_{sat}$. The half bridge puts only $V_d/2$ on the primary, so its swing is half as large. It could use half the turns.
 
-The two-switch versions of flyback and forward converter also block only $V_d$.
+**Move $D$.** The flyback voltage changes, the others do not. The flux swing grows with $D$ in all of them.
+
+$V_o/V_d$ is valid for continuous conduction with $n=N_2/N_1$. The power ranges are rules of thumb, not limits. The two-switch versions of flyback and forward converter also block only $V_d$.
 
 ## 14. Dual Active Full Bridge (DAB) Converter
 Replace the diodes of the secondary by a second active bridge. Now both sides can drive the transformer, so power can flow in both directions. Applications are battery chargers that also feed the grid, and storage systems.
@@ -209,7 +210,7 @@ The peak of each triangle is $\frac{|v_s|t_{on}}{L}$. With a *constant* on time 
 The diode turns off at zero current, without reverse recovery. In return the peak current is twice the average, and the switching frequency varies over the line period. CrM is common up to about 300 W. It is the border to DCM, not DCM itself.
 
 ## 34. PFC Current, live
-Use the three buttons for *No PFC*, *CCM* and *CrM* at the same power. In CCM the width of the orange band is the ripple; reduce $L$ or $f_s$ and it becomes wider. In CrM the band reaches from zero to twice the average.
+Use the three buttons for *No PFC*, *CCM* and *CrM* at the same power. In CCM the width of the orange band is the ripple; reduce $L$ or $f_s$ (button *More*) and it becomes wider. In CrM the band reaches from zero to twice the average.
 
 The lowest plot shows something that no PFC can avoid. The power from a single-phase grid pulsates with $\sin^2\omega t$, while the load takes constant power. The output capacitor takes the difference, so $v_o$ has a ripple with 100 Hz.
 
@@ -282,9 +283,16 @@ Read the diagram in three parts.
 **Output control:** a voltage and a current controller compete, and the smaller signal wins. In normal operation the voltage is controlled; when the electrode touches the work piece, the current controller limits the short-circuit current to $I_{SC}^*$.
 
 ## 45. Multi-Quadrant DC Converters
-The vertical axis is the output voltage, the horizontal axis the output current. In quadrants 1 and 3 voltage and current have the same sign: the supply **delivers** power (source). In quadrants 2 and 4 the signs differ: the supply **absorbs** power (sink).
+The vertical axis is the output voltage, the horizontal axis the output current. The example is an electric car with a dc machine. $V_o$ sets the speed and $I_o$ the force.
 
-For a dc motor the voltage corresponds to speed and the current to torque. Quadrant 1 is motoring forwards, 2 braking forwards, 3 motoring backwards, 4 braking backwards. How many quadrants a converter reaches depends on how its switches and diodes allow the current and the voltage to reverse.
+- **I:** $V_o=48$ V is higher than $E=40$ V. The current flows into the machine, and the car drives forwards.
+- **II:** the car still moves forwards, so $E$ is still 40 V. The converter lowers $V_o$ to 32 V. Now the current reverses, the force brakes the car, and 512 W flow back to the battery.
+- **III:** both signs change. The car drives backwards, and the power is positive again.
+- **IV:** the car moves backwards and brakes.
+
+In I and III the converter **delivers** power, in II and IV it **takes power back**.
+
+The small planes at the bottom show which converter reaches the chosen quadrant. Type A is a buck converter, type B a boost converter from the load to the source, type C both together. Only the full bridge reaches all four. The next slides show these circuits.
 
 ## 46. First Quadrant Converter
 This is the buck converter. With the chopper CH closed the load has $V_s$; with CH open the load current free-wheels through $D$ and the voltage is zero. The average is $V_o=DV_s$.
@@ -329,9 +337,11 @@ The state of a leg fixes its voltage, whatever the current direction is. If $T_{
 The small plot shows that all four quadrants are possible. Note its axes: here $v_o$ is horizontal and $i_o$ vertical, the opposite of slide 45, so the numbers of quadrants 2 and 4 change places.
 
 ## 52. Control of Full-Bridge Converter
-Both methods compare a control voltage with a triangular carrier and give the same average output voltage. They differ in how the two legs are driven.
+Both methods compare a control voltage with a triangular carrier and give the same average output voltage $V_o$ (red). They differ in how the two legs are driven. In the figure $V_o=0.4V_d$ in both cases.
 
-**Bipolar:** both legs switch at the same instant, the output jumps between $+V_d$ and $-V_d$. **Unipolar:** each leg has its own comparison, the output jumps between $0$ and $+V_d$, or between $0$ and $-V_d$. The next slides compare the waveforms and the ripple.
+**Bipolar:** both legs switch at the same instant, always in opposite directions. The output jumps between $+V_d$ and $-V_d$.
+
+**Unipolar:** each leg has its own comparison. When both legs are high or both are low, the output is zero. So the output jumps only between $0$ and $+V_d$, and there are two pulses in every period. The next slides compare the waveforms and the ripple.
 
 ## 53. Bi-polar Voltage Switching
 The switches work in diagonal pairs: $(T_{A+},T_{B-})$ and $(T_{A-},T_{B+})$. The two pairs are complementary, so one of them is always on (apart from the dead time).
@@ -427,7 +437,11 @@ The load is an inductance $L$ with a constant back-emf, its resistance is neglec
 **Click 4:** here $\frac{V_d}{2Lf_s}=10$ A, so the factors are $0.84$ and $0.24$. The dots are results of the time simulation and lie on the curves.
 
 ## 65. Dead Time (Blanking Time)
-A transistor needs time to turn off. If the other transistor of the leg turned on at the same instant, both would conduct for a moment and short-circuit the dc link (**shoot-through**). So each turn-on is delayed by the dead time, the gray areas. Turn-off is not delayed.
+A transistor needs time to turn off. The upper curves are the gate signals, the lower curves show when the devices really conduct.
+
+**Left:** both gates change at the same instant. The new device turns on before the old one is off. For a moment both conduct and short-circuit the dc link (**shoot-through**, orange).
+
+**Right:** each turn-on is delayed by the dead time $t_\Delta$. Turn-off is not delayed. Now one device is off before the other turns on. The dead time must be longer than the turn-off time.
 
 Typical values are a few microseconds for IGBTs, some hundred nanoseconds for silicon MOSFETs and less for SiC and GaN. During the dead time both transistors are off, and one of the diodes carries the load current.
 

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Machines, transformers and power electronics: what goes in, what comes out</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c1_parts.js"></script>
+<script>
+// the same machine lifts a weight of 1000 N at 1 m/s (motor) or is driven by it (generator); in: power that enters, out: power that leaves, kW
+const TAU = 2 * Math.PI, D = {
+  motor: { in: 1.2, out: 1, a: ['Electrical', '240 V · 5 A = 1.2 kW'], b: ['Mechanical', '1000 N · 1 m/s = 1 kW'], dir: 1 },
+  gen: { in: 1, out: .8, a: ['Electrical', '200 V · 4 A = 0.8 kW'], b: ['Mechanical', '1000 N · 1 m/s = 1 kW'], dir: -1 },
+  tr: { in: 1, out: .97, a: ['Electrical', '230 V, 50 Hz, 1 kW'], b: ['Electrical', '115 V, 50 Hz, 0.97 kW'], dir: 1 },
+  pe: { in: 1, out: .95, a: ['Electrical', '400 V DC, 1 kW'], b: ['Electrical', '230 V, 25 Hz, 0.95 kW'], dir: 1 } };
+const tri = (u) => { u = ((u % 1) + 1) % 1; return u < .5 ? 4 * u - 1 : 3 - 4 * u; };
+Anim({ w: 700, h: 512,
+  controls: { m: { label: '', options: { motor: 'Motor', gen: 'Generator', tr: 'Transformer', pe: 'Power electronics' }, value: 'motor' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, d = D[p.m], mach = p.m === 'motor' || p.m === 'gen'; c1.tint(g, 0, 0, 700, 336, '#f7f7f8');
+    if (mach) {
+      const s = p.m === 'motor' ? 1 : -1, u = (t * .22) % 1, wy = s > 0 ? 292 - 128 * u : 164 + 128 * u, turn = s * t * 3.4, y = 104; // the weight moves up or down
+      // electric side: source or lamp, + at the top; the current leaves the source at +, in the generator it leaves the machine at +
+      const A = [[92, 80], [92, 36], [292, 36]], B = [[334, 26], [334, 14], [30, 14], [30, 196], [92, 196], [92, 144]]; g.line(A, C.ink, 2.8); g.line(B, C.ink, 2.8);
+      g.flow(s > 0 ? A : A.slice().reverse(), 70 * t, C.red, 26, 4.4); g.flow(s > 0 ? B : B.slice().reverse(), 70 * t + 8, C.red, 26, 4.4);
+      if (s > 0) { g.circle(92, 112, 32, '#fff', C.ink, 2.8); g.text('+', 92, 99, { size: 22, align: 'center' }); g.text('−', 92, 125, { size: 22, align: 'center' }); g.text('Source', 136, 112, { size: 20 }); }
+      else { c1.glow(g, 92, 112, 74, .8, '255,200,40'); g.circle(92, 112, 30, '#ffe08a', C.ink, 2.8); for (const q of [-1, 1]) g.line([[92 - 21, 112 - 21 * q], [92 + 21, 112 + 21 * q]], C.ink, 2.4); g.text('Lamp', 136, 112, { size: 20 }); }
+      g.arrow(s > 0 ? 160 : 210, 64, s > 0 ? 210 : 160, 64, C.red, 3.2); g.text('i', s > 0 ? 148 : 222, 62, { size: 23, math: true, color: C.red, align: 'center' });
+      // shaft, drum and rope
+      const shaft = (a, b, r) => { const q = x.createLinearGradient(0, y - r, 0, y + r); q.addColorStop(0, '#8d95a1'); q.addColorStop(.35, '#eef0f3'); q.addColorStop(1, '#7f8794'); x.fillStyle = q; x.fillRect(a, y - r, b - a, 2 * r); g.line([[a, y - r], [b, y - r]], C.ink, 1.6); g.line([[a, y + r], [b, y + r]], C.ink, 1.6); for (let k = 0; k < 3; k++) { const an = turn + k * TAU / 3; if (Math.cos(an) > 0) g.line([[a + 2, y + r * Math.sin(an)], [b - 2, y + r * Math.sin(an)]], C.ink, 1 + 1.6 * Math.cos(an)); } };
+      shaft(424, 506, 11); shaft(506, 604, 34); for (const e of [506, 604]) { x.beginPath(); x.ellipse(e, y, 9, 45, 0, 0, TAU); x.fillStyle = '#c8cdd6'; x.fill(); x.strokeStyle = C.ink; x.lineWidth = 1.8; x.stroke(); } shaft(613, 640, 11);
+      for (let k = 0; k < 5; k++) { const e = 528 + 9 * k; g.line([[e, y - 34], [e + 3, y + 34]], '#6b4a1e', 3); } g.line([[567, y - 34], [568, y], [568, wy]], '#6b4a1e', 3);
+      g.poly([[540, wy], [596, wy], [604, wy + 38], [532, wy + 38]], '#4b5563', C.ink, 2); g.text('1000 N', 568, wy + 20, { size: 18, color: '#fff', align: 'center', bold: true }); const ax = 634; g.arrow(ax, s > 0 ? wy + 34 : wy + 2, ax, s > 0 ? wy + 2 : wy + 34, C.green, 4); g.text('v', ax + 16, wy + 18, { size: 23, math: true, color: C.green });
+      // machine
+      const bx = 262, bw = 150, r = 62, q = x.createLinearGradient(0, y - r, 0, y + r); q.addColorStop(0, '#aeb6c2'); q.addColorStop(.35, '#eef1f5'); q.addColorStop(1, '#98a1af'); g.poly([[bx + 18, y + r - 6], [bx + bw - 18, y + r - 6], [bx + bw - 6, y + r + 20], [bx + 6, y + r + 20]], '#8d95a1', C.ink);
+      x.beginPath(); x.ellipse(bx, y, 14, r - 6, 0, 0, TAU); x.fillStyle = '#98a1af'; x.fill(); x.strokeStyle = C.ink; x.lineWidth = 1.8; x.stroke(); x.fillStyle = q; x.beginPath(); x.roundRect(bx, y - r, bw, 2 * r, 8); x.fill(); x.stroke(); for (let k = 1; k < 9; k++) { const f = y - r + 2 * r * (.5 - .5 * Math.cos(k / 9 * Math.PI)); g.line([[bx + 6, f], [bx + bw - 6, f]], '#8d95a1', 1.2); }
+      x.beginPath(); x.ellipse(bx + bw, y, 14, r - 6, 0, 0, TAU); x.fillStyle = '#c8cdd6'; x.fill(); x.stroke(); g.poly([[bx + 30, y - r - 17], [bx + 88, y - r - 17], [bx + 88, y - r + 5], [bx + 30, y - r + 5]], '#c8cdd6', C.ink); c1.tint(g, bx + 26, y - 17, 100, 34, '#ffffff', 6, C.ink); g.text('Machine', bx + 76, y, { size: 21, bold: true, align: 'center' });
+      g.text(s > 0 ? 'The motor lifts the weight' : 'The falling weight drives the generator', 268, 250, { size: 23, bold: true, align: 'center' }); g.text(s > 0 ? 'The current drives the machine' : 'Same machine, current reversed', 268, 282, { size: 19, align: 'center', color: '#555' });
+    } else {
+      const u = (t * .45) % 2, ax = (a, lab, val) => { const q = g.axes(a, 66, 168, 128, [0, 2], [-1.1, 1.1], '', ''); g.text(lab, a + 10, 36, { math: true, size: 23, color: C.blue }); g.text(val, a + 84, 226, { size: 19, align: 'center' }); return q; }, L = ax(26, 'v_1', p.m === 'tr' ? '230 V, 50 Hz' : '400 V DC'), R = ax(498, 'v_2', p.m === 'tr' ? '115 V, 50 Hz' : '230 V, 25 Hz');
+      if (p.m === 'tr') {
+        const f = (z) => Math.sin(TAU * z), v = f(u), ph = -Math.cos(TAU * u), X = 262, Y = 76, W = 160, H = 172, q = 38; g.line([[196, 116], [X, 116]], C.orange, 3.4); g.line([[196, 214], [X, 214]], C.orange, 3.4); g.line([[X + W + 24, 116], [494, 116]], C.orange, 3.4); g.line([[X + W + 24, 214], [494, 214]], C.orange, 3.4);
+        g.core3d(X, Y, W, H, q); x.globalAlpha = .2 + .8 * Math.abs(ph); const m = q / 2, o = ph > 0 ? 1 : -1; g.line([[X + m, Y + m], [X + W - m, Y + m], [X + W - m, Y + H - m], [X + m, Y + H - m], [X + m, Y + m]], C.green, 2 + 2 * Math.abs(ph)); g.arrow(X + W / 2 - 14 * o, Y + m, X + W / 2 + 14 * o, Y + m, C.green, 3.4); g.arrow(X + W / 2 + 14 * o, Y + H - m, X + W / 2 - 14 * o, Y + H - m, C.green, 3.4); x.globalAlpha = 1; g.text('Φ', X + W / 2 + 13, Y + H + 22, { size: 25, math: true, color: C.green, align: 'center' });
+        const ys = (n, h) => Array.from({ length: n }, (_, k) => 122 + h * k / n); g.turns(X, X + q, ys(8, 88)); g.turns(X + W - q, X + W, ys(4, 88), { from: 'right' });
+        L.plot(f, C.blue); R.plot((z) => .5 * f(z), C.blue); L.cursor(u); R.cursor(u); L.dot(u, v, C.blue); R.dot(u, .5 * v, C.blue);
+        g.text('Voltage changes, frequency stays', 350, 296, { size: 23, bold: true, align: 'center' });
+      } else {
+        const mm = (z) => .81 * Math.sin(TAU * z / 2 * 1), on = (z) => (mm(z) > tri(z * 7) ? 1 : -1), st = on(u); L.plot(() => 1, C.blue); L.cursor(u); L.dot(u, 1, C.blue);
+        const pw = []; let pr = on(0); pw.push(R.at(0, pr)); for (let k = 1; k <= 1600; k++) { const z = 2 * k / 1600, q = on(z); if (q !== pr) { pw.push(R.at(z, pr), R.at(z, q)); pr = q; } } pw.push(R.at(2, pr)); g.line(pw, '#8fb0de', 1.8); R.plot(mm, C.blue, 3.2); R.cursor(u); R.dot(u, mm(u), C.blue);
+        const xa = 306, xb = 442, y0 = 54, y1 = 242, m = 148; g.line([[242, 92], [242, y0], [xb, y0]], C.ink, 2.6); g.line([[242, 204], [242, y1], [xb, y1]], C.ink, 2.6); 
+        const act = (a, b) => g.line([a, b], C.ink, 2.6), sw = (X, Y, c) => { act([X, Y - 47], [X, Y - 18]); act([X, Y + 18], [X, Y + 47]); g.circle(X, Y - 18, 3.6, C.ink); g.circle(X, Y + 18, 3.6, C.ink); g.line([[X, Y + 18], c ? [X, Y - 16] : [X - 20, Y - 14]], c ? C.red : '#9a9a9a', 4); };
+        sw(xa, 101, st > 0); sw(xa, 195, st < 0); sw(xb, 101, st < 0); sw(xb, 195, st > 0); g.line([[xa, m], [344, m]], C.ink, 2.6); g.line([[404, m], [xb, m]], C.ink, 2.6); g.poly([[344, m - 17], [404, m - 17], [404, m + 17], [344, m + 17]], '#fff', C.ink, 2.4); g.text('Load', 374, m, { size: 18, align: 'center' });
+        const path = st > 0 ? [[242, y0], [xa, y0], [xa, m], [xb, m], [xb, y1], [242, y1]] : [[242, y0], [xb, y0], [xb, m], [xa, m], [xa, y1], [242, y1]]; g.flow(path.slice(0, 3), 60 * t, C.red, 26, 4.2); g.flow(path.slice(3), 60 * t, C.red, 26, 4.2);
+        g.line([[242, 92], [242, 128]], C.ink, 2.6); g.line([[242, 170], [242, 204]], C.ink, 2.6); g.circle(242, 149, 21, '#fff', C.ink, 2.6); g.text('+', 242, 141, { size: 18, align: 'center' }); g.text('−', 242, 158, { size: 18, align: 'center' });
+        g.text('Switches change voltage and frequency', 350, 296, { size: 23, bold: true, align: 'center' });
+      }
+    }
+    // --- power flow to scale
+    const k = 74, hi = d.in * k, ho = d.out * k, yb = 484, s = d.dir, X = (v) => (s > 0 ? v : 700 - v), el = '#cfdcf0', me = '#cfe3d1', col = [d.dir > 0 ? el : me, mach ? (d.dir > 0 ? me : el) : el], gr = x.createLinearGradient(X(230), 0, X(470), 0); gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]);
+    g.poly([[X(10), yb - ho], [X(640), yb - ho], [X(640), yb - ho - 9], [X(690), yb - ho / 2], [X(640), yb + 9], [X(640), yb], [X(10), yb]], gr); const h = hi - ho; if (h > 0) { g.poly([[X(10), yb - ho], [X(10), yb - hi], [X(330), yb - hi], [X(372), yb - hi - 24], [X(372 + .9 * h + 3), yb - hi - 24], [X(330 + h), yb - ho]], '#f3b37a'); g.poly([[X(362), yb - hi - 22], [X(384 + h), yb - hi - 22], [X(373 + h / 2), yb - hi - 42]], '#f3b37a'); g.text('Heat', X(404 + h), yb - hi - 27, { size: 18, color: '#b45309', align: s > 0 ? 'left' : 'right' }); }
+    const ym = yb - ho / 2; const xl = s > 0 ? 26 : 66, xr = s > 0 ? 632 : 676; g.text(d.a[0], xl, ym - 14, { size: 21, bold: true }); g.text(d.a[1], xl, ym + 13, { size: 19 }); g.text(d.b[0], xr, ym - 14, { size: 21, bold: true, align: 'right' }); g.text(d.b[1], xr, ym + 13, { size: 19, align: 'right' });
+  },
+  info: (p) => ({ motor: 'Electrical energy becomes <b>mechanical</b> energy.', gen: 'Mechanical energy becomes <b>electrical</b> energy.', tr: 'Electrical in, electrical out. <b>Nothing moves</b>: not an electromechanical converter.', pe: 'Electrical in, electrical out. Only <b>switches</b> work: static energy conversion.' })[p.m] });
+</script>
+</body>
+</html>

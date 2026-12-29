@@ -63,7 +63,7 @@
   .key.col{display:flex;flex-direction:column;gap:12px}
   @media (max-width:700px){.key.col{flex-direction:row;justify-content:space-between}}
   @media (min-width:701px){.over{position:absolute;margin:0}}
-  body.embed .ends{display:none}
+  body.embed .ends, body.embed #slow, body.embed #stop, body.embed #presets{display:none}
   .key.col b{font-size:23px}
   body.embed .more.open{width:500px}
   @media (min-width:701px){
@@ -89,7 +89,7 @@
 
   <div class="controls">
     <div class="buttons"><button id="play">▶ Play</button><button id="slow">Slow</button></div>
-    <div class="buttons"><button id="cY" title="Star load, 4 wires">Y</button><button id="cD" title="Delta load">Δ</button><button id="shLL">Line voltages</button></div>
+    <div class="buttons"><span class="lbl">Load:</span><button id="cY" title="Star load, 4 wires">Y</button><button id="cD" title="Delta load">Δ</button></div>
     <div class="slider">
       <label for="th">θ = <span id="thv"></span></label>
       <span class="ends">C</span>
@@ -118,7 +118,7 @@
       </div>
       <div class="buttons">
         <span class="lbl">Phasors:</span>
-        <button id="shI">Currents</button><button id="stop">■ Stop at t = 0</button>
+        <button id="shLL">Line voltages</button><button id="shI">Currents</button><button id="stop">■ Stop at t = 0</button>
       </div>
     </div>
   </div>
@@ -245,7 +245,7 @@
     const pf = Math.cos(s.th);
     $('key').innerHTML = `<div><small>Total power</small><b style="color:var(--p)">${fmt(s.St.re, 'W')}</b><small>${s.balanced ? 'at every instant' : 'on average'}</small></div>
       <div><small>Line current ${s.balanced ? '' : 'a'}</small><b>${fA(m[0])}</b><small>${s.balanced ? 'in each line' : `b ${m[1].toFixed(1)}, c ${m[2].toFixed(1)} A`}</small></div>
-      <div><small>Neutral current</small><b style="color:var(--n)">${conn === 'Y' ? fA(mag(s.In)) : '–'}</b>${conn === 'Y' ? '' : '<small>no neutral wire</small>'}</div>`;
+      <div><small>Neutral current</small><b style="color:var(--n)">${conn === 'Y' ? fA(mag(s.In)) : 'no wire'}</b></div>`;
     $('explain').innerHTML = (s.balanced
       ? `<b>Balanced:</b> the power of each phase pulsates, the sum is constant. ${conn === 'Y' ? 'The three currents add up to zero.' : 'Δ takes 3 times the power of Y.'}`
       : `<b class="warn">Unbalanced:</b> the total power pulsates ${conn === 'Y' ? `and the neutral carries ${fA(mag(s.In))}.` : 'and the three line currents differ.'}`);
@@ -364,7 +364,7 @@
     // currents
     if (showI) {
       const cap = r0 * 1.05, clip = z => Math.min(1, cap / Math.max(mag(z) * kI, 1e-9)) * kI;
-      if (conn === 'D') s.Iph.forEach((i, k) => { if (mag(i) > 1e-6) g += arrow(cx, cy, ...tip(i, clip(i)), COL[k], 1.8, '2 3'); });
+      if (conn === 'D' && !EMB) s.Iph.forEach((i, k) => { if (mag(i) > 1e-6) g += arrow(cx, cy, ...tip(i, clip(i)), COL[k], 1.8, '2 3'); });
       s.I.forEach((i, k) => { if (mag(i) < 1e-6) return; g += arrow(cx, cy, ...tip(i, clip(i)), COL[k], 2.6, '7 4'); label(i, clip(i), sb('I', names[k]), COL[k], 13); });
       if (conn === 'Y' && mag(s.In) > 0.05) { g += arrow(cx, cy, ...tip(s.In, kI), 'var(--n)', 3, '7 4'); label(s.In, kI, sb('I', 'N'), 'var(--n)', 13); }
     }

@@ -19,7 +19,7 @@ Rotate the coil and watch the voltage at the brushes. The thin line is the volta
 
 - With **one coil** the commutator only rectifies the sine. The voltage falls to zero twice per turn.
 - Add more coils. The ripple falls quickly, because another coil is always near its maximum. Real motors have many coils and commutator segments, so the voltage is almost pure dc.
-- Change to the torque plot. It has the same shape, because voltage and torque come from the same product of flux and conductors.
+- Change to the torque plot (button *More*). It has the same shape, because voltage and torque come from the same product of flux and conductors.
 
 ## 5. Ways to increase torque in a DC Motor?
 All four follow from $T = r\cdot F = r\cdot BIl$ per conductor.
@@ -221,7 +221,7 @@ Change the armature voltage first, then the field.
 - Voltage: the line moves parallel to itself.
 - Field: the line moves up **and** becomes steeper.
 - Raise the load torque: the speed falls a little and the current rises. The bars show the power balance between input, copper loss and mechanical output.
-- Drive the shaft, or lower the voltage while the motor turns: the current becomes negative and the motor generates.
+- Drive the shaft (button *More*), or lower the voltage while the motor turns: the current becomes negative and the motor generates.
 - Use "Start from rest" without the current limit to see the starting current, then switch the limit on.
 
 ## 25. Field Current Control
@@ -294,13 +294,18 @@ The current rises more than the torque, for example 1.85 against 1.6. The reason
 Use the overload for acceleration, and choose the motor by the rms torque of the duty cycle.
 
 ## 32. Permanent Magnet DC Motors
-Permanent magnets replace the field winding. The table compares both.
+Two dc motors with the same armature. In the left motor a winding makes the flux, in the right motor permanent magnets. The green lines show the flux: from the N pole through the armature to the S pole and back through the yoke.
 
-**Click 1.** The magnets need no current, so there is no field loss and only two wires go to the motor. At low power the magnets are also much smaller than a winding with the same MMF.
+**Field loss and size.** The winding needs $V_fI_f$ all the time, here 484 W. The magnets need no current, and only two wires go to the motor. At low power the magnets are also much smaller than a winding with the same MMF, so the motor is smaller and lighter.
 
-**Click 2.** The flux cannot be changed, so there is no field weakening. The equations of this lecture remain valid with $K_a\Phi_{pp}=K=\text{constant}$, and the speed-torque line is straight.
+**Speed control.** Up to 1000 rpm there is no difference. The armature voltage sets the speed, and the torque at 100 A is 200 N·m.
 
-**Click 3.** Each type has its own danger. If the field circuit of a wound motor opens, the flux falls to the residual value and the speed rises. A magnet loses a part of its flux forever if it gets too hot or if a very large armature current acts against it.
+Move the slider above 1000 rpm. The voltage has reached its limit of 220 V.
+
+- With a field winding the field current is reduced. The flux falls with $1/n$, the back emf stays constant, and the motor turns faster. The torque at the same current falls with the flux, so the power stays constant. This is field weakening.
+- The flux of the magnets cannot be changed. The equations remain valid with $K_a\Phi_{pp}=K=$ constant, and the motor cannot go faster at this voltage.
+
+**Danger.** If the field circuit of a wound motor opens, the flux falls to the residual value and the speed rises. A magnet loses a part of its flux forever if it gets too hot or if a very large armature current acts against it.
 
 ## 33. Reading the Data Sheet of a PM Motor
 Data sheets of small motors show these curves for constant voltage. All of them follow from three numbers: $R_a$, $K$ and $I_0$.

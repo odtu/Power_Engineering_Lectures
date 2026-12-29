@@ -51,7 +51,7 @@
   /* the spectrum takes the place of the text when "Harmonics" is on */
   #specbox{height:180px;position:relative} #specbox svg{position:absolute;inset:0;height:100%}
   body.embed #specbox{display:none;flex:1;height:auto;min-height:0} body.embed.harm #specbox{display:block} body.embed.harm .explain{display:none}
-  body:not(.embed) #harm{display:none}
+  body:not(.embed) #harm,body.embed .preset{display:none}
 </style>
 <script src="../js/embed.js"></script>
 </head>
@@ -67,17 +67,16 @@
 
   <div class="controls">
     <div class="buttons">
-      <button id="play">▶ Play</button><button id="slow">Slow</button><button id="next">Step</button>
+      <button id="play">▶ Play</button>
       <span class="sep"></span>
       <button id="mB">Bridge</button><button id="mS">2 diodes</button>
-      <span class="sep"></span>
-      <button id="harm">Harmonics</button>
     </div>
     <div class="slider"><label for="Ls">L<sub>s</sub> = <span id="Lsv"></span></label><input id="Ls" type="range" min="0" max="15" step="0.1"></div>
     <div class="slider"><label for="Id">I<sub>d</sub> = <span id="Idv"></span></label><input id="Id" type="range" min="1" max="50" step="1"></div>
     <button id="more">More</button>
     <div class="more" id="morebox">
-      <div class="buttons"><button id="pIdeal">Ideal: L<sub>s</sub> = 0</button><button id="pTyp">5 mH, 20 A</button></div>
+      <div class="buttons"><button id="slow">Slow</button><button id="next">Next interval</button><button id="harm">Harmonics</button></div>
+      <div class="buttons preset"><button id="pIdeal">Ideal: L<sub>s</sub> = 0</button><button id="pTyp">5 mH, 20 A</button></div>
       <div class="slider"><label for="tc">ωt = <span id="tcv"></span></label><input id="tc" type="range" min="0" max="720" step="1"></div>
     </div>
   </div>
@@ -333,7 +332,7 @@
   onDrag(wf, x => go((x - G.x0) / (G.x1 - G.x0) * 720));
   $('mB').addEventListener('click', () => { mode = 'B'; compute(); });
   $('mS').addEventListener('click', () => { mode = 'S'; compute(); });
-  $('harm').addEventListener('click', () => { $('harm').classList.toggle('on', document.body.classList.toggle('harm')); stale = true; });
+  $('harm').addEventListener('click', () => { $('harm').classList.toggle('on', document.body.classList.toggle('harm')); $('morebox').classList.remove('open'); stale = true; });
   $('pIdeal').addEventListener('click', () => { LsIn.value = 0; compute(); });
   $('pTyp').addEventListener('click', () => { LsIn.value = 5; IdIn.value = 20; compute(); });
   $('play').addEventListener('click', () => setPlaying(!playing));

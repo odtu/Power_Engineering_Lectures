@@ -306,17 +306,20 @@
 
 <section class="slide" data-title="What about harmonics?">
   <div class="sh"><div><div class="kicker"><b>Other Converter Topologies</b></div><h2>What about harmonics?</h2></div></div>
-  <div class="body l-fig">
+  <div class="body l-stack" style="--fs:1; grid-template-rows:minmax(0,1fr) auto">
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="https://www.yaskawa.com/syndicationAssets/RTEmagicC_CTL1406_WEB_IMG_DEPT_TU2_Harmonics_Siemens-x5_front_end_harmonic_comparison.jpg.jpg" alt="What about harmonics?" style="--w:960px"><a class="credit" href="https://www.yaskawa.com/syndicationAssets/RTEmagicC_CTL1406_WEB_IMG_DEPT_TU2_Harmonics_Siemens-x5_front_end_harmonic_comparison.jpg.jpg" target="_blank" rel="noopener">yaskawa.com</a></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C9_front_ends.svg" alt="Harmonic currents and THD of six rectifier front ends" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t3">Typical values with a relative short circuit ratio of 20 to 50: <a href="https://www.yaskawa.com/syndicationAssets/RTEmagicC_CTL1406_WEB_IMG_DEPT_TU2_Harmonics_Siemens-x5_front_end_harmonic_comparison.jpg.jpg" target="_blank" rel="noopener">yaskawa.com</a></p>
     </div>
   </div>
   <aside class="notes">
-    <p>The table gives typical values of real installations, so they differ from the ideal <span class="tex">1/h</span> rule.</p>
+    <p>The figure gives typical values of real installations, so they differ from the ideal <span class="tex">1/h</span> rule. The area of each circle is the harmonic current in percent of the fundamental, the bar is the total distortion.</p>
     <ul>
     <li>A six-pulse rectifier with capacitor and no line reactor on a strong grid is far worse than the ideal: 80 % fifth harmonic, because the current comes in short pulses.</li>
     <li>A line reactor of 2 to 5 % spreads the pulses and reduces the distortion to 44 % or 34 %. It is the cheapest improvement.</li>
-    <li>With 12 pulses small 5th and 7th harmonics remain, since the bridges never share the load perfectly.</li>
+    <li>With 12 pulses the 11th is the largest harmonic. Small 5th and 7th harmonics remain, since the bridges never share the load perfectly.</li>
     <li>An 18-pulse rectifier or a harmonic filter comes below 5 %.</li>
     </ul>
   </aside>
@@ -443,7 +446,7 @@
 
 <section class="slide" data-title="Frequency Conversion">
   <div class="sh"><div><div class="kicker"><b>Other Converter Topologies</b></div><h2>Frequency Conversion</h2></div></div>
-  <div class="body l-split" style="--fs:0.95">
+  <div class="body l-split" style="--fs:0.95; grid-template-columns:minmax(0,32fr) minmax(0,68fr)">
     <div class="txt">
       <h3 data-step="1">Cycloconverters</h3>
       <p class="t2" data-step="2">Converts AC to (lower frequency) AC</p>
@@ -454,14 +457,15 @@
       <p class="t2" data-step="4">Reading: Power Electronics, Lander, Chapter 5</p>
     </div>
     <div class="med">
-      <figure class="fig"><img loading="lazy" src="../img/B11_frequency_conversion.svg" alt="Frequency conversion with a dc link and with a cycloconverter" style="--w:100%"></figure>
+      <figure class="fig"><img loading="lazy" src="../img/C9_ac_ac.svg" alt="Circuits and voltages of a dc-link converter and of a cycloconverter" style="--w:100%"></figure>
     </div>
   </div>
   <aside class="notes">
     <p><strong>Click 2:</strong> a cycloconverter builds a low-frequency voltage directly from pieces of the mains voltage.</p>
     <p><strong>Click 3:</strong> there is no dc link and no large capacitor. Power passes through only one conversion stage and can flow in both directions.</p>
     <p><strong>Click 4:</strong> its field is large, slow machines: ore mills, ship propulsion, rolling mills. The output frequency is limited to about 40 % of the input frequency, because each output half wave needs enough pieces. The drawbacks are the many thyristors, a poor power factor, and input harmonics that move with the output frequency. Voltage source inverters have taken over most of the market.</p>
-    <p><strong>The figure</strong> compares the two ways. The usual drive has a rectifier, a dc link and an inverter: two conversions with an energy storage between them. This storage makes the output frequency independent of the input. The cycloconverter has no storage. Its converters P and N connect the load directly to the mains, so the output can only be cut from the mains voltages. This is the reason for the limit on the frequency.</p>
+    <p><strong>The figure</strong> shows both circuits with their voltages. In the upper one a rectifier makes a nearly constant dc voltage, and the inverter switches it on and off to form pulses. Their average is the red sine. The dc link makes the output frequency independent of the input.</p>
+    <p>In the lower one two thyristor bridges connect one phase of the motor directly to the mains. Bridge P carries the positive half wave of the current, bridge N the negative one. The black motor voltage always follows one of the grey line voltages of the mains. A three-phase motor needs three of these circuits, 36 thyristors in all.</p>
   </aside>
 </section>
 

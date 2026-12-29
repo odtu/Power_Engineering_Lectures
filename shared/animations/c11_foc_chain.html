@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Field oriented control: the signals of the whole loop</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script src="c11_parts.js"></script>
+<script>
+// PMSM: R = 0.5 Ω, L = 5 mH, λ = 0.1 Wb, 4 pole pairs. PI in the dq frame with decoupling, bandwidth 150 Hz; averaged inverter. iq* steps from 4 A to the slider value at 40 ms
+const R = .5, L = 5e-3, LA = .1, PP = 4, T = 2 * Math.PI, TE = .08, TS = .04, WC = T * 150, H = 2e-5; let key = '', M;
+function solve(f, q1) {
+  const k = f + '/' + q1; if (k === key) return M; key = k; const w = T * f, kp = WC * L, ki = WC * R; let id = 0, iq = 4, xd = 0, xq = R * 4; const S = [];
+  for (let n = 0; n * H <= TE; n++) { const t = n * H, th = w * t, r = t < TS ? 4 : q1, ed = -id, eq = r - iq; xd += ki * ed * H; xq += ki * eq * H; const vd = kp * ed + xd - w * L * iq, vq = kp * eq + xq + w * (L * id + LA); if (n % 8 === 0) S.push([t, r, id, iq, vd, vq, th]); id += H * (vd - R * id + w * L * iq) / L; iq += H * (vq - R * iq - w * (L * id + LA)) / L; }
+  const V = Math.max(20, ...S.map((s) => Math.hypot(s[4], s[5]))); return (M = { S, V });
+}
+Anim({ w: 1280, h: 540,
+  controls: { f: ['Electrical frequency', 20, 100, 5, 50, ' Hz'], q: ['Torque current i<sub>q</sub>* after the step', -10, 10, 1, 10, ' A'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, m = solve(p.f, p.q), tn = (t * .011) % (TE + .006), n = Math.min(m.S.length - 1, Math.floor(tn / H / 8)), s = m.S[n], ab = (d, q, th) => [d * Math.cos(th) - q * Math.sin(th), d * Math.sin(th) + q * Math.cos(th)], abc = ([a, b]) => [a, -a / 2 + Math.sqrt(3) / 2 * b, -a / 2 - Math.sqrt(3) / 2 * b];
+    x.fillStyle = '#f3ecf8'; x.beginPath(); x.roundRect(0, 0, 505, 540, 12); x.fill(); x.fillStyle = '#f5f5f6'; x.beginPath(); x.roundRect(515, 0, 765, 540, 12); x.fill(); g.text('Rotating frame: constant numbers', 20, 26, { size: 22, bold: true, color: C.purple }); g.text('Stationary frame: alternating quantities', 640, 26, { size: 22, bold: true });
+    const scope = (X, Y, W, F, cs, ns, lim, ref) => { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(X, Y, W, 116, 6); x.fill(); x.strokeStyle = '#bdbdbd'; x.lineWidth = 1.4; x.stroke(); g.line([[X + 6, Y + 58], [X + W - 6, Y + 58]], '#ddd', 1.2); const P = (z, v) => [X + 6 + z[0] / TE * (W - 12), Y + 58 - v / lim * 50]; if (ref) g.line(m.S.map((z) => P(z, z[1])), C.grey, 1.6, [5, 4]); cs.forEach((c, i) => { g.line(m.S.map((z) => P(z, F(z)[i])), '#e2e2e2', 1.4); g.line(m.S.slice(0, n + 1).map((z) => P(z, F(z)[i])), c, 2.4); g.circle(...P(s, F(s)[i]), 4.5, c, '#fff', 1.5); }); ns.forEach((q, i) => g.text(q, X + W / 2 + (i - (ns.length - 1) / 2) * 44, Y - 16, { math: true, size: 22, color: cs[i], align: 'center' })); };
+    const box = (X, Y, W, HH, lines, c = C.ink, fill = '#fff') => { x.fillStyle = fill; x.beginPath(); x.roundRect(X, Y, W, HH, 7); x.fill(); x.strokeStyle = c; x.lineWidth = 2.2; x.stroke(); lines.forEach((q, i) => g.text(q, X + W / 2, Y + HH / 2 + (i - (lines.length - 1) / 2) * 23, { size: 20, align: 'center', color: c, bold: i === 0 })); };
+    const top = 118, yb = 372, yt = top + 58, yl = yb + 58, dq = [C.red, C.blue], al = [C.green, C.purple], ph = [C.a, C.b, C.c], I = Math.max(11, Math.abs(p.q) * 1.35);
+    // forward path
+    g.arrow(20, yt, 60, yt, C.ink, 2.6); g.text('i_d* = 0', 16, yt - 62, { size: 19, color: C.red }); g.text('i_q* = ' + C11.num(s[1], 0) + ' A', 16, yt - 36, { size: 19, color: C.blue }); g.circle(78, yt, 17, '#fff', C.ink, 2.2); g.text('−', 58, yt + 30, { size: 22, bold: true, align: 'center' });
+    g.arrow(95, yt, 128, yt, C.ink, 2.6); box(128, yt - 46, 100, 92, ['2 × PI', 'controller']); g.arrow(228, yt, 262, yt, C.ink, 2.6); scope(262, top, 150, (z) => [z[4], z[5]], dq, ['v_d', 'v_q'], m.V * 1.1); g.arrow(412, yt, 458, yt, C.ink, 2.6); box(458, yt - 46, 104, 92, ['Inverse', 'Park'], C.purple, '#fbf7fd');
+    g.arrow(562, yt, 604, yt, C.ink, 2.6); scope(604, top, 158, (z) => ab(z[4], z[5], z[6]), al, ['v_{α}', 'v_{β}'], m.V * 1.1); g.arrow(762, yt, 802, yt, C.ink, 2.6); box(802, yt - 46, 104, 92, ['Inverse', 'Clarke']); g.arrow(906, yt, 942, yt, C.ink, 2.6); scope(942, top, 158, (z) => abc(ab(z[4], z[5], z[6])), ph, ['v_a', 'v_b', 'v_c'], m.V * 1.1); g.arrow(1100, yt, 1134, yt, C.ink, 2.6); box(1134, yt - 46, 128, 92, ['Inverter', 'PWM, 6 switches'].map((q, i) => (i ? 'with PWM' : q)));
+    // motor with turning magnet
+    const mx = 1198, my = 296, th = s[6]; ph.forEach((c, i) => g.line([[mx - 22 + 22 * i, yt + 46], [mx - 22 + 22 * i, my - 44]], c, 3)); g.circle(mx, my, 50, '#dfe2e8', C.ink, 2.4); for (const [q, c] of [[0, '#f0b3bd'], [Math.PI, '#b5c6e6']]) { x.beginPath(); x.moveTo(mx, my); x.arc(mx, my, 32, -(th + q + Math.PI / 2), -(th + q - Math.PI / 2)); x.closePath(); x.fillStyle = c; x.fill(); } g.circle(mx, my, 32, null, C.ink, 1.8); g.text('motor', mx, my + 68, { size: 19, align: 'center' });
+    // measured currents back
+    g.line([[mx, my + 82], [mx, yl], [1140, yl]], C.ink, 2.6); g.arrow(1150, yl, 1100, yl, C.ink, 2.6); scope(942, yb, 158, (z) => abc(ab(z[2], z[3], z[6])), ph, ['i_a', 'i_b', 'i_c'], I); g.arrow(942, yl, 906, yl, C.ink, 2.6); box(802, yl - 46, 104, 92, ['Clarke']); g.arrow(802, yl, 762, yl, C.ink, 2.6); scope(604, yb, 158, (z) => ab(z[2], z[3], z[6]), al, ['i_{α}', 'i_{β}'], I); g.arrow(604, yl, 562, yl, C.ink, 2.6); box(458, yl - 46, 104, 92, ['Park'], C.purple, '#fbf7fd'); g.arrow(458, yl, 412, yl, C.ink, 2.6); scope(262, yb, 150, (z) => [z[2], z[3]], dq, ['i_d', 'i_q'], I, true);
+    g.line([[262, yl], [78, yl], [78, yt + 30]], C.ink, 2.6); g.arrow(78, yt + 50, 78, yt + 18, C.ink, 2.6); g.text('measured', 92, yl - 18, { size: 18, color: C.grey });
+    // rotor angle
+    g.line([[mx - 50, my], [510, my]], C.orange, 2.8); g.arrow(510, my, 510, yt + 47, C.orange, 2.8); g.arrow(510, my, 510, yl - 47, C.orange, 2.8); g.text('rotor angle θ', 860, my - 16, { size: 20, color: C.orange, align: 'center', bold: true });
+    g.text('time in every window: 80 ms', 640, 522, { size: 17, color: C.grey }); this.s = s;
+  },
+  info(p) { const s = this.s; return `i<sub>q</sub> = <b>${C11.num(s[3], 1)} A</b>, torque = 3/2 · 4 · 0.1 Wb · i<sub>q</sub> = <b>${C11.num(1.5 * PP * LA * s[3], 1)} Nm</b>. The controllers see a step, not a sine wave: the error goes to zero.`; },
+});
+</script>
+</body>
+</html>

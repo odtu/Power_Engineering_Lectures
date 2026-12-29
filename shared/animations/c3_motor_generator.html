@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The same machine as motor and as generator</title>
+<link rel="stylesheet" href="anim.css">
+<style>body { display: grid; align-content: center; } main { width: 100%; }</style>
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// DC machine of the lecture: 200 V supply, Ra = 0.2 ohm, K Phi = 1.21 V s/rad. Same field, same direction of rotation; only the shaft torque changes sign.
+// Seen from the commutator side, field from N (left) to S (right), rotation anticlockwise. F = i x B: out of the page on the right gives a force up.
+// e has the direction of v x B: into the page on the right. So a motor carries the current against e, a generator with e.
+const V = 200, RA = .2, KP = 1.21, num = (v, d) => v.toFixed(d).replace('-', '−');
+Anim({ w: 1150, h: 560,
+  controls: { T: ['Torque at the shaft', 0, 80, 5, 60, ' N·m'] },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, on = p.T > 0, tint = (a, b, w, h, c) => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); };
+    [1, -1].forEach((s, k) => { // 1 motor, -1 generator
+      const ox = 580 * k, I = s * p.T / KP, E = V - RA * I, w = E / KP, cx = ox + 392, cy = 184, R = 96, at = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)], ang = w * t / 130, head = s > 0 ? 'Motor' : 'Generator';
+      tint(ox, 0, 562, 560, s > 0 ? '#fbf3f4' : '#f1f4fa'); g.text(head, ox + 20, 26, { size: 27, bold: true }); g.text(s > 0 ? 'the shaft drives a load' : 'an engine drives the shaft', ox + (s > 0 ? 112 : 154), 28, { size: 19, color: C.grey });
+
+      // --- machine: poles, rotor, conductors
+      for (const q of [-1, 1]) { const X = (u) => cx + q * u, a = 50 * Math.PI / 180, z = []; for (let j = 0; j <= 16; j++) { const b = -a + 2 * a * j / 16; z.push([X((R + 9) * Math.cos(b)), cy - (R + 9) * Math.sin(b)]); } g.poly([[X(150), cy + 82], ...z, [X(150), cy - 82]], q < 0 ? '#f0b3bd' : '#b5c6e6', C.ink, 1.6); g.text(q < 0 ? 'N' : 'S', X(130), cy, { size: 25, bold: true, align: 'center' }); }
+      g.circle(cx, cy, R, '#eceef2', C.ink, 1.8); for (const y of [-54, -18, 18, 54]) { const u = Math.sqrt((R + 9) ** 2 - y * y); x.globalAlpha = .45; g.arrow(cx - u, cy + y, cx + u, cy + y, C.green, 1.8); x.globalAlpha = 1; }
+      for (let j = 0; j < 12; j++) { const a = ang + j * Math.PI / 6, c = Math.cos(a), act = Math.abs(c) > .2, d = act ? Math.sign(c) : 0; g.wire(...at(R - 13, a), 10, on ? d * s : 0, on && act ? C.red : '#a9a9a9'); g.wire(...at(R - 35, a), 8, -d, act ? C.blue : '#c4c4c4'); }
+      g.circle(cx, cy, 13, '#8a94a3', C.ink, 1.6); g.line([at(3, ang), at(11, ang)], C.ink, 2.4);
+      g.text('outer:  i', cx - 150, cy + 104, { size: 18, color: C.red, align: 'left' }); g.text('inner:  e', cx + 150, cy + 104, { size: 18, color: C.blue, align: 'right' });
+      // speed and torque: arrows on the outside
+      const arc = (r, a0, a1, c, wd) => { const q = Math.sign(a1 - a0), h = 17 / r, z = []; for (let j = 0; j <= 30; j++) z.push(at(r, a0 + (a1 - q * h * .8 - a0) * j / 30)); g.line(z, c, wd); g.poly([at(r, a1), at(r + 9, a1 - q * h), at(r - 9, a1 - q * h)], c); }, dg = Math.PI / 180;
+      arc(R + 26, 58 * dg, 122 * dg, C.ink, 4); g.text('ω', ...at(R + 44, 116 * dg), { size: 25, math: true, align: 'center' });
+      if (on) { const sp = 14 + 18 * p.T / 80; s > 0 ? arc(R + 26, (270 - sp) * dg, (270 + sp) * dg, C.purple, 6) : arc(R + 26, (270 + sp) * dg, (270 - sp) * dg, C.purple, 6); } g.text('T', cx - 72, cy + R + 44, { size: 25, math: true, color: C.purple, bold: true, align: 'center' });
+      g.text(on ? (s > 0 ? 'T with ω' : 'T against ω') : 'T = 0', cx + 68, cy + R + 44, { size: 20, bold: true, color: C.purple });
+
+      // --- circuit
+      const xl = ox + 58, y0 = 70, y1 = 298, xr = ox + 206, way = [[xl, y1], [xl, y0], [xr, y0], [xr, y1], [xl, y1]]; g.line(way, on ? C.red : C.ink, 2.8); if (on) g.flow(s > 0 ? way : way.slice().reverse(), (30 + 1.2 * Math.abs(I)) * t, C.red, 26, 4.4);
+      const zz = [[xl + 38, y0]]; g.line([[xl + 38, y0], [xl + 104, y0]], s > 0 ? '#fbf3f4' : '#f1f4fa', 9); for (let j = 0; j < 6; j++) zz.push([xl + 43.5 + 11 * j, y0 + (j % 2 ? 9 : -9)]); zz.push([xl + 104, y0]); g.line(zz, C.ink, 2.6); g.text('R_a', xl + 71, y0 + 28, { size: 21, math: true, align: 'center' });
+      g.circle(xl, 186, 25, '#fff', C.ink, 2.4); g.text('+', xl, 175, { size: 21, align: 'center' }); g.text('−', xl, 196, { size: 21, align: 'center' }); g.text('200 V', xl + 14, 228, { size: 20, bold: true, color: C.blue, align: 'left' });
+      g.circle(xr, 186, 25, '#fff', C.ink, 2.4); g.text('E', xr, 187, { size: 24, math: true, color: C.blue, align: 'center' }); g.text('+', xr - 16, 150, { size: 21, align: 'center' }); g.text('−', xr - 16, 220, { size: 21, align: 'center' }); g.text(num(E, 0) + ' V', xr - 32, 187, { size: 21, bold: true, color: C.blue, align: 'right' });
+      g.text(num(Math.abs(I), 0) + ' A', xl + 18, 116, { size: 21, bold: true, color: C.red }); if (on) g.arrow(xl, s > 0 ? 134 : 100, xl, s > 0 ? 100 : 134, C.red, 5);
+      g.text(!on ? 'E = V: no current' : s > 0 ? 'E < V: current flows in' : 'E > V: current flows out', ox + 28, 332, { size: 20, bold: true });
+
+      // --- power flow: width of the arrow = power
+      const Pe = V * I, Ps = E * I, Pc = RA * I * I, W = (q) => Math.max(3, Math.abs(q) / 13600 * 62), yy = 430, xa = ox + 122, xb = ox + 440, we = W(Pe), ws = W(Ps), col = '#f3cf9f', b0 = yy - Math.max(we, ws) / 2;
+      g.text('supply', ox + 60, yy - 12, { size: 20, align: 'center' }); g.text(num(Math.abs(Pe) / 1000, 1) + ' kW', ox + 60, yy + 14, { size: 22, bold: true, align: 'center', color: C.orange }); g.text('shaft', ox + 502, yy - 12, { size: 20, align: 'center' }); g.text(num(Math.abs(Ps) / 1000, 1) + ' kW', ox + 502, yy + 14, { size: 22, bold: true, align: 'center', color: C.orange });
+      if (on) { const xm = s > 0 ? xa + 128 : xb - 128, wc = Math.max(4, Pc / 13600 * 62), hd = 24, big = s > 0 ? we : ws, sm = big - wc, y = b0;
+        const z = s > 0 ? [[xa, y], [xb - hd, y], [xb - hd, y - 9], [xb, y + sm / 2], [xb - hd, y + sm + 9], [xb - hd, y + sm], [xm + wc, y + sm], [xm + wc, 482], [xm + wc + 7, 482], [xm + wc / 2, 497], [xm - 7, 482], [xm, 482], [xm, y + big], [xa, y + big]] : [[xb, y], [xa + hd, y], [xa + hd, y - 9], [xa, y + sm / 2], [xa + hd, y + sm + 9], [xa + hd, y + sm], [xm - wc, y + sm], [xm - wc, 482], [xm - wc - 7, 482], [xm - wc / 2, 497], [xm + 7, 482], [xm, 482], [xm, y + big], [xb, y + big]];
+        g.poly(z, col, C.orange, 1.6); g.text('heat in R_a: ' + num(Pc, 0) + ' W', xm + 18, 487, { size: 18, color: C.grey }); }
+      g.text('Speed ' + num(w * 30 / Math.PI, 0) + ' rpm', ox + 20, 540, { size: 20 }); g.text(!on ? 'no load: both are the same' : s > 0 ? 'i against e: electrical → mechanical' : 'i along e: mechanical → electrical', ox + 548, 540, { size: 20, bold: true, align: 'right' });
+    });
+  } });
+</script>
+</body>
+</html>

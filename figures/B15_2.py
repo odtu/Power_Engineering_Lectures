@@ -155,17 +155,6 @@ def inverter_losses():
     a.fill_between(t, u, 0, color=RED, alpha=.75, lw=0); a.fill_between(t, v, 0, color=ORANGE, alpha=.5, lw=0); a.plot(t, w, color=GREY, lw=1.6); axis(a, '$i_A$', '$t$', x=(0, 2 * PI), y=(-1, 1)); a.text(3.4, .8, '$T_{A+}$ conducts', color=RED); a.text(3.4, .4, '$D_{A-}$ conducts', color=ORANGE)
     tidy(b, 'both'); fs = np.linspace(0, 20, 50); y1, y2, y3 = 6 * T + 0 * fs, 6 * Dd + 0 * fs, 6 * E / PI * fs * 1e3; b.stackplot(fs, y1, y2, y3, colors=[RED, ORANGE, BLUE], alpha=.6, lw=0); b.set_xlim(0, 20); b.set_xlabel('$f_s$ (kHz)', labelpad=0); b.set_ylabel('loss (W)'); b.text(.5, 6 * T / 2, 'conduction, IGBT', va='center'); b.text(.5, 6 * T + 3 * Dd, 'conduction, diode', va='center', fontsize=14); b.text(17.2, 175, 'switching', ha='center', color=INK); tot = 6 * (T + Dd + 8e3 * E / PI); b.plot([8, 8], [0, tot], **DASH); b.plot(8, tot, 'o', color=INK); b.annotate(f'{tot:.0f} W at 8 kHz', (8, tot), (3.6, tot + 85), ha='center', arrowprops=dict(arrowstyle='-', lw=1)); return f
 
-@fig('EE464/B15_push_pull_path')
-def push_pull_path():
-    """conducting path of a full bridge and of a push-pull from a 12 V battery"""
-    d = circuit(fontsize=20)
-    for y, n, t in ((5.6, 2, 'Full bridge'), (0, 1, 'Push-pull')):
-        d += elm.BatteryCell().endpoints((0, y + 3.2), (0, y)); lab(d, (-.6, y + 1.6), '12 V', BLUE, ha='right'); xs = (2, 5.6) if n == 2 else (2,); ln(d, (0, y + 3.2), (.9, y + 3.2))
-        rect(d, (2, y + 3.2), 1.9, 1, '1 V', RED, '#fbe9ec'); ln(d, (.9, y + 3.2), (1.05, y + 3.2)); ln(d, (2.95, y + 3.2), (6.4, y + 3.2), (6.4, y + 2.5)); rect(d, (6.4, y + 1.6), 1.7, 1.8, ('10 V' if n == 2 else '11 V'), BLUE, '#e9eef7'); ln(d, (6.4, y + .7), (6.4, y))
-        if n == 2: ln(d, (6.4, y), (2.95, y)); rect(d, (2, y), 1.9, 1, '1 V', RED, '#fbe9ec'); ln(d, (1.05, y), (0, y))
-        else: ln(d, (6.4, y), (0, y))
-        lab(d, (3.5, y + 1.6), t, INK, fs=22); lab(d, (7.6, y + 1.6), 'loss 17 %' if n == 2 else 'loss 8 %', RED, ha='left')
-    return d
 
 @fig('EE464/B15_push_pull_vt')
 def push_pull_vt():
@@ -183,10 +172,6 @@ def switch_rating():
     b.plot(t, i, color=LIGHT, lw=1.8, ls=(0, (5, 3))); j = np.where(on, i, 0); b.plot(t[on], i[on], color=RED, lw=3); b.fill_between(t, np.maximum(j, 0), 0, color=RED, alpha=.2, lw=0); b.fill_between(t, np.minimum(j, 0), 0, color=ORANGE, alpha=.35, lw=0); axis(b, '', r'$\omega t$', x=(0, 2 * PI), y=(-1, 1)); yname(b, '$i_{o}$', RED); ymark(b, 1, r'$\sqrt{2}\,I_{o,max}$', x1=PI / 2 + ph, color=RED)
     b.text(2.2, .4, '$T_+$', color=RED, ha='center'); b.text(.42, -.62, '$D_+$', color=ORANGE, ha='center'); return f
 
-@fig('EE464/B15_utilization_table')
-def utilization_table():
-    F = r'$\frac{4}{\pi\sqrt{2}}\,$'
-    return table(['', '$q$', '$V_T$', '$I_T$', '$V_{o1,max}$', 'Utilization', 'Used for'], [['Half bridge', '2', '$V_d$', r'$\sqrt{2}\,I_o$', F + r'$\frac{V_d}{2}$', '0.16', 'low power, split dc link'], ['Full bridge', '4', '$V_d$', r'$\sqrt{2}\,I_o$', F + '$V_d$', '0.16', 'high voltage, high power'], ['Push-pull', '2', '$2V_d$', r'$\sqrt{2}\,I_o/n$', F + r'$\frac{V_d}{n}$', '0.16', 'batteries, low voltage']], (1.9, .7, 1.1, 1.7, 1.9, 1.6, 3.2), rules=(1, 2), rh=.95, fs=21, align0='left')
 
 @fig('EE464/B15_utilization_ma')
 def utilization_ma():

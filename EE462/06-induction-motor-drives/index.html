@@ -720,19 +720,22 @@
 
 <section class="slide" data-title="PWM with Two-Level VSI">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>PWM with Two-Level VSI</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-split" style="--fs:1.15; grid-template-columns:4fr 8fr">
     <div class="txt">
       <p class="t2">Amplitude modulation index</p>
       <p class="t1"><span class="tex">m_a=\dfrac{\hat{V}_m}{\hat{V}_{cr}}</span></p>
       <p class="t2">Frequency modulation index</p>
       <p class="t1"><span class="tex">m_f=\dfrac{f_{cr}}{f_m}</span></p>
     </div>
+    <div class="med">
+      <figure class="fig"><img loading="lazy" src="../img/C7_modulation_index.svg" alt="Carrier and reference with their amplitudes and periods" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p>The two numbers that describe sinusoidal PWM:</p>
+    <p>Two numbers describe sinusoidal PWM. Both can be read from the picture.</p>
     <ul>
-    <li><span class="tex">m_a</span> compares the amplitudes of reference and carrier and sets the output voltage. In the previous figure it is 0.8.</li>
-    <li><span class="tex">m_f</span> compares their frequencies and sets the position of the harmonics. They appear around <span class="tex">m_f</span>, <span class="tex">2m_f</span>, <span class="tex">3m_f</span> and so on.</li>
+    <li><span class="tex">m_a</span> compares the amplitudes of reference (blue) and carrier (grey) and sets the output voltage. In the picture it is 0.75.</li>
+    <li><span class="tex">m_f</span> compares their frequencies and sets the position of the harmonics. Count the carrier periods in one period of the reference: 9. The harmonics appear around <span class="tex">m_f</span>, <span class="tex">2m_f</span>, <span class="tex">3m_f</span> and so on.</li>
     </ul>
     <p>A high <span class="tex">m_f</span> moves the harmonics to high frequency, where the motor inductance filters them well, and it increases the switching losses in the same proportion. Example: 5 kHz switching and 50 Hz output give <span class="tex">m_f = 100</span>. For small values, below about 21, <span class="tex">m_f</span> should be an odd multiple of 3 and the carrier synchronised with the reference.</p>
   </aside>
@@ -916,24 +919,23 @@
 
 <section class="slide" data-added data-title="Drive Topologies: Comparison">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Drive Topologies: Comparison</h2></div></div>
-  <div class="body l-text" style="--fs:1.12">
-    <div class="txt">
-      <table class="tb">
-        <tr><th></th><th>PWM-VSI,<br>diode rectifier</th><th>Square Wave-VSI,<br>controlled rectifier</th><th>Current Source<br>Inverter</th></tr>
-        <tr><td><b>dc link</b></td><td>capacitor</td><td>L-C filter</td><td>large inductor</td></tr>
-        <tr><td><b>Amplitude set by</b></td><td>inverter (PWM)</td><td>rectifier (<span class="tex">\alpha</span>)</td><td>rectifier (<span class="tex">\alpha</span>)</td></tr>
-        <tr><td><b>Motor gets</b></td><td>voltage pulses,<br>nearly sinusoidal current</td><td>voltage blocks,<br>5th and 7th harmonics</td><td>current blocks,<br>5th and 7th harmonics</td></tr>
-        <tr><td><b>Displacement factor of the mains</b></td><td>about 1</td><td><span class="tex">\cos\alpha</span>, poor at low speed</td><td><span class="tex">\cos\alpha</span>, poor at low speed</td></tr>
-        <tr><td><b>Energy back to mains</b></td><td>no (brake resistor)</td><td>only with a second bridge</td><td>yes</td></tr>
-        <tr><td><b>Short circuit at output</b></td><td>must be cut off in µs</td><td>must be cut off in µs</td><td>limited by the inductor</td></tr>
-      </table>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/c7_ac_topologies.html?embed" title="Three drive topologies on the same induction motor" allowfullscreen></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>The table collects the last four slides.</p>
-    <p>The main question is where the amplitude is controlled. With PWM the inverter does it within one switching period. In the other two drives the rectifier does it through the dc link, so the response is as slow as the filter.</p>
-    <p>The second question is the direction of the power. Regeneration reverses the sign of <span class="tex">V_dI_d</span>. In the current source inverter the current keeps its direction and <span class="tex">V_d</span> reverses, and a thyristor bridge with <span class="tex">\alpha &gt; 90^\circ</span> can do this. In a voltage source inverter <span class="tex">V_d</span> keeps its sign and the current would have to reverse, which one thyristor or diode bridge cannot do.</p>
-    <p>The displacement factor of a controlled rectifier is about <span class="tex">\cos\alpha</span>. At low speed the voltage is low, <span class="tex">\alpha</span> is near 90°, and the drive takes mostly reactive power.</p>
+    <p>The three drives of the last slides feed the same motor. The fundamental of the voltage (green) and of the current is the same in all three. The purple part of the dc link is the storage element: a capacitor keeps <span class="tex">V_d</span> constant, a large inductor keeps <span class="tex">I_d</span> constant.</p>
+    <p><strong>What the motor gets.</strong></p>
+    <ul>
+    <li><strong>PWM-VSI:</strong> voltage pulses of full height. The current is nearly a sine wave with a small ripple.</li>
+    <li><strong>Square wave VSI:</strong> voltage blocks. The 5th and 7th harmonics deform the current.</li>
+    <li><strong>Current source inverter:</strong> current blocks, 120° long. The voltage is nearly a sine wave with a step at every commutation, <span class="tex">L\,di/dt</span> of the leakage inductance.</li>
+    </ul>
+    <p><strong>Where the amplitude is controlled.</strong> Move the frequency to 20 Hz. With <span class="tex">V/f</span> constant the voltage must fall. The PWM inverter makes the pulses narrower, within one switching period, and <span class="tex">V_d</span> stays at 540 V. In the other two drives the thyristor bridge lowers <span class="tex">V_d</span>, so the response is as slow as the dc link.</p>
+    <p><strong>Line current.</strong> The diode bridge has a displacement factor of about 1, but short current pulses. The thyristor bridge has about <span class="tex">\cos\alpha</span>: at low speed <span class="tex">\alpha</span> is near 90° and the drive takes mostly reactive power.</p>
+    <p><strong>Braking.</strong> Power returns when <span class="tex">V_dI_d</span> changes its sign. In the current source inverter the current keeps its direction and <span class="tex">V_d</span> reverses. The thyristor bridge can do this with <span class="tex">\alpha&gt;90°</span>. In a voltage source inverter <span class="tex">V_d</span> keeps its sign and the current would have to reverse. One diode or thyristor bridge cannot carry it. The PWM drive needs a brake resistor, the square wave drive a second bridge.</p>
+    <p><strong>Short circuit at the output.</strong> The capacitor of a voltage source inverter gives a very high current, and the switches must turn off within microseconds. In the current source inverter the inductor limits the rise of the current.</p>
   </aside>
 </section>
 
@@ -1404,16 +1406,21 @@
 
 <section class="slide" data-title="Inverter Harmonics">
   <div class="sh"><div><div class="kicker"><b>Induction Motor Drives</b></div><h2>Inverter Harmonics</h2></div></div>
-  <div class="body l-text" style="--fs:1.28">
+  <div class="body l-stack" style="--fs:1.05">
     <div class="txt">
       <h3>Over-modulation range</h3>
       <p class="t2">Would you prefer Wye or Delta connection to reduce harmonics?</p>
       <p class="t2" data-step="1">Would you prefer Wye or Delta connection for higher speed operation?</p>
     </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img loading="lazy" src="../img/C7_wye_delta.svg" alt="Third harmonics in wye and delta, and the voltage of one winding against frequency" style="--w:100%"></figure>
+    </div>
   </div>
   <aside class="notes">
-    <p><strong>Harmonics:</strong> prefer wye. Overmodulation creates a third harmonic in each leg voltage. It is equal in all three phases. In a wye winding without neutral connection it has no path. In a delta winding with a balanced three-wire inverter the leg components also cancel in the line voltage, but any remaining third harmonic, for example from saturation, drives a circulating current inside the delta.</p>
-    <p><strong>Click 1, higher speed:</strong> prefer delta. The winding phase receives the full line voltage and not <span class="tex">1/\sqrt3</span> of it. A motor that is rated 230/400 V, connected in delta and fed from a 400 V inverter, keeps constant flux up to <span class="tex">\sqrt3\cdot50 = 87</span> Hz. It then delivers <span class="tex">\sqrt3</span> times the power, provided that the inverter supplies <span class="tex">\sqrt3</span> times the current and the mechanics allow the speed.</p>
+    <p>The two questions come first, the picture with the answers with the second click.</p>
+    <p><strong>Harmonics:</strong> prefer wye. Overmodulation creates a third harmonic in each leg voltage. It is equal in all three phases. In a wye winding without neutral connection it has no path, because three equal currents cannot leave the star point. In a delta winding with a balanced three-wire inverter the leg components also cancel in the line voltage, but any remaining third harmonic, for example from saturation, drives a circulating current inside the delta.</p>
+    <p><strong>Click 1, higher speed:</strong> prefer delta. The winding phase receives the full line voltage and not <span class="tex">1/\sqrt3</span> of it.</p>
+    <p><strong>Click 2.</strong> The right diagram shows a motor with windings for 230 V at 50 Hz, fed from a 400 V inverter. In wye the voltage of a winding stops at 230 V, and above 50 Hz the flux falls. In delta it can rise to 400 V, so the flux stays constant up to <span class="tex">\sqrt3\cdot50 = 87</span> Hz. The motor then delivers <span class="tex">\sqrt3</span> times the power, provided that the inverter supplies <span class="tex">\sqrt3</span> times the current and the mechanics allow the speed.</p>
   </aside>
 </section>
 

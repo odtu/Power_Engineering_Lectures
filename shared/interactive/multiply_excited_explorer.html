@@ -40,6 +40,7 @@
   .key.terms{grid-template-columns:repeat(4,auto)} .terms b{font-size:22px} .terms small{color:inherit}
   .plot.t{flex:1.5 1 0} body:not(.embed) .plot{min-height:150px} body:not(.embed) .plot.t{min-height:250px} .explain{min-height:62px}
   body.embed #bGo:disabled,body.embed #bStop:disabled{display:none} #bGo,#bStop{min-width:104px}
+  body.embed .tabs{display:none}
 </style>
 <script src="../js/embed.js"></script>
 </head>
@@ -230,7 +231,7 @@
     if (Math.abs(t) > 0.02) {
       const k = Math.sign(t), sp = Math.min(150, 34 + 45 * Math.abs(t)), r = S.geo === 'sr' ? 80 : 54, a0 = 90 - th - k * 12;
       g += arc(cx, cy, r, a0, a0 - k * sp, '#fff', 8, 13) + arc(cx, cy, r, a0, a0 - k * sp, CT, 5, 10);
-      const p = P(th + k * (12 + sp * .45), r + 15); g += T(p[0], p[1] + 6, 'T', {a: 'middle', fs: 20, w: 700, halo: 1});
+      const p = P(th + k * (12 + sp + (S.geo === 'sr' ? 12 : 17)), r - 4); g += T(p[0], p[1] + 6, 'T', {a: 'middle', fs: 20, w: 700, halo: 1});
     }
     g += O_(cx, cy, 5, '#222') + T(532, 24, `θ = ${mn(deg(wrap(S.th)))}°`, {a: 'end', fs: 21});
     g += T(6, 428, 'coil 1, stator', {c: C1, w: 700}) + T(6, 448, `i₁ = ${mn(S.i1.toFixed(1))} A`, {c: C1}) + T(534, 428, 'coil 2, rotor', {a: 'end', c: C2, w: 700}) + T(534, 448, `i₂ = ${mn(S.i2.toFixed(1))} A`, {a: 'end', c: C2});
@@ -297,8 +298,9 @@
     const W = 0.5 * l11 * S.i1 * S.i1 + 0.5 * l22 * S.i2 * S.i2 + m * S.i1 * S.i2;
     const po = pullOut();
     const st = eqs.filter(e => e.stable);
-    let near = null;
-    for (const e of st) if (!near || Math.abs(wrap(e.th - th)) < Math.abs(wrap(near.th - th))) near = e;
+    // the stable position to which the torque turns the rotor (not always the nearest one)
+    let near = null; const way = Math.sign(Te(th) - S.TL) || 1, dist = e => { const d = way * wrap(e.th - th); return Math.abs(d) < 2.5 * D2R ? 0 : d < 0 ? d + 2 * Math.PI : d; };
+    for (const e of st) if (!near || dist(e) < dist(near)) near = e;
     const f2 = v => mn((Math.abs(v) < 0.005 ? 0 : v).toFixed(2));
     $('key').innerHTML = `<div style="color:${C1}"><small>½i₁² dL₁₁/dθ</small><b>${f2(T11(th))}</b></div><div style="color:${C2}"><small>½i₂² dL₂₂/dθ</small><b>${f2(T22(th))}</b></div><div style="color:${CM}"><small>i₁i₂ dM/dθ</small><b>${f2(T12(th))}</b></div><div style="min-width:112px"><small>sum: torque T</small><b>${f2(Te(th))} N·m</b></div>`;
     let dyn = '', say = '';
@@ -370,7 +372,7 @@
     raf = requestAnimationFrame(loop);
   }
   function go() { if (S.run) return; S.run = true; S.tab = 'D'; S.hist = [[S.t, S.th]]; tPrev = null; raf = requestAnimationFrame(loop); update(); }
-  function hold() { S.run = false; S.w = 0; if (raf) cancelAnimationFrame(raf); update(); }
+  function hold() { S.run = false; if (EMB) S.tab = 'L'; S.w = 0; if (raf) cancelAnimationFrame(raf); update(); }
 
   // ---------- inputs ----------
   $('iI1').addEventListener('input', e => { S.i1 = +e.target.value; update(); });

@@ -1,7 +1,15 @@
 ## 2. Introduction to Power Processing
-A power converter stands between a source and a load and changes the form of the electrical power: its voltage, current or frequency. Power flows along the thick path from input to output. The control input carries only a signal, which decides when the switches inside turn on and off.
+A power converter stands between a source and a load and changes the form of the electrical power: its voltage, current or frequency.
 
-The word *switching* matters. The semiconductor devices work only fully on or fully off, because in both states they lose very little power. The next lecture shows this with numbers.
+The figure shows one example, four switches between a 48 V battery and a load of 4 Ω.
+
+- **Power input and output.** Almost all of the input power reaches the load. The orange arrows show it, here for an efficiency of 96 %.
+- **Switching converter.** At every moment two switches are closed. They connect the load to $+48$ V or to $-48$ V. The filter keeps only the average of these pulses.
+- **Control input.** This is only a signal. It decides when the switches open and close.
+
+Change the control input and leave everything else as it is. *Constant* gives a positive DC voltage, *Negative* a negative one, *Sine* gives AC. *Size* sets the amplitude. The circuit is the same in all cases.
+
+The semiconductor devices work only fully on or fully off, because in both states they lose very little power. The next lecture shows this with numbers. The switching frequency is drawn very low here, to make the pulses visible.
 
 ## 3. Different Source Voltage Characteristics
 The source decides the first stage of a converter.
@@ -114,16 +122,23 @@ The hall contains the converter valves. No single semiconductor blocks hundreds 
 A converter is more than its circuit diagram. The heat must leave the devices, the magnetics must not saturate, the control must be stable, and the product must pass safety and interference tests. The next slide shows the fields involved.
 
 ## 18. You need to consider many aspects
-Each field supplies one part of a converter design.
+The figure shows one motor drive. Each part of it belongs to a field that you study in another course.
 
-- **Circuit theory** and **electronics:** topology, gate drivers, sensors.
-- **Solid state physics:** the limits of diodes and transistors.
-- **Electromagnetics:** inductors, transformers, stray fields, interference.
-- **Control theory** and **signal processing:** regulation, estimation, digital control.
-- **Electric machines** and **power systems:** the load on one side, the grid on the other.
-- **Simulation and computing:** testing a design before building it.
+Follow the power in the lower row, from left to right:
 
-Thermal and mechanical design belong on this list too.
+- **Power systems:** the three-phase grid. The converter must not disturb it.
+- **Electromagnetics:** the inductors in the three phases, their core and their stray fields.
+- **Circuit theory:** the diode rectifier, the DC capacitor and the inverter with six transistors.
+- **Electric machines:** the motor, which is the load.
+- **Solid state physics:** the layers inside each transistor. They set its limits.
+
+Then follow the green signals back, from right to left:
+
+- **Signal processing:** the motor current is measured and sampled.
+- **Systems and control:** the controller compares it with the wanted value.
+- **Electronics:** the gate driver turns the transistors on and off.
+
+**Simulation and computing** tests the whole design before it is built. Thermal and mechanical design belong on this list too.
 
 ## 19. Examples
 The next slides look inside four products: a phone charger, a laptop, an electric car, and renewable energy plants. For each one, ask which of the four building blocks it contains and in what order.
@@ -162,13 +177,14 @@ The isolation boundary divides the board. Only the transformer and the optoisola
 Before you turn the page, list the converters an electric car needs. Think about the battery and grid, the battery and motor, and the battery and the ordinary 12 V equipment such as lights and controllers.
 
 ## 25. Power Electronics in an Electric Car
-This concept has one motor with its own inverter at each wheel, which gives independent torque control.
+The car is seen from above, with its front on the left. This concept has one motor with its own inverter at each wheel, which gives independent torque control.
 
-- The **battery charger** is a rectifier fed from the three-phase line.
-- Each **inverter** makes AC with variable frequency and voltage from the battery bus. When the car brakes, the power flows back and the battery is charged.
-- The **DC-DC converter** feeds the low-voltage bus for the electronics.
+- The **battery** feeds the orange bus. All converters are connected to it.
+- Each **inverter** makes three-phase AC with variable frequency and voltage. When the car brakes, the power flows back and the battery is charged.
+- The **charger** at the back is a rectifier fed from the three-phase line.
+- The **dc-dc converter** feeds the green low-voltage bus for the electronics.
 
-The dotted control bus connects the system controller with every converter. Many real cars use one or two motors instead of four, but the blocks are the same.
+The dotted control bus connects the system controller with every converter. Many real cars use one or two motors instead of four, but the converters are the same.
 
 ## 26. Grid Connected PV System
 The box on the wall is a string inverter. The cables below it come from the solar panels as DC, and the output goes to the AC grid. Panels are connected in series until the voltage is high enough, often several hundred volts, so that the current and the cable loss stay small.

@@ -289,10 +289,10 @@ One carrier $v_{cr}$ serves three references $v_{mA}$, $v_{mB}$, $v_{mC}$, shift
 The line voltage $v_{AB} = v_{AN}-v_{BN}$ has pulses of $+V_d$, 0 and $-V_d$. In one half period only positive or zero pulses appear. The green curve is its fundamental $v_{AB1}$. Here $m_f = 9$, an odd multiple of three. Then all three legs have the same carrier component, and it cancels in the line voltage.
 
 ## 40. PWM with Two-Level VSI
-The two numbers that describe sinusoidal PWM:
+Two numbers describe sinusoidal PWM. Both can be read from the picture.
 
-- $m_a$ compares the amplitudes of reference and carrier and sets the output voltage. In the previous figure it is 0.8.
-- $m_f$ compares their frequencies and sets the position of the harmonics. They appear around $m_f$, $2m_f$, $3m_f$ and so on.
+- $m_a$ compares the amplitudes of reference (blue) and carrier (grey) and sets the output voltage. In the picture it is 0.75.
+- $m_f$ compares their frequencies and sets the position of the harmonics. Count the carrier periods in one period of the reference: 9. The harmonics appear around $m_f$, $2m_f$, $3m_f$ and so on.
 
 A high $m_f$ moves the harmonics to high frequency, where the motor inductance filters them well, and it increases the switching losses in the same proportion. Example: 5 kHz switching and 50 Hz output give $m_f = 100$. For small values, below about 21, $m_f$ should be an odd multiple of 3 and the carrier synchronised with the reference.
 
@@ -365,13 +365,21 @@ A thyristor cannot be turned off by its gate. The capacitors between the phases 
 The phase voltage $v_a$ is nearly sinusoidal, because it is induced by the rotating flux. The arrows are voltage spikes: at each edge of $i_a$ the leakage inductance answers the fast current change with $L\,di/dt$. The spikes point down when the current falls and up when it rises, and the devices must withstand them.
 
 ## 51. Drive Topologies: Comparison
-The table collects the last four slides.
+The three drives of the last slides feed the same motor. The fundamental of the voltage (green) and of the current is the same in all three. The purple part of the dc link is the storage element: a capacitor keeps $V_d$ constant, a large inductor keeps $I_d$ constant.
 
-The main question is where the amplitude is controlled. With PWM the inverter does it within one switching period. In the other two drives the rectifier does it through the dc link, so the response is as slow as the filter.
+**What the motor gets.**
 
-The second question is the direction of the power. Regeneration reverses the sign of $V_dI_d$. In the current source inverter the current keeps its direction and $V_d$ reverses, and a thyristor bridge with $\alpha > 90^\circ$ can do this. In a voltage source inverter $V_d$ keeps its sign and the current would have to reverse, which one thyristor or diode bridge cannot do.
+- **PWM-VSI:** voltage pulses of full height. The current is nearly a sine wave with a small ripple.
+- **Square wave VSI:** voltage blocks. The 5th and 7th harmonics deform the current.
+- **Current source inverter:** current blocks, 120° long. The voltage is nearly a sine wave with a step at every commutation, $L\,di/dt$ of the leakage inductance.
 
-The displacement factor of a controlled rectifier is about $\cos\alpha$. At low speed the voltage is low, $\alpha$ is near 90°, and the drive takes mostly reactive power.
+**Where the amplitude is controlled.** Move the frequency to 20 Hz. With $V/f$ constant the voltage must fall. The PWM inverter makes the pulses narrower, within one switching period, and $V_d$ stays at 540 V. In the other two drives the thyristor bridge lowers $V_d$, so the response is as slow as the dc link.
+
+**Line current.** The diode bridge has a displacement factor of about 1, but short current pulses. The thyristor bridge has about $\cos\alpha$: at low speed $\alpha$ is near 90° and the drive takes mostly reactive power.
+
+**Braking.** Power returns when $V_dI_d$ changes its sign. In the current source inverter the current keeps its direction and $V_d$ reverses. The thyristor bridge can do this with $\alpha>90°$. In a voltage source inverter $V_d$ keeps its sign and the current would have to reverse. One diode or thyristor bridge cannot carry it. The PWM drive needs a brake resistor, the square wave drive a second bridge.
+
+**Short circuit at the output.** The capacitor of a voltage source inverter gives a very high current, and the switches must turn off within microseconds. In the current source inverter the inductor limits the rise of the current.
 
 ## 52. Challenges of Variable Frequency Drives
 The inverter gives full control of speed and torque, but the motor was once designed for a clean 50 Hz sine wave. The rest of the lecture lists what changes: mechanical dynamics, cooling at low speed, additional losses, stress on the insulation, bearing currents, torque pulsations and noise. For each effect ask two questions: which property of the inverter output causes it, and where is the best place to cure it, in the inverter, in the cable or in the motor.
@@ -549,9 +557,13 @@ Every harmonic current produces its own rotating field. Orders $6k+1$ (7, 13, ..
 At the operating point near $\omega_1$ the slip of the 7th is $(7-1)/7 = 0.86$ and that of the 5th is $(5+1)/5 = 1.2$. At such large slip the torques $T_5$ and $T_7$ are very small, so the average torque of the motor is almost unchanged. The harmonic currents $I_{\omega5}$ and $I_{\omega7}$ however stay nearly constant at every speed. They heat the winding even without load.
 
 ## 77. Inverter Harmonics
-**Harmonics:** prefer wye. Overmodulation creates a third harmonic in each leg voltage. It is equal in all three phases. In a wye winding without neutral connection it has no path. In a delta winding with a balanced three-wire inverter the leg components also cancel in the line voltage, but any remaining third harmonic, for example from saturation, drives a circulating current inside the delta.
+The two questions come first, the picture with the answers with the second click.
 
-**Click 1, higher speed:** prefer delta. The winding phase receives the full line voltage and not $1/\sqrt3$ of it. A motor that is rated 230/400 V, connected in delta and fed from a 400 V inverter, keeps constant flux up to $\sqrt3\cdot50 = 87$ Hz. It then delivers $\sqrt3$ times the power, provided that the inverter supplies $\sqrt3$ times the current and the mechanics allow the speed.
+**Harmonics:** prefer wye. Overmodulation creates a third harmonic in each leg voltage. It is equal in all three phases. In a wye winding without neutral connection it has no path, because three equal currents cannot leave the star point. In a delta winding with a balanced three-wire inverter the leg components also cancel in the line voltage, but any remaining third harmonic, for example from saturation, drives a circulating current inside the delta.
+
+**Click 1, higher speed:** prefer delta. The winding phase receives the full line voltage and not $1/\sqrt3$ of it.
+
+**Click 2.** The right diagram shows a motor with windings for 230 V at 50 Hz, fed from a 400 V inverter. In wye the voltage of a winding stops at 230 V, and above 50 Hz the flux falls. In delta it can rise to 400 V, so the flux stays constant up to $\sqrt3\cdot50 = 87$ Hz. The motor then delivers $\sqrt3$ times the power, provided that the inverter supplies $\sqrt3$ times the current and the mechanics allow the speed.
 
 ## 78. Motor Harmonics
 Two fields that rotate together produce a constant torque. This holds for the pairs $\phi_{ag1}$ with $B_{r1}$ (blue) and $\phi_{ag7}$ with $B_{r7}$ (red): marked as non-pulsating.

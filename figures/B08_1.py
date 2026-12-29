@@ -91,16 +91,6 @@ def bar_skin():
 def bar_kr():
     h = 30e-3; rho = 2.1e-8; mu = 4e-7 * np.pi; fr = np.linspace(.01, 50, 600); xi = h * np.sqrt(np.pi * fr * mu / rho); kr = xi * (np.sinh(2 * xi) + np.sin(2 * xi)) / (np.cosh(2 * xi) - np.cos(2 * xi)); f, ax = plot(7.4, 5.8, 'Rotor frequency $s f_s$ (Hz)', 'Bar resistance $R_{ac}/R_{dc}$'); ax.plot(fr, kr, color=BLUE); ax.set_xlim(0, 53); ax.set_ylim(0, 3.6); print('xi50', xi[-1], 'delta', 1e3 * h / xi[-1], 'kr', kr[-1], np.interp(1.5, fr, kr)); ax.plot([50, 1.5], [kr[-1], np.interp(1.5, fr, kr)], 'o', color=INK, ms=9, zorder=5); note(ax, f'start: {kr[-1]:.1f}', (50, kr[-1]), (42, 3.4)); note(ax, 'running: 1.0', (1.5, 1), (11, .55)); return f
 
-@fig('EE362/B08_modes')
-def modes():
-    f, axs = plt.subplots(1, 3, figsize=(9.6, 5.8), gridspec_kw=dict(wspace=.08)); g = '#dff0e0'
-    for a, (t, s, up, sh) in zip(axs, (('Motoring', '$s=0.05$', 1, 1), ('Generating', '$s=-0.05$', -1, -1), ('Braking', '$s=2$', 1, -1))):
-        a.set_xlim(0, 6); a.set_ylim(-.4, 10.6); a.axis('off'); a.set_title(t, fontweight='bold', pad=4)
-        for y, n in ((9, 'Stator'), (5, 'Rotor'), (1, 'Shaft')): box(a, .5, y - .55, 3.4, 1.1, n, fill=STEEL_TOP)
-        q = (2.2, 8.35), (2.2, 5.65); warrow(a, *(q if up > 0 else q[::-1]), w=.8); p = (2.2, 4.35), (2.2, 1.65); warrow(a, *(p if sh > 0 else p[::-1]), w=.8, fc=g, ec=GREEN); hot = '$s$' and (.05 if abs(up * 1 - 1) + abs(sh - 1) != 2 or t == 'Generating' else 2); big = t == 'Braking'; warrow(a, (3.95, 5), (5.6, 5), w=.9 if big else .22, fc='#fde8cf', ec=ORANGE)
-        v = {'Motoring': ('100 %', '95 %', '5 %'), 'Generating': ('100 %', '105 %', '5 %'), 'Braking': ('100 %', '100 %', '200 %')}[t]; tx(a, 2.95, 7, v[0], BLUE, ha='left'); tx(a, 2.95, 3, v[1], GREEN, ha='left'); tx(a, 4.75, 6.1 if big else 5.7, v[2], '#a85a00'); tx(a, 2.2, -.15, s)
-    return f
-
 @fig('EE362/B08_plug_heat')
 def plug_heat():
     f, ax = plot(7.4, 5.8, '', 'Rotor heat / kinetic energy $\\frac{1}{2}J\\omega_s^2$', grid=False); ax.bar([0, 1.4], [1, 1], .62, color=GREEN, alpha=.45); ax.bar([1.4], [2], .62, bottom=[1], color=BLUE, alpha=.45); ax.bar([0], [0], .5); ax.set_xticks([0, 1.4]); ax.set_xticklabels(['Start\n$s$: 1 to 0', 'Plugging\n$s$: 2 to 1']); ax.set_xlim(-.7, 3.3); ax.set_ylim(0, 3.3); ax.set_yticks([0, 1, 2, 3]); ax.patches[0].set_color(BLUE); tx(ax, 1.8, 2, 'from the grid', BLUE, ha='left'); tx(ax, 1.8, .5, 'from the inertia', GREEN, ha='left'); tx(ax, 0, .5, 'from\nthe grid', BLUE); return f

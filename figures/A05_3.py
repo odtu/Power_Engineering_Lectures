@@ -38,15 +38,6 @@ def motor_share():
     f, ax = canvas(10.5, 5.9, (-5.2, 5.3), (-3.7, 2.65)); pie(ax, [('Light 19%', 19, '#f2cf5b'), ('Electronics 10%', 10, '#9fb3cf'), ('Electrolysis 3%', 3, '#b9c6d8'), ('Heat 19%', 19, '#e9a56a'), ('Standby 3%', 3, '#c9c9c9', -.15, -.05), ('Motors 46%', 46, RED)], r=2.2, size=21)
     ax.text(0, -3.35, 'World electricity demand by end use, 2006. Source: A+B International, 2009, in: IEA,\nEnergy-Efficiency Policy Opportunities for Electric Motor-Driven Systems, 2011', ha='center', va='center', fontsize=13, color=GREY); return f
 
-@fig('EE462/electric_drives')
-def drives1():
-    f, ax = area(12.6, 5.3); y = 2.5; X = [(1.1, 1.9, 'Controller', '1'), (4.55, 1.9, 'Converter', '2'), (7.9, 1.9, 'Electrical\nmotor', '3'), (11.3, 2.2, 'Mechanical\nsystem (load)', '4')]
-    for x, w, s, n in X: boxes(ax, x, y, w, 1.15, s); tx(ax, x - w / 2 + .15, y - .92, n, color=RED, fontsize=26, fontweight='bold')
-    for a, b in ((2.05, 3.6), (5.5, 6.95), (8.85, 10.2)): wire(ax, (a, y), (b, y), head=True)
-    wire(ax, (11.3, 3.08), (11.3, 4.75), (.65, 4.75), (.65, 3.08), color=GREY, head=True); wire(ax, (7.9, 3.08), (7.9, 3.95), (1.55, 3.95), (1.55, 3.08), color=GREY, head=True)
-    tx(ax, 6, 4.98, 'Position or speed feedback', va='bottom', fontsize=19); tx(ax, 4.75, 4.08, 'Current or voltage feedback', va='bottom', fontsize=19); wire(ax, (4.55, .75), (4.55, 1.92), head=True)
-    tx(ax, 4.55, .38, 'Main power supply (utility)', fontsize=19); tx(ax, 2.4, .38, '5', color=RED, fontsize=26, fontweight='bold'); return f
-
 @fig('EE462/electric_drive2')
 def drives2():
     f, ax = area(12.6, 6.6); y = 4.9; P = dict(color=RED, lw=2.8); ax.add_patch(Rectangle((2.1, 1.35), 7.9, 4.55, fill=False, ec=INK, lw=2.2, ls=(0, (6, 4)))); tx(ax, 6.05, 6.2, 'Electric drive', fontsize=22, fontweight='bold')
@@ -67,22 +58,6 @@ def multi():
         w, h = 2.75, 1.0; d = np.array(c) - (x, y); out = min((w / 2) / max(abs(d[0]), 1e-9), (h / 2) / max(abs(d[1]), 1e-9)); inn = min(1.35 / max(abs(d[0]), 1e-9), .9 / max(abs(d[1]), 1e-9)); p = np.array([x, y])
         boxes(ax, x, y, w, h, s, fill=SOFT, fontsize=18); wire(ax, p + d * out, p + d * (1 - inn), head=True)
     return f
-
-def table(ax, x, y, rows, rh, size=17, head=1, align=None, fc='#e9edf5'):
-    """x = column edges, y = top; rows of texts; the first `head` rows are headings"""
-    for k, r in enumerate(rows):
-        h = rh[k] if hasattr(rh, '__len__') else rh
-        if k < head: ax.add_patch(Rectangle((x[0], y - h), x[-1] - x[0], h, fc=fc, ec='none'))
-        for j, s in enumerate(r):
-            left = align and align[j] == 'l'; ax.text(x[j] + .15 if left else (x[j] + x[j + 1]) / 2, y - h / 2, s, ha='left' if left else 'center', va='center', fontsize=size, fontweight='bold' if k < head or (j == 0 and left) else 'normal', linespacing=1.1)
-        y -= h; ax.plot([x[0], x[-1]], [y, y], color=INK if k == head - 1 else LIGHT, lw=1.8 if k == head - 1 else 1.1)
-    return y
-
-@fig('EE462/magnetic_loading')
-def magnetic_loading():
-    f, ax = area(11, 4.35); ax.plot([0, 11], [4.3, 4.3], color=INK, lw=1.8)
-    y = table(ax, [0, 2.6, 7, 11], 4.3, [('Position', 'Typical flux density range\n(Ref. [3] Say)', 'Maximum flux density\n(Ref. [2] Lipo)'), ('Air gap $B_g$', '0.65 \u2013 0.82 T (average)', ''), ('Stator yoke', '1.1 \u2013 1.45 T (peak)', '1.7 T'), ('Stator teeth', '1.4 \u2013 1.7 T', '2.1 T'), ('Rotor yoke', '1.2 T', '1.7 T'), ('Rotor teeth', '1.5 \u2013 1.8 T', '2.2 T')], [1.0] + [.65] * 5, 19, align='lcc')
-    ax.plot([0, 11], [y, y], color=INK, lw=1.8); return f
 
 def machine_head(ax, X, y, first, size=16):
     """heading of the two machine tables: X = 7 column centres (first: name of the induction machine column)"""
@@ -105,14 +80,6 @@ def electric_loading():
         for x, s in zip(COLS[1:], a): ax.text(x, y + .3, s, ha='center', va='center', fontsize=13.5, color='#555', linespacing=1)
         cells(ax, y - .18, '$J$ (A/mm$^2$)', b); ax.plot([0, 13], [y - .5] * 2, color=INK if y < 1 else LIGHT, lw=1.8 if y < 1 else 1.2)
     ax.text(0.1, .03, 'With direct water cooling, field windings reach 13\u201318 A/mm$^2$. Copper windings are generally assumed.', fontsize=14, color='#555', va='center'); return f
-
-@fig('EE462/A05_tangential_stress')
-def tangential():
-    f, ax = area(13, 6.35); machine_head(ax, COLS, 6.3, 'Totally\nenclosed\nasynchronous\nmachines')
-    cells(ax, 3.85, '$A$ (kA/m, rms)', ('30\u201365', '35\u201365', '30\u201380', '90\u2013110', '150\u2013200', '25\u201365')); cells(ax, 3.2, r'Air gap $\hat{B}_{\delta 1}$ (T)', ('0.7\u20130.9', '0.85\u20131.05', '0.8\u20131.05', '0.8\u20131.05', '0.8\u20131.05', '0.6\u20131.1')); ax.plot([0, 13], [2.85] * 2, color=LIGHT, lw=1.2)
-    ax.text(.1, 2.5, r'Tangential stress $\sigma_{Ftan}$ (Pa)', va='center', fontsize=17)
-    for y, n, v in ((1.95, 'minimum', '12 000|21 000|17 000|51 000|85 000|12 000'), (1.45, 'average', '21 500|33 500|36 000|65 500|114 500|29 000'), (.95, 'maximum', '33 000|48 000|59 500|81 500|148 500|47 500')): cells(ax, y, '   ' + n, v.split('|'))
-    cells(ax, .35, '   for', (r'$\cos\varphi=0.8$',) + (r'$\cos\varphi=1$',) * 4 + (r'$\alpha_{DC}=2/3$',), size=16); ax.plot([0, 13], [.05] * 2, color=INK, lw=1.8); return f
 
 # ---------- mechanical systems ----------
 def cyl(ax, x0, x1, y, r, fc=STEEL, end=STEEL_TOP, z=2, q=.35):
@@ -212,16 +179,6 @@ def inertia_shapes():
         else: spin(ax, o, -1.55 * y, y, .28)
         mark(ax, o, P(1, -1, 0) + .28 * u - .1 * zz, P(1, 1, 0) + .28 * u - .1 * zz, '$b$', (.12, -.2)); mark(ax, o, P(-1, 1, 0) + .3 * y, P(1, 1, 0) + .3 * y, '$a$', (.1, .2)) ; cap(3, j, name, eq)
     ax.plot([.2, 13.2], [3.92, 3.92], color=LIGHT, lw=1.3); return f
-
-@fig('EE462/A05_analogy')
-def analogy():
-    f, ax = area(12, 6.2); g = 5.7; ax.plot([.6, 4.6], [g, g], color=INK, lw=2.6); [ax.plot([x, x + .25], [g, g + .22], color=INK, lw=1.4) for x in np.arange(.7, 4.5, .3)]
-    x = 1.6; wire(ax, (x, g), (x, 4.45)); wire(ax, (x - .35, 4.45), (x + .35, 4.45)); ax.plot([x - .45, x - .45, x + .45, x + .45], [4.75, 4.05, 4.05, 4.75], color=INK, lw=2.2); wire(ax, (x, 4.05), (x, 3.3)); tx(ax, 2.35, 4.4, '$B$', fontsize=22)
-    x = 3.6; t = np.linspace(0, 1, 300); wire(ax, (x, g), (x, 5.25)); wire(ax, (x, 3.75), (x, 3.3)); s = np.r_[0, np.tile([1, -1], 5), 0]; ax.plot(x + .25 * s, np.linspace(5.25, 3.75, len(s)), color=INK, lw=2.2); tx(ax, 4.2, 4.5, '$K$', fontsize=22)
-    ax.add_patch(Rectangle((1.0, 2.45), 3.2, .85, fc=STEEL, ec=INK, lw=2)); tx(ax, 2.6, 2.87, '$M$', fontsize=22); wire(ax, (2.6, 2.45), (2.6, 1.6), color=RED, head=True); tx(ax, 2.95, 1.85, '$F$', color=RED, fontsize=22); wire(ax, (4.5, 2.6), (5.1, 2.6)); wire(ax, (4.8, 2.6), (4.8, 1.8), head=True); tx(ax, 5.1, 2.05, '$x$', fontsize=22)
-    a, b, y0, y1 = 6.9, 11.2, 2.2, 5.1; wire(ax, (a, y1), (7.6, y1)); s = np.r_[0, np.tile([1, -1], 3), 0]; ax.plot(np.linspace(7.6, 8.4, len(s)), y1 + .17 * s, color=INK, lw=2.2); wire(ax, (8.4, y1), (9.1, y1)); q = np.linspace(0, 1, 200); ax.plot(9.1 + 1.0 * q, y1 + .2 * np.abs(np.sin(4 * np.pi * q)), color=INK, lw=2.2); wire(ax, (10.1, y1), (b, y1), (b, 3.75)); wire(ax, (b, 3.58), (b, y0), (a, y0)); [ax.plot([b - .32, b + .32], [v, v], color=INK, lw=2.8) for v in (3.75, 3.58)]
-    tx(ax, 8, y1 + .5, '$R$', fontsize=22); tx(ax, 9.6, y1 + .5, '$L$', fontsize=22); tx(ax, b - .6, 3.67, '$C$', fontsize=22); [ax.plot(a, v, 'o', mfc='white', mec=INK, mew=1.8, ms=8) for v in (y0, y1)]; tx(ax, a - .05, 4.65, '+', color=BLUE); tx(ax, a - .05, 2.65, '\u2212', color=BLUE); tx(ax, a - .05, 3.65, '$V$', color=BLUE, fontsize=22); wire(ax, (6.75, y1 + .3), (7.5, y1 + .3), color=RED, head=True); tx(ax, 7.1, y1 + .58, '$i$', color=RED, fontsize=22)
-    tx(ax, 2.7, 1.2, 'Mechanical system', fontsize=20); tx(ax, 9.0, 1.2, 'Electrical system', fontsize=20); tx(ax, 2.8, .45, r'$F=M\dfrac{d^2x}{dt^2}+B\dfrac{dx}{dt}+Kx$', fontsize=20); tx(ax, 9.0, .45, r'$V=Ri+L\dfrac{di}{dt}+\dfrac{1}{C}\int\;\, i\,dt$', fontsize=20); return f
 
 @fig('EE462/A05_drag_shapes')
 def drag_shapes():

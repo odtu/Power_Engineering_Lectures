@@ -76,9 +76,9 @@ The only thing that limits the current is the small series impedance $Z_{eq}$. F
 At full rated voltage the current would be $230/2.2 = 105$ A, 24 times the rated value. The copper loss grows with the square of the current, about 580 times, and the forces between the windings grow by the same factor. The videos show the result: the windings burn or break apart unless protection acts first.
 
 ## 13. Short Circuit Equivalent Circuit
-The applied voltage is only a few per cent of rated. The flux follows the voltage, so the core sees almost no flux: the magnetizing current falls to almost nothing, and the core loss, which depends roughly on $V^2$, falls to a few thousandths of its rated value or less.
+The numbers are for the 10 kVA, 2300/230 V transformer, fed on the 2300 V side. The applied voltage is only 4 % of rated, 92 V. The flux follows the voltage, so the core sees almost no flux. The magnetizing current falls to 8 mA, against 4.35 A in the series branch. The core loss, which depends roughly on $V^2$, falls from 100 W to 0.16 W, against 190 W in the copper.
 
-The shunt branch can therefore be removed. What remains is $R_1$, $X_{L1}$ and the referred values $X'_{L2}$ and $R'_2$ in series.
+The parallel branch can therefore be removed. What remains is $R_1$, $X_1$ and the referred values $X'_2$ and $R'_2$ in series, together $R_{eq}$ and $X_{eq}$.
 
 ## 14. Short Circuit at Rated Voltage
 This is the answer to the question on the previous slide. The series impedance is linear, so the current is proportional to the voltage. If 4 % of the rated voltage drives rated current, then 100 % drives 25 times as much. The nameplate gives $z_{eq}$ (short-circuit impedance) for exactly this reason: it tells you the fault current.
@@ -88,11 +88,13 @@ The curve is the solution of $L\,di/dt + Ri = v$ for $z_{eq} = 4\ \%$ and $X_{eq
 **Click 3:** the loss goes with the rms value squared, $25^2 = 625$. The force follows the instantaneous current, $30.5^2 \approx 930$ times the rated peak force. The windings must survive this until the breaker opens. The source is assumed to be stiff.
 
 ## 15. Short Circuit Equivalent Circuit
-The wattmeter reads the copper loss, and the ratio of voltage to current gives the magnitude of the impedance:
+Only the series branch is left. A reactance takes no active power, so everything the wattmeter reads is the copper loss in $R_{eq}$. The ratio of voltage to current gives the magnitude of the impedance.
+
+**Click 1.** With these two facts the values follow:
 
 $$R_{eq} = \frac{P_{sc}}{I_{sc}^2}, \qquad Z_{eq} = \frac{V_{sc}}{I_{sc}}, \qquad X_{eq} = \sqrt{Z_{eq}^2 - R_{eq}^2}$$
 
-The test gives only the sums $R_1 + R'_2$ and $X_{L1} + X'_{L2}$. To split them, measure one winding resistance with direct current; for the reactance the usual assumption is $X_{L1} = X'_{L2}$. All values are referred to the side that was fed.
+The test gives only the sums $R_1 + R'_2$ and $X_1 + X'_2$. To split them, measure one winding resistance with direct current; for the reactance the usual assumption is $X_1 = X'_2$. All values are referred to the side that was fed.
 
 ## 16. Both tests, live
 The page computes the full equivalent circuit of the example transformer and shows the three meters.
@@ -113,12 +115,13 @@ In a series circuit the current is common, so here we split the impedance. The t
 These values belong to the 2300 V side, while $R_c$ and $X_m$ were measured on the 230 V side. Refer one pair before you draw a common circuit: on the 230 V side $R_{eq} = 10.0/100 = 0.10\ \Omega$. Also note the temperature: the test is usually made cold, and $R_{eq}$ of a warm winding is 20 to 30 % higher.
 
 ## 18. Which Side to Feed?
-Both tests can be made from either side. The powers are the same, 100 W and 190 W, and the impedances differ only by the factor $(N_1/N_2)^2 = 100$. The choice is practical.
+Both tests can be made from either side. The powers are the same, 100 W and 190 W. The choice is practical. The winding with many thin turns is the 2300 V side, the one with few thick turns the 230 V side.
 
-- **Click 1, open circuit:** the test needs rated voltage. 230 V comes from an ordinary supply, and 2 A is easy to measure. 2300 V would need a special source.
-- **Click 2, short circuit:** the test needs rated current. 4.35 A at 92 V is convenient. On the low voltage side 43.5 A at 9.2 V would be needed, and the resistance of the cables would disturb the result.
-- **Click 3:** in the open circuit test the other side carries its full rated voltage although nothing is connected there. This is the dangerous point of the test. In the short circuit test the wire must be thick and well fixed, because its resistance is measured too.
-- **Click 4:** the usual choice gives the two pairs of values on different sides.
+**As usual.** The open-circuit test needs rated voltage. 230 V comes from an ordinary supply, and 2 A is easy to measure. But the other side carries its full 2300 V although nothing is connected there. This is the dangerous point of the test. The short-circuit test needs rated current. On the 2300 V side this is 4.35 A at 92 V. The shorting wire on the other side carries 43.5 A. It must be thick and short, because its resistance is measured too.
+
+**The other way round.** The open-circuit test would need a 2300 V supply. The short-circuit test would need 43.5 A at 9.2 V. Test leads of only 10 mΩ take $43.5^2 \cdot 0.01 = 19$ W, and the wattmeter would show 10 % too much.
+
+**Click 1.** The usual choice gives $R_c$ on the 230 V side and $R_{eq}$ on the 2300 V side. Refer them to one side before you draw the circuit. The impedances differ by the factor $(N_1/N_2)^2 = 100$, as the purple values show when you change the side.
 
 ## 19. Example
 This slide is empty because the example is solved on the board. The data come on the next two slides. Before you continue, write down the four formulas you need: $R_c$ from the no-load power, $X_m$ from the rest of the no-load current, $R_{eq}$ from the short-circuit power, and $X_{eq}$ from the short-circuit impedance.
@@ -143,7 +146,7 @@ The short-circuit data are also measured on the 230 V side.
 Rated current is $1000/230 = 4.35$ A, so this test ran at 6 A, about 38 % above rated. The impedance does not depend on the current, so the result is the same. In practice you would stay at rated current to keep the windings cool.
 
 ## 22. Example
-All values are referred to the 230 V side. To move them to the 115 V side, divide by $(230/115)^2 = 4$: for example $R_{eq}$ becomes $0.140\ \Omega$ and $X_{eq}$ becomes $0.532\ \Omega$.
+**Click 1.** The circuit shows where the four values belong. The no-load test gives the two parallel elements, the short-circuit test the two series elements. All values are referred to the 230 V side. To move them to the 115 V side, divide by $(230/115)^2 = 4$: for example $R_{eq}$ becomes $0.140\ \Omega$ and $X_{eq}$ becomes $0.532\ \Omega$.
 
 Compare the sizes: $X_m$ is 250 times larger than $X_{eq}$, and $R_c$ is more than 3000 times larger than $R_{eq}$. The shunt branch is large and the series branch is small in every good transformer. If your result shows the opposite, you have mixed the two tests.
 

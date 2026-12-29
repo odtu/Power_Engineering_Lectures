@@ -1,13 +1,5 @@
 from A15_lib import *
 
-@fig('EE464/inverter_bidirectional')
-def inv_bi():
-    d = circuit()
-    for x in (0, 7): rect(d, (x, 0), 2.6, 2.6); ln(d, (x, 1.3), (x, 2)); ln(d, (x, -1.3), (x, -2)); ln(d, (x, 1.0), (x, .45)); ln(d, (x, -.45), (x, -1.0)); ln(d, (x, .45), (x - .5, -.4)); tip(d, (x, .45), (x - .5, -.4), .3)
-    ln(d, (0, 2), (7, 2)); ln(d, (0, -2), (7, -2)); cap(d, (3.5, 2), (3.5, -2)); dot(d, (3.5, 2), (3.5, -2)); pm(d, (4.3, .9), (4.3, -.9), '$V_d$')
-    ln(d, (-3.4, 0), (-1.3, 0)); lab(d, (-3.6, 0), '60 Hz\nac', ha='right'); ln(d, (8.3, 0), (10, 0)); ring(d, (11.1, 0), 1.1, 'ac\nmotor')
-    for x, t in ((0, 'Switch-mode\nconverter'), (3.5, 'Filter\ncapacitor'), (7, 'Switch-mode\nconverter')): lab(d, (x, -2.35), t, va='top')
-    return d
 
 @fig('EE464/one_leg_inverter')
 def one_leg():

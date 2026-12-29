@@ -341,11 +341,13 @@ The triangle puts both formulas in one picture. $I_s^2 = I_1^2 + \sum I_h^2$ is 
 ## 44. Back to the First Question: Which One Is Better?
 The lecture started its waveform part with a question to the eye. Now we have the numbers.
 
-**Click 1.** The two DC voltages have practically the same peak-to-peak ripple. By this measure they are equal. The two AC waves differ a lot in their peak.
+Each waveform (blue) is a wanted part (black) plus an unwanted part (orange). For a DC supply the wanted part is the average, 5. For an AC supply it is the fundamental, $\sin(x)$. The orange bar at the time cursor is the same in both plots.
 
-**Click 2.** The RMS value of the unwanted part gives the opposite answer. For the DC voltages it is $0.5/\sqrt2 = 0.354$ against $\sqrt{2\cdot0.25^2/2} = 0.25$, so the second one is better. For the AC waves it is $0.3/\sqrt2 = 0.212$ in both cases. Divided by the fundamental, $1/\sqrt2$, this gives a THD of 30 % for both.
+**Two DC supplies.** The peak-to-peak values are practically equal, 1.00 and 0.99. The RMS values of the ripple are not: $0.5/\sqrt2 = 0.354$ against $\sqrt{2\cdot0.25^2/2} = 0.25$. Divided by 5 this is 7.1 % and 5.0 %. So the second one is better.
 
-**Click 3.** Which measure matters depends on the load. A heater follows the RMS value. Insulation and a filter capacitor follow the peak. A processor accepts only a certain peak-to-peak ripple. In a data sheet or a lab report, always write which one you mean.
+**Two AC supplies.** The third harmonic has the same size in both, $0.3/\sqrt2 = 0.212$. Divided by the fundamental, $1/\sqrt2$, the THD is 30 % for both. But the sign of the harmonic changes the peak: 0.92 on the left and 1.30 on the right.
+
+**Click 1.** Which measure matters depends on the load. A heater follows the RMS value. Insulation and a diode that must block follow the peak. In a data sheet or a lab report, always write which measure you mean.
 
 ## 45. Quick Question: Derive the THD of a square waveform
 The RMS value of the square wave is $I_s = I_d$. The fundamental, dashed in the figure, has the peak $4I_d/\pi$, so $I_{s1} = \dfrac{4}{\pi\sqrt2}I_d = 0.900\,I_d$. Then

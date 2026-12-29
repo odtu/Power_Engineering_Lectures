@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thermal design as a loop: loss, temperature, new loss</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// MOSFET 50 mΩ at 25 °C, R ~ T^2.3 (absolute), air 40 °C, R_jc 0.3 and R_cs 0.2 K/W. Each round: loss at the last T_j, then T_j = T_a + P (R_jc + R_cs + R_sa).
+const TA = 40, RJC = .3, RCS = .2, rel = (T) => ((T + 273) / 298) ** 2.3, STEP = 1.3;
+const rounds = (I, R) => { const a = []; let T = 25; for (let k = 0; k < 8; k++) { const P = I * I * .05 * rel(T), Tn = TA + P * R; a.push([T, P, Tn]); if (Math.abs(Tn - T) < 1 || Tn > 400) break; T = Tn; } return a; };
+let last = '', t0 = 0;
+Anim({ w: 1000, h: 590, speed: 1,
+  controls: { rsa: ['Heat sink R<sub>sa</sub>', .2, 3, .05, 1, ' K/W'], I: ['Current', 10, 30, 1, 20, ' A'] },
+  info: (p) => { const a = rounds(p.I, p.rsa + RJC + RCS), e = a.at(-1); return e[2] > 400 || a.length === 8 && e[2] > 175 ? 'Every round is hotter than the one before: <b>thermal runaway</b>. Take a better heat sink.' : e[2] > 150 ? `The loop settles at <b>${e[2].toFixed(0)} °C</b>: too hot. Take a better heat sink and calculate again.` : `The loop settles at <b>${e[2].toFixed(0)} °C</b> with ${e[1].toFixed(0)} W. With the resistance at 25 °C you would expect only ${a[0][1].toFixed(0)} W.`; },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, R = p.rsa + RJC + RCS, a = rounds(p.I, R), key = p.I + '/' + p.rsa; if (key !== last) { last = key; t0 = t; } const n = a.length, tt = (t - t0) % (n * STEP + 5), k = Math.min(n - 1, Math.floor(tt / STEP)), f = Math.min(1, Math.max(0, tt / STEP - k)), done = tt > n * STEP;
+    const [T0, P, T1] = a[k], Tj = f < .5 ? T0 : T0 + (T1 - T0) * Math.min(1, (f - .5) * 2.4), Pn = P, Ts = Math.max(TA, Tj - Pn * (RJC + RCS)), Tc = Math.max(TA, Tj - Pn * RJC);
+    const tc = (T) => { const S = [[25, 205, 216, 228], [60, 246, 214, 122], [95, 240, 150, 50], [140, 214, 40, 40], [200, 115, 8, 30]], q = Math.max(25, Math.min(200, T)); let j = 0; while (j < 3 && q > S[j + 1][0]) j++; const u = (q - S[j][0]) / (S[j + 1][0] - S[j][0]); return (m = 1) => 'rgb(' + [1, 2, 3].map((i) => Math.round(Math.min(255, (S[j][i] + (S[j + 1][i] - S[j][i]) * u) * m))).join() + ')'; };
+    const block = (bx, by, w, h, T, d = 1) => { const q = tc(T), dx = 40 * d, dy = -22 * d; g.poly([[bx, by], [bx + w, by], [bx + w + dx, by + dy], [bx + dx, by + dy]], q(1.18), '#4a3030', 1.2); g.poly([[bx + w, by], [bx + w + dx, by + dy], [bx + w + dx, by + h + dy], [bx + w, by + h]], q(.78), '#4a3030', 1.2); g.poly([[bx, by], [bx + w, by], [bx + w, by + h], [bx, by + h]], q(1), '#4a3030', 1.2); };
+    // device on its heat sink; the fins get longer for a smaller R_sa
+    const len = 34 + 62 * (1 - Math.log(p.rsa / .2) / Math.log(15)); for (let i = 0; i < 9; i++) block(30 + i * 27.5, 196, 10, len, Ts); block(30, 176, 230, 20, Ts); block(78, 156, 120, 18, Tc, .7); block(116, 142, 48, 10, Tj, .45);
+    const hot = Tj > 175; g.arrow(150, 66, 150, 120, C.orange, 5 + Math.min(8, P / 14)); g.text(`${p.I} A`, 60, 82, { size: 22, color: C.red, bold: true }); g.text(`loss ${P.toFixed(0)} W`, 166, 82, { size: 24, bold: true, color: C.orange });
+    g.text('chip', 216, 122, { size: 17, color: C.grey }); g.text((Tj > 400 ? '> 400' : Tj.toFixed(0)) + ' °C', 256, 121, { size: 26, bold: true, color: hot ? C.red : C.ink }); g.text(`heat sink ${Ts > 400 ? '> 400' : Ts.toFixed(0)} °C`, 40, 326, { size: 19 }); g.text('air 40 °C', 222, 326, { size: 19, color: C.blue });
+    g.text(`R_{jc} 0.3 + R_{cs} 0.2 + R_{sa} ${p.rsa.toFixed(2)}`, 26, 26, { size: 19 });
+    // the rounds as a list
+    g.text('Round', 26, 372, { size: 18, color: C.grey }); g.text('loss at', 100, 372, { size: 18, color: C.grey }); g.text('gives', 192, 372, { size: 18, color: C.grey }); g.text('new T_j', 268, 372, { size: 18, color: C.grey });
+    const from = Math.max(0, Math.min(k, n - 1) - 5); for (let i = from; i <= k; i++) { const y = 402 + 30 * (i - from), e = a[i]; if (i === k && !done) { x.fillStyle = '#f1f1f3'; x.fillRect(16, y - 15, 334, 29); } g.text(String(i + 1), 40, y, { size: 20, bold: true }); g.text(e[0].toFixed(0) + ' °C', 100, y, { size: 20 }); g.text(e[1].toFixed(0) + ' W', 192, y, { size: 20, color: C.orange, bold: true }); if (i < k || f > .5) g.text((e[2] > 400 ? '> 400' : e[2].toFixed(0)) + ' °C', 268, y, { size: 20, bold: true, color: e[2] > 150 ? C.red : C.ink }); }
+    // loss curve and cooling line
+    const X = 440, W = 520, A = g.axes(X, 60, W, 440, [20, 220], [0, 150], '', ''), ok = (T) => T <= 220, clip = (T, q) => [A.X(Math.min(220, T)), A.Y(Math.min(150, q))];
+    g.text('power (W)', X - 34, 28, { size: 19 }); g.text('junction temperature (°C)', X + W / 2, 546, { size: 19, align: 'center' }); for (const v of [50, 100, 150, 200]) { g.line([[A.X(v), 60], [A.X(v), 500]], '#ececec', 1.2); g.text(String(v), A.X(v), 519, { size: 17, align: 'center' }); } for (const v of [0, 50, 100, 150]) { if (v) g.line([[X, A.Y(v)], [X + W, A.Y(v)]], '#ececec', 1.2); g.text(String(v), X - 10, A.Y(v), { size: 17, align: 'right' }); }
+    g.line([[A.X(150), 60], [A.X(150), 500]], C.red, 1.6, [7, 6]); g.text('limit 150 °C', A.X(150) - 8, 488, { size: 17, color: C.red, align: 'right' });
+    x.save(); x.beginPath(); x.rect(X, 60, W, 442); x.clip(); A.plot((T) => p.I ** 2 * .05 * rel(T), C.orange, 3.6, 20, 220); A.plot((T) => (T - TA) / R, C.blue, 3.6, TA, 220);
+    for (let i = 0; i <= k; i++) { const [q0, q1, q2] = a[i], u = i < k ? 1 : f, y0 = i ? a[i - 1][1] : 0, wd = i === k && !done ? 3.4 : 2, col = '#222'; g.line([[A.X(q0), A.Y(y0)], [A.X(q0), A.Y(y0 + (q1 - y0) * Math.min(1, u * 2))]], col, wd); if (u > .5) g.line([[A.X(q0), A.Y(q1)], [A.X(q0 + (q2 - q0) * Math.min(1, (u - .5) * 2.4)), A.Y(q1)]], col, wd); }
+    x.restore(); g.text('loss I²R(T_j)', A.X(24), A.Y(p.I ** 2 * .05 * rel(58)) - 20, { size: 20, bold: true, color: C.orange });
+    const st = R < 1.05, Tq = st ? TA + 128 * R : Math.min(166, TA + 105 * R); g.text('heat removed', A.X(Tq) + (st ? -14 : 14), A.Y((Tq - TA) / R) + (st ? -4 : 24), { size: 20, bold: true, color: C.blue, align: st ? 'right' : 'left' });
+    if (T1 <= 220) g.circle(...clip(Tj, f < .5 ? (k ? a[k - 1][1] : 0) + (P - (k ? a[k - 1][1] : 0)) * f * 2 : P), 7, C.ink, '#fff', 2); if (done && a[n - 1][2] <= 220) { const e = a[n - 1]; g.circle(A.X(e[2]), A.Y(e[1]), 11, null, e[2] > 150 ? C.red : C.green, 4); g.text(e[2].toFixed(0) + ' °C', A.X(e[2]) + 18, A.Y(e[1]) + 18, { size: 24, bold: true, color: e[2] > 150 ? C.red : C.green }); }
+    if (done && a[n - 1][2] > 220) g.text('runaway', A.X(150) + 20, 300, { size: 30, bold: true, color: C.red });
+  } });
+</script>
+</body>
+</html>

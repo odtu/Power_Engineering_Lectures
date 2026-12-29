@@ -54,6 +54,9 @@
   svg text{pointer-events:none}
   #rotor{cursor:grab;touch-action:none}
   .drag #rotor{cursor:grabbing}
+  /* in a slide the sentence stands under the curves, where it has room for two lines */
+  body.embed .pl > .curves{display:flex;flex-direction:column;gap:6px} body.embed .pl > .curves > svg{flex:1 1 0;min-height:0} body.embed .curves > .explain{flex:none;min-height:58px}
+  .more .lbl{min-width:52px}
 </style>
 <script src="../js/embed.js"></script>
 </head>
@@ -66,7 +69,7 @@
 
   <div class="vis"><svg id="svgG" viewBox="0 0 488 334" role="img" aria-label="C-core stator with coil and a two-pole iron rotor"></svg></div>
   <div class="curves">
-    <div class="buttons"><span class="lbl">Rotor:</span><button id="rSin">Sinusoidal</button><button id="rBar">Bar</button><button id="rWide">Wide bar</button><button id="rRound">Round</button></div>
+    <div class="buttons" id="rotorBtns"><span class="lbl">Rotor:</span><button id="rSin">Sinusoidal</button><button id="rBar">Bar</button><button id="rWide">Wide bar</button><button id="rRound">Round</button></div>
     <svg id="svgP" viewBox="0 0 597 440" role="img" aria-label="Inductance, current and torque plots"></svg>
   </div>
 
@@ -81,6 +84,8 @@
     <div class="slider" id="sDl"><label for="iDl">δ = <span id="vDl"></span></label><input id="iDl" type="range" min="-180" max="180" step="5"></div>
     <div class="slider" id="sOn"><label for="iOn">θ<sub>on</sub> = <span id="vOn"></span></label><input id="iOn" type="range" min="-180" max="180" step="5"></div>
     <div class="slider"><label for="iI"><i id="lI">I</i> = <span id="vI"></span></label><input id="iI" type="range" min="0" max="10" step="0.5"></div>
+    <button id="more">Rotor shape</button>
+    <div class="more" id="morebox"></div>
   </div>
 
   <div class="info">
@@ -102,7 +107,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const q = new URLSearchParams(location.search), EMB = q.has('embed');
-  if (EMB) document.body.classList.add('embed');
+  if (EMB) { document.body.classList.add('embed'); document.querySelector('.curves').append($('explain')); $('morebox').append($('rotorBtns')); }
   if ($('more')) $('more').onclick = () => $('morebox').classList.toggle('open');
   document.addEventListener('pointerdown', e => { if ($('more') && !e.target.closest('#morebox, #more')) $('morebox').classList.remove('open'); });
   // SVG as text; sizes in px. sb: subscript, and the text after it returns to the baseline
@@ -429,7 +434,7 @@
   }
   const curve = (f, a, b, F, c, w, st, d) => { const p = []; for (let x = a; x <= b + 1e-9; x += st) p.push([F.X(x), F.Y(f(x))]); return poly(p, c, w, d); };
   const dot = (x, y, c) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${c}" stroke="#fff" stroke-width="2"/>`;
-  const cursor = x => ln(x, BOX[0][0], x, BOX[1][1], 'var(--fg)', 1.6);
+  const cursor = x => BOX.map(b => ln(x, b[0], x, b[1], 'var(--fg)', 1.6)).join('');
   const avgLine = F => ln(x0, F.Y(AVG), x1, F.Y(AVG), C.avg, 2.2, '9 5') + T(x1, BOX[1][0] - 10, mn(`average ${fmt(AVG)} N·m`), {a: 'end', w: 700, fs: 17, c: C.avg});
 
   function drawPlots(S) {
