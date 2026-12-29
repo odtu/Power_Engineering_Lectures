@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same power, different speed: how big is the machine?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a05_parts.js"></script>
+<script>
+// T = P / omega = B A 2 pi r^2 L  (slide "Torque of an Electric Machine"); aspect ratio q = D / L, so r^3 = T q / (4 pi B A)
+const calc = (p) => { const P = +p.P, w = +p.n * 2 * Math.PI / 60, T = P / w, s = p.B * p.A * 1e3, r = Math.cbrt(T * p.q / (4 * Math.PI * s)), D = 2 * r, L = D / p.q; return { P, w, T, s, r, D, L }; };
+const nice = (x) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)), si = (x, u) => (x >= 1e6 ? nice(x / 1e6) + ' M' : x >= 1e3 ? nice(x / 1e3) + ' k' : nice(x) + ' ') + u;
+Anim({
+  w: 1000, h: 400,
+  controls: { P: { label: 'Power', options: { 4000: '4 kW', 100000: '100 kW', 1000000: '1 MW', 7500000: '7.5 MW' }, value: '7500000' }, n: { label: 'Speed (rpm)', options: { 12: '12', 150: '150', 1500: '1500', 3000: '3000' }, value: '12' },
+    B: ['B̄', .3, .8, .05, .6, ' T'], A: ['Ā', 10, 100, 5, 40, ' kA/m'], q: ['D/L', .3, 15, .1, 10, ''] },
+  draw(g, t, p) {
+    const { C } = g, m = calc(p), k = Parts(g), H = 1.75, big = Math.max(m.D * 1.12, H), sc = Math.min(285 / big, 285 / Math.max(m.L, .01)), R = m.r * sc, L = m.L * sc, base = 345, u = H * sc, cx = Math.max(60 + .4 * u + R * 1.12, 200), cy = base - R * 1.12, X = Math.max(cx + R * 1.12 + 70, cx + 120);
+    // turning speed on the screen: slowed down and compressed, so that 12 and 3000 rpm can both be seen
+    const th = t * .35 * Math.sqrt(m.w);
+    g.line([[20, base], [985, base]], C.grey, 2);
+    // end view: stator ring, rotor with conductors; the force on every conductor is tangential
+    g.circle(cx, cy, R * 1.12, C.steel, C.ink); g.circle(cx, cy, R * 1.02, '#fff'); g.circle(cx, cy, R, '#eef0f3', C.ink); const N = 16;
+    if (R > 25) for (let i = 0; i < N; i++) { const a = th + i * 2 * Math.PI / N, x = cx + .92 * R * Math.cos(a), y = cy - .92 * R * Math.sin(a), f = R * .2; g.circle(x, y, Math.max(2, R * .045), C.orange); if (i % 2 === 0) g.arrow(x, y, x - f * Math.sin(a), y - f * Math.cos(a), C.red, 2.2); }
+    g.line([[cx, cy], [cx + R * Math.cos(th), cy - R * Math.sin(th)]], C.ink, 2); g.circle(cx, cy, Math.max(2, R * .06), C.ink);
+    // side view
+    const ex = Math.max(3, R * .07); g.poly([[X, cy - R * 1.12], [X + L, cy - R * 1.12], [X + L, cy - R * 1.02], [X, cy - R * 1.02]], C.steel, C.ink); g.poly([[X, cy + R * 1.12], [X + L, cy + R * 1.12], [X + L, cy + R * 1.02], [X, cy + R * 1.02]], C.steel, C.ink); g.poly([[X, cy - R], [X + L, cy - R], [X + L, cy + R], [X, cy + R]], '#eef0f3', C.ink); g.poly([[X - 3 * ex, cy - ex], [X, cy - ex], [X, cy + ex], [X - 3 * ex, cy + ex]], C.steel, C.ink); g.poly([[X + L + 3 * ex, cy - ex], [X + L, cy - ex], [X + L, cy + ex], [X + L + 3 * ex, cy + ex]], C.steel, C.ink);
+    for (let i = 0; i < N; i++) { const a = th + i * 2 * Math.PI / N; if (Math.cos(a) > 0 && R > 12) g.line([[X, cy - .97 * R * Math.sin(a)], [X + L, cy - .97 * R * Math.sin(a)]], C.orange, 1.8); }
+    // person, 1.75 m
+    const px = 34 + .2 * u; g.circle(px, base - .92 * u, .075 * u, '#555'); g.line([[px, base - .82 * u], [px, base - .45 * u]], '#555', Math.max(2, .13 * u)); for (const s of [-1, 1]) { g.line([[px, base - .45 * u], [px + s * .07 * u, base - 1]], '#555', Math.max(1.5, .06 * u)); g.line([[px, base - .78 * u], [px + s * .14 * u, base - .48 * u]], '#555', Math.max(1.5, .045 * u)); }
+    g.text('D = ' + nice(m.D) + ' m', cx, base + 24, { align: 'center', size: 19 }); g.text('L = ' + nice(m.L) + ' m', X + L / 2, base + 24, { align: 'center', size: 19 }); g.text('person: 1.75 m', 20, base + 46, { size: 16, color: C.grey });
+    const x = 850; g.text('σ = B̄ Ā', x, 40, { math: true, size: 22 }); g.text('= ' + nice(m.s / 1e3) + ' kPa', x + 10, 68, { size: 20 }); g.text('T = P / ω', x, 118, { math: true, size: 22, color: C.red }); g.text('= ' + si(m.T, 'N·m'), x + 10, 146, { size: 20, color: C.red }); g.text('rotor volume', x, 196, { size: 20, color: C.blue }); g.text('πr²L = T / (2σ)', x, 222, { math: true, size: 20, color: C.blue }); const Vv = Math.PI * m.r ** 2 * m.L; g.text('= ' + (Vv < .1 ? nice(Vv * 1e3) + ' litres' : nice(Vv) + ' m³'), x + 10, 250, { size: 20, color: C.blue });
+    g.text('surface speed', x, 298, { size: 17, color: C.grey }); g.text(nice(m.w * m.r) + ' m/s', x + 10, 322, { size: 18, color: m.w * m.r > 200 ? C.red : C.grey });
+  },
+  info: () => 'Torque, not power, sets the size: change the speed at the same power. The drawing is to scale; the rotation is slowed down.',
+});
+</script>
+</body>
+</html>

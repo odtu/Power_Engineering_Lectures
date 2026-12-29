@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal voltage reduced suddenly: what happens until the new steady state</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// 2015 Final Exam, Q4: Ra = 0.5 ohm, KΦ = 1.4 Vs, TL = 100 Nm, first 1500 rpm. La di/dt = V - Ra i - E, J dw/dt = KΦ i - TL
+const R = .5, K = 1.4, TL = 100, W0 = 1500 * Math.PI / 30, I0 = TL / K, V0 = K * W0 + R * I0, TE = 2, T1 = .25;
+let key = '', S = [];
+function sim(p) {
+  const k = [p.V, p.J, p.L].join(); if (k === key) return S; key = k; S = []; let i = I0, w = W0; const h = 2e-4, L = p.L / 1000;
+  for (let n = 0; n <= TE / h; n++) { const t = n * h, V = t < T1 ? V0 : p.V, e = K * w; if (L > 0) i = (i + h / L * (V - e)) / (1 + h * R / L); else i = (V - e) / R; if (n % 25 === 0) S.push([i, K * i, w * 30 / Math.PI, e]); w += h / p.J * (K * i - TL); } return S;
+}
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { V: ['New V<sub>t</sub>', 120, 250, 1, 200, ' V'], J: ['Inertia J', .4, 3, .1, 1, ' kg m²'], L: ['Inductance L<sub>a</sub>', 0, 30, 1, 0, ' mH'] },
+  draw(g, t, p) {
+    const { C } = g, q = sim(p), u = Math.min(TE, (t * .22) % (TE + .35)), n = Math.min(q.length - 1, Math.round(u / .005)), lo = Math.min(-60, ...q.map((x) => x[0])) * 1.05;
+    [['I_a (A)', 0, C.red, [lo, 95], I0], ['T_e (Nm)', 1, C.green, [lo * K, 133], TL], ['speed (rpm)', 2, C.ink, [0, 1700], null], ['E_a (V)', 3, C.blue, [0, 285], null]].forEach(([name, k, c, r, ref], j) => {
+      const x = 75 + 500 * (j % 2), y = 40 + 212 * (j >> 1), a = g.axes(x, y, 380, 145, [0, TE], r, 't (s)', ''); g.text(name, x + 10, y - 14, { size: 19, color: c, bold: true });
+      if (k < 2) { const a0 = a.Y(0), pts = []; for (let m = 0; m <= n; m++) if (q[m][k] < 0) pts.push(a.at(m * .005, q[m][k])); if (pts.length > 1) g.poly([[pts[0][0], a0], ...pts, [pts.at(-1)[0], a0]], 'rgba(46,125,50,.2)'); }
+      if (ref != null) { g.line([a.at(0, ref), a.at(TE, ref)], C.grey, 1.4, [6, 5]); if (k === 1) g.text('T_L', a.X(TE) + 6, a.Y(ref), { size: 17, color: C.grey }); }
+      if (k === 3) { const v = (s) => (s < T1 ? V0 : p.V); g.line([a.at(0, V0), a.at(T1, V0), a.at(T1, p.V), a.at(TE, p.V)], C.grey, 1.6, [6, 5]); g.text('V_t', a.X(TE) + 6, a.Y(p.V), { size: 17, color: C.grey }); }
+      g.line(q.map((s, m) => a.at(m * .005, s[k])), C.light, 1.6); g.line(q.slice(0, n + 1).map((s, m) => a.at(m * .005, s[k])), c, 3.2); a.dot(n * .005, q[n][k], c); g.text(q[n][k].toFixed(0).replace('-', '−'), x + 380, y - 14, { size: 19, color: c, align: 'right' }); for (const s of [.5, 1, 1.5, 2]) a.tick(s, k < 2 ? '' : String(s));
+      for (const v of k === 2 ? [500, 1000, 1500] : k === 3 ? [100, 200] : k === 1 ? [100] : [50]) g.text(String(v), x - 8, a.Y(v), { size: 15, align: 'right' });
+    });
+  },
+  info: (p) => { const q = sim(p), m = Math.min(...q.map((s) => s[0])), e = p.V - R * I0, tau = p.J * R / K / K; return `Lowest current <b>${m.toFixed(0).replace('-', '−')} A</b>${m < 0 ? ' (shaded: the machine generates and brakes)' : ''}. New steady state: ${I0.toFixed(1)} A, E<sub>a</sub> = ${e.toFixed(1)} V, <b>${(e / K * 30 / Math.PI).toFixed(0)} rpm</b>. Time constant JR<sub>a</sub>/(KΦ)² = <b>${tau.toFixed(2)} s</b>.`; },
+});
+</script>
+</body>
+</html>

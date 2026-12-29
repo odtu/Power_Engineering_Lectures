@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A standing wave is two rotating waves</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// cos(θ) sin(ωt) = ½ sin(ωt − θ) + ½ sin(ωt + θ): a forward wave with its peak at θ = ωt − 90°, a backward one at θ = 90° − ωt
+const PI = Math.PI, TAU = 2 * PI;
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { show: { label: 'Show', options: { all: 'Pulsating and rotating', sum: 'Only the pulsating MMF', fwd: 'Only the rotating parts' }, value: 'all' } },
+  draw(g, t, p) {
+    const { C } = g, wt = 1.2 * t, cx = 215, cy = 212, R = 195, r = 142, L = 120, i = Math.sin(wt), f = wt - PI / 2, b = PI / 2 - wt, parts = p.show !== 'sum', sum = p.show !== 'fwd';
+    g.circle(cx, cy, R, C.steel, C.ink); g.circle(cx, cy, r, '#fff', C.ink);
+    g.line([[cx - r, cy], [cx + r, cy]], C.light, 1.2, [5, 5]); g.text('θ = 0', cx + R + 8, cy, { size: 17 });
+    for (const s of [1, -1]) g.wire(cx, cy - s * 168, 18, s * (Math.abs(i) < .03 ? 0 : Math.sign(i)), C.red);
+    if (parts) {
+      g.circle(cx, cy, L / 2, null, C.light, 1.2); const v = (a) => [L / 2 * Math.cos(a), L / 2 * Math.sin(a)], F = v(f), B = v(b);
+      g.line([[cx + F[0], cy - F[1]], [cx + L * i, cy]], C.light, 1.4, [4, 4]); g.line([[cx + B[0], cy - B[1]], [cx + L * i, cy]], C.light, 1.4, [4, 4]);
+      g.arrow(cx, cy, cx + F[0], cy - F[1], C.blue, 4); g.arrow(cx, cy, cx + B[0], cy - B[1], C.green, 4);
+    }
+    if (sum) g.arrow(cx, cy, cx + L * i, cy, C.red, 6);
+    const a = g.axes(520, 50, 430, 290, [-PI, PI], [-1.1, 1.1], 'θ', 'MMF');
+    if (parts) { a.plot((x) => .5 * Math.cos(x - f), C.blue); a.plot((x) => .5 * Math.cos(x - b), C.green); const w = (q) => ((q + PI) % TAU + TAU) % TAU - PI; a.dot(w(f), .5, C.blue); a.dot(w(b), .5, C.green); }
+    if (sum) { a.plot((x) => Math.cos(x), C.light, 1.4); a.plot((x) => -Math.cos(x), C.light, 1.4); a.plot((x) => i * Math.cos(x), C.red, 3.6); for (const q of [-PI / 2, PI / 2]) a.dot(q, 0, C.ink); }
+    a.tick(-PI, '−180°'); a.tick(-PI / 2, '−90°'); a.tick(PI / 2, '90°'); a.tick(PI, '180°');
+    if (sum) g.text('pulsating: F_m cos θ sin ωt', 520, 385, { color: C.red, size: 18 });
+    if (parts) { g.text('forward: ½F_m sin(ωt − θ)', 520 + (sum ? 235 : 0), 385, { color: C.blue, size: 18 }); g.text('backward: ½F_m sin(ωt + θ)', 520 + (sum ? 235 : 0), 412, { color: C.green, size: 18 }); }
+  },
+  info: () => 'The MMF of one coil keeps its zeros at ±90° and only changes its height. It equals two waves of <b>half the height</b> that turn in opposite directions.',
+});
+</script>
+</body>
+</html>

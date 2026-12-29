@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-level diode-clamped inverter leg</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a14_parts.js"></script>
+<script>
+const TAU = 2 * Math.PI, MF = 12, PHI = Math.PI / 6;
+const level = (th, m) => { const r = m * Math.sin(th), c = 2 * Math.abs((th / TAU * MF) % 1 - .5); return r > c ? 1 : r < -c ? -1 : 0; }; // two carriers: 0 to 1 and its mirror image, 0 to -1
+let st = 0, cur = 0;
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { mode: { label: 'State', options: { pwm: 'PWM', P: '+V<sub>dc</sub>/2', O: '0', N: '−V<sub>dc</sub>/2' }, value: 'pwm' }, dir: { label: 'Current', options: { load: 'R-L load', pos: 'out', neg: 'in' }, value: 'load' }, m: ['Modulation m', .2, 1, .05, .9, ''] },
+  draw(g, t, p) {
+    const { C } = g, th = (.32 * t) % TAU, i0 = Math.sin(th - PHI); st = p.mode === 'pwm' ? level(th, p.m) : { P: 1, O: 0, N: -1 }[p.mode]; cur = p.dir === 'load' ? (i0 >= 0 ? 1 : -1) : p.dir === 'pos' ? 1 : -1;
+    const xl = 300, xc = 70, xd = 170, Y = [70, 170, 270, 370], top = 20, mid = 220, bot = 420, na = 120, nb = 320, xo = 440, on = [st === 1, st >= 0, st <= 0, st === -1];
+    g.line([[xc, top], [xl, top], [xl, 32]], C.ink, 2.4); g.line([[xc, bot], [xl, bot], [xl, 408]], C.ink, 2.4); A14.cap(g, xc, 120, 200); A14.cap(g, xc, 320, 200); g.line([[xc, mid], [xd, mid]], C.ink, 2.2); g.line([[xd, na], [xd, nb]], C.ink, 2.2); g.line([[xd, na], [xl, na]], C.ink, 2.2); g.line([[xd, nb], [xl, nb]], C.ink, 2.2); g.line([[xl, mid], [xo, mid]], C.ink, 2.2);
+    Y.forEach((y, k) => A14.igbt(g, xl, y, 'S_' + (k + 1), on[k], 100)); A14.diode(g, 215, na, 1, 0); A14.diode(g, 215, nb, -1, 0); [[xc, top], [xc, bot], [xc, mid], [xd, mid], [xl, na], [xl, nb], [xl, mid]].forEach(([a, b]) => A14.dot(g, a, b)); g.circle(xo, mid, 5.5, '#fff', C.ink, 2.2);
+    g.text('V_{dc}/2', xc - 22, 122, { size: 17, align: 'right', color: C.blue }); g.text('V_{dc}/2', xc - 22, 322, { size: 17, align: 'right', color: C.blue }); g.text('O', xc - 12, mid, { math: true, size: 20, align: 'right' }); g.text('A', xo + 4, mid + 22, { math: true, size: 20 }); g.text('D_{c1}', 215, na - 26, { math: true, size: 19, align: 'center' }); g.text('D_{c2}', 215, nb + 26, { math: true, size: 19, align: 'center' });
+    const T = (k) => A14.t(xl, Y[k], 100), Q = (k) => A14.d(xl, Y[k], 100), rev = (q) => [...q].reverse(), out = [[xl, mid], [xo, mid]];
+    // current out of the leg (cur = 1) and into it (cur = -1)
+    const way = cur > 0 ? (st === 1 ? [[xc, top], [xl, top], ...T(0), ...T(1), ...out] : st === 0 ? [[xc, mid], [xd, mid], [xd, na], [xl, na], ...T(1), ...out] : [[xc, bot], [xl, bot], ...rev(Q(3)), ...rev(Q(2)), ...out])
+      : (st === 1 ? [...rev(out), ...rev(Q(1)), ...rev(Q(0)), [xl, top], [xc, top]] : st === 0 ? [...rev(out), ...T(2), [xl, nb], [xd, nb], [xd, mid], [xc, mid]] : [...rev(out), ...T(2), ...T(3), [xl, bot], [xc, bot]]);
+    A14.path(g, way, 70 * t); g.arrow(cur > 0 ? 385 : 430, mid - 22, cur > 0 ? 430 : 385, mid - 22, C.red, 3); g.text('i_A', 408, mid - 44, { math: true, size: 21, color: C.red, align: 'center' });
+    const a = g.axes(560, 34, 400, 150, [0, TAU], [-1, 1], 'ωt', ''), b = g.axes(560, 254, 400, 150, [0, TAU], [-1.1, 1.1], 'ωt', ''), saw = [], lo = [], v = []; g.text('reference and the two carriers', 570, 12, { size: 17 }); g.text('v_{AO} and i_A', 570, 230, { size: 18 });
+    for (let k = 0; k <= 2 * MF; k++) { const u = k * TAU / 2 / MF; saw.push(a.at(u, 1 - k % 2)); lo.push(a.at(u, k % 2 - 1)); } g.line(saw, C.light, 1.8); g.line(lo, C.light, 1.8); a.plot((u) => p.m * Math.sin(u), C.blue, 3);
+    let q = level(0, p.m); v.push(b.at(0, q)); for (let k = 1; k <= 3000; k++) { const u = k / 3000 * TAU, z = level(u, p.m); if (z !== q) { v.push(b.at(u, q), b.at(u, z)); q = z; } } v.push(b.at(TAU, q)); g.ctx.globalAlpha = p.mode === 'pwm' ? 1 : .25; g.line(v, C.blue, 2.4); b.plot((u) => .75 * Math.sin(u - PHI), C.red, 2.4); g.ctx.globalAlpha = 1; [[1, '+V_{dc}/2'], [-1, '−V_{dc}/2']].forEach(([y, s]) => g.text(s, 552, b.Y(y), { size: 15, align: 'right' }));
+    if (p.mode === 'pwm') { a.cursor(th); b.cursor(th); a.dot(th, p.m * Math.sin(th), C.blue); b.dot(th, st, C.blue); }
+  },
+  info: () => { const s = st === 1 ? ['S1 and S2', '+V<sub>dc</sub>/2'] : st === 0 ? ['S2 and S3', '0'] : ['S3 and S4', '−V<sub>dc</sub>/2'], w = st === 1 ? (cur > 0 ? 'the transistors S1 and S2' : 'the diodes of S2 and S1') : st === 0 ? (cur > 0 ? 'the clamping diode D<sub>c1</sub> and S2' : 'S3 and the clamping diode D<sub>c2</sub>') : (cur > 0 ? 'the diodes of S4 and S3' : 'the transistors S3 and S4'); return `Gates on: <b>${s[0]}</b>, v<sub>AO</sub> = <b>${s[1]}</b>. The current flows ${cur > 0 ? 'out of' : 'into'} the leg through ${w}. Each blocking switch holds only V<sub>dc</sub>/2.`; },
+});
+</script>
+</body>
+</html>

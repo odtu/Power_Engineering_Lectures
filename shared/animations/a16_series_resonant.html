@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series resonant converter: switching frequency and soft switching</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a16_lib.js"></script>
+<script>
+// exact steady state. Voltages in units of V_d/2, currents of V_d/(2 Z_0), angles w0 t, M = V_o / (V_d/2). In the plane (v_C, i_L Z_0) every interval is a circle round v_AB - v_B'B.
+const PI = Math.PI, NEG = { 'T+': 'T-', 'D+': 'D-', 'D-': 'D+', '-': '-' };
+function steady(M, f) {
+  const G = PI / f; let S;
+  if (G >= 2 * PI) S = [{ L: PI, n: 'T+', v: -2 * M, i: 0, c: 1 - M }, { L: PI, n: 'D+', v: 2, i: 0, c: 1 + M }, { L: G - 2 * PI, n: '-', v: 2 * M, i: 0, c: null }];
+  else if (G < PI) { // above resonance: starts at i = 0 with v = -V
+    const h = (V) => { const r = V + 1 - M, v = M * V, i = Math.sqrt(Math.max(0, r * r - (v - 1 + M) ** 2)); return { a: PI - Math.atan2(i, v - 1 + M), b: Math.atan2(i, v + 1 + M), v, i }; }, V = A16.bisect((V) => h(V).a + h(V).b - G, 1e-6, 400, 80), q = h(V); S = [{ L: q.a, n: 'T+', v: -V, i: 0, c: 1 - M }, { L: G - q.a, n: 'D-', v: q.v, i: q.i, c: -1 - M }]; S.V = V;
+  } else {           // between half the resonant frequency and resonance: the peak V is reached at i = 0
+    const h = (V) => { const r = V - 1 + M, v = -M * V, i = Math.sqrt(Math.max(0, r * r - (v - 1 + M) ** 2)); return { a: Math.atan2(i, v - 1 + M), b: Math.atan2(i, M * V - 1 - M), v, i }; }, V = A16.bisect((V) => h(V).a + h(V).b - G, 2, 400, 80), q = h(V); S = [{ L: q.a, n: 'T+', v: q.v, i: q.i, c: 1 - M }, { L: G - q.a, n: 'D+', v: V, i: 0, c: 1 + M }]; S.V = V;
+  }
+  S.V = S.V || 2; S.G = G;
+  S.at = (u) => { const sg = u % (2 * G) < G ? 1 : -1; let x = u % G, k = 0; while (k < S.length - 1 && x > S[k].L) { x -= S[k].L; k++; } const s = S[k], v = s.c === null ? s.v : s.c + (s.v - s.c) * Math.cos(x) + s.i * Math.sin(x), i = s.c === null ? 0 : -(s.v - s.c) * Math.sin(x) + s.i * Math.cos(x); return { v: sg * v, i: sg * i, n: sg > 0 ? s.n : NEG[s.n] }; };
+  return S;
+}
+let S, key = '', N;
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { f: ['f<sub>s</sub>/f<sub>0</sub>', .3, 1.6, .01, 1.25, ''], M: ['V<sub>o</sub> / (V<sub>d</sub>/2)', .1, .9, .05, .5, ''] },
+  draw(g, t, p) {
+    const { C } = g, f = Math.abs(p.f - 1) < .015 ? 1.015 : p.f, k = f + ',' + p.M; if (k !== key) { key = k; S = steady(p.M, f); }
+    const u = (1.6 * t) % (2 * S.G), s = S.at(u), n = N = s.n, ps = 55 * t, pos = s.i > 0, on = n !== '-';
+    // ---------- circuit
+    const L = (q, c = C.ink, w = 2) => g.line(q, c, w), yA = 95, yB = 165, yt = 25, yb = 235;
+    L([[25, yt], [165, yt], [165, yb], [25, yb]]); L([[45, yt], [45, yb]]); L([[115, yt], [115, yA]]); L([[115, yA], [330, yA]]); L([[45, yB], [395, yB]]); L([[115, yA], [115, yb]]); L([[330, 40], [330, 220], [455, 220], [455, 40], [330, 40]]); L([[395, 40], [395, 220]]);
+    const up = n === 'T+' || n === 'D+', src = up ? (n === 'T+' ? [[45, yB], [45, yt], [115, yt], [115, yA]] : [[165, yA], [165, yt], [45, yt], [45, yB]]) : (n === 'T-' ? [[115, yA], [115, yb], [45, yb], [45, yB]] : [[45, yB], [45, yb], [165, yb], [165, yA]]);
+    if (on) {
+      const loop = pos ? [...src, [330, yA], [330, 40], [455, 40], [455, 220], [395, 220], [395, yB], [45, yB]] : [[45, yB], [395, yB], [395, 40], [455, 40], [455, 220], [330, 220], [330, yA], ...src]; g.line(loop, C.red, 4); g.flow(loop, ps, C.orange, 27, 4);
+    }
+    A16.capv(g, 45, 60, on && up); A16.capv(g, 45, 200, on && !up); g.text('V_d/2', 38, 82, { math: true, size: 16, color: C.blue, align: 'right' }); g.text('V_d/2', 38, 182, { math: true, size: 16, color: C.blue, align: 'right' });
+    const sw = (y, name, act) => { g.ctx.clearRect(104, y - 16, 20, 32); const c = act ? C.red : C.ink; g.circle(115, y - 14, 3.6, c); g.circle(115, y + 14, 3.6, c); g.line([[115, y + 14], act ? [115, y - 14] : [98, y - 10]], c, act ? 4 : 2.4); g.text(name, 93, y + 14, { math: true, align: 'right', color: c, bold: act }); }; sw(60, 'T_{+}', n === 'T+'); sw(200, 'T_{−}', n === 'T-');
+    A16.valve(g, 165, 60, n === 'D+', { thy: false, label: 'D_{+}', side: 1 }); A16.valve(g, 165, 200, n === 'D-', { thy: false, label: 'D_{−}', side: 1 }); A16.coil(g, 210, 260, yA, on); A16.caph(g, 292, yA, on); g.text('L_r', 235, yA + 20, { math: true, align: 'center', size: 18 }); g.text('C_r', 292, yA + 28, { math: true, align: 'center', size: 18 }); g.text('i_L', 235, yA - 32, { math: true, color: C.red, align: 'center' }); g.arrow(214, yA - 17, 258, yA - 17, C.red, 1.8);
+    A16.valve(g, 330, 62, on && pos, { thy: false }); A16.valve(g, 395, 62, on && !pos, { thy: false }); A16.valve(g, 330, 198, on && !pos, { thy: false }); A16.valve(g, 395, 198, on && pos, { thy: false }); for (const q of [[115, yA], [165, yA], [45, yB], [330, yA], [395, yB]]) g.circle(q[0], q[1], 4, C.ink);
+    g.ctx.clearRect(440, 114, 30, 30); g.line([[438, 122], [472, 122]], on ? C.red : C.ink, 3); g.line([[446, 134], [464, 134]], on ? C.red : C.ink, 3); g.line([[455, 112], [455, 122]], on ? C.red : C.ink, 2); g.line([[455, 134], [455, 146]], on ? C.red : C.ink, 2); g.text('+', 472, 108, { color: C.blue, size: 18 }); g.text('V_o', 476, 130, { math: true, color: C.blue });
+    // ---------- state plane
+    let vm = S.V, im = 0; for (let q = 0; q < 200; q++) im = Math.max(im, Math.abs(S.at(q / 200 * S.G).i)); const T = g.axes(130, 262, 250, 160, [-1.1 * vm, 1.1 * vm], [-1.12 * im, 1.12 * im], 'v_C', ''), col = (m) => (m[0] === 'T' ? C.red : m[0] === 'D' ? C.purple : C.grey);
+    g.text('i_L', 122, 262, { math: true, align: 'right', color: C.red }); { let a = 0; for (const sg of [0, 1]) for (const q of S) { const pts = []; for (let j = 0; j <= 80; j++) { const e = S.at(Math.min(a + 1e-9 + (q.L - 2e-9) * j / 80, 2 * S.G - 1e-9)); pts.push(T.at(e.v, e.i)); } if (q.n !== '-') g.line(pts, col(q.n), 3); a += q.L; } } g.circle(T.X(s.v), T.Y(s.i), 6.5, C.ink, '#fff', 2); g.text('transistor', 400, 300, { color: C.red, size: 17 }); g.text('diode', 400, 324, { color: C.purple, size: 17 });
+    // ---------- waveforms of two cycles
+    const Z = 4 * S.G, A = g.axes(590, 40, 370, 130, [0, Z], [-1.1, 1.1], '', ''), B = g.axes(590, 225, 370, 130, [0, Z], [-1.1, 1.1], '', ''); g.text('v_{AB}', 580, 70, { math: true, align: 'right', color: C.green, size: 18 }); g.text('i_L', 580, 28, { math: true, align: 'right', color: C.red }); g.text('v_C', 580, 214, { math: true, align: 'right', color: C.blue });
+    A.plot((x) => { const q = S.at(x % (2 * S.G)).n; return q === '-' ? 0 : q[1] === '+' ? .8 : -.8; }, C.green, 1.8, 0, Z - 1e-6, 1200); A.plot((x) => S.at(x % (2 * S.G)).i / im, C.red, 3, 0, Z - 1e-6, 900); B.plot((x) => S.at(x % (2 * S.G)).v / vm, C.blue, 3, 0, Z - 1e-6, 900); A.cursor(u); B.cursor(u); A.dot(u, s.i / im, C.red); B.dot(u, s.v / vm, C.blue); g.text('ω_0t', 985, 122, { math: true, align: 'center', size: 18 }); g.text('ω_0t', 985, 307, { math: true, align: 'center', size: 18 });
+    let a = 0; for (let r = 0; r < 4; r++) for (const q of S) { const m = r % 2 ? NEG[q.n] : q.n, x0 = A.X(a), x1 = A.X(a + q.L); if (x1 - x0 > .5) { g.poly([[x0, 378], [x1, 378], [x1, 402], [x0, 402]], m === n && u >= a && u < a + q.L ? '#f7d4da' : '#fff', C.ink, 1.2); if (x1 - x0 > 22) g.text(m === '-' ? '0' : m[0] + '_{' + (m[1] === '-' ? '−' : '+') + '}', (x0 + x1) / 2, 389, { math: true, size: 16, align: 'center', color: col(m) }); } a += q.L; }
+    g.text('on', 580, 390, { align: 'right', size: 17 });
+  },
+  info(p) {
+    const f = p.f, a = f > 1 ? 'Above resonance: the transistors <b>turn on at zero voltage</b> but turn off a current' : f > .5 ? 'Below resonance: the transistors <b>turn off at zero current</b> and turn on against the full voltage' : 'Below f<sub>0</sub>/2: discontinuous current, <b>turn-on and turn-off at zero current</b>';
+    return `${a} &nbsp;·&nbsp; I<sub>o</sub> = <b>${(2 * S.V / S.G).toFixed(2)}</b> V<sub>d</sub>/(2Z<sub>0</sub>), peak v<sub>C</sub> = <b>${(S.V / 2).toFixed(2)}</b> V<sub>d</sub>`;
+  },
+});
+</script>
+</body>
+</html>

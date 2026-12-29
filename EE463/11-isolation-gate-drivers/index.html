@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isolation, Gate Drivers — EE463</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE463" data-cname="Static Power Conversion-I" data-topic="Isolation, Gate Drivers" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE463</div>
+    <div class="cname">Static Power Conversion-I</div>
+    <div class="topic">Isolation, Gate Drivers</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee463">keysan.me/ee463</a></span></div>
+</section>
+
+<section class="slide" data-title="Drive Circuits">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Drive Circuits</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Interface between control and power circuits</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/A12_drive_block.svg" alt="Block diagram: controller, isolation, gate driver and power switch" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The controller works with 3.3 V and a few milliamperes. A power switch needs about 15 V at the gate and several amperes for a short time. The gate drive circuit stands between them.</p>
+    <p>Follow the diagram from left to right. The PWM signal crosses the <strong>isolation</strong>, the driver amplifies it, and the output goes to gate and emitter. The driver needs its own <strong>isolated supply</strong>, because its reference is the emitter, and the emitter of an upper switch jumps with the switch node. A fault signal goes back the same way.</p>
+    <p>Everything right of the red line can be at several hundred volts. Never connect a grounded oscilloscope probe there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Requirements">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Requirements</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Supply enough current/voltage for switching (device specific, can be unipolar or bipolar) </li>
+        <li class="t1" data-step="2"> Minimize turn-on, turn-off times </li>
+        <li class="t1" data-step="3"> Isolate the low voltage logic from high voltage side </li>
+        <li class="t1" data-step="4"> In some cases protection is embedded (dead-time, over-current, over-temp etc) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Voltage and current.</strong> A MOSFET usually gets 0 to 10 or 12 V, an IGBT about +15 V and often −5 to −8 V to turn off (bipolar). The peak current charges the gate: <span class="tex">I_g \approx Q_g/t_{sw}</span>. For 50 nC in 50 ns this is 1 A. A microcontroller pin gives about 20 mA.</li>
+    <li><strong>Switching time.</strong> Shorter times mean less switching loss, but more ringing and EMI. The gate resistor sets the compromise.</li>
+    <li><strong>Isolation.</strong> For safety, and to allow the reference of the driver to move with the emitter.</li>
+    <li><strong>Protection.</strong> Dead time prevents that both switches of a leg conduct together. Under-voltage lockout prevents slow, lossy switching with a weak gate voltage.</li>
+    </ul>
+    <p>The average drive power is small: <span class="tex">P = Q_g\,V_g\,f_{sw}</span>, here <span class="tex">50\,\text{nC} \cdot 12\,\text{V} \cdot 100\,\text{kHz} = 60</span> mW.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Basic Drive Circuits">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Basic Drive Circuits</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Simple MOSFET Drive Circuit</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/drive1.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The simplest drive: the signal source is connected to the gate through <span class="tex">R_1</span>. The gate is a capacitor, so the voltage rises with the time constant <span class="tex">R_1 C_{iss}</span>.</p>
+    <p>This works for slow switching. A logic output has perhaps 5 V and 20 mA. With <span class="tex">Q_g = 50</span> nC the switching takes <span class="tex">50\,\text{nC}/20\,\text{mA} = 2.5</span> µs, which is a quarter of a period at 100 kHz, and the MOSFET spends all this time with high voltage and high current. It would burn.</p>
+    <p>Do not set <span class="tex">R_1</span> to zero either. It limits the current of the source and damps the ringing between the gate capacitance and the stray inductance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Basic Drive Circuits">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Basic Drive Circuits</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Double emitter-follower drive circuit</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/drive2.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two transistors now supply the gate current. <span class="tex">Q_1</span> (npn) pulls the gate up to <span class="tex">V_G</span>, <span class="tex">Q_2</span> (pnp) pulls it down to ground.</p>
+    <p>When <span class="tex">v_i</span> is high, <span class="tex">Q_1</span> conducts and charges the gate. When <span class="tex">v_i</span> is low, the emitter of <span class="tex">Q_2</span> is higher than its base, so <span class="tex">Q_2</span> conducts and discharges the gate. The input supplies only the base current, smaller by the current gain. <span class="tex">Q_1</span> and <span class="tex">Q_2</span> cannot conduct at the same time, because their base-emitter voltages have opposite signs.</p>
+    <p>An emitter follower has a voltage gain of about one: the gate reaches only <span class="tex">v_i - 0.7</span> V. So <span class="tex">v_i</span> must already have the full gate voltage, about 10 to 12 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Basic Drive Circuits">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Basic Drive Circuits</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">IC drive with double emitter-follower buffer</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/drive3.svg" alt="Basic Drive Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A logic signal of 3.3 V is too low for the followers, so a level shifter is added. The transistor in the control circuit has an open collector, and <span class="tex">R_2</span> pulls it up to <span class="tex">V_G</span>.</p>
+    <ul>
+    <li><span class="tex">v_i</span> low: the transistor is off, <span class="tex">R_2</span> pulls the bases up, the MOSFET turns <strong>on</strong>.</li>
+    <li><span class="tex">v_i</span> high: the bases go to ground, the MOSFET turns <strong>off</strong>.</li>
+    </ul>
+    <p>The stage <strong>inverts</strong> the signal, so the software or logic has to take this into account. A dangerous case: if the controller is not running and <span class="tex">v_i</span> is low, the MOSFET is on. Today you would buy all this as one gate driver IC, with the right behaviour at start-up.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Low Side vs. High Side Switches">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Low Side vs. High Side Switches</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/high_low_side.svg" alt="Low Side vs. High Side Switches" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Buck converter: high-side switch, boost converter: low-side switch</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A synchronous buck with its two switches.</p>
+    <ul>
+    <li><strong>Low side (LS):</strong> the source is connected to ground. The driver uses the same ground, and a gate voltage of 12 V is enough.</li>
+    <li><strong>High side (HS):</strong> the source is connected to the <strong>switch node</strong>. When the switch is on, this node is at the input voltage. To keep it on, the gate must be 12 V <strong>above</strong> the input voltage.</li>
+    </ul>
+    <p>The small circle at the lower driver is an inversion: the two switches are never on together. A real driver also adds dead time.</p>
+    <p>A buck has its main switch on the high side, a boost on the low side. This is one reason why a boost converter is easier to drive.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="High Side Switch">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>High Side Switch</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">How can you generate a gate voltage higher than Vs?</p>
+      <ul><li class="t1" data-step="1"> Bootstrap Circuits </li>
+        <li class="t1" data-step="1"> Galvanic Isolation (Pulse transformers) </li>
+        <li class="t1" data-step="1"> Optocoupler and Floating Power Supply </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>When the switch is on, source and drain are both at <span class="tex">V_s</span>. The gate must be about 10 V higher than the highest voltage in the circuit. There are three common ways.</p>
+    <ul>
+    <li><strong>Bootstrap:</strong> a capacitor is charged while the switch node is low, and floats up with it. Cheap; needs regular switching.</li>
+    <li><strong>Pulse transformer:</strong> transmits signal and gate power together. No steady ON state.</li>
+    <li><strong>Optocoupler with a floating supply:</strong> the signal goes by light, the power by an isolated DC/DC converter. Works for any duty cycle, but costs more.</li>
+    </ul>
+    <p>A fourth way is a p-channel MOSFET, which needs a gate voltage <strong>below</strong> <span class="tex">V_s</span>. It is used at low voltage and low power, since its on-resistance is higher.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Bootstrap Circuits (Charge Pumps)">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Bootstrap Circuits (Charge Pumps)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/bootstrap1.svg" alt="Bootstrap Circuits (Charge Pumps)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">S1 and S2 are controlled for driving the main switch</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The capacitor on the left will be the supply of the gate. <span class="tex">S_3</span> is a diode, <span class="tex">S_1</span> and <span class="tex">S_2</span> are small transistors switched together by the control signal.</p>
+    <p>Note where the capacitor is connected: its lower end goes to the <strong>source</strong> of the main switch, not to ground. So its voltage is always measured from the source, exactly what the gate needs.</p>
+    <p><span class="tex">S_2</span> connects source and capacitor to ground for charging. <span class="tex">S_1</span> pulls the gate down. The next two slides show the two states.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="S1, S2 are ON, S3(diode) becomes ON, Main Switch OFF">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>S1, S2 are ON, S3(diode) becomes ON, Main Switch OFF</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/bootstrap2.svg" alt="S1, S2 are ON, S3(diode) becomes ON, Main Switch OFF" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Control signal high: <span class="tex">S_1</span> and <span class="tex">S_2</span> conduct.</p>
+    <ul>
+    <li><span class="tex">S_1</span> pulls the gate to 0 V. <span class="tex">S_2</span> pulls the source to 0 V. So <span class="tex">V_{gs} = 0</span> and the main switch is off.</li>
+    <li>The red path charges the capacitor: from <span class="tex">V_s</span> through the diode <span class="tex">S_3</span>, the capacitor and <span class="tex">S_2</span> to ground, until it has <span class="tex">V_s</span> minus the diode drop.</li>
+    </ul>
+    <p>Some current also flows through the resistor and <span class="tex">S_1</span> during this time. The resistor should not be too small because of this loss, and not too large because it charges the gate in the next state.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="S1, S2, S3 are OFF, Main Switch ON">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>S1, S2, S3 are OFF, Main Switch ON</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/bootstrap3.svg" alt="S1, S2, S3 are OFF, Main Switch ON" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Control signal low: <span class="tex">S_1</span> and <span class="tex">S_2</span> open.</p>
+    <p>The capacitor now charges the gate through the resistor, and the main switch starts to conduct. Its source rises from 0 V towards <span class="tex">V_s</span>. The lower end of the capacitor rises with it, so the upper end reaches <span class="tex">2V_s</span>. The diode <span class="tex">S_3</span> sees <span class="tex">2V_s</span> against <span class="tex">V_s</span> and blocks, which keeps the charge in the capacitor.</p>
+    <p><span class="tex">V_{gs}</span> stays about <span class="tex">V_s</span> although the source has moved. This is the whole trick: the supply rides on the source.</p>
+    <p>Two limits. <span class="tex">V_s</span> must not exceed the gate rating, usually ±20 V; for a higher input voltage a separate low supply charges the capacitor, as on the next slide. And the charge slowly leaks away, so the switch cannot stay on for ever.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Charging a Bootstrap Circuit">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Charging a Bootstrap Circuit</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/bootstrap_charging.svg" alt="Charging a Bootstrap Circuit" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A half-bridge driver IC with an external bootstrap circuit. The bias supply <span class="tex">V_{DD}</span>, about 12 V, is separate from the high voltage HV.</p>
+    <p>When Q2 is on, the pin HS is connected to ground. The current flows from <span class="tex">C_{VDD}</span> through <span class="tex">R_{BOOT}</span>, <span class="tex">D_{BOOT}</span>, <span class="tex">C_{BOOT}</span> and Q2 to ground, and charges <span class="tex">C_{BOOT}</span> to <span class="tex">V_{DD}</span> minus the diode drop.</p>
+    <ul>
+    <li><span class="tex">R_{BOOT}</span> limits the first charging pulse, a few ohms.</li>
+    <li><span class="tex">D_{BOOT}</span> must block the full HV later, and must be fast.</li>
+    <li><span class="tex">C_{VDD}</span> supplies the pulse, so it should be about ten times larger than <span class="tex">C_{BOOT}</span>.</li>
+    </ul>
+    <p>At start-up the low side must switch <strong>first</strong>, otherwise <span class="tex">C_{BOOT}</span> is empty.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Discharging a Bootstrap Circuit">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Discharging a Bootstrap Circuit</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/bootstrap_discharging.svg" alt="Discharging a Bootstrap Circuit" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Q2 is off and Q1 should turn on. Inside the IC, the driver connects HB to HO. The charge flows from <span class="tex">C_{BOOT}</span> through pin HB, out of HO, through the gate resistor into the gate of Q1, and back from the source to HS.</p>
+    <p>HS rises to HV, and HB rises to <span class="tex">HV + 12</span> V. The diode blocks.</p>
+    <p>Size of the capacitor: each turn-on takes the gate charge <span class="tex">Q_g</span>, and the driver takes a small leakage current. So</p>
+    <p><span class="tex d">C_{BOOT} \ge \frac{Q_g + I_{leak}\,t_{on}}{\Delta V}</span></p>
+    <p>With <span class="tex">Q_g = 50</span> nC and an allowed drop of 0.5 V this is 100 nF. Use a ceramic capacitor directly at the pins HB and HS, because the fast gate current flows through this loop.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Bootstrap Supply, live">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Bootstrap Supply, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a12_bootstrap.html?embed" title="Bootstrap Supply, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The red dots show the current. In the graphs, HB always stays one capacitor voltage above HS.</p>
+    <ul>
+    <li>Start with 100 nF and 50 %. Each turn-on takes 0.5 V from the capacitor, and the low side has 5 µs to refill it. The lowest voltage is 10.9 V.</li>
+    <li>Reduce <span class="tex">C_{boot}</span> to 20 nF. The drop becomes 2.5 V. At 50 % duty the capacitor still refills completely.</li>
+    <li>Now raise the <strong>duty cycle</strong> to 97 % and more. The time for charging is only <span class="tex">(1-D)\,T</span>, below 0.3 µs. The capacitor no longer reaches <span class="tex">V_{DD}</span>, and the voltage settles lower. Below 8 V the driver switches off (UVLO).</li>
+    </ul>
+    <p>A larger <span class="tex">C_{boot}</span> does not solve this, because it also has a longer time constant <span class="tex">R_{boot}C_{boot}</span>. For a duty cycle near 100 % you need a charge pump or an isolated supply.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="A Few Commercial Products">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>A Few Commercial Products</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><a href="https://www.infineon.com/dgdl/Infineon-ir2117-DS-v01_00-EN.pdf?fileId=5546d462533600a4015355c84331168d" target="_blank" rel="noopener">IR2117</a></p>
+      <p class="t2"><a href="http://ww1.microchip.com/downloads/en/DeviceDoc/mic5018.pdf" target="_blank" rel="noopener">MIC5018</a></p>
+      <p class="t2"><a href="https://www.infineon.com/cms/en/product/power/gate-driver-ics/high-and-low-side-drivers/#!overview" target="_blank" rel="noopener">Infineon Drivers</a></p>
+      <p class="t2"><a href="https://www.analog.com/en/parametricsearch/11395" target="_blank" rel="noopener">Analog Devices, MOSFET Drives</a></p>
+      <p class="t2"><a href="http://www.ti.com/power-management/gate-drivers/half-bridge-drivers/products.html" target="_blank" rel="noopener">Texas Instruments, Half Bridge Drivers</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Some gate driver ICs. The IR2117 is a single high-side driver with bootstrap input; the MIC5018 is a high-side driver with an internal charge pump, so it can stay on without switching. The other links lead to the driver families of three manufacturers.</p>
+    <p>When you compare them, look at: peak output current, maximum voltage of the floating channel, propagation delay and its difference between channels, under-voltage lockout level, and allowed dv/dt.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Useful Readings">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Useful Readings</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><a href="https://training.ti.com/gate-driver-training-series-low-side-and-h-bridge-gate-driver-fundamentals" target="_blank" rel="noopener">TI Training Videos</a></p>
+      <p class="t2"><a href="https://www.scribd.com/document/377945965/Infineon-Selection-Guide-Gate-Driver-ICs-SG-V01-00-En" target="_blank" rel="noopener">Infineon Gate Driver ICs</a></p>
+      <p class="t2"><a href="https://toshiba.semicon-storage.com/info/docget.jsp?did=59460" target="_blank" rel="noopener">MOSFET Gate Drive Circuit</a></p>
+      <p class="t2"><a href="http://www.firatdeveci.com/dikkat-high-side-gate-driver/" target="_blank" rel="noopener">Firat Deveci, Gate Drivers</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with the training videos if you have never designed a gate drive. The application notes explain gate charge, gate resistor and bootstrap design step by step. The last link is a presentation on gate drivers by Fırat Deveci.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Isolation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Electric Isolation between HV and LV sider is usually required for proper operation and electric safety.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A12_isolated_flyback.svg" alt="Isolated converter: the barrier runs through the transformer and the optocoupler" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Isolation has two reasons.</p>
+    <ul>
+    <li><strong>Safety:</strong> nobody who touches the output or the control panel may come into contact with the mains.</li>
+    <li><strong>Function:</strong> circuits with different reference potentials must exchange signals and energy.</li>
+    </ul>
+    <p>The diagram shows an isolated converter. The barrier crosses it from top to bottom, and only two parts bridge it: the <strong>transformer</strong> for the power and the <strong>optocoupler</strong> for the feedback signal. Everything left of the line belongs to the input side, everything right to the output side.</p>
+    <p>One forgotten connection makes the whole barrier useless. On a circuit board you should see the barrier as a strip without any copper.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Isolation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static.righto.com/images/magsafe/components1-w750.png" alt="Isolation" style="--w:1425px"><a class="credit" href="http://static.righto.com/images/magsafe/components1-w750.png" target="_blank" rel="noopener">static.righto.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inside of a laptop charger, with labels. Find the <strong>isolation boundary</strong> in the upper middle: it runs through the transformer.</p>
+    <p>On the primary side you find the bridge rectifier, the PFC circuit with its inductor and large capacitor, and the drive transistors. The secondary side has diodes, filter capacitors and a microcontroller. An opto-isolator carries the feedback across.</p>
+    <p>On the left you touch the laptop connector, on the right is the mains. The distance between the two sides is a safety distance fixed by standards, typically several millimetres.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Galvanic) Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>(Galvanic) Isolation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p data-step="1">No direct electric contact between two sides</p>
+      <ul><li class="t1" data-step="1"> Transformers </li></ul>
+      <p class="t2" data-step="2">Isolation Transformers</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="https://web.archive.org/web/20261115213638id_/https://www.allaboutcircuits.com/uploads/articles/TransformerSMDVariety.jpg" alt="(Galvanic) Isolation" style="--w:100%"><a class="credit" href="https://www.allaboutcircuits.com/uploads/articles/TransformerSMDVariety.jpg" target="_blank" rel="noopener">allaboutcircuits.com (Internet Archive)</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Galvanic isolation means that no conductor connects the two sides, so no direct current can flow between them. Energy and information cross by a field.</p>
+    <p>A transformer does it with magnetic flux. It transfers power well, and the turns ratio adapts the voltage. Two properties to remember: it cannot transmit DC, and the capacitance between its windings still lets fast common-mode currents pass.</p>
+    <p>Isolation transformers for 50 Hz are large. At high frequency the same power needs only a small core, so converters have transformers of a few cubic centimetres.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Galvanic) Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>(Galvanic) Isolation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t1"> Pulse Transformer Gate Driver </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-03.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-03.jpg" target="_blank" rel="noopener">analog.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One transformer drives both switches of a half bridge. The secondary windings are connected with <strong>opposite dots</strong>, so one gate gets a positive voltage while the other gets a negative one. The two switches cannot be on together, and the negative voltage holds the off switch safely.</p>
+    <p>The red path shows the gate current <span class="tex">i</span> in the lower gate loop. The transformer supplies the gate <strong>energy</strong> too, so no floating supply is needed.</p>
+    <p>The limit is the volt-second balance: the average winding voltage must be zero. A long ON time would saturate the core, so the duty cycle is limited to about 50 % without extra circuits. The leakage inductance also slows the edges.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Galvanic) Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>(Galvanic) Isolation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <ul><li class="t1"> Pulse Transformer in a IC </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Impulstransformatoren_TG110_TopBottom_C.jpg/1920px-Impulstransformatoren_TG110_TopBottom_C.jpg" alt="(Galvanic) Isolation" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Impulstransformatoren_TG110_TopBottom_C.jpg/1920px-Impulstransformatoren_TG110_TopBottom_C.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A ready-made pulse transformer in an IC package, from the outside and opened. Several small ring cores sit inside, each with a few turns of thin wire. &quot;Hipotted&quot; on the label means that each part has passed a high voltage test.</p>
+    <p>This one is made for network signals, but gate drive transformers look much the same. Small ring cores give a tight coupling, and the thin insulation of the wires is the isolation barrier.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Galvanic) Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>(Galvanic) Isolation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t1"> Embedded Isolation in Chip </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-04.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-04.jpg" target="_blank" rel="noopener">analog.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The transformer can be put on the chip itself. Two flat spiral coils lie on top of each other, with a layer of polyimide between them. The drawing gives 20 µm for more than 5 kV.</p>
+    <p>At high frequency no iron core is needed. A short pulse of about a nanosecond is enough to transmit an edge, so the coils can be tiny. The photo shows the real chip with the coils and the output drivers side by side in one package.</p>
+    <p>Compared with an optocoupler there is no LED that ages, and the delay is shorter and more constant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Galvanic) Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>(Galvanic) Isolation</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t1"> Embedded Isolation in Chip </li></ul>
+      <p class="t3"><a href="http://www.analog.com/en/analog-dialogue/articles/implementing-an-isolated-half-bridge-gate-driver.html" target="_blank" rel="noopener">More Info</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-05.jpg" alt="(Galvanic) Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-05.jpg" target="_blank" rel="noopener">analog.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The block diagram of such a driver. Each channel has its own on-chip transformer for the signal and its own output stage. The dashed lines are isolation barriers: between input and outputs, and between the two outputs.</p>
+    <p>So each output can float freely, one at the switch node, one at ground, and either may be the higher one. The signal crosses the barrier, but the <strong>gate power does not</strong>: each side needs its own supply, for example a bootstrap circuit for the upper channel.</p>
+    <p>(The figure labels both supplies <span class="tex">V_{DD1}</span>; they are two separate supplies.)</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Galvanic) Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>(Galvanic) Isolation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t1"> Isolation with Capacitor (Less Common) </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A12_max256.svg" alt="MAX256 driving a diode bridge through two isolation capacitors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two capacitors can also form the barrier. The electric field passes, a DC current does not.</p>
+    <p>The example transfers power. The driver IC MAX256 puts out a square wave of opposite phase at ST1 and ST2. The two 0.45 µF capacitors carry the alternating current, and a diode bridge rectifies it on the isolated side.</p>
+    <p>The weak point: fast voltage jumps between the two sides also drive a current through the capacitors, <span class="tex">i = C\,dv/dt</span>. For 50 V/ns even 1 pF gives 50 mA. That is why large coupling capacitors like these fit only when the two grounds move slowly. Isolated gate drivers with capacitive signal transfer use tiny capacitors inside the chip.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Optic Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Optic Isolation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Signal is transmitted by light</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/optocoupler.svg" alt="Optic Isolation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The control signal feeds a light emitting diode. Its light reaches a phototransistor on the other side, and only light crosses the barrier. The dashed box is the optocoupler.</p>
+    <p>When the LED is on, the phototransistor conducts and pulls the bases down, so the MOSFET turns off. When the LED is off, the resistor pulls the bases up and the MOSFET turns on. The rest is the double emitter follower that you know.</p>
+    <p>The output side needs its own floating supply. A simple phototransistor is slow, with some microseconds of delay, and the LED loses brightness with age. Gate drive optocouplers with a built-in amplifier are much faster.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Optic Isolation">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Optic Isolation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-01.jpg" alt="Optic Isolation" style="--w:880px"><a class="credit" href="http://www.analog.com/-/media/images/analog-dialogue/en/volume-46/number-4/articles/implementing-an-isolated-half-bridge-gate-driver/gate_driver-fig-01.jpg" target="_blank" rel="noopener">analog.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here only one optocoupler isolates the controller from the power side. Behind it, a <strong>level shifter</strong> inside the driver IC passes the signal to the high-side driver, which floats on the switch node.</p>
+    <p>The dashed line in the optocoupler is a <strong>shield</strong>. It leads the capacitive current caused by fast dv/dt to ground, so that it does not switch the output by mistake.</p>
+    <p>The driver outputs have separate supplies, <span class="tex">V_{DD1}</span> for the high side and <span class="tex">V_{DD2}</span> for the low side. The level shifter gives no galvanic isolation; only the optocoupler does.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Isolated Driver Examples">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Isolated Driver Examples</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><a href="https://pdf.direnc.net/upload/vla542-01r-datasheet.pdf" target="_blank" rel="noopener">IGBT Gate Driver</a></p>
+      <p class="t1"><a href="https://pdf.direnc.net/upload/vla500k-01r-datasheet.pdf" target="_blank" rel="noopener">IGBT Gate Driver + DC/DC Converter</a></p>
+      <p class="t1"><a href="https://www.infineon.com/cms/en/product/power/gate-driver-ics/2edf7175f/#!overview" target="_blank" rel="noopener">Infineon 2EDF7175F</a></p>
+      <p class="t1"><a href="https://www.infineon.com/dgdl/Infineon-2EDF7175F-DS-v02_04-EN.pdf?fileId=5546d462636cc8fb0163b09026be3060" target="_blank" rel="noopener">Infineon EiceDrivers</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Real parts to look at: an IGBT gate driver, the same with a built-in isolated DC/DC converter, which saves the floating supply, and two Infineon families. The 2EDF7175F has two isolated outputs for the two switches of a leg.</p>
+    <p>Read the first page and the block diagram of one of them. Find the isolation barrier, the peak current and the protection functions.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Comparison of Isolation Types">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Comparison of Isolation Types</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A12_isolation_types.svg" alt="Comparison of transformer, on-chip transformer, capacitor and optocoupler isolation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table compares the methods by what matters for a gate drive.</p>
+    <ul>
+    <li><strong>Steady signal:</strong> a pulse transformer cannot hold a switch on, since its average voltage must be zero. On-chip transformers and capacitors send coded pulses or a high-frequency carrier, so they can.</li>
+    <li><strong>Gate power:</strong> only a transformer with a core transfers enough power easily. The others need a separate supply.</li>
+    <li><strong>Weak point:</strong> an LED ages. A capacitor lets fast common-mode steps pass.</li>
+    </ul>
+    <p>For fast switches such as SiC and GaN, check the <strong>CMTI</strong>, the common-mode transient immunity, in kV/µs or V/ns. It says how fast the two sides may move against each other before the signal is disturbed. 100 V/ns is a typical requirement.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Application Notes">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Application Notes</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <a href="https://www.semikron.com/dl/service-support/downloads/download/semikron-application-note-igbt-driver-calculation-en-2007-10-31-rev-00/" target="_blank" rel="noopener">Semikron, IGBT Driver Calculation</a> </li>
+        <li class="t2"> <a href="https://www.vishay.com/docs/81227/81227.pdf" target="_blank" rel="noopener">Gate Drive Optocouplers</a> </li>
+        <li class="t2"> <a href="http://www.ti.com/lit/ml/slua618a/slua618a.pdf" target="_blank" rel="noopener">Fundamentals of MOSFET and IGBT Gate Driver Circuits</a> </li>
+        <li class="t2"> <a href="https://gate-driver.power.com/sites/default/files/product_document/application_note/AN-1001_IGBT_and_MOSFET_Drivers_Correctly_Calculated.pdf" target="_blank" rel="noopener">IGBT and MOSFET Drivers Correctly Calculated</a> </li>
+        <li class="t2"> <a href="http://www.ixysic.com/home/pdfs.nsf/www/AN-401.pdf/$file/AN-401.pdf" target="_blank" rel="noopener">MOSFET/IGBT Drivers Theory and Applications</a> </li>
+        <li class="t2"> <a href="https://www.mccdaq.com/PDFs/specs/Noise-Reduction.pdf" target="_blank" rel="noopener">Noise Reduction and Isolation</a> </li>
+        <li class="t2"> <a href="https://www.digikey.com/en/articles/techzone/2017/dec/how-select-galvanic-isolation-technology-for-iot-sensors" target="_blank" rel="noopener">How to Select Right Galvanic Isolation</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Application notes on driver design. Useful topics to look for: how to calculate the gate resistor and the driver power from the gate charge, how to use the gate charge curve, and how to choose between isolation methods. The Texas Instruments and Semikron notes are good starting points for the calculations.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Considerations/Problems">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Considerations/Problems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">From Simulations to Hardware Impementation</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/sim_pcb.png" alt="Considerations/Problems" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>From a simulation to a working board is a long way. The three pictures are the schematic, the layout and the finished converter.</p>
+    <p>In the schematic a wire is ideal. On the board every track has resistance, inductance and capacitance to its neighbours, and heat has to leave somewhere. Two boards with the same schematic can behave completely differently. The next slides collect the typical mistakes. Study them <strong>before</strong> you draw your board.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Not all grounds are same!">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Not all grounds are same!</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Be careful when connecting these:</h3>
+      <ul><li class="t2" data-step="1"> Analog Ground (AGND) </li>
+        <li class="t2" data-step="1"> Digital Ground (DGND) </li>
+        <li class="t2" data-step="1"> Power Ground (PGND) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>&quot;Ground&quot; is only a name for a reference. As soon as current flows through the copper, two points of the ground have different voltages.</p>
+    <ul>
+    <li><strong>PGND</strong> carries large pulsed currents.</li>
+    <li><strong>DGND</strong> carries the fast currents of the logic.</li>
+    <li><strong>AGND</strong> is the quiet reference of sensors and of the control loop.</li>
+    </ul>
+    <p>Example: 5 A through 2 mΩ of copper gives 10 mV. An ADC with 12 bits and 3.3 V has steps of 0.8 mV, so the error is 12 steps. A di/dt of 0.5 A/ns through 1 nH gives even 0.5 V. Connect the grounds at <strong>one</strong> well chosen point.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Use Ground or Power Planes">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Use Ground or Power Planes</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://kicad-info.s3.dualstack.us-west-2.amazonaws.com/original/3X/8/c/8ca7807736f3e06e86c61fb9248471a6574b6c1f.png" alt="Use Ground or Power Planes" style="--w:100%"><a class="credit" href="https://kicad-info.s3.dualstack.us-west-2.amazonaws.com/original/3X/8/c/8ca7807736f3e06e86c61fb9248471a6574b6c1f.png" target="_blank" rel="noopener">kicad-info.s3.dualstack.us-west-2.amazonaws.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A board with a filled copper area as ground. A plane gives every signal a return path of low resistance and low inductance.</p>
+    <p>At high frequency the return current does not take the shortest way. It flows directly under the track, because this loop has the smallest inductance. So the plane must be <strong>continuous</strong> under important tracks. A slot or a row of vias across the path forces the current to make a detour, and the loop becomes an antenna.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Use Ground or Power Planes">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Use Ground or Power Planes</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.onelectrontech.com/wp-content/uploads/2018/12/Vias-to-ground-plane.png" alt="Use Ground or Power Planes" style="--w:960px"><a class="credit" href="https://www.onelectrontech.com/wp-content/uploads/2018/12/Vias-to-ground-plane.png" target="_blank" rel="noopener">onelectrontech.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The cut through a four-layer board: components outside, power plane and ground plane inside.</p>
+    <p>The short vertical vias connect each part to its plane. Where a via should not connect, the plane has a gap around it. The two planes lie close together and form a distributed capacitor with very low inductance.</p>
+    <p>Rules: one or more vias right at each ground pin, several in parallel for power, no long tracks from pin to via. A via has about 1 nH.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Avoid Ground Loops">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Avoid Ground Loops</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.eevblog.com/forum/beginners/need-help-understanding-ground-loops-in-digital-design-am-i-over-thinking/?action=dlattach;attach=1310651;image" alt="Avoid Ground Loops" style="--w:1224px"><a class="credit" href="https://www.eevblog.com/forum/beginners/need-help-understanding-ground-loops-in-digital-design-am-i-over-thinking/?action=dlattach;attach=1310651;image" target="_blank" rel="noopener">eevblog.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Ground loops create a potential difference at difference parts of the ground</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Devices A and B are connected twice: through the signal wire between them and through the common ground. This closed loop picks up any changing magnetic field, <span class="tex">v = A\,\dfrac{dB}{dt}</span>, and the induced voltage drives a current through the ground wires. A load current in the ground also causes a voltage drop.</p>
+    <p>The result: the grounds of A and B are not at the same potential, and the difference adds to the signal.</p>
+    <p>Remedies: break the loop with isolation (optocoupler, transformer), use differential signals, or connect each device to one star point. Never break the protective earth to remove a loop.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Avoid Ground Loops">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Avoid Ground Loops</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://resources.altium.com/sites/default/files/inline-images/agnd-dgnd.png" alt="Avoid Ground Loops" style="--w:100%"><a class="credit" href="https://resources.altium.com/sites/default/files/inline-images/agnd-dgnd.png" target="_blank" rel="noopener">resources.altium.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Splitting the plane keeps the digital return current on the left and the analogue one on the right. The gap stops the noisy current from flowing under the analogue part.</p>
+    <p>But there is a trap: <strong>no track may cross the gap</strong>. The return current of such a track cannot follow it and has to go a long way around through the bridge at the top. The loop is large, it radiates, and it couples into the other side.</p>
+    <p>In many designs one solid plane with a good separation of the parts works better than a split plane.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Connection of Different Grounds">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Connection of Different Grounds</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://blogupvertercom.files.wordpress.com/2019/10/mixed_signal.jpg" alt="Connection of Different Grounds" style="--w:100%"><a class="credit" href="https://blogupvertercom.files.wordpress.com/2019/10/mixed_signal.jpg" target="_blank" rel="noopener">blogupvertercom.files.wordpress.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Where does the common return go to the power supply?</p>
+    <ul>
+    <li><strong>Worst:</strong> at the analogue end. All digital return current passes through AGND.</li>
+    <li><strong>Better:</strong> at the digital end. AGND carries only its own current, but its reference moves with the voltage drop in DGND.</li>
+    <li><strong>Best:</strong> at the bridge between the two. Neither current flows through the other area.</li>
+    </ul>
+    <p>The rule behind it is always the same: draw the path of each return current and make sure that no noisy current shares copper with a quiet one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Identify High dI/dt paths">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Identify High dI/dt paths</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/didt_path.svg" alt="Identify High dI/dt paths" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Minimize the length and mutual inductance of these!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A boost converter with its currents in colour.</p>
+    <ul>
+    <li><strong>Green, inductor current:</strong> continuous, low di/dt. The input loop is not critical.</li>
+    <li><strong>Blue, MOSFET current</strong> and <strong>red, diode current:</strong> both jump between zero and the inductor current. High di/dt.</li>
+    </ul>
+    <p>The red and blue paths together form the output loop: MOSFET, diode, output capacitor. The inductance of <strong>this</strong> loop causes the voltage spike at turn-off. Place these three parts first and as close as possible, and put a ceramic capacitor right there.</p>
+    <p>For a buck converter the critical loop is at the <strong>input</strong>: input capacitor, high-side and low-side switch. Find it by asking which branches carry current in only one of the two switching states.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Be extremely careful with gate signals">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Be extremely careful with gate signals</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t2"> Minimize Stray/Parasitic Inductances </li>
+        <li class="t2"> Minimize loop inductance </li>
+        <li class="t2"> Minimize stray capacitance </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/stray_inductance.svg" alt="Be extremely careful with gate signals" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><span class="tex">L_{GS}</span> (twice): the wires from driver to gate and back. They ring with the gate capacitance, and the gate voltage can exceed ±20 V. Keep them short and close together.</li>
+    <li><span class="tex">R_G</span> damps the ringing and sets the speed. <span class="tex">C_{GE}</span> and the two zener diodes protect the gate. <span class="tex">R_{GE}</span> keeps the IGBT off when the driver has no supply.</li>
+    <li><span class="tex">L_{ES}</span> carries the <strong>load current</strong>. If the driver return is connected to the power emitter, the voltage <span class="tex">L_{ES}\,di/dt</span> is subtracted from the gate voltage. With 5 nH and 1 A/ns this is 5 V: the switching becomes slower, or the switch turns on again.</li>
+    </ul>
+    <p>So use the <strong>auxiliary emitter</strong> (Kelvin connection). It connects the driver directly to the chip and carries no load current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Be extremely careful with gate signals">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Be extremely careful with gate signals</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/gate_loop.svg" alt="Be extremely careful with gate signals" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.semikron-shop.com/out/pictures/wysiwigpro/AN-7002_Connection_of_Gate_Drivers_to_IGBT_and_Controller_rev00.pdf" target="_blank" rel="noopener">Connection of Gate Drivers to IGBT and Controller</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The gate loop of the boost converter: driver, gate, source and back. The marked area is the loop.</p>
+    <p><span class="tex">V_{GATE}</span> is a square wave, but the current <span class="tex">I_{GATE}</span> consists of short pulses, positive at turn-on and negative at turn-off, with peaks of one or more amperes. So the gate loop is a <strong>high di/dt loop</strong> as well.</p>
+    <ul>
+    <li>Put the driver next to the MOSFET and the return track directly under the gate track.</li>
+    <li>Put the decoupling capacitor of the driver at its supply pins; the gate pulse comes out of it.</li>
+    <li>Do not let the gate loop share copper with the power loop. The link explains the connections in detail.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Place decoupling/filtering capacitors properly">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Place decoupling/filtering capacitors properly</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.signalintegrityjournal.com/ext/resources/Blogs/Seven-Habits-of-Successful-2-layer-Board-Designers/Fig-5.jpg" alt="Place decoupling/filtering capacitors properly" style="--w:960px"><a class="credit" href="https://www.signalintegrityjournal.com/ext/resources/Blogs/Seven-Habits-of-Successful-2-layer-Board-Designers/Fig-5.jpg" target="_blank" rel="noopener">signalintegrityjournal.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two boards with the same capacitors.</p>
+    <p><strong>Do this:</strong> the capacitors sit directly at the pins of the IC, with short, wide connections.</p>
+    <p><strong>Don't do this:</strong> they stand far away and are connected by long thin tracks. With 10 nH per cm, a track of 2 cm adds about 20 nH. At 50 MHz this is 6 Ω, while the capacitor itself has far less than 1 Ω. The capacitor is still in the schematic, but for fast pulses it is no longer there.</p>
+    <p>Place the decoupling capacitors before you route any signals, the smallest one nearest to the pin.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Place decoupling/filtering capacitors properly">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Place decoupling/filtering capacitors properly</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-17_Routing-Bypass-Caps-On-One-Layer.jpg" alt="Place decoupling/filtering capacitors properly" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-17_Routing-Bypass-Caps-On-One-Layer.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The subject here is the routing of bypass capacitors when all parts and connections are on one layer.</p>
+    <p>The current should pass <strong>through</strong> the pads of the capacitor on its way to the pin: supply, then capacitor, then IC pin. If the capacitor hangs on a side branch, its connection inductance is in series with it, and part of the noise goes past it.</p>
+    <p>The ground pad matters as much as the supply pad. Connect it to the ground pin of the IC by the shortest way, or with several vias at the pad if there is a plane.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Be careful when placing inductors">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Be careful when placing inductors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <ul><li class="t2"> Ground plane below can induce eddy currents </li>
+        <li class="t2"> Fringing flux can interfere with analog signals </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-1-12_Near-Field-Coupling-Magnetic.jpg" alt="Be careful when placing inductors" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-1-12_Near-Field-Coupling-Magnetic.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An inductor with an open core has a field outside the winding, near the air gap most of all.</p>
+    <ul>
+    <li>In a <strong>copper plane</strong> below, the changing field induces eddy currents. They cause loss and reduce the inductance.</li>
+    <li>In nearby <strong>signal tracks</strong> it induces a voltage. High impedance nodes, such as the feedback divider or a current sense input, suffer most.</li>
+    </ul>
+    <p>What to do: use a shielded inductor, keep sensitive tracks away and never route them under the inductor. Whether to remove the copper below it depends on the part: check the recommendation of the manufacturer. The switch node pad needs little copper in any case.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sometimes noise just exist due to measurement">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Sometimes noise just exist due to measurement</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-12_Good-and-Bad-Measurement-1.jpg" alt="Sometimes noise just exist due to measurement" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-12_Good-and-Bad-Measurement-1.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The probe is connected with its long ground lead. Lead and probe form a large loop, parallel to the board. The changing magnetic field of the converter passes through this loop and induces a voltage, which appears as spikes on the triangular ripple.</p>
+    <p>The spikes are not in the circuit, they are made by the measurement. Students often add filters against noise that does not exist. Check first with the tip on its own ground: if the spikes stay, they are pickup.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sometimes noise just exist due to measurement">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Sometimes noise just exist due to measurement</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-13_Good-and-Bad-Measurement-2.jpg" alt="Sometimes noise just exist due to measurement" style="--w:100%"><a class="credit" href="https://www.powerelectronicsnews.com/wp-content/uploads/sites/3/2018/03/PIDWebinar3-2-13_Good-and-Bad-Measurement-2.jpg" target="_blank" rel="noopener">powerelectronicsnews.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same board, the same signal. Now the probe uses a short ground spring, and the small loop is perpendicular to the board. Less area and less flux through it, so the induced voltage is much smaller, and the true triangular ripple appears.</p>
+    <p>Compare the two screens: the triangle is the same, only the spikes are different. Use this method for the ripple measurement of your project, and switch on the 20 MHz bandwidth limit.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Considerations/Problems">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Considerations/Problems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t2"> Minimize Cable Inductance/Coupling </li></ul>
+      <p class="t3">UTP: Unshielded twisted pair</p>
+      <p class="t3">STP: Shielded twisted pair</p>
+      <p class="t3">FTP: Foiled twisted pair</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.agkablosu.com/image/catalog/agkablosu_com/BLOG/UTP-STP.jpg" alt="Considerations/Problems" style="--w:100%"><a class="credit" href="https://www.agkablosu.com/image/catalog/agkablosu_com/BLOG/UTP-STP.jpg" target="_blank" rel="noopener">agkablosu.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Cables couple through electric and magnetic fields. Two measures help.</p>
+    <ul>
+    <li><strong>Twisting:</strong> the small loops between the two wires have alternating direction, so the voltages induced by an external magnetic field cancel. It also reduces the inductance.</li>
+    <li><strong>Shielding:</strong> a foil or braid leads the capacitive current of an electric field to ground.</li>
+    </ul>
+    <p>UTP has twisted pairs without a shield. FTP has a foil, STP a shield around the pairs, S/FTP a braid outside and foils around each pair. For gate signals and encoder cables near an inverter, use twisted and shielded cable, and connect the shield over its whole circumference, not with a long wire.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Considerations/Problems">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Considerations/Problems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <ul><li class="t2"> Shielding and  Minimize Stray Inductance </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/stray_inductance2.svg" alt="Considerations/Problems" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An isolated gate drive still has capacitance across its barrier: <span class="tex">C_{ps}</span> between the windings of the isolated power supply and <span class="tex">C_{op}</span> between the two sides of the optocoupler.</p>
+    <p>The source of the upper MOSFET, which is the &quot;isolated ground&quot;, jumps by <span class="tex">V_{dc}</span> at every edge. This dv/dt drives common-mode currents through the two capacitances into the control ground, shown in green.</p>
+    <p>Example: 10 pF and 50 V/ns give 0.5 A. It flows through the ground of the controller and can cause a reset or a wrong gate pulse, exactly at the moment of switching.</p>
+    <p>Remedies: supplies and couplers with low coupling capacitance, a common-mode choke in the supply line, a separate supply for each driver, and a small <span class="tex">L_\sigma</span> in the gate connection.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Considerations/Problems">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Considerations/Problems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t2"> Reduction of Stray Inductance in Bus Bars </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A12_laminated_busbar.svg" alt="Two separate bus bars and a laminated bus bar with their currents" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In high power converters the connection between DC capacitor and power module is a bus bar with hundreds of amperes. Its inductance produces the spike at turn-off.</p>
+    <p>Two separate bars at a distance enclose a large area. For flat plates on top of each other the inductance per length is</p>
+    <p><span class="tex d">L' = \mu_0\,\frac{d}{w}</span></p>
+    <p>With an insulation of <span class="tex">d = 0.5</span> mm and a width of <span class="tex">w = 50</span> mm this is 13 nH per metre. Two bars with 50 mm between them have around 0.9 µH per metre, about 70 times more.</p>
+    <p>The currents in the two plates are opposite, so their magnetic fields cancel almost everywhere except in the thin insulation. The plates also form a capacitor, which helps to filter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Considerations/Problems">
+  <div class="sh"><div><div class="kicker"><b>Isolation, Gate Drivers</b></div><h2>Considerations/Problems</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> Shielding and  Minimize Stray Inductance </li>
+        <li class="t2"> <a href="https://www.powerelectronicsnews.com/problems-solutions/pcb-layout-for-emc-power-supply-design-tutorial-section-3-1" target="_blank" rel="noopener">PCB Layout for EMC</a> </li>
+        <li class="t2"> <a href="http://www.ti.com/lit/ml/slyp173/slyp173.pdf" target="_blank" rel="noopener">High Speed PCB Layout Techniques</a> </li>
+        <li class="t2"> <a href="https://www.analog.com/media/en/training-seminars/design-handbooks/Basic-Linear-Design/Chapter12.pdf" target="_blank" rel="noopener">PCB Design Issues</a> </li>
+        <li class="t2"> <a href="https://www.ti.com/lit/ml/slyp762/slyp762.pdf?ts=1704351235039" target="_blank" rel="noopener">PCB Layout Guidelines</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Guides for the layout of your board: layout for low EMI, techniques for high-speed boards, common design problems and general guidelines.</p>
+    <p>Use them as a checklist before you order the board: small commutation loop, small gate loop, capacitors at the pins, solid ground plane without slots, quiet signals away from the switch node, and test points for the ground spring.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE463 · Isolation, Gate Drivers</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee463_isolation.html">keysan.me/presentations/ee463_isolation.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE463 Static Power Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

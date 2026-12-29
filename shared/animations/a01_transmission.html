@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why power is sent at high voltage</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// three-phase line, aluminium, unity power factor, conductor chosen so that 5 % of the power is lost in the line
+const RHO = 2.82e-8, LOSS = .05, kV = [.4, 6.3, 34.5, 154, 400];
+const line = (P, U, L) => { const I = P * 1e6 / (Math.sqrt(3) * U * 1e3), A = 3 * I * I * RHO * L * 1e3 / (LOSS * P * 1e6) * 1e6; return { I, A }; }; // A, mm²
+const area = (A) => A >= 1e4 ? (A / 1e6).toFixed(A >= 1e5 ? 2 : 3) + ' m²' : A.toFixed(A < 100 ? 1 : 0) + ' mm²', amp = (I) => I >= 1e4 ? (I / 1e3).toFixed(1) + ' kA' : I.toFixed(I < 100 ? 1 : 0) + ' A';
+Anim({
+  w: 1000, h: 430,
+  controls: { U: { label: 'Line voltage', options: { 'U0.4': '0.4 kV', 'U6.3': '6.3 kV', 'U34.5': '34.5 kV', U154: '154 kV', U400: '400 kV' }, value: 'U34.5' }, P: ['Power', 1, 100, 1, 10, ' MW'], L: ['Length', 5, 300, 5, 50, ' km'] },
+  draw(g, t, p) {
+    const { C } = g, U = +p.U.slice(1), { I, A } = line(p.P, U, p.L), y = 78, w = Math.max(1.5, Math.min(26, 2.2 * Math.log2(1 + A / 60)));
+    // the system
+    g.poly([[20, 130], [20, 88], [44, 70], [44, 88], [68, 70], [68, 88], [92, 70], [92, 130]], C.steel, C.ink); g.line([[80, 70], [80, 38]], C.ink, 7); g.text('Power plant', 56, 152, { align: 'center', size: 17 });
+    const trafo = (x) => { g.circle(x - 11, 100, 19, null, C.ink, 2.4); g.circle(x + 11, 100, 19, null, C.ink, 2.4); };
+    g.line([[92, 100], [150, 100]], C.ink, 3); if (U > 1) { trafo(180); g.text('step up', 180, 152, { align: 'center', size: 17 }); } else g.line([[150, 100], [212, 100]], C.blue, w); g.line([[210, 100], [240, 100], [262, y]], C.blue, w);
+    g.line([[262, y], [738, y]], C.blue, w); g.line([[738, y], [760, 100], [790, 100]], C.blue, w); if (U > 1) { trafo(820); g.text('step down', 820, 152, { align: 'center', size: 17 }); } else g.line([[788, 100], [852, 100]], C.blue, w); g.line([[850, 100], [905, 100]], C.ink, 3);
+    for (const x of [300, 500, 700]) { g.line([[x - 17, 140], [x - 4, y - 14], [x + 4, y - 14], [x + 17, 140]], C.grey, 2); g.line([[x - 11, 116], [x + 11, 116]], C.grey, 2); g.line([[x - 24, y - 2], [x + 24, y - 2]], C.grey, 2); }
+    g.poly([[905, 130], [905, 92], [922, 76], [939, 92], [939, 130]], C.steel, C.ink); g.poly([[943, 130], [943, 58], [975, 58], [975, 130]], C.steel, C.ink); g.text('City', 940, 152, { align: 'center', size: 17 });
+    g.flow([[92, 100], [240, 100], [262, y], [738, y], [760, 100], [905, 100]], 70 * t, C.orange, 34, 4.5); g.text(`${U} kV line,  I = ${amp(I)} per conductor`, 500, 32, { align: 'center', size: 21, bold: true, color: C.blue });
+    // conductor, drawn to scale with a scale bar that adapts
+    const r = Math.sqrt(A / Math.PI), steps = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000], bar = steps.find((s) => s >= r * .7) || 5000, k = 78 / Math.max(r, bar / 2 * .9);
+    g.circle(170, 300, r * k, '#cfd4dc', C.ink, 2); g.line([[170 - bar * k / 2, 402], [170 + bar * k / 2, 402]], C.ink, 2); for (const s of [-1, 1]) g.line([[170 + s * bar * k / 2, 396], [170 + s * bar * k / 2, 408]], C.ink, 2);
+    g.text(bar >= 1000 ? bar / 1000 + ' m' : bar >= 10 ? bar / 10 + ' cm' : bar + ' mm', 170 + bar * k / 2 + 12, 402, { size: 17 }); g.text('Conductor needed', 170, 203, { align: 'center', size: 18, bold: true }); g.text(area(A), 262, 300, { size: 22, bold: true, color: C.red });
+    // needed area against voltage, both axes logarithmic
+    const x0 = 520, x1 = 950, y0 = 215, y1 = 385, X = (u) => x0 + (Math.log10(u) + .6) / 3.4 * (x1 - x0), Y = (a) => y1 - Math.max(0, Math.min(1, (Math.log10(a) + 1) / 9)) * (y1 - y0);
+    for (let e = 0; e <= 8; e += 2) { const q = Y(10 ** e); g.line([[x0, q], [x1, q]], C.soft, 1.3); g.text(e < 4 ? 10 ** e + ' mm²' : e === 4 ? '0.01 m²' : 10 ** (e - 6) + ' m²', x0 - 8, q, { size: 15, align: 'right', color: C.grey }); }
+    for (const u of kV) { g.line([[X(u), y0], [X(u), y1]], C.soft, 1.3); g.text(u + '', X(u), y1 + 16, { size: 15, align: 'center', color: C.grey }); }
+    g.line([[x0, y0], [x0, y1], [x1, y1]], C.ink, 1.5); g.text('kV', x1 + 12, y1 + 16, { size: 15, color: C.grey }); g.text('conductor area', x0 + 8, y0 - 14, { size: 17 });
+    g.line([[X(.4), Y(line(p.P, .4, p.L).A)], [X(400), Y(line(p.P, 400, p.L).A)]], C.blue, 2.6); g.circle(X(U), Y(A), 8, C.red, '#fff', 2);
+  },
+  info: (p) => { return `5 % of the power, <b>${(p.P * .05).toFixed(2)} MW</b>, is lost in the line in every case. Ten times the voltage means a tenth of the current and <b>one hundredth</b> of the conductor. (Aluminium, three phases, unity power factor.)`; },
+});
+</script>
+</body>
+</html>

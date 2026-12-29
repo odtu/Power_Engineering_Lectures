@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-Up (Boost) Converters — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="Step-Up (Boost) Converters" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">Step-Up (Boost) Converters</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_converter.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Same components with buck, but with a different order</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The converter has the same parts as the buck converter: one switch, one diode, one inductor and one capacitor. Now the inductor sits at the input, the switch connects its right end to the lower rail, and the diode leads to the output.</p>
+    <p>If the switch never closes, the source charges the capacitor through <span class="tex">L</span> and the diode, and <span class="tex">V_o=V_d</span>. The switch can only add energy, so the output of an ideal boost converter is never lower than the input.</p>
+    <p>The diode has a second task: it stops the output capacitor from discharging through the switch.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Operating Modes: Switch ON (Diode OFF)</p>
+      <p class="t2" data-step="1"><span class="tex">v_L = V_d &gt; 0</span>: <span class="tex">i_L</span> rises</p>
+      <p class="t2" data-step="1">The source stores energy in L. The diode is off, so the capacitor alone feeds the load</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_on.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The closed switch connects the inductor directly across the source:
+    <span class="tex d">v_L=V_d&gt;0 \quad\Rightarrow\quad \frac{di_L}{dt}=\frac{V_d}{L}</span></p>
+    <p>The current rises in the red loop and stores energy in the inductor. The node between <span class="tex">L</span> and the switch is at zero volts, so the diode sees <span class="tex">-V_o</span> and blocks.</p>
+    <p>The load is cut off from the source in this interval. The capacitor alone supplies it (orange loop). Its voltage falls a little, and the capacitor must be large enough to keep this ripple small.</p>
+    <p>If the switch stayed closed, the current would rise until something burns. The switch must open again.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 class="t2">Operating Modes: Switch OFF (Diode ON)</h3>
+      <p class="t2">L keeps <span class="tex">i_L</span> flowing, now through the diode: source and L in series feed the load</p>
+      <p class="t2"><span class="tex">v_L = V_d - V_o</span>. <span class="tex">i_L</span> must fall, so <span class="tex">V_o &gt; V_d</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/boost_off.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch opens, but the inductor current cannot stop. It finds the only path that is left: through the diode into the capacitor and the load.</p>
+    <p>Source and inductor are now in series, and
+    <span class="tex d">v_L=V_d-V_o</span></p>
+    <p>In steady state the current must fall in this interval, because it rose in the other one. So <span class="tex">v_L</span> is negative and <span class="tex">V_o&gt;V_d</span>. The inductor produces the additional voltage that the source does not have.</p>
+    <p>The energy that the inductor has stored during <span class="tex">t_{on}</span> goes to the output, together with energy that comes directly from the source.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Mechanical Analogy: Ram Pump">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Mechanical Analogy: Ram Pump</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3">Moving water = <span class="tex">i_L</span>, waste valve = switch, check valve = diode, air chamber = capacitor</p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=i31hGJ93OTg" target="_blank" rel="noopener">How the ram pump works?</a>, <a href="https://www.youtube.com/watch?v=0S2u_tdZkHs" target="_blank" rel="noopener">How to make a ram pump</a></p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=pORYUjKoSuA" target="_blank" rel="noopener">Largest ram pump</a></p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=SJz14z51BkE" target="_blank" rel="noopener">Su Koçu nasıl yapılır?</a>, <a href="https://www.youtube.com/watch?v=mFftIcH84Cg" target="_blank" rel="noopener">Su koçu</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/ram_pump.png" alt="Mechanical Analogy: Ram Pump" style="--w:912px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A ram pump lifts water without a motor. Water runs down a pipe and gains speed, then it escapes through the open waste valve. The flow slams this valve shut. The moving water column cannot stop at once, its pressure rises, opens the check valve, and pushes some water into the air chamber and up to the house. Then the cycle repeats.</p>
+    <table>
+    <thead>
+    <tr>
+    <th>Pump</th>
+    <th>Converter</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>height of the supply</td>
+    <td><span class="tex">V_d</span></td>
+    </tr>
+    <tr>
+    <td>moving water in the pipe</td>
+    <td><span class="tex">i_L</span> in the inductor</td>
+    </tr>
+    <tr>
+    <td>waste valve</td>
+    <td>switch</td>
+    </tr>
+    <tr>
+    <td>check valve</td>
+    <td>diode</td>
+    </tr>
+    <tr>
+    <td>air chamber</td>
+    <td>capacitor</td>
+    </tr>
+    <tr>
+    <td>height of the house</td>
+    <td><span class="tex">V_o</span></td>
+    </tr>
+    </tbody>
+    </table>
+    <p>The mass of the water plays the role of the inductance: both resist a sudden change of the flow.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ram pump and boost converter, live">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Ram pump and boost converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a05_ram_pump.html?embed" title="Ram pump and boost converter side by side" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The pump on the left and the converter on the right run through the same cycle.</p>
+    <ul>
+    <li><strong>Valve open, switch on</strong>: the water gains speed, <span class="tex">i_L</span> rises. The check valve and the diode are closed. The air chamber and the capacitor feed the output.</li>
+    <li><strong>Valve shut, switch off</strong>: the moving water is forced upwards, <span class="tex">i_L</span> falls while it flows through the diode.</li>
+    </ul>
+    <p>Increase <span class="tex">D</span>: the water has more time to gain speed, and it reaches a greater height. The dashed line marks the supply level; the output lies above it for every <span class="tex">D</span> greater than zero.</p>
+    <p>One difference remains. The pump spills the water of the first interval. In the converter this current returns to the source, so an ideal converter loses nothing.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Can you plot the voltage &amp; current waveforms?</p>
+      <p class="t1" data-step="2">Can you find the relation between <span class="tex">V_o</span>  and <span class="tex">V_d</span>?</p>
+      <p class="t1" data-step="3"><a href="https://www.plexim.com/academy/power-electronics/boost-conv" target="_blank" rel="noopener">Plexim Simulation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Try both questions on paper before you look at the next slides.</p>
+    <ul>
+    <li>Draw <span class="tex">v_L</span> first: it has only two values, one for each state of the switch.</li>
+    <li>Then draw <span class="tex">i_L</span>: a straight line up while <span class="tex">v_L&gt;0</span>, a straight line down while <span class="tex">v_L&lt;0</span>.</li>
+    <li>Use the condition that the average of <span class="tex">v_L</span> is zero.</li>
+    </ul>
+    <p>The method is the same as for the buck converter. Only the two values of <span class="tex">v_L</span> are different. The simulation on the Plexim page lets you check the curves.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_on_off_voltage.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inductor voltage is <span class="tex">V_d</span> during <span class="tex">t_{on}</span> and <span class="tex">V_d-V_o</span>, a negative value, during <span class="tex">t_{off}</span>. The current rises and falls between two limits, and the areas A and B are equal.</p>
+    <p>The circuits below show why. On the left the switch short-circuits the right end of the inductor, and the output lives on its capacitor. On the right the inductor is connected to the output.</p>
+    <p>Compare it with the buck converter: here the dashed average <span class="tex">I_L</span> is the <strong>input</strong> current <span class="tex">I_d</span>, not the output current. The input current of a boost converter is smooth, and the diode current that feeds the output comes in pulses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Output Voltage</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t3" data-step="1">Steady state: <span class="tex">i_L</span> ends each period where it started, so <span class="tex">\int_0^{T_s} v_L \, dt = 0</span></p>
+      <p class="t2" data-step="2"><span class="tex">V_d \, D T_s + (V_d - V_o)(1-D) T_s = 0</span></p>
+      <p class="t1" data-step="3"><span class="tex">V_o = \dfrac{V_d}{1-D}</span></p>
+      <p class="t2" data-step="4">Neglecting losses: <span class="tex">V_d I_d = V_o I_o</span>, so <span class="tex">I_o = (1-D) I_d</span></p>
+      <p class="t2" data-step="5">Like a DC transformer with a turns ratio of <span class="tex">(1-D):1</span> !</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1 and 2.</strong> The volt-second balance with the two values of <span class="tex">v_L</span>:
+    <span class="tex d">V_dDT_s+(V_d-V_o)(1-D)T_s=0</span></p>
+    <p>The terms with <span class="tex">V_dD</span> cancel, and <span class="tex">V_d=V_o(1-D)</span> remains.</p>
+    <p><strong>Click 3.</strong> So <span class="tex">V_o=\dfrac{V_d}{1-D}</span>. For <span class="tex">D=0</span> the output equals the input, for <span class="tex">D=0.5</span> it is twice the input, for <span class="tex">D=0.75</span> four times.</p>
+    <p><strong>Click 4 and 5.</strong> Power balance gives <span class="tex">I_o=(1-D)I_d</span>. The converter raises the voltage and lowers the current. It does not create power: a load current of 1 A at twice the voltage costs 2 A at the input.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Try It: Boost Converter Basics">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Try It: <a href="../../shared/interactive/boost_basics_explorer.html" target="_blank" rel="noopener">Boost Converter Basics</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/boost_basics_explorer.html?embed" title="Try It: Boost Converter Basics" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Press the buttons to hold the switch in one state and follow the current. While the switch is on, the load receives nothing from the source, yet its voltage stays almost constant because of the capacitor.</p>
+    <p>Move <span class="tex">D</span> from small to large values and compare two steps of the same size, one near 0.3 and one near 0.7. The output rises much faster near 1, because <span class="tex">1/(1-D)</span> is not linear. Watch the input current at the same time. The load current of the page is constant, 5 A, so <span class="tex">I_d=I_o/(1-D)</span> grows in the same proportion as the output voltage: 10 A at <span class="tex">D=0.5</span>, 20 A at <span class="tex">D=0.75</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example: Toyota Prius">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Example: Toyota Prius</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Battery: about 200 V. Motor drive: up to 650 V</p>
+      <p class="t2" data-step="1">What is the duty cycle at 650 V?</p>
+      <p class="t2" data-step="2"><span class="tex">1 - D = 200/650 = 0.31</span>, so <span class="tex">D = 0.69</span></p>
+      <p class="t2" data-step="3">Higher voltage: less current for the same motor power, so thinner wires and less loss</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A hybrid car needs a small battery and a powerful motor. The battery has about 200 V, the motor drive works with up to 650 V, and a boost converter connects them.</p>
+    <p><span class="tex d">\frac{V_o}{V_d}=\frac{1}{1-D} \;\Rightarrow\; 1-D=\frac{200}{650}=0.31 \;\Rightarrow\; D=0.69</span></p>
+    <p><strong>Click 3.</strong> Why the effort? For 50 kW the motor side carries <span class="tex">50\,000/650=77</span> A of DC current instead of 250 A at 200 V. Losses grow with <span class="tex">I^2</span>, so the same wires lose about ten times less. The higher voltage also lets the motor reach a higher speed. The battery side still carries the large current, but over a short distance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ideal vs. Reality">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Ideal vs. Reality</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">What is Vo as D goes to 1?</p>
+      <p class="t2" data-step="1"><span class="tex">\dfrac{V_o}{V_d} = \dfrac{T_s}{t_{off}} = \dfrac{1}{1-D}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/boost_ideal.svg" alt="Ideal vs. Reality" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The ideal formula has no limit: for <span class="tex">D\to1</span> the output goes to infinity.</p>
+    <p><strong>Click 2.</strong> The real curve reaches a maximum and falls to zero at <span class="tex">D=1</span>. The reason is easy to see at the end point: the switch is always on, the inductor is connected to the source for ever, and nothing reaches the output.</p>
+    <p>With the winding resistance <span class="tex">r_L</span> and the load <span class="tex">R</span> the ratio becomes
+    <span class="tex d">\frac{V_o}{V_d}=\frac{1-D}{(1-D)^2+r_L/R}</span></p>
+    <p>Near <span class="tex">D=1</span> the input current is very high and the loss <span class="tex">r_LI_L^2</span> takes all the power. The maximum lies at <span class="tex">1-D=\sqrt{r_L/R}</span>. The drawn curve uses <span class="tex">r_L/R=0.012</span>, which gives a maximum of 4.6 at <span class="tex">D=0.89</span>. In practice a simple boost converter is used up to a ratio of about 4 or 5.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="USB Killer">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>USB Killer</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/usb_killer.jpeg" alt="USB Killer" style="--w:1205px"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> <a href="https://usbkill.com/" target="_blank" rel="noopener">USB Killer</a>, <a href="https://www.youtube.com/watch?v=zXMEeIRAa_g" target="_blank" rel="noopener">USB Killer Tests</a> </li>
+        <li class="t2"> <a href="https://coloured-cable-ties-6.blogspot.com/2019/03/usb-killers-explained.html?m=0" target="_blank" rel="noopener">USB Killer Explained</a>, <a href="https://bourns.com/resources/technical-library/library-documents/circuit-protection-technical-library/protect-mobile-devices-from-usb-kill-threats" target="_blank" rel="noopener">Protection against USB Killer</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A USB killer looks like a memory stick, but it contains a small DC/DC converter and a row of capacitors, the brown blocks on the board. It charges them from the 5 V supply of the port and then discharges them into the data lines.</p>
+    <p>The inductor marked &quot;100&quot; and the small chips beside it form the converter. The links show tests and the protection that a port needs. It destroys equipment, so treat it as a lesson about protection circuits, not as a tool.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="USB Killer">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>USB Killer</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/usb_killer.jpeg" alt="USB Killer" style="--w:1205px"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Charges capacitors to about 200 V from 5 V USB, then discharges them into the data lines!</p>
+      <p class="t2">What D would a boost need for 5 V to 200 V?</p>
+      <p class="t1" data-step="1"><span class="tex">D = 1 - 5/200 = 0.975</span></p>
+      <p class="t2" data-step="2">not so efficient with a simple boost, it uses an <em>inverting</em> DC/DC converter (more in EE463)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The ideal boost formula gives <span class="tex">D=1-\dfrac{5}{200}=0.975</span>. The voltage ratio is 40.</p>
+    <p><strong>Click 2.</strong> The last slide with the real curve tells you that this does not work: with ordinary parasitic resistances the ratio never reaches 40. The switch would be off for only 2.5 % of the period, the peak current would be high, and the switch would have to carry this current <em>and</em> block 200 V.</p>
+    <p>Circuits with a transformer or coupled inductor solve the problem: the turns ratio provides most of the step, and the duty cycle stays in a comfortable range. EE463 treats them (flyback converter).</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Summary">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Summary</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Buck converters step down voltage</p>
+      <h3>Boost converters step up voltage</h3>
+      <table class="tb"> <thead> <tr> <th></th> <th>Buck</th> <th>Boost</th> </tr> </thead> <tbody> <tr> <td>Output voltage</td> <td><span class="tex">V_o = D V_d</span></td> <td><span class="tex">V_o = V_d / (1-D)</span></td> </tr> <tr> <td>Output current</td> <td><span class="tex">I_o = I_d / D</span></td> <td><span class="tex">I_o = (1-D) I_d</span></td> </tr> <tr> <td>Inductor is at the</td> <td>output</td> <td>input</td> </tr> </tbody> </table>
+      <p class="t2">Both: the average of <span class="tex">v_L</span> is zero, <span class="tex">P_{in} = P_{out}</span> (ideal)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both converters follow from one method: write <span class="tex">v_L</span> for each state of the switch, set its average to zero, and use the power balance for the currents.</p>
+    <ul>
+    <li>The <strong>buck</strong> has the inductor at the output: smooth output current, pulsed input current.</li>
+    <li>The <strong>boost</strong> has the inductor at the input: smooth input current, pulsed current into the output capacitor.</li>
+    </ul>
+    <p>A quick check for an exam: for <span class="tex">D\to0</span> the buck gives 0 and the boost gives <span class="tex">V_d</span>. For <span class="tex">D\to1</span> the buck gives <span class="tex">V_d</span>, and the ideal boost has no limit. Both formulas assume continuous inductor current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Next: EE463 &amp; EE462">
+  <div class="sh"><div><div class="kicker"><b>Step-Up (Boost) Converters</b></div><h2>Next: EE463 &amp; EE462</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> AC/DC Converters (Rectifiers) </li>
+        <li class="t1"> DC/DC Converters </li>
+        <li class="t1"> Switched Mode Power Supplies (SMPS) </li>
+        <li class="t1"> DC/AC Converters (Inverters) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>EE463 (power electronics) treats these circuits in depth: real rectifiers with commutation and harmonics, isolated power supplies, inverters, thermal design. EE462 uses the converters to control electric motors. The method of this lecture, volt-second balance and power balance, remains the first step in both courses.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · Step-Up (Boost) Converters</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_boost_converters.html">keysan.me/presentations/ee361_boost_converters.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

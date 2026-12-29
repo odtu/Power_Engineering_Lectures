@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armature reaction: from no load to load</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// Same directions as in the slides: the rotor turns anticlockwise, E_a and B_f share an axis, a lagging I_a lies clockwise of it, B_ar lies 90° clockwise of I_a.
+const PI = Math.PI, TAU = 2 * PI;
+const tri = (p) => { const s = p.psi * PI / 180, X = .8 * p.I; return { s, X, re: 1 - X * Math.sin(s), im: -X * Math.cos(s) }; };   // B_R = B_f + B_ar with B_f = 1∠0
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { I: ['Current I<sub>a</sub>', 0, 1, .05, .7, ' pu'], psi: ['Lag of I<sub>a</sub> behind E<sub>f</sub>', -90, 90, 5, 30, '°'] },
+  draw(g, t, p) {
+    const { C } = g, { s, X, re, im } = tri(p), cx = 225, cy = 220, R = 205, r = 152, th = PI / 3 + .6 * t, L = 92, P = (l, a, x = cx, y = cy) => [x + l * Math.cos(a), y - l * Math.sin(a)];
+    g.circle(cx, cy, R, C.steel, C.ink); g.circle(cx, cy, r, '#fff', C.ink);
+    const pole = []; for (const q of [0, PI]) { const at = (x, y) => [cx + x * Math.cos(th + q) - y * Math.sin(th + q), cy - x * Math.sin(th + q) - y * Math.cos(th + q)]; pole.push(at(0, -38), at(100, -38), at(112, -82)); for (let i = 0; i <= 14; i++) { const w = -.6 + 1.2 * i / 14; pole.push(at(140 * Math.cos(w), 140 * Math.sin(w))); } pole.push(at(112, 82), at(100, 38), at(0, 38)); }
+    g.poly(pole, '#c3c8d0', C.ink, 1.6);
+    const ar = th - s - PI / 2;                                 // direction of B_ar; the stator current is out 90° anticlockwise of it
+    for (let j = 0; j < 18; j++) { const b = j * TAU / 18, i = p.I * Math.sin(b - ar); g.wire(cx + 179 * Math.cos(b), cy - 179 * Math.sin(b), 6 + 11 * Math.abs(i), Math.abs(i) < .05 ? 0 : Math.sign(i), C.orange); }
+    const f = P(L, th), Rr = [cx + L * (re * Math.cos(th) - im * Math.sin(th)), cy - L * (re * Math.sin(th) + im * Math.cos(th))];
+    g.arrow(cx, cy, ...f, C.red, 5); g.arrow(...f, ...Rr, C.orange, 4); g.arrow(cx, cy, ...Rr, C.blue, 5);
+    // the same triangle as phasors, at rest: E_R = E_f − jX I
+    const ox = 545, oy = 185, K = 215, Q = (x, y) => [ox + K * x, oy - K * y], lab = (txt, [x, y], color, dx, dy) => g.text(txt, x + dx, y + dy, { math: true, color, size: 23, align: 'center' });
+    g.arrow(...Q(0, 0), ...Q(1, 0), C.red, 4.5); lab('E_f ∼ B_f', Q(1, 0), C.red, s >= 0 ? 58 : -40, s >= 0 ? -4 : -22); if (p.I > 0) { g.arrow(...Q(1, 0), ...Q(re, im), C.orange, 3.6); lab('−jX_{Q}I_a ∼ B_{ar}', Q(1 - .55 * X * Math.sin(s), .55 * im), C.orange, s > 1.2 ? -20 : s >= 0 ? 88 : 62, s >= 0 && s <= 1.2 ? 8 : -24); g.arrow(...Q(0, 0), ...Q(re, im), C.blue, 4.5); lab('E_R ∼ B_R', Q(re, im), C.blue, -14, 26); const I = Q(.42 * p.I * Math.cos(s), -.42 * p.I * Math.sin(s)); g.arrow(...Q(0, 0), ...I, C.green, 3.6); lab('I_a', I, C.green, 6, s >= 0 ? 20 : -18); }
+    const d = Math.atan2(-im, re); if (d > .12) { g.arc(ox, oy, 88, -d, 0, C.ink, 1.6); g.text('δ', ox + 104 * Math.cos(d / 2), oy + 104 * Math.sin(d / 2), { math: true, size: 22, align: 'center' }); }
+    g.text('B_f', f[0] + 20 * Math.cos(th), f[1] - 20 * Math.sin(th), { math: true, color: C.red, size: 23, align: 'center' });
+    if (p.I > .05) { const a = Math.atan2(cy - Rr[1], Rr[0] - cx); g.text('B_R', Rr[0] + 22 * Math.cos(a), Rr[1] - 22 * Math.sin(a), { math: true, color: C.blue, size: 23, align: 'center' }); }
+  },
+  info: (p) => { const { re, im } = tri(p), m = Math.hypot(re, im), d = Math.atan2(-im, re) * 180 / PI, k = m < .97 ? 'The stator current weakens the field.' : m > 1.03 ? 'The stator current strengthens the field.' : 'The stator current mainly turns the field.'; return `B<sub>R</sub> / B<sub>f</sub> = <b>${m.toFixed(2)}</b>, load angle δ = <b>${Math.abs(d) < .5 ? 0 : d.toFixed(0)}°</b>. ${p.I ? k : 'No load: only the rotor field exists.'}`; },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMF of a distributed three-phase winding</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// 2 poles, q slots per pole and phase. Phase a has its axis at θ = 0: current out at 90°, in at 270°. Crossing a slot with the current I out lowers the MMF by I.
+const PI = Math.PI, TAU = 2 * PI;
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { q: ['Slots per pole and phase q', 1, 5, 1, 1, ''], ph: { label: 'Current in', options: { abc: 'three phases', a: 'phase a only' }, value: 'abc' } },
+  draw(g, t, p) {
+    const { C } = g, wt = .9 * t, col = [C.a, C.b, C.c], cx = 212, cy = 214, R = 198, r = 138, q = p.q, slots = [];
+    for (let k = 0; k < 3; k++) { const i = p.ph === 'abc' || k === 0 ? Math.cos(wt - k * TAU / 3) : 0; for (const s of [1, -1]) for (let j = 0; j < q; j++) slots.push({ k, I: s * i / q, b: ((s * PI / 2 + k * TAU / 3 + (j - (q - 1) / 2) * PI / 3 / q) % TAU + TAU) % TAU }); }
+    slots.sort((x, y) => x.b - y.b);
+    // step curve with zero mean
+    let F = 0, mean = 0, last = 0; const lev = [];
+    for (const s of slots) { lev.push([last, s.b, F]); mean += F * (s.b - last); last = s.b; F -= s.I; } lev.push([last, TAU, F]); mean += F * (TAU - last); mean /= TAU;
+    const kd = Math.sin(PI / 6) / (q * Math.sin(PI / 6 / q)), amp = 2 / PI * kd * (p.ph === 'abc' ? 1.5 : 1), wave = (x) => p.ph === 'abc' ? amp * Math.cos(x - wt) : amp * Math.cos(wt) * Math.cos(x);
+    g.circle(cx, cy, R, C.steel, C.ink); g.circle(cx, cy, r, '#fff', C.ink); g.circle(cx, cy, 122, C.steel, C.ink);
+    const rad = Math.min(19, 62 / q + 2);
+    for (const s of slots) g.wire(cx + 162 * Math.cos(s.b), cy - 162 * Math.sin(s.b), rad, Math.abs(s.I * q) < .04 ? 0 : Math.sign(s.I), col[s.k]);
+    const V = p.ph === 'abc' ? [amp * Math.cos(wt), amp * Math.sin(wt)] : [amp * Math.cos(wt), 0]; g.arrow(cx, cy, cx + 112 * V[0], cy - 112 * V[1], C.ink, 6); g.text('θ = 0', cx + R + 7, cy, { size: 17 });
+    const a = g.axes(520, 45, 430, 310, [0, TAU], [-1.15, 1.15], 'θ', 'MMF'), pts = [];
+    for (const [x0, x1, f] of lev) pts.push(a.at(x0, f - mean), a.at(x1, f - mean));
+    g.poly([a.at(0, 0), ...pts, a.at(TAU, 0)], 'rgba(34,34,34,.07)'); g.line(pts, C.ink, 3); a.plot(wave, C.red, 2.6);
+    for (const s of slots) g.circle(a.X(s.b), 395, Math.min(8, 24 / q + 2), col[s.k]);
+    a.tick(PI / 2, '90°'); a.tick(PI, '180°'); a.tick(3 * PI / 2, '270°'); a.tick(TAU, '360°'); g.text('slots', 508, 395, { size: 17, align: 'right' });
+  },
+  info: (p) => { const q = p.q, kd = .5 / (q * Math.sin(Math.PI / 6 / q)); return `Black: real MMF, one step per slot. Red: its fundamental. ${6 * q} slots, distribution factor k<sub>d</sub> = <b>${kd.toFixed(3)}</b>. ` + (p.ph === 'abc' ? 'The wave travels.' : 'One phase only pulsates.'); },
+});
+</script>
+</body>
+</html>

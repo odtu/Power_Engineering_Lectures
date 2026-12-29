@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual active bridge: power by phase shift</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a13_parts.js"></script>
+<script>
+// V1 = 400 V, 100 kHz, L = 40 uH (leakage plus series inductance), everything referred to the primary
+const V1 = 400, wL = 2 * Math.PI * 1e5 * 40e-6, N = 1440, TP = 2 * Math.PI, sg = (x) => (((x % TP) + TP) % TP < Math.PI ? 1 : -1);
+let key = '', I = [], Q = [], mx = 1;
+function solve(phi, r) {
+  if (key === phi + '|' + r) return; key = phi + '|' + r; const h = TP / N; let i = 0; I = [0];
+  for (let k = 0; k < N; k++) { const q = (k + .5) * h; i += V1 * (sg(q) - r * sg(q - phi)) / wL * h; I.push(i); }
+  const m = (Math.max(...I) + Math.min(...I)) / 2; I = I.map((x) => x - m); mx = Math.max(...I.map(Math.abs)); let s = 0; Q = I.map((x) => (s += x * h));
+}
+const at = (A, th) => A[Math.round((((th % TP) + TP) % TP) / TP * N)], pw = (phi, r) => V1 * V1 * r / wL * phi * (1 - Math.abs(phi) / Math.PI);
+Anim({
+  w: 1080, h: 480, speed: .75,
+  controls: { f: ['Phase shift φ', -90, 90, 5, 40, '°'], r: ['Voltage ratio V₂′/V₁', .5, 1.5, .05, 1, ''] },
+  info: (p) => { const phi = p.f * Math.PI / 180, P = pw(phi, p.r); solve(phi, p.r); const z1 = at(I, 0) < 0, z2 = at(I, phi) > 0; return `P = V₁V₂′ φ (1 − |φ|/π) / ωL = <b>${(P / 1000).toFixed(2).replace('-', '−')} kW</b>, ` + (P > 0 ? 'from V<sub>in</sub> to V<sub>out</sub>. ' : P < 0 ? 'from V<sub>out</sub> back to V<sub>in</sub>. ' : 'no transfer. ') + `Zero-voltage switching: S bridge <b>${z1 ? 'yes' : 'no'}</b>, Q bridge <b>${z2 ? 'yes' : 'no'}</b>. (V₁ = 400 V, 100 kHz, L = 40 µH)`; },
+  draw(g, t, p) {
+    const phi = p.f * Math.PI / 180, r = p.r; solve(phi, r); const th = t % TP, s1 = sg(th), s2 = sg(th - phi), i = at(I, th), q = 26 * at(Q, th) / Math.max(4, mx / 2.2);
+    // circuit
+    const yt = 24, yb = 216, u = 92, v = 148, a = 110, b = 210, c = 440, d = 540, L = (...z) => g.line(z, P13.off, 2.2);
+    L([34, yt], [b, yt]); L([34, yb], [b, yb]); L([34, yt], [34, yb]); L([616, yt], [616, yb]); L([c, yt], [616, yt]); L([c, yb], [616, yb]); for (const x of [a, b, c, d]) L([x, yt], [x, yb]);
+    L([a, u], [326, u]); L([b, v], [326, v]); L([362, u], [c, u]); L([362, v], [d, v]);
+    const src = s1 > 0 ? [[34, yb], [34, yt], [a, yt], [a, u], [326, u], [326, v], [b, v], [b, yb], [34, yb]] : [[34, yb], [34, yt], [b, yt], [b, v], [326, v], [326, u], [a, u], [a, yb], [34, yb]];
+    const out = s2 > 0 ? [[362, v], [362, u], [c, u], [c, yt], [616, yt], [616, yb], [d, yb], [d, v], [362, v]] : [[362, u], [362, v], [d, v], [d, yt], [616, yt], [616, yb], [c, yb], [c, u], [362, u]];
+    g.line(src, g.C.orange, 4); g.line(out, g.C.blue, 4); g.poly([[322, u + 3], [330, u + 3], [330, v - 3], [322, v - 3]], '#fff'); g.poly([[358, u + 3], [366, u + 3], [366, v - 3], [358, v - 3]], '#fff');
+    g.poly([[238, u - 11], [304, u - 11], [304, u + 8], [238, u + 8]], '#fff'); P13.coil(g, 238, 304, u, g.C.orange, 3); g.text('L', 271, u - 22, { math: true, align: 'center' });
+    P13.winding(g, 326, u, v, 1, g.C.orange, 3); P13.winding(g, 362, u, v, -1, g.C.blue, 3); g.line([[342, u + 2], [342, v - 2]], g.C.ink, 1.8); g.line([[346, u + 2], [346, v - 2]], g.C.ink, 1.8); P13.dot(g, 316, u + 12, 4.5); P13.dot(g, 373, u + 12, 4.5);
+    P13.dc(g, 34, 120, 17, g.C.ink); P13.dc(g, 616, 120, 17, g.C.ink); g.text('V_{in}', 60, 120, { math: true }); g.text('V_{out}', 588, 120, { math: true, align: 'right' });
+    P13.mos(g, a, 57, s1 > 0, 'S_1', 62); P13.mos(g, b, 57, s1 < 0, 'S_2', 62); P13.mos(g, a, 183, s1 < 0, 'S_3', 62); P13.mos(g, b, 183, s1 > 0, 'S_4', 62); P13.mos(g, c, 57, s2 > 0, 'Q_1', 62); P13.mos(g, d, 57, s2 < 0, 'Q_2', 62); P13.mos(g, c, 183, s2 < 0, 'Q_3', 62); P13.mos(g, d, 183, s2 > 0, 'Q_4', 62);
+    g.flow(src, s1 * q, '#fff', 26, 2.8); g.flow(out, s2 * q, '#fff', 26, 2.8); for (const z of [[a, u], [b, v], [c, u], [d, v]]) P13.dot(g, ...z);
+    const w = 12 + 34 * Math.min(1, Math.abs(i) / Math.max(20, mx)); if (Math.abs(i) > .5) g.arrow(271 - Math.sign(i) * w / 1.4, u + 24, 271 + Math.sign(i) * w / 1.4, u + 24, g.C.red, 3); g.text('i_L', 271, u + 42, { math: true, color: g.C.red, align: 'center' });
+    // waveforms
+    const A = g.axes(60, 262, 560, 84, [0, 2 * TP], [-1.6, 1.6], 'ωt', ''), B = g.axes(60, 376, 560, 88, [0, 2 * TP], [-1, 1], 'ωt', 'i_L'), k = 1 / Math.max(20, mx * 1.05), now = th + (t % (2 * TP) >= TP ? TP : 0);
+    A.plot((x) => sg(x), g.C.orange, 3, 0, 2 * TP, 1400); A.plot((x) => r * sg(x - phi), g.C.blue, 3, 0, 2 * TP, 1400); B.plot((x) => at(I, x) * k, g.C.red, 3, 0, 2 * TP, 800); g.text('v_1', 44, A.Y(1), { math: true, align: 'right', color: g.C.orange }); g.text('v_2′', 652, A.Y(1), { math: true, align: 'center', color: g.C.blue });
+    if (p.f) { const y = A.Y(1.75), x0 = TP; g.line([[A.X(x0), A.Y(-1.6)], [A.X(x0), y]], g.C.grey, 1.2, [4, 4]); g.line([[A.X(x0 + phi), A.Y(-1.6)], [A.X(x0 + phi), y]], g.C.grey, 1.2, [4, 4]); g.arrow(A.X(x0), y, A.X(x0 + phi), y, g.C.purple, 2.6); g.text('φ', A.X(x0 + phi / 2), y - 12, { math: true, size: 20, color: g.C.purple, align: 'center' }); }
+    A.cursor(now); B.cursor(now); A.dot(now, s1, g.C.orange); A.dot(now, r * s2, g.C.blue); B.dot(now, i * k, g.C.red);
+    // power characteristic
+    const pm = 1.12 * pw(Math.PI / 2, 1.5) / 1000, c2 = g.axes(716, 96, 320, 300, [-90, 90], [-pm, pm], 'φ', ''); g.arrow(c2.X(0), 396, c2.X(0), 76, g.C.ink, 1.4); g.poly([c2.at(-90, 0), c2.at(0, 0), c2.at(0, -pm), c2.at(-90, -pm)], 'rgba(31,78,156,.06)'); g.poly([c2.at(0, 0), c2.at(90, 0), c2.at(90, pm), c2.at(0, pm)], 'rgba(217,119,6,.08)'); c2.plot((x) => pw(x * Math.PI / 180, r) / 1000, g.C.red, 3); c2.dot(p.f, pw(phi, r) / 1000, g.C.red); c2.tick(-90, '−90°'); c2.tick(90, '90°'); g.text('P (kW)', c2.X(0) + 12, 76, { size: 18 });
+    for (const y of [-5, 5]) { g.line([[c2.X(0) - 4, c2.Y(y)], [c2.X(0) + 4, c2.Y(y)]], g.C.ink, 1.4); g.text(String(y).replace('-', '−'), c2.X(0) + (y > 0 ? -10 : 10), c2.Y(y), { size: 16, align: y > 0 ? 'right' : 'left' }); }
+    g.text('V_{in} → V_{out}', c2.X(48), c2.Y(-.8), { size: 17, align: 'center', color: g.C.orange }); g.text('V_{out} → V_{in}', c2.X(-46), c2.Y(.9), { size: 17, align: 'center', color: g.C.blue });
+  },
+});
+</script>
+</body>
+</html>

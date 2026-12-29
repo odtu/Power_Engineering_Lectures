@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Machines — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="DC Machines" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">DC Machines</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="Review">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Review</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Electromagnetic systems try to increase inductance (and reduce reluctance)</p>
+      <p class="t1" data-step="1"><span class="tex">T \propto \dfrac{d \mathrm{L}}{d \theta}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A magnetic system with one winding pulls its moving part to the position where the inductance is largest. That is the position with the smallest reluctance, because <span class="tex">L = N^2/\mathcal{R}</span>. At constant current the torque is</p>
+    <p><span class="tex d">T = \frac{1}{2} i^2 \frac{dL}{d\theta}</span></p>
+    <p>so there is torque only while the inductance changes with position. The sign of the current does not matter, because it is squared.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Review">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Review</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">For multiply excited systems consider the total inductance : (Self + Mutual)</p>
+      <p class="t1"><span class="tex">T \propto \dfrac{d \mathrm{L}}{d \theta} + \dfrac{d \mathrm{M}}{d \theta}</span></p>
+      <p class="t2" data-step="1"><span class="tex">T_{mech}= \dfrac{1}{2} \dfrac{dL_{11}}{d\theta}i_1^2 + \dfrac{1}{2} \dfrac{dL_{22}}{d\theta}i_2^2</span></p>
+      <p class="t2" data-step="1"><span class="tex">+ \dfrac{dM}{d\theta} i_1 i_2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With two windings there is a third term. The first two terms are <strong>reluctance torque</strong>: each needs only its own current and a self inductance that changes with angle. The last term is the <strong>mutual torque</strong>: it needs both currents, and it changes its sign when one of them is reversed.</p>
+    <p>A DC machine lives from the last term. The field winding carries <span class="tex">i_1</span>, the armature carries <span class="tex">i_2</span>, and their mutual inductance changes as the rotor turns. If rotor and stator are both round, <span class="tex">L_{11}</span> and <span class="tex">L_{22}</span> are constant and only <span class="tex">i_1 i_2 \, dM/d\theta</span> is left.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Coupled mechanical and electrical systems">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Coupled mechanical and electrical systems</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">V_o = Ri + L \dfrac{di}{dt}</span></p>
+      <p class="t2"><span class="tex">T_{elec} =  \dfrac{\partial W'_{mag}}{\partial \theta}</span></p>
+      <p class="t2"><span class="tex">f_{mech} = K (x-x_0) + B \dfrac{dx}{dt} + M \dfrac{d^2x}{d^2t}</span></p>
+      <p class="t3"><a href="http://www.youtube.com/watch?v=n_6p-1J551Y" target="_blank" rel="noopener">Flywheels for satellite orientation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three equations describe every electromechanical device:</p>
+    <ul>
+    <li><strong>Electrical:</strong> the supply voltage covers the resistive drop and the induced voltage. The form <span class="tex">Ri + L\,di/dt</span> is for a constant inductance. When the part moves, <span class="tex">L</span> changes too, and the full expression is <span class="tex">V = Ri + d\lambda/dt</span>, with an extra term <span class="tex">i\,(dL/dx)(dx/dt)</span>, the speed voltage.</li>
+    <li><strong>Coupling:</strong> torque is the slope of the co-energy with angle, at constant current.</li>
+    <li><strong>Mechanical:</strong> the force works against a spring (<span class="tex">K</span>), friction (<span class="tex">B</span>) and inertia (<span class="tex">M</span>).</li>
+    </ul>
+    <p>The acceleration is <span class="tex">d^2x/dt^2</span>. The speed voltage is what links the first and the last equation; in a DC machine it becomes <span class="tex">E_a</span>.</p>
+    <p>The flywheel video shows the same torque balance in space: accelerate a wheel one way and the satellite turns the other way.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Introduction to Electric Machines">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Introduction to Electric Machines</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Generators = Motors</p>
+      <p class="t1" data-step="1">No difference between a <a href="http://www.youtube.com/watch?v=6kgzrXFSDwA" target="_blank" rel="noopener">DC motor and generator</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same machine works in both directions. If you feed electrical power to it, it turns a shaft. If you turn its shaft, it delivers electrical power. Nothing inside has to change: a conductor that carries current in a magnetic field feels a force, and a conductor that moves in a magnetic field has an induced voltage. Both effects are present at the same time, always.</p>
+    <p>The video connects two DC motors: turn one by hand and the other one follows.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Introduction to Electric Machines">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Introduction to Electric Machines</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/enercon.jpeg" alt="Introduction to Electric Machines" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the generator of a wind turbine, and the people at its foot give the scale. It has no gearbox, so it turns as slowly as the blades.</p>
+    <p>Power is torque times speed. At a few revolutions per minute the torque must be enormous, and torque grows with the rotor volume, roughly with diameter squared times length. That is why a slow machine has a very large diameter, while a fast machine of the same power is small.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Types of Electric Motors">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Types of Electric Motors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_motor_types.svg" alt="Family tree of electric motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The first branch is the supply. A <strong>DC motor</strong> needs a commutator to turn the supply current into alternating coil currents. An <strong>AC motor</strong> gets alternating currents directly.</p>
+    <ul>
+    <li><strong>Synchronous motor:</strong> the rotor turns exactly with the rotating field.</li>
+    <li><strong>Induction motor:</strong> the rotor is a little slower than the field, and this slip induces its currents. Three-phase versions are common in industry, single-phase versions in household machines.</li>
+    <li><strong>Special motors:</strong> stepper, reluctance and similar machines.</li>
+    </ul>
+    <p>EE361 treats the DC motor; the AC machines come in EE362.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machines">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>DC Machines</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Design a DC motor</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/emec_ex1.svg" alt="DC Machines" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A loop on a round rotor sits in a uniform field that points up (<span class="tex">\hat{y}</span>). Wire 1 is at the angle <span class="tex">\alpha</span> with its current into the page, wire 2 is opposite with its current out of the page.</p>
+    <p>Use <span class="tex">\vec{F} = I\,\vec{l}\times\vec{B}</span>. Into the page times up gives a force to the <strong>right</strong> on wire 1. Wire 2 gets the same force to the left. The forces cancel, the torques add:</p>
+    <p><span class="tex d">T = -2 I B_0 R L \sin\alpha</span></p>
+    <p>The minus sign says the torque is clockwise for <span class="tex">0&lt;\alpha&lt;180°</span>. It is zero at <span class="tex">\alpha = 0</span>, and it would reverse after half a turn. To get a motor that keeps turning, the current must be reversed there. That is the job of the commutator.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Lorenz Force">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Lorenz Force</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1"><span class="tex">\vec{F} = \vec{J} \times \vec{B}</span></p>
+      <p class="t3"><a href="http://www.youtube.com/watch?v=1TKSfAkWWN0" target="_blank" rel="noopener">Relation between Magnetic Force and Relativity</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://sharkphysics.weebly.com/uploads/8/5/9/5/8595301/265734720.png?452" alt="Lorenz Force" style="--w:855px"><a class="credit" href="http://sharkphysics.weebly.com/uploads/8/5/9/5/8595301/265734720.png?452" target="_blank" rel="noopener">sharkphysics.weebly.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The Lorentz force on a current is perpendicular to both the current and the field. With the <strong>right hand</strong>: thumb along the current, stretched fingers along the field, and the palm pushes in the direction of the force.</p>
+    <p>Written with the current density <span class="tex">\vec{J}</span>, the product <span class="tex">\vec{J}\times\vec{B}</span> is a force per volume (N/m³). To get the force on a wire you still have to integrate over its volume, which is the next slide.</p>
+    <p>The usual mistake is to use the left hand with this assignment of fingers. The result is then exactly opposite. A left-hand rule exists too, but there the thumb is the force.</p>
+    <p>The video explains the magnetic force as an effect of relativity: a moving charge sees the charges in the wire at a slightly different density.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Lorenz Force in Macroscopic Scale">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Lorenz Force in Macroscopic Scale</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Force in a conductor</p>
+      <p class="t1"><span class="tex">F_{total} = \int_{vol} \vec{J} \times \vec{B}</span></p>
+      <p class="t2" data-step="1">If J and B are orthogonal and homogeneous:</p>
+      <p class="t1" data-step="1"><span class="tex">F_{total} = (J.Area)\;B.\;length</span></p>
+      <p class="t1" data-step="1"><span class="tex">F_{total} = I\;B\;l</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Integrate the force density over the conductor. If the current density is uniform and perpendicular to the field, the integral is a simple product:</p>
+    <p><span class="tex d">F = J \cdot A \cdot l \cdot B = B I l</span></p>
+    <p>because <span class="tex">J \cdot A</span> is the current. Only the length <strong>inside the field</strong> counts; the end connections of a coil produce no useful force.</p>
+    <p>Example: 100 A in a conductor of 0.2 m in a field of 1 T gives <span class="tex">F = 1\cdot100\cdot0.2 = 20</span> N. One conductor gives a small force, so machines use many of them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Motor Animation">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>DC Motor Animation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor.gif" alt="DC Motor Animation" style="--w:1280px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow one side of the coil. The field goes from N to S, to the right. On the left the current flows away from you, so the force points down. On the right the current comes toward you, so the force points up. The two forces make the coil turn anticlockwise.</p>
+    <p>Now watch the ring in front. It is split into two halves, and the brushes stand still. When a coil side passes from the N side to the S side, its half ring changes from one brush to the other, and the current in it reverses. So the side near N always has its current going in, and the torque never changes direction.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Motor Parts">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>DC Motor Parts</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor_parts.gif" alt="DC Motor Parts" style="--w:1120px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Shaft:</strong> takes the torque out.</li>
+    <li><strong>Rotor coils (armature):</strong> carry the main current, and the torque acts on them.</li>
+    <li><strong>Commutator:</strong> copper segments on the shaft, insulated from each other, connected to the coil ends.</li>
+    <li><strong>Brushes:</strong> stationary carbon blocks that press on the commutator and carry the current.</li>
+    <li><strong>Stator or field coils:</strong> make the magnetic field. Small motors use magnets instead.</li>
+    </ul>
+    <p>The picture changes between coils as the rotor turns, but the brushes and the field stay in place.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machine Parts">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>DC Machine Parts</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Armature  (on the rotor) </li>
+        <li class="t1"> Field (on the stator) </li>
+        <li class="t1"> Commutator (Brushes) (flips the current direction) </li>
+        <li class="t1"> Rotor structure </li>
+        <li class="t1"> Stator structure </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two names say what a part does, two say where it is.</p>
+    <ul>
+    <li><strong>Armature:</strong> the winding in which the main voltage is induced and which carries the load current. In a DC machine it is on the rotor.</li>
+    <li><strong>Field:</strong> the winding or magnet that makes the flux. In a DC machine it is on the stator.</li>
+    <li><strong>Commutator and brushes:</strong> reverse the coil current at the right position.</li>
+    </ul>
+    <p>Why is the armature on the rotor? Its coils must see an alternating flux, and the commutator that rectifies the voltage must turn with them. In large synchronous machines it is the other way round: the field turns and the armature stands still.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machine Parts">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>DC Machine Parts</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://4.bp.blogspot.com/-VFWHqvl13tU/T6_tQ2Bvk_I/AAAAAAAACBE/iS0-nZv90Fw/s640/dc+motors+components2.JPG" alt="DC Machine Parts" style="--w:1200px"><a class="credit" href="http://4.bp.blogspot.com/-VFWHqvl13tU/T6_tQ2Bvk_I/AAAAAAAACBE/iS0-nZv90Fw/s640/dc+motors+components2.JPG" target="_blank" rel="noopener">4.bp.blogspot.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The machine is taken apart. The <strong>frame</strong> holds the machine and carries the flux from pole to pole, so it is made of steel and not of plastic. The <strong>pole piece</strong> spreads the flux over the armature, and the <strong>field winding</strong> sits around the pole.</p>
+    <p>The <strong>armature</strong> core is a stack of thin insulated steel sheets. It turns in a constant field, so every tooth sees an alternating flux, and solid steel would have large eddy currents. The poles see an almost constant flux.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric Commutator">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Electric Commutator</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://1.bp.blogspot.com/-13XK9MkbZHA/T6_omiWJm7I/AAAAAAAAB_c/A6GBqsp2700/s640/COMMUTATOR+EXAMPLE.JPG" alt="Electric Commutator" style="--w:1216px"><a class="credit" href="http://1.bp.blogspot.com/-13XK9MkbZHA/T6_omiWJm7I/AAAAAAAAB_c/A6GBqsp2700/s640/COMMUTATOR+EXAMPLE.JPG" target="_blank" rel="noopener">1.bp.blogspot.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The dark block is a carbon brush in its brass holder. The spiral spring presses it on the copper segments, and the braided copper wire carries the current, because the spring should not.</p>
+    <p>Carbon is soft, so the brush wears and not the commutator. It also has a contact resistance that helps to limit the current in the coil that is short-circuited during the change from one segment to the next. Brushes are the weak point of the DC machine: they wear, make dust and sparks, and limit speed and voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machine Working Principle">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>DC Machine Working Principle</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><a href="http://www.youtube.com/watch?v=LAtPHANEfQo" target="_blank" rel="noopener">How DC motors work?</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://i0.wp.com/hyperphysics.phy-astr.gsu.edu/hbase/magnetic/imgmag/dcmop.gif" alt="DC Machine Working Principle" style="--w:1229px"><a class="credit" href="http://i0.wp.com/hyperphysics.phy-astr.gsu.edu/hbase/magnetic/imgmag/dcmop.gif" target="_blank" rel="noopener">i0.wp.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Check the picture with <span class="tex">\vec{F} = I\,\vec{l}\times\vec{B}</span>. The field goes from N (front right) to S (back left). The current runs away from the commutator in one side of the coil and back in the other side, so one force points up and the other down. Together they are a torque.</p>
+    <p>The force on each side stays vertical while the coil turns, but its lever arm changes. The torque is largest when the coil lies in the plane of the field, and zero when it stands perpendicular to it. Inertia carries the coil through this point, and the commutator reverses the current there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induced Voltage in a Rotating Coil">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Induced Voltage in a Rotating Coil</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">(i.e. Generator Mode)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/emec_ex1.svg" alt="Induced Voltage in a Rotating Coil" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same loop as before, but now we turn it and measure its voltage. The flux through the loop depends on its position. When both wires lie on the horizontal axis (<span class="tex">\alpha=0</span>), the loop faces the field and links the largest flux. When it stands vertical (<span class="tex">\alpha=90°</span>), no flux passes through it.</p>
+    <p>The voltage is the rate of change of the flux linkage. Notice that it is <strong>zero</strong> where the flux is largest, because there the flux does not change, and largest where the flux is zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How can you calculate maximum flux Phi_max?">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>How can you calculate maximum flux <span class="tex">\Phi_{max}</span>?</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>Flux is flux density times the area it passes through. The loop is a rectangle: its width is the distance between the two wires, <span class="tex">2r</span>, and its length is the axial length <span class="tex">L</span>. When it faces the field, the area is <span class="tex">2rL</span> and</p>
+    <p><span class="tex d">\Phi_{max} = B\,(2 r L)</span></p>
+    <p>Do not use the surface of the cylinder (<span class="tex">\pi r L</span> for half of it). In a uniform field only the area seen in the direction of the field counts. With curved poles and a radial field the result is different.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induced Voltage in a Rotating Coil">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Induced Voltage in a Rotating Coil</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout"><span class="tex">\Phi_{max} = 2 \hat{B} r L</span></div>
+      <p class="t2" data-step="1">When the coil is rotating with <span class="tex">\omega_r</span></p>
+      <div class="callout" data-step="1"><span class="tex">\Phi(t) = \Phi_{max} cos(\omega t)</span></div>
+      <p class="t2" data-step="1"><span class="tex">V_{coil}= -N \dfrac{d\Phi}{dt}=N \omega \Phi_{max} sin(\omega t)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start from <span class="tex">\Phi_{max} = 2\hat{B}rL</span>. With the coil turning at <span class="tex">\omega</span>, the flux through it is <span class="tex">\Phi_{max}\cos\omega t</span>, and Faraday's law gives</p>
+    <p><span class="tex d">V_{coil} = -N\frac{d\Phi}{dt} = N\omega\Phi_{max}\sin\omega t</span></p>
+    <p>You get the same result from <span class="tex">e = Blv</span>: the wire speed is <span class="tex">v = \omega r</span>, there are two sides of length <span class="tex">L</span> and <span class="tex">N</span> turns, so the peak is <span class="tex">2N\hat{B}L\omega r = N\omega\Phi_{max}</span>.</p>
+    <p>Example: <span class="tex">\hat{B}=0.5</span> T, <span class="tex">r=0.05</span> m, <span class="tex">L=0.2</span> m gives <span class="tex">\Phi_{max}=10</span> mWb. With <span class="tex">N=20</span> at 1500 rpm (<span class="tex">\omega=157</span> rad/s) the peak voltage is 31.4 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induced Voltage Waveform">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Induced Voltage Waveform</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">For single coil with commutator (brushes)</p>
+      <p class="t1" data-step="1">Mechanical brushes works as a diode rectifier</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A04_full_wave.svg" alt="Rectified coil voltage at the brushes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltage inside the coil alternates (dashed). The commutator exchanges the coil ends every half turn, exactly when the coil voltage passes through zero. The brushes therefore see <span class="tex">|\sin\omega t|</span>, a DC voltage with a large ripple.</p>
+    <p>It does the work of a full-bridge rectifier, but with moving contacts. There is one difference: a diode lets the current flow only one way, while the commutator works in both directions. That is why the same machine can be a generator and a motor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induced Voltage Waveform">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Induced Voltage Waveform</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">In a two pole machine:</p>
+      <p class="t1" data-step="2"><span class="tex">E_{av} =  \dfrac{2}{\pi} E_{max}</span></p>
+      <p class="t1" data-step="2"><span class="tex">E_{av} =  \dfrac{2}{\pi} N \omega \Phi_{max}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The mean value of a rectified sine is its area over half a period divided by <span class="tex">\pi</span>:</p>
+    <p><span class="tex d">E_{av} = \frac{1}{\pi}\int_0^{\pi}E_{max}\sin\theta\,d\theta = \frac{2}{\pi}E_{max} = 0.637\,E_{max}</span></p>
+    <p>With <span class="tex">E_{max} = N\omega\Phi_{max}</span> this becomes <span class="tex">\frac{2}{\pi}N\omega\Phi_{max}</span>. The mean voltage is proportional to <strong>speed</strong> and to <strong>flux</strong>. Everything else is a property of the winding, and later it is put into one constant <span class="tex">K_a</span>. In the example of slide 19, <span class="tex">E_{av} = 0.637\cdot31.4 = 20</span> V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How can you increase the torque of a DC Machine?">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>How can you increase the torque of a DC Machine?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor.gif" alt="How can you increase the torque of a DC Machine?" style="--w:1280px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Think of the force on one conductor, <span class="tex">F = BIl</span>, and its lever arm <span class="tex">r</span>. With <span class="tex">Z</span> conductors the torque is about <span class="tex">T = Z\,B\,I\,l\,r</span>. Every factor in this product is an answer: more conductors, more flux density, more current, more length, more radius. The next slide shows what limits each of them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ways to increase torque in a DC Motor?">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Ways to increase torque in a DC Motor?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Increase Field Density (More Magnet, limited by saturation) </li>
+        <li class="t1" data-step="2"> More Current (Limited by cooling) </li>
+        <li class="t1" data-step="3"> Increase the axial length (force increases, larger machine) </li>
+        <li class="t1" data-step="4"> Increase the radius (torque increases, larger machine) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Flux density:</strong> iron saturates at about 1.5 to 2 T. Beyond that, more field current gives almost nothing.</li>
+    <li><strong>Current:</strong> the losses grow with <span class="tex">I^2R</span>, and the winding insulation has a temperature limit. For a short time you may exceed it, which is why motors have a higher peak torque.</li>
+    <li><strong>Axial length:</strong> torque grows in proportion to length.</li>
+    <li><strong>Radius:</strong> the lever arm grows, and so does the space for conductors. At the same current loading per metre of circumference the torque grows with <span class="tex">r^2</span>.</li>
+    </ul>
+    <p>So the torque is roughly proportional to the rotor volume. More speed gives more power from the same machine, but not more torque.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque in a DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Torque in a DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Q: Can you plot the torque waveform?</p>
+      <p class="t1" data-step="1">Q: How can you smooth the torque output?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor.gif" alt="Torque in a DC Motor" style="--w:960px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Waveform:</strong> with a uniform field and a constant current the torque of one coil is <span class="tex">T_{max}|\sin\omega t|</span>, the same shape as the rectified voltage. It falls to zero twice per turn. This is a problem at start: a rotor that stops in this position does not start.</p>
+    <p><strong>How to smooth it:</strong> use several coils at different angles, each with its own pair of commutator segments. When one coil gives no torque, another one gives its maximum. Pole shoes that follow the rotor surface help too, because then the field is radial and the torque is constant while a conductor is under the pole.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque in a DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Torque in a DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Q: How can you smooth the torque output?</p>
+      <p class="t2" data-step="1"><a href="https://youtu.be/LAtPHANEfQo?t=1m20s" target="_blank" rel="noopener">How DC motors work?</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/dc_motor_multi_coil.gif" alt="Torque in a DC Motor" style="--w:960px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Click 1 shows the answer: a rotor with many coils and a commutator with many segments. The sum of many shifted <span class="tex">|\sin|</span> curves is almost constant. For <span class="tex">n</span> equal coils spread evenly and connected in series, the sum has <span class="tex">2n</span> small ripples per turn, and they get smaller as <span class="tex">n</span> grows.</p>
+    <p>Only the few coils that pass under the brushes are being switched at any moment. All the others produce torque. That is why a real DC machine has a smooth torque and a nearly constant voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Try it: DC Commutator">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Try it: DC Commutator</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/dc_commutator_explorer.html?embed" title="Try it: DC Commutator" allowfullscreen></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3">Try it yourself: <a href="../../shared/interactive/dc_commutator_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/dc_commutator_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with one coil and turn the rotor slowly. The thin line is the voltage in the coil, the thick line is the voltage at the brushes. Look at the moment when the brushes change segments: the coil voltage passes through zero there.</p>
+    <p>Then increase the number of coils and watch the ripple disappear, while the average stays below the peak. Change to pole shoes: the curve gets a flat top. Finally switch to the torque and check that it has the same shape as the voltage. That is no accident, because both come from the same <span class="tex">Blr</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Motor Equivalent Circuit Model">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>DC Motor Equivalent Circuit Model</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://image.slidesharecdn.com/new-economic-models-of-search-2-140709223709-phpapp01/95/modelling-search-interaction-with-economic-models-4-638.jpg" alt="DC Motor Equivalent Circuit Model" style="--w:1212px"><a class="credit" href="http://image.slidesharecdn.com/new-economic-models-of-search-2-140709223709-phpapp01/95/modelling-search-interaction-with-economic-models-4-638.jpg" target="_blank" rel="noopener">image.slidesharecdn.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>George Box was a statistician. His sentence is a good rule for engineers: a model leaves things out, and the question is whether they matter for your problem.</p>
+    <p>The circuit on the next slides ignores commutation ripple, brush voltage, iron losses, inductance and temperature. It still predicts speed, current and efficiency to within a few per cent. Know what the model leaves out, and you will know when it fails.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simplest Equivalent Circuit of a DC Machine">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Simplest Equivalent Circuit of a DC Machine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">A voltage source (proportional to speed) connected in series with a resistance (Armature resistance)</p>
+      <p class="t2" data-step="1">Under constant flux (as in permanent magnet DC machine)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/dc_pm_equivalent_circuit.svg" alt="Simplest Equivalent Circuit of a DC Machine" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In steady state the armature is a voltage source <span class="tex">E_a</span> in series with the winding resistance <span class="tex">R_a</span>:</p>
+    <p><span class="tex d">V_a = E_a + I_a R_a</span></p>
+    <p><span class="tex">E_a</span> is the sum of all induced conductor voltages between the brushes. With a permanent magnet the flux is constant, and <span class="tex">E_a</span> depends on speed only. The arrow shows the motor convention: a positive <span class="tex">I_a</span> flows into the plus terminal.</p>
+    <p>The inductance of the winding is missing because the current is constant. You need it for transients. <span class="tex">R_a</span> is small, so a small change of <span class="tex">E_a</span> changes the current a lot.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induced Voltage in Armature">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Induced Voltage in Armature</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1"><span class="tex">E_a = K_a \omega_m \Phi_{pp}</span></div>
+      <ul><li class="t2" data-step="2"> <span class="tex">E_a</span>: Induced armature voltage </li>
+        <li class="t2" data-step="2"> <span class="tex">K_a</span>: Armature Constant (can be calculated, or available in data sheets) </li>
+        <li class="t2" data-step="2"> <span class="tex">\omega_m</span>: Mechanical Speed (rad/s) </li>
+        <li class="t2" data-step="2"> <span class="tex">\Phi_{pp}</span>: Flux per-pole </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The average voltage of the simple coil was <span class="tex">\frac{2}{\pi}N\omega\Phi_{max}</span>. In a real machine the numbers of poles, conductors and parallel paths are different, but the form is the same: a constant times speed times flux.</p>
+    <p>For a winding with <span class="tex">Z</span> conductors, <span class="tex">p</span> poles and <span class="tex">a</span> parallel paths, <span class="tex">K_a = \dfrac{Zp}{2\pi a}</span>.</p>
+    <ul>
+    <li>Use <span class="tex">\omega_m</span> in <strong>rad/s</strong>: <span class="tex">\omega_m = 2\pi n/60</span>. Forgetting this is the most common mistake.</li>
+    <li><span class="tex">\Phi_{pp}</span> is the flux of one pole in weber.</li>
+    <li>Often only the product <span class="tex">K_a\Phi</span> is given, in V·s/rad.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machines">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>DC Machines</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Motor Action: Electrical Energy is converted to Mechanical Energy</p>
+      <p class="t1" data-step="2">Generator Action: Mechanical Energy is converted to Electrical Energy</p>
+      <p class="t1" data-step="3">No difference between a <a href="http://www.youtube.com/watch?v=6kgzrXFSDwA" target="_blank" rel="noopener">DC motor and generator</a></p>
+      <p class="t1" data-step="3">Just a mode of operating point</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Motor and generator are not two kinds of machine but two directions of power. Suppose a machine is connected to a constant voltage. When the load torque is removed and you begin to drive the shaft, the speed rises a little, <span class="tex">E_a</span> becomes larger than <span class="tex">V_a</span>, and the current reverses. Now the machine generates.</p>
+    <p>No switch was operated. An electric car does this every time it brakes with its motor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induced Voltage in Armature">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Induced Voltage in Armature</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1"><span class="tex">E_a = K_a \omega_m \Phi_{pp}</span></div>
+      <ul><li class="t2" data-step="2"> <span class="tex">E_a</span>: Induced armature voltage </li>
+        <li class="t2" data-step="2"> <span class="tex">K_a</span>: Armature Constant </li>
+        <li class="t2" data-step="2"> <span class="tex">\omega_m</span>: Mechanical Speed (rad/s) </li>
+        <li class="t2" data-step="2"> <span class="tex">\Phi_{pp}</span>: Flux per-pole </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same equation again, because it is the first of the two that you need for every DC machine problem. A useful form for calculations is the ratio of two operating points, in which <span class="tex">K_a</span> cancels:</p>
+    <p><span class="tex d">\frac{E_2}{E_1} = \frac{\omega_2}{\omega_1}\cdot\frac{\Phi_2}{\Phi_1}</span></p>
+    <p>Example: a machine has 200 V at 1000 rpm. At 1500 rpm with the same field it has 300 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of a DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Equivalent Circuit of a DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">When the flux is generated by another coil (i.e. Field Winding)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent Circuit of a DC Motor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Most larger machines have a field winding instead of magnets. The field circuit is separate: <span class="tex">V_f = I_f R_f</span> in steady state. <span class="tex">L_f</span> is drawn, but a constant current gives no voltage across it.</p>
+    <p>The field current sets the flux, and the flux couples the two circuits: it determines <span class="tex">E_a</span> and the torque. The field winding needs only a small power, a few per cent of the rating, all of which becomes heat. It does not take part in the energy conversion, yet it controls it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of a DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Equivalent Circuit of a DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent Circuit of a DC Motor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">If <span class="tex">V_a &gt; E_a</span> motoring action</p>
+      <p class="t1" data-step="1">If <span class="tex">E_a &gt; V_a</span> generating action</p>
+      <p class="t2" data-step="1">Same machine: just a different operating point</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Look at the sign of the current: <span class="tex">I_a = (V_a - E_a)/R_a</span>.</p>
+    <ul>
+    <li><span class="tex">V_a &gt; E_a</span>: the current flows into the plus terminal and the machine takes electrical power. <strong>Motor.</strong></li>
+    <li><span class="tex">E_a &gt; V_a</span>: the current flows out of it and the machine delivers power. <strong>Generator.</strong></li>
+    </ul>
+    <p>The difference between the two voltages is small. Example: <span class="tex">V_a = 200</span> V, <span class="tex">R_a = 0.2\ \Omega</span>. With <span class="tex">E_a = 190</span> V the motor takes 50 A. With <span class="tex">E_a = 210</span> V, only about 10 % more speed, the generator delivers 50 A.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Losses in the Machine">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Losses in the Machine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Losses in the Machine" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Copper Loss = Armature Loss + Field Loss</p>
+      <p class="t1" data-step="1"><span class="tex">P_{copper} = I_a^2 R_a + I_f^2 R_f</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both windings heat up. The armature loss <span class="tex">I_a^2R_a</span> changes with the load, and at rated load it is usually the largest loss. The field loss <span class="tex">I_f^2R_f</span> is there even without load.</p>
+    <p>These are only the copper losses. There are also core losses in the armature iron, friction in bearings and brushes, windage, and the voltage drop of the brushes. They are treated together as rotational losses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electromechanical Power">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Electromechanical Power</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Electromechanical Power" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Electromechanical Power = Armature Power - Armature Losses</p>
+      <p class="t1" data-step="1"><span class="tex">P_{e} = V_a I_a - I_a^2 R_a = E_a I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Multiply the voltage equation by the current:</p>
+    <p><span class="tex d">V_aI_a = E_aI_a + I_a^2R_a</span></p>
+    <p>The left side is the electrical input of the armature, the last term is heat. What is left, <span class="tex">E_aI_a</span>, is the power that crosses the air gap and becomes mechanical. A current that flows against an induced voltage converts electrical into mechanical power; it is the same as charging a battery, but here the energy goes to the shaft.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electromechanical Power">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Electromechanical Power</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Electromechanical Power" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Electromechanical Power = <span class="tex">E_a I_a</span></p>
+      <p class="t2">Either converted from electrical energy to mechanical energy (motoring mode)</p>
+      <p class="t2">or converted from mechanical energy to electrical energy (generating mode)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">E_aI_a</span> is the converted power in both modes.</p>
+    <ul>
+    <li><strong>Motor:</strong> <span class="tex">I_a</span> is positive, <span class="tex">E_aI_a</span> goes from electrical to mechanical. The shaft gets <span class="tex">E_aI_a</span> minus the rotational losses.</li>
+    <li><strong>Generator:</strong> <span class="tex">I_a</span> is negative, and the power goes from mechanical to electrical. The shaft must supply <span class="tex">E_aI_a</span> plus the rotational losses, and the terminals get <span class="tex">E_aI_a</span> minus <span class="tex">I_a^2R_a</span>.</li>
+    </ul>
+    <p>So <span class="tex">E_aI_a</span> is always between input and output.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque Relations">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Torque Relations</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Torque Relations" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">P_{mech} =</span> <span data-step="1"><span class="tex">T \omega = E_a I_a</span></span></p>
+      <p class="t1" data-step="2"><span class="tex">T \omega = K_a \omega \Phi_{pp} I_a</span></p>
+      <p class="t1" data-step="3"><span class="tex">T =K_a  \Phi_{pp} I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Write the converted power twice, once mechanically and once electrically: <span class="tex">T\omega = E_aI_a</span>. Insert <span class="tex">E_a = K_a\omega\Phi_{pp}</span> and the speed cancels:</p>
+    <p><span class="tex d">T = K_a\Phi_{pp}I_a</span></p>
+    <p>The <strong>same constant</strong> appears in the voltage and the torque equation. In SI units <span class="tex">K_a\Phi</span> in V·s/rad and in N·m/A is one number. So you can measure the torque constant of a motor with a voltmeter: turn it at a known speed and measure the open-circuit voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque Proportional to Current">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Torque Proportional to Current</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout"><span class="tex">T =K_a  \Phi_{pp} I_a</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The torque depends on flux and armature current, and <strong>not on speed</strong>. If the flux is constant, the ammeter in the armature circuit is a torque meter.</p>
+    <p>Read it in the other direction too: the load decides the current. In steady state the motor torque equals the load torque, so <span class="tex">I_a = T_{load}/(K_a\Phi)</span>. A change of the supply voltage changes the speed, not the steady-state current. This surprises many students.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What happens to DC motor at start-up?">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>What happens to DC motor at start-up?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Rotor speed is zero: <span class="tex">\omega =0</span></p>
+      <p class="t2" data-step="1"><b>Induced armature voltage:</b> <span data-step="2"><span class="tex">E_a = K_a \omega_m \Phi_{pp}=0</span></span> </p>
+      <p class="t1" data-step="3">Armature Current: <span class="tex">I_a = (V_t -E_a)/R_a</span></p>
+      <p class="t1" data-step="4">Maximum Current and Torque at Startup</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At standstill there is no induced voltage, so only the small <span class="tex">R_a</span> limits the current:</p>
+    <p><span class="tex d">I_{start} = \frac{V_t}{R_a}</span></p>
+    <p>Example: 200 V and 0.2 Ω give 1000 A, twenty times a rated current of 50 A. The torque is twenty times the rated torque too, if the iron does not saturate. As the motor accelerates, <span class="tex">E_a</span> grows and the current falls.</p>
+    <p>The current is dangerous for the winding, the commutator and the supply. Real drives start with a reduced voltage or, in older plants, with a series resistor that is removed in steps.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Maximum Torque at Startup">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Maximum Torque at Startup</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Result: Never attempt a drag race with an electric car.</p>
+      <ul><li data-step="1"><a href="https://youtu.be/FtrpBJbLT9M?t=120" target="_blank" rel="noopener">White zombie drag race</a></li>
+        <li data-step="1"><a href="https://www.youtube.com/watch?v=NqTY9y3cECI" target="_blank" rel="noopener">White zombie</a></li>
+        <li data-step="1"><a href="https://youtu.be/OfbPf3WExwU?t=1m25s" target="_blank" rel="noopener">White zombie inside</a></li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://web.archive.org/web/20250823022035id_/http://www.bangshift.com/forum/filedata/fetch?id=1042213&amp;d=1435554776&amp;type=full" alt="Maximum Torque at Startup" style="--w:654px"><a class="credit" href="http://www.bangshift.com/forum/filedata/fetch?id=1042213&amp;d=1435554776&amp;type=full" target="_blank" rel="noopener">bangshift.com (Internet Archive)</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An electric motor gives its maximum torque at zero speed. A combustion engine gives none there, so it needs a clutch and gears, and it reaches its best torque only at some thousand rpm. In a drag race the start decides.</p>
+    <p>The White Zombie of the videos is an old small car that was converted to electric drive with DC motors, and it beats much stronger cars over a short distance. The limits at the start are the current of the battery and controller, and the grip of the tyres.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="You need to wait until EE362, but">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>You need to wait until EE362, but</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Electric Cars: <a href="https://www.youtube.com/watch?v=4lGVimLK58g&amp;t=737s" target="_blank" rel="noopener">Tesla Plaid Motor</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.topgear.com/sites/default/files/2023/09/1%20Tesla%20Model%20S%20Plaid%20-%20DSC09079.jpg" alt="You need to wait until EE362, but" style="--w:100%"><a class="credit" href="https://www.topgear.com/sites/default/files/2023/09/1%20Tesla%20Model%20S%20Plaid%20-%20DSC09079.jpg" target="_blank" rel="noopener">topgear.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Modern electric cars do not use DC motors with brushes. They use three-phase motors, with magnets or with an induced rotor current, fed by an inverter. The inverter does electronically what the commutator does mechanically: it sends the current to the right coil at the right time.</p>
+    <p>If you understand <span class="tex">E = K\omega\Phi</span> and <span class="tex">T = K\Phi I</span> here, you understand most of the behaviour of these motors too. The rotating field that they need is the subject of EE362.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Tesla vs Lamborghini LP570-4 Super Trofeo">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2><a href="https://youtu.be/r4CnSS4OG4A?t=34s" target="_blank" rel="noopener">Tesla vs Lamborghini LP570-4 Super Trofeo</a></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med c2">
+      <figure class="fig"><img src="https://www.dsf.my/wp-content/uploads/2014/03/Lamborghini-BlancpainSuper-Trofeo-Race-Series8.jpg" alt="Tesla vs Lamborghini LP570-4 Super Trofeo" style="--w:100%"><a class="credit" href="http://www.dsf.my/wp-content/uploads/2014/03/Lamborghini-BlancpainSuper-Trofeo-Race-Series8.jpg" target="_blank" rel="noopener">dsf.my</a></figure>
+      <figure class="fig"><img src="https://web.archive.org/web/20221205231905id_/http://images.thecarconnection.com/med/2014-tesla-model-s_100436548_m.jpg" alt="Tesla vs Lamborghini LP570-4 Super Trofeo" style="--w:1216px"><a class="credit" href="http://images.thecarconnection.com/med/2014-tesla-model-s_100436548_m.jpg" target="_blank" rel="noopener">images.thecarconnection.com (Internet Archive)</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t3"><a href="https://www.youtube.com/watch?v=ontVosR2Tkg" target="_blank" rel="noopener">Acceleration Reactions</a>, <a href="https://youtu.be/Y8-S7FghyEA?t=27s" target="_blank" rel="noopener">Tesla Insane Mode- Slow Motion</a></p>
+      <p class="t3">More info: <a href="http://www.gizmag.com/tesla-model-p85d-driver-assist/34123/" target="_blank" rel="noopener">Tesla Model S 0-100 km in 3.4 seconds</a>, <a href="https://www.youtube.com/watch?v=RfI4KM-Smig" target="_blank" rel="noopener">BYD Top Speed 500 km/h</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The comparison is the same as before: full torque from standstill against an engine that must first come up to speed. Over a short distance the electric car wins; at very high speed the power decides, not the torque.</p>
+    <p>Check the 3.4 s for 0 to 100 km/h: the mean acceleration is <span class="tex">27.8/3.4 = 8.2</span> m/s², or 0.83 g. That is close to what ordinary tyres can transfer to the road, so four driven wheels help more than extra motor torque would.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Try it: DC Motor Operating Point">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Try it: DC Motor Operating Point</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/dc_motor_explorer.html?embed" title="Try it: DC Motor Operating Point" allowfullscreen></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3">Try it yourself: <a href="../../shared/interactive/dc_motor_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/dc_motor_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Set the voltage and field, then change the load torque. The operating point is where the motor line crosses the load line.</p>
+    <ul>
+    <li>Raise the load: the speed falls a little and the current grows.</li>
+    <li>Lower <span class="tex">V_a</span>: the line moves in parallel to lower speeds.</li>
+    <li>Reduce the field: the no-load speed rises and the line becomes less steep in torque per speed.</li>
+    <li>Choose the driven shaft: the current becomes negative and the machine generates.</li>
+    </ul>
+    <p>Then press the start button and look at the current at zero speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Summary">
+  <div class="sh"><div><div class="kicker"><b>DC Machines</b></div><h2>Summary</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Induced Voltage Proportional to Speed </li></ul>
+      <p class="t1"><span class="tex">E_a = K_a \omega_m \Phi_{pp}</span></p>
+      <ul><li class="t1" data-step="1"> Torque Proportional to Armature Current </li></ul>
+      <p class="t1" data-step="1"><span class="tex">T =K_a  \Phi_{pp} I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two equations and one circuit:</p>
+    <p><span class="tex d">E_a = K_a\omega_m\Phi_{pp},\qquad T = K_a\Phi_{pp}I_a,\qquad V_a = E_a + I_aR_a</span></p>
+    <p>Speed goes with voltage, torque goes with current. To solve a problem, find <span class="tex">K_a\Phi</span> from a known operating point, find the current from the torque, then <span class="tex">E_a</span> from the circuit, and the speed from <span class="tex">E_a</span>.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · DC Machines</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_dc_machine.html">keysan.me/presentations/ee361_dc_machine.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

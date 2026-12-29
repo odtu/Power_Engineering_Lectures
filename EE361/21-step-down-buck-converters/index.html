@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-Down (Buck) Converters — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="Step-Down (Buck) Converters" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">Step-Down (Buck) Converters</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="DC/DC Converters">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>DC/DC Converters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Can be used to:</p>
+      <p class="t1" data-step="2">Step down the input voltage (Buck Converters)</p>
+      <p class="t1" data-step="3">Step up the input voltage (Boost Converters)</p>
+      <p class="t1" data-step="4">or both (Buck-boost Converters)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A transformer cannot change a DC voltage, because its flux must change with time. DC/DC converters do this job with switches, inductors and capacitors.</p>
+    <ul>
+    <li><strong>Buck</strong>: the output is lower than the input, for example 12 V to 1 V for a processor.</li>
+    <li><strong>Boost</strong>: the output is higher, for example from a battery to a motor drive.</li>
+    <li><strong>Buck-boost</strong>: the output can be lower or higher. This helps when a battery starts above the desired voltage and ends below it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Let's start with a simple Step down Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Let's start with a simple Step down Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/simple_dc_dc.svg" alt="Let's start with a simple Step down Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">Can you design this converter?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The task: a source of 100 V must supply a 5 Ω load with 50 V. The load current is <span class="tex">I=50/5=10</span> A and the load power is <span class="tex">50\times10=500</span> W.</p>
+    <p>The converter must therefore drop 50 V while 10 A flow, whatever is inside the box. Try to find a circuit before you see the next slides, and always ask the second question: where does the remaining power go?</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resistive Voltage Divider">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Resistive Voltage Divider</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/resistive_voltage_divider.svg" alt="Resistive Voltage Divider" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The simplest idea is a series resistor. It must drop 50 V at 10 A, so <span class="tex">R_s=5</span> Ω, and it works: the load gets 50 V.</p>
+    <p>The price is high. The resistor turns <span class="tex">50\times10=500</span> W into heat, as much as the load receives. The source supplies <span class="tex">100\times10=1000</span> W and the efficiency is 50 %.</p>
+    <p>There is a second problem. If the load current changes, the voltage drop changes too, so somebody must adjust the resistor all the time. The arrow through the symbol stands for this adjustment.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Regulator (Transistor in linear mode)">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Series Regulator (Transistor in linear mode)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/linear_regulator.svg" alt="Series Regulator (Transistor in linear mode)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Efficiency= 50% !</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A transistor replaces the adjustable resistor. The circuit compares the output voltage with <span class="tex">V_{ref}</span>, amplifies the difference and drives the base. If the output is too low, the transistor conducts more. The output voltage stays constant without any manual adjustment.</p>
+    <p>The loss has not changed. The transistor still carries 10 A with 50 V across it, so it burns about 500 W. In general the efficiency of a linear regulator is
+    <span class="tex d">\eta=\frac{V_o I}{V_g I}=\frac{V_o}{V_g}</span></p>
+    <p>Linear regulators are still used where the voltage difference or the current is small, because their output is very clean and they need no inductor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Avoid lossy elements for high efficiency!">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Avoid lossy elements for high efficiency!</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/lossy_elements.svg" alt="Avoid lossy elements for high efficiency!" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Sort the components by their loss.</p>
+    <ul>
+    <li>A <strong>resistor</strong> always turns power into heat.</li>
+    <li>Ideal <strong>capacitors</strong> and <strong>magnetic components</strong> (inductors, transformers) store energy and give it back.</li>
+    <li>A <strong>transistor in linear mode</strong> has voltage and current at the same time, so it behaves like a resistor.</li>
+    <li>A <strong>transistor in switched mode</strong> is either on, with <span class="tex">v\approx0</span>, or off, with <span class="tex">i=0</span>. In both states <span class="tex">p=v\,i\approx0</span>.</li>
+    </ul>
+    <p>A high-efficiency converter therefore contains only switches, inductors and capacitors. The small pulse diagram shows the gate signal: on for the time <span class="tex">DT_s</span>, off for the rest of the period <span class="tex">T_s</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC/DC Converter Applications">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>DC/DC Converter Applications</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">All Types of Power Supplies</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://ae01.alicdn.com/kf/HTB1Ba.UJFXXXXbcXVXXq6xXFXXXk/DC-DC-Step-Down-Buck-Converter-Power-Supply-Module-24V-12V-9V-to-5V-5A-25W.jpg" alt="DC/DC Converter Applications" style="--w:1294px"><a class="credit" href="https://ae01.alicdn.com/kf/HTB1Ba.UJFXXXXbcXVXXq6xXFXXXk/DC-DC-Step-Down-Buck-Converter-Power-Supply-Module-24V-12V-9V-to-5V-5A-25W.jpg" target="_blank" rel="noopener">ae01.alicdn.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Almost every electronic device contains several DC/DC converters: computers, phones, lamps, cars, satellites. The board in the picture has the parts that you will meet in this lecture: the black block in the middle is the inductor, the cylinders are the input and output capacitors, and the flat packages are the semiconductor switches and the control circuit. The green and blue terminals carry the input and the output.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Which components do you see?">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Which components do you see?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://hi-z.com/wp-content/uploads/2016/08/DC-to-DC-Converter-TEG-MODULE.jpg" alt="Which components do you see?" style="--w:960px"><a class="credit" href="http://hi-z.com/wp-content/uploads/2016/08/DC-to-DC-Converter-TEG-MODULE.jpg" target="_blank" rel="noopener">hi-z.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Look for these parts:</p>
+    <ul>
+    <li><strong>Inductor</strong>: the ring core with thick copper wire in the centre.</li>
+    <li><strong>Capacitors</strong>: the cylinders, at the input and at the output.</li>
+    <li><strong>Heat sinks</strong>: the aluminium fins at both sides. Transistors and diodes are usually mounted against them.</li>
+    <li><strong>Potentiometers</strong>: the small blue blocks with a screw. They set the output voltage or the current limit.</li>
+    </ul>
+    <p>The thick wire shows that the inductor carries the full load current. A large heat sink shows that the efficiency is high, but not 100 %.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Which components do you see?">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Which components do you see?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://images-na.ssl-images-amazon.com/images/I/51Ds0P5msZL._SX342_.jpg" alt="Which components do you see?" style="--w:960px"><a class="credit" href="https://images-na.ssl-images-amazon.com/images/I/51Ds0P5msZL._SX342_.jpg" target="_blank" rel="noopener">images-na.ssl-images-amazon.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same parts, now smaller:</p>
+    <ul>
+    <li>the dark square blocks are shielded inductors,</li>
+    <li>the silver cylinders are electrolytic capacitors at the input and the output,</li>
+    <li>the blue block with the screw is the potentiometer that sets the output voltage,</li>
+    <li>the flat black package is the integrated circuit with switch and controller.</li>
+    </ul>
+    <p>A higher switching frequency allows smaller inductors and capacitors, because they must store energy only for a shorter period. This is why modern converters are so small.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Simplest Case</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/switch_mode_dc_dc.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Replace the resistor by a switch. When the switch is closed, the load sees the full input: <span class="tex">v_o=V_d</span>. When it is open, <span class="tex">v_o=0</span>.</p>
+    <p>An ideal switch has no loss in either state: closed, it has no voltage; open, it has no current. All the power that leaves the source reaches the load.</p>
+    <p>The output is not 50 V at any moment. It jumps between 100 V and 0. But its <strong>average</strong> can be 50 V, and the ratio of the two times sets this average.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Simplest Case</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/switch_mode_dc_dc2.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch is closed for <span class="tex">t_{on}</span> and open for <span class="tex">t_{off}</span>. Together they form the switching period <span class="tex">T_s</span>, which repeats thousands of times per second.</p>
+    <p>The dashed line is the average <span class="tex">V_o</span>. The rectangle under the dashed line over one period has the same area as the shaded pulse: <span class="tex">V_o\,T_s=V_d\,t_{on}</span>.</p>
+    <p>A lamp or a heater would accept this voltage. A processor would not, so the ripple must go. That is the next step after the duty cycle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Duty Cycle">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Duty Cycle</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">D = \dfrac{t_{on}}{T_s}</span>, between 0 and 1</p>
+      <p class="t2" data-step="2"><span class="tex">T_s = t_{on} + t_{off}</span>: switching period, <span class="tex">f_s = 1/T_s</span>: switching frequency</p>
+      <p class="t2" data-step="3">Average output = area / period</p>
+      <p class="t2" data-step="4"><span class="tex">V_o = \dfrac{V_d \, t_{on}}{T_s} = D V_d</span></p>
+      <p class="t2" data-step="5">Our converter: 100 V to 50 V, so <span class="tex">D = 0.5</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The duty cycle is the part of the period in which the switch is on. It has no unit and lies between 0 and 1.</p>
+    <p>The average is the area of the pulse divided by the period:
+    <span class="tex d">V_o=\frac{1}{T_s}\int_0^{T_s}v_o\,dt=\frac{V_d\,t_{on}}{T_s}=D\,V_d</span></p>
+    <p>For our task: <span class="tex">D=50/100=0.5</span>. The switch is closed half of the time.</p>
+    <p>The frequency does not appear in the result. It decides only how small the filter can be. Changing <span class="tex">D</span> at a constant frequency is called pulse width modulation (PWM).</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Let's make the output voltage smoother">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Let's make the output voltage smoother</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 data-step="1">Add a Low Pass Filter (eg LC Filter)</h3>
+      <p class="t2" data-step="1"><a href="../../shared/interactive/buck_basics_explorer.html" target="_blank" rel="noopener">Buck Converter Explorer</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/step_down_low_pass.svg" alt="Let's make the output voltage smoother" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltage before the filter, <span class="tex">v_{oi}</span>, contains the wanted DC part and an AC part at the switching frequency and its multiples. A low-pass filter passes the first and stops the second. <span class="tex">L</span> and <span class="tex">C</span> do this without loss, a resistor would not.</p>
+    <p>The filter works well when its corner frequency is far below the switching frequency:
+    <span class="tex d">f_c=\frac{1}{2\pi\sqrt{LC}}\ll f_s</span></p>
+    <p>Then <span class="tex">v_o</span> is practically constant, and we write it as <span class="tex">V_o</span>. The inductor carries the difference <span class="tex">v_L=v_{oi}-V_o</span>. The link opens a page in which you can change the duty cycle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Why do we need the diode?">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Why do we need the diode?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/step_down_low_pass.svg" alt="Why do we need the diode?" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <h3 class="t2" data-step="1">Freewheeling Diode: Conducts when switch is off</h3>
+      <p class="t3" data-step="1">Without it, opening the switch forces <span class="tex">i_L</span> to zero: <span class="tex">v_L = L \dfrac{di_L}{dt}</span></p>
+      <p class="t3" data-step="1">250 µH, 10 A in 100 ns: 25 kV in theory. The switch breaks down first</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch can interrupt the source current at once, but the inductor current cannot jump. The energy <span class="tex">\frac12 L i_L^2</span> must go somewhere. The diode gives the current a path when the switch is open; it <em>freewheels</em>.</p>
+    <p><strong>Click 1.</strong> Without the diode the current would have to fall to zero in the short time in which the switch opens. With the numbers of the slide:
+    <span class="tex d">|v_L|=L\frac{\Delta i}{\Delta t}=250\,\mu\text{H}\cdot\frac{10\,\text{A}}{100\,\text{ns}}=25\,\text{kV}</span></p>
+    <p>No transistor survives this voltage. The same effect makes the spark when you open the circuit of a coil.</p>
+    <p>While the switch is on, the diode sees <span class="tex">V_d</span> in reverse and blocks. It needs no control signal.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Modes of Buck Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Operating Modes of Buck Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_modes.svg" alt="Operating Modes of Buck Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The converter has two states.</p>
+    <ul>
+    <li><strong>Switch closed (solid line)</strong>: source, switch, inductor, load and back to the source.</li>
+    <li><strong>Switch open (dashed line)</strong>: inductor, load, diode and back to the inductor. The source is disconnected.</li>
+    </ul>
+    <p>The current in the inductor has the same direction in both states. Only the way back changes: through the source or through the diode. The names here are <span class="tex">V_{IN}</span> and <span class="tex">V_{OUT}</span>; the next slides use <span class="tex">V_d</span> and <span class="tex">V_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch ON">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Switch ON</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_on.svg" alt="Switch ON" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">v_L = V_d - V_o &gt; 0</span>: <span class="tex">i_L</span> rises</p>
+      <p class="t2">The source feeds the load and stores energy in L. The diode is off</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The red part of the circuit carries the current. The left end of the inductor is connected to <span class="tex">V_d</span> and the right end to <span class="tex">V_o</span>, so
+    <span class="tex d">v_L=V_d-V_o&gt;0 \quad\Rightarrow\quad \frac{di_L}{dt}=\frac{V_d-V_o}{L}</span></p>
+    <p>The current rises linearly, because <span class="tex">V_d</span> and <span class="tex">V_o</span> are constant. The source supplies the load and also increases the energy in the inductor. The diode sees <span class="tex">-V_d</span> and blocks.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch OFF">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Switch OFF</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_off.svg" alt="Switch OFF" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">v_L = -V_o &lt; 0</span>: <span class="tex">i_L</span> falls</p>
+      <p class="t2">L gives its energy to the load through the diode. The source supplies nothing</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch is open and the diode conducts. It connects the left end of the inductor to the lower rail, so <span class="tex">v_{oi}=0</span> and
+    <span class="tex d">v_L=0-V_o=-V_o&lt;0 \quad\Rightarrow\quad \frac{di_L}{dt}=-\frac{V_o}{L}</span></p>
+    <p>The current keeps its direction but falls. The inductor now works as a source and gives back the energy it has stored. The input current is zero in this interval, so the source current of a buck converter has steps, while the output current is smooth.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Modes">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Operating Modes</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_converter_voltages.svg" alt="Operating Modes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Everything on one page. The upper curve is the inductor voltage: <span class="tex">V_d-V_o</span> during <span class="tex">t_{on}</span> and <span class="tex">-V_o</span> during <span class="tex">t_{off}</span>. The lower curve is the inductor current: it rises during <span class="tex">t_{on}</span> and falls during <span class="tex">t_{off}</span>, because <span class="tex">v_L=L\,di_L/dt</span>. The two circuits below show the state in each interval.</p>
+    <p>The <strong>areas A and B are equal</strong>. If A were larger, the current would end each period higher than it started and would grow without limit.</p>
+    <p>The dashed line is the average inductor current. It equals the load current, <span class="tex">I_L=I_o</span>, because a capacitor carries no DC current in steady state.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage and Current Waveforms">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Voltage and Current Waveforms</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 class="t3">Assumptions:</h3>
+      <ul><li class="t3"> Converter working under steady state (<span class="tex">I_{L}(0)=I_{L}(T)</span>) </li>
+        <li class="t3"> Capacitor is large so that output voltage (<span class="tex">V_{o}</span>) is constant </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Buck_chronogram.png" alt="Voltage and Current Waveforms" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/6/63/Buck_chronogram.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two assumptions make the analysis simple. In <strong>steady state</strong> every period looks like the one before, so <span class="tex">i_L(0)=i_L(T)</span>. With a <strong>large capacitor</strong> <span class="tex">V_o</span> is constant, so all voltages are steps and all currents are straight lines.</p>
+    <p>Read the diagram from top to bottom: switch state, voltages, current. It uses <span class="tex">V_i</span> for the input voltage. The black curve <span class="tex">V_D</span> is the voltage across the diode, the red curve is the inductor voltage. The yellow area equals the orange area.</p>
+    <p>In this example <span class="tex">t_{on}</span> is about one third of the period, so <span class="tex">V_o\approx V_i/3</span>, and <span class="tex">v_L</span> is <span class="tex">+\frac23V_i</span> for one third and <span class="tex">-\frac13V_i</span> for two thirds of the time.</p>
+    <p>The ripple of the current is <span class="tex">\Delta i_L=\dfrac{(V_d-V_o)\,D\,T_s}{L}</span>: a larger inductor or a higher frequency makes it smaller.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Output Characteristics">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Voltage Output Characteristics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t3">Steady state: <span class="tex">i_L</span> ends each period where it started, so <span class="tex">\int_0^{T_s} v_L \, dt = 0</span></p>
+      <p class="t2" data-step="1">Switch ON: <span class="tex">v_L = V_d - V_o</span> for <span class="tex">D T_s</span></p>
+      <p class="t2" data-step="1">Switch OFF: <span class="tex">v_L = -V_o</span> for <span class="tex">(1-D) T_s</span></p>
+      <p class="t2" data-step="2"><span class="tex">(V_d - V_o) D T_s = V_o (1-D) T_s</span></p>
+      <p class="t1" data-step="3"><span class="tex">V_o = D V_d</span></p>
+      <p class="t3" data-step="4">Same average as the plain switch, but now it is smooth</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This balance is the main tool for all DC/DC converters.</p>
+    <p><strong>Click 1.</strong> Write <span class="tex">v_L</span> for both intervals.
+    <strong>Click 2.</strong> The rise and the fall of the current are equal, so the two volt-second areas are equal.
+    <strong>Click 3.</strong> Solve it: <span class="tex">V_dD-V_oD=V_o-V_oD</span>, and therefore <span class="tex">V_o=D\,V_d</span>.</p>
+    <p>The result agrees with the average of the chopped voltage. This is no surprise: the inductor has no average voltage, so the average of <span class="tex">v_{oi}</span> must appear at the output.</p>
+    <p>The formula holds as long as the inductor current never reaches zero (continuous conduction). At light load the diode stops the current for part of the period, and the output voltage becomes higher than <span class="tex">D\,V_d</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1"><span class="tex">V_o = D V_d</span></div>
+      <p class="t2" data-step="2">Neglecting losses</p>
+      <div class="callout" data-step="2"><span class="tex">I_o = I_d/D</span></div>
+      <p class="t2" data-step="2">Like a DC transformer with a turns ratio of <span class="tex">1:D</span> !</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The ideal converter has no loss, so input and output power are equal:
+    <span class="tex d">V_dI_d=V_oI_o \quad\Rightarrow\quad I_o=\frac{V_d}{V_o}I_d=\frac{I_d}{D}</span></p>
+    <p>For our example: 100 V and 5 A at the input, 50 V and 10 A at the output, 500 W on both sides. <span class="tex">I_d</span> is the average of the pulsed input current: 10 A for half of the time.</p>
+    <p>The step-down converter lowers the voltage and raises the current, like a transformer with the turns ratio <span class="tex">1:D</span>. Unlike a transformer it works with DC, its ratio can be changed at any time, and it gives no galvanic isolation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Try It: Buck Converter Basics">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Try It: <a href="../../shared/interactive/buck_basics_explorer.html" target="_blank" rel="noopener">Buck Converter Basics</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_basics_explorer.html?embed" title="Try It: Buck Converter Basics" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page uses the example of this lecture: 100 V input, 5 Ω load.</p>
+    <ul>
+    <li>Press &quot;Switch ON&quot; and &quot;Switch OFF&quot; and follow the current path. The current through <span class="tex">R</span> hardly changes.</li>
+    <li>Move <span class="tex">D</span>. The output voltage and the load current follow in proportion; the average of <span class="tex">v_{oi}</span> is always <span class="tex">V_o</span>.</li>
+    <li>At <span class="tex">D=0.5</span>: 50 V and 10 A at the output, 5 A average at the input.</li>
+    </ul>
+    <p>Watch the slopes of <span class="tex">i_L</span>. With a small <span class="tex">D</span> the current rises steeply for a short time and falls slowly for a long time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Summary">
+  <div class="sh"><div><div class="kicker"><b>Step-Down (Buck) Converters</b></div><h2>Summary</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> Resistors and linear transistors burn the voltage difference </li>
+        <li class="t2"> A switch chops the voltage: the average is <span class="tex">D V_d</span> </li>
+        <li class="t2"> L and C smooth it, the diode keeps <span class="tex">i_L</span> flowing </li>
+        <li class="t2"> <span class="tex">V_o = D V_d</span>, <span class="tex">I_o = I_d / D</span>, <span class="tex">P_{in} = P_{out}</span> (ideal) </li></ul>
+      <p class="t2">Next: can the same parts <em>increase</em> the voltage? (Boost)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Four sentences to remember. A resistor or a linear transistor pays for the voltage difference with heat. A switch chops the voltage instead, and the average follows the duty cycle. The inductor and the capacitor make it smooth, and the diode gives the inductor current a path when the switch is open. The converter then behaves like an ideal DC transformer.</p>
+    <p>The answer to the last question is yes. If the same parts are arranged in another order, so that the inductor sits at the input, the voltage rises.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · Step-Down (Buck) Converters</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_intro_to_buck_converters.html">keysan.me/presentations/ee361_intro_to_buck_converters.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

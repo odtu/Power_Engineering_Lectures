@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight switching states, eight voltage vectors</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// bits in the order W V U as on the slides: 001 = leg U high = v1 at 0 deg; axes U 0, V 120, W 240 deg; phase voltages to the star point in units of V_DC
+const D = Math.PI / 180, SEQ = [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 0, 0], [1, 0, 1], [1, 1, 1], [0, 0, 0]], NAME = { '000': 0, '001': 1, '010': 2, '011': 3, 100: 4, 101: 5, 110: 6, 111: 7 };
+const st = (p, t) => (p.how === 'auto' ? SEQ[Math.floor(t / 2.5) % 8] : [+p.w, +p.v, +p.u]), pv = (s) => { const m = (s[0] + s[1] + s[2]) / 3; return s.map((x) => x - m); };
+const frac = (v) => { const n = Math.round(3 * v); return n === 0 ? '0' : (n < 0 ? '−' : '+') + (Math.abs(n) === 2 ? '⅔' : '⅓') + ' V_{DC}'; }, two = { options: { 0: '0', 1: '1' } };
+Anim({
+  w: 1000, h: 430,
+  controls: { how: { label: '', options: { auto: 'Step through', man: 'By hand:' }, value: 'auto' }, w: { label: 'Leg W', ...two, value: '1' }, v: { label: 'Leg V', ...two, value: '0' }, u: { label: 'Leg U', ...two, value: '1' } },
+  draw(g, t, p) {
+    const { C } = g, s = st(p, t), v = pv(s), col = [C.c, C.b, C.a], X = [120, 215, 310], Y = [290, 220, 150], Yt = 50, Yb = 400, xs = 40, xn = 590, on = v.some((x) => Math.abs(x) > .01);
+    g.line([[xs, 218], [xs, Yt], [310, Yt]]); g.line([[xs, 232], [xs, Yb], [310, Yb]]); g.line([[xs - 20, 218], [xs + 20, 218]], C.ink, 3); g.line([[xs - 20, 232], [xs + 20, 232]], C.ink, 3); g.text('V_{DC}', 66, 206, { math: true, size: 19, color: C.blue }); g.text('+', xs - 14, 200, { size: 19, align: 'center' });
+    X.forEach((x, k) => {
+      const y = Y[k], c = on ? col[k] : C.ink; g.text('Leg ' + 'WVU'[k], x, 14, { align: 'center', size: 18 }); g.text(String(s[k]), x, 34, { align: 'center', size: 19, bold: true, color: s[k] ? C.red : C.ink }); g.line([[x, Yt], [x, y - 18], [x + 14, y - 18]], s[k] ? C.ink : C.light); g.line([[x, Yb], [x, y + 18], [x + 14, y + 18]], s[k] ? C.light : C.ink); g.circle(x + 14, y - 18, 3.5, '#fff', C.ink); g.circle(x + 14, y + 18, 3.5, '#fff', C.ink); g.line([[x + 44, y], [x + 15, y + (s[k] ? -17 : 17)]], C.red, 4.5); g.circle(x + 44, y, 3.5, '#fff', C.ink);
+      g.line([[x + 48, y], [xn, y]], col[k], 2.4); g.poly([[430, y - 15], [500, y - 15], [500, y + 15], [430, y + 15]], '#fff', col[k], 2.4); g.text('Z', 465, y, { math: true, size: 18, align: 'center' }); g.text('v_' + 'WVU'[k] + ' = ' + frac(v[k]), 398, y - 32, { math: true, size: 18, color: col[k] });
+    });
+    g.line([[xn, Y[2]], [xn, Y[0]]]); g.circle(xn, Y[1], 5, C.ink);
+    if (on) X.forEach((x, k) => { const y = Y[k], a = Math.abs(v[k]) * 75 * t, seg = s[k] ? [[xs, 218], [xs, Yt], [x, Yt], [x, y - 18], [x + 14, y - 18], [x + 44, y], [xn, y], [xn, Y[1]]] : [[xn, Y[1]], [xn, y], [x + 44, y], [x + 14, y + 18], [x, y + 18], [x, Yb], [xs, Yb], [xs, 232]]; g.flow(seg, a, col[k], 26, 4.2); });
+    // vectors, R = 2/3 V_DC
+    const cx = 805, cy = 220, R = 138, P = (r, a) => [cx + r * Math.cos(a * D), cy - r * Math.sin(a * D)], id = s.join(''), hx = [['001', 0], ['011', 60], ['010', 120], ['110', 180], ['100', 240], ['101', 300]]; g.poly(hx.map((h) => P(R, h[1])), null, C.light, 1.6);
+    for (const [b, a] of hx) { const me = b === id; g.arrow(cx, cy, ...P(R, a), me ? C.ink : C.light, me ? 6 : 1.8); const [lx, ly] = P(R + 28, a); g.text('v_' + NAME[b], lx, ly - 11, { math: true, align: 'center', size: 21, color: me ? C.ink : C.grey }); g.text(b, lx, ly + 11, { align: 'center', size: 16, color: me ? C.ink : C.grey, bold: me }); }
+    if (on) { let q = [cx, cy]; for (const k of [2, 1, 0]) { const a = [0, 1, 2][2 - k] * 120, l = v[k] * R; const n = [q[0] + l * Math.cos(a * D), q[1] - l * Math.sin(a * D)]; g.arrow(...q, ...n, col[k], 3.4); q = n; } } else g.circle(cx, cy, 8, C.red, '#fff', 2); g.text('v_0 000, v_7 111', cx, 415, { math: true, size: 17, align: 'center', color: on ? C.grey : C.red });
+  },
+  info(p, t) { const s = st(p, t), id = s.join(''), n = NAME[id]; return `State W V U = <b>${id}</b>: vector <b>v<sub>${n}</sub></b>. ` + (n === 0 || n === 7 ? 'All three terminals sit on the same rail, the motor sees zero voltage.' : 'Coloured arrows: ⅔ of each phase voltage on its own axis. They add up to the black vector of length ⅔ V<sub>DC</sub>.'); },
+});
+</script>
+</body>
+</html>

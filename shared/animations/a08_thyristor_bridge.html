@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firing angle of a thyristor bridge</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// ideal bridge with constant load current. wt = 0 is the natural firing point (alpha = 0)
+const TAU = 2 * Math.PI, D = Math.PI / 180, q0 = new URLSearchParams(location.search);
+Anim({
+  w: 1000, h: 440,
+  controls: { al: ['Firing angle α', 0, 175, 1, +(q0.get('a') || 30), '°'], ph: { label: 'Supply', options: { 1: 'Single-phase', 3: 'Three-phase' }, value: q0.get('ph') || '3' } },
+  draw(g, t, p) {
+    const { C } = g, three = p.ph === '3', al = p.al * D, u = (.8 * t) % (2 * TAU), col = three ? [C.a, C.b, C.c] : [C.blue, C.ink], mod = (x) => ((x % TAU) + TAU) % TAU;
+    const v = three ? (k, x) => Math.sin(x + Math.PI / 6 - k * TAU / 3) : (k, x) => (k ? 0 : Math.sin(x)); // phase voltages; single phase: a against b
+    const st = (x) => { const m = mod(x - al); if (three) { const s = Math.floor(m / (TAU / 6)); return [[0, 0, 1, 1, 2, 2][s], [1, 2, 2, 0, 0, 1][s]]; } return m < Math.PI ? [0, 1] : [1, 0]; }, vd = (x) => { const [a, b] = st(x); return v(a, x) - v(b, x); }, ia = (x) => { const [a, b] = st(x); return a === 0 ? 1 : b === 0 ? -1 : 0; };
+    const [up, lo] = st(u), n = three ? 3 : 2, X = three ? [185, 260, 335] : [205, 305], Y = three ? [175, 220, 265] : [185, 255], yt = 60, yb = 380, xl = 425, names = three ? [['1', '4'], ['3', '6'], ['5', '2']] : [['1', '4'], ['3', '2']], w = (q, c = C.ink, l = 2.4) => g.line(q, c, l);
+    w([[X[0], yt], [xl, yt], [xl, 196]]); w([[X[0], yb], [xl, yb], [xl, 244]]); g.circle(xl, 220, 24, '#fff', C.ink, 2.4); g.arrow(xl, 206, xl, 236, C.ink, 2.4); g.text('I_d', xl + 32, 220, { math: true, color: C.red, size: 22 });
+    const scr = (x, y, name, on) => { const c = on ? C.red : C.grey; w([[x, y - 28], [x, y + 28]], on ? C.red : C.ink, on ? 4 : 2.4); g.poly([[x - 13, y + 11], [x + 13, y + 11], [x, y - 10]], on ? C.red : '#fff', c, 2.4); w([[x - 14, y - 11], [x + 14, y - 11]], c, 3); w([[x + 7, y - 11], [x + 19, y - 22]], c, 2.2); g.text('T_' + name, x + 19, y + 4, { math: true, size: 18, color: on ? C.red : C.ink }); };
+    for (let k = 0; k < n; k++) { w([[X[k], yt], [X[k], yb]]); scr(X[k], 105, names[k][0], up === k); scr(X[k], 335, names[k][1], lo === k); w([[60, Y[k]], [X[k], Y[k]]], col[k], up === k || lo === k ? 3.6 : 2); g.circle(X[k], Y[k], 5, C.ink); if (three) { g.circle(95, Y[k], 15, '#fff', col[k], 2.4); g.text('abc'[k], 95, Y[k] - 1, { math: true, align: 'center', color: col[k], size: 20 }); } }
+    if (three) w([[60, Y[0]], [60, Y[2]]]); else { g.circle(60, 220, 23, '#fff', C.blue, 2.4); w([[60, Y[0]], [60, 197]], C.blue); w([[60, 243], [60, Y[1]]], C.ink); g.text('v_s', 60, 219, { math: true, align: 'center', color: C.blue }); g.text('+', 40, 188, { color: C.blue }); }
+    const src = three ? [[60, Y[lo]], [60, Y[up]]] : [[60, Y[lo]], [60, Y[up]]]; g.flow([...src, [X[up], Y[up]], [X[up], yt], [xl, yt], [xl, yb], [X[lo], yb], [X[lo], Y[lo]], [60, Y[lo]]], 70 * t, C.red, 24, 4);
+    const M = three ? 1.732 : 1, a = g.axes(560, 40, 400, 225, [0, 2 * TAU], [-1.08 * M, 1.08 * M], 'ωt', ''), avg = (three ? 3 * Math.sqrt(3) / Math.PI : 2 / Math.PI) * Math.cos(al); g.text('v_d', 552, 36, { math: true, align: 'right', color: C.purple });
+    if (three) for (let k = 0; k < 6; k++) a.plot((x) => M * Math.sin(x + Math.PI / 3 - k * Math.PI / 3), C.light, 1.3); else for (const s of [1, -1]) a.plot((x) => s * Math.sin(x), s > 0 ? '#9db4da' : C.light, 1.4);
+    g.ctx.globalAlpha = .14; const area = [a.at(0, 0)]; for (let j = 0; j <= 800; j++) { const x = j / 800 * 2 * TAU; area.push(a.at(x, vd(x))); } area.push(a.at(2 * TAU, 0)); g.poly(area, C.purple); g.ctx.globalAlpha = 1; a.plot(vd, C.purple, 3, 0, 2 * TAU, 1600); g.line([a.at(0, avg), a.at(2 * TAU, avg)], C.green, 2.4, [7, 5]); g.text('V_d', 966, a.Y(avg), { math: true, color: C.green, size: 19 });
+    if (p.al > 4) { const y = a.Y(-1.02 * M); g.arrow(a.X(0), y, a.X(al), y, C.ink, 1.6); g.text('α', a.X(al) + 12, y, { math: true, size: 19 }); g.line([a.at(al, 0), [a.X(al), y]], C.grey, 1.2, [4, 4]); } a.cursor(u); a.dot(u, vd(u), C.purple);
+    const b = g.axes(560, 325, 400, 80, [0, 2 * TAU], [-1.2, 1.2], 'ωt', ''); if (three) b.plot((x) => v(0, x), '#eab0ba', 1.8); else b.plot((x) => v(0, x), '#9db4da', 1.8); b.plot(ia, C.red, 3, 0, 2 * TAU, 1600); b.cursor(u); g.text(three ? 'i_a' : 'i_s', 552, 318, { math: true, align: 'right', color: C.red });
+  },
+  info(p) { const c = Math.cos(p.al * D), f = (v) => v.toFixed(2).replace('-', '−'), k = p.ph === '3' ? ['1.35 V<sub>l-l</sub>', 1.35] : ['0.9 V<sub>s</sub>', .9]; return `V<sub>d</sub> = ${k[0]} cos α = <b>${f(k[1] * c)}</b> × rms ${p.ph === '3' ? 'line' : 'supply'} voltage. ` + (p.al < 90 ? 'Rectifier: power flows to the dc side.' : p.al === 90 ? 'The positive and negative areas cancel.' : 'Inverter: the voltage is negative, power returns to the grid.') + ` Current lag <b>α = ${p.al}°</b>.`; },
+});
+</script>
+</body>
+</html>

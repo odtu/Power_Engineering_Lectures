@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which gear ratio accelerates the load fastest?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a05_parts.js"></script>
+<script>
+// N = omega_motor / omega_load. Seen by the motor: J = Jm + JL / N²; load acceleration = N T / (N² Jm + JL), greatest at N = sqrt(JL / Jm)
+const acc = (N, p) => N * p.T / (N * N * p.Jm + p.JL), TT = 5;
+Anim({
+  w: 1000, h: 420,
+  controls: { N: ['Gear ratio N', 1, 15, .5, 2, ''], T: ['Motor torque', 1, 10, .5, 5, ' N·m'], Jm: ['J<sub>m</sub>', .01, .1, .005, .02, ' kg·m²'], JL: ['J<sub>L</sub>', .1, 3, .1, 1, ' kg·m²'] },
+  draw(g, t, p) {
+    const { C } = g, k = Parts(g), N = p.N, a = acc(N, p), u = t % TT, th = .5 * a * u * u * .35, y = 175, Rs = 150 / (1 + N) + 8 * N / (1 + N), r1 = 158 / (1 + N), r2 = 158 - r1, x1 = 185, x2 = x1 + 158;
+    // load drum behind the big gear, motor behind the pinion
+    const RL = 60 + 55 * Math.cbrt(p.JL / 3), gear = (x, r, z, ph, fill) => { const q = []; for (let i = 0; i < z; i++) for (const [d, h] of [[-.28, -3.5], [-.14, 4], [.14, 4], [.28, -3.5]]) { const b = ph + (i + d) * 2 * Math.PI / z; q.push([x + (r + h) * Math.cos(b), y - (r + h) * Math.sin(b)]); } g.poly(q, fill, C.ink, 1.8); };
+    g.circle(x2, y, RL + 18, '#f6f7f9', C.light, 2); const z1 = Math.max(6, Math.round(r1 / 4.4)), z2 = Math.round(z1 * N), pm = -N * th; gear(x2, r2, z2, th + Math.PI + Math.PI / z2, C.steel); gear(x1, r1, z1, pm, '#f3d9b5');
+    g.line([[x2, y], [x2 + (r2 - 8) * Math.cos(th), y - (r2 - 8) * Math.sin(th)]], C.blue, 4); g.line([[x1, y], [x1 + Math.max(6, r1 - 5) * Math.cos(pm), y - Math.max(6, r1 - 5) * Math.sin(pm)]], C.red, 3.5); g.circle(x1, y, 5, C.ink); g.circle(x2, y, 7, C.ink);
+    k.turn(x1, y, r1 + 22, Math.PI * 1.25, Math.PI * .78, C.red, 4); g.text('Motor: T, J_m', 20, 40, { size: 20, color: C.red, align: 'left' }); g.text('Load: J_L', x2 + 20, y + 168, { size: 20, color: C.blue, align: 'center' });
+    g.text(`motor ${(a * N * u).toFixed(0)} rad/s`, 20, 395, { size: 19, color: C.red }); g.text(`load ${(a * u).toFixed(0)} rad/s`, 200, 395, { size: 19, color: C.blue }); g.text(`t = ${u.toFixed(1)} s from standstill`, 350, 395, { size: 19, color: C.grey });
+    const No = Math.sqrt(p.JL / p.Jm), am = acc(No, p), A = g.axes(620, 40, 320, 160, [0, 15], [0, 1.1 * am], 'N', ''); A.plot((n) => acc(n, p), C.blue, 3, 0, 15); if (No < 15) { A.cursor(No, C.green); g.text('best N', A.X(No) + 6, 48, { size: 17, color: C.green }); } A.dot(N, a, C.ink); g.text('load acceleration (rad/s²)', 625, 20, { size: 17, color: C.blue }); g.text(am.toFixed(1), 612, A.Y(am), { size: 16, align: 'right' }); for (const q of [5, 10, 15]) A.tick(q, q);
+    // inertia seen by the motor
+    const yb = 262, w = 300, J = p.Jm + p.JL / N ** 2, sc = w / Math.max(p.Jm + p.JL / 4, J); g.text('inertia seen by the motor', 620, yb, { size: 17 }); const w1 = p.Jm * sc, w2 = p.JL / N ** 2 * sc; g.poly([[620, yb + 14], [620 + w1, yb + 14], [620 + w1, yb + 44], [620, yb + 44]], C.red); g.poly([[620 + w1, yb + 14], [620 + w1 + w2, yb + 14], [620 + w1 + w2, yb + 44], [620 + w1, yb + 44]], C.blue); g.text('J_m', 620, yb + 62, { math: true, size: 20, color: C.red }); g.text('+ J_L / N²', 652, yb + 62, { math: true, size: 20, color: C.blue }); g.text(`= ${J.toFixed(3)} kg·m²`, 745, yb + 62, { size: 18 });
+  },
+  info: (p) => { const No = Math.sqrt(p.JL / p.Jm); return `Load acceleration <b>${acc(p.N, p).toFixed(1)} rad/s²</b>, at most ${acc(No, p).toFixed(1)} with N = √(J<sub>L</sub>/J<sub>m</sub>) = <b>${No.toFixed(1)}</b>. ` + (p.N < No / 1.3 ? 'N is small: the load inertia dominates.' : p.N > No * 1.3 ? 'N is large: the motor mostly accelerates itself.' : 'Both inertias look equal to the motor: J<sub>L</sub>/N² ≈ J<sub>m</sub>.'); },
+});
+</script>
+</body>
+</html>

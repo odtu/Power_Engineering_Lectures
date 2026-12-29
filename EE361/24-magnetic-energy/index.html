@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetic Energy — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="Magnetic Energy" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">Magnetic Energy</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="Review: What is an Inductor?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Review: What is an Inductor?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.coilws.com/images/Inductors%20Group.jpg" alt="Review: What is an Inductor?" style="--w:1216px"><a class="credit" href="http://www.coilws.com/images/Inductors%20Group.jpg" target="_blank" rel="noopener">coilws.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.miniphysics.com/uy1-self-inductance-inductors.html" target="_blank" rel="noopener">Self Inductance</a>, <a href="https://www.miniphysics.com/uy1-mutual-inductance.html" target="_blank" rel="noopener">Mutual Inductance</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An inductor is a coil that stores energy in a magnetic field. All the parts in the photo do this. They differ in their core: iron, ferrite or powder, with or without an air gap. At the end of this lecture you will know why there are so many materials and shapes.</p>
+    <p>The two links repeat self inductance and mutual inductance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inductance">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Inductance</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Inductance is the flux linkage created per ampere</p>
+      <p class="t1"><span class="tex">L =  N \dfrac{d \Phi}{dI}= \dfrac{d \lambda}{d I}</span></p>
+      <p class="t1"><span class="tex">L =  \dfrac{N^2}{R}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A short repetition: <span class="tex">L</span> is the flux linkage per ampere, and for a linear core <span class="tex">L = N^2/\mathcal{R}</span>. The slide writes the reluctance as <span class="tex">R</span>. Do not read it as a resistance.</p>
+    <p>Today the same formula is seen from the side of energy. A small <span class="tex">\mathcal{R}</span> gives a large <span class="tex">L</span>. Whether it also gives a large stored energy is another question, and the answer will surprise you.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Energy">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Magnetic Energy</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">What happens when I bring two magnets together?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://cf.ltkcdn.net/feng-shui/images/std/102288-350x245-Two_magnets.jpg" alt="Magnetic Energy" style="--w:665px"><a class="credit" href="http://cf.ltkcdn.net/feng-shui/images/std/102288-350x245-Two_magnets.jpg" target="_blank" rel="noopener">cf.ltkcdn.net</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Two opposite poles attract and pull your hands together. The magnets do work on you, so energy must come from somewhere. It comes from the magnetic field. When the gap closes, the volume of air filled with field becomes smaller, and with it the stored energy.</p>
+    <p>To separate the magnets you do work and put the energy back. This connection of energy and force is the basis of all electric machines: the force acts in the direction in which energy can be converted into mechanical work.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Energy">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Magnetic Energy</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">What is the energy stored in an inductor?</p>
+      <p class="t1" data-step="1"><span class="tex">W = \dfrac{1}{2} L i^2</span></p>
+      <p class="t1" data-step="1">But why? And what if L is variable?</p>
+      <p class="t1" data-step="2">Sorry for the long derivation...</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> From the circuit side: the power into an inductor is <span class="tex">p = vi = L\,i\,di/dt</span>. Integrate from zero to <span class="tex">i</span>:</p>
+    <p><span class="tex d">W = \int_0^i L\,i\,di = \frac12Li^2</span></p>
+    <p>In the integral we took <span class="tex">L</span> out as a constant. If the core saturates, <span class="tex">L</span> depends on <span class="tex">i</span>, and the result is wrong. If a part moves, <span class="tex">L</span> depends on the position.</p>
+    <p><strong>Click 2.</strong> So we need an expression that does not use <span class="tex">L</span> at all. The derivation starts from the flux.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Energy">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Magnetic Energy</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">dw = \mathcal{F}(t) d \Phi(t)</span></p>
+      <p class="t1" data-step="1"><span class="tex">W = \int_{\Phi_1}^{\Phi_2} \mathcal{F} d \Phi</span></p>
+      <p class="t1" data-step="2">Magnetic Energy Density</p>
+      <p class="t1" data-step="2"><span class="tex">W = \int_{B_1}^{B_2} H d B</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The electric energy that enters in the time <span class="tex">dt</span> is <span class="tex">dw = vi\,dt</span>. With <span class="tex">v = N\,d\Phi/dt</span> the time cancels:</p>
+    <p><span class="tex d">dw = Ni\,d\Phi = \mathcal{F}\,d\Phi</span></p>
+    <p><strong>Click 1.</strong> The integral is the area between the <span class="tex">\mathcal{F}</span>-<span class="tex">\Phi</span> curve and the flux axis. It holds for every curve, also with saturation.</p>
+    <p><strong>Click 2.</strong> For a core with length <span class="tex">l</span> and area <span class="tex">A</span>, <span class="tex">\mathcal{F} = Hl</span> and <span class="tex">d\Phi = A\,dB</span>. Divide by the volume <span class="tex">Al</span> and you get the energy density <span class="tex">\int H\,dB</span> in J/m³. Multiply it by the volume to get the energy in joules. Note that <span class="tex">H</span> is integrated over <span class="tex">B</span>, not the other way round.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Total Energy Stored (Linear Systems)">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Total Energy Stored (Linear Systems)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Initial B=0</p>
+      <p class="t1"><span class="tex">W = \dfrac{1}{2}R \Phi^2 =\dfrac{1}{2}\dfrac{\mathcal{F}^2}{R}</span></p>
+      <p>or</p>
+      <p class="t1"><span class="tex">W = \dfrac{1}{2}\dfrac{Volume}{\mu} B^2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a linear material <span class="tex">H = B/\mu</span> and the area is a triangle:</p>
+    <p><span class="tex d">w = \frac{B^2}{2\mu}, \qquad W = \frac12\mathcal{R}\Phi^2 = \frac12\frac{\mathcal{F}^2}{\mathcal{R}} = \frac12Li^2</span></p>
+    <p>All forms are equal. Check with <span class="tex">L = N^2/\mathcal{R}</span> and <span class="tex">\mathcal{F} = Ni</span>. (<span class="tex">R</span> on the slide is the reluctance.)</p>
+    <p>Look at <span class="tex">\mu</span> in the denominator. At 1 T, one cubic metre of air stores 398 kJ, and one cubic metre of iron with <span class="tex">\mu_r = 4000</span> only about 100 J. At the same <span class="tex">B</span> the energy sits where the permeability is low, that is in the air gap.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hysteresis Loss">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Hysteresis Loss</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_hysteresis_energy.svg" alt="Energy used to establish the field and energy released by its collapse" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p><a href="http://cogent-power.com/products/non-oriented-electrical-steel/magnetic-qualities" target="_blank" rel="noopener">Real Data-sheet of electrical steel</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now use the area rule on real iron. On the way up from <span class="tex">P_1</span> to <span class="tex">P_2</span>, the red area goes into the core. On the way back from <span class="tex">P_2</span> to <span class="tex">P_3</span> you get only the green area. The difference is lost as heat.</p>
+    <p>After a full cycle the energy lost per volume is the area of the loop, <span class="tex">\oint H\,dB</span>, and the power is this area times <span class="tex">f</span> times the volume.</p>
+    <p>The data sheet in the link gives the loss directly in W/kg for a certain peak value and frequency, for example at 1.5 T and 50 Hz. It contains both hysteresis and eddy losses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hysteresis loss, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Hysteresis loss, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a02_hysteresis.html?embed" title="Hysteresis loss, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Watch the violet curve, the integral <span class="tex">\int H\,dB</span>. In each half cycle it climbs while the field builds up and falls a little when the field collapses. The part that falls is the stored energy that comes back. The part that remains is heat.</p>
+    <p>At <span class="tex">H_{max} = 220</span> A/m the core loses 225 J/m³ per cycle. Compare the red and green areas at 60 A/m and at 400 A/m. Beyond the knee the loop area hardly grows any more, because <span class="tex">B</span> can no longer increase.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Example</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>The example is solved on the board. Here is one with the core we know: <span class="tex">l = 0.5</span> m, <span class="tex">A = 25</span> cm², <span class="tex">\mu_r = 4000</span>, 5 turns with 10 A, and a gap of 3 mm.</p>
+    <p><span class="tex">B = 0.0201</span> T in the core and in the gap. The energies are</p>
+    <p><span class="tex d">W_{gap} = \frac{B^2}{2\mu_0}Ag = 1.21\ \text{mJ}, \qquad W_{core} = \frac{B^2}{2\mu_0\mu_r}Al = 0.05\ \text{mJ}</span></p>
+    <p>The gap has less than 1 % of the volume and holds 96 % of the energy. Check: <span class="tex">L = 25/995\,000 = 25.1</span> µH and <span class="tex">\frac12Li^2 = 1.26</span> mJ, the sum of both.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Magnetic Materials</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>The rest of the lecture compares core materials. For each one ask four questions:</p>
+    <ul>
+    <li>How much flux density can it carry before it saturates?</li>
+    <li>How large is its permeability?</li>
+    <li>How much does it lose at my frequency?</li>
+    <li>What does it cost, and in what shapes can I buy it?</li>
+    </ul>
+    <p>No material wins all four. The choice depends first of all on the frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electrical Steel Laminations">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Electrical Steel Laminations</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_ei_laminations.svg" alt="Stack of E and I laminations" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Used for Low Frequency (50-500 Hz) </li>
+        <li class="t1" data-step="2"> Easy to <a href="https://www.youtube.com/watch?v=qmg_W_pcYhY" target="_blank" rel="noopener">manufacture</a> &amp; <a href="https://www.alibaba.com/product-detail/electrical-silicon-steel-laminates_1891355946.html" target="_blank" rel="noopener">Cheap</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The core is a stack of thin sheets, stamped as E and I. The winding goes over the centre leg, then the I closes the magnetic path. In transformers the sheets are often stacked in alternating directions, so that the joints overlap and the gap stays small.</p>
+    <p><strong>Click 1.</strong> Steel has the highest useful flux density, 1.5 to 2 T, but it conducts, so eddy losses grow with <span class="tex">f^2</span>. This limits it to low frequencies, 50 Hz in the grid and 400 Hz in aircraft.</p>
+    <p><strong>Click 2.</strong> Stamping is fast, and the E-I shape wastes almost no material: the two windows of a pair of E sheets give the I sheets.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Soft) Ferrite Cores">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>(Soft) Ferrite Cores</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_ferrite_shapes.svg" alt="Shapes of ferrite cores" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> Sintered Iron Oxide + Manganese/Zinc </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Ferrite is a ceramic, not a metal. Iron oxide powder is mixed with oxides of manganese and zinc (or nickel and zinc), pressed into a form and sintered in a furnace. So almost any shape is possible: toroids, E and U cores, rods, beads, pot cores and flat plates.</p>
+    <p>&quot;Soft&quot; does not mean that you can bend it. It means that it is easily magnetized and demagnetized. Hard ferrite, the black material of cheap magnets, is a relative with a wide loop.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Soft) Ferrite Cores">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>(Soft) Ferrite Cores</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_ferrite_shapes.svg" alt="Shapes of ferrite cores" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> Sintered Iron Oxide + Manganese/Zinc </li>
+        <li class="t2" data-step="1"> Low Saturation Point (0.4-0.5 T) </li>
+        <li class="t2" data-step="2"> Brittle </li>
+        <li class="t2" data-step="3"> High Permeability (<span class="tex">\mu_r</span>: 1500-3000) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> It saturates at 0.4 to 0.5 T, a quarter of steel, and less when it is hot. At the same frequency a ferrite core must be larger.</p>
+    <p><strong>Click 2.</strong> It breaks like a cup when it falls.</p>
+    <p><strong>Click 3.</strong> The permeability is similar to that of steel, 1500 to 3000.</p>
+    <p>Why use it, then? Its electrical resistivity is millions of times higher than that of steel, so there are practically no eddy currents and no need for laminations. At 100 kHz it is the standard material. And since <span class="tex">V \propto fB</span>, a hundred times higher frequency more than makes up for the low <span class="tex">B</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(Soft) Ferrite Cores">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>(Soft) Ferrite Cores</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Used as <a href="https://www.youtube.com/watch?v=LuMlM8zWQFk" target="_blank" rel="noopener">Chokes</a> and Filters</p>
+    </div>
+    <div class="med c2">
+      <figure class="fig" data-step="1"><img src="https://hottconsultants.files.wordpress.com/2014/03/ch05fg322.jpg" alt="(Soft) Ferrite Cores" style="--w:100%"><a class="credit" href="https://hottconsultants.files.wordpress.com/2014/03/ch05fg322.jpg" target="_blank" rel="noopener">hottconsultants.files.wordpress.com</a></figure>
+      <figure class="fig" data-step="2"><img src="https://images-na.ssl-images-amazon.com/images/I/51n5lh70xEL._SY355_.jpg" alt="(Soft) Ferrite Cores" style="--w:675px"><a class="credit" href="https://images-na.ssl-images-amazon.com/images/I/51n5lh70xEL._SY355_.jpg" target="_blank" rel="noopener">images-na.ssl-images-amazon.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The thick piece on a USB cable is a ferrite bead around all the wires. The signal and its return current have zero sum, so the bead does not see them. High-frequency noise that runs in the same direction on all wires does make flux. For this common-mode current the bead is an impedance, and it turns the noise into heat.</p>
+    <p><strong>Click 2.</strong> A core of two halves in a plastic case can be clipped onto a finished cable. Here losses at high frequency are welcome.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Quick Question">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Quick Question</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Is it easier to store energy with high or low permeable material for the same flux density?</p>
+      <p class="t1" data-step="2"><span class="tex">W = \dfrac{1}{2}\dfrac{Volume}{\mu} B^2</span></p>
+      <p class="t1" data-step="2">Sometimes, air-gaps are added deliberately to increase energy storing capacity of a core.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> For the same flux density, it is easier with low permeability.</p>
+    <p><strong>Click 2.</strong> <span class="tex">w = B^2/2\mu</span>: the smaller <span class="tex">\mu</span>, the more energy per volume. The limit of the core is <span class="tex">B_{sat}</span>, not the current. At 0.3 T, air stores 36 kJ/m³ and ferrite with <span class="tex">\mu_r = 2000</span> only 18 J/m³.</p>
+    <p>So an inductor for energy storage gets an air gap, and the core serves only to lead the flux to it. A transformer should not store energy, and gets no gap. Keep the two cases apart: an inductor stores, a transformer passes on. The flyback &quot;transformer&quot; is really an inductor with two windings, and has a gap.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="E-core without gap">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>E-core without gap</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://ae01.alicdn.com/kf/HTB1c2EbMVXXXXbDXVXXq6xXFXXXa/EE65B-font-b-E-b-font-shape-large-power-font-b-transformer-b-font-ferrite-font.jpg" alt="E-core without gap" style="--w:100%"><a class="credit" href="https://ae01.alicdn.com/kf/HTB1c2EbMVXXXXbDXVXXq6xXFXXXa/EE65B-font-b-E-b-font-shape-large-power-font-b-transformer-b-font-ferrite-font.jpg" target="_blank" rel="noopener">ae01.alicdn.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Two E halves of ferrite put together with polished faces. All three legs touch. The reluctance is small, and so is the magnetizing current. This is a core for a transformer.</p>
+    <p>The centre leg has twice the area of an outer leg, because its flux divides between the two sides. The winding fits in the two windows around the centre leg.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="E-core with gap">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>E-core with gap</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A02_e_core_gap.svg" alt="Pair of E cores with an air gap in the centre leg" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The same pair, but the centre legs are ground shorter. The outer legs touch, the centre has a gap of some tenths of a millimetre up to a few millimetres.</p>
+    <p>Why only in the centre? The winding covers the gap there, so less stray field reaches the outside. A sheet of paper between the halves would put a gap into all three legs. That is good for a test, but it makes noise in the neighbourhood.</p>
+    <p>With the gap the inductance is <span class="tex">L \approx N^2\mu_0A/g</span>, smaller than before, and the current at which the core saturates rises in the same proportion.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Gapped Toroids">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Gapped Toroids</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_gapped_toroid.svg" alt="Toroidal core with one air gap" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A ring with one cut. For the flux the cut is a series reluctance as in every other core.</p>
+    <p>One gap in a toroid has two disadvantages. The outstanding feature of a toroid, no field outside, is lost near the cut. And the flux that bulges out of the gap passes through the turns above it and heats them with eddy currents. Windings are kept at a distance from the gap, or the gap is distributed.</p>
+    <p>Gapped toroids are common in current sensors: a Hall element in the slot measures <span class="tex">B</span>, which is proportional to the current through the ring.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inductor with an air gap, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Inductor with an air gap, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/inductor_design_explorer.html?embed&amp;view=core" title="Inductor with an air gap, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page designs a 100 µH inductor for 5 A with a ripple of 1.5 A, on a ferrite E core. It needs 24 turns and a gap of 0.56 mm. The peak flux density is 0.29 T, just below the limit.</p>
+    <p>The energy at the peak current is <span class="tex">\frac12\cdot100\,\mu\text{H}\cdot5.75^2 = 1.65</span> mJ, nearly all of it in the small gap.</p>
+    <p>Reduce the number of turns below 24. <span class="tex">B</span> rises above the chosen limit, and below 18 turns the core saturates (0.39 T). Take more turns: <span class="tex">B</span> falls, the gap becomes longer, and the copper loss rises. Then choose a larger core and see that fewer turns are enough.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="A Better Solution?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>A Better Solution?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Distributed Gap Cores</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A02_distributed_gap.svg" alt="Powder core with insulated particles" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Do not make one large gap, but millions of tiny ones. The core is pressed from fine particles of an iron alloy. Each particle has an insulating coating. On its way around the ring the flux must cross one thin layer of insulation after the other, and together they act like an air gap.</p>
+    <p>There is no single place where the flux bulges out, so no extra heating of the winding. The insulation also cuts the paths of the eddy currents: each particle is a lamination in three dimensions.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Distributed Gap Cores">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Distributed Gap Cores</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Low Permeability (<span class="tex">\mu_r</span>: 20-200) </li>
+        <li class="t1" data-step="2"> Has different types: </li>
+        <li class="t1" data-step="3"> KOOL Mu Powder </li>
+        <li class="t1" data-step="3"> MPP </li>
+        <li class="t1" data-step="3"> Iron Powder </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The effective permeability is 20 to 200, set by the amount of insulation between the particles. The magnetic field needs no further gap.</p>
+    <p><strong>Clicks 2 and 3.</strong> The types differ in the alloy:</p>
+    <ul>
+    <li><strong>Kool Mµ</strong> (a trade name; the alloy is known as Sendust): iron, silicon and aluminium. A good compromise of loss and price.</li>
+    <li><strong>MPP:</strong> molybdenum permalloy, with much nickel. Lowest loss, highest price.</li>
+    <li><strong>Iron powder:</strong> the cheapest, with the highest loss.</li>
+    </ul>
+    <p>These cores saturate gradually. The inductance falls smoothly with the current, while a gapped ferrite falls suddenly.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="KOOL Mu Powder Core">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>KOOL Mu Powder Core</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.mag-inc.com/Media/Magnetics/Image-Library/Product%20Images/Powder%20Core%20Images/Kool%20Mu/Kool-Mu-Shapes.png" alt="KOOL Mu Powder Core" style="--w:960px"><a class="credit" href="https://www.mag-inc.com/Media/Magnetics/Image-Library/Product%20Images/Powder%20Core%20Images/Kool%20Mu/Kool-Mu-Shapes.png" target="_blank" rel="noopener">mag-inc.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The material is available as E cores, U cores, blocks and toroids. Large inductors, for example for solar inverters, can be built from blocks. No gap has to be ground into any of these shapes, since it is already in the material.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="KOOL Mu Powder Core">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>KOOL Mu Powder Core</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Lower Core Loss wrt Steel</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_koolmu_loss.svg" alt="Core loss of Kool Mu and laminated steel at 10 and 50 kHz" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both axes are logarithmic, so the straight lines mean power laws <span class="tex">P \propto B^\beta</span>. In both diagrams the slope is about 2.</p>
+    <p>Read a point: at 10 kHz and 100 mT, Kool Mµ loses about 39 mW/cm³, steel A about 52 and steel B about 65. The diagrams start at 10 kHz, outside the usual range of steel, where the eddy currents in the laminations dominate. At 50 Hz steel would win, because it can work at 1.5 T.</p>
+    <p>Always compare core losses at the same frequency and the same peak flux density.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Distributed Gap Cores">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Distributed Gap Cores</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_powder_matrix.svg" alt="Powder core materials compared" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table orders four powder materials. Go to the left for lower losses and a wider choice of permeability, to the right for lower cost. Go down for a better behaviour under DC current, that is for a higher saturation flux density.</p>
+    <ul>
+    <li><strong>MPP:</strong> lowest loss, for filters with little DC current.</li>
+    <li><strong>Kool Mµ:</strong> cheaper, the usual choice.</li>
+    <li><strong>High Flux</strong> (nickel-iron): saturates at about 1.5 T, for a large DC current.</li>
+    <li><strong>XFlux</strong> (silicon-iron): similar saturation, cheaper, with higher loss.</li>
+    </ul>
+    <p>DC bias performance tells how much of the inductance is left when a large direct current flows.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Distributed Gap vs. Gapped Ferrite">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Distributed Gap vs. Gapped Ferrite</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A02_gap_fringing.svg" alt="Flux lines in a distributed gap core and in a gapped ferrite core" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1"><a href="https://www.mag-inc.com/Products/Powder-Cores/Learn-More-about-Powder-Cores/Gapped-Ferrite-Comparison" target="_blank" rel="noopener">Comparison</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Compare the flux lines. On the left the lines run evenly in the material. There is no gap, so no flux leaves the core.</p>
+    <p>On the right the lines bulge out at the gap. This is the fringing flux. It crosses the window where the copper is, and it alternates, so it induces eddy currents in the wires near the gap. With thick wire or foil the winding can burn there. The remedies are litz wire, a distance between winding and gap, several short gaps instead of a long one, or a powder core.</p>
+    <p>The ferrite still has the lower core loss. If the ripple is large, choose ferrite; if there is mainly DC current, choose powder.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Amorphous and Nanocrystalline Laminations">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Amorphous and Nanocrystalline Laminations</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t1"> Very High Permeability (<span class="tex">\mu_r</span>: up to 10.000) </li>
+        <li class="t1"> High Efficiency transformers (for medium frequency) </li>
+        <li class="t1"> Expensive </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://image.ec21.com/image/cnzhaojing/oimg_GC10207450_CA10207463/Amorphous-Metal-Core---Magnetic-Core.jpg" alt="Amorphous and Nanocrystalline Laminations" style="--w:1064px"><a class="credit" href="https://image.ec21.com/image/cnzhaojing/oimg_GC10207450_CA10207463/Amorphous-Metal-Core---Magnetic-Core.jpg" target="_blank" rel="noopener">image.ec21.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>If a molten alloy is cooled extremely fast, it has no time to form crystals. The result is an amorphous ribbon, about 0.02 mm thick. A heat treatment of certain alloys gives the nanocrystalline structure with grains of about 10 nm.</p>
+    <p>Without large crystals the domains move easily, so the hysteresis loop is very narrow. The thin ribbon with its high resistivity keeps eddy currents small. The ribbon is wound to a core and, for a C-core as in the photo, cut in two halves.</p>
+    <p>The permeability on the slide, 10 000, is a typical value; nanocrystalline material can reach about 100 000. Amorphous cores are used in distribution transformers with low no-load loss, nanocrystalline ones in common-mode chokes and medium-frequency transformers.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Comparison of Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Comparison of Materials</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_material_roadmap.svg" alt="Permeability and saturation flux density of soft magnetic materials" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The horizontal axis is the saturation flux density: further right means a smaller core. The vertical axis is the permeability, on a logarithmic scale: higher up means less magnetizing current and usually less hysteresis loss.</p>
+    <p>Conventional materials lie below the green line. You can have a high <span class="tex">B_s</span> (iron, silicon steel) or a high permeability (cobalt-based amorphous alloys), but not both. Ferrite is low on both axes, and still the most used material at high frequency, for a reason that this diagram does not show: its resistivity.</p>
+    <p>The research group behind the original picture reports new alloys, NANOMET, that cross the line: nearly the <span class="tex">B_s</span> of silicon steel with a permeability more than ten times higher.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Comparison of Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>Comparison of Materials</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig gone">Image no longer online<br><a class="credit" href="http://www.nikkindenjikogyo.co.jp/images/merit02-english.png" target="_blank" rel="noopener">nikkindenjikogyo.co.jp</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The original picture is no longer online. A summary with typical values does the same job:</p>
+    <ul>
+    <li><strong>Silicon steel:</strong> <span class="tex">B_s \approx 2</span> T, used from 50 Hz to about 1 kHz, cheap.</li>
+    <li><strong>Amorphous iron:</strong> <span class="tex">B_s \approx 1.5</span> T, low loss at 50 Hz, useful to some tens of kilohertz.</li>
+    <li><strong>Nanocrystalline:</strong> <span class="tex">B_s \approx 1.2</span> T, very high <span class="tex">\mu</span>, up to about 100 kHz.</li>
+    <li><strong>Powder cores:</strong> <span class="tex">B_s \approx 0.7</span> to 1.5 T, <span class="tex">\mu_r</span> 20 to 200, inductors with DC current.</li>
+    <li><strong>MnZn ferrite:</strong> <span class="tex">B_s \approx 0.4</span> to 0.5 T, from about 20 kHz to a few megahertz.</li>
+    </ul>
+    <p>First choose by frequency, then decide between storing energy (gap or powder) and passing it on (high <span class="tex">\mu</span>).</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="More Reading Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Energy</b></div><h2>More Reading Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <a href="http://www.allegromicro.com/~/media/Files/Technical-Documents/Arnold/Soft-Magnetics-Applications-Guide.ashx?la=en" target="_blank" rel="noopener">Soft Magnetic Core Application Notes</a> </li>
+        <li class="t2"> <a href="http://www.ti.com/lit/ml/slup124/slup124.pdf" target="_blank" rel="noopener">TI Magnetic Core Characteristics</a> </li>
+        <li class="t2"> <a href="http://global-sei.com/technology/tr/bn82/pdf/82-02.pdf" target="_blank" rel="noopener">Practical and Potential Applications of Soft Magnetic Powder Cores</a> </li>
+        <li class="t2"> <a href="http://www.sirio-ic.com/index.php/en/i-magneticore-en.html" target="_blank" rel="noopener">Choice of the Magnetic Core</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with the TI document on magnetic core characteristics. It explains the B-H loop, energy storage and air gaps from the point of view of a power supply designer. The other links treat powder cores and the choice of a core for a given task.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · Magnetic Energy</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_magnetic_energy.html">keysan.me/presentations/ee361_magnetic_energy.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where a transformer is most efficient</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+Anim({
+  w: 1000, h: 420, still: true, controls: { load: ['Load', 0, 150, 1, 60, ' %'], pf: ['Power factor', .2, 1, .05, .8], c: ['Core loss', .5, 6, .1, 1.5, ' %'], k: ['Full-load copper loss', .5, 6, .1, 3, ' %'] },
+  draw(g, _, p) {
+    const { C } = g, eta = (x) => x * p.pf / (x * p.pf + (p.c + p.k * x * x) / 100), xm = Math.sqrt(p.c / p.k), x = p.load / 100, top = Math.max(8, 1.05 * (p.k * 2.25)), hi = Math.min(100, 5 * Math.ceil(20 * eta(Math.min(xm, 1.5)))), lo = hi - 30;
+    const a = g.axes(80, 40, 520, 140, [0, 150], [lo, hi], '', ''), b = g.axes(80, 240, 520, 140, [0, 150], [0, top], '', ''); g.text('η [%]', 90, 24, { size: 18, color: C.blue }); g.text('Loss [% of rating]', 90, 222, { size: 18 }); g.text('Load [%]', 340, 408, { size: 18, align: 'center' }); g.text('total', b.X(118), b.Y(p.c + p.k * 1.39) - 14, { size: 16, color: C.grey, align: 'right' });
+    let s = 0; while (100 * eta(s / 100) < lo) s += .25; a.plot((q) => 100 * eta(q / 100), C.blue, 3, s); b.plot(() => p.c, C.orange); b.plot((q) => p.k * q * q / 1e4, C.red); b.plot((q) => p.c + p.k * q * q / 1e4 <= top ? p.c + p.k * q * q / 1e4 : NaN, C.grey, 1.6);
+    [50, 100, 150].forEach((q) => { a.tick(q, ''); b.tick(q, q + ''); }); for (let v = lo + 10; v <= hi; v += 10) g.text(v + '', 70, a.Y(v), { size: 16, align: 'right' }); g.text(lo + '', 70, a.Y(lo), { size: 16, align: 'right' }); [2, 4, 6, 8].filter((v) => v < top).forEach((v) => g.text(v + '', 70, b.Y(v), { size: 16, align: 'right' }));
+    if (xm <= 1.5) { a.cursor(100 * xm, C.green); b.cursor(100 * xm, C.green); g.text('best load', a.X(100 * xm), 24, { size: 17, color: C.green, align: 'center' }); } a.cursor(p.load); b.cursor(p.load); if (100 * eta(x) >= lo) a.dot(p.load, 100 * eta(x), C.blue); b.dot(p.load, p.c, C.orange); b.dot(p.load, p.k * x * x, C.red);
+    const Po = 100 * x * p.pf, L = p.c + p.k * x * x, H = 300, y0 = 370, sc = H / 14; g.text('Losses now [% of rating]', 690, 24, { size: 19 });
+    g.poly([[720, y0], [800, y0], [800, y0 - sc * p.c], [720, y0 - sc * p.c]], C.orange); g.poly([[850, y0], [930, y0], [930, y0 - sc * Math.min(14, p.k * x * x)], [850, y0 - sc * Math.min(14, p.k * x * x)]], C.red); g.line([[700, y0], [950, y0]], C.ink, 1.6);
+    g.text(p.c.toFixed(1), 760, y0 - sc * p.c - 16, { align: 'center', size: 20, color: C.orange }); g.text((p.k * x * x).toFixed(1), 890, y0 - sc * Math.min(14, p.k * x * x) - 16, { align: 'center', size: 20, color: C.red }); g.text('Core', 760, y0 + 20, { align: 'center', size: 19 }); g.text('Copper', 890, y0 + 20, { align: 'center', size: 19 });
+g.text('core loss', b.X(4), b.Y(p.c) + 13, { size: 16, color: C.orange }); g.text('copper loss', b.X(120), b.Y(Math.min(top, p.k * 1.44)) + 24, { size: 16, color: C.red });
+  },
+  info: (p) => { const x = p.load / 100, L = p.c + p.k * x * x, Po = 100 * x * p.pf, xm = Math.sqrt(p.c / p.k); return `Output ${Po.toFixed(1)} %, losses ${L.toFixed(1)} %, <b>η = ${(100 * Po / (Po + L)).toFixed(1)} %</b>. Copper loss equals core loss at ${(100 * xm).toFixed(0)} % load, whatever the power factor.`; },
+});
+</script>
+</body>
+</html>

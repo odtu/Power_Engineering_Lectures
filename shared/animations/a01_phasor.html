@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A rotating phasor and its sinusoid</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, rad = Math.PI / 180;
+const sum = (p) => { const x = p.A * Math.cos(p.a * rad) + p.B * Math.cos(p.b * rad), y = p.A * Math.sin(p.a * rad) + p.B * Math.sin(p.b * rad); return [Math.hypot(x, y), Math.atan2(y, x)]; };
+const deg = (r) => (Math.round(r / rad * 10) / 10 + '').replace('-', '−') + '°';
+Anim({
+  w: 1000, h: 400,
+  controls: { view: { label: '', options: { rot: 'Rotating with e<sup>jωt</sup>', still: 'e<sup>jωt</sup> dropped: phasors' }, value: 'rot' }, A: ['V<sub>1</sub>', 0, 5, .1, 3], a: ['φ<sub>1</sub>', -180, 180, 5, 0, '°'], B: ['V<sub>2</sub>', 0, 5, .1, 4], b: ['φ<sub>2</sub>', -180, 180, 5, -90, '°'] },
+  draw(g, t, p) {
+    const { C } = g, k = 18, cx = 215, cy = 200, u = (1.1 * t) % (2 * TAU), rot = p.view === 'rot', w = rot ? u : 0, [S, s] = sum(p);
+    // the real axis points up, so that the real part can be carried over to the time axes
+    const P = (m, a) => [cx - k * m * Math.sin(a), cy - k * m * Math.cos(a)];
+    g.arrow(cx, cy + 190, cx, cy - 192, C.grey, 1.4); g.arrow(cx + 190, cy, cx - 192, cy, C.grey, 1.4); g.text('Re', cx + 8, cy - 186, { size: 17, color: C.grey }); g.text('Im', cx - 186, cy + 18, { size: 17, color: C.grey }); g.circle(cx, cy, k * S, null, C.light, 1.2);
+    const p1 = P(p.A, p.a * rad + w), q = P(p.B, p.b * rad + w), r = P(S, s + w), end = [q[0] + p1[0] - cx, q[1] + p1[1] - cy];
+    if (p.B > 0 && p.A > 0) { g.line([p1, end], C.orange, 1.6, [5, 5]); g.line([q, end], C.blue, 1.6, [5, 5]); }
+    if (p.A > 0) g.arrow(cx, cy, ...p1, C.blue, 3.4); if (p.B > 0) g.arrow(cx, cy, ...q, C.orange, 3.4); if (p.A > 0 && p.B > 0) g.arrow(cx, cy, ...r, C.red, 4.4);
+    const nm = (m, a, n, c) => { if (m > .3) { const z = P(m + 1.1, a); g.text(n, z[0], z[1], { math: true, align: 'center', color: c, size: 21 }); } }; nm(p.A, p.a * rad + w, 'V_1', C.blue); nm(p.B, p.b * rad + w, 'V_2', C.orange); if (p.A > 0 && p.B > 0) nm(S, s + w, 'V', C.red);
+    if (rot) { const R = 172, e = 2.62; g.arc(cx, cy, R, 2.2, e, C.grey, 2); g.arrow(cx + R * Math.cos(e), cy - R * Math.sin(e), cx + R * Math.cos(e + .1), cy - R * Math.sin(e + .1), C.grey, 2.4); g.text('ω', cx + (R + 17) * Math.cos(2.4), cy - (R + 17) * Math.sin(2.4), { math: true, color: C.grey, align: 'center' }); }
+    const x = g.axes(470, 20, 470, 360, [0, 2 * TAU], [-10, 10], 'ωt', 'v'); x.plot((v) => p.A * Math.cos(v + p.a * rad), C.blue, 2); x.plot((v) => p.B * Math.cos(v + p.b * rad), C.orange, 2); if (p.A > 0 && p.B > 0) x.plot((v) => S * Math.cos(v + s), C.red, 3.4);
+    [['π', .5], ['2π', 1], ['3π', 1.5], ['4π', 2]].forEach(([n, m]) => x.tick(m * TAU, n)); x.cursor(u);
+    const v = S * Math.cos(s + u); if (rot) g.line([r, x.at(u, v)], C.red, 1.3, [5, 5]); x.dot(u, p.A * Math.cos(u + p.a * rad), C.blue); x.dot(u, p.B * Math.cos(u + p.b * rad), C.orange); if (p.A > 0 && p.B > 0) x.dot(u, v, C.red);
+  },
+  info: (p) => { const [S, s] = sum(p), f = (m, a) => `${m}∠${(a + '').replace('-', '−')}°`; return `${f(p.A, p.a)} + ${f(p.B, p.b)} = <b>${S.toFixed(2)}∠${S > .005 ? deg(s) : '0°'}</b>${p.view === 'rot' ? '. The real part of each rotating arrow is its sinusoid. All arrows turn together: lengths and angles between them never change.' : '. Without the common rotation the arrows stand still: these are the phasors. The sinusoids are the same as before.'}`; },
+});
+</script>
+</body>
+</html>

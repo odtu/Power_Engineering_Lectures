@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review — EE464</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE464" data-cname="Static Power Conversion-II" data-topic="Review" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE464</div>
+    <div class="cname">Static Power Conversion-II</div>
+    <div class="topic">Review</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee464">keysan.me/ee464</a></span></div>
+</section>
+
+<section class="slide" data-title="What we did last semester?">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>What we did last semester?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Line Commutated Rectifiers </li>
+        <li class="t2" data-step="2"> Diode Rectifiers </li>
+        <li class="t2" data-step="3"> Thyristor Rectifiers </li>
+        <li class="t1" data-step="4"> DC/DC Converters </li>
+        <li class="t2" data-step="5"> Buck Converter </li>
+        <li class="t2" data-step="6"> Boost Converter </li>
+        <li class="t2" data-step="7"> Buck/Boost Converter </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>EE463 covered two families of converters. <strong>Line-commutated rectifiers</strong> turn the 50 Hz grid into dc with diodes or thyristors, and the grid voltage itself turns the devices off. <strong>DC/DC converters</strong> use transistors that switch at tens of kilohertz and higher, and the duty ratio sets the output voltage.</p>
+    <p>EE464 builds on both. The isolated supplies of the next lecture are the buck, boost and buck-boost converters with a transformer inside, and their input is usually a rectifier. Make sure that you can draw the circuits, the inductor voltage and the inductor current of these three converters without help.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Fundamental Definitions">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Fundamental Definitions</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> RMS (Root Mean Square) </li>
+        <li class="t1" data-step="2"> Distortion Factor </li>
+        <li class="t1" data-step="3"> Displacement Power Factor </li>
+        <li class="t1" data-step="4"> (True) Power Factor </li>
+        <li class="t1" data-step="5"> THD (Total Harmonic Distortion) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>RMS:</strong> <span class="tex">V_{rms}=\sqrt{\frac{1}{T}\int_0^T v^2\,dt}</span>, the dc value that heats a resistor equally.</li>
+    <li><strong>Distortion factor:</strong> <span class="tex">DF = I_{s1}/I_s</span>, the share of the fundamental in the rms current.</li>
+    <li><strong>Displacement power factor:</strong> <span class="tex">DPF=\cos\varphi_1</span>, with <span class="tex">\varphi_1</span> the angle between the voltage and the <em>fundamental</em> of the current.</li>
+    <li><strong>True power factor:</strong> <span class="tex">PF=P/S=DF\cdot DPF</span> for a sinusoidal voltage.</li>
+    <li><strong>THD:</strong> <span class="tex">THD=\sqrt{I_s^2-I_{s1}^2}/I_{s1}</span>, so <span class="tex">DF=1/\sqrt{1+THD^2}</span>.</li>
+    </ul>
+    <p>The usual mistake is to write <span class="tex">PF=\cos\varphi</span>. A diode rectifier has <span class="tex">DPF</span> close to 1 and still a poor power factor, because its current is distorted.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line Frequency Diode Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Line Frequency Diode Rectifiers</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/rectifier_block.svg" alt="Line Frequency Diode Rectifiers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This block stands for every diode rectifier with a capacitor filter, single-phase or three-phase. The capacitor keeps <span class="tex">v_d</span> close to the peak of the ac voltage. The diodes conduct only during the short time in which the ac voltage is higher than <span class="tex">v_d</span>.</p>
+    <p>The result is a smooth dc voltage, but a line current <span class="tex">i_s</span> made of short, tall pulses. It cannot control the output voltage, and power flows only from the ac side to the dc side. Both limits return later in this course: PFC circuits repair the current, and active rectifiers allow both power directions.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Half Wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">N-Phase Generalized Form</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/n_phase_half_bridge.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All cathodes are connected, so the diode with the highest phase voltage conducts. As soon as another phase becomes higher, its diode turns on and puts a negative voltage across the first one, which turns off. The output is the upper envelope of the phase voltages:</p>
+    <p><span class="tex d">v_o=\max(v_1,v_2,\dots,v_m)</span></p>
+    <p>With <span class="tex">m</span> phases each diode conducts for <span class="tex">360°/m</span>, and the output has <span class="tex">m</span> pulses per period. More phases give a higher average and a smaller ripple.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Half Wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Voltage Waveforms</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_half_bridge_voltage.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For three phases each diode conducts for 120°. The changeover points <span class="tex">t_1</span>, <span class="tex">t_2</span>, <span class="tex">t_3</span> are where two phase voltages cross, 30° after the zero crossing of the phase that takes over. These are the <strong>natural commutation points</strong>; the firing angle of a thyristor rectifier is counted from them.</p>
+    <p>The output pulsates three times per period, between <span class="tex">\hat V</span> at the peak and <span class="tex">\hat V\cos 60°=\hat V/2</span> at the crossing points. The load current returns through the neutral wire, so every phase current is a one-directional pulse with a dc component. That saturates transformers, which is one reason why the bridge is preferred.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Half Wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Average Voltage?</p>
+      <p class="t1" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{2 \pi} V_{rms}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Average one pulse of 120°, with the time origin at the peak of the phase voltage:</p>
+    <p><span class="tex d">V_{dc}=\frac{3}{2\pi}\int_{-\pi/3}^{\pi/3}\sqrt2\,V_{rms}\cos\theta\,d\theta=\frac{3\sqrt6}{2\pi}V_{rms}=1.17\,V_{rms}</span></p>
+    <p>Here <span class="tex">V_{rms}</span> is the <em>phase</em> voltage. A 230 V phase voltage gives 269 V. In the general case with <span class="tex">m</span> phases, replace <span class="tex">\pi/3</span> by <span class="tex">\pi/m</span>: <span class="tex">V_{dc}=\hat V\,\frac{m}{\pi}\sin\frac{\pi}{m}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_full_bridge.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The bridge is two half-wave rectifiers in series. The upper group (<span class="tex">D_1</span>, <span class="tex">D_3</span>, <span class="tex">D_5</span>) connects the highest phase to the positive rail. The lower group (<span class="tex">D_4</span>, <span class="tex">D_6</span>, <span class="tex">D_2</span>) connects the lowest phase to the negative rail. The load therefore sees the largest line-to-line voltage.</p>
+    <p>The diodes are numbered in the order in which they start to conduct, one every 60°. Two diodes always conduct, one from each group and never both of the same leg. <span class="tex">L_s</span> is the source inductance; it makes the changeover between two diodes take a finite time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Can you draw the voltage and current waveforms?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_diode_voltage.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper envelope is <span class="tex">v_{Pn}</span>, the positive rail measured from the neutral. The lower envelope is <span class="tex">v_{Nn}</span>, the negative rail. The dc voltage is the vertical distance between them, <span class="tex">v_d=v_{Pn}-v_{Nn}</span>.</p>
+    <p>For the current of phase a: with a smooth dc current <span class="tex">I_d</span>, <span class="tex">i_a=+I_d</span> for the 120° in which <span class="tex">v_{an}</span> is the highest phase, <span class="tex">-I_d</span> for the 120° in which it is the lowest, and zero for the two gaps of 60° between them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Can you draw the voltage and current waveforms?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_diode_voltage2.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The lower plot shows the distance between the two envelopes. Two groups with three pulses each, shifted by 60°, give <strong>six pulses</strong> per period. Each pulse is a piece of a line-to-line voltage around its peak <span class="tex">\sqrt2V_{LL}</span>.</p>
+    <p>The ripple is small: <span class="tex">v_d</span> moves between <span class="tex">\sqrt2V_{LL}</span> and <span class="tex">\sqrt2V_{LL}\cos30°=0.866\sqrt2V_{LL}</span>. Area A, from <span class="tex">-\pi/6</span> to <span class="tex">\pi/6</span>, is one full pulse, so it is enough for the average. The lowest ripple frequency is <span class="tex">6\times50=300</span> Hz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Diode Bridge, live">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Diode Bridge, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_rectifier_explorer.html?embed" title="3-phase diode rectifier explorer" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move the angle slider or step through the six intervals. Check three things. The conducting upper diode belongs to the highest phase, the lower one to the lowest phase, and only one diode changes at each 60° step.</p>
+    <p>With <span class="tex">L_s=0</span> and a smooth load current the line current has a THD of 31% and contains only the harmonics <span class="tex">6k\pm1</span>. Then increase <span class="tex">L_s</span>. The commutation now takes an overlap angle, the average voltage drops by <span class="tex">\frac{3}{\pi}\omega L_sI_d</span>, and the harmonics become smaller because the edges of the current are no longer vertical.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Average voltage?</p>
+      <p class="t1" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{ \pi} V_{ph}</span></p>
+      <p class="t2" data-step="1">or</p>
+      <p class="t1" data-step="2"><span class="tex">V_{dc}= \dfrac{3\sqrt{2}}{ \pi} V_{l-l} = 1.35 V_{l-l}</span></p>
+      <p class="t2" data-step="2">=540 Vdc for a 400 V grid</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Average one pulse of 60° around the peak of the line-to-line voltage:</p>
+    <p><span class="tex d">V_{dc}=\frac{3}{\pi}\int_{-\pi/6}^{\pi/6}\sqrt2V_{LL}\cos\theta\,d\theta=\frac{3\sqrt2}{\pi}V_{LL}=1.35\,V_{LL}</span></p>
+    <p>With <span class="tex">V_{LL}=\sqrt3V_{ph}</span> this is <span class="tex">\frac{3\sqrt6}{\pi}V_{ph}=2.34V_{ph}</span>, twice the half-wave value. A 400 V grid gives 540 V. With a large capacitor and light load the output rises towards the peak, <span class="tex">\sqrt2\cdot400=566</span> V, so choose the ratings for that value.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Half-bridge Tyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Half-bridge Tyristor Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A13_half_wave_thyristor.svg" alt="Three-phase half-wave thyristor rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the three-phase <strong>half-wave</strong> rectifier with thyristors in place of the diodes. A thyristor needs two things to turn on: a positive voltage from anode to cathode, and a gate pulse. Delaying the pulse beyond the natural commutation point delays the changeover.</p>
+    <p>Until the pulse arrives, the previous phase continues to conduct, although its voltage is no longer the highest. The gate cannot turn a thyristor off. It turns off because the next thyristor puts a reverse voltage across it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Half-bridge Tyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Half-bridge Tyristor Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Average Voltage?</p>
+      <p class="t1"><span class="tex">V_{dc(\alpha)}= \dfrac{3\sqrt{6}}{2 \pi} V_{ph,rms} cos (\alpha)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The conduction interval keeps its length of 120° but starts <span class="tex">\alpha</span> later, so the limits of the integral shift:</p>
+    <p><span class="tex d">V_{dc}(\alpha)=\frac{3}{2\pi}\int_{-\pi/3+\alpha}^{\pi/3+\alpha}\sqrt2V_{ph}\cos\theta\,d\theta=\frac{3\sqrt6}{2\pi}V_{ph}\cos\alpha</span></p>
+    <p>This holds for continuous load current, for example with a large inductor. With a purely resistive load <span class="tex">v_o</span> cannot become negative. The current is then interrupted for <span class="tex">\alpha&gt;30°</span> and the formula no longer applies.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Tyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Full-bridge Tyristor Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_thyristor.svg" alt="Full-bridge Tyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The circuit and the numbering are those of the diode bridge. The gate pulses follow in the order <span class="tex">T_1, T_2,\dots,T_6</span> with 60° between them, so <span class="tex">T_1</span> comes 60° after <span class="tex">T_6</span> and 60° before <span class="tex">T_2</span>.</p>
+    <p>Two thyristors must conduct at the same time. At start-up neither of them conducts, so each thyristor receives either a pulse longer than 60° or a second pulse 60° after the first. The current source <span class="tex">I_d</span> represents a load with a large inductor. The current <span class="tex">I_d</span> cannot reverse, because thyristors conduct in one direction only.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3phase_thyristor_0.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=0</span> the thyristors fire at the natural commutation points and the bridge behaves like the diode bridge. The thick line is <span class="tex">v_d</span>, the thin ones are the line-to-line voltages, and area A is one 60° pulse.</p>
+    <p><span class="tex d">V_d=1.35V_{LL}\cos\alpha</span></p>
+    <p>For a 400 V grid <span class="tex">V_{d}=540</span> V, the highest value that this circuit can give.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_30.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=30°</span> every pulse starts 30° later. The voltage follows the old line-to-line voltage downwards and then jumps up to the next one. The pulse is now a piece of the sine from its peak down to half of the peak.</p>
+    <p>The average is <span class="tex">540\cos30°=468</span> V. The displacement factor of the line current falls by the same <span class="tex">\cos\alpha</span>, because the current blocks shift with the firing pulses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_60.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=60°</span> the voltage just reaches zero at the end of each pulse. The average is <span class="tex">540\cos60°=270</span> V.</p>
+    <p>This is a border. Up to 60° the voltage is always positive, and a resistive load gives the same waveform as an inductive one. Beyond 60° the voltage would become negative, which is possible only if an inductive load keeps the current flowing. With a resistor the current stops at zero instead.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_90.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=90°</span> the positive and the negative area of each pulse are equal, so <span class="tex">V_d=0</span>. The current <span class="tex">I_d</span> still flows, but no average power reaches the load.</p>
+    <p>The energy only moves back and forth between grid and inductor. The grid supplies pure reactive power: the fundamental of the line current lags the voltage by 90°. This is the border between rectifier and inverter operation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_120.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=120°</span> the average is <span class="tex">540\cos120°=-270</span> V. The current keeps its direction, so the power <span class="tex">V_dI_d</span> is negative: it flows from the dc side to the grid. This is <strong>inverter operation</strong>.</p>
+    <p>It needs a source on the dc side that pushes the current, for example a dc machine that brakes with reversed field, or a dc transmission line. A passive load cannot stay in this state.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_150.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=150°</span> the average is <span class="tex">540\cos150°=-468</span> V. The waveform is the mirror image of the one at 30°.</p>
+    <p>Compare the pairs 30° and 150°, 60° and 120°: equal magnitudes and opposite signs. The displacement factor is <span class="tex">\cos\alpha</span> in both cases, and the converter takes lagging reactive power from the grid as a rectifier <em>and</em> as an inverter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_180.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p>s</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=180°</span> the formula gives <span class="tex">-540</span> V, the largest negative value. This point exists only on paper.</p>
+    <p>After a thyristor stops conducting it needs some negative voltage for a time <span class="tex">t_q</span> before it can block again. At 180° that time is zero. The old thyristor would start to conduct again, and the dc side would be short-circuited through the bridge. This is a <strong>commutation failure</strong>. Real inverters keep a margin, so <span class="tex">\alpha</span> stays below about 150° to 160°.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Firing Angle, live">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Firing Angle, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a13_firing_angle.html?embed" title="Output voltage and firing angle" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper plot shows both rails against the neutral, the lower one their difference <span class="tex">v_d</span> with its average (dashed). Drag <span class="tex">\alpha</span> slowly from 0° to 180° and follow the red point on the cosine curve.</p>
+    <p>Watch the bridge on the right. The order of the thyristors never changes, only the moment of the changeover does. The current always leaves through the upper rail, also when the shaded area turns red and <span class="tex">V_d</span> is negative. At 90° the blue and red areas cancel.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC/DC Converters">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>DC/DC Converters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Buck Converter </li>
+        <li class="t1"> Boost Converter </li>
+        <li class="t1"> Buck-Boost Converter </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three basic converters use the same four parts: one transistor, one diode, one inductor and one capacitor. Only the position of the inductor differs.</p>
+    <ul>
+    <li><strong>Buck:</strong> inductor at the output, <span class="tex">V_o&lt;V_d</span>.</li>
+    <li><strong>Boost:</strong> inductor at the input, <span class="tex">V_o&gt;V_d</span>.</li>
+    <li><strong>Buck-boost:</strong> inductor between switch and diode, any magnitude, inverted polarity.</li>
+    </ul>
+    <p>One rule solves all of them: in steady state the average voltage of an inductor and the average current of a capacitor are zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Can you plot the schematic?</p>
+      <p class="t2" data-step="1"><a href="https://www.plexim.com/academy/power-electronics/buck-conv" target="_blank" rel="noopener">Buck Converter Simulation</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/step_down_low_pass.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1</strong> gives the schematic. The switch and the diode chop the input into a rectangular voltage <span class="tex">v_{oi}</span>: it is <span class="tex">V_d</span> while the switch is on and 0 while the diode conducts. The <span class="tex">LC</span> filter passes the average and removes the switching frequency.</p>
+    <p>The diode is not optional. When the switch opens, the inductor current must continue, and the diode gives it a path. Without it the voltage across the switch would rise until the switch fails.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 class="t2">Operating Modes (CCM)</h3>
+      <p>CCM: Continuous Conduction Mode</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_converter_voltages.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>While the switch is on, <span class="tex">v_L=V_d-V_o</span> is positive and the current rises. While it is off, <span class="tex">v_L=-V_o</span> and the current falls. In steady state the current returns to its start value after one period, so area A equals area B:</p>
+    <p><span class="tex d">(V_d-V_o)\,t_{on}=V_o\,t_{off}</span></p>
+    <p>In continuous conduction mode the inductor current never reaches zero. Its average is the load current, because the capacitor carries no average current. CCM ends when <span class="tex">I_o=\Delta i_L/2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_converter_explorer.html?embed" title="Buck converter explorer" allowfullscreen style="--z:0.85"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With <span class="tex">V_d=24</span> V and <span class="tex">D=0.5</span> the output is 12 V. Change <span class="tex">D</span> and see that areas A and B stay equal. Now increase <span class="tex">R</span>. The output voltage does not change at first; only the current moves down.</p>
+    <p>At the boundary (0.6 A for these values) the inductor current touches zero. Beyond it the converter is in DCM: a third interval without current appears and <span class="tex">V_o</span> rises above <span class="tex">DV_d</span>. The current no longer depends on <span class="tex">D</span> alone, but on <span class="tex">R</span>, <span class="tex">L</span> and <span class="tex">f_s</span> too.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1"><span class="tex">V_o = D V_d</span></div>
+      <p class="t2" data-step="2">Neglecting losses</p>
+      <div class="callout" data-step="2"><span class="tex">I_o = I_d/D</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the equal areas give <span class="tex">(V_d-V_o)D=V_o(1-D)</span>, so <span class="tex">V_o=DV_d</span>. The output is the average of the switch-node voltage.</p>
+    <p><strong>Click 2:</strong> without losses the input power equals the output power, <span class="tex">V_dI_d=V_oI_o</span>, so <span class="tex">I_o=I_d/D</span>. The converter is a dc transformer with the ratio <span class="tex">D</span>: the voltage goes down, the current goes up. <span class="tex">I_d</span> is the <em>average</em> input current. The instantaneous one is chopped, which is why a buck converter needs an input capacitor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Ripple">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Voltage Ripple</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{(1-D) T_s^2 }{8LC}</span></p>
+      <p class="t2" data-step="2"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{\pi^2 (1-D) }{2} {\bigg(\dfrac{f_c}{f_s}\bigg)}^2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The capacitor takes the ripple of the inductor current. The charge above the average is a triangle with the height <span class="tex">\Delta i_L/2</span> and the base <span class="tex">T_s/2</span>:</p>
+    <p><span class="tex d">\Delta V_o=\frac{\Delta Q}{C}=\frac{\Delta i_LT_s}{8C},\qquad \Delta i_L=\frac{V_o(1-D)T_s}{L}</span></p>
+    <p>Together they give <strong>click 1</strong>. <strong>Click 2</strong> uses the corner frequency <span class="tex">f_c=\frac{1}{2\pi\sqrt{LC}}</span>. If <span class="tex">f_c</span> is 100 times lower than <span class="tex">f_s</span> and <span class="tex">D=0.5</span>, the ripple is 0.025%. The load does not appear in CCM. In practice the series resistance of the capacitor often adds more ripple than this formula.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_converter.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inductor is in series with the source. While the switch is on, the inductor charges from <span class="tex">V_d</span>, the diode blocks and the capacitor alone feeds the load. While the switch is off, source and inductor in series push current through the diode into the output.</p>
+    <p>The output can only be higher than the input. If the switch never closes, the diode still connects the output to the source, so <span class="tex">V_o=V_d</span>. For the same reason a boost converter cannot limit a short circuit at its output.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_on_off_voltage.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Switch on: <span class="tex">v_L=V_d</span>, the current rises. Switch off: <span class="tex">v_L=V_d-V_o</span>, which is negative because <span class="tex">V_o&gt;V_d</span>, and the current falls. Again areas A and B are equal.</p>
+    <p>Look at the two small circuits below the waveforms. The inductor current is the <em>input</em> current. It is continuous, which is good for the source. The output receives current only during <span class="tex">t_{off}</span>, so the capacitor of a boost converter works harder than that of a buck converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Boost Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Boost Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/boost_converter_explorer.html?embed" title="Boost converter explorer" allowfullscreen style="--z:0.85"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With 24 V and <span class="tex">D=0.5</span> the output is 48 V. Compare the inductor current with the dashed <span class="tex">I_o</span>: the average inductor current is <span class="tex">I_o/(1-D)</span>, twice the load current here.</p>
+    <p>Raise <span class="tex">D</span> towards 0.9. The ideal output rises without limit, but the current rises as well. In a real circuit the losses in the inductor resistance limit the useful ratio to about 4 or 5. Then increase <span class="tex">R</span> until the converter enters DCM and see how the voltage climbs at light load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">V_d t_{on} + (V_d-V_o)t_{off}=0</span></p>
+      <p class="t1" data-step="2"><span class="tex">\dfrac{V_o}{V_d} = \dfrac{T_s}{t_{off}} = \dfrac{1}{1-D}</span></p>
+      <p class="t1" data-step="3"><span class="tex">\dfrac{I_o}{I_d} = (1-D)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1</strong> is the volt-second balance of the inductor. <strong>Click 2</strong> solves it: <span class="tex">V_dT_s=V_ot_{off}</span>, so <span class="tex">V_o=V_d/(1-D)</span>. <strong>Click 3</strong> follows from equal powers: <span class="tex">I_o=(1-D)I_d</span>.</p>
+    <p>Example: 24 V to 48 V needs <span class="tex">1-D=0.5</span>. A load of 1 A then draws 2 A from the source. The switch must block <span class="tex">V_o</span>, not <span class="tex">V_d</span>, and it carries the full input current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck-Boost Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_boost.svg" alt="Buck-Boost Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1"><a href="https://www.plexim.com/academy/power-electronics/buckboost-conv" target="_blank" rel="noopener">Plexim Simulation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inductor never connects source and load at the same time. It first takes energy from the source and then passes it to the output. This is the <strong>indirect</strong> energy transfer that the flyback converter uses.</p>
+    <p>Follow the inductor current: it always flows downwards. When the switch opens, the current returns from the bottom through load and capacitor and up through the diode. Therefore the lower output terminal is positive, and the output polarity is inverted.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck-Boost Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Operating Modes</h3>
+      <p class="t2" data-step="1">Switch is ON (Inductor Charges)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A13_buckboost_on.svg" alt="Buck-boost converter, switch on: the source charges the inductor, the capacitor feeds the load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Switch on: the source lies directly across the inductor, <span class="tex">v_L=V_s</span>, and <span class="tex">I_L</span> rises linearly. The diode has the reverse voltage <span class="tex">V_s+V_o</span> and blocks, so it is left out of the drawing.</p>
+    <p>The load is separated from the source. The capacitor feeds it: <span class="tex">I_C</span> leaves the lower, positive plate and flows up through the load, which slowly discharges the capacitor. The red lines show two separate current loops that do not affect each other.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck-Boost Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Operating Modes</h3>
+      <p class="t2" data-step="1">Switch is OFF (Inductor Discharges)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A13_buckboost_off.svg" alt="Buck-boost converter, switch off: the inductor feeds the capacitor and the load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Switch off: the source is disconnected. The inductor current keeps its direction, downwards, and now closes through the capacitor and the load and back through the diode (drawn as a wire). The inductor voltage reverses to <span class="tex">v_L=-V_o</span>, so the current falls.</p>
+    <p>During this time the inductor feeds the load and recharges the capacitor. <span class="tex">I_C</span> has turned round compared with the previous slide. Over one period the two charges are equal.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck-Boost Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_boost_converter_explorer.html?embed" title="Buck-boost converter explorer" allowfullscreen style="--z:0.85"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With 24 V and <span class="tex">D=0.5</span> the magnitude of the output is 24 V. Below <span class="tex">D=0.5</span> it is smaller than the input, above it is larger.</p>
+    <p>Look at the switch voltage: in the off state the switch blocks <span class="tex">V_d+V_o</span>, more than in the buck or the boost converter. The source gives current only in the on interval, and the load side receives current only in the off interval. Both sides are pulsed, so both need good capacitors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>Buck-Boost Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Output Voltage</p>
+      <div class="callout" data-step="1"><span class="tex">V_o = \dfrac{D}{(1-D)} V_d</span></div>
+      <p class="t2" data-step="1">Notice the reverse polarity of Vo in the circuit</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Volt-second balance: <span class="tex">V_dD=V_o(1-D)</span>, so <span class="tex">V_o=\frac{D}{1-D}V_d</span>. The ratio equals that of a buck converter (<span class="tex">D</span>) followed by a boost converter (<span class="tex">\frac{1}{1-D}</span>).</p>
+    <p><span class="tex">V_o</span> is a positive number here, because the circuit already shows + at the lower terminal. Measured against the common input terminal, the output is negative. Examples: <span class="tex">D=0.25</span> gives <span class="tex">V_d/3</span>, <span class="tex">D=0.75</span> gives <span class="tex">3V_d</span>. This formula with an additional turns ratio is the flyback converter of the next lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="EE464">
+  <div class="sh"><div><div class="kicker"><b>Review</b></div><h2>EE464</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20260222000259id_/http://legendsrevealed.com/entertainment/wp-content/uploads/2015/10/future-continued.jpg" alt="EE464" style="--w:100%"><a class="credit" href="http://legendsrevealed.com/entertainment/wp-content/uploads/2015/10/future-continued.jpg" target="_blank" rel="noopener">legendsrevealed.com (Internet Archive)</a></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t1"> Ćuk Converter </li>
+        <li class="t1"> SEPIC Converter </li>
+        <li class="t1"> Flyback Converter </li>
+        <li class="t1"> Resonant Converters </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These topologies come next. The Ćuk and SEPIC converters use two inductors and a coupling capacitor. Both can step up and down; the Ćuk output is inverted like that of the buck-boost, the SEPIC output is not. The flyback converter adds galvanic isolation. Resonant converters shape voltage or current into sine pieces, so that the transistors switch at zero voltage or zero current and lose less energy at high frequency.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE464 · Review</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_review.html">keysan.me/presentations/ee464_review.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE464 Static Power Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

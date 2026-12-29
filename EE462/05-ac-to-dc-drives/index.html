@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC to DC Drives — EE462</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE462" data-cname="Utilization of Electric Energy" data-topic="AC to DC Drives" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE462</div>
+    <div class="cname">Utilization of Electric Energy</div>
+    <div class="topic">AC to DC Drives</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee462">keysan.me/ee462</a></span></div>
+</section>
+
+<section class="slide" data-title="Review">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Review</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Half-wave Controlled Rectifier?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/A08_half_wave.svg" alt="Half-wave controlled rectifier: circuit, gate pulse and output voltage" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> One thyristor in series with a resistive load. The thyristor blocks until it gets a gate pulse at the angle <span class="tex">\alpha</span>, and it turns off when the current reaches zero at <span class="tex">\pi</span>.</p>
+    <p><strong>Click 2.</strong> The average output voltage is</p>
+    <p><span class="tex d">V_o=\frac{1}{2\pi}\int_\alpha^\pi\sqrt2V_s\sin\omega t\,d(\omega t)=\frac{\sqrt2V_s}{2\pi}(1+\cos\alpha)</span></p>
+    <p>For 230 V and <span class="tex">\alpha=60°</span> this is 77.6 V. The angle changes the voltage from <span class="tex">0.45V_s</span> to zero.</p>
+    <p>The circuit is a bad choice for a drive: one pulse per period gives a large ripple, and the supply current has a dc component, which saturates transformers.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="1-Ph AC Input DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>1-Ph AC Input DC Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">Single Phase Full-wave Rectifier</h3>
+      <p class="t2" data-step="1">Reference <a href="http://onlinelibrary.wiley.com/book/10.1002/9781118524336" target="_blank" rel="noopener">Ch11</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/single_phase_full_wave.svg" alt="1-Ph AC Input DC Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Four thyristors in a bridge. <span class="tex">T_1</span> and <span class="tex">T_2</span> conduct together in one half cycle, <span class="tex">T_3</span> and <span class="tex">T_4</span> in the other. The dc current <span class="tex">I_d</span> always leaves at the top. The bridge connects the source to the load directly or crossed.</p>
+    <p>The constant current source stands for a motor with a large inductance. This simplification keeps the current constant during the whole period, so there is always one pair that conducts.</p>
+    <p>A thyristor turns on with a gate pulse, but only if its voltage is positive. It turns off when the other pair takes over its current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Full-wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Single Phase Full-wave Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_full_wave2.svg" alt="Single Phase Full-wave Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Upper part, the output voltage. Before <span class="tex">\alpha</span> the pair 3, 4 still conducts, although the source voltage has already changed its sign. The current is constant and has no other path, so <span class="tex">v_d=-v_s</span> is negative. At <span class="tex">\alpha</span> the pair 1, 2 is fired and <span class="tex">v_d</span> jumps to <span class="tex">+v_s</span>.</p>
+    <p>The hatched area <span class="tex">A_\alpha</span> is the voltage-time area that is lost compared with a diode bridge.</p>
+    <p>Lower part: the source current is a square wave with amplitude <span class="tex">I_d</span>. It changes its sign at <span class="tex">\alpha</span> and at <span class="tex">\pi+\alpha</span>, so it lags the voltage by <span class="tex">\alpha</span>. The numbers at the bottom name the conducting pair.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Full-wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Single Phase Full-wave Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">V_d = \dfrac{1}{\pi} \int_{\alpha}^{\pi + \alpha} \sqrt{2}V_s sin(\omega t) d(\omega t)</span></p>
+      <p class="t1" data-step="1"><span class="tex">V_d = \dfrac{2\sqrt{2}}{\pi} V_s cos (\alpha)</span></p>
+      <p class="t1" data-step="2"><span class="tex">V_d = 0.9 V_s cos (\alpha)</span></p>
+      <p class="t3" data-step="2">Ref: Mohan Chapter-6: Single Phase Converters</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Average the voltage over one interval of length <span class="tex">\pi</span>, from <span class="tex">\alpha</span> to <span class="tex">\pi+\alpha</span>:</p>
+    <p><span class="tex d">\int_\alpha^{\pi+\alpha}\sin x\,dx=\cos\alpha-\cos(\pi+\alpha)=2\cos\alpha</span></p>
+    <p><strong>Click 1.</strong> This gives <span class="tex">V_d=\dfrac{2\sqrt2}{\pi}V_s\cos\alpha</span>.</p>
+    <p><strong>Click 2.</strong> The factor is 0.9. For 230 V and <span class="tex">\alpha=0</span>: 207 V. For <span class="tex">\alpha=60°</span>: 103.5 V.</p>
+    <p>The formula is valid only for continuous current. With a resistive load the negative parts are missing, and the result is <span class="tex">0.45V_s(1+\cos\alpha)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Full-wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Single Phase Full-wave Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/Vd_full_wave_rectifier.svg" alt="Single Phase Full-wave Rectifier" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t3">Ref: Mohan Chapter-6: Single Phase Converters</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The curve is a cosine.</p>
+    <ul>
+    <li><strong>Below 90°:</strong> <span class="tex">V_d&gt;0</span> and <span class="tex">I_d&gt;0</span>. Power flows from the ac side to the dc side: rectifier.</li>
+    <li><strong>At 90°:</strong> the average is zero.</li>
+    <li><strong>Above 90°:</strong> <span class="tex">V_d&lt;0</span>, but the current keeps its direction because of the thyristors. The power is negative and flows to the ac side: inverter.</li>
+    </ul>
+    <p>Inverter operation needs a dc source that drives the current against <span class="tex">V_d</span>, for example a motor with reversed back emf. A passive load cannot do it.</p>
+    <p>In practice the angle stays below about 160°. The thyristors need the rest of the half cycle to turn off.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Firing Angle, live">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Firing Angle, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a08_thyristor_bridge.html?embed&amp;ph=1&amp;a=45" title="Firing Angle, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move the angle and watch three things.</p>
+    <ul>
+    <li>The conducting pair and the red current path change at <span class="tex">\alpha</span> and <span class="tex">\pi+\alpha</span>. The direction through <span class="tex">I_d</span> never changes.</li>
+    <li>The violet area below the axis grows with <span class="tex">\alpha</span>. At 90° both areas are equal and <span class="tex">V_d=0</span>. Above 90° the average is negative.</li>
+    <li>The supply current is always a square wave of the same height. It only moves to the right. At 90° it is a quarter period behind the voltage: the converter takes only reactive power from the grid.</li>
+    </ul>
+    <p>The active power is <span class="tex">V_dI_d</span>, so a drive at low speed has a poor displacement factor <span class="tex">\cos\alpha</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Full-wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Single Phase Full-wave Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 class="t2">Harmonics on the Source Side</h3>
+      <p class="t3">Fourier expansion of a square wave</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_rectifier_harmonics.svg" alt="Single Phase Full-wave Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A square wave of height <span class="tex">I_d</span> contains only odd harmonics, and their amplitude falls as <span class="tex">1/h</span>:</p>
+    <p><span class="tex d">I_{s1}=\frac{2\sqrt2}{\pi}I_d=0.9\,I_d,\qquad I_{sh}=\frac{I_{s1}}{h},\quad h=3,5,7,\ldots</span></p>
+    <p>The third harmonic is 33 % and the total distortion (THD) is 48 %.</p>
+    <p>The fundamental lags by <span class="tex">\phi_1=\alpha</span>. The power factor has two parts, distortion and displacement:</p>
+    <p><span class="tex d">PF=\frac{I_{s1}}{I_s}\cos\phi_1=0.9\cos\alpha</span></p>
+    <p>The angle moves the whole wave but does not change its shape, so the harmonic amplitudes do not depend on <span class="tex">\alpha</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Full-wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Single Phase Full-wave Rectifier</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">with Non-zero Line Inductance (<span class="tex">L_s</span>)</p>
+      <p class="t2">Implies non-zero commutation period</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_full_wave_Ls.svg" alt="Single Phase Full-wave Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Every real supply has an inductance <span class="tex">L_s</span>, from the transformer and the lines. The current through it cannot jump from <span class="tex">-I_d</span> to <span class="tex">+I_d</span>.</p>
+    <p>After the pair 1, 2 is fired, the pair 3, 4 still carries a part of the current. All four thyristors conduct, the bridge shorts the source through <span class="tex">L_s</span>, and <span class="tex">v_d=0</span>. The source voltage appears across <span class="tex">L_s</span> and changes its current. The time until the current has moved completely is the commutation interval <span class="tex">u</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Full-wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Single Phase Full-wave Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 class="t2">Implies non-zero commutation period</h3>
+      <p class="t3">Ref: Mohan Chapter-6: Single Phase Converters</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_rectifier_commutation.svg" alt="Single Phase Full-wave Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>During <span class="tex">u</span> the source voltage lies across <span class="tex">L_s</span>:</p>
+    <p><span class="tex d">\int_\alpha^{\alpha+u}\sqrt2V_s\sin\omega t\,d(\omega t)=\omega L_s\cdot2I_d</span></p>
+    <p>The left side is the area <span class="tex">A_u</span>. This gives the commutation angle:</p>
+    <p><span class="tex d">\cos(\alpha+u)=\cos\alpha-\frac{2\omega L_sI_d}{\sqrt2V_s}</span></p>
+    <p>The output loses this area twice per period, so the average voltage falls by <span class="tex">\dfrac{2\omega L_sI_d}{\pi}</span>.</p>
+    <p>The upper plot shows the current with slopes instead of steps. Its fundamental lags by about <span class="tex">\alpha+u/2</span>. The edges are softer, so the high harmonics are smaller.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation of a Bridge, live">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Commutation of a Bridge, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/bridge_commutation_explorer.html?embed" title="Commutation of a Bridge, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This page shows the commutation of a diode bridge. It is the case <span class="tex">\alpha=0</span> of our circuit, and the mechanism is the same.</p>
+    <ul>
+    <li>Set <span class="tex">L_s=0</span>. The current is an ideal square wave and <span class="tex">u=0</span>.</li>
+    <li>Increase <span class="tex">L_s</span> or <span class="tex">I_d</span>. The interval in which all four diodes conduct becomes longer, the red area grows, and the average voltage falls.</li>
+    <li>Compare the harmonics. More inductance gives a smoother current and a lower THD.</li>
+    </ul>
+    <p>With thyristors and <span class="tex">\alpha</span> near 90°, <span class="tex">u</span> is smaller for the same current, because the commutating voltage <span class="tex">v_s</span> is higher at this instant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Application as a DC Motor Drive">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Application as a DC Motor Drive</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_thyristor_drive.svg" alt="Application as a DC Motor Drive" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The constant current source is now replaced by a real motor: inductance <span class="tex">L_d</span>, a small resistance <span class="tex">r_d</span> and the back emf <span class="tex">E_d</span>.</p>
+    <p>The current is no longer constant. It rises when <span class="tex">v_d&gt;E_d</span> and falls when <span class="tex">v_d&lt;E_d</span>. In steady state the average voltage of <span class="tex">L_d</span> is zero, therefore</p>
+    <p><span class="tex d">V_d=E_d+r_dI_d\approx E_d</span></p>
+    <p>The firing angle sets <span class="tex">V_d</span> and by this the speed. The load torque sets the current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Application as a DC Motor Drive">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Application as a DC Motor Drive</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Can you plot the waveforms?</p>
+      <p class="t2" data-step="1">Continuous Conduction Mode</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/single_phase_thyristor_drive_cont.svg" alt="Application as a DC Motor Drive" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Try the plot yourself: first <span class="tex">v_s</span>, then the firing angle, then <span class="tex">v_d</span>, then the current from <span class="tex">L_d\,di_d/dt=v_d-E_d</span>.</p>
+    <ul>
+    <li>Before <span class="tex">\alpha</span>: the old pair conducts and <span class="tex">v_d</span> is negative. The current falls.</li>
+    <li>During <span class="tex">u</span>: <span class="tex">v_d=0</span>.</li>
+    <li>After <span class="tex">\alpha+u</span>: <span class="tex">v_d</span> follows the source voltage, slightly reduced by the voltage of <span class="tex">L_s</span>. The current rises as long as <span class="tex">v_d&gt;E_d</span>. Its maximum is at the crossing of <span class="tex">v_d</span> and <span class="tex">E_d</span>.</li>
+    </ul>
+    <p>The current has its minimum just after the commutation. It stays above zero, so the conduction is continuous.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Application as a DC Motor Drive">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Application as a DC Motor Drive</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Continuous Conduction Mode</p>
+      <p class="t1"><span class="tex">V_d \approx 0.9 V_s cos (\alpha) - \dfrac{2}{\pi} \omega L_s I_{d(min)}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The formula has two terms. The first is the ideal voltage. The second is the loss from the commutation, <span class="tex">\dfrac{2}{\pi}\omega L_sI_d</span>.</p>
+    <p>The current is not constant, so which value belongs in the formula? The commutation takes place where the current has its minimum, therefore <span class="tex">I_{d(min)}</span>.</p>
+    <p>Example: 230 V, <span class="tex">\alpha=45°</span>, <span class="tex">L_s=1</span> mH, <span class="tex">I_{d(min)}=20</span> A, 50 Hz. <span class="tex">V_d\approx0.9\cdot230\cdot0.707-\dfrac2\pi\cdot0.314\cdot20=146.4-4.0=142.4</span> V.</p>
+    <p>The second term acts like a resistance, so the speed falls a little with the load. But it makes no loss.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Application as a DC Motor Drive">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Application as a DC Motor Drive</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_thyristor_drive_discont.svg" alt="Application as a DC Motor Drive" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Discontinuous Conduction Mode</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At light load the average current is small and the current reaches zero before the next firing.</p>
+    <ul>
+    <li>During the gap no thyristor conducts. The motor terminals show <span class="tex">v_d=E_d</span>, not zero.</li>
+    <li>At <span class="tex">\alpha</span> the next pair is fired. This works only if <span class="tex">v_s&gt;E_d</span> at this instant, otherwise the thyristor stays off.</li>
+    <li>There is no commutation interval, because the other pair has already turned off.</li>
+    </ul>
+    <p>The average voltage is now higher than <span class="tex">0.9V_s\cos\alpha</span>, so the speed at light load rises. The simple formula is not valid. A larger <span class="tex">L_d</span> moves the limit to smaller currents.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>3-Phase Thyristor Rectifiers</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3">Reference: Mohan Chapter 6</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_rectifier.svg" alt="3-Phase Thyristor Rectifiers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Six thyristors in three legs. The upper group <span class="tex">T_1,T_3,T_5</span> connects one phase to the point <span class="tex">P</span>, the lower group <span class="tex">T_4,T_6,T_2</span> connects one phase to <span class="tex">N</span>. At every moment one thyristor of each group conducts.</p>
+    <p>The numbers give the firing order. Every 60° the next one fires: 1, 2, 3, 4, 5, 6. Each thyristor conducts for 120°.</p>
+    <p>The thyristors that conduct together have neighbouring numbers, for example 6 and 1, then 1 and 2. When a pair starts from zero current, both need a gate pulse at the same time. Therefore the drive sends either one long pulse or two short ones 60° apart.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>3-Phase Thyristor Rectifiers</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3">Reference: Mohan Chapter 6</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_rectifier_simplified.svg" alt="3-Phase Thyristor Rectifiers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same circuit in another drawing. It shows the two groups clearly.</p>
+    <ul>
+    <li><strong>Upper group, common cathode:</strong> with diodes, the phase with the highest voltage would conduct.</li>
+    <li><strong>Lower group, common anode:</strong> with diodes, the phase with the lowest voltage would conduct.</li>
+    </ul>
+    <p>So the bridge consists of two half-wave rectifiers in series, one for the positive and one for the negative side. The output is <span class="tex">v_d=v_{Pn}-v_{Nn}</span>. The neutral point carries no current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>3-Phase Thyristor Rectifiers</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Can you plot the waveforms?</p>
+      <p class="t2">for a firing angle of 0 degrees.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With <span class="tex">\alpha=0</span> the thyristors behave like diodes. A way to draw the waveforms:</p>
+    <ol>
+    <li>Draw the three phase voltages.</li>
+    <li>Mark the highest one at each instant. This is <span class="tex">v_{Pn}</span>.</li>
+    <li>Mark the lowest one. This is <span class="tex">v_{Nn}</span>.</li>
+    <li>The distance between both is <span class="tex">v_d</span>. It has six pulses per period.</li>
+    <li>Phase <span class="tex">a</span> carries <span class="tex">+I_d</span> while it is the highest, 120° long, <span class="tex">-I_d</span> while it is the lowest, and zero in between.</li>
+    </ol>
+    <p>The angle <span class="tex">\alpha</span> is counted from the crossing of two phase voltages, the natural firing point, and not from the zero crossing of a phase. This is the most common mistake.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>3-Phase Thyristor Rectifiers</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_voltage.svg" alt="3-Phase Thyristor Rectifiers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>(a)</strong> <span class="tex">\alpha=0</span>: the thick lines are the envelopes, their distance is <span class="tex">v_d</span>.</p>
+    <p><strong>(b)</strong> Firing is delayed by <span class="tex">\alpha</span>. The old phase stays connected after the natural point, although another phase is already higher. The hatched area <span class="tex">A_\alpha</span> is the loss for one interval of 60°.</p>
+    <p><strong>(c)</strong> The current of phase <span class="tex">a</span>. The blocks are still 120° long. They only move by <span class="tex">\alpha</span>.</p>
+    <p><strong>(d)</strong> The output voltage consists of pieces of the line voltages: <span class="tex">v_{ab}</span>, <span class="tex">v_{ac}</span>, <span class="tex">v_{bc}</span>, <span class="tex">v_{ba}</span>, <span class="tex">v_{ca}</span>, <span class="tex">v_{cb}</span>, each for 60°.</p>
+    <p>The loss of average voltage is <span class="tex">A_\alpha</span> divided by <span class="tex">\pi/3</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>3-Phase Thyristor Rectifiers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_voltage2.svg" alt="3-Phase Thyristor Rectifiers" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">What is the relation between Vd and Vll?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The output is always one of the line voltages, namely the largest one. In the interval of 60° around its peak, <span class="tex">v_d=\sqrt2V_{ll}\cos x</span> with <span class="tex">x</span> from <span class="tex">-30°</span> to <span class="tex">+30°</span>.</p>
+    <p>So <span class="tex">v_d</span> moves only between <span class="tex">\sqrt2V_{ll}</span> and <span class="tex">\sqrt2V_{ll}\cos30°=1.22V_{ll}</span>. The ripple is small and has six times the line frequency, 300 Hz at 50 Hz. This is much better than the single-phase bridge, whose voltage falls to zero.</p>
+    <p>The next slide calculates the average.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>3-Phase Thyristor Rectifiers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_voltage2.svg" alt="3-Phase Thyristor Rectifiers" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">V_{do}= \dfrac{3\sqrt{2}}{\pi}V_{l-l} = 1.35 V_{l-l}</span></p>
+      <p class="t2" data-step="1"><span class="tex">V_{d\alpha}= \dfrac{3\sqrt{2}}{\pi}V_{l-l} cos (\alpha)= 1.35 V_{l-l} cos (\alpha)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Average over one interval of 60°:</p>
+    <p><span class="tex d">V_{do}=\frac{1}{\pi/3}\int_{-\pi/6}^{\pi/6}\sqrt2V_{ll}\cos x\,dx=\frac{3\sqrt2}{\pi}V_{ll}=1.35V_{ll}</span></p>
+    <p>For 400 V this is 540 V.</p>
+    <p><strong>Click 1.</strong> With the delay the interval shifts to <span class="tex">-\pi/6+\alpha\ldots\pi/6+\alpha</span>, and the integral gives the factor <span class="tex">\cos\alpha</span>. For <span class="tex">\alpha=60°</span>: 270 V.</p>
+    <p><span class="tex">V_{ll}</span> is the rms line-to-line voltage. The formula is valid for continuous current and without source inductance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_0.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\alpha=0</span>: the thyristors work like diodes. The output is the envelope of the six line voltages and <span class="tex">V_d=1.35V_{ll}</span>, the maximum.</p>
+    <p>The shaded area <span class="tex">A</span> is one interval of 60°. Its area divided by <span class="tex">\pi/3</span> is the average, the dashed line. The next slides show how this area changes with the angle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_30.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\alpha=30°</span>: each piece starts 30° later, exactly at the peak of the line voltage, and falls from there. <span class="tex">V_d=1.35\cos30°\,V_{ll}=1.17V_{ll}</span>.</p>
+    <p>The steps at the firing instants are now visible. The ripple is larger than at <span class="tex">\alpha=0</span>. The instantaneous voltage is still positive everywhere.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_60.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\alpha=60°</span>: the voltage just touches zero at the end of each interval. <span class="tex">V_d=1.35\cos60°\,V_{ll}=0.675V_{ll}</span>, half of the maximum.</p>
+    <p>This is a limit. With a resistive load the current is continuous up to 60°. Above it the voltage would become negative, and a resistive load would interrupt the current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_90.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\alpha=90°</span>: each interval has a positive and a negative part of equal area. The average is <strong>zero</strong>, but the ripple is at its maximum.</p>
+    <p>A motor drive uses this angle at standstill. The inductance must carry the current through the negative parts. The converter takes full current from the grid, but only reactive power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_120.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\alpha=120°</span>: the voltage is negative during the whole interval. <span class="tex">V_d=-0.675V_{ll}</span>.</p>
+    <p>The current still flows in the same direction, so the power <span class="tex">V_dI_d</span> is negative and flows from the dc side to the grid. This is inverter operation. It needs a source on the dc side: a motor with a negative back emf.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_150.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\alpha=150°</span>: <span class="tex">V_d=-1.17V_{ll}</span>. The waveform is the one of <span class="tex">\alpha=30°</span>, mirrored and reversed in time.</p>
+    <p>This is close to the practical limit. The rest of the 180° is needed for the commutation angle <span class="tex">u</span> and for the turn-off time of the thyristor. Typical limits are 150° to 165°.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_180.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\alpha=180°</span>: the theoretical limit, <span class="tex">V_d=-1.35V_{ll}</span>.</p>
+    <p>It cannot be reached. The commutation needs a positive voltage from the outgoing to the incoming phase, and this voltage is zero at 180° and has the wrong sign after it. The old thyristor would keep the current, and the dc voltage would become positive while the motor still drives the current. This fault is the commutation failure (shoot-through) and leads to a very large current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three-Phase Firing Angle, live">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Three-Phase Firing Angle, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a08_thyristor_bridge.html?embed&amp;ph=3&amp;a=60" title="Three-Phase Firing Angle, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Go slowly from 0° to 175° and watch <span class="tex">V_d</span>, the dashed green line.</p>
+    <ul>
+    <li>Every 60° one thyristor hands over to the next. Follow the order 1, 2, 3, 4, 5, 6.</li>
+    <li>Look for the angle at which the voltage first becomes negative for a moment: 60°.</li>
+    <li>At 90° the areas cancel.</li>
+    <li>The current of phase <span class="tex">a</span> keeps its shape and moves to the right by <span class="tex">\alpha</span>.</li>
+    </ul>
+    <p>Switch to the single-phase supply for comparison. It has two pulses per period instead of six, so it needs a larger inductance for the same current ripple.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Input Current Waveform">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Input Current Waveform</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 class="t2">No 3rd order harmonics</h3>
+      <p class="t3">Comparison: <a href="https://www.google.com.tr/?gfe_rd=cr&amp;ei=XqrmWLLjEc-z8weYuJvgDA&amp;gws_rd=ssl#q=sin(x)%2Bsin(3x)/3%2Bsin(5x)/5%2Bsin(7x)/7%2Bsin(9x)/9%2Bsin(11x)/11%2Bsin(13x)/13%2Bsin(15x)/15%2Bsin(17x)/17" target="_blank" rel="noopener">Single Phase</a>, <a href="https://www.google.com.tr/?gfe_rd=cr&amp;ei=warmWK-gCM-z8weYuJvgDA&amp;gws_rd=ssl#q=sin(x)-sin(5x)/5-sin(7x)/7%2Bsin(11x)/11%2Bsin(13x)/13-sin(17x)/17-sin(19x)/19" target="_blank" rel="noopener">Three Phase</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_input_current.svg" alt="Input Current Waveform" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The phase current has blocks of 120° with gaps of 60° between them. This gap removes the third harmonic and all its multiples. The remaining orders are <span class="tex">h=6k\pm1</span>: 5, 7, 11, 13, and so on, with the amplitude <span class="tex">1/h</span>.</p>
+    <p><span class="tex d">I_{a1}=\frac{\sqrt6}{\pi}I_d=0.78I_d,\qquad THD=31\,\%</span></p>
+    <p>The single-phase bridge has 48 % and a strong third harmonic, which adds up in the neutral conductor.</p>
+    <p>The fundamental lags by <span class="tex">\phi_1=\alpha</span>. The power factor is <span class="tex">0.955\cos\alpha</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Supply Reactance">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Effect of Supply Reactance</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 class="t2" data-step="1">Introduces a voltage drop on the rectified side</h3>
+      <ul><li class="t2" data-step="1"> Single Phase: <span class="tex">\dfrac{2\omega L_s}{\pi}I_a</span> </li>
+        <li class="t2" data-step="2"> Three Phase: <span class="tex">\dfrac{3\omega L_s}{\pi}I_a</span> </li>
+        <li class="t2" data-step="3"> Resultant voltage in a 3-ph rectifier: </li></ul>
+      <p class="t2" data-step="3"><span class="tex">V_{d\alpha}= \dfrac{3\sqrt{2}}{\pi}V_{l-l} cos (\alpha) - \dfrac{3\omega L_s}{\pi}I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The source inductance loses voltage in each commutation. The current moves by <span class="tex">2I_a</span> twice per period in the single-phase bridge:</p>
+    <p><span class="tex d">\Delta V_d=\frac{2\omega L_s}{\pi}I_a</span></p>
+    <p><strong>Click 2.</strong> In the three-phase bridge the current moves by <span class="tex">I_a</span> six times per period. Two phases share the short circuit, so the lost area is <span class="tex">\omega L_sI_a</span>, and dividing by <span class="tex">\pi/3</span> gives <span class="tex">\dfrac{3\omega L_s}{\pi}I_a</span>.</p>
+    <p><strong>Click 3.</strong> Example: 400 V, <span class="tex">\alpha=30°</span>, <span class="tex">L_s=0.5</span> mH, 100 A, 50 Hz: <span class="tex">V_d=467.8-15.0\approx453</span> V.</p>
+    <p>The term looks like a resistor but makes no heat. It also distorts the grid voltage: the notches disturb other loads at the same connection.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Applications as DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Applications as DC Motor Drives</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_motor_drive.svg" alt="Applications as DC Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three-phase bridge with a dc motor as load. <span class="tex">L_s</span> is the inductance of the supply, <span class="tex">r_d</span>, <span class="tex">L_d</span> and <span class="tex">E_d</span> belong to the motor.</p>
+    <p><span class="tex d">V_d=1.35V_{ll}\cos\alpha-\frac{3\omega L_s}{\pi}I_d=E_d+r_dI_d</span></p>
+    <p>This one equation contains the whole steady state of the drive. The firing angle controls the voltage and by this the speed. The current follows from the torque.</p>
+    <p>With six pulses per period the inductance of the motor is often enough, and no extra coil is needed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Applications as DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Applications as DC Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Continuous Current Conduction</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_motor_drive2.svg" alt="Applications as DC Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper curve is the output voltage, the dashed line the back emf. At each firing there is a step in the middle: during the commutation the voltage is the mean value of the outgoing and the incoming line voltage.</p>
+    <p>The lower curves are the voltage and the current of phase <span class="tex">a</span>. The current has the 120° blocks, but the edges have slopes from <span class="tex">L_s</span>, and the top follows the ripple of <span class="tex">i_d</span>. The dip in the middle is the instant when the lower thyristor of another phase takes over.</p>
+    <p>The conduction is continuous: <span class="tex">i_d</span> never reaches zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Applications as DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Applications as DC Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Discontinuous Current Conduction</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_motor_drive3.svg" alt="Applications as DC Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At light load the current falls to zero six times per period. In the gaps no thyristor conducts, and the output shows <span class="tex">E_d</span>.</p>
+    <ul>
+    <li>The average voltage is higher than the formula gives, so the speed rises at light load.</li>
+    <li>The gain of the converter becomes smaller. A current controller tuned for continuous operation reacts slowly here. Good drives detect this mode and change the controller.</li>
+    <li>There is no commutation interval, since the current starts from zero.</li>
+    </ul>
+    <p>The gaps are short because the pulses come every 60°. The discontinuous range is therefore much smaller than in the single-phase bridge.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Applications as DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Applications as DC Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Pros and Cons?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_thyristor_motor_drive_current.svg" alt="Applications as DC Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The curve shows the dc current for a step of the firing angle from 0° to 45°. The smooth line <span class="tex">\hat i_d</span> is the average model, the other line the real current with its ripple.</p>
+    <p>The average falls from about 550 A to 390 A, because <span class="tex">550\cdot\cos45°=389</span>.</p>
+    <ul>
+    <li><strong>Pros:</strong> simple and robust, very high power, low conduction loss, natural commutation, power can return to the grid.</li>
+    <li><strong>Cons:</strong> poor power factor at low speed, current harmonics at the grid, ripple with 300 Hz, and a slow response. After a firing the converter cannot react until the next one, up to 3.3 ms later.</li>
+    </ul>
+    <p>The ripple is larger at 45° than at 0°, as the voltage curves before have shown.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Applications as DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Applications as DC Motor Drives</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">In which quadrants can the drive operate?</p>
+      <p class="t2">Ref: Mohan Chapter 13 DC Motor Drives</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_motor_drive.svg" alt="Applications as DC Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The thyristors allow the current in only one direction, so <span class="tex">I_d\ge0</span>. The voltage can have both signs, through <span class="tex">\alpha</span>. This gives <strong>two quadrants</strong>, I and IV.</p>
+    <ul>
+    <li>Quadrant I: <span class="tex">V_d&gt;0</span>, <span class="tex">I_d&gt;0</span>, <span class="tex">\alpha&lt;90°</span>. Forward motoring.</li>
+    <li>Quadrant IV: <span class="tex">V_d&lt;0</span>, <span class="tex">I_d&gt;0</span>, <span class="tex">\alpha&gt;90°</span>. The motor turns backwards and brakes.</li>
+    </ul>
+    <p>Forward braking (quadrant II) needs a negative current and is not possible with one bridge and a constant field.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Applications as DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Applications as DC Motor Drives</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Two Quadrant Operation</p>
+      <p class="t1">Forward Motoring (Ea&gt;0, Ia&gt;0)</p>
+      <p class="t1">Reverse Braking  (Ea&lt;0, Ia&gt;0)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Forward motoring:</strong> speed and torque are positive. The bridge is a rectifier.</p>
+    <p><strong>Reverse braking:</strong> the back emf is negative, because the motor turns backwards. The current and the torque are still positive, so the torque acts against the rotation. The bridge is an inverter and returns energy to the grid.</p>
+    <p>A hoist is the best example. Lifting is quadrant I. When the load goes down, it turns the motor backwards, and the torque still points upwards: quadrant IV. A hoist therefore needs only one bridge.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Applications as DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Applications as DC Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">How can you obtain four quadrant operation?</p>
+      <p class="t1" data-step="1">Cheap Way: Use a contactor</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_thyristor_motor_drive_contactor.svg" alt="Applications as DC Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Contactors reverse the armature connection.</p>
+    <ul>
+    <li><span class="tex">M_1</span> and <span class="tex">M_2</span> closed: the left terminal of the motor is connected to <span class="tex">+</span>. Forward.</li>
+    <li><span class="tex">R_1</span> and <span class="tex">R_2</span> closed: the terminals are exchanged. Reverse.</li>
+    </ul>
+    <p>To brake, first bring the current to zero with the firing angle, open <span class="tex">M_1M_2</span>, close <span class="tex">R_1R_2</span> and set <span class="tex">\alpha&gt;90°</span>. The bridge now sees a reversed back emf and works as an inverter.</p>
+    <p>The contactors must switch without current, and the changeover takes some tenths of a second without torque. This is acceptable for rare reversals. Reversing the field is another cheap way, but the field time constant makes it slow.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Applications as DC Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>AC to DC Drives</b></div><h2>Applications as DC Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">How can you obtain four quadrant operation?</p>
+      <p class="t1">Proper Way: Use two back-to-back rectifiers</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_motor_drive_regenerative.svg" alt="Applications as DC Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two complete bridges in antiparallel. <span class="tex">conv_1</span> carries the positive motor current, <span class="tex">conv_2</span> the negative one. Each bridge covers two quadrants, together they cover all four.</p>
+    <ul>
+    <li><strong>Without circulating current:</strong> only one bridge gets firing pulses. After the current has reached zero there is a pause of a few milliseconds, then the other bridge starts. This is the usual solution.</li>
+    <li><strong>With circulating current:</strong> both bridges work with <span class="tex">\alpha_1+\alpha_2=180°</span>, so their average voltages are equal. The reversal has no pause, but reactors must limit the current between the bridges.</li>
+    </ul>
+    <p>Both bridges must never conduct without control at the same time, because this would short the supply. The drive reverses its torque in milliseconds and has no moving contacts.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE462 · AC to DC Drives</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee462_ac_to_dc_drives.html">keysan.me/presentations/ee462_ac_to_dc_drives.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE462 Utilization of Electric Energy</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

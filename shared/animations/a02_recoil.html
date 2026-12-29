@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating point and recoil of a permanent magnet</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const MU0 = 4e-7 * Math.PI, MR = 1.05, LM = 10; // recoil permeability, magnet length in mm; H in kA/m, B in T
+const mag = (T) => { const Br = 1.3 * (1 - .0011 * (T - 20)), Hj = 1000 * (1 - .006 * (T - 20)); const J = (h) => Math.max(0, (Br + MU0 * 1e3 * (MR - 1) * h) * (1 - Math.min(1.2, Math.abs(h) / Hj) ** 26)); return { Br, Hj, J, B: (h) => J(h) + MU0 * 1e3 * h }; };
+const solve = (F, g, Ha) => { let lo = -3000, hi = 0; const k = MU0 * 1e3 * LM / g; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; F(m) > -k * (m - Ha) ? hi = m : lo = m; } return (lo + hi) / 2; };
+// axes through the origin
+const plane = (g, ax, ay, aw, ah, [x0, x1], [y0, y1]) => { const X = (v) => ax + (v - x0) / (x1 - x0) * aw, Y = (v) => ay + ah - (v - y0) / (y1 - y0) * ah; g.arrow(ax, Y(0), ax + aw + 16, Y(0), g.C.ink, 1.4); g.arrow(X(0), ay + ah, X(0), ay - 14, g.C.ink, 1.4); return { X, Y, at: (u, v) => [X(u), Y(v)], plot(f, c, w = 2.6, a = x0, b = x1, n = 700) { const q = []; for (let i = 0; i <= n; i++) { const u = a + (b - a) * i / n; q.push([X(u), Y(f(u))]); } g.line(q, c, w); }, tick(u, s) { g.line([[X(u), Y(0) - 4], [X(u), Y(0) + 4]], g.C.ink, 1.4); g.text(s, X(u), Y(0) + 17, { size: 15, align: 'center' }); } }; };
+function state(p, t) { // 9 s cycle: new magnet, pulse of the reverse field, rest
+  const M = mag(p.T), s = t % 9, x = s < 2 || s > 6 ? 0 : Math.sin(Math.PI * (s - 2) / 4) ** 2, Ha = -p.H * x, rise = s < 4;
+  const h0 = solve(M.B, p.g, 0), hk = solve(M.B, p.g, -p.H), bk = M.B(hk), rec = (h) => bk + MU0 * 1e3 * MR * (h - hk);
+  const h = rise ? solve(M.B, p.g, Ha) : solve(rec, p.g, Ha), b = rise ? M.B(h) : rec(h), h1 = solve(rec, p.g, 0); return { M, s, Ha, rise, h, b, h0, b0: M.B(h0), hk, bk, rec, h1, b1: rec(h1) };
+}
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { g: ['Air gap g', 1, 20, .5, 5, ' mm'], H: ['Reverse field', 0, 900, 20, 500, ' kA/m'], T: ['Temperature', 20, 140, 10, 80, ' °C'] },
+  draw(g, t, p) {
+    const { C } = g, S = state(p, t), a = plane(g, 60, 40, 500, 350, [-1050, 0], [-.35, 1.4]), k = MU0 * 1e3 * LM / p.g, c = g.ctx, M = S.M;
+    g.text('B (T)', a.X(0) + 12, 30, { size: 17 }); g.text('H (kA/m)', 100, a.Y(0) + 40, { size: 17, align: 'center' }); for (const h of [-1000, -800, -600, -400, -200]) a.tick(h, String(h).replace('-', '−')); for (const b of [.4, .8, 1.2]) { g.line([a.at(-6, b), a.at(6, b)], C.ink, 1.4); g.text(b.toFixed(1), a.X(0) + 12, a.Y(b), { size: 15 }); }
+    c.save(); c.beginPath(); c.rect(60, 36, 501, 356); c.clip();
+    if (p.T > 20) a.plot(mag(20).B, C.light, 1.8); a.plot(M.J, C.purple, 1.8, -1050, 0, 700); a.plot(M.B, C.blue, 3, -1050, 0, 700);
+    g.line([a.at(0, 0), a.at(-1050, 1050 * k)], C.light, 1.8, [6, 5]); g.line([a.at(S.Ha, 0), a.at(-1050, (1050 + S.Ha) * k)], C.green, 2.4); if (S.Ha) g.line([a.at(S.Ha, 0), a.at(S.Ha + 300, -300 * k)], C.green, 2.4);
+    if (!S.rise) g.line([a.at(S.hk, S.bk), a.at(0, S.rec(0))], C.red, 2.4, [7, 5]);
+    c.restore(); g.circle(...a.at(S.h0, S.b0), 6, null, C.ink, 2); g.circle(...a.at(S.h, S.b), 9, C.red, '#fff', 2);
+    g.text('green: load line', 72, a.Y(.78), { size: 16, color: C.green }); g.text('red: recoil line', 72, a.Y(.68), { size: 16, color: C.red }); g.text('blue: B', 72, a.Y(.98), { size: 16, color: C.blue }); g.text('violet: intrinsic J', 72, a.Y(.88), { size: 16, color: C.purple });
+    // magnetic circuit: magnet left, gap right, coil on top; line width shows the flux
+    const x = 650, y = 30, W = 250, Hh = 170, q = 38, gp = Math.min(66, 6 + p.g * 3); g.core3d(x, y, W, Hh, q, 24, -16); for (const [d, c] of [[45, '#b03347'], [85, '#3b5f9b']]) g.poly([[x + q, y + d], [x + q + 24, y + d - 16], [x + q + 24, y + d + 24], [x + q, y + d + 40]], c, C.ink);
+    g.poly([[x, y + 45], [x + q, y + 45], [x + q, y + 85], [x, y + 85]], '#d9465c', C.ink); g.poly([[x, y + 85], [x + q, y + 85], [x + q, y + 125], [x, y + 125]], '#4f78bd', C.ink); g.text('N', x + q / 2, y + 65, { color: '#fff', align: 'center', bold: true }); g.text('S', x + q / 2, y + 106, { color: '#fff', align: 'center', bold: true });
+    { // the air gap, with the top face of the lower part and the front of the upper part
+      const l = x + W - q, e = x + W, u = y + 85 - gp / 2, v = y + 85 + gp / 2; g.poly([[l, u], [e, u], [e + 26, u - 17.3], [e + 26, v - 17.3], [e, v], [l, v]], '#fff'); g.poly([[l, v], [e, v], [e + 24, v - 16], [l + 24, v - 16]], '#eef0f3', C.ink, 1.6);
+      g.poly([[l, y + q], [e, y + q], [e, u], [l, u]], C.steel); g.poly([[e, y + q], [e + 24, y + q - 16], [e + 24, u - 16], [e, u]], '#b4bac4'); g.line([[l, y + q], [l, u], [e, u], [e + 24, u - 16]], C.ink, 1.6); g.line([[e, u], [e, y + q]], C.ink, 1.6); g.line([[e + 24, u - 16], [e + 24, y]], C.ink, 1.6);
+    }
+    g.text('g', x + W + 38, y + 85, { math: true });
+    g.turnsTop([0, 1, 2, 3, 4, 5].map((i) => x + 84 + 15 * i), y, y + q, { dx: 24, dy: -16, color: S.Ha ? C.green : C.orange }); g.text('coil', x + W / 2 + 8, y + q + 28, { size: 15, align: 'center' });
+    const F = S.b / 1.3 * 9; if (Math.abs(F) > .4) { g.line([[x + W - q / 2, y + 85 - gp / 2], [x + W - q / 2, y + 85 + gp / 2]], C.blue, .1); g.arrow(...(S.b > 0 ? [x + 60, y + q / 2 + 130, x + 60, y + q / 2 + 130] : [0, 0, 0, 0]), C.blue, 1); const s = Math.sign(S.b); g.arrow(x + W / 2 + s * 40, y + Hh - q / 2, x + W / 2 - s * 40, y + Hh - q / 2, C.blue, Math.abs(F)); }
+    const e = g.axes(650, 260, 290, 130, [0, 9], [-.25, 1.3], 't'); const br = Array.from({ length: 181 }, (_, i) => state(p, i * .05 - (i === 180 ? 1e-6 : 0)).b); const f = (z) => br[Math.min(180, Math.round(z * 20))]; e.plot(f, C.blue, 2.6, 0, 9, 180); g.line([e.at(0, S.b0), e.at(9, S.b0)], C.light, 1.4, [5, 5]); e.cursor(S.s); e.dot(S.s, S.b, C.red); g.text('B in the magnet and the gap', 665, 244, { size: 16, color: C.blue });
+  },
+  info(p) { const S = state(p, 0), d = 100 * (1 - S.b1 / S.b0); return `Before: <b>${S.b0.toFixed(2)} T</b> at ${S.h0.toFixed(0).replace('-', '−')} kA/m &nbsp; after the pulse: <b>${S.b1.toFixed(2)} T</b> &nbsp; ${d > .5 ? `<b style="color:#cf0a2c">${d.toFixed(0)} % of the flux is lost</b> until the magnet is magnetized again: the point passed the knee` : 'The magnet recovers: the point stayed above the knee'}`; },
+});
+</script>
+</body>
+</html>

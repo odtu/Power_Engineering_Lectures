@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starting Methods and Operating Modes of Induction Motors — EE362</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE362" data-cname="Electromechanical Energy Conversion-II" data-topic="Starting Methods and Operating Modes of Induction Motors" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE362</div>
+    <div class="cname">Electromechanical Energy Conversion-II</div>
+    <div class="topic">Starting Methods and Operating Modes of Induction Motors</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee362">keysan.me/ee362</a></span></div>
+</section>
+
+<section class="slide" data-title="Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Induction Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/HMS-Queen-Elizabeth.jpg" alt="Induction Motors" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">HMS Queen Elizabeth, Aircraft Carrier</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A modern warship is a small power station. The propellers of HMS Queen Elizabeth are turned by electric motors, not directly by the engines, and these motors are induction motors.</p>
+    <p>The next two slides show one of the motors and the power system around it. They answer a common question: are induction motors only for pumps and fans? No. With a suitable drive the same principle works at 20 MW.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Induction Motors</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">20 MW Induction Motor for <a href="https://en.wikipedia.org/wiki/HMS_Queen_Elizabeth_(R08)" target="_blank" rel="noopener">HMS Queen Elizabeth</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/20MW_induction.jpeg" alt="Induction Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This motor delivers 20 MW, which is about ten thousand times a household motor. Compare its size with the workers beside it.</p>
+    <p>Torque sets the size of a machine, not power. A ship propeller turns slowly, so <span class="tex">T = P/\omega</span> is very large. At 150 rpm (a round number for illustration) 20 MW needs <span class="tex">20\cdot10^6/15.7 \approx 1.27</span> MN·m.</p>
+    <p>A motor like this cannot be switched directly onto the ship's network: its starting current would pull the voltage of the whole ship down. Starting is the subject of this lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Induction Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/HMS_single_line.jpg" alt="Induction Motors" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Single Line Diagram of HMS Queen Elizabeth Power System</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the diagram from right to left. Gas turbine generators (35 MW) and diesel generators (11.3 and 8.5 MW) feed the 11 kV, 60 Hz busbars. From the busbars, transformers and PWM converters feed the four propulsion motors PM1 to PM4, two on each shaft. The other feeders supply the services of the ship.</p>
+    <ul>
+    <li>The harmonic filters (HF) at the busbars absorb the current harmonics of the converters.</li>
+    <li>The switches between the busbars let the crew split the system, so that one fault does not stop the ship.</li>
+    <li>Every motor has its own converter. It starts the motor smoothly and sets the propeller speed.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Typical Torque Curve of an Induction Motor">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Typical Torque Curve of an Induction Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_torque_curve.svg" alt="Torque-speed curve of an induction motor: starting, pull-out and synchronous points" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><a href="https://docs.google.com/spreadsheets/d/1YVq94hV64z6VSiN8q-v7XydcfLR3xLdcp-5GhdYZg6Y/edit?usp=sharing" target="_blank" rel="noopener">Torque Graphs</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The curve shows the torque at every speed when the motor is fed with constant voltage and frequency. Three points matter:</p>
+    <ul>
+    <li><strong>Stall or starting torque</strong>, at zero speed. It must exceed the load torque or the motor does not start.</li>
+    <li><strong>Pull-out (breakdown) torque</strong>, the maximum. A larger load stops the motor.</li>
+    <li><strong>Synchronous speed</strong>, where the torque is zero because no voltage is induced in the rotor.</li>
+    </ul>
+    <p>In normal operation the motor sits on the steep part near synchronous speed. The speed then changes by only a few percent between no load and full load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is wrong with directly connecting motor to a constant voltage supply (i.e. grid)?">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>What is wrong with directly connecting motor to a constant voltage supply (i.e. grid)?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> High Start-up Current </li>
+        <li class="t1" data-step="2"> Low(or high) Torque at Start-up </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/A08_start_current.svg" alt="Torque and current of an induction motor against speed, in percent of the full-load values" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two things are wrong with switching a motor directly to the grid.</p>
+    <p><strong>Click 1, current.</strong> At standstill the slip is 1, so the rotor branch <span class="tex">r_2'/s</span> is only <span class="tex">r_2'</span>. Small winding resistances and leakage reactances limit the current, which reaches about 500 % of the full-load value in this figure. The large current causes a voltage dip for the neighbours and heats the windings with 25 times the normal copper loss.</p>
+    <p><strong>Click 2, torque.</strong> The starting torque is only about 150 % although the current is 500 %, because the rotor current is almost purely reactive. For a heavy load this may be too low. For a light load it may be too high and give a mechanical shock.</p>
+    <p>The pull-up torque is the lowest point on the way up. The load curve must stay below it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods (Source Side)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods (Source Side)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">1- Use Auto-transformer (Variac)</h3>
+      <p class="t2" data-step="1">Apply a smaller voltage during start-up, and increase it gradually.</p>
+      <p class="t2" data-step="1">Remember: Torque <span class="tex">\propto V^2</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://www.elprocus.com/wp-content/uploads/2014/03/82.jpg" alt="Starting Methods (Source Side)" style="--w:400px"><a class="credit" href="https://www.elprocus.com/wp-content/uploads/2014/03/82.jpg" target="_blank" rel="noopener">elprocus.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An autotransformer lowers the motor voltage at start and raises it step by step.</p>
+    <p>The motor current falls with <span class="tex">V</span>, the torque with <span class="tex">V^2</span>. With 50 % voltage the motor current is half, but the torque is only one quarter. This is the price of every reduced-voltage method.</p>
+    <p>The autotransformer has one extra advantage. Its primary current is smaller than the motor current by the turns ratio, so the line current falls with <span class="tex">V^2</span> too: 50 % voltage gives 25 % line current. A star-delta switch does the same with a fixed ratio.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods (Source Side)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods (Source Side)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">2- Use (<span class="tex">Y - \Delta</span>) switch</p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img src="https://epub1.rockwellautomation.com/images/web-proof-large/GL/1244996.jpg" alt="Starting Methods (Source Side)" style="--w:574px"><a class="credit" href="http://epub1.rockwellautomation.com/images/web-proof-large/GL/1244996.jpg" target="_blank" rel="noopener">epub1.rockwellautomation.com</a></figure>
+      <figure class="fig"><img src="../img/A08_star_delta.svg" alt="Star-delta starter: the switch joins the winding ends to a star point or into a delta" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The motor must be designed to run in delta. For starting, the switch joins the ends <span class="tex">A_2</span>, <span class="tex">B_2</span>, <span class="tex">C_2</span> to a star point. After the run-up it connects <span class="tex">A_2</span> to <span class="tex">B_1</span>, <span class="tex">B_2</span> to <span class="tex">C_1</span> and <span class="tex">C_2</span> to <span class="tex">A_1</span>, which is the delta.</p>
+    <p>In star each winding gets <span class="tex">V_{ll}/\sqrt{3}</span>, so the winding current falls by <span class="tex">\sqrt3</span>. In delta the line current is <span class="tex">\sqrt3</span> times the winding current, in star it is equal to it. Together:</p>
+    <p><span class="tex d">\frac{I_{line,Y}}{I_{line,\Delta}} = \frac13, \qquad \frac{T_Y}{T_\Delta} = \left(\frac{1}{\sqrt3}\right)^2 = \frac13</span></p>
+    <p>The method is cheap, but the ratio is fixed, the torque is low, and the switch-over gives a second current pulse if it happens too early.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods (Source Side)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods (Source Side)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>3- Soft Starters</h3>
+      <p><a href="https://www.youtube.com/watch?v=PjhhOgud4Lo" target="_blank" rel="noopener">Soft Starters</a>, <a href="https://www.youtube.com/watch?v=kX0LKxeIobc&amp;list=PLuu0KknSI2tSmpnQjFdCKD0m0-4Jmyi79" target="_blank" rel="noopener">Soft starter vs Motor Drive</a></p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img src="../img/A08_soft_starter.svg" alt="Soft starter: back-to-back SCRs in each phase with a bypass contactor" style="--w:100%"></figure>
+      <figure class="fig"><img src="../img/soft_starter.jpg" alt="Starting Methods (Source Side)" style="--w:614px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A soft starter has two back-to-back SCRs in each phase. The control delays the firing of the SCRs in every half cycle, so only a part of the sine wave reaches the motor. During the start the delay becomes shorter and the rms voltage rises smoothly to the full value. Then the bypass contactor closes and the SCRs carry no more current and make no more loss.</p>
+    <p>A soft starter changes only the voltage. The frequency stays 50 Hz, so the torque still falls with <span class="tex">V^2</span> and speed control is not possible. It suits pumps and fans, whose load torque is small at low speed. A drive is needed when the load needs full torque at standstill or a variable speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods (Source Side)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods (Source Side)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>4- Induction Motor Drives</h3>
+      <p class="t2">Variable Voltage-Frequency Source (or Variable Frequency Drives)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://i.stack.imgur.com/ygyr8.jpg" alt="Starting Methods (Source Side)" style="--w:100%"><a class="credit" href="https://i.stack.imgur.com/ygyr8.jpg" target="_blank" rel="noopener">i.stack.imgur.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A drive makes its own three-phase supply. The diode rectifier turns the grid voltage into dc, the capacitor holds it constant, and six transistors switch the dc voltage to the three motor terminals. Voltage and frequency can both be chosen freely.</p>
+    <p>At start the drive applies a low frequency, for example 2 Hz. The slip speed is then small from the first moment, so the motor gives rated torque with about rated current. This is the only source-side method that reduces the current without giving up the torque.</p>
+    <p>The diode in parallel with each transistor carries the inductive motor current when the transistor turns off.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods (Source Side)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods (Source Side)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>4- Induction Motor Drives</h3>
+      <p class="t2">Variable Voltage-Frequency Source (or Variable Frequency Drives)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_pwm.svg" alt="PWM pulses of an inverter and their sinusoidal average" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inverter can only connect the motor to the positive or to the negative rail. It changes between them thousands of times per second and varies the width of the pulses.</p>
+    <p>The blue sine is the average of the pulses over each carrier period. Where the pulses are mostly positive, the average is high. The motor inductance smooths the current, so the current follows the sine and not the pulses.</p>
+    <p>The control sets the amplitude of the sine with the pulse widths, and its frequency with the rate at which the widths change.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods Comparison">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods Comparison</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_start_comparison.svg" alt="Torque and current against speed for star-delta start and soft starter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The green dashed curves belong to the start with full voltage, the red ones to the reduced start.</p>
+    <ul>
+    <li><strong>Star-delta:</strong> torque and line current are one third until the switch-over. Then both jump to the delta curve. The current peak at that moment can be almost as high as in a direct start.</li>
+    <li><strong>Soft starter:</strong> the voltage rises continuously, so there is no jump. Current and torque follow a smooth curve below the full-voltage curve.</li>
+    </ul>
+    <p>The area between the motor torque and the load torque accelerates the inertia. If this area becomes narrow, the start takes long and the rotor gets hot. If the motor curve touches the load curve, the motor stays at that speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Four Ways to Start, live">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Four Ways to Start, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a08_starting.html?embed" title="Four Ways to Start, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page simulates the run-up of one motor with a fan load. The left plot shows the path of the operating point, the right plots show line current and speed against time. The grey current curve is always the direct start.</p>
+    <p>Try this:</p>
+    <ul>
+    <li>Compare the peak currents: about 4.4 times full load for the direct start, much less with the V/f drive.</li>
+    <li>Choose star-delta and raise the fan load to 100 %. The motor climbs slowly in star, and the switch-over comes at a low speed with a large current peak.</li>
+    <li>Choose the soft starter and look at the torque. It is lower than with full voltage at every speed, because <span class="tex">T \propto V^2</span>.</li>
+    </ul>
+    <p>The model leaves out the magnetizing current and the fast electrical transients.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods (Machine Side)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods (Machine Side)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">How to increase the starting torque, but reduce the starting current at the same time?</p>
+      <p class="t2" data-step="1"><span class="tex">s_{maxT}= \dfrac{r'_2}{\sqrt{R_{1}^2+ (X_{1}+X'_2)^2}}</span></p>
+      <p class="t2" data-step="1"><span class="tex">T_{max} = 3 \dfrac{ 0.5 V^2}{\omega_s}\dfrac{1}{(R_{1}+\sqrt{R_{1}^2 + (X_{1}+X'_2)^2}}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The question sounds impossible, because source-side methods with a fixed frequency always lose torque with the current. The answer is hidden in the two formulas.</p>
+    <p><span class="tex">s_{maxT}</span> is proportional to the rotor resistance <span class="tex">r_2'</span>, but <span class="tex">T_{max}</span> does not contain <span class="tex">r_2'</span> at all. A larger rotor resistance therefore moves the peak of the curve towards standstill without lowering it.</p>
+    <p>At the same time the impedance at standstill grows, so the starting current falls. More torque with less current: this happens because the rotor current becomes more in phase with the air-gap voltage.</p>
+    <p>Full torque at start needs <span class="tex">s_{maxT}=1</span>, that is <span class="tex">r_2' = \sqrt{R_1^2+(X_1+X_2')^2}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods (Machine Side)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods (Machine Side)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Increase rotor resistance (<span class="tex">r'_2</span>)</p>
+      <p class="t3"><a href="https://docs.google.com/spreadsheets/d/1YVq94hV64z6VSiN8q-v7XydcfLR3xLdcp-5GhdYZg6Y/edit?usp=sharing" target="_blank" rel="noopener">Torque Graphs</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/rotor_resistance.svg" alt="Starting Methods (Machine Side)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both curves have the same peak, but at different slip, because <span class="tex">s_{max}\propto R_r</span>.</p>
+    <ul>
+    <li><strong>Large rotor resistance:</strong> the starting torque is high. In normal running, however, the slip is large, and the loss in the rotor is <span class="tex">P_{cu,2}=sP_{ag}</span>. The efficiency is poor.</li>
+    <li><strong>Small rotor resistance:</strong> the curve is steep near synchronous speed, slip and loss are small, but the starting torque is low.</li>
+    </ul>
+    <p>We want the first curve at start and the second one in operation. The next slides show two ways to change the resistance during the run-up.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Starting Methods (Machine Side)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Starting Methods (Machine Side)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Increase rotor resistance (<span class="tex">r'_2</span>)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/rotor_resistance2.svg" alt="Starting Methods (Machine Side)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the classical start of a wound-rotor motor with resistor steps. Follow the blue path.</p>
+    <ol>
+    <li>The motor starts at slip 1 with all resistors in the circuit and gives the nominal torque.</li>
+    <li>It accelerates along the first curve, and the torque falls.</li>
+    <li>At the vertical line one resistor step is shorted. The speed cannot jump, so the operating point moves straight up to the next curve and the torque is back at its nominal value.</li>
+    <li>The steps repeat until the rotor is shorted.</li>
+    </ol>
+    <p>The torque depends on <span class="tex">r_2/s</span> (the stator resistance is neglected). Each step must therefore reduce <span class="tex">r_2</span> by the same factor as the slip fell in the step before. The steps form a geometric series, here with a factor of 0.4: slip 1, 0.4, 0.16, 0.064.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to modify (r'_2)?">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>How to modify (<span class="tex">r'_2</span>)?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">1 - Add External Resistor <span data-step="1">: Easy for wound rotor induction motors by using external resistance</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A08_external_resistance.svg" alt="Wound rotor connected to external resistors through slip rings" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A wound rotor carries a three-phase winding, and its ends go to three slip rings. Carbon brushes connect the rings to external resistors at standstill.</p>
+    <p>During the start all resistors are in the circuit. Then they are reduced and finally shorted, so that the motor runs with its small winding resistance. Most of the starting heat appears in the external resistors, not in the rotor. This is a great advantage for loads with high inertia.</p>
+    <p>The disadvantages are the price of the wound rotor and the wear of brushes and rings. A squirrel cage has no terminals, so this method is not possible there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to modify (r'_2) for squirrel cage motors?">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>How to modify (<span class="tex">r'_2</span>) for squirrel cage motors?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">2 - Use Deep Rotor Bars: Utilize rotor resistance change with skin effect</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A cage rotor can change its own resistance, with the skin effect.</p>
+    <p>The rotor frequency is <span class="tex">f_r = s f_s</span>. At start it is 50 Hz, in operation only 1 to 2 Hz. The lower part of a deep bar is linked with more slot leakage flux than the upper part, so at 50 Hz its reactance is higher and the current is pushed towards the top of the bar. The effective cross-section becomes small and the resistance large.</p>
+    <p>At running speed the frequency is almost zero, the current spreads over the whole bar, and the resistance is low. For copper the skin depth is about 9 mm at 50 Hz and about 66 mm at 1 Hz. The bar must be deeper than the first value.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Rotor Bar Shapes">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Rotor Bar Shapes</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p>For curious students: <a href="http://www.mhhe.com/engcs/electrical/chapman/fundamentals/ind_motor.pdf" target="_blank" rel="noopener">Rotor design</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/rotor_bars.svg" alt="Rotor Bar Shapes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The curves show how the shape of the bar sets the torque curve. The classes are the NEMA design classes.</p>
+    <ul>
+    <li><strong>A:</strong> a large bar near the surface. Low resistance, small slip, high peak torque, high starting current.</li>
+    <li><strong>B:</strong> a deeper bar. Similar starting torque with less starting current. This is the standard motor.</li>
+    <li><strong>C:</strong> double cage. The small upper bar has high resistance and carries the starting current. The large lower bar carries the running current. High starting torque and still a low slip.</li>
+    <li><strong>D:</strong> only a small bar of high resistance. The highest starting torque, but a large slip and low efficiency. It suits presses and hoists with short peaks.</li>
+    </ul>
+    <p>Compare the curves at slip 1 for the start, and near slip 0 for the running loss.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Complete Torque Characteristics">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Complete Torque Characteristics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Can slip be larger than 1, or can it be less than 0?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/induction_torque.svg" alt="Complete Torque Characteristics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Yes, both are possible.</strong> The slip is <span class="tex">s=(n_s-n)/n_s</span> and nothing limits <span class="tex">n</span> to the range from 0 to <span class="tex">n_s</span>.</p>
+    <ul>
+    <li>If an engine or the wind turns the rotor faster than <span class="tex">n_s</span>, then <span class="tex">s&lt;0</span>.</li>
+    <li>If the rotor turns against the field, <span class="tex">n</span> is negative and <span class="tex">s&gt;1</span>.</li>
+    </ul>
+    <p><strong>Click 1.</strong> The torque equation holds for all these values of slip. The figure is one continuous curve with three regions.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full Operating Range of Induction Machines">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Full Operating Range of Induction Machines</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/induction_torque.svg" alt="Full Operating Range of Induction Machines" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The horizontal axis has two scales, speed in percent and slip. The torque is positive in the direction of the rotating field.</p>
+    <ul>
+    <li><strong>Motor region</strong>, <span class="tex">0&lt;n&lt;n_s</span>: torque and speed have the same direction. The mechanical power is positive.</li>
+    <li><strong>Generator region</strong>, <span class="tex">n&gt;n_s</span>: the torque changes its sign and acts against the rotation. The machine takes power from the shaft.</li>
+    <li><strong>Braking region</strong>, <span class="tex">n&lt;0</span>: the torque still points in the direction of the field, but the rotor turns the other way. The torque brakes it.</li>
+    </ul>
+    <p>The negative peak is larger than the positive one. In generator operation the voltage drop on the stator resistance has the opposite effect on the air-gap voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full Operating Range, live">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Full Operating Range, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a08_im_modes.html?embed" title="Full Operating Range, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move the speed slider through all three regions. The red arrow is the stator field, the blue arrow a mark on the rotor. The right side shows where the power goes.</p>
+    <p>The three powers always have the ratio</p>
+    <p><span class="tex d">P_{ag} : P_m : P_{cu,2} = 1 : (1-s) : s</span></p>
+    <ul>
+    <li>At 85 % speed the slip is 0.15, so 15 % of the air-gap power heats the rotor.</li>
+    <li>Above 100 % both arrows turn round and the machine feeds the stator.</li>
+    <li>Below 0 % the shaft and the stator both send power into the rotor. All of it becomes heat.</li>
+    <li>At exactly 100 % the torque is zero.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operation Modes of Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Operation Modes of Induction Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout">1- Motoring</div>
+      <div class="callout">2- Generating</div>
+      <div class="callout">3- Braking (Plugging)</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The operating mode depends only on the slip:</p>
+    <table>
+    <thead>
+    <tr>
+    <th>Mode</th>
+    <th>Slip</th>
+    <th>Speed</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Motoring</td>
+    <td><span class="tex">0&lt;s&lt;1</span></td>
+    <td>between standstill and <span class="tex">n_s</span></td>
+    </tr>
+    <tr>
+    <td>Generating</td>
+    <td><span class="tex">s&lt;0</span></td>
+    <td>above <span class="tex">n_s</span></td>
+    </tr>
+    <tr>
+    <td>Braking (plugging)</td>
+    <td><span class="tex">s&gt;1</span></td>
+    <td>against the field</td>
+    </tr>
+    </tbody>
+    </table>
+    <p>Nothing changes in the machine or its connections between motoring and generating. Only the shaft speed decides. The next three slides follow the power through the machine in each mode.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Motoring">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Motoring</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Slip: <span class="tex">0 &lt; s &lt; 1</span></p>
+      <p class="t1">Power Flow: Electrical to Mechanical</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/induction_motor_power_flow.png" alt="Motoring" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the arrows from left to right.</p>
+    <p><span class="tex d">P_{in} - P_s - P_f = P_{ag}, \qquad P_{ag} - P_r = P_{mech}, \qquad P_{mech} - P_v = P_{out}</span></p>
+    <p><span class="tex">P_s</span> is the stator copper loss, <span class="tex">P_f</span> the iron loss, <span class="tex">P_r = sP_{ag}</span> the rotor copper loss and <span class="tex">P_v</span> the mechanical loss from friction and windage. The stray-load loss is a small rest that is hard to calculate, often set to about 1 % of the output.</p>
+    <p><span class="tex">P_{mech}=(1-s)P_{ag}</span>. A motor with 4 % slip can therefore never be more than 96 % efficient, however good the rest of it is.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generating">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Generating</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Slip: <span class="tex">s &lt; 0</span></p>
+      <p class="t1">Power Flow: Mechanical to Electrical</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/induction_generator_power_flow.png" alt="Generating" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same machine with all main arrows reversed. The shaft delivers <span class="tex">P_{in}</span>, and after the losses <span class="tex">P_{out}</span> goes to the grid. The loss arrows keep their direction, because losses always leave the machine as heat.</p>
+    <p>With <span class="tex">s&lt;0</span> the resistance <span class="tex">r_2'(1-s)/s</span> in the equivalent circuit is negative: it is a source.</p>
+    <p>The induction generator still needs reactive power for its magnetizing current. It takes it from the grid or from capacitors. The word &quot;generator&quot; refers only to active power. A cage machine alone, without any of these, does not build up a voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Braking (Plugging)">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Braking (Plugging)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Slip: <span class="tex">s &gt; 1</span></p>
+      <h3>Power Flow: Mechanical+Electrical to Heat</h3>
+      <p class="t2">Plugging obtained by interchanging two stator phases</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_plugging.svg" alt="Plugging: two stator leads interchanged, electrical and mechanical power become heat in the rotor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Interchanging two stator leads reverses the rotating field at once. The rotor still turns in the old direction, so the slip jumps to</p>
+    <p><span class="tex d">s = \frac{-n_s - n}{-n_s} = 1 + \frac{n}{n_s} \approx 2</span></p>
+    <p>The torque now acts against the rotation and brakes the motor. The mechanical power <span class="tex">P_m</span> from the inertia and the air-gap power <span class="tex">P_{ag}</span> from the grid both flow into the rotor and become heat. Stopping from no load by plugging heats the rotor with about three times the kinetic energy.</p>
+    <p>The supply must be opened at zero speed, or the motor starts in the reverse direction. A crane uses the same mode when the load pulls the rotor backwards.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Machine Dynamics">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Machine Dynamics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Torque Balance Equation</p>
+      <p class="t1"><span class="tex">T_{elec} - T_{load} = J \dfrac{d \omega}{dt}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/motor_drive.png" alt="Machine Dynamics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is Newton's law for rotation. The difference between the electrical torque and the load torque accelerates the total inertia of motor and load:</p>
+    <p><span class="tex d">T_{elec} - T_{load} = (J_M + J_L)\frac{d\omega_m}{dt}</span></p>
+    <ul>
+    <li><span class="tex">T_{elec}&gt;T_{load}</span>: the speed rises.</li>
+    <li><span class="tex">T_{elec}=T_{load}</span>: the speed is constant, at any value. It does not mean standstill.</li>
+    <li><span class="tex">T_{elec}&lt;T_{load}</span>: the speed falls.</li>
+    </ul>
+    <p>The chain in the figure goes from voltage to torque, then by one integration to speed and by a second one to position. The inertia prevents a jump of the speed. The torque can change within milliseconds.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Machine Dynamics">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Machine Dynamics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">If there is no difference between the electrical torque and load torque, the machine operates at the steady-state</p>
+      <p class="t2">(i.e. the intersection point at between the motor torque line and the load torque line).</p>
+      <p class="t2">but beware of unstable intersection points.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/load_curve.svg" alt="Machine Dynamics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A steady state needs <span class="tex">T_{motor}=T_{load}</span>. To test the stability, push the speed up a little and look at which torque is larger.</p>
+    <ul>
+    <li><strong>Point B:</strong> a higher speed gives less motor torque than load torque. The motor slows down and returns to B. Stable.</li>
+    <li><strong>Point A:</strong> a higher speed gives more motor torque than the load needs. The motor accelerates away from A until it reaches B. A lower speed makes it stop. Unstable.</li>
+    <li><strong>Point C:</strong> the same test as B with a fan-type load. Stable.</li>
+    </ul>
+    <p>The condition is <span class="tex">\dfrac{dT_{motor}}{d\omega} &lt; \dfrac{dT_{load}}{d\omega}</span>. With constant load torque only the shaded side of the peak is usable. A fan load can also be stable at a point on the left of the peak.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Four-Quadrant Operation">
+  <div class="sh"><div><div class="kicker"><b>Starting Methods and Operating Modes of Induction Motors</b></div><h2>Four-Quadrant Operation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_four_quadrant.svg" alt="Four quadrants of motor operation: speed and torque directions" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The axes are speed <span class="tex">\omega_M</span> and torque <span class="tex">T_M</span>. The blue arrow is the direction of rotation, the red arrow the direction of the torque.</p>
+    <ul>
+    <li><strong>I and III:</strong> both have the same direction, so <span class="tex">P = T\omega &gt; 0</span>. The machine is a motor, clockwise in I and counterclockwise in III.</li>
+    <li><strong>II and IV:</strong> they have opposite directions, so <span class="tex">P&lt;0</span>. The machine brakes and generates.</li>
+    </ul>
+    <p>An elevator needs all four quadrants. An electric car needs at least forward motoring and forward braking, and the same for reverse. A pump needs only quadrant I. The number of quadrants decides which converter the drive needs.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE362 · Starting Methods and Operating Modes of Induction Motors</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee362_induction_motor_starting_current.html">keysan.me/presentations/ee362_induction_motor_starting_current.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE362 Electromechanical Energy Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

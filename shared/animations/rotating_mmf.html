@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three pulsating MMFs make one rotating MMF</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, sh = [0, TAU / 3, 2 * TAU / 3];
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { show: { label: 'Show', options: { all: 'Phases and sum', sum: 'Only the sum' }, value: 'all' }, seq: { label: 'Phase order', options: { abc: 'a b c', acb: 'a c b' }, value: 'abc' } },
+  draw(g, t, p) {
+    const { C } = g, wt = 1.3 * t, dir = p.seq === 'abc' ? 1 : -1, cur = (k, u) => Math.cos(u - dir * sh[k]), col = [C.a, C.b, C.c], cx = 225, cy = 220, R = 200, r = 146, F = 82;
+    g.circle(cx, cy, R, C.steel, C.ink); g.circle(cx, cy, r, '#fff', C.ink);
+    let sx = 0, sy = 0;
+    for (let k = 0; k < 3; k++) {
+      const i = cur(k, wt), ax = sh[k];
+      for (const s of [1, -1]) { const q = ax + s * TAU / 4; g.wire(cx + 171 * Math.cos(q), cy - 171 * Math.sin(q), 17, s * Math.sign(Math.abs(i) < .04 ? 0 : i), col[k]); g.text('abc'[k] + (s < 0 ? '′' : ''), cx + 213 * Math.cos(q), cy - 213 * Math.sin(q), { math: true, align: 'center', color: col[k], size: 22 }); }
+      const fx = F * i * Math.cos(ax), fy = F * i * Math.sin(ax);
+      if (p.show === 'all') { g.line([[cx - r * Math.cos(ax), cy + r * Math.sin(ax)], [cx + r * Math.cos(ax), cy - r * Math.sin(ax)]], C.light, 1.2, [5, 5]); g.arrow(cx, cy, cx + fx, cy - fy, col[k], 4); }
+      sx += fx; sy += fy;
+    }
+    g.circle(cx, cy, 1.5 * F, null, C.light, 1.2); g.arrow(cx, cy, cx + sx, cy - sy, C.ink, 6);
+    const a = g.axes(520, 60, 430, 300, [0, 2 * TAU], [-1.1, 1.1], 'ωt', 'i'), u = wt % (2 * TAU);
+    for (let k = 0; k < 3; k++) { a.plot((x) => cur(k, x), col[k]); a.dot(u, cur(k, u), col[k]); g.text('i_' + 'abc'[k], 560 + 60 * k, 400, { math: true, color: col[k], size: 24 }); }
+    a.cursor(u); a.tick(TAU, '2π'); a.tick(2 * TAU, '4π');
+  },
+  info: () => 'Each phase only pulsates along its own axis. Their sum has the constant length <b>3/2 F<sub>max</sub></b> and turns once per period.',
+});
+</script>
+</body>
+</html>

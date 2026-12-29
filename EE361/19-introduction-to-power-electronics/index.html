@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Power Electronics — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="Introduction to Power Electronics" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">Introduction to Power Electronics</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="How to Transmit Electricity?">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>How to Transmit Electricity?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://static01.nyt.com/images/2017/01/08/nyregion/ny101-power-slide-272G/ny101-power-slide-272G-jumbo-v3.gif" alt="How to Transmit Electricity?" style="--w:100%"><a class="credit" href="https://static01.nyt.com/images/2017/01/08/nyregion/ny101-power-slide-272G/ny101-power-slide-272G-jumbo-v3.gif" target="_blank" rel="noopener">static01.nyt.com</a></figure>
+    </div>
+    <div class="txt">
+      <p>Reading: <a href="https://www.nytimes.com/interactive/2017/02/10/nyregion/how-new-york-city-gets-its-electricity-power-grid.html" target="_blank" rel="noopener">How New York City Gets Its Electricity</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Almost all electric energy travels the same way: power plants generate it, high-voltage lines carry it over long distances, and substations and cables distribute it in the city. Every step in this chain is AC with a fixed frequency, because transformers work only with AC and change the voltage cheaply and with little loss.</p>
+    <p>Keep this picture in mind during the lecture. Power electronics adds a second tool beside the transformer: it can change not only the voltage, but also the frequency and the form (AC or DC).</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to Transmit Electricity?">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>How to Transmit Electricity?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Simple Electric System</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/electric_grid.svg" alt="How to Transmit Electricity?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The generator produces a medium voltage, a step-up transformer raises it to 154 or 400 kV, and step-down transformers lower it again near the consumers.</p>
+    <p>The reason is the loss in the lines. For the power <span class="tex">P=\sqrt{3}\,V I\cos\varphi</span>, a ten times higher voltage needs a ten times smaller current, and the line loss <span class="tex">3I^2R</span> becomes one hundred times smaller.</p>
+    <p>Notice what this system cannot do: every consumer receives 50 Hz AC. A battery, a processor or a motor with variable speed needs something else, and that is the job of power electronics.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="For curious students">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>For curious students</h2></div></div>
+  <div class="body l-stack" style="grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://static.birgun.net/resim/haber-detay-resim/2020/10/07/efsane-hard-rock-grubu-ac-dc-shot-in-the-dark-ile-geri-dondu-789626-5.jpg" alt="For curious students" style="--w:1368px"><a class="credit" href="https://static.birgun.net/resim/haber-detay-resim/2020/10/07/efsane-hard-rock-grubu-ac-dc-shot-in-the-dark-ile-geri-dondu-789626-5.jpg" target="_blank" rel="noopener">static.birgun.net</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t3"><a href="http://en.wikipedia.org/wiki/War_of_Currents" target="_blank" rel="noopener">War of Currents</a>, <a href="http://www.scientificamerican.com/article/edisons-revenge-will-direct-current-make-a-comeback-in-us/" target="_blank" rel="noopener">Edison's Revenge: Will Direct Current Make a Comeback?</a>, <a href="https://library.e.abb.com/public/aff841e25d8986b5c1257d380045703f/140818%20ABB%20SR%2060%20years%20of%20HVDC_72dpi.pdf" target="_blank" rel="noopener">60 years of HVDC</a>, <a href="https://solar.lowtechmagazine.com/2016/04/slow-electricity-the-return-of-dc-power/" target="_blank" rel="noopener">Slow Electricity: The Return of DC Power?</a></p>
+      <p class="t3"><a href="https://youtu.be/44XYEeD1A1U?t=111" target="_blank" rel="noopener">AC/DC Music Band</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the 1880s and 1890s Edison promoted DC and Westinghouse, with Tesla's patents, promoted AC. AC won because the transformer could raise the voltage for transmission, and DC had no equivalent device.</p>
+    <p>Today semiconductor switches do for DC what the transformer does for AC. That is why DC returns: long HVDC lines, solar panels, batteries, LED lamps and data centres all use it. The links tell this story; the last one is only the band.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="But now we have the power semiconductors">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>But now we have the power semiconductors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20240906182838id_/https://www.e-guasch.com/wp-content/uploads/2016/02/ixys-power-semiconductors-1200px.png" alt="But now we have the power semiconductors" style="--w:100%"><a class="credit" href="https://www.e-guasch.com/wp-content/uploads/2016/02/ixys-power-semiconductors-1200px.png" target="_blank" rel="noopener">e-guasch.com (Internet Archive)</a></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t3"> Diodes </li>
+        <li class="t3"> MOSFETs </li>
+        <li class="t3"> IGBTs </li>
+        <li class="t3"> SiC, GaN Transistors etc. </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Four families of devices do most of the work:</p>
+    <ul>
+    <li><strong>Diode</strong>: conducts in one direction, has no control terminal.</li>
+    <li><strong>MOSFET</strong>: a voltage at the gate turns it on and off; very fast, best at low and medium voltage.</li>
+    <li><strong>IGBT</strong>: also controlled by a gate voltage, slower than the MOSFET, but better at high voltage and high current.</li>
+    <li><strong>SiC and GaN transistors</strong>: made of wide-bandgap materials. They switch faster and lose less than silicon devices of the same voltage.</li>
+    </ul>
+    <p>All of them are used as switches, either fully on or fully off. A fully on device carries current with a small voltage, a fully off device blocks voltage with almost no current, so <span class="tex">p=v\,i</span> is small in both states.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Frequency vs Power Ratings of Power Semiconductors">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Frequency vs Power Ratings of Power Semiconductors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_power_frequency.svg" alt="Capacity and operating frequency of power semiconductors, with typical applications" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both axes are logarithmic. The horizontal axis is the switching frequency, the vertical axis the power that a converter with this device handles. Each area shows where a device is a good choice, and the arrows name typical applications.</p>
+    <p>The areas run from the upper left to the lower right: no device is good at very high power and very high frequency together. Every switching action costs some energy, and this energy grows with voltage and current, so the switching loss <span class="tex">P_{sw}=E_{sw}f_s</span> limits the frequency of large devices.</p>
+    <p>SCRs (thyristors) carry the highest power, close to grid frequency, IGBTs cover motor drives in the middle, and MOSFETs dominate small power supplies above some 10 kHz. The chart is some years old: SiC and GaN devices have moved the borders to higher frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Typical Power Transistors">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Typical Power Transistors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med c2">
+      <figure class="fig"><img src="https://www.mouser.com.tr/images/marketingid/2017/img/197493898_IXYS_PowerMOSFETs.png" alt="Typical Power Transistors" style="--w:1140px"><a class="credit" href="https://www.mouser.com.tr/images/marketingid/2017/img/197493898_IXYS_PowerMOSFETs.png" target="_blank" rel="noopener">mouser.com.tr</a></figure>
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/IGBT_3300V_1200A_Mitsubishi.jpg" alt="Typical Power Transistors" style="--w:998px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/b/b5/IGBT_3300V_1200A_Mitsubishi.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t3">From tiny MOSFET packages to several kA IGBT Modules</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same basic function, a controlled switch, comes in very different sizes. A small MOSFET is soldered on a circuit board and carries a few amperes. An IGBT module like the one beside the pencil blocks 3300 V and carries 1200 A.</p>
+    <p>A large module contains many chips in parallel, because a single chip has a limited current. Its base plate is flat, since the heat must flow into a heat sink: at 1200 A, an on-state voltage of only 3 V already means 3.6 kW of heat.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Fundamental Block Diagram of Power Converters">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Fundamental Block Diagram of Power Converters</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/power_processing.svg" alt="Fundamental Block Diagram of Power Converters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A power converter has two power ports and one control input. The input power enters on the left, the converter changes its voltage, current or frequency, and the output power leaves on the right. The control input carries almost no power; it only tells the switches when to turn on and off.</p>
+    <p>The efficiency is <span class="tex">\eta = P_{out}/P_{in}</span>. We want it close to 100 %, not only to save energy: the lost power becomes heat inside the box, and heat decides the size and price of the converter. This is why the box contains switches, inductors and capacitors, but no resistors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Different Source Voltage Characteristics">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Different Source Voltage Characteristics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1">DC (At various voltages)</li>
+        <li class="t1" data-step="2">Single Phase AC (Commonly 110-240V 50/60 Hz)</li>
+        <li class="t1" data-step="3">Three Phase AC</li></ul>
+      <p class="t1" data-step="3">...</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The source decides which converter we need at the input.</p>
+    <ul>
+    <li><strong>DC</strong>: batteries, solar panels, DC buses. The voltage is rarely constant; a battery voltage falls as it discharges.</li>
+    <li><strong>Single-phase AC</strong>: the wall socket, for powers up to a few kilowatts. The power pulsates at twice the grid frequency, so the converter needs an energy store, usually a large capacitor.</li>
+    <li><strong>Three-phase AC</strong>: for higher power. The total power is constant in a balanced system, so smaller filters are enough.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Different Requirements at the Output">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Different Requirements at the Output</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1">DC (Regulated, constant magnitude)</li>
+        <li class="t1" data-step="2">Adjustable DC</li>
+        <li class="t1" data-step="3">AC (Constant frequency, variable magnitude)</li>
+        <li class="t1" data-step="4">AC (Variable frequency and magnitude)</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The load decides the output of the converter.</p>
+    <ul>
+    <li><strong>Regulated DC</strong>: processors, electronics. The voltage must stay constant when the load or the input changes.</li>
+    <li><strong>Adjustable DC</strong>: speed control of a DC motor, battery charging.</li>
+    <li><strong>AC, constant frequency, variable magnitude</strong>: light dimmers, heaters, soft starters.</li>
+    <li><strong>AC, variable frequency and magnitude</strong>: speed control of AC motors. The voltage must change together with the frequency to keep the flux of the motor constant.</li>
+    </ul>
+    <p>Combine a source of the previous slide with a load of this one and you know the type of converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Control is almost always needed">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Control is almost always needed</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/power_processing_control.svg" alt="Control is almost always needed" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t3" data-step="1">For voltage regulation, overload protection, power quality, grid synchronization etc.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The controller compares the output with a <strong>reference</strong> and changes the control input until both agree. This is <strong>feedback</strong>: it corrects every error, whatever its cause, but only after the error has appeared.</p>
+    <p><strong>Feedforward</strong> measures the input. If the input voltage falls, the controller changes the switching immediately, before the output has time to react.</p>
+    <p>The same controller also protects the converter. It limits the current in an overload, shapes the input current for good power quality, and synchronizes the output with the grid before a grid converter connects.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Basic Building Blocks">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Basic Building Blocks</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1">AC/DC Converters (Rectifiers)</li>
+        <li class="t1" data-step="2">DC/AC Converters (Inverters)</li>
+        <li class="t1" data-step="3">DC/DC Converters (e.g. SMPS)</li>
+        <li class="t1" data-step="4">AC/AC Converter (e.g. Cycloconverter)</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two forms of electricity give four combinations:</p>
+    <ul>
+    <li><strong>AC to DC</strong>: rectifier, the subject of the next lecture.</li>
+    <li><strong>DC to AC</strong>: inverter, for motors, solar plants and uninterruptible supplies.</li>
+    <li><strong>DC to DC</strong>: buck and boost converters. A switched-mode power supply (SMPS) contains one, usually after a rectifier.</li>
+    <li><strong>AC to AC</strong>: a cycloconverter makes a lower frequency directly from the grid. Most modern systems use a rectifier and an inverter with a DC link instead.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Grid Connected PV System">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Grid Connected PV System</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.mayfield.energy/wp-content/uploads/2024/05/CPS-String-Inverter-1024x421.png" alt="Grid Connected PV System" style="--w:100%"><a class="credit" href="https://www.mayfield.energy/wp-content/uploads/2024/05/CPS-String-Inverter-1024x421.png" target="_blank" rel="noopener">mayfield.energy</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Solar panels produce DC, the grid is three-phase AC. The boxes at the ends of the rows are string inverters: each one takes the DC of several strings of panels and feeds AC into the grid.</p>
+    <p>A single panel gives only some 30 to 40 V, so many panels are connected in series to reach several hundred volts. Several small inverters instead of one large one have an advantage: each group of panels works at its own best voltage, and one failure stops only a small part of the plant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="V-I Characteristics of a Photo-voltaic Cell">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>V-I Characteristics of a Photo-voltaic Cell</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.powersystemsdesign.com/images/articles/1384947035figure3.jpg" alt="V-I Characteristics of a Photo-voltaic Cell" style="--w:100%"><a class="credit" href="https://www.powersystemsdesign.com/images/articles/1384947035figure3.jpg" target="_blank" rel="noopener">powersystemsdesign.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">PV cell should be continuously operated at the maximum power point (MPP) for highest energy output.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left curve shows current against voltage at a fixed level of sunlight. From zero up to about 80 % of the open-circuit voltage the cell behaves like a current source; near <span class="tex">V_{oc}</span> the current collapses.</p>
+    <p>The power <span class="tex">P=V\,I</span> is zero at both ends: at short circuit <span class="tex">V=0</span>, at open circuit <span class="tex">I=0</span>. In between, at the knee of the curve, it has a maximum. This is the maximum power point, with <span class="tex">V_{mp}</span> and <span class="tex">I_{mp}</span>.</p>
+    <p>A load connected directly to the panel works where its own characteristic crosses this curve, and that is rarely the maximum. A converter between panel and load makes the panel see the right voltage. The point moves with sunlight and temperature, so the converter must search for it all the time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Maximum power point tracking, live">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Maximum power point tracking, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a05_mppt.html?embed" title="Maximum power point tracking" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The tracker uses a simple rule called <em>perturb and observe</em>. It changes the panel voltage by a small step. If the power rises, it continues in the same direction; if the power falls, it turns back. At the top it oscillates a little around the maximum.</p>
+    <p><strong>Try it</strong></p>
+    <ul>
+    <li>Watch the point climb the power curve, then change the sunlight. The current changes almost in proportion, but the best voltage moves only a little.</li>
+    <li>Select &quot;By hand&quot; and find the maximum yourself. The shaded rectangle under the current curve is the power <span class="tex">V\,I</span>; the best point gives the largest rectangle.</li>
+    <li>Move the voltage beyond the maximum: the power falls much faster on this side.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Grid Connected PV System">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Grid Connected PV System</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://media.digikey.com/photos/rdl/STEVAL_ISV003V1_Block_Diagram_Schematic_Full.jpg" alt="Grid Connected PV System" style="--w:100%"><a class="credit" href="https://media.digikey.com/photos/rdl/STEVAL_ISV003V1_Block_Diagram_Schematic_Full.jpg" target="_blank" rel="noopener">media.digikey.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A microinverter sits behind one panel and connects it to the grid. Read the diagram from left to right:</p>
+    <ul>
+    <li>The input capacitor smooths the panel current.</li>
+    <li>The <strong>DC-DC boost stage</strong> raises the low panel voltage and performs the maximum power point tracking.</li>
+    <li>The bus capacitor stores energy. Single-phase power pulsates at 100 Hz, the panel power should be constant, and the capacitor absorbs the difference.</li>
+    <li>The <strong>PWM inverter</strong> produces a sinusoidal current, and the output filter removes the switching frequency.</li>
+    <li>The relay connects to the grid only after synchronization.</li>
+    </ul>
+    <p>The control unit measures the voltage and current of panel, bus and grid, and produces the switching signals <span class="tex">S_1</span> to <span class="tex">S_{5N}</span>. This is the block diagram with feedback of slide 11 in a real product.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Wind Turbine">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Wind Turbine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20250430203011id_/https://www.nrel.gov/news/features/images/20110429_wind_pix18890_large.jpg" alt="Wind Turbine" style="--w:100%"><a class="credit" href="https://www.nrel.gov/news/features/images/20110429_wind_pix18890_large.jpg" target="_blank" rel="noopener">nrel.gov (Internet Archive)</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">AC output of the wind turbine generator cannot be directly connected to the grid, as its voltage and frequency changes with wind speed.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The speed of the wind changes, and a turbine catches the most energy when its speed changes with the wind. The generator frequency is <span class="tex">f = \dfrac{p\,n}{120}</span> with <span class="tex">p</span> poles and <span class="tex">n</span> in rpm, so frequency and voltage follow the speed.</p>
+    <p>The grid accepts only 50 Hz and its own voltage. A direct connection would force one fixed speed on the turbine. A power converter between generator and grid removes this limit: each side has the frequency it needs.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Wind Turbine">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Wind Turbine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Back-to-back Converter ( AC/DC + DC/AC)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/wind_turbine_power.svg" alt="Wind Turbine" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the power from left to right. The blades turn slowly, the gearbox raises the speed, and the generator produces AC of variable frequency. The first converter (AC/DC) rectifies it, the capacitor holds the DC voltage, and the second converter (DC/AC) produces 50 Hz. Filter and transformer connect it to the grid.</p>
+    <p><em>Full-scale</em> means that all of the power passes through the converter, so it must be rated for the full turbine power. In return, generator and grid are completely decoupled: any speed, any generator type. Some turbines without a gearbox use a large, slow generator with many poles; the converter stays the same.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Wind Turbine">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Wind Turbine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Back-to-back Converter ( AC/DC + DC/AC)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_back_to_back.svg" alt="Wind turbine with generator, two back-to-back IGBT bridges, DC link, filter and transformer" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here the two converter boxes are open. Both are the same circuit: a bridge of six IGBTs, each with an antiparallel diode. They stand back to back on a common DC link.</p>
+    <ul>
+    <li>The <strong>generator-side converter</strong> works as a rectifier. It controls the generator current, and with it the torque and the speed.</li>
+    <li>The <strong>grid-side converter</strong> works as an inverter. It holds the DC-link voltage constant by sending exactly as much power to the grid as arrives from the generator. It also sets the reactive power.</li>
+    </ul>
+    <p>The bridges are symmetrical, so the power can flow in both directions. The green arrow marks the normal direction in a wind turbine.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Electronics in an Electric Car">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Power Electronics in an Electric Car</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.digitaltrends.com/wp-content/uploads/2021/12/2022-hyundai-ioniq-5-front-three-quarter.jpg" alt="Power Electronics in an Electric Car" style="--w:100%"><a class="credit" href="https://www.digitaltrends.com/wp-content/uploads/2021/12/2022-hyundai-ioniq-5-front-three-quarter.jpg" target="_blank" rel="noopener">digitaltrends.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An electric car is a power electronics laboratory on wheels. The battery is DC, the motor needs AC of variable frequency, the socket supplies AC, and lamps and computers need low-voltage DC. Each of these interfaces needs a converter.</p>
+    <p>Before the next slide, list the converters you expect and the direction of the power in each of them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Electronics in an Electric Car">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Power Electronics in an Electric Car</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://i0.wp.com/semiengineering.com/wp-content/uploads/2019/04/BEV2.png" alt="Power Electronics in an Electric Car" style="--w:100%"><a class="credit" href="https://i0.wp.com/semiengineering.com/wp-content/uploads/2019/04/BEV2.png" target="_blank" rel="noopener">i0.wp.com</a></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t3"> Battery Charge Controllers (DC/DC) </li>
+        <li class="t3"> Motor Inverter (DC/AC, variable voltage and frequency) </li>
+        <li class="t3"> AC Chargers (AC/DC Rectifier) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All converters meet at the high-voltage battery.</p>
+    <ul>
+    <li><strong>Inverter</strong>: turns the battery DC into three-phase AC for the motor. When the car brakes, the power flows back into the battery, so it must work in both directions.</li>
+    <li><strong>On-board charger</strong>: a rectifier with DC-DC stage for AC charging. A fast charging station has the rectifier in the station and supplies DC directly.</li>
+    <li><strong>DC/DC converters</strong>: from the high voltage to 12 V or 48 V for lights, electronics and pumps.</li>
+    </ul>
+    <p>The battery management system (BMS) measures the cells and protects them; it is not a power converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Electronics in an Electric Car">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Power Electronics in an Electric Car</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.allegromicro.com/-/media/images/design/hall-effect-current-sensing-in-hybrid-electric-vehicle-hev-applications/fig1.ashx" alt="Power Electronics in an Electric Car" style="--w:960px"><a class="credit" href="https://www.allegromicro.com/-/media/images/design/hall-effect-current-sensing-in-hybrid-electric-vehicle-hev-applications/fig1.ashx" target="_blank" rel="noopener">allegromicro.com</a></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t3"> Battery Charge Controllers (DC/DC) </li>
+        <li class="t3"> Motor Inverter (DC/AC, variable voltage and frequency) </li>
+        <li class="t3"> AC Chargers (AC/DC Rectifier) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the energy flow of a hybrid car. Green arrows are mechanical power, orange arrows AC, blue arrows DC.</p>
+    <ul>
+    <li><strong>Driving</strong>: battery, inverter, traction motor, wheels.</li>
+    <li><strong>Braking</strong>: wheels, generator, rectifier, DC-DC converter, battery. The kinetic energy returns to the battery instead of heating the brakes.</li>
+    <li><strong>Charging</strong>: the mains or the engine-driven generator supply the rectifier.</li>
+    </ul>
+    <p>Motor and generator can be the same machine; the sign of its torque decides the direction of the power. The dashed ellipses mark the current sensors, which the controller needs for torque control and protection.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="HVDC Transmission Line">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>HVDC Transmission Line</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1"><a href="https://www.windpowerengineering.com/abb-writes-another-chapter-high-voltage-direct-current-textbook/" target="_blank" rel="noopener">ABB 3000 MW, 1100kV HVDC</a> Transmission Line</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://resources.news.e.abb.com/images/2018/12/19/0/15bc51c1f25ed103c1257f7700312f94_d06bdf13-eb90-4139-9849-65d55b4ee773_2016_03_10_press_release_image_HVDC_light_valve_hall.jpg" alt="HVDC Transmission Line" style="--w:100%"><a class="credit" href="https://resources.news.e.abb.com/images/2018/12/19/0/15bc51c1f25ed103c1257f7700312f94_d06bdf13-eb90-4139-9849-65d55b4ee773_2016_03_10_press_release_image_HVDC_light_valve_hall.jpg" target="_blank" rel="noopener">resources.news.e.abb.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The valve hall holds the converter of an HVDC station. Each hanging tower contains many semiconductor switches in series, because a single device blocks only a few kilovolts and the link works with hundreds of kilovolts. The towers hang from the ceiling to keep a safe distance to earth.</p>
+    <p>Why DC for a long line? A DC line has no reactive power, no skin effect and needs two conductors instead of three. A long AC line or cable needs a large charging current for its own capacitance, and in a cable this current can use up the whole rating after some tens of kilometres. The converter stations are expensive, so HVDC pays off only for long overhead lines, sea cables, or links between grids that are not synchronous.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="HVDC Transmission Line">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>HVDC Transmission Line</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1"><a href="https://www.windpowerengineering.com/abb-writes-another-chapter-high-voltage-direct-current-textbook/" target="_blank" rel="noopener">ABB 3000 MW, 1100kV HVDC</a> Transmission Line</p>
+      <p class="t3"><a href="http://en.wikipedia.org/wiki/War_of_Currents" target="_blank" rel="noopener">War of Currents</a>, <a href="http://www.scientificamerican.com/article/edisons-revenge-will-direct-current-make-a-comeback-in-us/" target="_blank" rel="noopener">Edison's Revenge: Will Direct Current Make a Comeback?</a>, <a href="https://library.e.abb.com/public/aff841e25d8986b5c1257d380045703f/140818%20ABB%20SR%2060%20years%20of%20HVDC_72dpi.pdf" target="_blank" rel="noopener">60 years of HVDC</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_hvdc.svg" alt="HVDC link: AC systems, converter transformers, rectifier, overhead DC line and inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the diagram from left to right. A converter transformer adapts the voltage of the first AC system, a <strong>rectifier</strong> turns it into DC, the line carries the current <span class="tex">I_d</span>, and an <strong>inverter</strong> turns it back into AC for the second system.</p>
+    <p>The thyristors allow current in one direction only. The size of the current follows from the small difference between the two DC voltages:
+    <span class="tex d">I_d=\frac{V_{d1}-V_{d2}}{R_{line}}</span></p>
+    <p>The control of the converters sets both voltages, so the operator can choose the power exactly. In an AC line the power follows from the phase angles of the grid. To reverse the power in a thyristor link, the voltage changes its polarity while the current keeps its direction.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Summary">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Summary</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Every AC or DC output can be obtained with the following blocks:</p>
+      <ul><li class="t1" data-step="1">AC/DC Converters (Rectifiers)</li>
+        <li class="t1" data-step="1">DC/AC Converters (Inverters)</li>
+        <li class="t1" data-step="1">DC/DC Converters (e.g. SMPS)</li>
+        <li class="t1" data-step="1">AC/AC Converter (e.g. Cycloconverter)</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These four blocks are enough for every power conversion task. Complicated systems are only chains of them:</p>
+    <ul>
+    <li>Wind turbine: AC/DC + DC/AC</li>
+    <li>Phone charger: AC/DC + DC/DC</li>
+    <li>Solar plant: DC/DC + DC/AC</li>
+    <li>HVDC link: AC/DC + long line + DC/AC</li>
+    </ul>
+    <p>The next lectures open three of these boxes: the rectifier, the step-down converter and the step-up converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric Grid of the F̶u̶t̶u̶r̶e̶! Present">
+  <div class="sh"><div><div class="kicker"><b>Introduction to Power Electronics</b></div><h2>Electric Grid of the F̶u̶t̶u̶r̶e̶!  Present</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static01.nyt.com/images/2017/01/08/nyregion/ny101-power-slide-K259/ny101-power-slide-K259-jumbo-v3.gif" alt="Electric Grid of the F̶u̶t̶u̶r̶e̶! Present" style="--w:100%"><a class="credit" href="https://static01.nyt.com/images/2017/01/08/nyregion/ny101-power-slide-K259/ny101-power-slide-K259-jumbo-v3.gif" target="_blank" rel="noopener">static01.nyt.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The one-way grid of the first slide has changed. Now the house has solar panels, a battery and an electric car, and it can send energy back to the grid.</p>
+    <p>Panels and batteries are DC, and all of them connect through a converter. Two consequences follow. Power flows in both directions in the distribution grid, which was built for one direction. And converters have no rotating mass, so they do not support the frequency by themselves as large generators do; their control must take over this task.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · Introduction to Power Electronics</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_intro_to_power_electronics.html">keysan.me/presentations/ee361_intro_to_power_electronics.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

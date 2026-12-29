@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single Phase Controlled Rectifiers — EE463</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE463" data-cname="Static Power Conversion-I" data-topic="Single Phase Controlled Rectifiers" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE463</div>
+    <div class="cname">Static Power Conversion-I</div>
+    <div class="topic">Single Phase Controlled Rectifiers</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee463">keysan.me/ee463</a></span></div>
+</section>
+
+<section class="slide" data-title="Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Thyristor Rectifiers</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> HVDC Transmission Systems </li>
+        <li class="t1" data-step="2"> DC Motor Drives </li>
+        <li class="t1" data-step="3"> Traction Applications </li>
+        <li class="t1" data-step="4"> Industrial Loads (Welding, Heating etc) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A diode rectifier gives a fixed output voltage. Replace the diodes by thyristors and the start of conduction can be delayed, so the average output voltage becomes adjustable.</p>
+    <p>The applications have three things in common: high power, a dc side that needs a variable voltage, and an ac grid that turns the thyristors off without extra circuits. Thyristors block several kilovolts, carry thousands of amperes and have a low on-state voltage. This is why classic HVDC links, large dc drives, traction substations and welding or heating supplies use them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Thyristor Rectifiers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">General Schematic</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/thyristor_rectifier.svg" alt="Thyristor Rectifiers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The box stands for any thyristor converter with one or three phases on the ac side. The current <span class="tex">I_d</span> can flow in one direction only, because thyristors do not conduct backwards. The voltage <span class="tex">V_d</span> can have either sign, because the control decides which part of the ac voltage reaches the output.</p>
+    <p>These two facts define the behaviour of all circuits in this lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Thyristor Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Thyristor Rectifiers</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">Operating Quadrants</h3>
+      <p class="t2" data-step="1">Capable of supplying negative Vd (Q4, Inversion)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/thyristor_rectifier_VI.svg" alt="Thyristor Rectifiers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The converter works in two quadrants. <span class="tex">I_d</span> is always positive.</p>
+    <ul>
+    <li><span class="tex">V_d&gt;0</span> (quadrant 1): power flows from ac to dc. This is rectification.</li>
+    <li><span class="tex">V_d&lt;0</span> (quadrant 4): power flows from dc to ac. This is inversion.</li>
+    </ul>
+    <p>The horizontal borders come from the circuit and the ac voltage: the average output cannot exceed that of a diode rectifier. The vertical border is the current rating of the thyristors. To reverse the current as well, connect a second converter in antiparallel.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simple Circuits">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Simple Circuits</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">Thyristor with R load</h3>
+      <p class="t2" data-step="1">Can you plot the voltage output?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/thyristor_R.svg" alt="Simple Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A thyristor needs two conditions to turn on: a positive anode-cathode voltage and a gate pulse. After that the gate has no influence. The device turns off when its current falls to zero.</p>
+    <p>In the positive half cycle the thyristor blocks until the gate pulse arrives at <span class="tex">\omega t=\alpha</span>. Then <span class="tex">v_d=v_s</span> and <span class="tex">i=v_s/R</span>. With a resistor the current has the shape of the voltage, so it reaches zero at <span class="tex">\pi</span> and the thyristor turns off. It blocks during the negative half cycle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simple Circuits">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Simple Circuits</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Thyristor with R load</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_R_output.svg" alt="Simple Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The thick line is <span class="tex">v_d</span>. It is zero up to <span class="tex">\alpha</span>, follows <span class="tex">v_s</span> from <span class="tex">\alpha</span> to <span class="tex">\pi</span> and is zero again in the negative half cycle. The current is <span class="tex">v_d/R</span>. The gate pulse at <span class="tex">\alpha</span> is short, because the thyristor latches.</p>
+    <p>The average is
+    <span class="tex d">V_d=\frac{1}{2\pi}\int_\alpha^{\pi}\sqrt{2}V_s\sin\omega t\,d(\omega t)=\frac{\sqrt{2}V_s}{2\pi}(1+\cos\alpha)</span>
+    It falls from <span class="tex">0.45V_s</span> at <span class="tex">\alpha=0</span> to zero at <span class="tex">\alpha=180°</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simple Circuits">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Simple Circuits</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>Thyristor with RL load</h3>
+      <p class="t2">Can you plot the voltage output?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_RL.svg" alt="Simple Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An inductor in series changes two things. The current cannot jump at <span class="tex">\alpha</span>, so it rises from zero. It also cannot stop at <span class="tex">\pi</span>, because the inductor still holds energy. The thyristor conducts until the current is zero, and while it conducts, <span class="tex">v_d=v_s</span>, also when <span class="tex">v_s</span> is negative. Expect a piece of negative voltage at the output.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simple Circuits">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Simple Circuits</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Thyristor with RL load</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_RL_output.svg" alt="Simple Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The vertical distance between <span class="tex">v_d</span> and <span class="tex">v_R</span> is the inductor voltage <span class="tex">v_L</span>. While <span class="tex">v_d&gt;v_R</span> the current rises, and it peaks at <span class="tex">\theta_1</span>, where the curves cross and <span class="tex">v_L=0</span>. After <span class="tex">\theta_1</span> the inductor voltage is negative and the current falls. It reaches zero at <span class="tex">\theta_2&gt;\pi</span>.</p>
+    <p>In steady state the average inductor voltage is zero, because the current returns to the same value. Therefore area <span class="tex">A_1</span> equals area <span class="tex">A_2</span>, which gives a graphical way to find <span class="tex">\theta_2</span>.</p>
+    <p>The negative part between <span class="tex">\pi</span> and <span class="tex">\theta_2</span> lowers the average voltage. The current is
+    <span class="tex d">i=\frac{\sqrt{2}V_s}{Z}\left[\sin(\omega t-\varphi)-\sin(\alpha-\varphi)\,e^{-(\omega t-\alpha)/\tan\varphi}\right],\qquad \tan\varphi=\frac{\omega L}{R}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simple Circuits">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Simple Circuits</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3>Load with DC Source</h3>
+      <p class="t2">Can you plot the voltage output?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_DC.svg" alt="Simple Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The load is now a voltage <span class="tex">E_d</span>, such as a battery or the back emf of a dc motor, with an inductor in series. The thyristor is forward biased only when <span class="tex">v_s&gt;E_d</span>. A gate pulse before this moment has no effect, unless it lasts long enough.</p>
+    <p>While the thyristor is off, no current flows, the inductor has no voltage, and the output terminals show <span class="tex">v_d=E_d</span>, not zero. This is the usual mistake in the sketch.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Load with DC Source">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Load with DC Source</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_DC_output.svg" alt="Load with DC Source" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><span class="tex">\theta_1</span>: <span class="tex">v_s</span> exceeds <span class="tex">E_d</span> and the thyristor becomes forward biased.</li>
+    <li><span class="tex">\theta_2</span>: the gate pulse arrives. <span class="tex">v_d</span> jumps to <span class="tex">v_s</span> and the current starts.</li>
+    <li><span class="tex">\theta_3</span>: <span class="tex">v_s</span> falls to <span class="tex">E_d</span>, so <span class="tex">v_L=0</span> and the current is at its peak.</li>
+    <li><span class="tex">\theta_4</span>: the current reaches zero, because area <span class="tex">A_2</span> equals area <span class="tex">A_1</span>. The thyristor turns off and <span class="tex">v_d</span> returns to <span class="tex">E_d</span>.</li>
+    </ul>
+    <p>The lower curve is <span class="tex">v_{thy}=v_s-v_d</span>. It is <span class="tex">v_s-E_d</span> while the device is off and zero while it conducts. The largest reverse voltage is <span class="tex">\sqrt{2}V_s+E_d</span>, higher than the peak of the supply. Choose the voltage rating accordingly.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Thyristor with RL load">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Thyristor with RL load</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">but let's add a freewheeling diode</p>
+      <p class="t1" data-step="1">What are the differences?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/thyristor_RL_freewheeling.svg" alt="Thyristor with RL load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The diode <span class="tex">D</span> is across the load. As soon as <span class="tex">v_s</span> becomes negative, <span class="tex">D</span> turns on and holds <span class="tex">V_o</span> at zero. It takes over the load current, the thyristor current falls to zero, and the supply voltage reverse biases the thyristor.</p>
+    <p>What changes:</p>
+    <ul>
+    <li>The negative part of <span class="tex">V_o</span> disappears, so the average voltage and current rise.</li>
+    <li>The load current continues in the loop <span class="tex">L</span>, <span class="tex">R</span>, <span class="tex">D</span> and is smoother.</li>
+    <li>The thyristor turns off at <span class="tex">\pi</span> for any inductance.</li>
+    <li>The output can no longer be negative, so the circuit cannot return energy to the supply.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Thyristor with freewheeling diode">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Thyristor with freewheeling diode</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/thyristor_RL_freewheeling_output.svg" alt="Thyristor with freewheeling diode" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>From <span class="tex">\alpha</span> to <span class="tex">\pi</span> the thyristor conducts, <span class="tex">V_o=V_s</span>, and the voltage across the thyristor is zero. From <span class="tex">\pi</span> the diode conducts and <span class="tex">V_o=0</span>. The thyristor then blocks the negative supply voltage.</p>
+    <p>In the lower plot, area A is the volt-second gain of the inductor, up to the peak of the current at <span class="tex">\theta_p</span>. Area B is its loss. The two are equal. After <span class="tex">\pi</span> there is no source in the loop, so the current decays with the natural response <span class="tex">e^{-(\omega t-\pi)/\tan\varphi}</span>. If the time constant <span class="tex">L/R</span> is large, the current does not reach zero before the next firing and conduction becomes continuous.</p>
+    <p>The average voltage is <span class="tex">\frac{\sqrt{2}V_s}{2\pi}(1+\cos\alpha)</span>, the same as for a pure resistor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Thyristor Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/single_phase_thyristor.svg" alt="Single Phase Thyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The full bridge uses both half cycles. The thyristors work in diagonal pairs. One pair connects the source to the load directly, the other pair with reversed polarity.</p>
+    <p><span class="tex">L_s</span> is the inductance of the grid and the transformer. <span class="tex">L_d</span> smooths the dc current. We first set <span class="tex">L_s=0</span> and take <span class="tex">L_d</span> so large that <span class="tex">i_d</span> is constant, and later remove both simplifications.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Thyristor Rectifier</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3>Ideal Case</h3>
+      <p class="t2">Can you plot the output voltages?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_thyristor_ideal.svg" alt="Single Phase Thyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the ideal circuit the load is a constant current source <span class="tex">I_d</span>. A current source needs a path at all times, so exactly one pair always conducts.</p>
+    <ul>
+    <li><span class="tex">T_1</span> and <span class="tex">T_2</span> on: <span class="tex">v_d=v_s</span> and <span class="tex">i_s=+I_d</span>.</li>
+    <li><span class="tex">T_3</span> and <span class="tex">T_4</span> on: <span class="tex">v_d=-v_s</span> and <span class="tex">i_s=-I_d</span>.</li>
+    </ul>
+    <p>The pair that conducts keeps conducting until the other pair is fired, even if <span class="tex">v_s</span> changes its sign. With this rule you can draw the output for any firing angle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="It is identical to diode rectifier with alpha=0">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>It is identical to diode rectifier with <span class="tex">\alpha=0</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/single_phase_thyristor_0.svg" alt="It is identical to diode rectifier with alpha=0" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The firing angle <span class="tex">\alpha</span> is measured from the instant at which a diode in the same place would start to conduct. In the single-phase bridge this is the zero crossing of <span class="tex">v_s</span>. With <span class="tex">\alpha=0</span> each pair is fired at this instant, so the bridge behaves as a diode bridge: <span class="tex">v_d=|v_s|</span>, and <span class="tex">i_s</span> is a square wave in phase with <span class="tex">v_s</span>.</p>
+    <p>The average is <span class="tex">V_{do}=\frac{2\sqrt{2}}{\pi}V_s=0.9V_s</span>. For 230 V this is 207 V, the highest voltage the bridge can give.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What about with a large firing angle?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>What about with a large firing angle?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/single_phase_thyristor_nonzero.svg" alt="What about with a large firing angle?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Between 0 and <span class="tex">\alpha</span> the voltage <span class="tex">v_s</span> is already positive, but <span class="tex">T_1</span> and <span class="tex">T_2</span> have no gate pulse. <span class="tex">T_3</span> and <span class="tex">T_4</span> still conduct <span class="tex">I_d</span>, so <span class="tex">v_d=-v_s</span> is negative. At <span class="tex">\alpha</span> the pulse arrives. <span class="tex">T_1</span> and <span class="tex">T_2</span> turn on, and the source voltage reverse biases <span class="tex">T_3</span> and <span class="tex">T_4</span> and turns them off. This is line commutation: the grid switches the thyristors off.</p>
+    <p>The area <span class="tex">A_\alpha</span> between the curves for <span class="tex">\alpha=0</span> and for the actual <span class="tex">\alpha</span> is the voltage lost through the delay. The line current keeps its square shape and moves by the same angle <span class="tex">\alpha</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Firing angle, live">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Firing angle, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a16_thyristor_bridge_1ph.html?embed" title="Single-phase thyristor bridge" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move <span class="tex">\alpha</span> with a constant current and watch the average <span class="tex">V_d</span>, the dashed green line. It passes through zero at 90° and becomes negative beyond it.</p>
+    <p>Then select the R-L load. A negative average is now impossible, because the load has no source.</p>
+    <ul>
+    <li>With a small <span class="tex">\omega L/R</span> the current becomes discontinuous and nothing conducts for a while.</li>
+    <li>Increase <span class="tex">\omega L/R</span> until <span class="tex">\tan^{-1}(\omega L/R)</span> exceeds <span class="tex">\alpha</span>, and the current becomes continuous.</li>
+    <li>Add the freewheeling diode: the negative parts of <span class="tex">v_d</span> disappear, and <span class="tex">i_s</span> is zero while the diode carries the load current.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="How can you calculate the average voltage?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>How can you calculate the average voltage?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">Vd_\alpha= \dfrac{2\sqrt{2}Vs}{\pi} cos(\alpha)</span></p>
+      <ul><li class="t2" data-step="2"> <span class="tex">\alpha = 0 \rightarrow</span> Diode rectifier </li>
+        <li class="t2" data-step="3"> <span class="tex">\alpha &lt; \pi/2 \rightarrow Vd &gt;0</span> </li>
+        <li class="t2" data-step="4"> <span class="tex">\alpha &gt; \pi/2 \rightarrow Vd &lt; 0</span> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Integrate one pulse, from <span class="tex">\alpha</span> to <span class="tex">\alpha+\pi</span>, and divide by its length:
+    <span class="tex d">V_{d\alpha}=\frac{1}{\pi}\int_\alpha^{\alpha+\pi}\sqrt{2}V_s\sin\omega t\,d(\omega t)=\frac{2\sqrt{2}}{\pi}V_s\cos\alpha=0.9V_s\cos\alpha</span>
+    <span class="tex">V_s</span> is the rms value of the source voltage.</p>
+    <ul>
+    <li><span class="tex">\alpha=0</span> gives the diode rectifier.</li>
+    <li><span class="tex">\alpha&lt;90°</span> gives a positive average.</li>
+    <li><span class="tex">\alpha&gt;90°</span> gives a negative average.</li>
+    </ul>
+    <p>The formula holds only for continuous current, and without <span class="tex">L_s</span>. At <span class="tex">V_s=230</span> V and <span class="tex">\alpha=45°</span> the result is 146 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Modes">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Operating Modes</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_operating_modes.svg" alt="Operating Modes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The curve is <span class="tex">V_d/V_{do}=\cos\alpha</span>. From 0° to 90° the bridge is a rectifier. From 90° to 180° the average voltage is negative while the current keeps its direction, so the power reverses and the bridge is an inverter.</p>
+    <p>The curve is not linear: near 90° a small change of <span class="tex">\alpha</span> changes the voltage a lot, near 0° hardly at all. Controllers often apply <span class="tex">\cos^{-1}</span> to the reference to compensate for this. In practice 180° is not allowed, because the thyristors need some time to recover. The last slides explain this limit.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Flow">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Power Flow</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">P = \dfrac{1}{T}\int p(t) dt</span></p>
+      <p class="t2" data-step="2"><span class="tex">P = I_d \dfrac{1}{T}\int v_d(t) dt = 0.9 V_s I_d cos(\alpha)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The dc current is constant, so it can leave the integral. The average of <span class="tex">p=v_dI_d</span> is <span class="tex">V_dI_d</span>, which gives <span class="tex">P=0.9V_sI_d\cos\alpha</span>.</p>
+    <p>The bridge has no losses and stores no energy, so this is also the active power on the ac side. There <span class="tex">P=V_sI_{s1}\cos\phi_1</span> with <span class="tex">I_{s1}=0.9I_d</span> and <span class="tex">\phi_1=\alpha</span>, the same result. For <span class="tex">\alpha&gt;90°</span> the power is negative and flows into the grid.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line Current">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Line Current</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_Is.svg" alt="Line Current" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Shifted by <span class="tex">\alpha</span>, but still a square wave</p>
+      <p class="t1" data-step="1">Harmonics, THD, I1?</p>
+      <p class="t1" data-step="2">What about PF, DPF?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current <span class="tex">i_s</span> is a square wave of amplitude <span class="tex">I_d</span>, delayed by <span class="tex">\alpha</span>. Its harmonics do not depend on <span class="tex">\alpha</span>.</p>
+    <ul>
+    <li>The rms value is <span class="tex">I_s=I_d</span> and the fundamental is <span class="tex">I_{s1}=\frac{2\sqrt{2}}{\pi}I_d=0.9I_d</span>.</li>
+    <li>Only odd harmonics exist, with <span class="tex">I_{sh}=I_{s1}/h</span>: 33 %, 20 %, 14 % and so on.</li>
+    <li><span class="tex">THD=\sqrt{I_s^2-I_{s1}^2}/I_{s1}=48.4\,\%</span>.</li>
+    <li>The fundamental lags <span class="tex">v_s</span> by <span class="tex">\alpha</span>, so <span class="tex">DPF=\cos\alpha</span>.</li>
+    <li><span class="tex">PF=\frac{I_{s1}}{I_s}DPF=0.9\cos\alpha</span>.</li>
+    </ul>
+    <p>At <span class="tex">\alpha=45°</span> the power factor is only 0.64.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Real Power, Apparent Power">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Real Power, Apparent Power</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/thyristor_power.svg" alt="Real Power, Apparent Power" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1"><a href="https://www.multisim.com/content/kRQKTtG5FCPiYqpQ89p5jD/controlled-rectifier" target="_blank" rel="noopener">MultiSim</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With a constant <span class="tex">I_d</span> the current <span class="tex">I_s</span> does not change with <span class="tex">\alpha</span>. The apparent power <span class="tex">S=V_sI_s</span> and its fundamental part <span class="tex">S_1=V_sI_{s1}=0.9S</span> are therefore horizontal lines.</p>
+    <ul>
+    <li><span class="tex">P=S_1\cos\alpha</span> falls and becomes negative after 90°.</li>
+    <li><span class="tex">Q_1=S_1\sin\alpha</span> is always positive: the converter draws lagging reactive power as a rectifier and also as an inverter.</li>
+    </ul>
+    <p>The reactive power has its maximum at 90°, where the active power is zero. Low voltage at full current is the worst case for the grid. The link opens a simulation of the circuit in which you can change the angle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Rectifier with Resistive Load">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Rectifier with Resistive Load</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/1ph_thyristor_resistive.svg" alt="Single Phase Rectifier with Resistive Load" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Voltage Waveform?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Replace the current source by a resistor. The load has no stored energy, so the current follows the voltage and falls to zero at every zero crossing of <span class="tex">v_s</span>. The conducting pair turns off there. Until the next pair is fired, no thyristor conducts and <span class="tex">v_o=0</span>. A negative output is impossible with this load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Rectifier with Resistive Load">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Rectifier with Resistive Load</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/1ph_thyristor_resistive2.svg" alt="Single Phase Rectifier with Resistive Load" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Average Voltage?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>From 0 to <span class="tex">\alpha</span> the output is zero, and the dashed curve shows the part that is cut off. From <span class="tex">\alpha</span> to <span class="tex">\pi</span> the output equals <span class="tex">|v_s|</span>. The same pulse repeats after half a cycle, so the average over <span class="tex">\pi</span> is enough. Integrate from <span class="tex">\alpha</span> to <span class="tex">\pi</span>, not to <span class="tex">\alpha+\pi</span> as before.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Rectifier with Resistive Load">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Rectifier with Resistive Load</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/1ph_thyristor_resistive2.svg" alt="Single Phase Rectifier with Resistive Load" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">Vd_\alpha= \dfrac{\sqrt{2}Vs}{\pi} (1+ cos(\alpha))</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex d">V_{d\alpha}=\frac{1}{\pi}\int_\alpha^\pi\sqrt{2}V_s\sin\omega t\,d(\omega t)=\frac{\sqrt{2}V_s}{\pi}(1+\cos\alpha)</span>
+    The control range is 0 to 180°. Compare the two loads at <span class="tex">V_s=230</span> V and <span class="tex">\alpha=60°</span>: the resistor receives 155 V, but with a constant current the average is 104 V. The difference is the negative part of the voltage that an inductive load adds.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Rectifier with R-L Load (Continuous Current)">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Rectifier with R-L Load (Continuous Current)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/1ph_thyristor_rl.svg" alt="Single Phase Rectifier with R-L Load (Continuous Current)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A real load, such as a field winding, has resistance and inductance. Whether the current is continuous depends on the load angle <span class="tex">\varphi=\tan^{-1}(\omega L/R)</span> and on the firing angle:</p>
+    <ul>
+    <li><span class="tex">\alpha&lt;\varphi</span>: the current is still flowing when the next pair is fired, so it is continuous.</li>
+    <li><span class="tex">\alpha&gt;\varphi</span>: it reaches zero before the next firing, so it is discontinuous.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Rectifier with R-L Load (Continuous Current)">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Rectifier with R-L Load (Continuous Current)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/1ph_thyristor_rl2.svg" alt="Single Phase Rectifier with R-L Load (Continuous Current)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The output voltage has the same shape as with a constant current source: <span class="tex">v_o</span> stays on the old half-wave into its negative part until the next pair is fired. The average is <span class="tex">0.9V_s\cos\alpha</span>.</p>
+    <p>The current has a ripple but never reaches zero. It falls until each firing instant and rises after it, with twice the supply frequency. The inductor has no average voltage, so the average current is
+    <span class="tex d">I_o=\frac{0.9V_s\cos\alpha}{R}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Rectifier with R-L Load (Discontinuous Current)">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Rectifier with R-L Load (Discontinuous Current)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/1ph_thyristor_rl3.svg" alt="Single Phase Rectifier with R-L Load (Discontinuous Current)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current starts from zero at <span class="tex">\alpha</span> and returns to zero at the extinction angle <span class="tex">\beta</span>, which is later than <span class="tex">\pi</span> but earlier than <span class="tex">\pi+\alpha</span>. Between <span class="tex">\beta</span> and <span class="tex">\pi+\alpha</span> nothing conducts and <span class="tex">v_o=0</span>.</p>
+    <p><span class="tex">\beta</span> follows from the condition <span class="tex">i(\beta)=0</span>:
+    <span class="tex d">\sin(\beta-\varphi)=\sin(\alpha-\varphi)\,e^{-(\beta-\alpha)/\tan\varphi}</span>
+    Solve it numerically. The average voltage is then
+    <span class="tex d">V_o=\frac{\sqrt{2}V_s}{\pi}(\cos\alpha-\cos\beta)</span>
+    With <span class="tex">\beta=\pi</span> this is the result for the resistor, and with <span class="tex">\beta=\pi+\alpha</span> the one for continuous current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Rectifier with Freewheeling Diode">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Single Phase Rectifier with Freewheeling Diode</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A16_full_bridge_freewheeling.svg" alt="Full thyristor bridge with R-L load and freewheeling diode" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">Can you plot the voltage, current waveform?</p>
+      <p class="t1" data-step="2">What are the advantages, disadvantages?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Waveforms.</strong> From <span class="tex">\alpha</span> to <span class="tex">\pi</span> one pair conducts and <span class="tex">E_o=|E_s|</span>. At <span class="tex">\pi</span> the voltage would become negative, so <span class="tex">D_1</span> turns on, <span class="tex">E_o=0</span>, and the load current freewheels until the next firing. The voltage is that of a resistive load: <span class="tex">E_o=\frac{\sqrt{2}E_s}{\pi}(1+\cos\alpha)</span>. The line current is zero while <span class="tex">D_1</span> conducts.</p>
+    <p><strong>Advantages.</strong> A higher average voltage at the same <span class="tex">\alpha</span>, less ripple in voltage and current, and a better power factor, because the line current pulse is shorter and is delayed by <span class="tex">\alpha/2</span> only.</p>
+    <p><strong>Disadvantages.</strong> One more device, and the output voltage cannot be negative. The circuit cannot work as an inverter and cannot brake a motor by returning energy.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How can you make this circuit cheaper?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>How can you make this circuit cheaper?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A16_full_bridge_freewheeling.svg" alt="Full thyristor bridge with R-L load and freewheeling diode" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With the freewheeling diode the output is never negative, so full control of all four devices is not needed. In each path the current passes two devices in series, and one of them is enough to delay the start. Replace two of the four thyristors by diodes. Diodes cost less and need no gate driver. The next two slides show the two ways to do it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full Bridge Half Controlled Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Full Bridge Half Controlled Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A16_half_controlled.svg" alt="Half-controlled bridge: thyristors in one leg, diodes in the other" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">D1, D2 works as freewheeling diodes</p>
+      <p class="t1" data-step="2">Vd cannot be negative</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left leg has thyristors, the right leg diodes. At the end of the positive half cycle the supply voltage reverses. The load current then moves from <span class="tex">Q_1</span> to <span class="tex">D_1</span>, while <span class="tex">D_2</span> still conducts, so it flows through <span class="tex">D_1</span> and <span class="tex">D_2</span> in series and <span class="tex">V_d=0</span>.</p>
+    <ul>
+    <li>Click 1: <span class="tex">D_1</span> and <span class="tex">D_2</span> form the freewheeling path, so no extra diode is needed.</li>
+    <li>Click 2: two diodes in series clamp the output, so <span class="tex">V_d</span> cannot be negative and inversion is impossible.</li>
+    </ul>
+    <p>Each thyristor conducts for <span class="tex">\pi-\alpha</span> and each diode for <span class="tex">\pi+\alpha</span>. The average is again <span class="tex">\frac{\sqrt{2}V_s}{\pi}(1+\cos\alpha)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full Bridge Half Controlled Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Full Bridge Half Controlled Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Alternative (Same Output)</h3>
+      <p class="t2">D3 can be removed (depending on load, and thyristor gate signals)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A16_half_controlled_fwd.svg" alt="Half-controlled bridge: thyristors on top, diodes at the bottom, freewheeling diode D3" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here both thyristors are at the top. They share one cathode potential, so a single gate supply can drive both. This is the advantage of this version.</p>
+    <p>Without <span class="tex">D_3</span> the current freewheels through the thyristor that is on and the diode below it in the same leg. The circuit still works, but there is a risk. If the gate pulses stop, or come too close to 180°, one thyristor never turns off. It then conducts a full half-wave in every cycle and freewheels in the other half, and the output is out of control. This is called half-waving. <span class="tex">D_3</span> takes over the current at each zero crossing and prevents it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Commutation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">With source side inductance (Ls)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/thyristor_Ls.svg" alt="Commutation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The real source has an inductance <span class="tex">L_s</span>, from the grid and the transformer. It does not allow the line current to jump from <span class="tex">-I_d</span> to <span class="tex">+I_d</span>. The change takes a time, and during this time all four thyristors conduct.</p>
+    <p><span class="tex">T_1</span> and <span class="tex">T_2</span> are fired at <span class="tex">\alpha</span>, but <span class="tex">T_3</span> and <span class="tex">T_4</span> still carry current. All four together short the output, so <span class="tex">v_d=0</span>, and the whole source voltage is across <span class="tex">L_s</span> and drives the change of current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Commutation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Can you plot the voltage and current outputs?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/thyristor_commutation.svg" alt="Commutation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the upper plot the edges of <span class="tex">i_s</span> are no longer vertical. The change takes the angle <span class="tex">u</span>, from <span class="tex">\alpha</span> to <span class="tex">\alpha+u</span>. The fundamental is therefore delayed a little more, <span class="tex">\phi_1\approx\alpha+u/2</span>.</p>
+    <p>In the lower plot <span class="tex">v_d</span> is zero during <span class="tex">u</span>, where it would have been <span class="tex">v_s</span> without the inductance. The shaded area <span class="tex">A_u</span> is the voltage-time area that <span class="tex">L_s</span> takes. It is missing at the output, so the average voltage falls. Commutation costs average voltage but no power, because an inductor has no loss.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation, live">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Commutation, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/bridge_commutation_explorer.html?embed" title="Commutation of a single-phase bridge" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This page uses a diode bridge, which is the case <span class="tex">\alpha=0</span>. Raise <span class="tex">L_s</span> or <span class="tex">I_d</span>: the overlap <span class="tex">u</span> and the area <span class="tex">A_u</span> grow, and <span class="tex">V_d</span> falls. Step <span class="tex">\omega t</span> through the overlap and see that all four diodes conduct and <span class="tex">v_d=0</span>.</p>
+    <p>At 5 mH and 20 A the page shows <span class="tex">u=36.2°</span> and a loss of 20 V. With a firing angle the same current needs a smaller <span class="tex">u</span>, because the driving voltage <span class="tex">v_s</span> is larger away from its zero crossing. The lost area does not change. Note also that the harmonics fall as the edges become slower.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Commutation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Effect on the output voltage</h3>
+      <p class="t2" data-step="1"><span class="tex">A_u =  \sqrt{2}V_s (cos (\alpha) - cos (\alpha + u)) = 2\omega L_s I_d</span></p>
+      <p class="t2" data-step="2"><span class="tex">cos(\alpha + u) = cos (\alpha) - \dfrac{2\omega L_s I_d}{\sqrt{2}V_s}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>During the overlap <span class="tex">\sqrt{2}V_s\sin\omega t=\omega L_s\,\frac{di_s}{d(\omega t)}</span>. Integrate from <span class="tex">\alpha</span> to <span class="tex">\alpha+u</span>, while <span class="tex">i_s</span> goes from <span class="tex">-I_d</span> to <span class="tex">+I_d</span>:
+    <span class="tex d">\sqrt{2}V_s\left[\cos\alpha-\cos(\alpha+u)\right]=\omega L_s\cdot 2I_d</span>
+    The left side is the area <span class="tex">A_u</span>. The factor 2 comes from the full change of <span class="tex">2I_d</span>.</p>
+    <p>Solve for <span class="tex">\cos(\alpha+u)</span> to find <span class="tex">u</span>. For a given <span class="tex">\alpha</span> the overlap grows with <span class="tex">L_s</span> and <span class="tex">I_d</span>. <span class="tex">A_u</span> itself does not depend on <span class="tex">\alpha</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Commutation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Voltage drop due to commutation</h3>
+      <p class="t2" data-step="1"><span class="tex">\Delta V_{du} = \dfrac{A_u}{\pi} = \dfrac{2\omega L_s I_d}{\pi}</span></p>
+      <p class="t2" data-step="2"><span class="tex">V_d = 0.9 V_s cos(\alpha) - \dfrac{2\omega L_s I_d}{\pi}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The area <span class="tex">A_u</span> is lost once in every half cycle, so divide it by <span class="tex">\pi</span>. The drop <span class="tex">\frac{2\omega L_s}{\pi}I_d</span> is proportional to the current. The converter behaves like a voltage source <span class="tex">0.9V_s\cos\alpha</span> with an internal resistance <span class="tex">2\omega L_s/\pi</span>. This resistance is only an equivalent. It dissipates nothing.</p>
+    <p>A numerical example: <span class="tex">V_s=230</span> V, 50 Hz, <span class="tex">L_s=2</span> mH, <span class="tex">I_d=20</span> A, <span class="tex">\alpha=45°</span>.</p>
+    <ul>
+    <li>Without <span class="tex">L_s</span>: 146.4 V.</li>
+    <li>Drop: <span class="tex">2\cdot 314\cdot 0.002\cdot 20/\pi=8.0</span> V, so <span class="tex">V_d=138.4</span> V.</li>
+    <li><span class="tex">\cos(\alpha+u)=0.707-0.077=0.630</span>, so <span class="tex">u=6.0°</span>.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Mohan Ex. 6.1</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Example 6.1 of Mohan's book applies the commutation formulas. When you solve a problem of this type, follow these steps:</p>
+    <ol>
+    <li>Find <span class="tex">I_d</span>. If the load is given as a power, use <span class="tex">P=V_dI_d</span> together with the formula for <span class="tex">V_d</span>. This gives a quadratic equation in <span class="tex">I_d</span>.</li>
+    <li>Take the solution with the smaller current. The other one belongs to an unrealistic, very large voltage drop.</li>
+    <li>Calculate <span class="tex">u</span> from <span class="tex">\cos(\alpha+u)</span> and check that it is reasonable.</li>
+    </ol>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Thyristor Converter">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Practical Thyristor Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">Consider a case as a DC motor drive</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/practical_thyristor.svg" alt="Practical Thyristor Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A dc motor is a source <span class="tex">E_d</span>, proportional to the speed, in series with the armature inductance and a small resistance. We now drop the assumption of a constant current. <span class="tex">L_d</span> is finite, so <span class="tex">i_d</span> has a ripple, and at light load it can reach zero.</p>
+    <p>With <span class="tex">r_d\approx0</span> the average output voltage must equal <span class="tex">E_d</span> in steady state, because the inductor has no average voltage. The firing angle therefore controls the speed, and the torque decides the current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Thyristor Converter">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Practical Thyristor Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Continuous Conduction (id is always &gt; 0)</h3>
+      <p class="t2" data-step="2">Average voltage with commutation?</p>
+      <p class="t2" data-step="3"><span class="tex">V_d \approx 0.9 V_s cos(\alpha) - \dfrac{2\omega L_s I_{d,min}}{\pi}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/thyristor_continuous_conduction.svg" alt="Practical Thyristor Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current <span class="tex">i_d</span> rises while <span class="tex">v_d&gt;E_d</span> and falls while <span class="tex">v_d&lt;E_d</span>. It never reaches zero, so one pair always conducts. During <span class="tex">u</span> the output is zero, as before. After the overlap <span class="tex">v_d</span> is a little below <span class="tex">v_s</span>, because <span class="tex">L_s</span> and <span class="tex">L_d</span> share the voltage <span class="tex">v_s-E_d</span>.</p>
+    <p>The overlap must reverse the current that flows at the moment of firing. This is close to the minimum of the ripple, so the formula uses <span class="tex">I_{d,min}</span> instead of the average current. With a large <span class="tex">L_d</span> the ripple is small and <span class="tex">I_{d,min}\approx I_d</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Thyristor Converter">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Practical Thyristor Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Continuous Conduction (id is always &gt; 0)</h3>
+      <p class="t2">Average Current?</p>
+      <p class="t2" data-step="1"><span class="tex">I_d =  \dfrac{V_d - E_d}{r_d}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_continuous_conduction.svg" alt="Practical Thyristor Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the average the inductor drops out, and the loop is <span class="tex">V_d=E_d+r_dI_d</span>. This gives the current.</p>
+    <p>Because <span class="tex">r_d</span> is small, the current is the small difference of two large voltages. An example: <span class="tex">E_d=135</span> V, <span class="tex">r_d=0.2</span> Ω. With <span class="tex">V_d=139</span> V the current is 20 A, and with <span class="tex">V_d=141</span> V it is already 30 A. A change of 1.4 % in the voltage changes the current by 50 %. Such drives therefore need a fast current controller that sets <span class="tex">\alpha</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Thyristor Converter">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Practical Thyristor Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">What happens if Id is small?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The ripple of <span class="tex">i_d</span> depends on the voltages and on <span class="tex">L_d</span>, but hardly on the load. If the average current falls, the whole curve moves down, until its lowest point touches zero. A thyristor cannot carry a negative current, so below this limit the current stays at zero for a part of each half cycle. The formulas for continuous conduction are then no longer valid. A larger <span class="tex">L_d</span> moves the limit to a smaller current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Thyristor Converter">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Practical Thyristor Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Discontinuous Conduction</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_discontinuous_conduction.svg" alt="Practical Thyristor Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current reaches zero before the next pair is fired. During this gap no thyristor conducts, and the output shows the motor voltage, <span class="tex">v_d=E_d</span>, not zero. In continuous conduction <span class="tex">v_d</span> would have followed the source further into its negative part. This part is missing, so the average voltage is higher than <span class="tex">0.9V_s\cos\alpha</span>.</p>
+    <p>There is also no overlap, because no current has to be reversed at the firing. The step up from <span class="tex">E_d</span> to the new source voltage takes place at once.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Thyristor Converter">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Practical Thyristor Converter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Discontinuous Conduction</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_discontinuous_conduction2.svg" alt="Practical Thyristor Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each curve belongs to one firing angle. On the right the current is continuous: straight lines with a small slope, the commutation drop. On the left the current is discontinuous: the voltage climbs steeply as the current falls.</p>
+    <p>At zero load current all curves tend to the peak of the supply, about 340 V here, which means <span class="tex">V_s=240</span> V. Only the peak of <span class="tex">v_s</span> can push a current pulse into such a high <span class="tex">E_d</span>. For angles above 90° the limit is the value of <span class="tex">v_s</span> at the firing instant.</p>
+    <p>For a motor this means that the speed rises strongly at no load when <span class="tex">\alpha</span> is fixed. The converter also reacts differently in the two regions, and the controller must allow for this.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverter Mode">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Inverter Mode</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">90 &lt; Firing Angle &lt; 180</h3>
+      <p class="t2" data-step="2">Average power&lt;0 (Power flows from DC to AC)</p>
+      <p class="t2" data-step="2">Only with active power source on DC side</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/thyristor_Ls.svg" alt="Inverter Mode" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For <span class="tex">90°&lt;\alpha&lt;180°</span> the average <span class="tex">V_d</span> is negative. <span class="tex">I_d</span> keeps its direction, so <span class="tex">P=V_dI_d&lt;0</span>: energy flows from the dc side to the grid.</p>
+    <p>This needs a source on the dc side that drives the current against the negative output voltage. A resistor or an inductor cannot do it for longer than a moment. Examples are a motor that brakes, with its emf reversed relative to the converter, a battery, or the receiving end of an HVDC link. The grid is also necessary: it provides the voltage that turns the thyristors off, so the converter cannot supply an isolated network.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverter Mode">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Inverter Mode</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">90 &lt; Firing Angle &lt; 180</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_inverter_mode.svg" alt="Inverter Mode" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The waveform is the same as in the rectifier, only later. <span class="tex">T_1</span> and <span class="tex">T_2</span> are fired at <span class="tex">\alpha_{1,2}</span>, shortly before the positive half-wave of <span class="tex">v_s</span> ends. During the overlap <span class="tex">v_d=0</span> and <span class="tex">i_s</span> rises from <span class="tex">-I_d</span> to <span class="tex">+I_d</span>. Then <span class="tex">v_d=v_s</span>: positive for a short time and negative for most of the interval, so the average is negative.</p>
+    <p><span class="tex">i_s</span> is positive mostly while <span class="tex">v_s</span> is negative. The two are almost in opposition, which confirms that the power flows into the grid.</p>
+    <p>The brackets 1, 2 and 3, 4 overlap by <span class="tex">u</span>, because all four thyristors conduct during that angle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverter Mode">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Controlled Rectifiers</b></div><h2>Inverter Mode</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Thyristor Voltage</p>
+      <p class="t1" data-step="2">Extinction Angle (<span class="tex">\gamma = 180 - (\alpha + u)</span>)</p>
+      <p class="t2" data-step="3">Extinction time should be larger than thyristor turn-off time (<span class="tex">t_q</span>)!</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/thyristor_inverter_device_voltage.svg" alt="Inverter Mode" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the voltage of thyristor 3. It is positive and high while the device blocks before its firing, and zero while it conducts. After the commutation it becomes negative, but only until <span class="tex">v_s</span> crosses zero. This short time is the extinction angle <span class="tex">\gamma=180°-(\alpha+u)</span>.</p>
+    <p>In this time the thyristor must recover its ability to block: <span class="tex">\gamma/\omega&gt;t_q</span>. If the time is too short, it conducts again when the voltage becomes positive. Then <span class="tex">v_d</span> follows the positive half-wave in series with the dc source, and the current rises without limit. This is a commutation failure.</p>
+    <p>An example: <span class="tex">V_s=230</span> V, 50 Hz, <span class="tex">L_s=2</span> mH, <span class="tex">I_d=20</span> A, <span class="tex">\alpha=135°</span>. Then <span class="tex">\alpha+u=141.7°</span>, <span class="tex">\gamma=38.3°</span> and the available time is 2.1 ms. A higher current makes <span class="tex">u</span> larger and <span class="tex">\gamma</span> smaller, so limit <span class="tex">\alpha</span> with the largest current in mind.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE463 · Single Phase Controlled Rectifiers</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee463_controlled_rectifiers.html">keysan.me/presentations/ee463_controlled_rectifiers.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE463 Static Power Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

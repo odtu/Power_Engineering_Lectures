@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ram pump and boost converter side by side</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a05_parts.js"></script>
+<script>
+const T = 4;
+Anim({
+  w: 1000, h: 440,
+  controls: { D: ['Duty cycle D (valve open)', .2, .75, .01, .6, ''], s: { label: 'Speed', options: { 1: 'Normal', .4: 'Slow' }, value: '1' } },
+  draw(g, t, p) {
+    this.u = (this.u || 0) + Math.max(0, Math.min(.1, t - (this.t || 0))) * +p.s; this.t = t;
+    const { C } = g, k = Parts(g), D = p.D, x = (this.u / T) % 1, n = Math.floor(this.u / T), on = x < D, Vo = 1 / (1 - D), r = .8 * D, W = '#6fa3d8', WL = '#cfe2f5';
+    const iL = (z) => { z = ((z % 1) + 1) % 1; return z < D ? 1 - r / 2 + r * z / D : 1 + r / 2 - r * (z - D) / (1 - D); }, i = iL(x);
+    const Q = (z) => (z < D ? (1 - r / 2) * z + r * z * z / D / 2 : D + (1 + r / 2) * (z - D) - r * (z - D) ** 2 / (1 - D) / 2), qOn = Q(Math.min(x, D)) + n * D, qOff = (on ? 0 : Q(x) - D) + n * (1 - D), ph = 240;
+    // --- pump: heights are measured from y0, 62 px per unit of head
+    const y0 = 378, u = 62, ys = y0 - u - 10, yo = y0 - 10 - u * Vo;
+    g.poly([[10, ys], [92, ys], [92, ys + 50], [10, ys + 50]], WL); g.line([[10, ys - 22], [10, ys + 50], [92, ys + 50]], C.ink, 3); g.line([[92, ys - 22], [92, ys + 26]], C.ink, 3); g.line([[10, ys], [92, ys]], W, 3); g.text('Supply V_d', 8, ys - 38, { size: 17, color: C.blue });
+    const pipe = [[92, ys + 38], [190, y0], [300, y0]]; g.line(pipe, C.ink, 27); g.line(pipe, WL, 21); g.flow(pipe, ph * (qOn + qOff), W, 24, 6);
+    g.text('moving water = i_L', 190, y0 + 32, { size: 17, color: C.red, align: 'center' });
+    // waste valve
+    g.poly([[212, y0 - 32], [248, y0 - 32], [248, y0 - 8], [212, y0 - 8]], on ? WL : '#fff'); g.line([[212, y0 - 12], [212, y0 - 34]], C.ink, 3); g.line([[248, y0 - 12], [248, y0 - 34]], C.ink, 3); const vy = on ? y0 - 4 : y0 - 33; g.line([[230, vy], [230, vy + (on ? -46 : -17)]], C.ink, 2); g.line([[214, vy], [246, vy]], on ? C.ink : C.red, 6);
+    if (on) for (let q = 0; q < 6; q++) { const f = (ph * qOn / 60 + q / 6) % 1, s = q % 2 ? 1 : -1; g.circle(230 + s * (10 + 46 * f), y0 - 38 - 34 * f + 80 * f * f, 5, W); }
+    g.text(on ? 'waste valve open' : 'waste valve shut', 230, y0 - 98, { size: 17, align: 'center', color: on ? C.ink : C.red });
+    // check valve, air chamber, delivery pipe
+    g.poly([[290, y0 - 85], [345, y0 - 85], [345, y0 - 13], [290, y0 - 13]], WL); g.poly([[290, y0 - 120], [345, y0 - 120], [345, y0 - 85], [290, y0 - 85]], '#fff'); g.line([[290, y0 - 13], [290, y0 - 120], [345, y0 - 120], [345, y0 - 50]], C.ink, 3); g.line([[345, y0 - 26], [345, y0 - 13], [330, y0 - 13]], C.ink, 3); g.line([[290, y0 - 13], [300, y0 - 13]], C.ink, 3); g.text('air', 317, y0 - 103, { size: 16, align: 'center' });
+    g.line([[300, y0 - 14], on ? [331, y0 - 14] : [322, y0 - 38]], on ? C.ink : C.red, 5); if (!on) for (let q = 0; q < 3; q++) { const f = (ph * qOff / 60 + q / 3) % 1; g.circle(322, y0 - 4 - 50 * f, 5, W); }
+    g.text('check valve', 352, y0 - 4, { size: 17 });
+    const up = [[345, y0 - 38], [400, y0 - 38], [400, yo + 6], [430, yo + 6]]; g.line(up, C.ink, 17); g.line(up, WL, 11.5); g.flow(up, ph * (this.u / T) * (1 - D), W, 22, 4);
+    g.poly([[430, yo - 14], [488, yo - 14], [488, yo + 22], [430, yo + 22]], WL, C.ink, 2.5); g.text('V_o', 459, yo + 4, { size: 20, color: C.blue, align: 'center', math: true }); g.line([[270, ys], [495, ys]], C.light, 1.2, [5, 5]);
+    g.line([[508, 20], [508, 425]], C.light, 1.2);
+    // --- boost converter
+    const X = 565, yT = 60, yB = 205, sx = 730, cx = 860, rx = 945, a = C.red, off = C.light;
+    g.line([[X, yT], [X, yB], [sx, yB]], a, 3); k.dc(X, 133); k.ind(X, sx, yT, a); k.sw(sx, yB, sx, yT, on, on ? a : C.grey); g.line([[sx, yT], [cx, yT]], on ? off : a, 3); g.line([[sx, yB], [cx, yB]], on ? off : a, 3); g.line([[cx, yT], [rx, yT]], C.ink, 3); g.line([[cx, yB], [rx, yB]], C.ink, 3); k.diode(795, yT, 'r', on ? C.grey : a, !on); k.cap(cx, yT, yB); k.res(rx, yT, yB); for (const q of [[sx, yT], [sx, yB], [cx, yT], [cx, yB]]) k.dot(...q);
+    if (on) g.flow([[cx, yB], [cx, yT], [rx, yT], [rx, yB], [cx, yB]], ph * (this.u / T) * (1 - D), C.green, 28); if (on) g.flow([[X, yB], [X, yT], [sx, yT], [sx, yB], [X, yB]], ph * qOn, C.orange, 28); else g.flow([[X, yB], [X, yT], [rx, yT], [rx, yB], [X, yB]], ph * qOff, C.orange, 28);
+    g.text('V_d', X - 30, 133, { math: true, color: C.blue, size: 22, align: 'right' }); g.text('i_L', (X + sx) / 2, yT - 28, { math: true, color: a, size: 22, align: 'center' }); g.text('V_o', rx + 18, 133, { math: true, color: C.blue, size: 22 }); g.text('switch ' + (on ? 'on' : 'off'), sx + 14, 133, { size: 17, color: on ? a : C.grey }); g.text('diode', 795, yT - 26, { size: 17, align: 'center', color: on ? C.grey : a });
+    const lo = Math.min(-1, 1 - Vo), A = g.axes(580, 250, 330, 70, [0, 2], [lo, 1.1], '', 'v_L'), I = g.axes(580, 350, 330, 58, [0, 2], [0, 1.5], 't', 'i_L'), vl = (z) => (z % 1 < D ? 1 : 1 - Vo), w = x + n % 2;
+    A.plot(vl, C.blue, 2.8, 0, 1.9995, 1000); I.plot(iL, C.red, 2.8, 0, 2, 600); A.cursor(w); I.cursor(w); A.dot(w, on ? 1 : 1 - Vo, C.blue); I.dot(w, i, C.red); g.text('V_d', 916, A.Y(1) - 4, { math: true, size: 17, color: C.blue }); g.text('V_d − V_o', 916, Math.max(A.Y(1 - Vo), A.Y(1) + 20), { math: true, size: 17, color: C.blue });
+  },
+  info: (p) => `Ideal lift: V<sub>o</sub> / V<sub>d</sub> = 1 / (1 − D) = <b>${(1 / (1 - p.D)).toFixed(2)}</b>. While the valve is open, the water gains speed and is spilled. When it shuts, the moving water has only one way left: up through the check valve. (The converter returns the current instead of spilling it.)`,
+});
+</script>
+</body>
+</html>

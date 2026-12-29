@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Oriented Control — EE462</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE462" data-cname="Utilization of Electric Energy" data-topic="Field Oriented Control" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE462</div>
+    <div class="cname">Utilization of Electric Energy</div>
+    <div class="topic">Field Oriented Control</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee462">keysan.me/ee462</a></span></div>
+</section>
+
+<section class="slide" data-title="Background Information Reading Material">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Background Information Reading Material</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><a href="https://www.switchcraft.org/learning/2016/12/16/vector-control-for-dummies" target="_blank" rel="noopener">Vector Control for Dummies</a></p>
+      <p class="t2"><a href="http://www.copleycontrols.com/Motion/pdf/Field-Oriented-Control.pdf" target="_blank" rel="noopener">What is Field Oriented Control?</a></p>
+      <p class="t2"><a href="https://mycourses.aalto.fi/pluginfile.php/155905/mod_resource/content/4/Lecture10.pdf" target="_blank" rel="noopener">Field Oriented Control</a></p>
+      <p class="t2"><a href="http://www.ti.com/lit/an/bpra073/bpra073.pdf" target="_blank" rel="noopener">Field Oriented Control of AC Motors</a></p>
+      <p class="t2"><a href="http://cache.nxp.com/assets/documents/data/en/reference-manuals/DRM148.pdf" target="_blank" rel="noopener">Sensorless PMSM Field Oriented Control</a></p>
+      <p class="t2"><a href="https://www.switchcraft.org/learning/2017/3/15/space-vector-pwm-intro" target="_blank" rel="noopener">Space Vector PWM</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with <em>Vector Control for Dummies</em> and <em>Space Vector PWM</em> from switchcraft.org: many figures of this lecture come from there. The TI application note is a good second text with the equations and the structure of the software. The NXP manual shows a complete sensorless design. While you read, watch the definitions: texts differ in the factor of the Clarke transformation (2/3 or <span class="tex">\sqrt{2/3}</span>) and in the axis from which the angle is counted.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase AC">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Three Phase AC</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.ece.umn.edu/users/riaz/animations/sinwaves0.gif" alt="Three Phase AC" style="--w:100%"><a class="credit" href="http://www.ece.umn.edu/users/riaz/animations/sinwaves0.gif" target="_blank" rel="noopener">ece.umn.edu</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each coloured curve is the MMF of one phase along the air gap at one instant, the horizontal axis is the position. A phase winding always has its maximum at the same place, so each coloured wave only swells, shrinks and changes sign. It stands still in space.</p>
+    <p>The black curve is the sum. It keeps its height, 1.5 times the amplitude of one phase, and it travels along the air gap. For the phase order a, b, c:</p>
+    <p><span class="tex d">\cos\omega t\cos\theta+\cos(\omega t-120^\circ)\cos(\theta-120^\circ)+\cos(\omega t+120^\circ)\cos(\theta+120^\circ) = \tfrac32\cos(\omega t-\theta)</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase AC: Rotating MMF">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Three Phase AC: Rotating MMF</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.ece.umn.edu/users/riaz/animations/vecmovieslow.gif" alt="Three Phase AC: Rotating MMF" style="--w:838px"><a class="credit" href="http://www.ece.umn.edu/users/riaz/animations/vecmovieslow.gif" target="_blank" rel="noopener">ece.umn.edu</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A sinusoidal wave in space can be drawn as one arrow. Its direction is the place of the maximum and its length is the amplitude. This is a space vector. Do not confuse it with a phasor, which describes a variation in time.</p>
+    <p>Each phase gives an arrow along its own axis, at 0°, 120° and 240°, whose length changes with the current of the phase. The vector sum has constant length 1.5 and turns with the angular frequency of the currents. One rotating vector contains the whole information about three alternating currents. This is the basis of field oriented control.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase AC: Rotating MMF">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Three Phase AC: Rotating MMF</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.ece.umn.edu/users/riaz/animations/sinvec.gif" alt="Three Phase AC: Rotating MMF" style="--w:100%"><a class="credit" href="http://www.ece.umn.edu/users/riaz/animations/sinvec.gif" target="_blank" rel="noopener">ece.umn.edu</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both views together: vectors on the left, distributions along the air gap on the right. The black vector points to the angle at which the black curve has its maximum. When the vector turns by 30°, the wave moves by 30°.</p>
+    <p>Take one instant and check it. If the current of phase a is at its positive peak, the others are at <span class="tex">-\frac12</span>. The arrow of a has length 1. The arrows of b and c point against their own axes and each adds <span class="tex">\frac12\cos60^\circ = \frac14</span> in the direction of a. The sum is <span class="tex">1+\frac14+\frac14 = 1.5</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Fundamental Idea of all AC Machines">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Fundamental Idea of all AC Machines</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig gone">Image no longer online<br><a class="credit" href="http://wrightresults.com/wp-content/uploads/2014/04/donkey-and-carrot.jpg" target="_blank" rel="noopener">wrightresults.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Field Oriented Control (FOC) is keeping the carrot exactly at the optimum distance (i.e. 90 degrees)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The picture is no longer available. It showed a donkey that follows a carrot held in front of it on a stick. The rider moves with the donkey, so the carrot always keeps its distance and the donkey keeps going.</p>
+    <p>The rotor is the donkey and the stator field is the carrot. The rotor field tries to align with the stator field:</p>
+    <p><span class="tex d">T = k\,\phi_r\,I_s\sin\delta</span></p>
+    <p>At <span class="tex">\delta = 0</span> there is no torque, the carrot is reached. At 180° there is none either. The pull is strongest at 90°. Field oriented control measures the rotor position and moves the stator field with it, so that the angle remains 90° at every speed and load. With V/f control the carrot moves at a fixed speed, and the angle adjusts itself to the load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Current vector and torque, live">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Current vector and torque, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a15_foc_torque.html?embed" title="Current vector and torque" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The rotor turns with its d axis on the north pole. The red arrow is the current vector.</p>
+    <ul>
+    <li>Change <span class="tex">\delta</span> and read the torque: 100 percent at 90°, 50 percent at 30° and at 150°, zero at 0° and 180°.</li>
+    <li>Watch the right side. The three phase currents alternate, but <span class="tex">i_d</span> and <span class="tex">i_q</span> are constant while the current vector turns with the rotor. Only <span class="tex">i_q</span> appears in the torque.</li>
+    <li>Let the current turn faster than the rotor. Now <span class="tex">\delta</span> changes all the time and the torque alternates with zero average.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Some Useful Mathematical Tools">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Some Useful Mathematical Tools</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Clarke Transformation </li>
+        <li class="t1" data-step="1"> Park Transformation </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Controlling three alternating currents directly is inconvenient. The references are sine waves, a PI controller always lags behind them, and the three currents depend on each other.</p>
+    <ul>
+    <li>The <strong>Clarke</strong> transformation describes the three currents by a vector with two components. The number of variables falls from three to two.</li>
+    <li>The <strong>Park</strong> transformation looks at this vector from a frame that turns with the rotor field. The alternating quantities become constant.</li>
+    </ul>
+    <p>After both steps the ac machine looks like a dc machine to the controller. Nothing changes in the machine itself, only the point of view.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Clarke Transformation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2><a href="https://en.wikipedia.org/wiki/Edith_Clarke" target="_blank" rel="noopener">Clarke</a> Transformation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">(a-b-c) to <span class="tex">\alpha \beta</span> Transformation</p>
+      <h3>From three-phase to two orthogonal phase transformation</h3>
+      <p class="t2" data-step="1">Note: In a balanced three-phase system, <span class="tex">I_a + I_b + I_c =0</span>  so there is redundant information and system can be reduced to two variables.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three axes at 120° in a plane are more than necessary, because every vector in a plane has only two independent components. The <span class="tex">\alpha</span> axis is placed on the axis of phase a, the <span class="tex">\beta</span> axis 90° ahead of it.</p>
+    <p><strong>Click 1:</strong> in a motor without neutral wire the sum of the currents is zero. The third current contains nothing new: <span class="tex">I_c = -(I_a+I_b)</span>. A drive therefore needs only two current sensors. If a neutral wire is connected, the sum can differ from zero, and a third variable, the zero sequence component, must be added.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Clarke Transformation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Clarke Transformation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_clarke.svg" alt="Three phase currents add up to the current vector, which has two components alpha and beta" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>On the left the three currents are drawn along their own axes, one after the other. At this instant <span class="tex">i_c</span> is negative, so its arrow points away from the c axis. The sum is 1.5 times longer than the peak value of a phase current. The factor <span class="tex">\frac23</span> corrects this, so that the vector <span class="tex">\vec i_s</span> has the amplitude of the phase currents.</p>
+    <p>On the right the same vector is described by two components. For balanced currents</p>
+    <p><span class="tex d">i_\alpha = i_a,\qquad i_\beta = \frac{i_a+2i_b}{\sqrt3}</span></p>
+    <p>The original picture is no longer available; this figure replaces it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Clarke Transformation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Clarke Transformation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/36e05ba56ec15de753eb9f3c60983bc874e31370" alt="Clarke Transformation" style="--w:1200px"><a class="credit" href="https://wikimedia.org/api/rest_v1/media/math/render/svg/36e05ba56ec15de753eb9f3c60983bc874e31370" target="_blank" rel="noopener">wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each row is a projection. The first row projects the three axes on <span class="tex">\alpha</span>: <span class="tex">\cos0^\circ = 1</span>, <span class="tex">\cos120^\circ = -\frac12</span>, <span class="tex">\cos240^\circ = -\frac12</span>. The second row projects them on <span class="tex">\beta</span>: <span class="tex">0</span>, <span class="tex">\frac{\sqrt3}{2}</span>, <span class="tex">-\frac{\sqrt3}{2}</span>.</p>
+    <p>Test with a peak in phase a: <span class="tex">i_a = 10</span>, <span class="tex">i_b = i_c = -5</span>. Then <span class="tex">i_\alpha = \frac23(10+2.5+2.5) = 10</span> and <span class="tex">i_\beta = 0</span>. The amplitude is preserved.</p>
+    <p>The factor <span class="tex">\frac23</span> keeps amplitudes. The power must then be calculated with <span class="tex">P = \frac32(v_\alpha i_\alpha+v_\beta i_\beta)</span>. With the factor <span class="tex">\sqrt{2/3}</span> the power has no factor <span class="tex">\frac32</span>, but the amplitudes change. Never mix the two in one calculation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Park Transformation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Park Transformation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">From stationary frame to rotationary frame</p>
+      <p class="t1" data-step="2">Instead of dealing with sinusoidal signals, just  use the magnitudes.</p>
+      <p class="t1" data-step="3">When reconstructing signals use the rotor position information</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Click 1:</strong> the <span class="tex">\alpha\beta</span> frame is fixed to the stator, so the current vector still turns in it and its components alternate. Now attach the axes to the rotor field.</li>
+    <li><strong>Click 2:</strong> vector and axes turn with the same speed. Seen from these axes the vector stands still and has two constant components. A PI controller brings the error of a constant signal to zero, which it cannot do for a sine wave.</li>
+    <li><strong>Click 3:</strong> the way back needs the same angle. The rotor position is therefore used twice, for the transformation of the measured currents and for the inverse transformation of the voltages. An error in the angle spoils both.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Park Transformation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Park Transformation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58664f0f2994ca78b5145f29/1483099927549/?format=750w" alt="Park Transformation" style="--w:1425px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58664f0f2994ca78b5145f29/1483099927549/?format=750w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>On the left the two components in the stationary frame: sine waves with 90° between them. On the right the same current in the rotating frame: two constant values, <span class="tex">i_q</span> for the torque and <span class="tex">i_d</span> for the flux.</p>
+    <p>The frequency has disappeared from the picture. It has not been lost, it is contained in the angle <span class="tex">\theta</span> of the frame. A change of the torque appears on the right as a step of <span class="tex">i_q</span>, while on the left amplitude and phase of both waves change.</p>
+    <p>Note the order of the waves on the left: the <span class="tex">\beta</span> component reaches its peak a quarter period before <span class="tex">\alpha</span>. With the usual axes this belongs to a vector that turns clockwise. For the positive direction <span class="tex">\alpha</span> comes first.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Park Transformation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Park Transformation</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">I_d = I_\alpha  cos(\theta) + I_\beta sin (\theta)</span></p>
+      <p class="t1" data-step="2"><span class="tex">I_q = I_\beta  cos(\theta) - I_\alpha sin (\theta)</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img src="../img/park_transform.svg" alt="Park Transformation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1 and 2:</strong> the formulas are the projections of <span class="tex">I_\alpha</span> and <span class="tex">I_\beta</span> on two axes that are turned by <span class="tex">\theta</span>. <strong>Click 3</strong> shows them: <span class="tex">d</span> lies at the angle <span class="tex">\theta</span> from <span class="tex">\alpha</span>, <span class="tex">q</span> is 90° ahead of <span class="tex">d</span>.</p>
+    <p>Check with simple cases. For <span class="tex">\theta = 0</span> you get <span class="tex">I_d = I_\alpha</span> and <span class="tex">I_q = I_\beta</span>, the frames coincide. For <span class="tex">\theta = 90^\circ</span> you get <span class="tex">I_d = I_\beta</span> and <span class="tex">I_q = -I_\alpha</span>.</p>
+    <p>If the current vector has the amplitude <span class="tex">\hat I</span> and turns with the frame, <span class="tex">I_\alpha = \hat I\cos(\theta+\delta)</span> and <span class="tex">I_\beta = \hat I\sin(\theta+\delta)</span>. Inserted into the formulas this gives <span class="tex">I_d = \hat I\cos\delta</span> and <span class="tex">I_q = \hat I\sin\delta</span>, two constants.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Reference Frames">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Reference Frames</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/reference_frames.svg" alt="Reference Frames" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three descriptions of the same current side by side, with the axes above and the signals below:</p>
+    <ul>
+    <li>three sine waves shifted by 120° on three fixed axes,</li>
+    <li>two sine waves shifted by 90° on two fixed axes, with <span class="tex">I_\alpha = I_a</span>,</li>
+    <li>two constant values on two turning axes.</li>
+    </ul>
+    <p>The length of the vector is the same in all three: <span class="tex">\hat I = \sqrt{I_\alpha^2+I_\beta^2} = \sqrt{I_d^2+I_q^2}</span>. This is a useful test for a control program. If the lengths differ, a factor or a sign in the transformation is wrong.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Clarke and Park Transformations">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Clarke and Park Transformations</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/5866535e414fb5c4d35ed4cb/1483101083243/ClarkePark_Animation?format=500w" alt="Clarke and Park Transformations" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/5866535e414fb5c4d35ed4cb/1483101083243/ClarkePark_Animation?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The animation shows the same vector three times. In the upper row it is composed of the three phase values, in the middle row of <span class="tex">\alpha</span> and <span class="tex">\beta</span>, and in the lower row of <span class="tex">d</span> and <span class="tex">q</span>.</p>
+    <p>Compare the last two rows. The vector turns in both. In the middle row its shadows on the fixed axes swing up and down. In the lower row the axes turn together with the vector, so the shadows keep their length and the curves are straight lines.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Clarke and Park transformations, live">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Clarke and Park transformations, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a09_clarke_park.html?embed" title="Clarke and Park transformations" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>Press <em>a b c</em>, <em>α β</em> and <em>d q</em> to see the same vector composed in three ways.</li>
+    <li>Move the angle between the current and the d axis. <span class="tex">i_d</span> and <span class="tex">i_q</span> change, but they stay constant in time. At 90° all of the current is <span class="tex">i_q</span>.</li>
+    <li>Set the frame speed to 0. The frame stands still, and <span class="tex">d</span> and <span class="tex">q</span> alternate just like <span class="tex">\alpha</span> and <span class="tex">\beta</span>.</li>
+    <li>Set it to 90 or 110 percent. The components alternate slowly, with the difference between current frequency and frame speed. In a real drive such a slow oscillation of <span class="tex">i_d</span> and <span class="tex">i_q</span> is a sign that the angle does not follow the rotor.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque and Flux Control">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Torque and Flux Control</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1">Id: Proportional to flux in the airgap</div>
+      <div class="callout" data-step="2">Iq: Proportional to torque generated</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The frame is aligned with the rotor flux, so the two components have separate meanings.</p>
+    <ul>
+    <li><strong><span class="tex">I_d</span></strong> lies along the flux and changes its size, like the field current of a dc motor.</li>
+    <li><strong><span class="tex">I_q</span></strong> is perpendicular to the flux and produces torque, like the armature current:</li>
+    </ul>
+    <p><span class="tex d">T = \frac32\,p\,\lambda\,I_q</span></p>
+    <p>In a motor with surface magnets the flux already exists. Then <span class="tex">I_d = 0</span> is the normal reference, and a negative <span class="tex">I_d</span> is used only for field weakening at high speed. In an induction motor the flux must be produced by <span class="tex">I_d</span>. It follows slowly, with the rotor time constant, so <span class="tex">I_d</span> is kept constant and the torque is changed through <span class="tex">I_q</span>, which acts immediately.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverse Transforms">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Inverse Transforms</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Required to apply reference voltage and current waveforms (sinusoidals)</p>
+      <ul><li class="t1" data-step="2"> Inverse Park Transform </li>
+        <li class="t1" data-step="2"> Inverse Clarke Transform </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The controllers calculate in the <span class="tex">dq</span> frame and their results are two constant voltages <span class="tex">V_d</span> and <span class="tex">V_q</span>. The inverter has three legs and needs three alternating references. So the way must be gone back: first inverse Park, from the turning to the fixed axes, then inverse Clarke, from two axes to three phases.</p>
+    <p>The inverse Park transformation creates the sine waves. The amplitude comes from <span class="tex">V_d</span> and <span class="tex">V_q</span>, the frequency and phase come from the measured angle <span class="tex">\theta</span>. This is why no oscillator is needed in the drive.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverse Park Transform">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Inverse Park Transform</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">From rotation frame to stationary frame</p>
+      <p class="t1" data-step="2"><span class="tex">I_\alpha = I_d  cos(\theta) - I_q sin (\theta)</span></p>
+      <p class="t1" data-step="3"><span class="tex">I_\beta = I_q  cos(\theta) + I_d sin (\theta)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inverse rotation is the same matrix with the opposite sign of the angle. Since <span class="tex">\cos(-\theta) = \cos\theta</span> and <span class="tex">\sin(-\theta) = -\sin\theta</span>, only the signs of the sine terms change.</p>
+    <p>Check by inserting: <span class="tex">I_\alpha = I_d\cos\theta-I_q\sin\theta</span> with <span class="tex">I_d = I_\alpha\cos\theta+I_\beta\sin\theta</span> and <span class="tex">I_q = I_\beta\cos\theta-I_\alpha\sin\theta</span> gives <span class="tex">I_\alpha(\cos^2\theta+\sin^2\theta) = I_\alpha</span>.</p>
+    <p>Example: <span class="tex">I_d = 0</span>, <span class="tex">I_q = 10</span> A. Then <span class="tex">I_\alpha = -10\sin\theta</span> and <span class="tex">I_\beta = 10\cos\theta</span>. The current vector is always 90° ahead of the rotor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverse Clarke Transform">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Inverse Clarke Transform</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">From two-axis orthogonal plane to 3-phase stationary frame.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/171/3750._F764D653_.JPG" alt="Inverse Clarke Transform" style="--w:1115px"><a class="credit" href="http://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/171/3750._F764D653_.JPG" target="_blank" rel="noopener">e2e.ti.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each phase value is the projection of the vector on the axis of this phase. Phase a lies on <span class="tex">\alpha</span>, so <span class="tex">i_a = i_\alpha</span>. The b axis is at 120°, with <span class="tex">\cos120^\circ = -\frac12</span> and <span class="tex">\sin120^\circ = \frac{\sqrt3}{2}</span>. The c axis is at 240°, where the sine changes its sign.</p>
+    <p>The three results always add up to zero, as they must: <span class="tex">1-\frac12-\frac12 = 0</span> for <span class="tex">\alpha</span> and <span class="tex">\frac{\sqrt3}{2}-\frac{\sqrt3}{2} = 0</span> for <span class="tex">\beta</span>.</p>
+    <p>No factor <span class="tex">\frac23</span> appears here. It belongs to the forward transformation with constant amplitude.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Whole Workflow">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Whole Workflow</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" alt="Whole Workflow" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58c88acd579fb3efb64797c9/1489537751460/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the chain from left to right and look at the small signals above it. Three measured alternating currents become two by Clarke and two constant values by Park. The control process compares them with the references <span class="tex">i_q^*</span> and <span class="tex">i_d^*</span>. Inverse Park and inverse Clarke turn the result into three alternating signals, and the modulation produces the pulses for the inverter.</p>
+    <p>All control takes place in the middle, where the signals are constant. The step in the middle diagram is a change of the reference; the amplitudes to the right of it change accordingly.</p>
+    <p>The whole chain is calculated once in every switching period, typically every 50 to 200 µs.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Classical Vector Control Diagram">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Classical Vector Control Diagram</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_foc.svg" alt="Block diagram of field oriented control with current controllers in the dq frame" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two identical loops. Red is the flux axis, blue the torque axis. In each one the measured current is subtracted from the reference, and a PI controller gives the voltage. The integral part removes the steady error completely, since the signals are constant.</p>
+    <p>The lower path is the measurement: two phase currents, Clarke, Park. The upper path is the action: inverse Park, space vector PWM, inverter. The angle <span class="tex">\theta</span> enters both Park blocks.</p>
+    <p>The two axes are not fully independent. In the machine equations a term <span class="tex">\omega L_qi_q</span> appears in the d axis, and <span class="tex">\omega L_di_d</span> with the back-emf in the q axis. Good drives calculate these terms and add them to the PI outputs. This is called decoupling.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Vector Control in PMSM">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Vector Control in PMSM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_foc_pmsm.svg" alt="Position, speed and current control loops of a PMSM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three loops are nested. The inner current loops are the fastest. Around them lies the speed loop, whose output is the torque current <span class="tex">i_{qref}</span>, and outside the position loop, whose output is the speed reference. Each outer loop must be clearly slower than the one inside, roughly by a factor of 5 to 10.</p>
+    <p><span class="tex">i_{dref} = 0</span>: the magnets provide the flux, so every ampere is used for torque.</p>
+    <p>One absolute encoder supplies the whole system. Its angle <span class="tex">\alpha</span> closes the position loop, its derivative closes the speed loop, and it is used in both Park blocks. For the Park blocks the mechanical angle must be multiplied by the number of pole pairs, and the zero of the encoder must be aligned with the d axis. A wrong offset is the classical error at commissioning.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Vector Control in Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Vector Control in Induction Motors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_foc_im.svg" alt="Indirect field oriented control of an induction motor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The structure is the same, with one difficulty: the rotor flux turns faster than the rotor, by the slip frequency. The rotor position alone does not give the angle of the frame.</p>
+    <p>The indirect method calculates the slip from the current references:</p>
+    <p><span class="tex d">\omega_{sl} = \frac{R_r}{L_r}\,\frac{L_m\,i_q^*}{\psi_r^*},\qquad \theta_e = \int(p\,\omega_r+\omega_{sl})\,dt</span></p>
+    <p>The flux needs current too: <span class="tex">i_d^* = \psi_r^*/L_m</span>. The torque reference gives <span class="tex">i_q^*</span>.</p>
+    <p>The weak point is the rotor resistance. It rises by up to about 50 percent when the rotor becomes hot. The calculated slip is then wrong, the frame leaves the flux axis, and torque and flux influence each other.</p>
+    <p>The original picture is no longer available. This figure shows the usual indirect scheme.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="SVPWM">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>SVPWM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">Space Vector Pulse Width Modulation</h3>
+      <p class="t2" data-step="2">Approximate the reference voltage by a combination of 8 switching patterns</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/A09_sectors.svg" alt="Voltage hexagon with six sectors and the reference vector" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inverter can produce only eight switching patterns: six active vectors <span class="tex">U_1</span> to <span class="tex">U_6</span> at the corners of a hexagon, and two zero vectors <span class="tex">U_7</span>, <span class="tex">U_8</span> in the centre. The reference vector lies somewhere between them.</p>
+    <p><strong>Click 2:</strong> within each switching period the inverter uses the two neighbours of the reference for a part of the time and a zero vector for the rest. On average the motor sees the reference. In the figure the reference is in sector 3, so <span class="tex">U_3</span> and <span class="tex">U_4</span> are used, and the dashed lines show the two parts.</p>
+    <p>Watch the names. Here the vectors are numbered in the order of their angle. From the next slides on the number is the binary value of the switching state, so <span class="tex">v_1</span>, <span class="tex">v_3</span>, <span class="tex">v_2</span>, <span class="tex">v_6</span>, <span class="tex">v_4</span>, <span class="tex">v_5</span> follow each other.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Two-Level Inverter">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Two-Level Inverter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fe88ba3a04117b78eda510/1493076202195/?format=1000w" alt="Two-Level Inverter" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fe88ba3a04117b78eda510/1493076202195/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The circuit from left to right: mains, six-pulse diode rectifier, dc link capacitor, inverter with six transistors, motor. The motor is shown as three branches with inductance and resistance that meet at the star point.</p>
+    <p>The legs are drawn in the order W, V, U. This order is also used in the binary numbers: the first digit belongs to W, the last to U. A digit 1 means that the upper transistor is on and the terminal is connected to the positive rail.</p>
+    <p>The transistors are drawn without antiparallel diodes. In a real inverter each one has a diode, otherwise the inductive motor current would have no path when a transistor turns off.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Vectors">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2><a href="https://www.switchcraft.org/learning/2017/3/15/space-vector-pwm-intro" target="_blank" rel="noopener">Voltage Vectors</a></h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">There are 8 combinations (<span class="tex">2^3</span>) (Note that, you can't open the top and bottom switches simultenously).</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/voltage_vectors.svg" alt="Voltage Vectors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each leg has two allowed states, so three legs give <span class="tex">2^3 = 8</span> combinations. The states with both transistors of a leg <strong>closed</strong> are forbidden, because they short-circuit the dc link.</p>
+    <p>Each combination gives a voltage vector. With 001 only terminal U is at the positive rail. The vector points along the axis of phase U, at 0°. With 010 it points along V, at 120°, with 100 along W, at 240°. With two terminals high the vector is the sum of two axes: 011 lies between U and V, at 60°.</p>
+    <p>With 000 and 111 all terminals have the same potential. The line voltages are zero, and so is the vector. All active vectors have the same length, <span class="tex">\frac23V_{DC}</span> with the amplitude-preserving Clarke factor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="For example: V_4: 100">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>For example: <span class="tex">V_4</span>: 100</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fe8b655016e163f2febb78/1493076844542/?format=1000w" alt="For example: V_4: 100" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fe8b655016e163f2febb78/1493076844542/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>W is connected to the positive rail, V and U to the negative rail. The current <span class="tex">i_w</span> flows from the capacitor into the motor through W, divides at the star point, and returns through V and U.</p>
+    <p>The impedance of one branch is in series with two in parallel. The voltage divides as <span class="tex">\frac23</span> to <span class="tex">\frac13</span>: <span class="tex">v_W = +\frac23V_{DC}</span>, <span class="tex">v_U = v_V = -\frac13V_{DC}</span>. The vector points along the axis of W, at 240°.</p>
+    <p>The switches show the voltage state. The direction of the real current in a running motor depends on the load angle, and a part of the current may flow through the diodes.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="For example: V_5: 101">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>For example: <span class="tex">V_5</span>: 101</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A09_state_101.svg" alt="Current path in the inverter for the switching state 101" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>W and U are at the positive rail, V at the negative rail. The currents <span class="tex">i_w</span> and <span class="tex">i_u</span> enter the motor and return together as <span class="tex">i_v</span> through leg V.</p>
+    <p>Now two branches in parallel are in series with one: <span class="tex">v_U = v_W = +\frac13V_{DC}</span>, <span class="tex">v_V = -\frac23V_{DC}</span>. The vector points opposite to the axis of V, at <span class="tex">120^\circ+180^\circ = 300^\circ</span>. It has the same length as <span class="tex">V_4</span>.</p>
+    <p>Compare 101 with its complement 010. All switches are reversed, and so is the vector.</p>
+    <p>The original picture is no longer available; this one follows the style of the previous slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Vectors">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Voltage Vectors</h2></div></div>
+  <div class="body l-text" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">000 - V0 (zero vector)</p>
+      <p class="t2">001 - V1 (Phase +U)</p>
+      <p class="t2">010 - V2 (Phase +V)</p>
+      <p class="t2">011 - V3 (Phase -W)</p>
+      <p class="t2">100 - V4 (Phase +W)</p>
+      <p class="t2">101 - V5 (Phase -V)</p>
+      <p class="t2">110 - V6 (Phase -U)</p>
+      <p class="t2">111 - V7 (zero vector)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table can be derived without calculation. One digit equal to 1: the vector points in the positive direction of this phase. Two digits equal to 1: it points in the negative direction of the phase whose digit is 0. All digits equal: zero vector.</p>
+    <p>Ordered by angle the sequence is 001, 011, 010, 110, 100, 101. Neighbours differ in exactly one digit, so the change to the next vector needs the switching of only one leg. If you apply these six vectors one after the other for equal times, the result is the six-step square wave operation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switching states and voltage vectors, live">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Switching states and voltage vectors, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a09_switching_states.html?embed" title="Switching states and voltage vectors" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Let the page step through the states and compare the current path with the hexagon. Then choose <em>By hand</em> and set the three legs yourself.</p>
+    <ul>
+    <li>The coloured arrows are the three phase voltages on their own axes, scaled by <span class="tex">\frac23</span>. Their sum is the black vector. A negative voltage gives an arrow against the axis.</li>
+    <li>Check a state on paper before you select it. For 110: W and V high, U low, so <span class="tex">v_U = -\frac23V_{DC}</span> and the vector points to 180°.</li>
+    <li>Select 000 and then 111. No current is driven by the source, although the terminals are at different rails in the two cases. The difference is the potential of the star point, which jumps by <span class="tex">V_{DC}</span>.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Synthesizing">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Voltage Synthesizing</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fea6c8ebbd1a25ce89c905/1494287982183/Basic-Vectors-with-reference.png?format=500w" alt="Voltage Synthesizing" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58fea6c8ebbd1a25ce89c905/1494287982183/Basic-Vectors-with-reference.png?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The wanted voltage <span class="tex">v_{ref}</span> has an angle of 38.3°. No switching state gives this direction. It lies in the first sector, between <span class="tex">v_1</span> at 0° and <span class="tex">v_3</span> at 60°, so these two neighbours are used.</p>
+    <p>The percentage describes the length. The largest vector that can be produced at every angle is the radius of the circle inside the hexagon, 0.866 of the length of a basic vector. A length of 91.3 percent is possible if it refers to this circle. Referred to a basic vector it would lie outside the hexagon at this angle, where the limit is about 87.5 percent. The figure draws the circle through the tips, so read it as a sketch of the direction.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Synthesizing">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Voltage Synthesizing</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_synthesis.svg" alt="Reference vector composed of the two neighbouring basic vectors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The average over one switching period <span class="tex">T</span> must equal the reference:</p>
+    <p><span class="tex d">\vec v_{ref} = \frac{T_1}{T}\vec v_1+\frac{T_3}{T}\vec v_3</span></p>
+    <p>The parallelogram gives the two parts. With the sine rule, and with <span class="tex">m</span> as the length relative to a basic vector and <span class="tex">\varphi</span> as the angle in the sector:</p>
+    <p><span class="tex d">\frac{T_1}{T} = \frac{m\sin(60^\circ-\varphi)}{\sin60^\circ},\qquad \frac{T_3}{T} = \frac{m\sin\varphi}{\sin60^\circ}</span></p>
+    <p>For <span class="tex">\varphi = 38.3^\circ</span> and <span class="tex">m = 0.913\cdot0.866 = 0.791</span> the results are 33.8 percent for <span class="tex">v_1</span> and 56.6 percent for <span class="tex">v_3</span>. The remaining 9.7 percent are zero vectors. If the sum of the two exceeds 100 percent, the reference lies outside the hexagon.</p>
+    <p>The original picture is no longer available; this figure shows the same decomposition.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Generation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>PWM Generation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59110ff0ebbd1a1c7143886d/1494290426838/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59110ff0ebbd1a1c7143886d/1494290426838/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left side shows the reference as a vector and as the sum of three phase components. The right side shows how the times are made in practice: three control voltages are compared with one triangular carrier, as in sinusoidal PWM.</p>
+    <p>The vertical dashed lines mark the crossings. Between two crossings one switching state is active. The control voltages are constant during one carrier period, because the reference moves only little in this short time.</p>
+    <p>So space vector modulation and carrier modulation are two descriptions of the same process. The difference is only in the shape of the control voltages and in how the zero time is divided.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Generation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>PWM Generation</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Switching Sequence: 000-001-011-111</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59111028c534a5947d523098/1494290481944/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59111028c534a5947d523098/1494290481944/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The numbers belong to a reference at 46°. During half a carrier period the states follow each other as 000, 001, 011, 111, with 26.84, 14, 41.5 and 17.66 percent of the time. The sum is 100 percent.</p>
+    <p>The bars show the three legs. U is on longest, then V, then W. The state 001 is the interval in which only U is on, 011 the interval in which U and V are on.</p>
+    <p>The ratio of the two active times gives the direction, their sum gives the length. In the second half of the period the sequence is passed in reverse order, so the pulses are symmetrical about the middle. Symmetrical pulses have fewer harmonics.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Generation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>PWM Generation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Switching Sequence:</h3>
+      <ul><li class="t1"> Zero Vector (000) </li>
+        <li class="t1" data-step="1"> Basic Vector (i.e. 001) </li>
+        <li class="t1" data-step="2"> Basic Vector (i.e. 011) </li>
+        <li class="t1" data-step="3"> Zero Vector (i.e. 111) </li></ul>
+      <p class="t1" data-step="4">Only one switch position is changed at each step!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The order of the vectors within a period is free, since only the average counts. This order is chosen for the switching losses. From 000 to 001 only leg U switches, from 001 to 011 only V, from 011 to 111 only W. On the way back the same happens in reverse.</p>
+    <p>Each leg therefore switches on once and off once per period, and it is possible to go to the next period without any extra switching, because each half ends with the zero vector with which the next one begins.</p>
+    <p>Two zero vectors exist, and this makes the sequence possible: 000 is one step away from vectors with a single 1, and 111 from vectors with two. In every sector the vector with a single 1 comes first after 000.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Generation">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>PWM Generation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58feacf5d482e9da38497463/1493085606567/?format=1000w" alt="PWM Generation" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/58feacf5d482e9da38497463/1493085606567/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The animation runs through a whole turn of the reference vector. Watch three things.</p>
+    <ul>
+    <li>When the vector passes one of the lines of the hexagon, the sector changes and one of the two active vectors is exchanged. At this moment the other one is used for the whole active time.</li>
+    <li>The width of the pulses follows the angle. The leg with the highest control voltage is on longest.</li>
+    <li>The two circuits at the bottom show the two active states with their share of the active time.</li>
+    </ul>
+    <p>The upper circle gives the phase components, the lower one the decomposition into basic vectors. Both describe the same reference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Space vector PWM, live">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Space vector PWM, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a15_svpwm.html?embed" title="Space vector PWM" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>With <em>Space vector</em> the zero time is divided equally between <span class="tex">v_0</span> and <span class="tex">v_7</span>. The leg references get a flattened top and can reach 115 percent of <span class="tex">V_{DC}/2</span> as phase amplitude.</li>
+    <li>Switch to <em>Sinusoidal</em> and raise the amplitude above 100 percent. The reference leaves the carrier range and is cut. The same length was possible with space vector modulation.</li>
+    <li><em>Third harmonic</em> reaches the same limit with a different shape.</li>
+    <li>Compare the three methods at 90 percent. The times of the two active vectors are identical, only the division of the zero time differs. The motor therefore gets the same average voltage.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Multi Level SVPWM">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Multi Level SVPWM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.merl.com/publications/images/TR2013-005.jpg" alt="Multi Level SVPWM" style="--w:960px"><a class="credit" href="http://www.merl.com/publications/images/TR2013-005.jpg" target="_blank" rel="noopener">merl.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>More levels give more vectors. In the figure each leg has five levels, 0 to 4, so there are <span class="tex">5^3 = 125</span> states. Many of them give the same vector: only 61 different points remain, the corners of the small triangles.</p>
+    <p>The reference vector is composed of the three corners of the small triangle in which it lies. These corners are close, so the voltage steps and the current ripple are small.</p>
+    <p>The figure shows a method for finding the triangle without a large table. The hexagon is reduced step by step: a smaller hexagon is placed around the reference, its centre is subtracted, and the problem returns to a simple two-level hexagon (<span class="tex">V_{ref}'</span> in <span class="tex">H_3</span>). The redundant states, for example 000, 111 up to 444 in the centre, are used to balance the capacitors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Limits">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Voltage Limits</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><b>Magnitudes of each basic vector:</b> <span data-step="1"><span class="tex">V_{DC}</span></span> </p>
+      <p class="t3" data-step="3"><span class="tex">V_{max,RMS}= V_{DC} cos(30) \dfrac{1}{\sqrt{2}}</span></p>
+      <p class="t3" data-step="3"><a href="https://www.switchcraft.org/learning/2017/3/15/space-vector-pwm-intro" target="_blank" rel="noopener">Detailed Example</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59067c66f7e0ab758917712d/1493597294454/?format=500w" alt="Voltage Limits" style="--w:950px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59067c66f7e0ab758917712d/1493597294454/?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The hexagon contains all average vectors that the inverter can make. A sinusoidal output needs a circle, and the largest circle inside the hexagon touches the middle of its sides. Its radius is <span class="tex">\cos30^\circ = 0.866</span> of the basic vector.</p>
+    <p>Now the numbers, with care for the scale. With the amplitude-preserving transformation a basic vector has the length <span class="tex">\frac23V_{DC}</span>. The largest phase amplitude is therefore</p>
+    <p><span class="tex d">\hat V_{ph} = \frac23\cos30^\circ\,V_{DC} = \frac{V_{DC}}{\sqrt3} = 0.577\,V_{DC}</span></p>
+    <p>and the line voltage has the amplitude <span class="tex">V_{DC}</span>, or <span class="tex">V_{DC}/\sqrt2 = 0.707\,V_{DC}</span> rms. Sinusoidal PWM reaches only <span class="tex">0.612\,V_{DC}</span>. The formula on the slide uses <span class="tex">V_{DC}</span> as the length of a vector and gives <span class="tex">0.612\,V_{DC}</span>, which is the limit of sinusoidal PWM. For space vector PWM use <span class="tex">0.707\,V_{DC}</span>. With <span class="tex">V_{DC} = 540</span> V this is 382 V against 330 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Third Harmonic Injection">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Third Harmonic Injection</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590687ddff7c50866d9f4f1d/1493600229378/?format=1000w" alt="Third Harmonic Injection" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590687ddff7c50866d9f4f1d/1493600229378/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The output of leg U can move only between the two rails, so a sine wave has at most the peak-to-peak value <span class="tex">V_{DC}</span> (red). The dashed curve is the voltage that we would like to have. Its peaks lie outside the rails and would be cut.</p>
+    <p>The line voltage is not yet at its limit at this point. With sinusoidal legs its amplitude is <span class="tex">\sqrt3\cdot\frac{V_{DC}}{2} = 0.866\,V_{DC}</span>, although the inverter could give <span class="tex">V_{DC}</span> between two terminals. 13 percent of the dc voltage remain unused.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Third Harmonic Injection">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Third Harmonic Injection</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068b67725e256add1f37f5/1493601135313/?format=1000w" alt="Third Harmonic Injection" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068b67725e256add1f37f5/1493601135313/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The leg voltage does not have to be a sine. Only the line voltages act on the motor. Here the top of the wave is flattened: the curve touches the rail at two points in each half period and dips slightly between them. It uses the full dc voltage without being cut, and its fundamental is larger than that of a sine with the same peak.</p>
+    <p>The motor current remains sinusoidal, because the added component is the same in all three legs and does not appear between the terminals.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Third Harmonic Injection">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Third Harmonic Injection</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068e15e6f2e142b4adbe4f/1493601820281/?format=1000w" alt="Third Harmonic Injection" style="--w:100%"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/59068e15e6f2e142b4adbe4f/1493601820281/?format=1000w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The flattened curve (blue, dashed) is the sum of a larger sine (black) and a third harmonic (red). Near its maximum the sine is reduced, since the third harmonic is negative there.</p>
+    <p>With one sixth of the fundamental as amplitude,</p>
+    <p><span class="tex d">v = m\left(\sin\theta+\tfrac16\sin3\theta\right)</span></p>
+    <p>the maximum is at <span class="tex">\theta = 60^\circ</span>, where <span class="tex">\sin3\theta = 0</span>. Its value is <span class="tex">0.866\,m</span>. So <span class="tex">m</span> may rise to <span class="tex">1/0.866 = 1.155</span> before the rail is reached. The peak-to-peak value of the fundamental is then <span class="tex">\frac{2}{\sqrt3}V_{DC} = 1.155\,V_{DC}</span>, which is the <span class="tex">\frac23\sqrt3V_{DC}</span> in the figure. The gain is 15.5 percent, the same as with space vector PWM.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Third Harmonic Injection">
+  <div class="sh"><div><div class="kicker"><b>Field Oriented Control</b></div><h2>Third Harmonic Injection</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590691aed1758ec4d7664141/1493602742473/ThirdHarmonics.png?format=500w" alt="Third Harmonic Injection" style="--w:960px"><a class="credit" href="https://static1.squarespace.com/static/584729023e00bebf8abd6ba0/t/590691aed1758ec4d7664141/1493602742473/ThirdHarmonics.png?format=500w" target="_blank" rel="noopener">static1.squarespace.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All three phases together. The solid curves are the wanted sine waves, the dashed ones the leg references that stay within the rails. The black curve is the added third harmonic. It is the same for all phases, because a shift of 120° in the fundamental is a shift of <span class="tex">3\cdot120^\circ = 360^\circ</span> in the third harmonic.</p>
+    <p>In the line voltage it cancels: <span class="tex">v_{UV} = v_U-v_V</span>. It appears only as a movement of the star point against the middle of the dc link. This is harmless as long as the star point is not connected. With a neutral wire the third harmonic would drive a current.</p>
+    <p>Space vector PWM with equal zero times adds a similar signal automatically. Its shape is triangular, and the limit is the same.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE462 · Field Oriented Control</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee462_foc.html">keysan.me/presentations/ee462_foc.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE462 Utilization of Electric Energy</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

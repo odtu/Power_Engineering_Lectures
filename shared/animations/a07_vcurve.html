@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-curves: armature current against field current</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a07_sweep.js"></script>
+<script>
+// per unit, Vt = 1, Xs = 1, Ra = 0, no saturation: Ef = If. Motor signs: V = E + jXI. Generator signs: E = V + jXI.
+const auto = Sweep(), rad = Math.PI / 180, Ia = (E, P) => E < P ? NaN : Math.sqrt(P * P + (Math.sqrt(E * E - P * P) - 1) ** 2);
+const st = (p) => { const E = Math.max(p.E, p.P + .001), d = Math.asin(p.P / E), er = E * Math.cos(d), over = er - 1; return { E, d, er, over, I: Math.hypot(p.P, over), pf: p.P / Math.max(1e-6, Math.hypot(p.P, over)), stop: p.E <= p.P }; };
+Anim({
+  w: 1000, h: 440,
+  controls: { m: { label: 'Machine', options: { mot: 'motor', gen: 'generator' }, value: 'mot' }, E: ['Field current I<sub>f</sub>', .1, 2.2, .01, 1.5, ' pu'], P: ['Power P', 0, 1, .05, .5, ' pu'] },
+  draw(g, t, p) {
+    const { C } = g; auto(p, 'E', 0, 1.35 - .8 * Math.cos(.6 * t + 1.4)); const s = st(p), mot = p.m === 'mot', sg = mot ? -1 : 1, ox = 60, oy = 212, k = 165, X = (x, y) => [ox + k * x, oy - k * y], ir = p.P, ii = mot ? s.over : -s.over;
+    g.line([X(-.1, sg * p.P), X(2.25, sg * p.P)], '#a9bede', 2, [7, 5]); g.line([X(p.P, -1.2), X(p.P, 1.2)], '#efb9c1', 2, [7, 5]);
+    const E = X(s.er, sg * p.P), V = X(1, 0), I = X(ir, ii); g.arrow(...X(0, 0), ...V, C.blue, 4.5); g.arrow(...X(0, 0), ...E, C.blue, 4); if (mot) g.arrow(...E, ...V, C.purple, 3); else g.arrow(...V, ...E, C.purple, 3); g.arrow(...X(0, 0), ...I, C.red, 4);
+    g.text('V_t', V[0] + 18, V[1] + 18 * -sg * -1, { math: true, size: 23, color: C.blue, align: 'center' }); g.text('E_f', E[0] + 20, E[1] - 16 * sg, { math: true, size: 23, color: C.blue, align: 'center' }); if (s.I > .12) g.text('I_a', I[0] + 20, I[1] + (ii > 0 ? -8 : 8), { math: true, size: 23, color: C.red, align: 'center' }); g.text('jX_sI_a', (E[0] + V[0]) / 2 + 12, (E[1] + V[1]) / 2, { math: true, size: 20, color: C.purple });
+    const a = g.axes(600, 40, 350, 350, [0, 2.3], [0, 1.65], 'I_f', 'I_a'); g.text('lagging'.replace('lagging', mot ? 'lagging' : 'leading'), a.X(.42), 24, { size: 18, align: 'center', color: C.grey }); g.text(mot ? 'leading' : 'lagging', a.X(1.9), 24, { size: 18, align: 'center', color: C.grey }); g.text('unity', a.X(1.36), 24, { size: 18, align: 'center', color: C.green });
+    const curve = (P, c, w) => { const q = []; for (let e = P + 1e-6; e <= 2.25; e += .01) { const i = Ia(e, P); if (i < 1.6) q.push(a.at(e, i)); } g.line(q, c, w); }; for (const P of [0, .25, .5, .75, 1]) curve(P, C.light, 2.2);
+    const lim = [], un = []; for (let P = 0; P <= 1.25; P += .02) { if (Math.hypot(1, P) < 1.6) lim.push(a.at(P, Math.hypot(1, P))); un.push(a.at(Math.hypot(1, P), P)); } g.line(lim, C.orange, 2.2, [6, 5]); g.line(un, C.green, 2.2, [6, 5]); g.text('δ = 90°', a.X(.08), a.Y(1.13), { size: 16, color: C.orange }); curve(p.P, C.blue, 3.4); if (!s.stop) a.dot(s.E, s.I, C.red); for (const P of [.25, .5, .75, 1]) g.text((P === 1 ? 'P = ' : '') + P, a.X(Math.hypot(1, P)) + (P === 1 ? 22 : 12), a.Y(P) + 15, { size: 15, color: C.grey, align: 'center' });
+    if (s.stop) g.text('Too little field: the machine falls out of step', 60, 424, { size: 18, color: C.red, bold: true });
+  },
+  info: (p) => { const s = st(p), mot = p.m === 'mot', o = s.over > .005, u = s.over < -.005; return s.stop ? 'The pull-out power is smaller than P.' : `I<sub>a</sub> = <b>${s.I.toFixed(2)} pu</b> &emsp; power factor <b>${s.pf.toFixed(2)} ${o ? (mot ? 'leading' : 'lagging') : u ? (mot ? 'lagging' : 'leading') : ''}</b> &emsp; δ = <b>${(s.d / rad).toFixed(0)}°</b> &emsp; ${o ? 'over-excited: supplies reactive power, like a capacitor' : u ? 'under-excited: absorbs reactive power, like an inductor' : 'unity power factor: smallest current'}`; },
+});
+</script>
+</body>
+</html>

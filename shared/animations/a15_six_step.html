@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six-step inverter: switches, current paths and voltages</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// S1 S3 S5 upper switches of legs A B C, S4 S6 S2 lower ones. Star load R-L, V_dc = 1, R = 1
+const N = 3600, up = (k, d) => ((((d - 120 * k) % 360) + 360) % 360 < 180 ? 1 : 0), vn = (k, d) => up(k, d) - (up(0, d) + up(1, d) + up(2, d)) / 3;
+let key, I, Q;
+function solve(phi) { if (key === phi) return; key = phi; const q = Math.max(.02, Math.tan(phi * Math.PI / 180)), dt = 2 * Math.PI / N, e = Math.exp(-dt / q); I = new Float32Array(N + 1); Q = new Float32Array(N + 1); let x = 0; for (let r = 0; r < 12; r++) for (let i = 0; i < N; i++) { I[i] = x; const v = vn(0, (i + .5) / N * 360); x = v + (x - v) * e; } I[N] = x; for (let i = 0; i < N; i++) Q[i + 1] = Q[i] + I[i] * dt; }
+const at = (A, k, d) => A[Math.floor((((d - 120 * k) % 360) + 360) % 360 / 360 * N)];
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { show: { label: 'Show', options: { ph: 'Phase voltages', ll: 'Line voltages' }, value: 'ph' }, phi: ['Load angle φ', 0, 80, 1, 40, '°'], sp: ['Speed', .2, 2, .1, 1, ''] },
+  draw(g, t, p) {
+    solve(p.phi); this.th = (this.th || 0) + (this.lt == null ? 0 : Math.max(0, Math.min(.1, t - this.lt))) * 40 * p.sp; if (t < (this.lt || 0)) this.th = 40 * t; this.lt = t;
+    const { C } = g, d = this.th % 360, col = [C.a, C.b, C.c], T = 40, B = 400, X = [130, 230, 330], M = [195, 220, 245], xn = 555, xz = 470;
+    g.line([[45, 205], [45, T], [330, T]]); g.line([[45, 235], [45, B], [330, B]]); g.line([[25, 205], [65, 205]], C.ink, 3); g.line([[33, 217], [57, 217]], C.ink, 5); g.line([[45, 217], [45, 235]]); g.text('V_{dc}', 14, 180, { math: true, size: 20, color: C.blue }); g.text('+', 60, 188, { color: C.blue });
+    const act = [];
+    X.forEach((x, k) => {
+      const i = at(I, k, d), u = up(k, d); g.line([[x, T], [x, 78]]); g.line([[x, 142], [x, 298]]); g.line([[x, 362], [x, B]]); g.line([[x, M[k]], [xz, M[k]]]); g.circle(x, M[k], 4.5, C.ink);
+      for (const s of [1, 0]) {
+        const y = s ? 110 : 330, on = u === s, dio = on && (s ? i < 0 : i > 0), c = on && !dio ? C.red : on ? C.ink : C.light, cd = dio ? C.green : on ? C.ink : C.light;
+        g.line([[x, y - 32], [x, y - 14]], c, 3); g.line([[x, y + 14], [x, y + 32]], c, 3); g.line(on ? [[x, y - 14], [x, y + 14]] : [[x, y - 14], [x - 17, y + 10]], c, 3.4);
+        g.line([[x, y - 30], [x + 26, y - 30], [x + 26, y + 30], [x, y + 30]], cd, 2.2); g.poly([[x + 26, y - 9], [x + 17, y + 8], [x + 35, y + 8]], dio ? C.green : '#fff', cd, 2.2); g.line([[x + 17, y - 9], [x + 35, y - 9]], cd, 2.4);
+        g.text('S_' + (s ? [1, 3, 5] : [4, 6, 2])[k], x - 24, y, { align: 'right', size: 20, math: true, color: on ? C.ink : C.grey, bold: on });
+      }
+      g.text('ABC'[k], x - 14, M[k] - 14, { math: true, size: 19 });
+      const zy = [120, 220, 320][k]; g.line([[xz, M[k]], [xz + (k === 1 ? 0 : -18 * (k - 1) * 0), M[k]], [xz - 0, zy], [xz + 12, zy]], C.ink); g.poly([[xz + 12, zy - 11], [xz + 62, zy - 11], [xz + 62, zy + 11], [xz + 12, zy + 11]], '#fff', col[k], 2.4); g.text('Z', xz + 37, zy, { align: 'center', size: 17, color: col[k] }); g.line([[xz + 62, zy], [xn, zy], [xn, 220]], C.ink);
+      const dioN = u ? i < 0 : i > 0, xx = dioN ? x + 26 : x, y1 = u ? 80 : 300, y2 = u ? 140 : 360, rail = u ? T : B, dc = [[45, u ? 200 : 240], [45, rail], [x, rail]], arm = u ? [[x, y1], [xx, y1], [xx, y2], [x, y2]] : [[x, y2], [xx, y2], [xx, y1], [x, y1]];
+      act.push([[...dc, ...arm, [x, M[k]], [xz, M[k]], [xz, zy], [xn, zy], [xn, 220]], at(Q, k, d), i, col[k]]);
+    });
+    g.circle(xn, 220, 5, C.ink); g.text('N', xn + 12, 220, { math: true, size: 20 });
+    for (const [path, q, i, c] of act) if (Math.abs(i) > .015) g.flow(path, 260 * q + 1000, c, 30, 3.2 + 2 * Math.min(1, Math.abs(i)));
+    ['A', 'B', 'C'].forEach((n, k) => {
+      const y = 28 + 137 * k, a = g.axes(650, y, 315, 92, [0, 720], [-1, 1], k === 2 ? 'ωt' : '', ''), m = (k + 1) % 3, f = p.show === 'ph' ? (u) => vn(k, u) : (u) => up(k, u) - up(m, u), q = []; for (let s = 0; s < 12; s++) q.push(a.at(60 * s, f(60 * s + 30)), a.at(60 * s + 60, f(60 * s + 30))); g.line(q, col[k], 2.8);
+      a.plot((u) => 1.0 * at(I, k, u), C.grey, 2, 0, 720, 360); a.cursor(d); a.dot(d, f(d), col[k]); g.text('v_{' + (p.show === 'ph' ? n + 'N' : n + 'ABC'[m]) + '}', 644, y + 8, { math: true, size: 20, align: 'right', color: col[k] }); g.text('i_' + n, 644, y + 80, { math: true, size: 18, align: 'right', color: C.grey }); for (const u of [180, 360, 540]) g.line([[a.X(u), y + 42], [a.X(u), y + 50]], C.ink, 1.4);
+    });
+  },
+  info() { const d = (this.th || 0) % 360, on = [0, 1, 2].map((k) => (up(k, d) ? [1, 3, 5] : [4, 6, 2])[k]).sort(); return `Closed: <b>S<sub>${on[0]}</sub>, S<sub>${on[1]}</sub>, S<sub>${on[2]}</sub></b> (step ${1 + Math.floor(d / 60)} of 6). Red: the switch conducts, <span style="color:#2e7d32">green: the diode conducts</span>. Dots show the phase currents.`; },
+});
+</script>
+</body>
+</html>

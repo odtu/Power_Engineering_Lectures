@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-phase thyristor bridge: firing angle and conducting pair</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a16_lib.js"></script>
+<script>
+// angles in degrees; wt = 0 is the crossing of v_cn and v_an, so T1 is fired at alpha. Voltages in units of the phase peak.
+const ph = (t, k) => Math.sin((t + 30 - 120 * k) * D2R), TOP = [2, 0, 0, 1, 1, 2], BOT = [1, 1, 2, 2, 0, 0], TN = ['1', '3', '5'], BN = ['4', '6', '2'], mod = (a, n) => ((a % n) + n) % n;
+const overlap = (a, k) => { const c = Math.cos(a * D2R) - k; return c <= -1 ? null : Math.acos(c) / D2R - a; };
+function state(t, a, u, k) {              // currents (parts of I_d) in the three top and three bottom valves, potentials of P and N
+  const n = Math.floor((t - a) / 60) + 1, m = mod(n, 6), q = mod(n - 1, 6), x = t - a - 60 * (n - 1), top = [0, 0, 0], bot = [0, 0, 0], s = x < u && u > 0 ? (Math.cos(a * D2R) - Math.cos((a + x) * D2R)) / k : 1;
+  top[TOP[m]] += s; top[TOP[q]] += 1 - s; bot[BOT[m]] += s; bot[BOT[q]] += 1 - s; const c = x < u;
+  return { top, bot, com: c && k > 0, P: c ? (ph(t, TOP[m]) + ph(t, TOP[q])) / 2 : ph(t, TOP[m]), N: c ? (ph(t, BOT[m]) + ph(t, BOT[q])) / 2 : ph(t, BOT[m]), m };
+}
+Anim({
+  w: 1000, h: 445, speed: 1,
+  controls: { a: ['Firing angle α', 0, 175, 1, 30, '°'], k: ['Line inductance 2ωL_s I_d / √2V_{LL}'.replace(/_\{?(\w+)\}?/g, '<sub>$1</sub>'), 0, .3, .01, 0, ''] },
+  draw(g, t, p) {
+    const { C } = g, u0 = overlap(p.a, p.k), u = u0 === null ? Math.min(60, 180 - p.a) : u0, wt = mod(35 * t, 360), s = state(wt, p.a, u, p.k || 1), col = [C.a, C.b, C.c], S = (th) => state(th, p.a, u, p.k || 1);
+    const xs = [190, 250, 310], ys = [170, 215, 260], yt = 42, yb = 392, xl = 385, yT = 100, yB = 333, ps = 55 * t;
+    // wires
+    g.line([[38, ys[0]], [38, ys[2]]], C.ink, 2); g.line([[xs[0], yt], [xl, yt], [xl, yb], [xs[0], yb]], C.ink, 2); for (let i = 0; i < 3; i++) { g.line([[xs[i], yt], [xs[i], yb]], C.ink, 2); g.line([[38, ys[i]], [xs[i], ys[i]]], C.ink, 2); }
+    // current paths
+    for (let i = 0; i < 3; i++) for (const [arr, up] of [[s.top, 1], [s.bot, 0]]) if (arr[i] > .02) {
+      const w = arr[i], pth = up ? [[38, ys[1]], [38, ys[i]], [xs[i], ys[i]], [xs[i], yt], [xl, yt], [xl, 217]] : [[xl, 217], [xl, yb], [xs[i], yb], [xs[i], ys[i]], [38, ys[i]], [38, ys[1]]];
+      g.line(pth, C.red, 1.5 + 3 * w); g.flow(pth, ps, C.orange, 28, 2 + 2.4 * w);
+    }
+    for (let i = 0; i < 3; i++) { A16.sine(g, 85, ys[i], 16, col[i]); g.text('abc'[i], 118, ys[i] - 14, { math: true, color: col[i], size: 20 }); g.circle(xs[i], ys[i], 4, C.ink); A16.valve(g, xs[i], yT, s.top[i] > .02, { label: 'T_' + TN[i] }); A16.valve(g, xs[i], yB, s.bot[i] > .02, { label: 'T_' + BN[i] }); }
+    A16.isrc(g, xl, 217); g.text('I_d', xl + 26, 217, { math: true, color: C.red }); g.text('n', 20, ys[1], { math: true, align: 'center' }); g.text('P', xs[1], yt - 18, { math: true, align: 'center' }); g.text('N', xs[1], yb + 20, { math: true, align: 'center' });
+    g.text('+', xl - 24, yt + 24, { color: C.blue, align: 'center' }); g.text('v_d', xl - 36, 217, { math: true, color: C.blue, align: 'center' }); g.text('−', xl - 24, yb - 24, { color: C.blue, align: 'center' });
+    // waveforms
+    const A = g.axes(490, 24, 460, 125, [0, 360], [-1.05, 1.05], 'ωt', ''), B = g.axes(490, 180, 460, 120, [0, 360], [-1.8, 1.8], 'ωt', ''), I = g.axes(490, 340, 460, 80, [0, 360], [-1.15, 1.15], 'ωt', '');
+    g.text('v_P, v_N', 482, 20, { math: true, align: 'right', size: 18 }); g.text('v_d', 482, 176, { math: true, align: 'right', color: C.blue }); g.text('i_a', 482, 336, { math: true, align: 'right', color: C.red });
+    for (let i = 0; i < 3; i++) A.plot((x) => ph(x, i), col[i], 1.4, 0, 360, 180);
+    A.plot((x) => S(x).P, C.ink, 3.2, 0, 360, 1440); A.plot((x) => S(x).N, C.ink, 3.2, 0, 360, 1440);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (i !== j) B.plot((x) => ph(x, i) - ph(x, j), C.light, 1.1, 0, 360, 180);
+    B.plot((x) => S(x).P - S(x).N, C.blue, 3.2, 0, 360, 1440); const vd = 3 * Math.sqrt(3) / Math.PI * (Math.cos(p.a * D2R) - p.k / 2); if (u0 !== null) { g.line([B.at(0, vd), B.at(360, vd)], C.green, 2, [7, 5]); g.text('V_d', B.X(360) + 6, B.Y(vd) - 10, { math: true, color: C.green, size: 18 }); }
+    const ia = (x) => { const q = S(x); return q.top[0] - q.bot[0]; }, f1 = (p.a + u / 2) * D2R; I.plot(ia, C.red, 3, 0, 360, 1440); I.plot((x) => 1.1 * Math.sin((x + 30) * D2R - f1), C.purple, 1.6, 0, 360, 120); I.plot((x) => ph(x, 0), C.light, 1.4, 0, 360, 120);
+    for (const [ax, y] of [[A, 0], [B, 0], [I, 0]]) ax.cursor(wt); A.dot(wt, s.P, C.ink); A.dot(wt, s.N, C.ink); B.dot(wt, s.P - s.N, C.blue); I.dot(wt, ia(wt), C.red);
+    if (p.a > 2) { const y = A.Y(-1.05) + 7; g.line([A.at(0, 0), [A.X(0), y]], C.green, 1.2, [3, 3]); g.line([[A.X(p.a), A.Y(0)], [A.X(p.a), y]], C.green, 1.2, [3, 3]); g.arrow(A.X(0), y, A.X(p.a), y, C.green, 1.8); g.text('α', A.X(p.a) + 9, y + 2, { math: true, color: C.green, size: 20 }); }
+  },
+  info(p, t) {
+    const u = overlap(p.a, p.k); if (u === null) return '<b style="color:#cf0a2c">Commutation fails:</b> α + u would pass 180°. The outgoing thyristor is forward biased again before its current is zero.';
+    const wt = mod(35 * t, 360), s = state(wt, p.a, u, p.k || 1), on = [...s.top.map((v, i) => v > .02 ? 'T' + TN[i] : ''), ...s.bot.map((v, i) => v > .02 ? 'T' + BN[i] : '')].filter(Boolean).join(', '), v = Math.cos(p.a * D2R) - p.k / 2;
+    return `On: <b>${on}</b>${s.com ? ' (commutation)' : ''} &nbsp;·&nbsp; V<sub>d</sub> = 1.35 V<sub>LL</sub> × <b>${v.toFixed(2).replace('-', '−')}</b> &nbsp;·&nbsp; u = <b>${Math.abs(u).toFixed(1)}°</b> &nbsp;·&nbsp; ${Math.abs(v) < .02 ? 'no average power' : v > 0 ? '<b>rectifier</b>: power flows to the dc side' : '<b>inverter</b>: power flows to the ac side'} &nbsp;·&nbsp; i<sub>a1</sub> lags v<sub>an</sub> by about <b>${(p.a + u / 2).toFixed(0)}°</b>`;
+  },
+});
+</script>
+</body>
+</html>

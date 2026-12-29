@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armature reaction: the armature current bends the field</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a04_field.js"></script>
+<script>
+// The field is the sum of two computed fields (finite differences, linear iron). Angles anticlockwise from the +x axis; the rotor turns clockwise.
+const read = (o) => { const b = atob(o.d), n = b.length / 2, q = new Float32Array(n); for (let i = 0; i < n; i++) { let v = b.charCodeAt(2 * i) | b.charCodeAt(2 * i + 1) << 8; if (v > 32767) v -= 65536; q[i] = v / 32767 * o.max; } return q; };
+const D = A04_FIELD, F = read(D.F), K = read(D.C), NX = 169, NY = 121, X0 = -2.1, Y0 = -1.5, H = .025, S = 118, CX = 252, CY = 212, RAD = Math.PI / 180;
+const px = (x, y) => [CX + S * x, CY - S * y], HA = 56 * RAD, BO = .62, R1 = 1.42, R0 = 1.09, sat = (b) => { const m = Math.abs(b); return m < 1.02 ? b : Math.sign(b) * (1.02 + .3 * (m - 1.02)); };
+const inside = (x, y) => Math.hypot(x, y) < 1.45 || Math.abs(y) < BO + .02;
+let key = null, segs = [];
+function contours(ia) {                                          // marching squares
+  if (key === ia) return segs; key = ia; segs = []; const A = (i, j) => F[j * NX + i] + ia * K[j * NX + i], dl = .13;
+  for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) {
+    const x = X0 + i * H, y = Y0 + j * H; if (!inside(x, y)) continue;
+    const a = A(i, j), b = A(i + 1, j), c = A(i + 1, j + 1), d = A(i, j + 1), lo = Math.min(a, b, c, d), hi = Math.max(a, b, c, d);
+    for (let n = Math.ceil(lo / dl - .5); (n + .5) * dl < hi; n++) {
+      const v = (n + .5) * dl, p = [], e = (u, w, x0, y0, x1, y1) => { if ((u < v) !== (w < v)) { const f = (v - u) / (w - u); p.push(px(x0 + f * (x1 - x0), y0 + f * (y1 - y0))); } };
+      e(a, b, x, y, x + H, y); e(b, c, x + H, y, x + H, y + H); e(c, d, x + H, y + H, x, y + H); e(d, a, x, y + H, x, y); if (p.length > 1) segs.push(p);
+    }
+  }
+  return segs;
+}
+const calc = (p) => {
+  const ia = (p.mode === 'gen' ? 1 : -1) * p.ia / 100 * 1.8, tot = D.bF.map((b, k) => b + ia * D.bC[k]); let m = 0;
+  for (let k = 0; k < 58; k++) { if (tot[90 - k] * tot[90 - k - 1] <= 0 && ia > 0) { m = k + 1; break; } if (tot[90 + k] * tot[90 + k + 1] <= 0 && ia < 0) { m = -(k + 1); break; } }
+  if (p.ia === 0) m = 0; let f0 = 0, f1 = 0; for (let k = 90 - m; k > -90 - m; k--) { const q = (k + 360) % 360; f1 += sat(tot[q]); } for (let k = 90; k > -90; k--) f0 += sat(D.bF[(k + 360) % 360]);
+  return { ia, tot, m, drop: 100 * (1 - f1 / f0) };             // m = shift of the neutral axis, clockwise positive
+};
+Anim({
+  w: 1000, h: 425, speed: 1,
+  controls: { ia: ['Armature current I<sub>a</sub>', 0, 100, 1, 60, ' %'], mode: { label: 'Machine runs as', options: { gen: 'Generator', mot: 'Motor' }, value: 'gen' } },
+  draw(g, t, p) {
+    const { C } = g, r = calc(p), arc = (R, a, b, n = 24) => Array.from({ length: n + 1 }, (x, i) => { const q = a + (b - a) * i / n; return [R * Math.cos(q), R * Math.sin(q)]; }), b = Math.asin(BO / R1);
+    for (const s of [-1, 1]) { const q = [...arc(R0, -HA, HA), ...arc(R1, HA, b, 10), [2.1, BO], [2.1, -BO], ...arc(R1, -b, -HA, 10)]; g.poly(q.map(([x, y]) => px(s * x, y)), C.steel, C.ink); }
+    g.circle(CX, CY, S, '#eef0f3', C.ink);
+    g.ctx.beginPath(); for (const [u, v] of contours(r.ia)) { g.ctx.moveTo(...u); g.ctx.lineTo(...v); } g.ctx.strokeStyle = C.green; g.ctx.lineWidth = 1.5; g.ctx.stroke();
+    g.circle(CX, CY, 17, '#b4bac4', C.ink);
+    const w = -.5 * t; for (let k = 0; k < 12; k++) { const a = w + k * Math.PI / 6, c = Math.cos(a), dir = Math.abs(c) < .07 || p.ia === 0 ? 0 : Math.sign(c) * Math.sign(r.ia); g.wire(...px(.87 * c, .87 * Math.sin(a)), 11, dir); }
+    g.text('N', CX - 228, CY, { color: C.red, size: 28, bold: true, align: 'center' }); g.text('S', CX + 228, CY, { color: C.blue, size: 28, bold: true, align: 'center' });
+    g.line([[CX, 38], [CX, 390]], C.ink, 1.4, [7, 5]); g.text('GNA', CX - (r.m >= 0 ? 8 : -8), 26, { align: r.m >= 0 ? 'right' : 'left', size: 18 });
+    const q = (90 - r.m) * RAD, e = [CX + 188 * Math.cos(q), CY - 188 * Math.sin(q)]; g.line([e, [2 * CX - e[0], 2 * CY - e[1]]], C.red, 2.4, [7, 5]); g.text('MNA', e[0] + (r.m >= 0 ? 10 : -10), e[1] - 6, { color: C.red, size: 18, align: r.m >= 0 ? 'left' : 'right' });
+    g.arc(CX, CY, 44, 2.5, .7, C.ink, 2); g.arrow(CX + 44 * Math.cos(.78), CY - 44 * Math.sin(.78), CX + 44 * Math.cos(.5), CY - 44 * Math.sin(.5), C.ink, 2);   // clockwise
+    // gap flux density, seen along the gap from the top over the N pole to the bottom and back over the S pole
+    const a = g.axes(575, 48, 385, 330, [0, 360], [-1.7, 1.7], '', 'B'), B = (arr, f = (v) => v) => (u) => -f(arr[Math.round(90 + u) % 360]);
+    g.ctx.globalAlpha = .12; for (const [u, c] of [[90, C.red], [270, C.blue]]) g.poly([[a.X(u - 56), 48], [a.X(u + 56), 48], [a.X(u + 56), 378], [a.X(u - 56), 378]], c); g.ctx.globalAlpha = 1;
+    const top = [], bot = []; for (let u = 0; u <= 360; u++) { top.push([a.X(u), a.Y(B(r.tot)(u))]); bot.unshift([a.X(u), a.Y(B(r.tot, sat)(u))]); } g.poly([...top, ...bot], 'rgba(207,10,44,.35)');
+    a.plot(B(D.bF), C.grey, 2, 0, 360, 360); a.plot((u) => r.ia * B(D.bC)(u), C.purple, 2.4, 0, 360, 360); a.plot(B(r.tot, sat), C.green, 3.4, 0, 360, 360);
+    g.text('N pole', a.X(90), 34, { color: C.red, align: 'center', size: 18 }); g.text('S pole', a.X(270), 34, { color: C.blue, align: 'center', size: 18 });
+    for (const [x, s] of [[0, 'top'], [180, 'bottom'], [360, 'top']]) g.text(s, a.X(x) + (x ? 0 : 16), 394, { size: 16, align: 'center', color: C.grey });
+    for (const u of [0, 180, 360]) { const z = u - r.m; if (z >= 0 && z <= 360) g.circle(a.X(z), a.Y(0), 5, C.red); }
+    let x = 540; for (const [s, c] of [['field winding', C.grey], ['armature', C.purple], ['total', C.green], ['lost by saturation', '#e08a98']]) { g.line([[x, 415], [x + 18, 415]], c, 4); g.text(s, x + 24, 415, { size: 16 }); x += { 'field winding': 124, armature: 100, total: 72 }[s] || 0; }
+  },
+  info: (p) => { const r = calc(p), m = Math.abs(r.m); return `The neutral axis turns <b>${m}°</b> ${m ? (p.mode === 'gen' ? 'with the rotation' : 'against the rotation') : ''} · flux per pole <b>${r.drop < .05 ? '0' : '−' + r.drop.toFixed(1)} %</b>. The conductors move, but the armature field stands still.`; },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single Phase Induction Motors — EE362</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE362" data-cname="Electromechanical Energy Conversion-II" data-topic="Single Phase Induction Motors" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE362</div>
+    <div class="cname">Electromechanical Energy Conversion-II</div>
+    <div class="topic">Single Phase Induction Motors</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee362">keysan.me/ee362</a></span></div>
+</section>
+
+<section class="slide" data-title="Single Phase Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Single Phase Induction Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Remember Rotating MMF?</p>
+      <p class="t2" data-step="1">We use three pulsating waves to create a traveling wave.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/sinvec.gif" alt="Single Phase Induction Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three windings, 120° apart in space, carry currents that are 120° apart in time. Each MMF only pulsates along its own axis. Their sum has a constant length of <span class="tex">\tfrac32F_{max}</span> and rotates at synchronous speed.</p>
+    <p>In the animation the coloured waves go up and down at fixed places. The black sum moves along the axis: this is the travelling wave.</p>
+    <p>The rotation needs two things: windings at different places <strong>and</strong> currents with different phases. A single-phase supply gives neither.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Single Phase Induction Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">What would happen if there is only one phase in the stator?</p>
+      <p class="t1" data-step="1">A pulsating flux density will be produced!</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/wdgA.gif" alt="Single Phase Induction Motors" style="--w:439px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> One winding with an alternating current gives an MMF along one fixed axis. It grows, falls to zero, grows in the other direction, but it never turns.</p>
+    <p>The animation shows it: the conductors at the top and bottom change their current direction together, and the arrow stays horizontal.</p>
+    <p>Most homes have only a single-phase supply. The question of this lecture is how a motor can still run there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Pulsating MMF?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Pulsating MMF?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Linac_schematic_%28standing_wave%29.gif" alt="Pulsating MMF?" style="--w:684px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/a/a5/Linac_schematic_%28standing_wave%29.gif" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">\mathrm{F(\theta, t)} = F_{max} cos (\omega t) cos (\theta_e)</span></p>
+      <ul><li class="t2"> <span class="tex">cos (\omega t)</span>: Time dependent component </li>
+        <li class="t2"> <span class="tex">cos (\theta_e)</span>: Position dependent component </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The MMF of one winding is a product of two functions:</p>
+    <p><span class="tex d">F(\theta,t)=F_{max}\cos(\omega t)\cos(\theta_e)</span></p>
+    <p><span class="tex">\cos(\theta_e)</span> gives the shape along the air gap. It never moves. <span class="tex">\cos(\omega t)</span> multiplies the whole shape by a number between <span class="tex">-1</span> and <span class="tex">1</span>. The zero crossings stay where they are, and the peaks stay where they are too.</p>
+    <p>This is a standing wave, like a guitar string. For comparison, a travelling wave has position and time in one argument: <span class="tex">\cos(\theta_e-\omega t)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Pulsating MMF?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Pulsating MMF?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">A pulsating MMF can be separated into two components</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/standingwave.gif" alt="Pulsating MMF?" style="--w:1311px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The animation shows a standing wave as the sum of two waves that move in opposite directions. When their peaks meet, the sum is large. A quarter period later the peaks of one wave lie on the valleys of the other, and the sum is zero everywhere.</p>
+    <p>The two moving waves never change their height. Only the sum pulsates.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Pulsating Wave">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Pulsating Wave</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Double rotating field theory?</p>
+      <p class="t1" data-step="1">A pulsating wave is addition of two waves moving in the opposite directions.</p>
+      <p class="t2" data-step="1"><a href="https://www.youtube.com/watch?v=NpEevfOU4Z8" target="_blank" rel="noopener">Wave Tank Experiment</a>, <a href="https://www.youtube.com/watch?v=0K8zs-KSitc" target="_blank" rel="noopener">Acoustic Levitation</a></p>
+      <p class="t2" data-step="1"><a href="https://www.youtube.com/watch?v=RHTcSKkUU8U" target="_blank" rel="noopener">FloWave Edinburgh Univ.</a>, <a href="https://www.youtube.com/watch?v=iWKFPTgkpXo" target="_blank" rel="noopener">Slow Mo Wave</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The double revolving field theory says: a pulsating field is equal to two rotating fields of half the amplitude that turn in opposite directions. It is not an approximation but a trigonometric identity.</p>
+    <p>The links show the same effect with water and sound. In a wave tank, the incoming wave and its reflection make a standing wave. In acoustic levitation small objects stay at the quiet points of a standing sound wave.</p>
+    <p>The advantage for us: we already know what each rotating field does to a cage rotor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Pulsating MMF?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Pulsating MMF?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>A pulsating MMF can be separated into two components</h3>
+      <p class="t2" data-step="1"><span class="tex d">\mathrm{F(\theta, t)} = \dfrac{1}{2} F_{max} cos (\theta_e+ \omega t)</span></p>
+      <p class="t2" data-step="1"><span class="tex d">+ \dfrac{1}{2} F_{max} cos (\theta_e - \omega t)</span></p>
+      <p class="t2" data-step="1"><span class="tex">\omega t</span>: Forward rotating component</p>
+      <p class="t2" data-step="1"><span class="tex">-\omega t</span>: Reverse rotating component</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Use <span class="tex">\cos a\cos b=\tfrac12\cos(a+b)+\tfrac12\cos(a-b)</span> with <span class="tex">a=\theta_e</span> and <span class="tex">b=\omega t</span>:</p>
+    <p><span class="tex d">F_{max}\cos\omega t\cos\theta_e = \tfrac12F_{max}\cos(\theta_e-\omega t)+\tfrac12F_{max}\cos(\theta_e+\omega t)</span></p>
+    <p>To find the direction, follow the peak, where the argument is zero.</p>
+    <ul>
+    <li><span class="tex">\cos(\theta_e-\omega t)</span>: the peak is at <span class="tex">\theta_e=\omega t</span>. It moves towards positive angles. This is the <strong>forward</strong> component.</li>
+    <li><span class="tex">\cos(\theta_e+\omega t)</span>: the peak is at <span class="tex">\theta_e=-\omega t</span>. This is the <strong>backward</strong> component.</li>
+    </ul>
+    <p>The minus sign belongs to the forward wave. The two names on the slide are attached to the opposite signs, so use the peak test. It always works.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Phase Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Single Phase Induction Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">There are two phasors moving in the opposite directions: <a href="https://andymikeknight.github.io/machines/other/spim.html" target="_blank" rel="noopener">Animation</a>, <a href="https://dspfirst.gatech.edu/chapters/02sines/demosLV/phasors/index.html" target="_blank" rel="noopener">Animation-2</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_two_phasors.svg" alt="Two phasors rotating in opposite directions at five instants" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The figure shows five instants of one half period. Each arrow has half of the amplitude. The grey bar is the sum.</p>
+    <ul>
+    <li><strong>a:</strong> both arrows point to the right. The sum is maximum.</li>
+    <li><strong>b:</strong> they are 45° above and below the axis. The vertical parts cancel, the horizontal sum is smaller.</li>
+    <li><strong>c:</strong> they are opposite. The sum is zero.</li>
+    <li><strong>d, e:</strong> the sum grows again, now to the left.</li>
+    </ul>
+    <p>The sum always lies on the horizontal axis. Two rotating vectors make one pulsating vector.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Two Rotating Fields, live">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Two Rotating Fields, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a08_double_field.html?embed" title="Two Rotating Fields, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The black arrow is the total MMF, red is the forward and blue the backward field. The right plot shows the same three quantities along the air gap.</p>
+    <ul>
+    <li>Leave the auxiliary current at 0. The black arrow stays on one axis, and the bars show 50 % for each field.</li>
+    <li>Switch to &quot;Only the sum&quot;. Now you see what the machine really has: a pulsating field.</li>
+    <li>Raise the auxiliary current. The backward field becomes smaller and the tip of the black arrow runs along an ellipse. This is the idea behind every single-phase motor, and the slides after the next ones explain it.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque in a 3-phase Induction Machine">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Torque in a 3-phase Induction Machine</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_torque_curve.svg" alt="Torque-speed curve of a three-phase induction motor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For comparison, the curve of a three-phase machine. There is only one rotating field, so there is torque at standstill, and the motor starts by itself.</p>
+    <p>Keep the shape in mind. The torque of a single-phase machine is made of two of these curves, one for each rotating field.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque in a Single Phase Induction Machine?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2><a href="https://docs.google.com/spreadsheets/d/1YVq94hV64z6VSiN8q-v7XydcfLR3xLdcp-5GhdYZg6Y/edit?usp=sharing" target="_blank" rel="noopener">Torque</a> in a Single Phase Induction Machine?</h2></div></div>
+  <div class="body l-stack" style="grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A08_single_phase_torque.svg" alt="Forward, backward and resultant torque of a single-phase induction motor against slip" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Resultant torque of single-phase induction motor is zero at zero speed: Motor cannot self-start, we need some modifications.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The forward field gives the red curve, the normal curve of an induction machine. The backward field gives the same curve, mirrored in speed and in sign. The blue line is the sum.</p>
+    <ul>
+    <li>At standstill (<span class="tex">s=1</span>) both torques are equal and opposite. The sum is <strong>zero</strong>: the motor cannot start by itself.</li>
+    <li>At any other speed one of them is larger. If you push the rotor in one direction, it accelerates in that direction, and it does so in both directions.</li>
+    <li>Near synchronous speed the backward torque is small but not zero. The no-load speed is a little lower than that of a three-phase motor.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="What about two-phase configuration?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>What about two-phase configuration?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Will it create a rotating MMF?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/twophase.svg" alt="What about two-phase configuration?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two currents with a phase difference of 90°, one a sine and one a cosine. Feed them into two windings that are 90° apart in space.</p>
+    <p>Yes, they make a rotating MMF. Put the first winding on the x axis and the second on the y axis: <span class="tex">F_x=F\cos\omega t</span>, <span class="tex">F_y=F\sin\omega t</span>. This is a point on a circle with radius <span class="tex">F</span>, which moves with the angular speed <span class="tex">\omega</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What about two-phase configuration?">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>What about two-phase configuration?</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Will it create a rotating MMF?: YES</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/two_phase_rotating.gif" alt="What about two-phase configuration?" style="--w:1053px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The proof with the wave equation:</p>
+    <p><span class="tex d">F\cos\omega t\cos\theta+F\sin\omega t\sin\theta = F\cos(\theta-\omega t)</span></p>
+    <p>This is one forward wave of constant amplitude. The backward components of the two windings have opposite signs and cancel.</p>
+    <p>The amplitude is <span class="tex">F</span>, not <span class="tex">\tfrac32F</span> as in the three-phase machine. In general, <span class="tex">m</span> phases give <span class="tex">\tfrac m2F</span>.</p>
+    <p>The condition is strict: equal MMF amplitudes, 90° in space and 90° in time. If one of them is missing, a part of the backward field remains.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Two-Phase Configuration, live">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Two-Phase Configuration, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a08_double_field.html?embed&amp;k=1&amp;phi=90" title="Two-Phase Configuration, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page starts with the ideal case: equal currents and 90° phase shift. The backward field is zero and the arrow has a constant length.</p>
+    <ul>
+    <li>Reduce the <strong>phase lead</strong> to 30°, a typical value for a split-phase motor. The backward field returns, but the forward field is still larger. There is a starting torque.</li>
+    <li>Set the phase lead to 0°. The field pulsates again, only along a tilted axis. A second winding alone is not enough; it needs a phase shift.</li>
+    <li>Reduce the <strong>auxiliary current</strong>. The circle becomes an ellipse.</li>
+    </ul>
+    <p>The field turns from the winding with the leading current towards the winding with the lagging current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ok, two-phase winding can create rotating MMF but,">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Ok, two-phase winding can create rotating MMF but,</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout">how can you imitate two phase excitation, using a single-phase supply?</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The supply gives only one voltage. The trick is to connect both windings to the same voltage and to make their <strong>currents</strong> different in phase. The phase of a current depends on the impedance:</p>
+    <ul>
+    <li>A higher ratio of resistance to reactance makes the current lag less: split-phase motor.</li>
+    <li>A series capacitor makes the current lead: capacitor motor.</li>
+    </ul>
+    <p>The next slides show both.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Split-Phase Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Split-Phase Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Two orthogonal(<span class="tex">\pi / 2</span> electrical) windings:</p>
+      <p class="t1">1- Main (running) Winding:</p>
+      <h3 data-step="1">2- Auxiliary (starting)  Winding:</h3>
+      <ul><li class="t2" data-step="1"> Higher resistance-to-reactance (R/X) ratio </li>
+        <li class="t2" data-step="1"> A thinner wire is used </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two windings are 90° electrical apart in the stator.</p>
+    <ul>
+    <li>The <strong>main winding</strong> has thick wire and many turns, deep in the slots. <span class="tex">R/X</span> is low, so its current lags the voltage by a large angle.</li>
+    </ul>
+    <p><strong>Click 1.</strong> The <strong>auxiliary winding</strong> has thin wire and fewer turns. Its <span class="tex">R/X</span> is high, so its current lags less.</p>
+    <p>The thin wire is no problem for a second or two, but it would burn in continuous operation. The auxiliary winding must be switched off after the start.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Split-Phase Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Split-Phase Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Unbalanced winding creates phase difference even if the same voltage is applied</p>
+      <p><a href="https://andymikeknight.github.io/machines/other/spim.html" target="_blank" rel="noopener">Split-phase machine animation</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_split_phasor.svg" alt="Split-phase motor: circuit and phasor diagram of the winding currents" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Left the circuit: both windings are parallel to the same voltage, and a switch is in series with the start winding. Right the phasor diagram.</p>
+    <p><span class="tex">I_{start}</span> lags the voltage less than <span class="tex">I_{run}</span>. The angle between them is about 30°, far from the ideal 90°. The total line current <span class="tex">I_T</span> is the phasor sum.</p>
+    <p>The starting torque is proportional to <span class="tex">I_{run}I_{start}\sin\phi</span>. With 30° the sine is 0.5, so the torque is only half of what the same currents would give with 90°.</p>
+    <p>At standstill the field is an ellipse: the forward field is stronger than the backward field.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Split-Phase Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Split-Phase Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Creates a net torque at start-up</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/split_phase_torque.svg" alt="Split-Phase Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The red curve is the torque with both windings, the blue curve with the main winding alone.</p>
+    <ul>
+    <li>At standstill the main winding alone gives zero. Both windings together give about 170 % of the rated torque.</li>
+    <li>At about 79 % of synchronous speed the switch opens. The operating point drops from the red to the blue curve.</li>
+    <li>From there the motor runs on the main winding alone.</li>
+    </ul>
+    <p>Follow the solid line: it is the path of the real motor. The dashed parts are not used. The switching speed is near the crossing of the two curves, so the auxiliary winding would bring no advantage above it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Centrifugal Switch">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Centrifugal Switch</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Disconnects the axillary switch when the machine reaches 75% of <span class="tex">\omega_s</span>, from this point the machine is a single phase machine</p>
+      <p><a href="https://www.youtube.com/watch?v=xlXXXVflLuc" target="_blank" rel="noopener">Electronic Centrifugal Switches</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://5.imimg.com/data5/SELLER/Default/2024/5/417543218/YW/YR/XR/9939055/electrical-motor-centrifugal-switches-1000x1000.jpg" alt="Centrifugal Switch" style="--w:100%"><a class="credit" href="https://5.imimg.com/data5/SELLER/Default/2024/5/417543218/YW/YR/XR/9939055/electrical-motor-centrifugal-switches-1000x1000.jpg" target="_blank" rel="noopener">5.imimg.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch sits on the shaft. Springs hold two weights. When the speed rises, the centrifugal force <span class="tex">m\omega^2r</span> overcomes the spring force, the weights move outwards and open the contact of the auxiliary winding at about 75 % of synchronous speed. When the motor stops, the springs close the contact again for the next start.</p>
+    <p>If the contact sticks closed, the auxiliary winding overheats. If it stays open, the motor hums and does not start. An electronic switch uses the current or a timer and has no moving parts.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Split-Phase Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Split-Phase Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_split_phase.svg" alt="Split-phase motor with start winding, running winding and centrifugal switch" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> Moderate starting torque </li>
+        <li class="t2"> Low starting current </li>
+        <li class="t2"> Used in fans, pumps, office equipment </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The complete circuit of the split-phase motor. The switch is in series with the start winding.</p>
+    <ul>
+    <li>The starting torque is moderate, about 1.5 to 2 times the rated torque, because the phase shift is small.</li>
+    <li>The starting current is moderate for a small motor. Do not take &quot;low&quot; as a rule: compared with a capacitor-start motor of the same torque, the split-phase motor draws more current.</li>
+    <li>It is cheap and simple, so it suits loads that start easily: fans, small pumps, office machines.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Capacitor-start Type Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Capacitor-start Type Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Phase displacement is created by a series capacitor instead of using unbalanced windings</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/capacitor_split.svg" alt="Capacitor-start Type Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A capacitor in series with the auxiliary winding changes its impedance from inductive to capacitive. The current now <strong>leads</strong> the voltage, while the main current still lags. The angle between them can reach almost 90°.</p>
+    <p>The auxiliary winding no longer needs a high resistance. It can have more turns and more copper, which raises the torque further.</p>
+    <p>The start capacitor is an electrolytic type, large and cheap, but only for short operation. The centrifugal switch disconnects it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Capacitor-start Type Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Capacitor-start Type Motors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/capacitor_start.svg" alt="Capacitor-start Type Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\hat I_{aux}</span> leads <span class="tex">\hat V</span> and <span class="tex">\hat I_{main}</span> lags it. In the figure they are about 90° apart: 40° ahead and 50° behind.</p>
+    <p>Two consequences:</p>
+    <ul>
+    <li>The starting torque is proportional to <span class="tex">\sin 90°=1</span>, twice as much per ampere as in the split-phase motor with 30°.</li>
+    <li>The total current <span class="tex">\hat I</span> is the sum of two phasors at a right angle, so it is smaller than the sum of the two amplitudes. It is also almost in phase with the voltage.</li>
+    </ul>
+    <p>High torque with a small line current: this is why the capacitor motor is better at start. The capacitor value is right only for one speed, usually for standstill.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Capacitor-start Type Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Capacitor-start Type Motors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/capacitor_start_torque.svg" alt="Capacitor-start Type Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The starting torque is now about 340 % of the rated torque, compared with about 170 % for the split-phase motor. Up to 60 % speed the torque stays between 340 and 390 %.</p>
+    <p>At about 76 % speed the switch opens and the motor changes to the main winding, the blue solid curve. From there both motor types behave in the same way.</p>
+    <p>The capacitor therefore improves only the start. The running motor still has the backward field, with its loss, its noise and the torque pulsation at 100 Hz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Capacitor-start Type Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Capacitor-start Type Motors</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t1"> High starting torque </li>
+        <li class="t1"> Used in compressors, refrigerators </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.asynchronousmotor.com/wp-content/uploads/2022/08/jy-series-single-phase-capacitor-start-induction-motor.jpg" alt="Capacitor-start Type Motors" style="--w:1140px"><a class="credit" href="https://www.asynchronousmotor.com/wp-content/uploads/2022/08/jy-series-single-phase-capacitor-start-induction-motor.jpg" target="_blank" rel="noopener">asynchronousmotor.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The housing on top of the motor contains the capacitor. This is how you recognize the type.</p>
+    <p>A compressor starts against the pressure in its cylinder, so it needs a high torque from standstill. A split-phase motor would stall and draw its starting current until the protection opens. A capacitor-start motor manages it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Capacitor-start Type Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Capacitor-start Type Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.asynchronousmotor.com/wp-content/uploads/2022/08/jy-series-single-phase-capacitor-start-induction-motor.jpg" alt="Capacitor-start Type Motors" style="--w:1140px"><a class="credit" href="https://www.asynchronousmotor.com/wp-content/uploads/2022/08/jy-series-single-phase-capacitor-start-induction-motor.jpg" target="_blank" rel="noopener">asynchronousmotor.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.youtube.com/watch?v=awrUxv7B-a8" target="_blank" rel="noopener">How does a single phase induction motor work?</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same motor in a larger picture. Look for three things: the capacitor housing on top, the terminal box, and the fan cover at the end.</p>
+    <p>The video explains the pulsating field, the two rotating components and the task of the auxiliary winding.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Capacitor-start Type Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Capacitor-start Type Motors</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><a href="https://www.youtube.com/watch?v=awrUxv7B-a8" target="_blank" rel="noopener">How does a single phase induction motor work?</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/singlephasemotor.jpg" alt="Capacitor-start Type Motors" style="--w:1216px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A vacuum pump with a single-phase motor. The pump is on the left and the motor with its cooling fins on the right. The motor plugs into a normal wall socket.</p>
+    <p>It is a typical application: small power, no three-phase supply in the room, and a load that needs torque at start.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Other Types">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Other Types</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <div class="callout">Permanent-split capacitor motor</div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/permanent-split-capacitor.svg" alt="Other Types" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The capacitor and the auxiliary winding stay connected all the time. There is no switch, so nothing can wear out.</p>
+    <p>In operation the machine is a two-phase motor. The backward field is smaller, the motor is quieter, and efficiency and power factor are better.</p>
+    <p>The capacitor must be small enough for continuous operation, so the phase shift at standstill is far from ideal. The starting torque is low, often below the rated torque. This suits fans, where the load torque at standstill is almost zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Other Types">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Other Types</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Capacitor-run motor</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/capacitor-run-motor.svg" alt="Other Types" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two capacitors combine the advantages.</p>
+    <ul>
+    <li>At start both are in parallel. The large total capacitance gives a high starting torque.</li>
+    <li>At about 75 % speed the switch disconnects <span class="tex">C_{start}</span>. The small <span class="tex">C_{run}</span> stays and gives a nearly round field in operation.</li>
+    </ul>
+    <p><span class="tex">C_{start}</span> is a large electrolytic capacitor for a few seconds, <span class="tex">C_{run}</span> a smaller film capacitor for continuous operation. The motor starts well and runs well, but it is the most expensive of the four types.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of Single Phase Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Equivalent Circuit of Single Phase Induction Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Equivalent circuit of a 3-phase machine can be divided into two parts on the rotor side:</p>
+      <ul><li class="t2"> Forward rotating component </li>
+        <li class="t2"> Backward rotating component </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a three-phase machine one rotating field links stator and rotor, so one rotor branch is enough. The single-phase machine has two rotating fields. Each has half of the MMF, and each induces its own voltage and current in the rotor.</p>
+    <p>Therefore the rotor side is split into a forward and a backward part. The same stator current flows through both, so they are <strong>in series</strong>. Each part has half of the magnetizing reactance and half of the rotor impedance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of Single Phase Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Equivalent Circuit of Single Phase Induction Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">At standstill</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_eq1.svg" alt="Equivalent Circuit of Single Phase Induction Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At standstill both fields have the same speed relative to the rotor. Both slips are 1, so the two rotor circuits are identical:</p>
+    <p><span class="tex d">Z_f=Z_b, \qquad \hat E_{main,f}=\hat E_{main,b}</span></p>
+    <p>Both fields give the same torque in opposite directions, so the net torque is zero. The circuit gives the same answer as the torque curve.</p>
+    <p>The factor 0.5 in front of <span class="tex">X_m</span>, <span class="tex">X_2</span> and <span class="tex">R_2</span> comes from the half amplitude of each field. If you add both parts at standstill, you get the normal equivalent circuit of a transformer with a shorted secondary.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of Single Phase Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Equivalent Circuit of Single Phase Induction Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">While running</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_eq2.svg" alt="Equivalent Circuit of Single Phase Induction Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now the rotor turns with slip <span class="tex">s</span> in the direction of the forward field. The two rotor resistances become <span class="tex">0.5R_2/s</span> and <span class="tex">0.5R_2/(2-s)</span>.</p>
+    <p>Example with <span class="tex">s=0.05</span>: the factors are <span class="tex">1/0.05=20</span> and <span class="tex">1/1.95=0.51</span>. The forward impedance is large, the backward impedance is almost a short circuit. The same current flows through both, so nearly the whole voltage appears across the forward part: the forward field becomes strong and the backward field weak.</p>
+    <p>The torque is the difference of the two air-gap powers:</p>
+    <p><span class="tex d">T=\frac{P_{ag,f}-P_{ag,b}}{\omega_s}</span></p>
+    <p>where <span class="tex">P_{ag,f}=I^2\cdot0.5R_f</span> and <span class="tex">P_{ag,b}=I^2\cdot0.5R_b</span>, with <span class="tex">R_f</span> and <span class="tex">R_b</span> the real parts of <span class="tex">Z_f</span> and <span class="tex">Z_b</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of Single Phase Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Single Phase Induction Motors</b></div><h2>Equivalent Circuit of Single Phase Induction Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Beware of difference in slips</h3>
+      <p class="t1">Forward rotating component = s</p>
+      <p class="t1">Backward rotating component = 2-s</p>
+      <p class="t1">Forward component works in the motoring mode, but backward component works in the plugging mode (tries to stop the motor)!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The backward field turns with <span class="tex">-n_s</span>. Its slip is</p>
+    <p><span class="tex d">s_b=\frac{-n_s-n}{-n_s}=1+\frac{n}{n_s}=1+(1-s)=2-s</span></p>
+    <p>At 95 % speed the forward slip is 0.05 and the backward slip is 1.95. The rotor currents of the backward field have a frequency of <span class="tex">1.95\cdot50=97.5</span> Hz. They give almost no useful torque but copper loss.</p>
+    <p>A slip above 1 is the plugging mode. So a single-phase motor always runs with a small brake inside. This is why it has a lower efficiency and a larger size than a three-phase motor of the same power.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE362 · Single Phase Induction Motors</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee362_single_phase_induction.html">keysan.me/presentations/ee362_single_phase_induction.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE362 Electromechanical Energy Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

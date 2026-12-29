@@ -1,0 +1,176 @@
+## 2. How to Transmit Electricity?
+Almost all electric energy travels the same way: power plants generate it, high-voltage lines carry it over long distances, and substations and cables distribute it in the city. Every step in this chain is AC with a fixed frequency, because transformers work only with AC and change the voltage cheaply and with little loss.
+
+Keep this picture in mind during the lecture. Power electronics adds a second tool beside the transformer: it can change not only the voltage, but also the frequency and the form (AC or DC).
+
+## 3. How to Transmit Electricity?
+The generator produces a medium voltage, a step-up transformer raises it to 154 or 400 kV, and step-down transformers lower it again near the consumers.
+
+The reason is the loss in the lines. For the power $P=\sqrt{3}\,V I\cos\varphi$, a ten times higher voltage needs a ten times smaller current, and the line loss $3I^2R$ becomes one hundred times smaller.
+
+Notice what this system cannot do: every consumer receives 50 Hz AC. A battery, a processor or a motor with variable speed needs something else, and that is the job of power electronics.
+
+## 4. For curious students
+In the 1880s and 1890s Edison promoted DC and Westinghouse, with Tesla's patents, promoted AC. AC won because the transformer could raise the voltage for transmission, and DC had no equivalent device.
+
+Today semiconductor switches do for DC what the transformer does for AC. That is why DC returns: long HVDC lines, solar panels, batteries, LED lamps and data centres all use it. The links tell this story; the last one is only the band.
+
+## 5. But now we have the power semiconductors
+Four families of devices do most of the work:
+
+- **Diode**: conducts in one direction, has no control terminal.
+- **MOSFET**: a voltage at the gate turns it on and off; very fast, best at low and medium voltage.
+- **IGBT**: also controlled by a gate voltage, slower than the MOSFET, but better at high voltage and high current.
+- **SiC and GaN transistors**: made of wide-bandgap materials. They switch faster and lose less than silicon devices of the same voltage.
+
+All of them are used as switches, either fully on or fully off. A fully on device carries current with a small voltage, a fully off device blocks voltage with almost no current, so $p=v\,i$ is small in both states.
+
+## 6. Frequency vs Power Ratings of Power Semiconductors
+Both axes are logarithmic. The horizontal axis is the switching frequency, the vertical axis the power that a converter with this device handles. Each area shows where a device is a good choice, and the arrows name typical applications.
+
+The areas run from the upper left to the lower right: no device is good at very high power and very high frequency together. Every switching action costs some energy, and this energy grows with voltage and current, so the switching loss $P_{sw}=E_{sw}f_s$ limits the frequency of large devices.
+
+SCRs (thyristors) carry the highest power, close to grid frequency, IGBTs cover motor drives in the middle, and MOSFETs dominate small power supplies above some 10 kHz. The chart is some years old: SiC and GaN devices have moved the borders to higher frequency.
+
+## 7. Typical Power Transistors
+The same basic function, a controlled switch, comes in very different sizes. A small MOSFET is soldered on a circuit board and carries a few amperes. An IGBT module like the one beside the pencil blocks 3300 V and carries 1200 A.
+
+A large module contains many chips in parallel, because a single chip has a limited current. Its base plate is flat, since the heat must flow into a heat sink: at 1200 A, an on-state voltage of only 3 V already means 3.6 kW of heat.
+
+## 8. Fundamental Block Diagram of Power Converters
+A power converter has two power ports and one control input. The input power enters on the left, the converter changes its voltage, current or frequency, and the output power leaves on the right. The control input carries almost no power; it only tells the switches when to turn on and off.
+
+The efficiency is $\eta = P_{out}/P_{in}$. We want it close to 100 %, not only to save energy: the lost power becomes heat inside the box, and heat decides the size and price of the converter. This is why the box contains switches, inductors and capacitors, but no resistors.
+
+## 9. Different Source Voltage Characteristics
+The source decides which converter we need at the input.
+
+- **DC**: batteries, solar panels, DC buses. The voltage is rarely constant; a battery voltage falls as it discharges.
+- **Single-phase AC**: the wall socket, for powers up to a few kilowatts. The power pulsates at twice the grid frequency, so the converter needs an energy store, usually a large capacitor.
+- **Three-phase AC**: for higher power. The total power is constant in a balanced system, so smaller filters are enough.
+
+## 10. Different Requirements at the Output
+The load decides the output of the converter.
+
+- **Regulated DC**: processors, electronics. The voltage must stay constant when the load or the input changes.
+- **Adjustable DC**: speed control of a DC motor, battery charging.
+- **AC, constant frequency, variable magnitude**: light dimmers, heaters, soft starters.
+- **AC, variable frequency and magnitude**: speed control of AC motors. The voltage must change together with the frequency to keep the flux of the motor constant.
+
+Combine a source of the previous slide with a load of this one and you know the type of converter.
+
+## 11. Control is almost always needed
+The controller compares the output with a **reference** and changes the control input until both agree. This is **feedback**: it corrects every error, whatever its cause, but only after the error has appeared.
+
+**Feedforward** measures the input. If the input voltage falls, the controller changes the switching immediately, before the output has time to react.
+
+The same controller also protects the converter. It limits the current in an overload, shapes the input current for good power quality, and synchronizes the output with the grid before a grid converter connects.
+
+## 12. Basic Building Blocks
+Two forms of electricity give four combinations:
+
+- **AC to DC**: rectifier, the subject of the next lecture.
+- **DC to AC**: inverter, for motors, solar plants and uninterruptible supplies.
+- **DC to DC**: buck and boost converters. A switched-mode power supply (SMPS) contains one, usually after a rectifier.
+- **AC to AC**: a cycloconverter makes a lower frequency directly from the grid. Most modern systems use a rectifier and an inverter with a DC link instead.
+
+## 13. Grid Connected PV System
+Solar panels produce DC, the grid is three-phase AC. The boxes at the ends of the rows are string inverters: each one takes the DC of several strings of panels and feeds AC into the grid.
+
+A single panel gives only some 30 to 40 V, so many panels are connected in series to reach several hundred volts. Several small inverters instead of one large one have an advantage: each group of panels works at its own best voltage, and one failure stops only a small part of the plant.
+
+## 14. V-I Characteristics of a Photo-voltaic Cell
+The left curve shows current against voltage at a fixed level of sunlight. From zero up to about 80 % of the open-circuit voltage the cell behaves like a current source; near $V_{oc}$ the current collapses.
+
+The power $P=V\,I$ is zero at both ends: at short circuit $V=0$, at open circuit $I=0$. In between, at the knee of the curve, it has a maximum. This is the maximum power point, with $V_{mp}$ and $I_{mp}$.
+
+A load connected directly to the panel works where its own characteristic crosses this curve, and that is rarely the maximum. A converter between panel and load makes the panel see the right voltage. The point moves with sunlight and temperature, so the converter must search for it all the time.
+
+## 15. Maximum power point tracking, live
+The tracker uses a simple rule called *perturb and observe*. It changes the panel voltage by a small step. If the power rises, it continues in the same direction; if the power falls, it turns back. At the top it oscillates a little around the maximum.
+
+**Try it**
+
+- Watch the point climb the power curve, then change the sunlight. The current changes almost in proportion, but the best voltage moves only a little.
+- Select "By hand" and find the maximum yourself. The shaded rectangle under the current curve is the power $V\,I$; the best point gives the largest rectangle.
+- Move the voltage beyond the maximum: the power falls much faster on this side.
+
+## 16. Grid Connected PV System
+A microinverter sits behind one panel and connects it to the grid. Read the diagram from left to right:
+
+- The input capacitor smooths the panel current.
+- The **DC-DC boost stage** raises the low panel voltage and performs the maximum power point tracking.
+- The bus capacitor stores energy. Single-phase power pulsates at 100 Hz, the panel power should be constant, and the capacitor absorbs the difference.
+- The **PWM inverter** produces a sinusoidal current, and the output filter removes the switching frequency.
+- The relay connects to the grid only after synchronization.
+
+The control unit measures the voltage and current of panel, bus and grid, and produces the switching signals $S_1$ to $S_{5N}$. This is the block diagram with feedback of slide 11 in a real product.
+
+## 17. Wind Turbine
+The speed of the wind changes, and a turbine catches the most energy when its speed changes with the wind. The generator frequency is $f = \dfrac{p\,n}{120}$ with $p$ poles and $n$ in rpm, so frequency and voltage follow the speed.
+
+The grid accepts only 50 Hz and its own voltage. A direct connection would force one fixed speed on the turbine. A power converter between generator and grid removes this limit: each side has the frequency it needs.
+
+## 18. Wind Turbine
+Follow the power from left to right. The blades turn slowly, the gearbox raises the speed, and the generator produces AC of variable frequency. The first converter (AC/DC) rectifies it, the capacitor holds the DC voltage, and the second converter (DC/AC) produces 50 Hz. Filter and transformer connect it to the grid.
+
+*Full-scale* means that all of the power passes through the converter, so it must be rated for the full turbine power. In return, generator and grid are completely decoupled: any speed, any generator type. Some turbines without a gearbox use a large, slow generator with many poles; the converter stays the same.
+
+## 19. Wind Turbine
+Here the two converter boxes are open. Both are the same circuit: a bridge of six IGBTs, each with an antiparallel diode. They stand back to back on a common DC link.
+
+- The **generator-side converter** works as a rectifier. It controls the generator current, and with it the torque and the speed.
+- The **grid-side converter** works as an inverter. It holds the DC-link voltage constant by sending exactly as much power to the grid as arrives from the generator. It also sets the reactive power.
+
+The bridges are symmetrical, so the power can flow in both directions. The green arrow marks the normal direction in a wind turbine.
+
+## 20. Power Electronics in an Electric Car
+An electric car is a power electronics laboratory on wheels. The battery is DC, the motor needs AC of variable frequency, the socket supplies AC, and lamps and computers need low-voltage DC. Each of these interfaces needs a converter.
+
+Before the next slide, list the converters you expect and the direction of the power in each of them.
+
+## 21. Power Electronics in an Electric Car
+All converters meet at the high-voltage battery.
+
+- **Inverter**: turns the battery DC into three-phase AC for the motor. When the car brakes, the power flows back into the battery, so it must work in both directions.
+- **On-board charger**: a rectifier with DC-DC stage for AC charging. A fast charging station has the rectifier in the station and supplies DC directly.
+- **DC/DC converters**: from the high voltage to 12 V or 48 V for lights, electronics and pumps.
+
+The battery management system (BMS) measures the cells and protects them; it is not a power converter.
+
+## 22. Power Electronics in an Electric Car
+This is the energy flow of a hybrid car. Green arrows are mechanical power, orange arrows AC, blue arrows DC.
+
+- **Driving**: battery, inverter, traction motor, wheels.
+- **Braking**: wheels, generator, rectifier, DC-DC converter, battery. The kinetic energy returns to the battery instead of heating the brakes.
+- **Charging**: the mains or the engine-driven generator supply the rectifier.
+
+Motor and generator can be the same machine; the sign of its torque decides the direction of the power. The dashed ellipses mark the current sensors, which the controller needs for torque control and protection.
+
+## 23. HVDC Transmission Line
+The valve hall holds the converter of an HVDC station. Each hanging tower contains many semiconductor switches in series, because a single device blocks only a few kilovolts and the link works with hundreds of kilovolts. The towers hang from the ceiling to keep a safe distance to earth.
+
+Why DC for a long line? A DC line has no reactive power, no skin effect and needs two conductors instead of three. A long AC line or cable needs a large charging current for its own capacitance, and in a cable this current can use up the whole rating after some tens of kilometres. The converter stations are expensive, so HVDC pays off only for long overhead lines, sea cables, or links between grids that are not synchronous.
+
+## 24. HVDC Transmission Line
+Read the diagram from left to right. A converter transformer adapts the voltage of the first AC system, a **rectifier** turns it into DC, the line carries the current $I_d$, and an **inverter** turns it back into AC for the second system.
+
+The thyristors allow current in one direction only. The size of the current follows from the small difference between the two DC voltages:
+$$I_d=\frac{V_{d1}-V_{d2}}{R_{line}}$$
+
+The control of the converters sets both voltages, so the operator can choose the power exactly. In an AC line the power follows from the phase angles of the grid. To reverse the power in a thyristor link, the voltage changes its polarity while the current keeps its direction.
+
+## 25. Summary
+These four blocks are enough for every power conversion task. Complicated systems are only chains of them:
+
+- Wind turbine: AC/DC + DC/AC
+- Phone charger: AC/DC + DC/DC
+- Solar plant: DC/DC + DC/AC
+- HVDC link: AC/DC + long line + DC/AC
+
+The next lectures open three of these boxes: the rectifier, the step-down converter and the step-up converter.
+
+## 26. Electric Grid of the F̶u̶t̶u̶r̶e̶! Present
+The one-way grid of the first slide has changed. Now the house has solar panels, a battery and an electric car, and it can send energy back to the grid.
+
+Panels and batteries are DC, and all of them connect through a converter. Two consequences follow. Power flows in both directions in the distribution grid, which was built for one direction. And converters have no rotating mass, so they do not support the frequency by themselves as large generators do; their control must take over this task.

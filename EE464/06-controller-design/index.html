@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller Design — EE464</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE464" data-cname="Static Power Conversion-II" data-topic="Controller Design" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE464</div>
+    <div class="cname">Static Power Conversion-II</div>
+    <div class="topic">Controller Design</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee464">keysan.me/ee464</a></span></div>
+</section>
+
+<section class="slide" data-title="Control in Power Electronics">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Control in Power Electronics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Control of a Wind Turbine</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/wind_turbine_control_1.svg" alt="Control in Power Electronics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A doubly fed induction generator (DFIG) has its stator directly at the grid and its rotor at a converter. The converter carries only the slip power, typically up to about 30 % of the rating, which makes it cheap.</p>
+    <p>Read the control from the bottom to the top. The slow turbine level compares the measured power with its reference and sets the blade angle <span class="tex">\theta</span>, the torque and the power factor. The fast generator level turns these references into switching signals. The rotor side converter controls torque and power factor, the network side converter keeps <span class="tex">V_{DC}</span> constant and sets the reactive power. Nested loops like this work only if each inner loop is much faster than the outer one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Detailed Control of a Wind Turbine">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Detailed Control of a Wind Turbine</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/wind_turbine_control_2.png" alt="Detailed Control of a Wind Turbine" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same idea in full detail, here for an induction generator behind a full converter. You do not need every block now. Find the structure instead:</p>
+    <ul>
+    <li>The <strong>MPPT loop</strong> (blue) compares the speed with its optimum and delivers a torque reference.</li>
+    <li>The <strong>IRFOC block</strong> (field-oriented control) turns torque and flux references into the currents <span class="tex">i_d</span> and <span class="tex">i_q</span>. The red box shows their two loops with decoupling terms.</li>
+    <li>The <strong>grid loop</strong> (right) holds the voltage of the dc bus and controls active and reactive power.</li>
+    </ul>
+    <p>Each green box is a controller, usually PI. This lecture teaches how to choose the gains of one such box.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Control in Power Electronics">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Control in Power Electronics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Most DC/DC converters controlled by analog controllers:</h3>
+      <ul><li class="t2"> Micro-controllers are not fast enough (both for computing and sampling) at high switching frequencies </li>
+        <li class="t2"> Cheap (just an IC and a few passive elements) </li>
+        <li class="t2"> Could be integrated to with drive circuit (<a href="http://www.ti.com/product/LM1771/datasheet/abstract#snvs44619" target="_blank" rel="noopener">LM1771</a>) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A loop of a converter that switches at several hundred kHz should react within a few microseconds. An analog amplifier does that without sampling and without calculation time. A cheap microcontroller must sample, convert, calculate and update the PWM. This delay costs phase margin.</p>
+    <p>The controller IC contains reference, error amplifier, sawtooth and gate driver, and you add a few resistors and capacitors. The LM1771 is an example with the driver on board. Digital control is common where the switching frequency is lower or where the converter needs communication and protection logic, for example in motor drives.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Control in Power Electronics">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Control in Power Electronics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A14_digital_power.svg" alt="Block diagram of a digitally controlled power converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Control with a microcontroller</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The digital loop has the same parts as the analog one. The ADC samples the output, the core calculates the error and the control law, and the PWM timer sets the duty cycle. A multiplexer lets one ADC read several signals, and a programmable amplifier (PGA) scales small ones.</p>
+    <p>The comparator with its DAC is the fast path: it ends the pulse in hardware when the current reaches a limit. The software would be too slow to protect the transistor.</p>
+    <p>The software makes it easy to change gains and to communicate. The cost is delay, roughly one to two switching periods, which you must include in the phase margin.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Control in Power Electronics">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Control in Power Electronics</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Control with an error amplifier</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.eetimes.com/wp-content/uploads/media-1120288-c0799-figure1.gif" alt="Control in Power Electronics" style="--w:100%"><a class="credit" href="https://www.eetimes.com/wp-content/uploads/media-1120288-c0799-figure1.gif" target="_blank" rel="noopener">eetimes.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A synchronous buck converter with an analog loop. The divider <span class="tex">R_{f1}</span>, <span class="tex">R_{f2}</span> scales the output voltage. The error amplifier compares it with the reference, and the compensation network around the amplifier shapes gain and phase. The comparator turns the amplifier output into a pulse width with the help of the sawtooth <span class="tex">V_{OSC}</span>.</p>
+    <p>Note the parasitic elements in the power stage: DCR of the inductor, ESR and ESL of the capacitor. They change the transfer function and appear again later in this lecture. The network with <span class="tex">C_{f3}</span> and <span class="tex">R_{f3}</span> is a type 3 compensator.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck Converter Controller">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Buck Converter Controller</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_controller.svg" alt="Buck Converter Controller" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow a disturbance around the loop. The load increases, <span class="tex">V_o</span> falls, and so does the voltage at the inverting input. The amplifier output rises, the PWM block makes the pulses longer, and the output voltage recovers. This is negative feedback.</p>
+    <p>The three dashed parts have different tasks. The error amplifier is the only part that you design freely. The switch works in two discrete states and is nonlinear. The filter is a second-order LC circuit that can resonate. The goal is a linear model of the last two, so that you can design the first with Bode plots.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck Converter Controller">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Buck Converter Controller</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_control_blocks.svg" alt="Buck Converter Controller" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same converter as a block diagram. Around the loop the signals are the error, the control voltage <span class="tex">v_c</span>, the duty cycle <span class="tex">d</span>, the average switch voltage <span class="tex">V_s d</span>, and the output <span class="tex">v_o</span>.</p>
+    <p>The product of all blocks is the <strong>loop gain</strong> <span class="tex">T(s)</span>. With feedback the output follows the reference with <span class="tex">T/(1+T)</span>, and disturbances are divided by <span class="tex">1+T</span>. A large <span class="tex">T</span> is good, but if <span class="tex">T = -1</span> at some frequency, the loop oscillates. The arrow <span class="tex">V_s</span> shows that the input voltage is a disturbance and also a factor of the loop gain.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Control Loop Stability">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Control Loop Stability</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Small steady-state error (i.e. gain at low frequencies should be large) </li>
+        <li class="t1"> No resonance: (i.e. gain at switching frequency should be small) </li>
+        <li class="t1"> Enough <a href="https://www.youtube.com/watch?v=ThoA4amCAX4" target="_blank" rel="noopener">phase-margin</a>: ( usually at least 45 degree phase margin is aimed for stability) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three demands on the loop gain, one for each frequency range.</p>
+    <ul>
+    <li><strong>Low frequencies:</strong> the steady-state error is about <span class="tex">1/(1+T(0))</span>. A loop gain of 60 dB leaves 0.1 %, and an integrator brings the error to zero.</li>
+    <li><strong>High frequencies:</strong> the switching ripple must not pass through the amplifier to the PWM. The gain at <span class="tex">f_s</span> must be small. The crossover therefore usually lies between <span class="tex">f_s/10</span> and <span class="tex">f_s/5</span>.</li>
+    <li><strong>At crossover:</strong> the phase margin decides about stability and ringing. Below 45° the response overshoots strongly; 45° to 60° is the usual target.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phase Margin">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Phase Margin</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A14_phase_margin.svg" alt="Gain margin and phase margin in a Bode plot" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Difference to -180 degrees when the gain is unity (0dB)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>To read the phase margin, find the frequency where the loop gain crosses 0 dB. Go down to the phase curve at the same frequency. The distance to −180° is the phase margin. In this example the crossover is at 43 kHz, the phase is −125°, and the margin is 55°.</p>
+    <p>The gain margin is the other distance: how far the gain is below 0 dB at the frequency where the phase reaches −180°. Here it is about 24 dB.</p>
+    <p>Why −180°? The negative feedback already contributes a sign change. Another −180° makes the feedback positive, and with a gain of 1 the oscillation keeps itself alive.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phase Margin">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Phase Margin</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.edn.com/wp-content/uploads/media-1054965-bassofig39x.jpg" alt="Phase Margin" style="--w:1216px"><a class="credit" href="https://www.edn.com/wp-content/uploads/media-1054965-bassofig39x.jpg" target="_blank" rel="noopener">edn.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each curve shows the output voltage after a sudden load increase, for loops with different phase margins.</p>
+    <p>The first dip is almost the same for all of them. It depends on the output capacitor, the crossover frequency and the size of the load step, as the label <span class="tex">f(C_{out}, f_c, \Delta I_{out})</span> says. The recovery depends on the phase margin.</p>
+    <ul>
+    <li>10° and 25°: long ringing.</li>
+    <li>45°: one overshoot, then it settles quickly.</li>
+    <li>76°: no ringing, but a slow return.</li>
+    </ul>
+    <p>So 45° to 60° is a good compromise. If you need a smaller dip, raise the crossover or add capacitance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Small Signal Analysis">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Analysis</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Small Signal Model of a Transistor (EE311)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A14_bjt_hybrid_pi.svg" alt="Hybrid-pi model of a transistor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>You know the method from the transistor amplifier. The collector current depends exponentially on the base-emitter voltage, which is nonlinear. You choose an operating point, then replace the curve by its tangent. The transistor becomes the resistor <span class="tex">R_\pi</span> and the source <span class="tex">\beta I_B</span>, valid for small signals around that point.</p>
+    <p><strong>Click 1:</strong> we do the same with the converter. The operating point is the steady state with duty cycle <span class="tex">D</span>, the small signals are the variations around it. The model loses its validity when the change is large, for example during start-up.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Small Signal Analysis for the Buck Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Analysis for the Buck Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_feedback.svg" alt="Small Signal Analysis for the Buck Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two drawings show the same system, as a circuit and as blocks. The PWM block, the filter and the amplifier are linear, or almost linear. The problem is the switch: its output is the product of two signals, <span class="tex">v_s</span> and <span class="tex">d</span>, and a product of two variables is not linear.</p>
+    <p>The next slides therefore treat only this block. First we average over one switching period, then we linearise. After that every block has a transfer function in <span class="tex">s</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Small Signal Analysis">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Analysis</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">For a parameter, x:</h3>
+      <ul><li class="t1" data-step="2"> <span class="tex">x</span>: total quantity </li>
+        <li class="t1" data-step="3"> <span class="tex">X</span>: steady-state (DC) component </li>
+        <li class="t1" data-step="4"> <span class="tex">\tilde{x}</span>: AC term (small-signal variation) </li></ul>
+      <p class="t1" data-step="5"><span class="tex">x = X + \tilde{x}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Clicks 1 to 4:</strong> every quantity is split into a constant part and a small variation. The notation is used in the whole lecture: lower case for the total, capital for the dc value, tilde for the variation.</p>
+    <p><strong>Click 5:</strong> <span class="tex">x = X + \tilde x</span> with <span class="tex">|\tilde x| \ll X</span>. The dc parts give the operating point, for example <span class="tex">V_o = DV_s</span>. The tilde parts give the transfer functions. Because the system is linearised, you can treat both separately.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Small Signal Analysis">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Analysis</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">For the buck converter</p>
+      <p class="t1" data-step="1"><span class="tex">v_o = V_o + \tilde{v}_o</span></p>
+      <p class="t1" data-step="1"><span class="tex">d = D + \tilde{d}</span></p>
+      <p class="t1" data-step="1"><span class="tex">i_L = I_L + \tilde{i}_L</span></p>
+      <p class="t1" data-step="1"><span class="tex">v_s = V_s + \tilde{v}_s</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The four variables of the buck converter are split in the same way. Which of them are inputs? The duty cycle <span class="tex">\tilde d</span> is our control input, <span class="tex">\tilde v_s</span> is a disturbance from the supply. The inductor current and the output voltage are the results.</p>
+    <p>All values are averages over one switching period. The switching ripple is not part of <span class="tex">\tilde i_L</span> or <span class="tex">\tilde v_o</span>. The tilde stands for slow changes, far below the switching frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Small Signal Analysis">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Analysis</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Average Model of the buck converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_average.svg" alt="Small Signal Analysis" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Average the voltages and currents of the switch cell over one period. The diode voltage is <span class="tex">V_s</span> during <span class="tex">dT_s</span> and zero otherwise, so its average is <span class="tex">v_x = V_s d</span>. The input current is <span class="tex">i_L</span> during <span class="tex">dT_s</span>, so its average is <span class="tex">i_L d</span>.</p>
+    <p>These are exactly the equations of an ideal transformer with the ratio <span class="tex">1:d</span>. The line and the wave across the windings say that this transformer also works with dc. It exists only on paper and describes averages. Power is conserved: <span class="tex">V_s \cdot i_L d = V_s d \cdot i_L</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Average Model of the buck converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Average Model of the buck converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_average2.svg" alt="Average Model of the buck converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Replace the switch and the diode in (a) by the transformer with ratio <span class="tex">1:D</span> in (b). The rest of the circuit does not change. The switching has disappeared and you can calculate with ordinary circuit rules.</p>
+    <p>At dc the inductor is a short circuit and the capacitor is open, so <span class="tex">V_o = DV_s</span> follows at once. The model holds for continuous conduction only. In discontinuous mode the average of <span class="tex">v_x</span> also depends on the load, and the ratio is no longer <span class="tex">D</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Average Model of the buck converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Average Model of the buck converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_average3.svg" alt="Average Model of the buck converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same average model for a circuit simulator. Two controlled sources replace the transformer: a current source <span class="tex">Di_C</span> at the input and a voltage source <span class="tex">DV_{ap}</span> at the output. The 0 V source is only an ammeter, since the simulator needs an element that measures <span class="tex">i_C</span>.</p>
+    <p>The terminals have names that fit every converter: <span class="tex">a</span> is the active switch, <span class="tex">p</span> the passive switch (diode), <span class="tex">c</span> the common point where both meet the inductor.</p>
+    <p>Such a simulation is fast, because the time step does not have to resolve each switching period, and the simulator can also produce a Bode plot of it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Average Model of the buck converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Average Model of the buck converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_average_results.svg" alt="Average Model of the buck converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Averaged model is useful for the controller design</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start-up of the same buck converter with a constant duty cycle. Above, each switching period is calculated, and the inductor current shows its ripple. Below, the averaged model gives smooth curves through the middle of the switched ones.</p>
+    <p>The averaged model shows the overshoot and the slow oscillation of the LC filter. The curves here belong to <span class="tex">L = 400</span> µH and <span class="tex">C = 400</span> µF, so <span class="tex">f_0 = 1/(2\pi\sqrt{LC}) = 398</span> Hz and one oscillation takes about 2.6 ms.</p>
+    <p>What is lost is the ripple, and with it the peak current. Use the switched model to rate the components and the averaged model to design the controller.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Average Model of the buck converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Average Model of the buck converter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3" data-step="1">(a) Averaged model for switch and diode; (b) Buck equivalent; (c) Boost equivalent; (d) Buck-boost equivalent; (e) Ćuk equivalent</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/average_models.svg" alt="Average Model of the buck converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One switch cell, four converters. The box with the terminals <span class="tex">a</span>, <span class="tex">p</span> and <span class="tex">c</span> always contains the model (a). Only its connection changes.</p>
+    <ul>
+    <li><strong>Buck (b):</strong> <span class="tex">a</span> at the input, <span class="tex">c</span> at the inductor, <span class="tex">p</span> at ground.</li>
+    <li><strong>Boost (c):</strong> <span class="tex">c</span> at the input inductor, <span class="tex">p</span> at the output, <span class="tex">a</span> at ground.</li>
+    <li><strong>Buck-boost (d):</strong> <span class="tex">a</span> at the input, <span class="tex">p</span> at the output, <span class="tex">c</span> with the inductor to ground.</li>
+    <li><strong>Ćuk (e):</strong> <span class="tex">a</span> and <span class="tex">p</span> at the two sides of the coupling capacitor, <span class="tex">c</span> at ground.</li>
+    </ul>
+    <p>Check the boost: with <span class="tex">V_{ap} = -V_o</span> and <span class="tex">V_{cp} = DV_{ap}</span> you get <span class="tex">V_s = V_o - DV_o</span>, the known result.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Small Signal Analysis for the Buck Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Analysis for the Buck Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Let's derive the small signal model for voltage</h3>
+      <p class="t2" data-step="1"><span class="tex">v_x = v_s d</span> <span data-step="2"><span class="tex">= (V_s + \tilde{v}_s ) (D + \tilde{d} )</span></span></p>
+      <p class="t2" data-step="3"><span class="tex">v_x = V_s D + \tilde{v}_s D + V_s \tilde{d} + \tilde{v}_s \tilde{d}</span></p>
+      <h3 data-step="4">ignoring the last term</h3>
+      <p class="t2" data-step="5"><span class="tex">v_x \approx V_s D + \tilde{v}_s D + V_s \tilde{d} = v_s D + V_s \tilde{d}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Clicks 1 and 2:</strong> put total values into <span class="tex">v_x = v_s d</span> and write each as a dc part plus a variation. <strong>Click 3:</strong> multiply. The four terms are the operating point, two terms with one variation each, and a product of two variations.</p>
+    <p><strong>Clicks 4 and 5:</strong> the product is neglected. If both variations are 1 %, the product is 0.01 %. The remaining expression is linear in <span class="tex">\tilde v_s</span> and <span class="tex">\tilde d</span>:</p>
+    <p><span class="tex d">\tilde v_x = D\,\tilde v_s + V_s\,\tilde d</span></p>
+    <p>Disturbances of the supply arrive with the factor <span class="tex">D</span>, control signals with the factor <span class="tex">V_s</span>. The gain of the loop is therefore proportional to the input voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Small Signal Analysis for the Buck Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Analysis for the Buck Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Let's repeat for current</h3>
+      <p class="t2"><span class="tex">i_s = i_L d = (I_L + \tilde{i}_L)(D +\tilde{d})</span></p>
+      <p class="t2"><span class="tex">\approx i_L D + I_L \tilde{d}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same steps for the input current. With <span class="tex">i_s = i_L d</span> and the product <span class="tex">\tilde i_L \tilde d</span> neglected:</p>
+    <p><span class="tex d">\tilde i_s = D\,\tilde i_L + I_L\,\tilde d</span></p>
+    <p>This equation is needed when the source is not stiff. With an input filter, the current variation <span class="tex">I_L \tilde d</span> changes <span class="tex">v_s</span> and acts back on the loop. For a stiff supply the voltage equation of the previous slide is enough.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Exercise Assignment">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Exercise Assignment</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Power Electronics, Hart, Section 7.13</p>
+      <p class="t2">Buck Converter Small Signal Model</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_small_signal.svg" alt="Exercise Assignment" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Show that the circuit contains the two equations of the previous slides.</p>
+    <p><strong>Voltage:</strong> the source <span class="tex">\frac{V_s}{D}\tilde d</span> is in series with <span class="tex">\tilde v_s</span> on the primary side. The transformer multiplies the sum by <span class="tex">D</span>:</p>
+    <p><span class="tex d">D\left(\tilde v_s + \frac{V_s}{D}\tilde d\right) = D\,\tilde v_s + V_s\,\tilde d</span></p>
+    <p><strong>Current:</strong> the transformer takes <span class="tex">D\,\tilde i_L</span> on its primary, and the parallel source adds <span class="tex">I_L\,\tilde d</span>. The sum is <span class="tex">\tilde i_s</span>.</p>
+    <p>The division by <span class="tex">D</span> appears only because the source stands on the primary side. Add <span class="tex">L</span>, <span class="tex">C</span> and <span class="tex">R</span> on the right and you have the complete small-signal model.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transfer Functions">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Transfer Functions</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">RC Filter</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A14_rc_filter.svg" alt="RC low-pass filter and its transfer function" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A transfer function tells what a linear circuit does with a sine of any frequency: how much it changes the amplitude and by which angle it shifts the phase. The voltage divider of <span class="tex">R</span> and <span class="tex">1/(j\omega C)</span> gives</p>
+    <p><span class="tex d">T(j\omega) = \frac{1/(j\omega C)}{R + 1/(j\omega C)} = \frac{1}{1 + j\omega RC}</span></p>
+    <p>The drawing shows a sine with rising frequency at the input. Slow parts pass unchanged, fast parts come out small and late. The denominator has one zero at <span class="tex">s = -1/RC</span>: this is the pole of the circuit.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RC Filter Bode Plot">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>RC Filter <a href="https://blanco.io/education/principles-of-ee-2/how-to-bode-plot/" target="_blank" rel="noopener">Bode Plot</a></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A14_rc_bode.svg" alt="Bode plot of the RC low-pass filter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://lpsa.swarthmore.edu/Bode/BodeWhat.html" target="_blank" rel="noopener">Bode Plotter</a> ,<a href="https://www.wolframalpha.com/input/?i=transfer+function+%281%29%2F%283*%28s%5E2%2B2*s%2B1%29%29" target="_blank" rel="noopener">Wolfram Alpha Plotter</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper plot shows <span class="tex">20\log_{10}|T|</span>, the lower one the phase, both over a logarithmic frequency axis.</p>
+    <ul>
+    <li>Far below the cutoff <span class="tex">\omega_c = 1/RC</span>: 0 dB, no phase shift.</li>
+    <li>At the cutoff: <span class="tex">1/\sqrt2</span>, that is −3 dB, and −45°.</li>
+    <li>Far above: −20 dB per decade and −90°. Ten times the frequency gives one tenth of the amplitude.</li>
+    </ul>
+    <p>The dashed lines are the asymptotes that you draw by hand. The phase begins to change one decade before the corner and ends one decade after it. In a product of blocks the decibels add and the phases add. This is why Bode plots are the tool for loop design.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transfer Functions">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Transfer Functions</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3>Let's do for the LCR part of the converter</h3>
+      <p class="t2">Representation in the s-domain</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_filter_s_domain.svg" alt="Transfer Functions" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Write the elements of the filter as impedances: <span class="tex">sL</span> for the inductor and <span class="tex">1/sC</span> for the capacitor. The circuit is a voltage divider. The lower impedance is <span class="tex">R \parallel 1/sC = R/(1+sRC)</span>, so</p>
+    <p><span class="tex d">\frac{v_o}{v_x} = \frac{R/(1+sRC)}{sL + R/(1+sRC)} = \frac{1}{1 + sL/R + s^2LC}</span></p>
+    <p>The input <span class="tex">v_x</span> is the averaged switch voltage from the previous model. The initial conditions are zero, because we calculate only variations around the operating point.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transfer Functions">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Transfer Functions</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Let's do for the LCR part of the converter</h3>
+      <p class="t2"><span class="tex">\dfrac{v_o(s)}{v_x(s)}=\dfrac{1}{LC(s^2 +(1/RC)s+1/LC)}</span></p>
+      <p class="t2"><span class="tex">v_x(s)= V_s d(s)</span></p>
+      <p class="t2">Transfer function in terms of d(s)</p>
+      <p class="t2"><span class="tex">\dfrac{v_o(s)}{d(s)}=\dfrac{V_s}{LC(s^2 +(1/RC)s+1/LC)}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The first line is the result of the divider, divided by <span class="tex">LC</span>. Compare it with <span class="tex">s^2 + 2\xi\omega_0 s + \omega_0^2</span>: the resonance is at <span class="tex">\omega_0 = 1/\sqrt{LC}</span> and the damping is <span class="tex">\xi = \frac{1}{2R}\sqrt{L/C}</span>. A light load, large <span class="tex">R</span>, means little damping and a high resonance peak.</p>
+    <p>With <span class="tex">\tilde v_x = V_s \tilde d</span> the control-to-output function only gains the factor <span class="tex">V_s</span>. At dc, <span class="tex">s = 0</span>, it gives <span class="tex">V_s</span>: a duty change of 0.01 changes the output by <span class="tex">0.01\,V_s</span>, which agrees with <span class="tex">V_o = DV_s</span>.</p>
+    <p>Above resonance the gain falls with 40 dB per decade and the phase goes to −180°. This is what makes the loop difficult.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Realistic RLC">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Realistic RLC</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Non-ideal elements can effect stability</h3>
+      <ul><li class="t1"> Resistance of the inductor </li>
+        <li class="t1"> ESR of capacitor (series resistance) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both resistances are small, but they matter for the dynamics.</p>
+    <ul>
+    <li>The <strong>inductor resistance</strong> adds damping and lowers the resonance peak. It also reduces the output voltage slightly under load.</li>
+    <li>The <strong>ESR of the capacitor</strong> adds a zero. At high frequencies the capacitor is only a resistor, and the filter falls with 20 instead of 40 dB per decade. The zero raises the phase, which can help, but the ESR changes with temperature, age and capacitor type.</li>
+    </ul>
+    <p>A loop that is stable with an electrolytic capacitor may oscillate when somebody replaces it by a ceramic one with almost no ESR.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Let's repeat the case with non-ideal capacitor">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Let's repeat the case with non-ideal capacitor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/nonideal_RLC.svg" alt="Let's repeat the case with non-ideal capacitor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Capacitor with series resistance</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The only change is <span class="tex">r_C</span> in series with the capacitor. The impedance of this branch is <span class="tex">r_C + 1/sC = (1 + s r_C C)/sC</span>. It is zero at <span class="tex">s = -1/(r_C C)</span>, and this becomes a zero of the transfer function.</p>
+    <p>Look at the limits. At low frequency the capacitor dominates and nothing changes. Above <span class="tex">\omega_z = 1/(r_C C)</span> the branch is just <span class="tex">r_C</span>, the inductor and <span class="tex">r_C</span> form a first-order divider, and the slope is −20 dB per decade.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Let's repeat the case with non-ideal capacitor">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Let's repeat the case with non-ideal capacitor</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t3"><span class="tex">\dfrac{v_o(s)}{d(s)} = \dfrac{V_s}{LC}\dfrac{1 + s r_C R}{s^2(1+r_C/R) +s(1/RC+r_C/L)+1/LC)}</span></p>
+      <p class="t2" data-step="1">Can be simplified by assuming <span class="tex">r_C &lt;&lt; R</span></p>
+      <p class="t2" data-step="1"><span class="tex">\dfrac{V_s}{LC}\dfrac{1 + s r_C R}{s^2 +s(1/RC+r_C/L)+1/LC)}</span></p>
+      <p class="t2" data-step="1">Notice the extra zero introduced by ESR!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The resistance appears in two places. In the numerator it gives the zero, in the denominator it adds the damping term <span class="tex">r_C/L</span>.</p>
+    <p>Check the units of the numerator: <span class="tex">s\,r_C\,C</span> is dimensionless, <span class="tex">s\,r_C\,R</span> is not. The correct numerator is <span class="tex">1 + s r_C C</span>, so read the <span class="tex">R</span> on the slide as <span class="tex">C</span>.</p>
+    <p><strong>Click 1:</strong> with <span class="tex">r_C \ll R</span> the factor <span class="tex">(1 + r_C/R)</span> is about 1. The result is</p>
+    <p><span class="tex d">\frac{v_o(s)}{d(s)} = \frac{V_s}{LC}\,\frac{1 + s r_C C}{s^2 + s\left(\frac{1}{RC} + \frac{r_C}{L}\right) + \frac{1}{LC}}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Block Transfer Function">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>PWM Block Transfer Function</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">d=\dfrac{v_c}{V_p}</span></p>
+      <p class="t2" data-step="1">for a saw-tooth PWM generator with Vp peak voltage</p>
+      <p class="t2" data-step="2">Transfer function</p>
+      <p class="t1" data-step="2"><span class="tex">\dfrac{d(s)}{v_c(s)}=\dfrac{1}{V_p}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the comparator keeps the switch on while the sawtooth is below <span class="tex">v_c</span>. The sawtooth rises linearly from 0 to <span class="tex">V_p</span> in one period, so it reaches <span class="tex">v_c</span> after the fraction <span class="tex">v_c/V_p</span> of the period. This fraction is the duty cycle.</p>
+    <p><strong>Click 2:</strong> the relation is linear, and the transfer function is the constant <span class="tex">1/V_p</span>. With <span class="tex">V_p = 3</span> V, a change of 0.3 V in <span class="tex">v_c</span> changes the duty cycle by 0.1.</p>
+    <p>A smaller sawtooth gives more loop gain, but also more sensitivity to noise on <span class="tex">v_c</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Block Transfer Function">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>PWM Block Transfer Function</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Be careful with high-frequency control bandwidth</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/pwm_variation.svg" alt="PWM Block Transfer Function" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> <span class="tex">v_c</span> jumps in the second period, after the comparator has already ended the pulse. The new value takes effect only in the third period. The PWM block samples <span class="tex">v_c</span> once per period, at the crossing with the sawtooth.</p>
+    <p>The constant <span class="tex">1/V_p</span> is therefore only true for slow signals. For fast ones the sampling acts as a delay of up to one period. A delay <span class="tex">T_d</span> costs a phase of <span class="tex">360° \cdot f\,T_d</span>: at <span class="tex">f = f_s/10</span> and half a period of delay this is 18°.</p>
+    <p>Keep the crossover well below the switching frequency, usually at or below <span class="tex">f_s/10</span> to <span class="tex">f_s/5</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Case Study (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Case Study (Mohan 10-1)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>AC Transfer Function for forward converter</h3>
+      <p class="t2"><span class="tex">T_p(s)=V_d \dfrac{\omega_0^2}{\omega_z} \dfrac{s + \omega_z}{s^2 + 2 \xi \omega_0 s + \omega_0^2}</span></p>
+      <p class="t2">where <span class="tex">\omega_z = \dfrac{1}{r_C C}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A forward converter is a buck converter with a transformer, so its transfer function has the same form. This example uses a ratio of 1:1. Compare the parts:</p>
+    <ul>
+    <li><span class="tex">V_d</span>: the dc gain.</li>
+    <li>The double pole at <span class="tex">\omega_0</span>, from <span class="tex">L</span> and <span class="tex">C</span>.</li>
+    <li>The zero at <span class="tex">\omega_z = 1/(r_C C)</span>, from the ESR.</li>
+    </ul>
+    <p>At <span class="tex">s = 0</span> the fraction is <span class="tex">\frac{\omega_0^2}{\omega_z}\cdot\frac{\omega_z}{\omega_0^2} = 1</span>, so <span class="tex">T_p(0) = V_d</span>. The full derivation with state-space averaging comes at the end of the lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-text" style="--fs:1.2">
+    <div class="txt">
+      <h3 class="t2">Put the parameters into the equation</h3>
+      <p class="t3"><span class="tex">V_d = 8 V</span></p>
+      <p class="t3"><span class="tex">V_o = 5 V</span></p>
+      <p class="t3"><span class="tex">r_L = 20 m\Omega</span></p>
+      <p class="t3"><span class="tex">L = 5 \mu H</span></p>
+      <p class="t3"><span class="tex">r_C = 10 m\Omega</span></p>
+      <p class="t3"><span class="tex">C = 2 mF</span></p>
+      <p class="t3"><span class="tex">R = 200 m\Omega</span></p>
+      <p class="t3"><span class="tex">f_s = 200 kHz</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Put in the numbers:</p>
+    <p><span class="tex d">\omega_0 = \frac{1}{\sqrt{5\,\mu\text{H}\cdot 2\,\text{mF}}} = 10^4\ \text{rad/s} \quad (1.59\ \text{kHz})</span></p>
+    <p><span class="tex d">\omega_z = \frac{1}{10\,\text{m}\Omega\cdot 2\,\text{mF}} = 5\cdot10^4\ \text{rad/s} \quad (7.96\ \text{kHz})</span></p>
+    <p><span class="tex d">\xi = \frac{\frac{1}{RC} + \frac{r_C + r_L}{L}}{2\omega_0} = \frac{2500 + 6000}{2\cdot10^4} = 0.425</span></p>
+    <p>The dc gain is <span class="tex">8</span>, or 18.1 dB. The parasitic resistances provide 6000 of the 8500 units of damping, more than the load. The switching frequency of 200 kHz is far above both corners, so the averaged model is valid.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Bode Plot (Gain)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_bode_gain.svg" alt="Example (Mohan 10-1)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the plot from left to right.</p>
+    <ul>
+    <li>Low frequency: 18 dB, a factor of 8.</li>
+    <li>Around <span class="tex">\omega_0 = 10^4</span>: a small peak of 20.4 dB. With <span class="tex">\xi = 0.425</span> the resonance is well damped.</li>
+    <li>Between <span class="tex">\omega_0</span> and <span class="tex">\omega_z</span>: about −40 dB per decade.</li>
+    <li>Above <span class="tex">\omega_z = 5\cdot10^4</span>: the ESR zero reduces the slope to −20 dB per decade.</li>
+    </ul>
+    <p>The curve crosses 0 dB at <span class="tex">3.2\cdot10^4</span> rad/s, or 5 kHz. With only a proportional gain the crossover moves along this curve.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Bode Plot (Phase)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_bode_phase.svg" alt="Example (Mohan 10-1)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The double pole turns the phase from 0 towards −180°, most of it around <span class="tex">\omega_0</span>. The ESR zero turns it back by up to +90°, so the phase ends at −90° and not at −180°. The lowest value is −132° near <span class="tex">2.7\cdot10^4</span> rad/s.</p>
+    <p>If you closed the loop with a gain of 1, the crossover would be at <span class="tex">3.2\cdot10^4</span> rad/s and the phase margin about 49°. That looks good, but the dc loop gain would be only 8, which leaves an error of 11 %. The compensator must raise the low-frequency gain without spoiling the phase near crossover.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What the transfer function means, live">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>What the transfer function means, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a14_duty_sweep.html?embed" title="What the transfer function means, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The duty cycle varies as a small sine around 0.625. The output voltage then varies as a sine of the same frequency around 5 V. The transfer function is the ratio of the two amplitudes and the shift between them. The dots on the Bode plot belong to the frequency of the slider.</p>
+    <ul>
+    <li>At <span class="tex">\omega = 10^3</span> the output follows with a factor of 8.</li>
+    <li>Go to <span class="tex">\omega = 8\cdot10^3</span>: the output grows, to about 10.5 times the duty amplitude.</li>
+    <li>At <span class="tex">4\cdot10^4</span> the output hardly moves and lags by more than 120°.</li>
+    <li>Change to an ideal capacitor at high frequency: the lag goes towards 180°.</li>
+    </ul>
+    <p>A network analyser measures a real converter in the same way.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t3" data-step="1">Equation 10-86</p>
+      <p class="t2" data-step="1"><span class="tex">T_p(s)=\dfrac{\tilde{v}_o(s)}{\tilde{d}(s)}</span></p>
+      <p class="t2" data-step="2"><span class="tex">T_p(s)=V_d f(D)  \dfrac{(1 + s/\omega_{z1})(1 - s/\omega_{z2})}{as^2 + bs + c}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the definition is the same, from duty cycle to output voltage. <strong>Click 2:</strong> the result has a new element, the factor <span class="tex">(1 - s/\omega_{z2})</span>. The minus sign makes it a zero in the <strong>right half-plane</strong>.</p>
+    <p>The physics: if the duty cycle increases, the switch stays on longer and the transformer stores more energy. But the diode conducts for a shorter time in the same period, so less current reaches the output at first. The voltage falls before it rises. A controller that reacts quickly sees the wrong direction and makes it worse.</p>
+    <p>Boost and buck-boost converters have the same zero. The buck has none, because its inductor always feeds the output.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Bode Plot (Gain)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/flyback_bode_gain.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the resonance peak at <span class="tex">\omega_0 = 785.6</span> is almost 20 dB high, because this circuit has little damping. Then the gain falls with −40 dB per decade. The ESR zero at <span class="tex">10^4</span> changes the slope to −20, and the right-half-plane zero at <span class="tex">4.44\cdot10^4</span> makes it flat.</p>
+    <p>In the gain plot the right-half-plane zero looks like any other zero: it lifts the curve. That is misleading, as the phase plot shows. A flat gain at high frequency also means that switching noise is not attenuated by the power stage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Bode Plot (Phase)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/flyback_bode_phase.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> a low damping makes the phase drop almost as a step, from 0 to nearly −180° at <span class="tex">\omega_0</span>. The ESR zero brings it back up to −141° at <span class="tex">2.1\cdot10^4</span>. Then the right-half-plane zero pulls it down again, and it ends at −180°.</p>
+    <p>An ordinary zero raises gain and phase. A right-half-plane zero raises the gain and <strong>lowers</strong> the phase. No compensator can cancel it, since that would need an unstable pole.</p>
+    <p>The only remedy is a low crossover, commonly below about one third of <span class="tex">\omega_{z2}</span>. Here <span class="tex">\omega_{z2}</span> is 7.1 kHz, so the crossover should stay below roughly 2 kHz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="A few readings for controller design">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>A few readings for controller design</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> <a href="https://www.mathworks.com/help/slcontrol/examples/control-design-of-a-boost-converter-using-frequency-response-data.html" target="_blank" rel="noopener">Control Design of a Boost Converter Using Frequency Response Data</a> </li>
+        <li class="t2" data-step="1"> <a href="https://www.mathworks.com/videos/pid-controller-tuning-for-a-buck-converter-1504291092156.html" target="_blank" rel="noopener">PID Control Tuning for Buck Converter</a> </li>
+        <li class="t2" data-step="1"> <a href="https://www.mathworks.com/discovery/power-electronics-simulation.html" target="_blank" rel="noopener">Design digital controllers for power electronics using simulation</a> </li>
+        <li class="t2" data-step="1"> <a href="https://www.mathworks.com/help/slcontrol/gs/bode-response-of-simulink-model.html" target="_blank" rel="noopener">Bode Response of Simulink Model</a> </li>
+        <li class="t2" data-step="1"> <a href="https://www.youtube.com/watch?v=nbFo-NMeY_w" target="_blank" rel="noopener">How to Run an AC Sweep with PSIM?</a> </li>
+        <li class="t2" data-step="1"> <a href="https://powersimtech.com/drive/uploads/2016/03/Tutorial-Peak-current-mode-control.pdf" target="_blank" rel="noopener">Peak Current Control with PSIM</a> </li>
+        <li class="t2" data-step="1"> <a href="https://www.plexim.com/support/application-examples/187" target="_blank" rel="noopener">Plexim-Frequency Analysis of Buck Converter </a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two ways to obtain a transfer function are in these links. You can derive it, as in this lecture, or measure it in a simulation: inject a small sine into the duty cycle, sweep the frequency, and record amplitude and phase. PSIM and PLECS do this automatically with an ac sweep.</p>
+    <p>Use the sweep to check your derivation. If the two curves agree below about half the switching frequency, your model is right. The tutorials on peak current control show the second common method, where an inner loop controls the inductor current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Controller Design">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Controller Design</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Generalized Compensated Error Amplifier</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/error_amplifier.svg" alt="Controller Design" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 2:</strong> the amplifier has the feedback impedance <span class="tex">Z_f</span> and the input impedance <span class="tex">Z_i</span>. The variation of the control voltage is</p>
+    <p><span class="tex d">\frac{\tilde v_c}{\tilde v_o} = -\frac{Z_f}{Z_i}</span></p>
+    <p>The minus sign is the inversion of the negative feedback. The reference at the positive input is constant, so it does not appear in the small-signal function.</p>
+    <p>By choosing resistors and capacitors for <span class="tex">Z_f</span> and <span class="tex">Z_i</span> you place poles and zeros where you need them. The three standard networks follow.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Types of Error Amplifier">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Types of Error Amplifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 class="t2" data-step="1">Common Ones:</h3>
+      <ul><li class="t2" data-step="1"> Type-1 </li>
+        <li class="t2" data-step="1"> Type-2 </li>
+        <li class="t2" data-step="1"> Type-3 </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The type number counts the poles: one, two or three. The first pole is always at the origin, an integrator that removes the steady-state error.</p>
+    <ul>
+    <li><strong>Type 1:</strong> integrator only, no phase boost.</li>
+    <li><strong>Type 2:</strong> one zero and one more pole, up to 90° boost. Used with current-mode control, or when the ESR zero already helps.</li>
+    <li><strong>Type 3:</strong> two zeros and two more poles, up to 180° boost. Used for voltage-mode control with low-ESR capacitors.</li>
+    </ul>
+    <p>Decide by the phase of the power stage at the chosen crossover: the more it lags, the higher the type.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Type-1 Error Amplifier">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Type-1 Error Amplifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A14_type1_circuit.svg" alt="Schematic of a type 1 amplifier" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Simple Integrator</p>
+      <p class="t1">Has one pole at the origin</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With a capacitor in the feedback the amplifier is an integrator:</p>
+    <p><span class="tex d">\frac{\tilde v_c}{\tilde v_o} = -\frac{1}{sR_1C_1}</span></p>
+    <p>The gain is infinite at dc, at least for an ideal amplifier, so the steady-state error is zero. The gain is 1 at <span class="tex">f = 1/(2\pi R_1C_1)</span>. For example, 10 kΩ and 10 nF give 1.6 kHz.</p>
+    <p><span class="tex">R_{bias}</span> sets the dc output voltage together with <span class="tex">R_1</span>: <span class="tex">V_o = V_{ref}(1 + R_1/R_{bias})</span>. It does not appear in the transfer function, because the inverting input is a virtual ground for variations.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Type-1 Error Amplifier">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Type-1 Error Amplifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A14_type1_bode.svg" alt="Gain and phase of a type 1 amplifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The gain is a straight line with slope −1, which means −20 dB per decade. The phase is constant at −270°: −180° from the inverting connection and −90° from the integrator.</p>
+    <p>This convention <strong>includes</strong> the inversion. The loop then oscillates at −360° instead of −180°, and the phase margin is the distance to −360°. Other texts leave the inversion out and use −90° and −180°. Check which convention a data sheet or a simulator uses.</p>
+    <p>The integrator costs 90° and gives nothing back. It fits only when the crossover is far below the LC resonance, so the loop is slow.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Type-2 Error Amplifier (Most Common Type)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Type-2 Error Amplifier (Most Common Type)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A14_type2_circuit.svg" alt="Schematic of a type 2 amplifier" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Has two poles: at origin and one at zero-pole pair</p>
+      <p class="t2" data-step="1">90 degrees phase boost can be obtained due to single zero</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> at low frequency <span class="tex">C_1</span> dominates and the circuit integrates. Then <span class="tex">R_2</span> takes over and the gain is flat at about <span class="tex">R_2/R_1</span>. At high frequency <span class="tex">C_2</span> shorts the network and the gain falls again. With <span class="tex">C_2 \ll C_1</span>:</p>
+    <p><span class="tex d">f_z = \frac{1}{2\pi R_2 C_1}, \qquad f_p \approx \frac{1}{2\pi R_2 C_2}</span></p>
+    <p>The poles are one at the origin and one at <span class="tex">f_p</span>. The zero lies between them and gives the boost. The 90° of the slide is the limit for zero and pole infinitely far apart. A ratio of 10 between them gives 55°, a ratio of 100 gives 79°.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Type-2 Error Amplifier (Most Common Type)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Type-2 Error Amplifier (Most Common Type)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Note the phase boost</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A14_type2_bode.svg" alt="Gain and phase of a type 2 amplifier with its phase boost" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> between the zero and the pole the gain is flat (slope 0), and there the phase rises above −270°. The boost is largest at the geometric mean <span class="tex">\sqrt{f_z f_p}</span>. Place this point at the desired crossover frequency.</p>
+    <p><span class="tex d">\varphi_{boost} = \arctan\frac{f_c}{f_z} - \arctan\frac{f_c}{f_p}</span></p>
+    <p>A wider distance between zero and pole gives more boost. The price is less gain at low frequencies and more noise at high frequencies. Choose the distance just large enough for the phase margin.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Type-3 Error Amplifier">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Type-3 Error Amplifier</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">has two zeros can can boost up to 180 degrees</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A14_type3.svg" alt="Schematic, gain and phase of a type 3 amplifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the branch <span class="tex">R_3</span>, <span class="tex">C_3</span> parallel to <span class="tex">R_1</span> adds one more zero and one more pole. With both zeros at one frequency and both poles at another, the gain between them <strong>rises</strong> with slope +1 and the phase boost can approach 180°.</p>
+    <p>This is what a buck converter with ceramic capacitors needs. Its LC filter brings the phase to −180°, the integrator takes another 90°, so a margin of 45° needs a boost of 135°.</p>
+    <p>Typical choice: both zeros near the LC resonance, one pole at the ESR zero, the other at half the switching frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="A Few Examples">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>A Few Examples</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/type_2_compensator.svg" alt="A Few Examples" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t1"> <a href="https://pdf.direnc.net/upload/tl494-datasheet.pdf" target="_blank" rel="noopener">TL494</a>,  pg. 7, 15 </li>
+        <li class="t1"> <a href="http://www.ti.com/lit/ds/snvs538c/snvs538c.pdf" target="_blank" rel="noopener">LM5015</a>, Fig. 12, 15 </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A type 2 network at a real controller. The amplifier input FB is compared with 1.26 V, so the divider gives <span class="tex">V_{OUT} = 1.26\,\text{V}\,(1 + R_1/R_{FB})</span>. For 5 V you need <span class="tex">R_1/R_{FB} = 2.97</span>.</p>
+    <p>Pay attention to the names: here the zero belongs to <span class="tex">R_2</span> and <span class="tex">C_2</span>, and <span class="tex">C_1</span> is the small capacitor. On the slides before it was the other way round.</p>
+    <p>The output of the amplifier is an open drain with a pull-up of 5 kΩ. The 1.3 V source shifts the level, so the duty cycle can go to zero even though the amplifier cannot reach 0 V. The TL494 data sheet shows the same functions in an older IC with two error amplifiers.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Putting all Together">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Putting all Together</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 data-step="1">A controller just increases the gain (Proportional)</h3>
+      <p class="t2" data-step="2">Increasing gain usually reduces phase margin (and reduces stability)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/gain_vs_phase_margin.svg" alt="Putting all Together" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Clicks 1 and 2:</strong> a proportional controller moves the gain curve up and leaves the phase curve as it is. The filter alone crosses 0 dB at 7 kHz, where the phase is −154°, so the margin is 26°. With ten times more gain (20 dB) the crossover moves to 16.6 kHz. The phase there is −174°, and only 6° remain.</p>
+    <p>The output now rings for a long time after each load step. In theory a second-order loop never reaches −180°. In practice the delay of the PWM and the amplifier take the last degrees, and the converter oscillates.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Putting all Together">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Putting all Together</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">A proper controller  (adjust gain and phase margin)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/bode_plot_with_controller.svg" alt="Putting all Together" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Clicks 1 and 2:</strong> three curves, and the sum of the two dashed ones gives the solid one, since decibels and degrees add.</p>
+    <p>The error amplifier is of type 3. Its integrator gives high gain at low frequency. Its two zeros near 3 kHz lift the phase just where the LC filter, with its resonance at 3.2 kHz, takes it away. The loop crosses 0 dB near 15 kHz with a phase of about −115°, so the margin is about 65°.</p>
+    <p>Compare with the previous slide: the crossover is similar, but the margin is ten times larger. The gain still peaks at the resonance, which does no harm there because it is far above 0 dB.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phase margin and step response, live">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Phase margin and step response, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a14_buck_loop.html?embed" title="Phase margin and step response, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The compensator is of type 3 and is calculated for your choice of crossover and margin. The power stage is the one of Mohan's example.</p>
+    <ul>
+    <li>Crossover 12 kHz: with a margin of 20° the output overshoots by 69 % and rings. At 45° the overshoot is 37 %, at 75° it is 19 %.</li>
+    <li>Keep the margin and raise the crossover: the same shape becomes faster.</li>
+    <li>Switch to the load step. The first jump is the load step times the ESR, 5 A · 10 mΩ = 50 mV. No controller can prevent it.</li>
+    </ul>
+    <p>The overshoot at a good margin comes from the zeros of the compensator. A slower rise of the reference (soft start) avoids it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="More Information">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>More Information</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://sattalks.org/wp-content/uploads/icebergfloat-640x410.jpg" alt="More Information" style="--w:1216px"><a class="credit" href="http://sattalks.org/wp-content/uploads/icebergfloat-640x410.jpg" target="_blank" rel="noopener">sattalks.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>We have seen the tip. Below the surface are current-mode control with its slope compensation, discontinuous conduction, input filter interaction, digital control with sampling effects, and nonlinear control.</p>
+    <p>The basis stays the same for all of them: a model of the power stage, a loop gain, and a phase margin at the crossover.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="More Information">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>More Information</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> Fundamentals of Power Electronics, Erickson </li>
+        <li class="t2"> <a href="https://www.eeweb.com/profile/cody-miller/articles/bode-plot-phase-margin-crossover-frequency-and-stability" target="_blank" rel="noopener">Phase Margin, Crossover Frequency, and Stability</a> </li>
+        <li class="t2"> <a href="http://www.ti.com/lit/an/slva301/slva301.pdf" target="_blank" rel="noopener">Loop Stability Analysis of Voltage Mode Buck Regulator</a> </li>
+        <li class="t2"> <a href="http://www.onsemi.com/pub/Collateral/TND352-D.PDF" target="_blank" rel="noopener">DC-DC Converters Feedback and Control</a> </li>
+        <li class="t2"> <a href="http://cds.linear.com/docs/en/application-note/AN149fa.pdf" target="_blank" rel="noopener">Modeling and Loop Compensation Design</a> </li>
+        <li class="t2"> <a href="https://www.infineon.com/dgdl/an-1162.pdf?fileId=5546d462533600a40153559a8e17111a" target="_blank" rel="noopener">Compensator Design Procedure</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Where to start: Erickson's book derives everything in this lecture carefully. The application notes are shorter and practical. SLVA301 of TI treats the voltage-mode buck regulator, the subject of this lecture, and AN-1162 of Infineon is about the design procedure of the compensator.</p>
+    <p>Work through one of them with the values of your own converter: choose the crossover, read gain and phase of the power stage there, calculate the boost that you need, then the resistors and capacitors. Finally check the result with a load step.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Saved for further reference">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Saved for further reference</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Ready?</p>
+      <p class="t1" data-step="1">Down the rabbit hole</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://miro.medium.com/v2/resize:fit:640/format:webp/1*A3aL8JZrXJDplBRaXQMt6Q.jpeg" alt="Saved for further reference" style="--w:760px"><a class="credit" href="https://miro.medium.com/v2/resize:fit:640/format:webp/1*A3aL8JZrXJDplBRaXQMt6Q.jpeg" target="_blank" rel="noopener">miro.medium.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the remaining slides derive the transfer functions with matrices. For the buck converter you could stop here, because the averaged switch gave the same result with less work.</p>
+    <p>State-space averaging is worth the effort because it is a recipe. It works for every converter with two switching states, with all parasitic resistances, and a computer can do the algebra.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linearization with State-Space Averaging">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Linearization with State-Space Averaging</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Represent everything in matrix form </li>
+        <li class="t1" data-step="2"> Inductor current, and capacitor voltage as state variables </li>
+        <li class="t1" data-step="3"> Obtain two states (for switch on and switch off) </li>
+        <li class="t1" data-step="4"> Find the weighted average </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Clicks 1 to 4:</strong> the recipe in four steps.</p>
+    <p>The state variables are the inductor currents and the capacitor voltages. They describe the stored energy and cannot jump. All other quantities follow from them.</p>
+    <p>In each switch position the converter is a linear circuit with its own differential equations. The switch jumps between them many times during one oscillation of the filter. The filter therefore reacts to the average of both, weighted with the time spent in each position. The condition is that the switching frequency is far above the filter's own frequencies.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linearization with State-Space Averaging">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Linearization with State-Space Averaging</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Obtain two states (for switch on and switch off)</p>
+      <p class="t1" data-step="2"><span class="tex">\dot{x} = A_1 x + B_1 v_d</span>   (for switch on, dTs)</p>
+      <p class="t1" data-step="3"><span class="tex">\dot{x} = A_2 x + B_2 v_d</span>   (for switch off, (1-d)Ts)</p>
+      <p class="t2" data-step="3">where, A1 and A2 are state matrices</p>
+      <p class="t2" data-step="3">B1 and B2 are vectors</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Clicks 2 and 3:</strong> each switch position gives a set of first-order equations. For a buck converter <span class="tex">x</span> has two elements, <span class="tex">x_1 = i_L</span> and <span class="tex">x_2 = v_C</span>. Then <span class="tex">A</span> is a <span class="tex">2\times2</span> matrix, and <span class="tex">B</span> has two rows.</p>
+    <p>To find a row, write KVL for the loop with the inductor to get <span class="tex">\dot x_1 = v_L/L</span>, and KCL for the node of the capacitor to get <span class="tex">\dot x_2 = i_C/C</span>. Express <span class="tex">v_L</span> and <span class="tex">i_C</span> only with states and the input <span class="tex">v_d</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Mohan 10.1</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Mohan's Example 10-1 is the forward converter whose Bode plots you have seen. For an ideal buck without parasitic resistances the matrices are short, so try them first:</p>
+    <p><span class="tex d">A_1 = A_2 = \begin{bmatrix} 0 &amp; -\frac1L \\ \frac1C &amp; -\frac{1}{RC}\end{bmatrix}, \quad B_1 = \begin{bmatrix}\frac1L\\0\end{bmatrix}, \quad B_2 = \begin{bmatrix}0\\0\end{bmatrix}</span></p>
+    <p>The structure does not change with the switch, only the source is connected or not. This is special to the buck family. In a boost converter <span class="tex">A_1</span> and <span class="tex">A_2</span> differ.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linearization with State-Space Averaging">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Linearization with State-Space Averaging</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Find weighted average</p>
+      <p class="t1" data-step="2"><span class="tex">A = d A_1 + (1-d) A_2</span></p>
+      <p class="t1" data-step="2"><span class="tex">B = d B_1 + (1-d) B_2</span></p>
+      <p class="t1" data-step="3"><span class="tex">\dot{x} = A x + B v_d</span>   (for switch off, (1-d)Ts)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 2:</strong> the switch spends the fraction <span class="tex">d</span> of the period in the first position and <span class="tex">1-d</span> in the second, so the matrices are averaged with these weights.</p>
+    <p><strong>Click 3:</strong> the averaged equation describes the <strong>whole period</strong>. The remark &quot;for switch off&quot; on the slide does not belong there.</p>
+    <p>For the buck: <span class="tex">A = A_1</span> and <span class="tex">B = dB_1</span>. The averaged converter behaves like the filter with the input <span class="tex">d\,v_d</span>, as we found with the transformer model. Note that <span class="tex">d</span> is still a variable and is multiplied by <span class="tex">v_d</span> or by <span class="tex">x</span>. The equation is averaged, but not yet linear.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Similar calculations for the output voltage">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Similar calculations for the output voltage</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">v_o = C_1 x</span>   (for switch on, dTs)</p>
+      <p class="t1"><span class="tex">v_o = C_2 x</span>   (for switch off, (1-d)Ts)</p>
+      <p class="t1">where C1 and C2 are transposed vectors</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The output voltage is not always a state variable. With an ESR the output is the capacitor voltage plus the drop on <span class="tex">r_C</span>, so it depends on both states. The row vector <span class="tex">C</span> collects these factors, and it may differ between the two switch positions.</p>
+    <p>For the ideal buck the output is the capacitor voltage and <span class="tex">C_1 = C_2 = [\,0 \;\; 1\,]</span>.</p>
+    <p>Do not confuse this vector <span class="tex">C</span> with the capacitance. The notation is common in control theory, and only the context tells the difference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Similar calculations for the output voltage">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Similar calculations for the output voltage</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">v_o = C x</span></p>
+      <p class="t1"><span class="tex">C = d C_1 + (1-d) C_2</span></p>
+      <p class="t1">where C1 and C2 are transposed vectors</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The output is averaged with the same weights as the states. In the forward converter of the example <span class="tex">r_C</span>, <span class="tex">R</span> and the capacitor are connected in the same way all the time, so <span class="tex">C_1 = C_2 = C</span> and the averaging changes nothing.</p>
+    <p>In a flyback or boost converter with ESR the diode current reaches the output only during one part of the period. Then <span class="tex">C_1 \ne C_2</span>, and the difference <span class="tex">C_1 - C_2</span> appears later in the transfer function.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Use Small signal model">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Use Small signal model</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p>Equations 10.46-10.52</p>
+      <p class="t2" data-step="1"><span class="tex">x = X + \tilde{x}</span></p>
+      <p class="t2" data-step="2"><span class="tex">\dot{\tilde{x}}= AX + B V_d + A\tilde{x}</span></p>
+      <p class="t2" data-step="2"><span class="tex">+ [(A_1-A_2)X + (B_1 - B_2)V_d]\tilde{d}</span></p>
+      <p class="t2" data-step="3">In the steady state:</p>
+      <p class="t1" data-step="3"><span class="tex">\dot{X}</span>=0</p>
+      <p data-step="3">Use derivations from eq.10.53-10.59</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> put <span class="tex">x = X + \tilde x</span> and <span class="tex">d = D + \tilde d</span> into the averaged equation, and keep the input voltage constant.</p>
+    <p><strong>Click 2:</strong> the bracket is the effect of the duty cycle. A longer on-time gives more weight to the first set of matrices and less to the second, so the differences <span class="tex">A_1 - A_2</span> and <span class="tex">B_1 - B_2</span> appear. Products of two variations are neglected.</p>
+    <p><strong>Click 3:</strong> in steady state nothing changes, so <span class="tex">AX + BV_d = 0</span>. These terms cancel, and what remains is the small-signal equation:</p>
+    <p><span class="tex d">\dot{\tilde x} = A\tilde x + [(A_1-A_2)X + (B_1-B_2)V_d]\,\tilde d</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Steady State DC Voltage Transfer Function">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Steady State DC Voltage Transfer Function</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">\dfrac{V_o}{V_d} = -C A^{-1}B</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> from <span class="tex">AX + BV_d = 0</span> follows <span class="tex">X = -A^{-1}BV_d</span>, and with <span class="tex">V_o = CX</span> you get the result on the slide.</p>
+    <p>Test it with the ideal buck: <span class="tex">A^{-1}</span> of the matrix on the example slide times <span class="tex">B = [D/L \;\; 0]^T</span> gives</p>
+    <p><span class="tex d">X = \begin{bmatrix} DV_d/R \\ DV_d \end{bmatrix}</span></p>
+    <p>The first element is the average inductor current <span class="tex">V_o/R</span>, the second is <span class="tex">V_o = DV_d</span>. The formula gives the operating point of any converter, with all losses in the resistances included.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Small Signal Model to Get AC Transfer Function">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Small Signal Model to Get AC Transfer Function</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">T_p(s)=\dfrac{\tilde{v}_o(s)}{\tilde{d}(s)}</span></p>
+      <p class="t2" data-step="1"><span class="tex">=C[sI-A]^{-1}[(A_1-A_2)X + (B_1-B_2)V_d]</span></p>
+      <p class="t2" data-step="1"><span class="tex">+ (C_1-C_2)X)]</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> transform the small-signal equation with <span class="tex">s</span>: <span class="tex">(sI - A)\,\tilde x = [\dots]\,\tilde d</span>. Solve for <span class="tex">\tilde x</span> and put it into the output equation <span class="tex">\tilde v_o = C\tilde x + (C_1 - C_2)X\,\tilde d</span>:</p>
+    <p><span class="tex d">T_p(s) = C[sI-A]^{-1}[(A_1-A_2)X + (B_1-B_2)V_d] + (C_1-C_2)X</span></p>
+    <p>The last term stands outside the product, so ignore the extra bracket at the end of the slide. The poles of <span class="tex">T_p</span> are the eigenvalues of <span class="tex">A</span>. They belong to the averaged circuit and depend on the load and, for boost and flyback, also on <span class="tex">D</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Find the transfer function of forward converter</p>
+      <p class="t1" data-step="1">Note the state variables</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/forward_controller.svg" alt="Example (Mohan 10-1)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the state variables are <span class="tex">x_1</span>, the inductor current, and <span class="tex">x_2</span>, the voltage on the ideal part of the capacitor, without the drop on <span class="tex">r_C</span>.</p>
+    <p>The primary switch connects <span class="tex">V_d</span> to the transformer. With the ratio 1:1 the secondary has the same voltage, the upper diode conducts and feeds the filter. When the switch opens, the vertical diode carries the inductor current.</p>
+    <p>The third winding that resets the core is not drawn. It has no influence on the output, as long as the core is reset in every period.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Switch ON</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/forward_controller_on.svg" alt="Example (Mohan 10-1)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the source is connected to the filter. KVL around the outer loop and KVL around the capacitor and the load give</p>
+    <p><span class="tex d">-V_d + r_Lx_1 + L\dot x_1 + R(x_1 - C\dot x_2) = 0</span>
+    <span class="tex d">-x_2 - Cr_C\dot x_2 + R(x_1 - C\dot x_2) = 0</span></p>
+    <p>The current in <span class="tex">R</span> is the inductor current minus the capacitor current. Solve the second equation for <span class="tex">\dot x_2</span> first, then put it into the first. You obtain <span class="tex">A_1</span> and <span class="tex">B_1 = [1/L \;\; 0]^T</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Switch OFF</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/forward_controller_off.svg" alt="Example (Mohan 10-1)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the freewheeling diode shorts the input of the filter. The circuit is the same as before with <span class="tex">V_d = 0</span>. Therefore</p>
+    <p><span class="tex d">A_2 = A_1, \qquad B_2 = 0, \qquad C_2 = C_1</span></p>
+    <p>This makes the example easy: all terms with <span class="tex">A_1 - A_2</span> and <span class="tex">C_1 - C_2</span> vanish. The duty cycle enters only through <span class="tex">B_1V_d</span>. In a flyback converter the inductor is connected to the output only when the switch is off, <span class="tex">A_1</span> and <span class="tex">A_2</span> differ, and the right-half-plane zero appears.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Steady State Transfer Function</h3>
+      <p class="t2" data-step="1"><span class="tex">\dfrac{V_o}{V_d} = -C A^{-1}B</span></p>
+      <p class="t2" data-step="2"><span class="tex">\dfrac{V_o}{V_d} = D \dfrac{R+ r_C}{R+(r_C + r_L)}</span></p>
+      <p class="t2" data-step="3">If parasitic resistances are small</p>
+      <p class="t2" data-step="4"><span class="tex">\dfrac{V_o}{V_d} \approx D</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 2:</strong> the matrices give the output with the parasitic resistances. <strong>Clicks 3 and 4:</strong> if they are small, <span class="tex">V_o/V_d = D</span>.</p>
+    <p>With the numbers of the example, <span class="tex">(R + r_C)/(R + r_C + r_L) = 0.21/0.23 = 0.913</span>, so 5 V from 8 V needs <span class="tex">D = 0.685</span> instead of 0.625.</p>
+    <p>A remark on accuracy: at dc no current flows in the capacitor, so <span class="tex">r_C</span> cannot have an influence. The exact result is <span class="tex">D\,R/(R + r_L)</span>, which gives 0.909 and <span class="tex">D = 0.688</span>. The formula on the slide comes from matrices simplified with <span class="tex">r_C + r_L \ll R</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>AC Transfer Function</h3>
+      <p class="t2" data-step="1"><span class="tex">T_p(s)=\dfrac{\tilde{v}_o(s)}{\tilde{d}(s)}</span></p>
+      <p class="t3" data-step="2"><span class="tex">T_p(s)=V_d \dfrac{1 + s r_C C}{LC [s^2 + s (1/RC + (r_C + r_L)/L)+ 1/LC]}</span></p>
+      <p class="t1" data-step="3">Remember this equation?</p>
+      <p class="t2" data-step="4"><span class="tex">s^2 + 2 \xi \omega_0 s + \omega_0^2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 2:</strong> with <span class="tex">A_1 = A_2</span> and <span class="tex">C_1 = C_2</span> the general formula shrinks to <span class="tex">T_p = C[sI-A]^{-1}B_1V_d</span>. The inverse of a <span class="tex">2\times2</span> matrix gives a second-order denominator.</p>
+    <p><strong>Clicks 3 and 4:</strong> the denominator is the standard form of an oscillating system with damping. The numerator contains the ESR zero.</p>
+    <p>The result agrees with the one from the averaged switch, with <span class="tex">r_L</span> added to the damping. Here the numerator has the correct <span class="tex">s r_C C</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>AC Transfer Function</h3>
+      <p class="t2"><span class="tex">s^2 + 2 \xi \omega_0 s + \omega_0^2</span></p>
+      <p class="t2" data-step="1"><span class="tex">\omega_0 = \dfrac{1}{\sqrt{LC}}</span></p>
+      <p class="t2" data-step="2"><span class="tex">\xi = \dfrac{1/RC + (r_C + r_L)/L}{2\omega_0}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> compare the last terms: <span class="tex">\omega_0^2 = 1/LC</span>. <strong>Click 2:</strong> compare the terms with <span class="tex">s</span>: <span class="tex">2\xi\omega_0 = 1/RC + (r_C + r_L)/L</span>.</p>
+    <p>All three resistances contribute to the damping. A heavier load, smaller <span class="tex">R</span>, damps more. The dangerous case for a real converter is therefore light load, where only the parasitic resistances are left.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>AC Transfer Function Becomes</h3>
+      <p class="t2"><span class="tex">T_p(s)=V_d \dfrac{\omega_0^2}{\omega_z} \dfrac{s + \omega_z}{s^2 + 2 \xi \omega_0 s + \omega_0^2}</span></p>
+      <p class="t2">where <span class="tex">\omega_z = \dfrac{1}{r_C C}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Only the form has changed: <span class="tex">1 + s r_C C = (s + \omega_z)/\omega_z</span> and <span class="tex">1/LC = \omega_0^2</span>. This is the function of the case study earlier in the lecture, now derived.</p>
+    <p>In this form you can draw the Bode plot without calculation: start at <span class="tex">20\log V_d</span>, bend down by 40 dB per decade at <span class="tex">\omega_0</span>, and bend up by 20 dB per decade at <span class="tex">\omega_z</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-text" style="--fs:1.2">
+    <div class="txt">
+      <h3 class="t2">Put the parameters into the equation</h3>
+      <p class="t3"><span class="tex">V_d = 8 V</span></p>
+      <p class="t3"><span class="tex">V_o = 5 V</span></p>
+      <p class="t3"><span class="tex">r_L = 20 m\Omega</span></p>
+      <p class="t3"><span class="tex">L = 5 \mu H</span></p>
+      <p class="t3"><span class="tex">r_C = 10 m\Omega</span></p>
+      <p class="t3"><span class="tex">C = 2 mF</span></p>
+      <p class="t3"><span class="tex">R = 200 m\Omega</span></p>
+      <p class="t3"><span class="tex">f_s = 200 kHz</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The values of the example again. The results: <span class="tex">\omega_0 = 10^4</span> rad/s, <span class="tex">\omega_z = 5\cdot10^4</span> rad/s, <span class="tex">\xi = 0.425</span> and a dc gain of 8, or 18.1 dB.</p>
+    <p>Exercise: which component would you change for a faster converter? A smaller <span class="tex">L</span> or <span class="tex">C</span> moves <span class="tex">\omega_0</span> up. With <span class="tex">C</span> reduced to 1 mF and the same ESR, <span class="tex">\omega_0</span> becomes <span class="tex">1.41\cdot10^4</span> and <span class="tex">\omega_z</span> becomes <span class="tex">10^5</span> rad/s. The price is a larger output ripple.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Bode Plot (Gain)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_bode_gain.svg" alt="Example (Mohan 10-1)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Verify the plot with the asymptotes. From <span class="tex">10^4</span> to <span class="tex">5\cdot10^4</span> rad/s are 0.7 decades. With −40 dB per decade the gain should fall by 28 dB, from 18 to −10 dB. The exact curve shows −7 dB at <span class="tex">\omega_z</span>, 3 dB above the corner of the asymptotes, as expected at a single zero.</p>
+    <p>From there it falls with 20 dB per decade: at <span class="tex">10^6</span> rad/s, 1.3 decades later, the asymptote gives −36 dB, and so does the curve.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Mohan 10-1)">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Example (Mohan 10-1)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Bode Plot (Phase)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_bode_phase.svg" alt="Example (Mohan 10-1)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The phase follows from the pole pair and the zero. At <span class="tex">\omega_0</span> the poles give −90°, and the zero already +11°, so the curve passes −79°. At <span class="tex">\omega_z</span> the zero gives +45°. At <span class="tex">10^6</span> it reaches +87°, and the total approaches −90°.</p>
+    <p>For the controller this means: around 5 to 10 kHz the power stage has a phase of −131° to −121°. With an integrator (another −90°) you need a boost of 76° to 86° for a margin of 45°. This is at the limit of type 2, so choose type 3.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t3" data-step="1">Equation 10-86</p>
+      <p class="t2" data-step="1"><span class="tex">T_p(s)=\dfrac{\tilde{v}_o(s)}{\tilde{d}(s)}</span></p>
+      <p class="t2" data-step="2"><span class="tex">T_p(s)=V_d f(D)  \dfrac{(1 + s/\omega_{z1})(1 - s/\omega_{z2})}{as^2 + bs + c}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The derivation for the flyback follows the same recipe, but now <span class="tex">A_1 \ne A_2</span> and <span class="tex">C_1 \ne C_2</span>. The term <span class="tex">(A_1 - A_2)X</span> contains the steady-state inductor current, and it produces the zero in the right half-plane.</p>
+    <p>For a flyback converter <span class="tex">\omega_{z2} = \frac{(1-D)^2R'}{D\,L}</span>, with the load <span class="tex">R'</span> referred to the side where <span class="tex">L</span> is measured. The zero moves to <strong>lower</strong> frequency at high load and at high duty cycle. Design the loop for full load and minimum input voltage, which is the worst case.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Bode Plot (Gain)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/flyback_bode_gain.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the values that you need for the design: 26.5 dB at dc, a sharp resonance at 785.6 rad/s (125 Hz), and 0 dB at about <span class="tex">3.8\cdot10^3</span> rad/s (0.6 kHz).</p>
+    <p>The narrow peak is dangerous. If you lower the loop gain to get a crossover below the resonance, the peak may rise above 0 dB again, and the loop has a second crossover with a phase near −180°. Put the crossover clearly above the resonance, or far enough below it that the peak stays under 0 dB.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Controller Design</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Bode Plot (Phase)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/flyback_bode_phase.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> between <span class="tex">10^3</span> and <span class="tex">4\cdot10^4</span> rad/s the phase lies between −170° and −140°. An integrator would take another 90°, so a margin of 45° needs a boost of about 100° or more: type 3.</p>
+    <p>Many flyback converters use peak current control instead. The inner current loop removes the double pole, the power stage behaves like a first-order system, and a type 2 network is enough. The right-half-plane zero remains, and it still limits the crossover.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE464 · Controller Design</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_controller_design.html">keysan.me/presentations/ee464_controller_design.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE464 Static Power Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

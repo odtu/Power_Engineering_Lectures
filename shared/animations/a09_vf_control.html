@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constant V/f control of an induction motor</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// per unit, base = rated voltage, 50 Hz; equivalent circuit with Rs, X1, Xm, X2, Rr (reactances at 50 Hz); the drive ramps its frequency towards the slider
+const Rs = .035, X1 = .1, X2 = .1, Xm = 3, Rr = .03, V0 = .06, S = { f: 0, n: 0, t: 0, log: [] };
+const volt = (f, m) => (m === 'cv' ? 1 : m === 'b' ? Math.min(1, V0 + (1 - V0) * f) : Math.min(1, f));
+function solve(f, n, m) { // returns torque (pu of rated), stator current, air-gap flux
+  if (f < .004) return { T: 0, I: 0, F: 0 }; const V = volt(f, m), w = f - n, sl = (Math.abs(w) < 1e-6 ? 1e-6 : w) / f, r2 = Rr / sl, x2 = X2 * f, xm = Xm * f;
+  const d = r2 * r2 + (x2 + xm) ** 2, zr = r2 * xm * xm / d, zx = xm * (r2 * r2 + x2 * (x2 + xm)) / d, a = Rs + zr, b = X1 * f + zx, I = V / Math.hypot(a, b); return { T: I * I * zr / f / Tn, I, F: I * Math.hypot(zr, zx) / f };
+}
+let Tn = 1; Tn = solve(1, .972, 'v').T; const F1 = solve(1, .972, 'v').F, I1 = solve(1, .972, 'v').I;
+const load = (n, p) => p.L * (p.ld === 'fan' ? n * Math.abs(n) : Math.min(1, n * 60));
+Anim({
+  w: 1000, h: 430,
+  controls: { m: { label: '', options: { v: 'Constant V/f', b: 'V/f + boost', cv: 'Constant V' }, value: 'v' }, ld: { label: 'Load', options: { fan: 'Fan, T ∝ n²', c: 'Constant torque' }, value: 'c' }, f: ['Frequency set', 2, 90, 1, 30, ' Hz'], L: ['Load torque', 0, 1.5, .05, .8, ' pu'] },
+  draw(g, t, p) {
+    const { C } = g; let dt = Math.max(0, Math.min(6, t - S.t)); S.t = t; const N = Math.ceil(dt / .004);
+    for (let k = 0; k < N; k++) { const h = dt / N, fs = p.f / 50; S.f += Math.max(-.22 * h, Math.min(.22 * h, fs - S.f)); S.n = Math.max(0, S.n + h * (solve(S.f, S.n, p.m).T - load(S.n, p)) / .9); }
+    const o = solve(S.f, S.n, p.m); if (dt > 0) { S.log.push([t, S.f, S.n, o.T]); while (S.log[0][0] < t - 12) S.log.shift(); }
+    const a = g.axes(62, 34, 520, 350, [0, 1.9], [0, 3.2], '', 'T'), clip = (y) => Math.min(3.2, Math.max(0, y)); g.text('speed, Hz', 575, 408, { size: 17, align: 'right' }); for (const h of [10, 20, 30, 40, 50, 60, 70, 80, 90]) a.tick(h / 50, h === 90 ? '' : String(h)); g.text('1', 52, a.Y(1), { size: 16, align: 'right' }); g.line([a.at(0, 1), a.at(1.86, 1)], C.light, 1.1, [4, 5]); g.line([a.at(1, 0), a.at(1, 3.1)], C.light, 1.1, [4, 5]); g.text('rated speed', a.X(1) + 6, a.Y(3.08), { size: 15, color: C.grey });
+    for (const h of [10, 20, 30, 40, 50, 60, 75, 90]) a.plot((n) => clip(solve(h / 50, n, p.m).T), C.light, 1.6, 0, h / 50);
+    if (S.f > .01) a.plot((n) => clip(solve(S.f, n, p.m).T), C.blue, 3.6, 0, S.f, 500); a.plot((n) => clip(load(n, p)), C.green, 2.6, 0, 1.88, 600); g.text('load', a.X(1.86), a.Y(clip(load(1.86, p))) - (load(1.86, p) > 3 ? -16 : 13), { color: C.green, size: 17, align: 'right' });
+    g.line([a.at(S.n, 0), a.at(S.n, clip(o.T))], C.red, 1.2, [4, 4]); a.dot(S.n, clip(o.T), C.red);
+    const b = g.axes(680, 34, 270, 120, [0, 1.9], [0, 1.15], '', 'V'); g.text('f', 962, 170, { math: true, size: 19 }); b.plot((f) => volt(f, p.m), C.blue, 2.8); g.line([b.at(1, 0), b.at(1, 1)], C.light, 1.2, [4, 4]); b.tick(1, '50 Hz'); g.text('V_n', 672, b.Y(1), { math: true, size: 18, align: 'right' }); b.dot(S.f, volt(S.f, p.m), C.red);
+    const F = o.F / F1, y = 215; g.text('air-gap flux', 680, y, { size: 18 }); g.poly([[780, y - 9], [780 + 150, y - 9], [930, y + 9], [780, y + 9]], C.soft); g.poly([[780, y - 9], [780 + 75 * Math.min(2, F), y - 9], [780 + 75 * Math.min(2, F), y + 9], [780, y + 9]], F > 1.12 ? C.red : C.purple); g.line([[855, y - 14], [855, y + 14]], C.ink, 1.6); g.text('rated', 855, y + 26, { size: 14, align: 'center', color: C.grey }); if (F > 1.12) g.text('saturated', 936, y, { size: 16, color: C.red });
+    const X = Math.max(12, t), c = g.axes(680, 285, 270, 100, [X - 12, X], [0, 1.9], 't', ''); g.text('stator frequency', 690, 266, { size: 16, color: C.blue }); g.text('rotor speed', 815, 266, { size: 16, color: C.red }); for (const [k, col, w] of [[1, C.blue, 2.6], [2, C.red, 2.6]]) if (S.log.length > 1) g.line(S.log.map((q) => c.at(q[0], q[k])), col, w); g.line([c.at(X - 12, 1), c.at(X, 1)], C.light, 1.1, [4, 5]);
+  },
+  info(p) { const o = solve(S.f, S.n, p.m), sat = o.F / F1 > 1.12; return `f = <b>${(50 * S.f).toFixed(1)} Hz</b> &nbsp; speed = <b>${(50 * S.n).toFixed(1)} Hz</b> &nbsp; slip frequency = <b>${(50 * (S.f - S.n)).toFixed(1)} Hz</b> &nbsp; V = <b>${(100 * volt(S.f, p.m)).toFixed(0)} %</b> &nbsp; stator current = <b>${(o.I / I1).toFixed(2)} pu</b><br>` + (sat ? 'Too much voltage for this frequency: the real core saturates and the magnetising current rises far above the value shown.' : S.f > 1.02 ? 'Above 50 Hz the voltage stays at its limit: flux falls as 1/f and the maximum torque as 1/f².' : p.m === 'v' && S.f < .3 ? 'At low frequency the drop on R<sub>s</sub> takes a large part of the small voltage: flux and maximum torque fall. Try the boost.' : 'Same V/f, same flux: the curve moves sideways and keeps its slope.'); },
+});
+</script>
+</body>
+</html>

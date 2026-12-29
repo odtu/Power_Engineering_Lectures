@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Phase Diode Rectifiers — EE463</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE463" data-cname="Static Power Conversion-I" data-topic="Three Phase Diode Rectifiers" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE463</div>
+    <div class="cname">Static Power Conversion-I</div>
+    <div class="topic">Three Phase Diode Rectifiers</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee463">keysan.me/ee463</a></span></div>
+</section>
+
+<section class="slide" data-title="3-Phase Half Wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">N-Phase Generalized Form</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/n_phase_half_bridge.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Click 2 shows the general half-wave rectifier with <span class="tex">m</span> phases. All cathodes are joined, so only one diode can conduct at a time: the one with the highest phase voltage. Its voltage appears at the output and reverse-biases all the others.</p>
+    <p>The rule for this group is therefore</p>
+    <p><span class="tex d">v_o = \max(v_1, v_2, \dots, v_m)</span></p>
+    <p>The load current returns through the neutral. More phases mean that the maximum changes hands more often, so the output is smoother and the average comes closer to the peak.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Half Wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Voltage Waveforms</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_half_bridge_voltage.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For three phases, <span class="tex">v_o</span> follows the highest of the three curves. Between <span class="tex">t_1</span> and <span class="tex">t_2</span> this is <span class="tex">v_1</span>, then <span class="tex">v_2</span>, then <span class="tex">v_3</span>. Each diode conducts for 120°.</p>
+    <p>The change happens where two phase voltages cross, 30° after the zero crossing of the new phase. At this point the voltage is half the peak, so <span class="tex">v_o</span> varies between <span class="tex">0.5V_s</span> and <span class="tex">V_s</span>. It never reaches zero, in contrast to the single-phase rectifier. The ripple has three pulses per period, so its frequency is 150 Hz on a 50 Hz grid.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Half Wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_half.svg" alt="3-Phase Half Wave Rectifier" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><a href="../../shared/interactive/three_phase_rectifier_explorer.html" target="_blank" rel="noopener">Try Yourself</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Draw the output voltage yourself on this grid. Trace the upper envelope: <span class="tex">v_{cn}</span> until 30°, <span class="tex">v_{an}</span> from 30° to 150°, <span class="tex">v_{bn}</span> from 150° to 270°, <span class="tex">v_{cn}</span> from 270° to 390°. Mark the conducting diode under each piece.</p>
+    <p>Then draw the voltage of the diode in phase <span class="tex">a</span>. While it conducts, the voltage is zero. While <span class="tex">b</span> conducts, it is <span class="tex">v_{an}-v_{bn}</span>, a line-to-line voltage. So each diode must block <span class="tex">\sqrt6V_{ph}</span>, which is 566 V on a 400 V grid.</p>
+  </aside>
+</section>
+<section class="slide" data-title="3-Phase Half Wave Rectifier, live">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Half Wave Rectifier, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_rectifier_explorer.html?embed&amp;mode=half" title="3-Phase Half Wave Rectifier, live" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Check your drawing against the live waveform. The page shows the values for a 400 V grid: an average of 270 V and a ripple of 163 V.</p>
+    <p>Look at the phase current at the bottom. It is a positive block of 120° and never becomes negative. The spectrum therefore has a DC bar and even harmonics. This is the real weakness of the circuit, and it is the subject of slide 7.</p>
+  </aside>
+</section>
+<section class="slide" data-title="3-Phase Half Wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Average Voltage?</p>
+      <p class="t1"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{2 \pi} V_{rms}</span></p>
+      <p class="t2" data-step="1">= 270 V for a 400V grid</p>
+      <p class="t2" data-step="1">Comparison with the single phase rectifier?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each output pulse is a 120° slice of a sine around its peak. Average it with the origin at the peak:</p>
+    <p><span class="tex d">V_{dc} = \frac{3}{2\pi}\int_{-\pi/3}^{\pi/3}\sqrt2V_{ph}\cos\theta\,d\theta = \frac{3\sqrt6}{2\pi}V_{ph} = 1.17\,V_{ph}</span></p>
+    <p><span class="tex">V_{rms}</span> on the slide is the <em>phase</em> voltage. A 400 V grid is named by its line-to-line voltage, so <span class="tex">V_{ph} = 400/\sqrt3 = 231</span> V and <span class="tex">V_{dc} = 270</span> V.</p>
+    <p><strong>Comparison:</strong> a single-phase bridge gives <span class="tex">0.9\cdot230 = 207</span> V with a ripple down to zero. Three diodes here give 30 % more voltage and much less ripple.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Half Wave Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Half Wave Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Disadvantages:</h3>
+      <ul><li class="t2"> All current passes through the neutral line </li>
+        <li class="t2"> DC current in transformer windings </li>
+        <li class="t2"> A ripple of 163 V at 150 Hz </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Neutral current:</strong> there is no return path through other diodes, so the neutral carries the full <span class="tex">I_d</span> all the time.</li>
+    <li><strong>DC in the transformer:</strong> each phase current has the average <span class="tex">I_d/3</span>. This DC magnetizes the core in one direction and pushes it into saturation, unless a special winding such as a zigzag cancels it.</li>
+    <li><strong>Ripple:</strong> the output moves between <span class="tex">\sqrt2\cdot231 = 327</span> V and half of that. The difference is 163 V at 150 Hz.</li>
+    </ul>
+    <p>The bridge on the next slides removes all three problems with three more diodes.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">also called 6-pulse rectifier</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://2.bp.blogspot.com/-cumirN3mjC0/UiVln-LDtTI/AAAAAAAAALw/f9hwfKSzZb0/s640/3-Phase-Bridge-Rectifier1.jpg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:1140px"><a class="credit" href="http://2.bp.blogspot.com/-cumirN3mjC0/UiVln-LDtTI/AAAAAAAAALw/f9hwfKSzZb0/s640/3-Phase-Bridge-Rectifier1.jpg" target="_blank" rel="noopener">2.bp.blogspot.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Industrial modules contain all six diodes. Count the terminals: three for the AC lines and two for DC. The symbol printed on the label shows the same circuit as the next slide.</p>
+    <p><em>Six-pulse</em> means that the output voltage has six equal pulses in each line period. The metal base goes on a heat sink and is electrically insulated from the diodes.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_full_bridge.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three diodes with joined cathodes (<span class="tex">D_1, D_3, D_5</span>) form the upper group, three with joined anodes (<span class="tex">D_4, D_6, D_2</span>) the lower group. Two diodes conduct in series with the load: one of each group. No neutral wire is needed.</p>
+    <p>The numbers follow the order in which the diodes start to conduct: 1, 2, 3, 4, 5, 6, one every 60°. That is why <span class="tex">D_4</span> sits below <span class="tex">D_1</span>: the two diodes of a leg are three steps apart.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Ignore Ls and redraw</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_full_bridge2.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Without <span class="tex">L_s</span> the bridge becomes two half-wave rectifiers in series.</p>
+    <ul>
+    <li>The upper group connects <span class="tex">P</span> to the highest phase voltage: <span class="tex">v_{Pn} = \max(v_{an},v_{bn},v_{cn})</span>.</li>
+    <li>The lower group connects <span class="tex">N</span> to the lowest: <span class="tex">v_{Nn} = \min(v_{an},v_{bn},v_{cn})</span>.</li>
+    <li>The output is the difference, <span class="tex">v_d = v_{Pn} - v_{Nn}</span>.</li>
+    </ul>
+    <p>The neutral point <span class="tex">n</span> is only a reference for the voltages. No current flows in it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Can you draw the voltage and current waveforms?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_diode_voltage.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The thick upper line is <span class="tex">v_{Pn}</span> and the thick lower line is <span class="tex">v_{Nn}</span>. The colour shows which phase is connected.</p>
+    <p>Take <span class="tex">\omega t = 0</span>. Phase <span class="tex">a</span> is the highest and phase <span class="tex">b</span> the lowest, so <span class="tex">D_1</span> and <span class="tex">D_6</span> conduct and <span class="tex">v_d = v_{an}-v_{bn} = v_{ab}</span>. Phase <span class="tex">a</span> keeps the upper group for 120°. In the middle of this time the lower group changes from <span class="tex">b</span> to <span class="tex">c</span>.</p>
+    <p>The upper and lower groups never change at the same instant. They take turns every 60°.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Can you draw the voltage and current waveforms?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_diode_voltage2.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The distance between the two envelopes is <span class="tex">v_d</span>, drawn below. It consists of the peaks of the line-to-line voltages <span class="tex">v_{ab}, v_{ac}, v_{bc}, v_{ba}, v_{ca}, v_{cb}</span>, 60° each.</p>
+    <p>The shaded area A is one pulse, from <span class="tex">-\pi/6</span> to <span class="tex">\pi/6</span> around the peak of <span class="tex">v_{ab} = \sqrt2V_{LL}\cos\omega t</span>. The average <span class="tex">V_{d0}</span> is this area divided by its width <span class="tex">\pi/3</span>. At the edges the voltage is <span class="tex">\cos30° = 0.866</span> of the peak, so the ripple is small even without any filter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Average voltage? <span data-step="1">: Twice the half-wave rectifier value</span></p>
+      <p class="t1" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{ \pi} V_{ph}</span></p>
+      <p class="t2" data-step="1">or</p>
+      <p class="t1" data-step="2"><span class="tex">V_{dc}= \dfrac{3\sqrt{2}}{ \pi} V_{l-l} = 1.35 V_{l-l}</span></p>
+      <p class="t2" data-step="2">=540 Vdc for a 400 V grid</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two half-wave groups in series give twice the half-wave value. You can also integrate one pulse of the line-to-line voltage directly:</p>
+    <p><span class="tex d">V_{dc} = \frac{3}{\pi}\int_{-\pi/6}^{\pi/6}\sqrt2V_{l-l}\cos\theta\,d\theta = \frac{3\sqrt2}{\pi}V_{l-l} = 1.35\,V_{l-l}</span></p>
+    <p>Both formulas agree since <span class="tex">V_{l-l} = \sqrt3V_{ph}</span>. For 400 V the result is 540 V.</p>
+    <p>Remember 540 V: it is the typical DC link voltage of a motor drive on a 400 V grid. A drive without load charges its capacitor to the peak, 566 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Output voltage waveforms</p>
+      <p class="t1"><a href="../../shared/interactive/three_phase_rectifier_explorer.html" target="_blank" rel="noopener">Try Yourself</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_full.svg" alt="3-Phase Full Wave (Bridge) Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The plot shows the six line-to-line voltages: <span class="tex">v_{ab}, v_{bc}, v_{ca}</span> and their negatives. The output is the upper envelope of all six, so you only see the top 60° of each curve.</p>
+    <p>Trace the envelope and write the conducting pair for each pulse. In the order of the pulses the pairs are 6-1, 1-2, 2-3, 3-4, 4-5, 5-6. Each diode appears in two pulses that follow each other, so it conducts for 120°.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Full Wave (Bridge) Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>3-Phase Full Wave (Bridge) Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_rectifier_explorer.html?embed" title="3-Phase Full Wave (Bridge) Rectifier" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Step through one period and watch the current path in the circuit. At each step only one of the two diodes changes, and the output moves to the next line-to-line voltage.</p>
+    <p>Use the switch between half-wave and full bridge: the average doubles from 270 V to 540 V, the ripple falls from 163 V to 76 V and its frequency rises from 150 Hz to 300 Hz. The line current becomes symmetrical, so the DC bar in the spectrum disappears.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What about the current waveforms?">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>What about the current waveforms?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_diode_current.svg" alt="What about the current waveforms?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With a constant load current, each phase current has three levels.</p>
+    <ul>
+    <li><span class="tex">+I_d</span> for 120°, while its upper diode conducts.</li>
+    <li><span class="tex">-I_d</span> for 120°, while its lower diode conducts.</li>
+    <li>0 for two gaps of 60°, while the other two phases carry the current.</li>
+    </ul>
+    <p>Compare the three plots at any instant: one current is <span class="tex">+I_d</span>, one is <span class="tex">-I_d</span> and one is zero. The sum is always zero, so no neutral wire is needed. The current of phase <span class="tex">a</span> is centered on the peak of <span class="tex">v_{an}</span>, so the fundamental is in phase with the voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What about the current waveforms?">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>What about the current waveforms?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">What are the differences wrt single phase?</p>
+      <p class="t2" data-step="1">No 3rd order harmonics!</p>
+      <p class="t2" data-step="1">Phase currents cancel each other, zero neutral line current.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_diode_current2.svg" alt="What about the current waveforms?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>No third harmonic.</strong> The 60° gaps remove it. The coefficient is <span class="tex">\dfrac{4I_d}{h\pi}\cos\dfrac{h\pi}{6}</span>, which is zero for <span class="tex">h = 3, 9, 15</span>. There is also a circuit reason: third harmonics are equal in all three phases, and without a neutral they have no return path. The orders <span class="tex">6k\pm1</span> remain, that is 5, 7, 11, 13.</p>
+    <p>The numbers: <span class="tex">I_s = \sqrt{2/3}\,I_d = 0.816I_d</span> and <span class="tex">I_{s1} = \dfrac{\sqrt6}{\pi}I_d = 0.78I_d</span>. So <span class="tex">DF = 3/\pi = 0.955</span> and</p>
+    <p><span class="tex d">THD = \sqrt{\frac{\pi^2}{9}-1} = 31.1\,\%</span></p>
+    <p>against 48.3 % for the single-phase bridge.</p>
+  </aside>
+</section>
+<section class="slide" data-title="Harmonics of the Line Current, live">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>Harmonics of the Line Current, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a10_fourier.html?embed&amp;shape=three" title="Harmonics of the Line Current, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page starts with the three-phase current. With the harmonics 1, 5 and 7 you already recognize the shape with its 60° gaps.</p>
+    <p>Switch to single phase and back. The bars at 3, 9 and 15 vanish, while the others keep the same height relative to the fundamental: 1/5, 1/7, 1/11. The THD therefore falls from 48.3 % to 31.1 %.</p>
+    <p>The lowest harmonic is now the fifth, at 250 Hz. A filter for it is smaller than one for 150 Hz.</p>
+  </aside>
+</section>
+<section class="slide" data-title="Comparison of Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>Comparison of Rectifiers</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <table class="tb"> <thead> <tr> <th>Type</th> <th>Vout</th> <th><span class="tex">\Delta</span>Vout</th> <th><span class="tex">f_{ripple}</span></th> </tr> </thead> <tbody> <tr> <td><strong>Single Phase</strong></td> <td><span class="tex">\dfrac{2\sqrt{2}}{\pi}V_{ph}</span> = 207 V</td> <td><span class="tex">\sqrt{2} V_{ph} = 325 V</span></td> <td>100 Hz</td> </tr> <tr> <td><strong>3-phase Half-wave</strong></td> <td><span class="tex">\dfrac{3\sqrt{2}}{2\pi}V_{l-l}</span> = 270 V</td> <td><span class="tex">\dfrac{\sqrt{2}}{2} V_{ph} = 162.5 V</span></td> <td>150 Hz</td> </tr> <tr> <td><strong>3-phase Full Bridge</strong></td> <td><span class="tex">\dfrac{3\sqrt{2}}{\pi}V_{l-l}</span> = 540 V</td> <td><span class="tex">( 1-\frac{\sqrt{3}}{2}) \sqrt{2}V_{l-l} = 75.8 V</span></td> <td>300 Hz</td> </tr> </tbody> </table>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table uses a 400 V grid with 230 V per phase. <span class="tex">\Delta V_{out}</span> is the peak-to-peak ripple.</p>
+    <ul>
+    <li><strong>Single phase:</strong> 207 V, and the output falls to zero twice per period, so the ripple equals the peak, 325 V.</li>
+    <li><strong>Half-wave:</strong> 270 V, ripple 163 V at 150 Hz.</li>
+    <li><strong>Full bridge:</strong> 540 V, ripple 76 V at 300 Hz.</li>
+    </ul>
+    <p>Look at the relative ripple: 157 %, 60 % and 14 % of the average. In addition the frequency rises, and an LC filter attenuates with the square of the frequency. The three-phase bridge therefore needs only a small filter, or none.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation in 3-Phase Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>Commutation in 3-Phase Rectifiers</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_full_bridge.svg" alt="Commutation in 3-Phase Rectifiers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now we bring back the line inductance <span class="tex">L_s</span>. The phase current cannot jump from <span class="tex">I_d</span> to zero, so when one diode takes over from another, both conduct for the angle <span class="tex">u</span>.</p>
+    <p>The difference from the single-phase bridge: only <em>one</em> group commutates at a time. The third diode, in the other group, goes on conducting. So three diodes conduct during the commutation, and the output is not short-circuited. The output voltage dips but does not fall to zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation in 3-Phase Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>Commutation in 3-Phase Rectifiers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_commutation1.svg" alt="Commutation in 3-Phase Rectifiers" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1"><a href="../../shared/interactive/three_phase_rectifier_explorer.html" target="_blank" rel="noopener">Try Yourself</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">D_5</span> hands over to <span class="tex">D_1</span> while <span class="tex">D_6</span> carries <span class="tex">I_d</span>. The two conducting diodes connect phases <span class="tex">a</span> and <span class="tex">c</span>, and the voltage <span class="tex">v_{comm} = v_{an}-v_{cn}</span> drives a loop current <span class="tex">i_u</span> through both inductors. So <span class="tex">i_a = i_u</span> rises and <span class="tex">i_c = I_d - i_u</span> falls. Their sum is always <span class="tex">I_d</span>.</p>
+    <p>The loop contains two inductors:</p>
+    <p><span class="tex d">v_{comm} = 2L_s\frac{di_u}{dt}</span></p>
+    <p>With <span class="tex">v_{comm} = \sqrt2V_{LL}\sin\omega t</span>, integration up to <span class="tex">i_u = I_d</span> gives</p>
+    <p><span class="tex d">\cos u = 1-\frac{2\omega L_sI_d}{\sqrt2V_{LL}}</span></p>
+    <p>For 400 V, 2 mH and 40 A: <span class="tex">\cos u = 0.911</span>, <span class="tex">u = 24.3°</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation in 3-Phase Rectifiers">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>Commutation in 3-Phase Rectifiers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_commutation2.svg" alt="Commutation in 3-Phase Rectifiers" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1"><a href="../../shared/interactive/three_phase_rectifier_explorer.html" target="_blank" rel="noopener">Try Yourself</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>During <span class="tex">u</span> the terminal <span class="tex">P</span> is connected to both phases through equal inductors, so it sits in the middle: <span class="tex">v_{Pn} = \tfrac12(v_{an}+v_{cn})</span>. Without <span class="tex">L_s</span> it would follow <span class="tex">v_{an}</span>. The difference is <span class="tex">v_{an} - v_{Pn} = \tfrac12v_{comm} = L_s\,di_u/dt</span>, the voltage across the inductor of phase <span class="tex">a</span>.</p>
+    <p>The green area is therefore</p>
+    <p><span class="tex d">A_u = \int_0^u \omega L_s\frac{di_u}{d(\omega t)}\,d(\omega t) = \omega L_sI_d</span></p>
+    <p>The lower group loses the same area 60° later. There are six such areas per period.</p>
+  </aside>
+</section>
+<section class="slide" data-title="Commutation, live">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>Commutation, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_rectifier_explorer.html?embed&amp;Ls=2&amp;Id=40&amp;wt=36" title="Commutation, live" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page starts with 2 mH and 40 A, in the middle of a commutation. <span class="tex">D_1</span>, <span class="tex">D_5</span> and <span class="tex">D_6</span> conduct. The average falls from 540.2 V to 516.2 V, a loss of 24 V.</p>
+    <ul>
+    <li>Increase <span class="tex">I_d</span>: the notches widen and the average falls in proportion.</li>
+    <li>Watch the phase current: the vertical edges become curves, and the THD falls from 31 % to about 22 %.</li>
+    <li>Set <span class="tex">L_s = 0</span> to return to the ideal case.</li>
+    </ul>
+    <p>The notches also appear in the line voltage, where other equipment sees them.</p>
+  </aside>
+</section>
+<section class="slide" data-title="Average Voltage">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Diode Rectifiers</b></div><h2>Average Voltage</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Without Commutation</h3>
+      <p class="t2"><span class="tex">V_{dc}= \dfrac{3\sqrt{2}}{ \pi} V_{l-l} = 1.35 V_{l-l}</span></p>
+      <h3 data-step="1">With Commutation</h3>
+      <p class="t2" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{2}}{ \pi} V_{l-l} - \dfrac{3}{\pi}\omega L_s I_d</span></p>
+      <p class="t2" data-step="1"><a href="http://www.ehu.eus/electronica-industrial/ElectronicaIndustrial_Automatica/apuntes/overlap1.pdf" target="_blank" rel="noopener">More info</a></p>
+      <p class="t2" data-step="1"><a href="../../shared/interactive/three_phase_rectifier_explorer.html?Ls=2&amp;Id=40" target="_blank" rel="noopener">Try simulation with commutation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One area <span class="tex">A_u = \omega L_sI_d</span> is lost in every 60°, an interval of <span class="tex">\pi/3</span>. The loss in the average is</p>
+    <p><span class="tex d">\Delta V_d = \frac{\omega L_sI_d}{\pi/3} = \frac{3}{\pi}\omega L_sI_d</span></p>
+    <p><strong>Example:</strong> 400 V, 50 Hz, 2 mH, 40 A give <span class="tex">\omega L_s = 0.628</span> Ω and <span class="tex">\Delta V_d = 24</span> V, so <span class="tex">V_{dc} = 516</span> V.</p>
+    <p>Compare with the single-phase bridge, where the loss is <span class="tex">\dfrac{2}{\pi}\omega L_sI_d</span> of a much smaller voltage. As before, the rectifier behaves like a DC source with an internal resistance, here <span class="tex">3\omega L_s/\pi</span>, which lowers the voltage but produces no heat.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE463 · Three Phase Diode Rectifiers</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee463_three_phase_diode_rectifiers.html">keysan.me/presentations/ee463_three_phase_diode_rectifiers.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE463 Static Power Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

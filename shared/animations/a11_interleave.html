@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interleaving: the ripples cancel</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// N buck phases, shifted by Ts/N. Ripple currents in units of Vd Ts / L, average phase current = total / N.
+const mod = (a) => ((a % 1) + 1) % 1, col = ['#cf0a2c', '#1f4e9c', '#2e7d32', '#d97706'];
+const tri = (x, D) => (mod(x) < D ? -.5 + mod(x) / D : .5 - (mod(x) - D) / (1 - D)) * D * (1 - D);
+const sumRip = (D, N) => { const m = Math.min(N - 1, Math.floor(N * D + 1e-9)); return N * (D - m / N) * ((m + 1) / N - D); };   // peak to peak, units Vd Ts/L
+Anim({
+  w: 1000, h: 425, speed: 1,
+  controls: { N: { label: 'Phases', options: { 1: '1', 2: '2', 3: '3', 4: '4' }, value: '2' }, D: ['Duty cycle D', .1, .9, .01, .36, ''] },
+  draw(g, T, p) {
+    const { C } = g, N = +p.N, D = p.D, X = 95, W = 470, u = (T / 4) % 2, sc = .42, a = g.axes(X, 30, W, 120, [0, 2], [-.17, .17], '', ''), b = g.axes(X, 190, W, 120, [0, 2], [-.17, .17], '', '');
+    let s = (x) => { let v = 0; for (let k = 0; k < N; k++) v += tri(x - k / N, D); return v; };
+    for (let k = 0; k < N; k++) { b.plot((x) => tri(x - k / N, D), col[k], 2.6, 0, 2, 800); b.dot(u, tri(u - k / N, D), col[k]); const y = 338 + k * 21; const q = []; for (let i = 0; i <= 800; i++) { const x = 2 * i / 800; q.push([X + x / 2 * W, y + (mod(x - k / N) < D ? 0 : 13)]); } g.line(q, col[k], 2.4); g.text('S_' + (k + 1), X - 10, y + 7, { math: true, size: 18, align: 'right', color: col[k] }); if (mod(u - k / N) < D) g.circle(X + u / 2 * W, y, 5, col[k]); }
+    a.plot(s, C.ink, 3.2, 0, 2, 1000); a.dot(u, s(u), C.ink); g.line([[a.X(u), 30], [a.X(u), 338 + 21 * N]], C.grey, 1.2, [5, 5]); g.text('sum', X - 10, 62, { size: 18, align: 'right' }); g.text('ripple', X - 10, 82, { size: 18, align: 'right' }); g.text('i_{Lk}', X - 10, 222, { math: true, size: 20, align: 'right' }); g.text('ripple', X - 10, 246, { size: 18, align: 'right' }); 
+    const c = g.axes(660, 60, 290, 290, [0, 1], [0, .28], 'D', ''); g.text('ripple of the total current / (V_dT_s/L)', 800, 32, { size: 18, align: 'center' }); for (let k = 1; k <= 4; k++) c.plot((d) => sumRip(d, k), k === N ? C.ink : C.light, k === N ? 3.2 : 1.6); c.dot(D, sumRip(D, N), C.red); c.cursor(D); for (const d of [.25, .5, .75, 1]) c.tick(d, String(d)); g.text('0.25', 652, c.Y(.25), { size: 15, align: 'right' }); g.text('1 phase', c.X(.5), c.Y(.25) - 14, { size: 16, align: 'center', color: N === 1 ? C.ink : C.grey });
+  },
+  info: (p) => { const N = +p.N, D = p.D, r = sumRip(D, N), one = D * (1 - D); return N === 1 ? 'One phase: the capacitor receives the full inductor ripple.' : `${N} phases shifted by ${360 / N}°: the ripple of the sum is <b>${(100 * r / one).toFixed(0)} %</b> of one phase's ripple, at <b>${N} f<sub>s</sub></b>. It vanishes at D = ${Array.from({ length: N - 1 }, (_, k) => (k + 1) + '/' + N).join(', ')}.`; },
+});
+</script>
+</body>
+</html>

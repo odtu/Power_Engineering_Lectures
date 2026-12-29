@@ -1,0 +1,311 @@
+## 2. Background Information Reading Material
+Start with *Vector Control for Dummies* and *Space Vector PWM* from switchcraft.org: many figures of this lecture come from there. The TI application note is a good second text with the equations and the structure of the software. The NXP manual shows a complete sensorless design. While you read, watch the definitions: texts differ in the factor of the Clarke transformation (2/3 or $\sqrt{2/3}$) and in the axis from which the angle is counted.
+
+## 3. Three Phase AC
+Each coloured curve is the MMF of one phase along the air gap at one instant, the horizontal axis is the position. A phase winding always has its maximum at the same place, so each coloured wave only swells, shrinks and changes sign. It stands still in space.
+
+The black curve is the sum. It keeps its height, 1.5 times the amplitude of one phase, and it travels along the air gap. For the phase order a, b, c:
+
+$$\cos\omega t\cos\theta+\cos(\omega t-120^\circ)\cos(\theta-120^\circ)+\cos(\omega t+120^\circ)\cos(\theta+120^\circ) = \tfrac32\cos(\omega t-\theta)$$
+
+## 4. Three Phase AC: Rotating MMF
+A sinusoidal wave in space can be drawn as one arrow. Its direction is the place of the maximum and its length is the amplitude. This is a space vector. Do not confuse it with a phasor, which describes a variation in time.
+
+Each phase gives an arrow along its own axis, at 0°, 120° and 240°, whose length changes with the current of the phase. The vector sum has constant length 1.5 and turns with the angular frequency of the currents. One rotating vector contains the whole information about three alternating currents. This is the basis of field oriented control.
+
+## 5. Three Phase AC: Rotating MMF
+Both views together: vectors on the left, distributions along the air gap on the right. The black vector points to the angle at which the black curve has its maximum. When the vector turns by 30°, the wave moves by 30°.
+
+Take one instant and check it. If the current of phase a is at its positive peak, the others are at $-\frac12$. The arrow of a has length 1. The arrows of b and c point against their own axes and each adds $\frac12\cos60^\circ = \frac14$ in the direction of a. The sum is $1+\frac14+\frac14 = 1.5$.
+
+## 6. Fundamental Idea of all AC Machines
+The picture is no longer available. It showed a donkey that follows a carrot held in front of it on a stick. The rider moves with the donkey, so the carrot always keeps its distance and the donkey keeps going.
+
+The rotor is the donkey and the stator field is the carrot. The rotor field tries to align with the stator field:
+
+$$T = k\,\phi_r\,I_s\sin\delta$$
+
+At $\delta = 0$ there is no torque, the carrot is reached. At 180° there is none either. The pull is strongest at 90°. Field oriented control measures the rotor position and moves the stator field with it, so that the angle remains 90° at every speed and load. With V/f control the carrot moves at a fixed speed, and the angle adjusts itself to the load.
+
+## 7. Current vector and torque, live
+The rotor turns with its d axis on the north pole. The red arrow is the current vector.
+
+- Change $\delta$ and read the torque: 100 percent at 90°, 50 percent at 30° and at 150°, zero at 0° and 180°.
+- Watch the right side. The three phase currents alternate, but $i_d$ and $i_q$ are constant while the current vector turns with the rotor. Only $i_q$ appears in the torque.
+- Let the current turn faster than the rotor. Now $\delta$ changes all the time and the torque alternates with zero average.
+
+## 8. Some Useful Mathematical Tools
+Controlling three alternating currents directly is inconvenient. The references are sine waves, a PI controller always lags behind them, and the three currents depend on each other.
+
+- The **Clarke** transformation describes the three currents by a vector with two components. The number of variables falls from three to two.
+- The **Park** transformation looks at this vector from a frame that turns with the rotor field. The alternating quantities become constant.
+
+After both steps the ac machine looks like a dc machine to the controller. Nothing changes in the machine itself, only the point of view.
+
+## 9. Clarke Transformation
+Three axes at 120° in a plane are more than necessary, because every vector in a plane has only two independent components. The $\alpha$ axis is placed on the axis of phase a, the $\beta$ axis 90° ahead of it.
+
+**Click 1:** in a motor without neutral wire the sum of the currents is zero. The third current contains nothing new: $I_c = -(I_a+I_b)$. A drive therefore needs only two current sensors. If a neutral wire is connected, the sum can differ from zero, and a third variable, the zero sequence component, must be added.
+
+## 10. Clarke Transformation
+On the left the three currents are drawn along their own axes, one after the other. At this instant $i_c$ is negative, so its arrow points away from the c axis. The sum is 1.5 times longer than the peak value of a phase current. The factor $\frac23$ corrects this, so that the vector $\vec i_s$ has the amplitude of the phase currents.
+
+On the right the same vector is described by two components. For balanced currents
+
+$$i_\alpha = i_a,\qquad i_\beta = \frac{i_a+2i_b}{\sqrt3}$$
+
+The original picture is no longer available; this figure replaces it.
+
+## 11. Clarke Transformation
+Each row is a projection. The first row projects the three axes on $\alpha$: $\cos0^\circ = 1$, $\cos120^\circ = -\frac12$, $\cos240^\circ = -\frac12$. The second row projects them on $\beta$: $0$, $\frac{\sqrt3}{2}$, $-\frac{\sqrt3}{2}$.
+
+Test with a peak in phase a: $i_a = 10$, $i_b = i_c = -5$. Then $i_\alpha = \frac23(10+2.5+2.5) = 10$ and $i_\beta = 0$. The amplitude is preserved.
+
+The factor $\frac23$ keeps amplitudes. The power must then be calculated with $P = \frac32(v_\alpha i_\alpha+v_\beta i_\beta)$. With the factor $\sqrt{2/3}$ the power has no factor $\frac32$, but the amplitudes change. Never mix the two in one calculation.
+
+## 12. Park Transformation
+- **Click 1:** the $\alpha\beta$ frame is fixed to the stator, so the current vector still turns in it and its components alternate. Now attach the axes to the rotor field.
+- **Click 2:** vector and axes turn with the same speed. Seen from these axes the vector stands still and has two constant components. A PI controller brings the error of a constant signal to zero, which it cannot do for a sine wave.
+- **Click 3:** the way back needs the same angle. The rotor position is therefore used twice, for the transformation of the measured currents and for the inverse transformation of the voltages. An error in the angle spoils both.
+
+## 13. Park Transformation
+On the left the two components in the stationary frame: sine waves with 90° between them. On the right the same current in the rotating frame: two constant values, $i_q$ for the torque and $i_d$ for the flux.
+
+The frequency has disappeared from the picture. It has not been lost, it is contained in the angle $\theta$ of the frame. A change of the torque appears on the right as a step of $i_q$, while on the left amplitude and phase of both waves change.
+
+Note the order of the waves on the left: the $\beta$ component reaches its peak a quarter period before $\alpha$. With the usual axes this belongs to a vector that turns clockwise. For the positive direction $\alpha$ comes first.
+
+## 14. Park Transformation
+**Click 1 and 2:** the formulas are the projections of $I_\alpha$ and $I_\beta$ on two axes that are turned by $\theta$. **Click 3** shows them: $d$ lies at the angle $\theta$ from $\alpha$, $q$ is 90° ahead of $d$.
+
+Check with simple cases. For $\theta = 0$ you get $I_d = I_\alpha$ and $I_q = I_\beta$, the frames coincide. For $\theta = 90^\circ$ you get $I_d = I_\beta$ and $I_q = -I_\alpha$.
+
+If the current vector has the amplitude $\hat I$ and turns with the frame, $I_\alpha = \hat I\cos(\theta+\delta)$ and $I_\beta = \hat I\sin(\theta+\delta)$. Inserted into the formulas this gives $I_d = \hat I\cos\delta$ and $I_q = \hat I\sin\delta$, two constants.
+
+## 15. Reference Frames
+The three descriptions of the same current side by side, with the axes above and the signals below:
+
+- three sine waves shifted by 120° on three fixed axes,
+- two sine waves shifted by 90° on two fixed axes, with $I_\alpha = I_a$,
+- two constant values on two turning axes.
+
+The length of the vector is the same in all three: $\hat I = \sqrt{I_\alpha^2+I_\beta^2} = \sqrt{I_d^2+I_q^2}$. This is a useful test for a control program. If the lengths differ, a factor or a sign in the transformation is wrong.
+
+## 16. Clarke and Park Transformations
+The animation shows the same vector three times. In the upper row it is composed of the three phase values, in the middle row of $\alpha$ and $\beta$, and in the lower row of $d$ and $q$.
+
+Compare the last two rows. The vector turns in both. In the middle row its shadows on the fixed axes swing up and down. In the lower row the axes turn together with the vector, so the shadows keep their length and the curves are straight lines.
+
+## 17. Clarke and Park transformations, live
+- Press *a b c*, *α β* and *d q* to see the same vector composed in three ways.
+- Move the angle between the current and the d axis. $i_d$ and $i_q$ change, but they stay constant in time. At 90° all of the current is $i_q$.
+- Set the frame speed to 0. The frame stands still, and $d$ and $q$ alternate just like $\alpha$ and $\beta$.
+- Set it to 90 or 110 percent. The components alternate slowly, with the difference between current frequency and frame speed. In a real drive such a slow oscillation of $i_d$ and $i_q$ is a sign that the angle does not follow the rotor.
+
+## 18. Torque and Flux Control
+The frame is aligned with the rotor flux, so the two components have separate meanings.
+
+- **$I_d$** lies along the flux and changes its size, like the field current of a dc motor.
+- **$I_q$** is perpendicular to the flux and produces torque, like the armature current:
+
+$$T = \frac32\,p\,\lambda\,I_q$$
+
+In a motor with surface magnets the flux already exists. Then $I_d = 0$ is the normal reference, and a negative $I_d$ is used only for field weakening at high speed. In an induction motor the flux must be produced by $I_d$. It follows slowly, with the rotor time constant, so $I_d$ is kept constant and the torque is changed through $I_q$, which acts immediately.
+
+## 19. Inverse Transforms
+The controllers calculate in the $dq$ frame and their results are two constant voltages $V_d$ and $V_q$. The inverter has three legs and needs three alternating references. So the way must be gone back: first inverse Park, from the turning to the fixed axes, then inverse Clarke, from two axes to three phases.
+
+The inverse Park transformation creates the sine waves. The amplitude comes from $V_d$ and $V_q$, the frequency and phase come from the measured angle $\theta$. This is why no oscillator is needed in the drive.
+
+## 20. Inverse Park Transform
+The inverse rotation is the same matrix with the opposite sign of the angle. Since $\cos(-\theta) = \cos\theta$ and $\sin(-\theta) = -\sin\theta$, only the signs of the sine terms change.
+
+Check by inserting: $I_\alpha = I_d\cos\theta-I_q\sin\theta$ with $I_d = I_\alpha\cos\theta+I_\beta\sin\theta$ and $I_q = I_\beta\cos\theta-I_\alpha\sin\theta$ gives $I_\alpha(\cos^2\theta+\sin^2\theta) = I_\alpha$.
+
+Example: $I_d = 0$, $I_q = 10$ A. Then $I_\alpha = -10\sin\theta$ and $I_\beta = 10\cos\theta$. The current vector is always 90° ahead of the rotor.
+
+## 21. Inverse Clarke Transform
+Each phase value is the projection of the vector on the axis of this phase. Phase a lies on $\alpha$, so $i_a = i_\alpha$. The b axis is at 120°, with $\cos120^\circ = -\frac12$ and $\sin120^\circ = \frac{\sqrt3}{2}$. The c axis is at 240°, where the sine changes its sign.
+
+The three results always add up to zero, as they must: $1-\frac12-\frac12 = 0$ for $\alpha$ and $\frac{\sqrt3}{2}-\frac{\sqrt3}{2} = 0$ for $\beta$.
+
+No factor $\frac23$ appears here. It belongs to the forward transformation with constant amplitude.
+
+## 22. Whole Workflow
+Read the chain from left to right and look at the small signals above it. Three measured alternating currents become two by Clarke and two constant values by Park. The control process compares them with the references $i_q^*$ and $i_d^*$. Inverse Park and inverse Clarke turn the result into three alternating signals, and the modulation produces the pulses for the inverter.
+
+All control takes place in the middle, where the signals are constant. The step in the middle diagram is a change of the reference; the amplitudes to the right of it change accordingly.
+
+The whole chain is calculated once in every switching period, typically every 50 to 200 µs.
+
+## 23. Classical Vector Control Diagram
+Two identical loops. Red is the flux axis, blue the torque axis. In each one the measured current is subtracted from the reference, and a PI controller gives the voltage. The integral part removes the steady error completely, since the signals are constant.
+
+The lower path is the measurement: two phase currents, Clarke, Park. The upper path is the action: inverse Park, space vector PWM, inverter. The angle $\theta$ enters both Park blocks.
+
+The two axes are not fully independent. In the machine equations a term $\omega L_qi_q$ appears in the d axis, and $\omega L_di_d$ with the back-emf in the q axis. Good drives calculate these terms and add them to the PI outputs. This is called decoupling.
+
+## 24. Vector Control in PMSM
+Three loops are nested. The inner current loops are the fastest. Around them lies the speed loop, whose output is the torque current $i_{qref}$, and outside the position loop, whose output is the speed reference. Each outer loop must be clearly slower than the one inside, roughly by a factor of 5 to 10.
+
+$i_{dref} = 0$: the magnets provide the flux, so every ampere is used for torque.
+
+One absolute encoder supplies the whole system. Its angle $\alpha$ closes the position loop, its derivative closes the speed loop, and it is used in both Park blocks. For the Park blocks the mechanical angle must be multiplied by the number of pole pairs, and the zero of the encoder must be aligned with the d axis. A wrong offset is the classical error at commissioning.
+
+## 25. Vector Control in Induction Motors
+The structure is the same, with one difficulty: the rotor flux turns faster than the rotor, by the slip frequency. The rotor position alone does not give the angle of the frame.
+
+The indirect method calculates the slip from the current references:
+
+$$\omega_{sl} = \frac{R_r}{L_r}\,\frac{L_m\,i_q^*}{\psi_r^*},\qquad \theta_e = \int(p\,\omega_r+\omega_{sl})\,dt$$
+
+The flux needs current too: $i_d^* = \psi_r^*/L_m$. The torque reference gives $i_q^*$.
+
+The weak point is the rotor resistance. It rises by up to about 50 percent when the rotor becomes hot. The calculated slip is then wrong, the frame leaves the flux axis, and torque and flux influence each other.
+
+The original picture is no longer available. This figure shows the usual indirect scheme.
+
+## 26. SVPWM
+The inverter can produce only eight switching patterns: six active vectors $U_1$ to $U_6$ at the corners of a hexagon, and two zero vectors $U_7$, $U_8$ in the centre. The reference vector lies somewhere between them.
+
+**Click 2:** within each switching period the inverter uses the two neighbours of the reference for a part of the time and a zero vector for the rest. On average the motor sees the reference. In the figure the reference is in sector 3, so $U_3$ and $U_4$ are used, and the dashed lines show the two parts.
+
+Watch the names. Here the vectors are numbered in the order of their angle. From the next slides on the number is the binary value of the switching state, so $v_1$, $v_3$, $v_2$, $v_6$, $v_4$, $v_5$ follow each other.
+
+## 27. Two-Level Inverter
+The circuit from left to right: mains, six-pulse diode rectifier, dc link capacitor, inverter with six transistors, motor. The motor is shown as three branches with inductance and resistance that meet at the star point.
+
+The legs are drawn in the order W, V, U. This order is also used in the binary numbers: the first digit belongs to W, the last to U. A digit 1 means that the upper transistor is on and the terminal is connected to the positive rail.
+
+The transistors are drawn without antiparallel diodes. In a real inverter each one has a diode, otherwise the inductive motor current would have no path when a transistor turns off.
+
+## 28. Voltage Vectors
+Each leg has two allowed states, so three legs give $2^3 = 8$ combinations. The states with both transistors of a leg **closed** are forbidden, because they short-circuit the dc link.
+
+Each combination gives a voltage vector. With 001 only terminal U is at the positive rail. The vector points along the axis of phase U, at 0°. With 010 it points along V, at 120°, with 100 along W, at 240°. With two terminals high the vector is the sum of two axes: 011 lies between U and V, at 60°.
+
+With 000 and 111 all terminals have the same potential. The line voltages are zero, and so is the vector. All active vectors have the same length, $\frac23V_{DC}$ with the amplitude-preserving Clarke factor.
+
+## 29. For example: V_4: 100
+W is connected to the positive rail, V and U to the negative rail. The current $i_w$ flows from the capacitor into the motor through W, divides at the star point, and returns through V and U.
+
+The impedance of one branch is in series with two in parallel. The voltage divides as $\frac23$ to $\frac13$: $v_W = +\frac23V_{DC}$, $v_U = v_V = -\frac13V_{DC}$. The vector points along the axis of W, at 240°.
+
+The switches show the voltage state. The direction of the real current in a running motor depends on the load angle, and a part of the current may flow through the diodes.
+
+## 30. For example: V_5: 101
+W and U are at the positive rail, V at the negative rail. The currents $i_w$ and $i_u$ enter the motor and return together as $i_v$ through leg V.
+
+Now two branches in parallel are in series with one: $v_U = v_W = +\frac13V_{DC}$, $v_V = -\frac23V_{DC}$. The vector points opposite to the axis of V, at $120^\circ+180^\circ = 300^\circ$. It has the same length as $V_4$.
+
+Compare 101 with its complement 010. All switches are reversed, and so is the vector.
+
+The original picture is no longer available; this one follows the style of the previous slide.
+
+## 31. Voltage Vectors
+The table can be derived without calculation. One digit equal to 1: the vector points in the positive direction of this phase. Two digits equal to 1: it points in the negative direction of the phase whose digit is 0. All digits equal: zero vector.
+
+Ordered by angle the sequence is 001, 011, 010, 110, 100, 101. Neighbours differ in exactly one digit, so the change to the next vector needs the switching of only one leg. If you apply these six vectors one after the other for equal times, the result is the six-step square wave operation.
+
+## 32. Switching states and voltage vectors, live
+Let the page step through the states and compare the current path with the hexagon. Then choose *By hand* and set the three legs yourself.
+
+- The coloured arrows are the three phase voltages on their own axes, scaled by $\frac23$. Their sum is the black vector. A negative voltage gives an arrow against the axis.
+- Check a state on paper before you select it. For 110: W and V high, U low, so $v_U = -\frac23V_{DC}$ and the vector points to 180°.
+- Select 000 and then 111. No current is driven by the source, although the terminals are at different rails in the two cases. The difference is the potential of the star point, which jumps by $V_{DC}$.
+
+## 33. Voltage Synthesizing
+The wanted voltage $v_{ref}$ has an angle of 38.3°. No switching state gives this direction. It lies in the first sector, between $v_1$ at 0° and $v_3$ at 60°, so these two neighbours are used.
+
+The percentage describes the length. The largest vector that can be produced at every angle is the radius of the circle inside the hexagon, 0.866 of the length of a basic vector. A length of 91.3 percent is possible if it refers to this circle. Referred to a basic vector it would lie outside the hexagon at this angle, where the limit is about 87.5 percent. The figure draws the circle through the tips, so read it as a sketch of the direction.
+
+## 34. Voltage Synthesizing
+The average over one switching period $T$ must equal the reference:
+
+$$\vec v_{ref} = \frac{T_1}{T}\vec v_1+\frac{T_3}{T}\vec v_3$$
+
+The parallelogram gives the two parts. With the sine rule, and with $m$ as the length relative to a basic vector and $\varphi$ as the angle in the sector:
+
+$$\frac{T_1}{T} = \frac{m\sin(60^\circ-\varphi)}{\sin60^\circ},\qquad \frac{T_3}{T} = \frac{m\sin\varphi}{\sin60^\circ}$$
+
+For $\varphi = 38.3^\circ$ and $m = 0.913\cdot0.866 = 0.791$ the results are 33.8 percent for $v_1$ and 56.6 percent for $v_3$. The remaining 9.7 percent are zero vectors. If the sum of the two exceeds 100 percent, the reference lies outside the hexagon.
+
+The original picture is no longer available; this figure shows the same decomposition.
+
+## 35. PWM Generation
+The left side shows the reference as a vector and as the sum of three phase components. The right side shows how the times are made in practice: three control voltages are compared with one triangular carrier, as in sinusoidal PWM.
+
+The vertical dashed lines mark the crossings. Between two crossings one switching state is active. The control voltages are constant during one carrier period, because the reference moves only little in this short time.
+
+So space vector modulation and carrier modulation are two descriptions of the same process. The difference is only in the shape of the control voltages and in how the zero time is divided.
+
+## 36. PWM Generation
+The numbers belong to a reference at 46°. During half a carrier period the states follow each other as 000, 001, 011, 111, with 26.84, 14, 41.5 and 17.66 percent of the time. The sum is 100 percent.
+
+The bars show the three legs. U is on longest, then V, then W. The state 001 is the interval in which only U is on, 011 the interval in which U and V are on.
+
+The ratio of the two active times gives the direction, their sum gives the length. In the second half of the period the sequence is passed in reverse order, so the pulses are symmetrical about the middle. Symmetrical pulses have fewer harmonics.
+
+## 37. PWM Generation
+The order of the vectors within a period is free, since only the average counts. This order is chosen for the switching losses. From 000 to 001 only leg U switches, from 001 to 011 only V, from 011 to 111 only W. On the way back the same happens in reverse.
+
+Each leg therefore switches on once and off once per period, and it is possible to go to the next period without any extra switching, because each half ends with the zero vector with which the next one begins.
+
+Two zero vectors exist, and this makes the sequence possible: 000 is one step away from vectors with a single 1, and 111 from vectors with two. In every sector the vector with a single 1 comes first after 000.
+
+## 38. PWM Generation
+The animation runs through a whole turn of the reference vector. Watch three things.
+
+- When the vector passes one of the lines of the hexagon, the sector changes and one of the two active vectors is exchanged. At this moment the other one is used for the whole active time.
+- The width of the pulses follows the angle. The leg with the highest control voltage is on longest.
+- The two circuits at the bottom show the two active states with their share of the active time.
+
+The upper circle gives the phase components, the lower one the decomposition into basic vectors. Both describe the same reference.
+
+## 39. Space vector PWM, live
+- With *Space vector* the zero time is divided equally between $v_0$ and $v_7$. The leg references get a flattened top and can reach 115 percent of $V_{DC}/2$ as phase amplitude.
+- Switch to *Sinusoidal* and raise the amplitude above 100 percent. The reference leaves the carrier range and is cut. The same length was possible with space vector modulation.
+- *Third harmonic* reaches the same limit with a different shape.
+- Compare the three methods at 90 percent. The times of the two active vectors are identical, only the division of the zero time differs. The motor therefore gets the same average voltage.
+
+## 40. Multi Level SVPWM
+More levels give more vectors. In the figure each leg has five levels, 0 to 4, so there are $5^3 = 125$ states. Many of them give the same vector: only 61 different points remain, the corners of the small triangles.
+
+The reference vector is composed of the three corners of the small triangle in which it lies. These corners are close, so the voltage steps and the current ripple are small.
+
+The figure shows a method for finding the triangle without a large table. The hexagon is reduced step by step: a smaller hexagon is placed around the reference, its centre is subtracted, and the problem returns to a simple two-level hexagon ($V_{ref}'$ in $H_3$). The redundant states, for example 000, 111 up to 444 in the centre, are used to balance the capacitors.
+
+## 41. Voltage Limits
+The hexagon contains all average vectors that the inverter can make. A sinusoidal output needs a circle, and the largest circle inside the hexagon touches the middle of its sides. Its radius is $\cos30^\circ = 0.866$ of the basic vector.
+
+Now the numbers, with care for the scale. With the amplitude-preserving transformation a basic vector has the length $\frac23V_{DC}$. The largest phase amplitude is therefore
+
+$$\hat V_{ph} = \frac23\cos30^\circ\,V_{DC} = \frac{V_{DC}}{\sqrt3} = 0.577\,V_{DC}$$
+
+and the line voltage has the amplitude $V_{DC}$, or $V_{DC}/\sqrt2 = 0.707\,V_{DC}$ rms. Sinusoidal PWM reaches only $0.612\,V_{DC}$. The formula on the slide uses $V_{DC}$ as the length of a vector and gives $0.612\,V_{DC}$, which is the limit of sinusoidal PWM. For space vector PWM use $0.707\,V_{DC}$. With $V_{DC} = 540$ V this is 382 V against 330 V.
+
+## 42. Third Harmonic Injection
+The output of leg U can move only between the two rails, so a sine wave has at most the peak-to-peak value $V_{DC}$ (red). The dashed curve is the voltage that we would like to have. Its peaks lie outside the rails and would be cut.
+
+The line voltage is not yet at its limit at this point. With sinusoidal legs its amplitude is $\sqrt3\cdot\frac{V_{DC}}{2} = 0.866\,V_{DC}$, although the inverter could give $V_{DC}$ between two terminals. 13 percent of the dc voltage remain unused.
+
+## 43. Third Harmonic Injection
+The leg voltage does not have to be a sine. Only the line voltages act on the motor. Here the top of the wave is flattened: the curve touches the rail at two points in each half period and dips slightly between them. It uses the full dc voltage without being cut, and its fundamental is larger than that of a sine with the same peak.
+
+The motor current remains sinusoidal, because the added component is the same in all three legs and does not appear between the terminals.
+
+## 44. Third Harmonic Injection
+The flattened curve (blue, dashed) is the sum of a larger sine (black) and a third harmonic (red). Near its maximum the sine is reduced, since the third harmonic is negative there.
+
+With one sixth of the fundamental as amplitude,
+
+$$v = m\left(\sin\theta+\tfrac16\sin3\theta\right)$$
+
+the maximum is at $\theta = 60^\circ$, where $\sin3\theta = 0$. Its value is $0.866\,m$. So $m$ may rise to $1/0.866 = 1.155$ before the rail is reached. The peak-to-peak value of the fundamental is then $\frac{2}{\sqrt3}V_{DC} = 1.155\,V_{DC}$, which is the $\frac23\sqrt3V_{DC}$ in the figure. The gain is 15.5 percent, the same as with space vector PWM.
+
+## 45. Third Harmonic Injection
+All three phases together. The solid curves are the wanted sine waves, the dashed ones the leg references that stay within the rails. The black curve is the added third harmonic. It is the same for all phases, because a shift of 120° in the fundamental is a shift of $3\cdot120^\circ = 360^\circ$ in the third harmonic.
+
+In the line voltage it cancels: $v_{UV} = v_U-v_V$. It appears only as a movement of the star point against the middle of the dc link. This is harmless as long as the star point is not connected. With a neutral wire the third harmonic would drive a current.
+
+Space vector PWM with equal zero times adds a similar signal automatically. Its shape is triangular, and the limit is the same.

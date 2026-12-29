@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-Phase Inverters — EE464</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE464" data-cname="Static Power Conversion-II" data-topic="3-Phase Inverters" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE464</div>
+    <div class="cname">Static Power Conversion-II</div>
+    <div class="topic">3-Phase Inverters</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee464">keysan.me/ee464</a></span></div>
+</section>
+
+<section class="slide" data-title="Three Phase Inverters">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Three Phase Inverters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://megaresistors.com/wp-content/uploads/2018/10/abb_vfd_family.png" alt="Three Phase Inverters" style="--w:1368px"><a class="credit" href="https://megaresistors.com/wp-content/uploads/2018/10/abb_vfd_family.png" target="_blank" rel="noopener">megaresistors.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Different Sized Variable Frequency Drives (VFD)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All these cabinets are variable frequency drives of one manufacturer, from small wall units to large cabinets. Inside is the same circuit: a rectifier, a DC link and a three-phase inverter with six switches. What changes with the power is the size of the semiconductors, the capacitors and the cooling.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase Inverters">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Three Phase Inverters</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20250804193657id_/http://in.element14.com/productimages/large/en_GB/42270890.jpg" alt="Three Phase Inverters" style="--w:100%"><a class="credit" href="http://in.element14.com/productimages/large/en_GB/42270890.jpg" target="_blank" rel="noopener">in.element14.com (Internet Archive)</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The original picture is no longer available. It showed a power module of the type used in small drives: six transistors with their anti-parallel diodes in one housing.</p>
+    <p>The DC link is connected to the terminals P+ and N−, the motor to U, V and W, and small pins carry the gate signals. The metal base plate is isolated from the circuit and is screwed to a heat sink. One module replaces twelve separate devices and keeps the loop between them short.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase Voltage-Source Inverters">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Three Phase Voltage-Source Inverters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/three_phase_inverter.svg" alt="Three Phase Voltage-Source Inverters" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Three inverter legs are connected in parallel</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three legs share one DC link. Each leg makes one output voltage, <span class="tex">v_{AN}</span>, <span class="tex">v_{BN}</span> or <span class="tex">v_{CN}</span>, that is either <span class="tex">V_d</span> or 0. The three references are shifted by <span class="tex">120°</span>, so the outputs form a three-phase system.</p>
+    <p>Compare with three single-phase bridges: they need 12 switches, the three-leg inverter needs 6. This works because the three load currents add to zero, so no return wire is needed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase Voltage-Source Inverters">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Three Phase Voltage-Source Inverters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Do not close top and bottom switches at the same time </li>
+        <li class="t1" data-step="2"> Point (o) is not needed put shown for simplicity in calculations </li>
+        <li class="t1" data-step="3"> Current can flow through the switch or anti-parallel diodes. </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Click 1.</strong> If both switches of a leg are on, the DC link is short-circuited. A dead time of some hundred nanoseconds to a few microseconds between turn-off and turn-on prevents this.</li>
+    <li><strong>Click 2.</strong> The point <span class="tex">o</span> is an imaginary midpoint of the DC link. It makes the waveforms symmetric around zero: <span class="tex">v_{Ao}=v_{AN}-V_d/2</span>. The motor is not connected to it.</li>
+    <li><strong>Click 3.</strong> The switch state sets the voltage, the direction of the load current decides which device conducts. Current out of the leg flows through the upper switch or the lower diode, current into the leg through the lower switch or the upper diode.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Techniques">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>PWM Techniques</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1">There are many different PWM techniques that will be covered:</p>
+      <ul><li class="t1" data-step="1"> Square-wave (Six-step) PWM </li>
+        <li class="t1" data-step="1"> Sinusoidal PWM (SPWM) </li>
+        <li class="t1" data-step="1"> Hysteresis (Bang-Bang) Control </li>
+        <li class="t1" data-step="1"> Space-Vector PWM (SVPWM) </li>
+        <li class="t1" data-step="1"> Third harmonic injection </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All these methods use the same circuit. They differ only in the signals for the six gates.</p>
+    <ul>
+    <li><strong>Six-step</strong>: least switching, highest voltage, large low-order harmonics.</li>
+    <li><strong>SPWM</strong>: each leg compares its sine with a triangle.</li>
+    <li><strong>Hysteresis</strong>: the measured current itself decides the switching.</li>
+    <li><strong>Space vector PWM</strong>: the three legs are treated together as one vector.</li>
+    <li><strong>Third harmonic injection</strong>: SPWM with a modified reference, 15 % more voltage.</li>
+    </ul>
+    <p>This lecture covers the first two, the next one the others.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Six-Step Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Six-Step Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Commonly used in BLDC motor Drives</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://hackaday.com/wp-content/uploads/2015/09/open-source-esc-featured.jpg" alt="Six-Step Inverter" style="--w:100%"><a class="credit" href="https://hackaday.com/wp-content/uploads/2015/09/open-source-esc-featured.jpg" target="_blank" rel="noopener">hackaday.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The board is an electronic speed controller for a small brushless DC motor, as used in drones and models. It holds the six transistors of the inverter, a microcontroller and connectors for control signals and position sensors. The large capacitor is the DC link.</p>
+    <p>For such motors the inverter switches only according to the rotor position. This is simple and has low switching losses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Six-Step Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Six-Step Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Commonly used in BLDC motor Drives</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A15_bldc_control.svg" alt="Brushless DC motor control: inverter with six switches, three windings in star, position sensor feedback, trapezoidal back EMF and phase currents" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A brushless DC motor has a permanent magnet rotor, and its back EMF (black) is a trapezoid. The controller sends a constant current into a phase while its back EMF is flat, so that the power <span class="tex">e\cdot i</span> and the torque are constant.</p>
+    <p>Position sensors tell the angle of the rotor. The logic selects one upper and one lower switch, and changes one of them every <span class="tex">60°</span>. The front converter or PWM adjusts the DC voltage and so the speed.</p>
+    <p>Note a difference: here each phase conducts for <span class="tex">120°</span> per half period and is open for <span class="tex">60°</span>. In the six-step inverter of the next slides every switch is on for <span class="tex">180°</span>. Both change their state six times per period.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Six-Step Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Six-Step Inverter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> Each switch has 50% duty ratio. </li>
+        <li class="t2"> Each leg has a phase difference of 120 degrees </li>
+        <li class="t2"> One switching action takes place at every 60 degrees </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>50 % duty ratio: in each leg the upper switch is on for half the period, the lower one for the other half. Each leg makes a square wave.</li>
+    <li><span class="tex">120°</span> between the legs gives a three-phase system with the sequence A, B, C.</li>
+    <li>Six switches change state once per period in each direction. Two of these events coincide in each leg, so there is one change every <span class="tex">60°</span> and six different states per period.</li>
+    </ul>
+    <p>At any time three switches are on, one in each leg.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Six-Step Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Six-Step Inverter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step.svg" alt="Six-Step Inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The number of a switch tells the order in which the switches turn on: S1, S2, S3, … at intervals of <span class="tex">60°</span>. So the upper switches are 1, 3, 5 and the lower ones 4, 6, 2. S1 and S4 belong to leg A, S3 and S6 to leg B, S5 and S2 to leg C.</p>
+    <p>The load is connected in star with an isolated neutral <span class="tex">N</span>. The capital <span class="tex">N</span> here is the star point of the load, not the negative rail as in the figure before. Read the labels carefully.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Six-Step Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Six-Step Inverter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_switches.svg" alt="Six-Step Inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each row shows one switch; the hatched blocks are its on-times. Read the diagram vertically: in the first <span class="tex">60°</span> S1, S5 and S6 are closed, then S1, S2 and S6, then S1, S2 and S3.</p>
+    <p>Check two rules. S1 and S4 are never closed together, nor S3 and S6, nor S5 and S2. And S3 repeats S1 with a delay of <span class="tex">120°</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Six-Step Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Six-Step Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Line-to-line voltage: <span class="tex">V_{AB}=V_{A0}-V_{B0}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_vab.svg" alt="Six-Step Inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">V_{AB}</span> is the difference of two square waves that are shifted by <span class="tex">120°</span>.</p>
+    <ul>
+    <li>0 to <span class="tex">120°</span>: S1 and S6 are on, <span class="tex">v_{AB}=+V_{dc}</span>.</li>
+    <li><span class="tex">120°</span> to <span class="tex">180°</span>: S1 and S3 are on, both terminals are at the positive rail and <span class="tex">v_{AB}=0</span>.</li>
+    <li><span class="tex">180°</span> to <span class="tex">300°</span>: S4 and S3 are on, <span class="tex">v_{AB}=-V_{dc}</span>.</li>
+    <li><span class="tex">300°</span> to <span class="tex">360°</span>: S4 and S6 are on, <span class="tex">v_{AB}=0</span>.</li>
+    </ul>
+    <p>The result is a quasi-square wave with blocks of <span class="tex">120°</span>. It is the voltage cancellation of the single-phase bridge with <span class="tex">\alpha=60°</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line-to-line voltages">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Line-to-line voltages</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_line_voltages.svg" alt="Line-to-line voltages" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three line voltages have the same shape and follow each other with <span class="tex">120°</span>. At every instant their sum is zero, as KVL demands: <span class="tex">v_{AB}+v_{BC}+v_{CA}=0</span>. In each <span class="tex">60°</span> interval one of them is <span class="tex">+V_{dc}</span>, one is <span class="tex">-V_{dc}</span> and one is zero.</p>
+    <p>The rms value of each is <span class="tex">V_{dc}\sqrt{120/180}=0.816\,V_{dc}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Square Wave Operation">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Square Wave Operation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://media.giphy.com/media/aFdKsSmSHbLtC/giphy.gif" alt="Square Wave Operation" style="--w:1368px"><a class="credit" href="https://media.giphy.com/media/aFdKsSmSHbLtC/giphy.gif" target="_blank" rel="noopener">media.giphy.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.youtube.com/watch?v=IiY01xIKg28" target="_blank" rel="noopener">BLDC Drive with square wave</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The animation shows a brushless DC motor with square wave drive. Three Hall sensors report the rotor position in steps of <span class="tex">60°</span>. The decoder turns the three signals into the states of the switches.</p>
+    <p>Watch the stator field: it jumps by <span class="tex">60°</span> at each switching while the rotor follows smoothly. The angle between the two changes between <span class="tex">60°</span> and <span class="tex">120°</span>, which gives a small torque ripple.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switching Sequence">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switching Sequence</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_switches.svg" alt="Switching Sequence" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Take one instant and find the state of all three legs. For example at <span class="tex">90°</span>: S1, S2 and S6 are closed. Terminal A is at the positive rail, B and C at the negative rail.</p>
+    <p>This is all you need for the voltages of the next two slides. The six states correspond to six directions of the voltage vector, a view that the next lecture uses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line-to-Line Voltages">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Line-to-Line Voltages</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_line_voltages.svg" alt="Line-to-Line Voltages" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Repeat the derivation with the switching diagram. At <span class="tex">90°</span>, A is high and B and C are low:</p>
+    <p><span class="tex d">v_{AB}=V_{dc},\qquad v_{BC}=0,\qquad v_{CA}=-V_{dc}</span></p>
+    <p>Do the same for the other five intervals and you obtain the three curves. A frequent mistake is the sign of <span class="tex">v_{CA}</span>: it is <span class="tex">v_C-v_A</span>, not <span class="tex">v_A-v_C</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Phase Voltages">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Equivalent Phase Voltages</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_phase_voltages.svg" alt="Equivalent Phase Voltages" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The star point takes the average of the three terminal voltages, because the three impedances are equal and their currents add to zero:</p>
+    <p><span class="tex d">v_{Nn}=\frac{v_{An}+v_{Bn}+v_{Cn}}{3},\qquad v_{AN}=v_{An}-v_{Nn}</span></p>
+    <p>Here <span class="tex">n</span> is the negative rail. With one terminal high, <span class="tex">v_{Nn}=\frac{1}{3}V_{dc}</span>: the high phase gets <span class="tex">\frac{2}{3}V_{dc}</span> and the two low phases <span class="tex">-\frac{1}{3}V_{dc}</span> each. With two terminals high, the high phases get <span class="tex">\frac{1}{3}V_{dc}</span> and the low one <span class="tex">-\frac{2}{3}V_{dc}</span>.</p>
+    <p>You can also see it as a divider: two impedances in parallel, in series with the third one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Six-step inverter, live">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Six-step inverter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a15_six_step.html?embed" title="Six-step inverter, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The dots move with the phase currents through the load and the inverter.</p>
+    <ul>
+    <li>A red switch conducts. A green diode conducts when the current flows against the direction of the switch.</li>
+    <li>Set the load angle to <span class="tex">0°</span>: the current has the shape of the voltage and only switches conduct.</li>
+    <li>Raise it to <span class="tex">80°</span>: the current becomes smooth and lags, and the diodes conduct for a large part of the period.</li>
+    </ul>
+    <p>Pause and check KCL at <span class="tex">N</span>: the three currents add to zero. Then compare the phase voltage with the state of the three legs.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line-to-Line Harmonics">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Line-to-Line Harmonics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Fourier Coefficients</h3>
+      <p class="t2"><span class="tex">\hat{V}_{n,l-l} = \dfrac{1}{n}\dfrac{4}{\pi}V_{dc}cos(n \dfrac{\pi}{6})</span></p>
+      <p class="t2">For: <span class="tex">n = 6k \pm 1 = 1,5,7,11,13...</span></p>
+      <ul><li class="t2"> No even harmonics </li>
+        <li class="t2"> No third order harmonics </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The line voltage is a block of <span class="tex">120°</span>. From the formula of voltage cancellation with <span class="tex">\alpha=60°</span>:</p>
+    <p><span class="tex d">\hat V_{n,l-l}=\frac{4}{\pi}\frac{V_{dc}}{n}\cos\left(n\frac{\pi}{6}\right)</span></p>
+    <ul>
+    <li><span class="tex">n=3</span>: <span class="tex">\cos 90°=0</span>. All multiples of 3 vanish, because they are equal in all three legs and cancel in the difference.</li>
+    <li>Even <span class="tex">n</span>: zero because of half-wave symmetry.</li>
+    <li>What remains is <span class="tex">n=6k\pm1</span>, and there <span class="tex">|\cos(n\pi/6)|=\sqrt{3}/2</span> always. The sign can be negative; the formula of the slide is meant as an amplitude.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line-to-Line Harmonics">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Line-to-Line Harmonics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">RMS of the fundamental component?</p>
+      <p class="t2"><span class="tex">{V}_{1,l-l,rms} = \dfrac{1}{\sqrt{2}}\dfrac{4}{\pi}V_{dc} \dfrac{\sqrt{3}}{2}=0.78 V_{dc}</span></p>
+      <p class="t2" data-step="1">Harmonics RMS:</p>
+      <p class="t2" data-step="1"><span class="tex">{V}_{n,l-l,rms} = \dfrac{1}{n} 0.78 V_{dc}</span></p>
+      <p class="t2" data-step="1">For: <span class="tex">n = 6k \pm 1 = 1,5,7,11,13...</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex d">V_{1,rms}=\frac{1}{\sqrt 2}\cdot\frac{4}{\pi}\cdot\frac{\sqrt 3}{2}V_{dc}=\frac{\sqrt 6}{\pi}V_{dc}=0.78\,V_{dc}</span></p>
+    <p>This is the largest line voltage that a three-phase inverter can produce from <span class="tex">V_{dc}</span>. With <span class="tex">V_{dc}=540</span> V it is 421 V.</p>
+    <p>The harmonics fall with <span class="tex">1/n</span>: the fifth is 20 % of the fundamental, the seventh 14 %, the eleventh 9 %.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line-to-Line Harmonics">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Line-to-Line Harmonics</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_harmonics_l_l.svg" alt="Line-to-Line Harmonics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The bars show peak values. The first one is <span class="tex">\sqrt 2\cdot 0.78=1.10</span> times <span class="tex">V_d</span>. Then come 0.22 at <span class="tex">h=5</span>, 0.16 at 7, 0.10 at 11 and 0.085 at 13.</p>
+    <p>Compare with the square wave of one leg, which also has the 3rd and the 9th harmonic. The three-phase connection removes them without a filter. The 5th and 7th remain; in a motor they cause losses and a torque ripple at six times the output frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line-to-Neutral voltages">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Line-to-Neutral voltages</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Neutral point is floating</p>
+      <p class="t2">Voltage level changes every 60 degrees (that's why it's a six-step inverter!)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_phase_voltages.svg" alt="Line-to-Neutral voltages" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">N</span> is not connected to the inverter, so its potential is not fixed. It jumps between <span class="tex">\frac{1}{3}V_{dc}</span> and <span class="tex">\frac{2}{3}V_{dc}</span> above the negative rail at each switching.</p>
+    <p>The phase voltage has the levels <span class="tex">\pm\frac{1}{3}V_{dc}</span> and <span class="tex">\pm\frac{2}{3}V_{dc}</span> and changes every <span class="tex">60°</span>. Six steps per period give the inverter its name. The shape is already similar to a sine wave, and the difference <span class="tex">v_{AN}-v_{BN}</span> gives the <span class="tex">120°</span> blocks of the line voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line-to-Neutral Harmonics">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Line-to-Neutral Harmonics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Fourier Coefficients</h3>
+      <p class="t2"><span class="tex">\hat{V}_{n,l-N} = \dfrac{1}{n}\dfrac{2}{3\pi}V_{dc}(2 +cos(\dfrac{\pi n}{3}) - cos(\dfrac{2\pi n}{3}))</span></p>
+      <p class="t2">For: <span class="tex">n = 6k \pm 1 = 1,5,7,11,13...</span></p>
+      <p class="t2">Simpler Form</p>
+      <p class="t2"><span class="tex">\hat{V}_{n,l-N} = \dfrac{1}{n}\dfrac{2}{\pi}V_{dc}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Integrate the staircase over its three steps to obtain the formula. For the allowed orders <span class="tex">n=6k\pm1</span> the bracket is always 3. Test <span class="tex">n=1</span>: <span class="tex">2+\cos 60°-\cos 120°=2+0.5+0.5=3</span>. Test <span class="tex">n=5</span>: <span class="tex">2+\cos 300°-\cos 600°=2+0.5+0.5=3</span>. So</p>
+    <p><span class="tex d">\hat V_{n,l-N}=\frac{2}{n\pi}V_{dc}</span></p>
+    <p>For <span class="tex">n=3</span> the bracket is <span class="tex">2-1-1=0</span>. With <span class="tex">V_{dc}=540</span> V the phase voltage has a fundamental of 344 V peak, 243 V rms.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Line-to-Neutral Harmonics">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Line-to-Neutral Harmonics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">\hat{V}_{n,l-N} = \dfrac{1}{n}\dfrac{2}{\pi}V_{dc}</span></p>
+      <p class="t2">For: <span class="tex">n = 6k \pm 1 = 1,5,7,11,13...</span></p>
+      <ul><li class="t2"> No even harmonics </li>
+        <li class="t2"> No third order harmonics </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same harmonics exist in the line voltage and in the phase voltage, with the ratio <span class="tex">\sqrt 3</span>: <span class="tex">\frac{2}{\pi}\sqrt 3=1.10</span>, as before. So their distortion is the same as well, although the two waveforms look quite different. The difference in shape comes only from the phase angles of the harmonics.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example: (D. Hart . 8-12)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Example: (D. Hart . 8-12)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">For the six-step three phase inverter shown below, Vin=100V, <span class="tex">f_{out}=60Hz</span>. The load is Y-connected to load with a phase load of <span class="tex">R=10 \Omega</span>, <span class="tex">L=20 mH</span>.</p>
+      <p class="t2" data-step="1">Calculate the total harmonic distortion (THD) of the load current and voltage.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/six_step.svg" alt="Example: (D. Hart . 8-12)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The plan of the solution:</p>
+    <ol>
+    <li>Take the phase voltage harmonics of the six-step inverter.</li>
+    <li>Compute the impedance of one phase at each harmonic frequency.</li>
+    <li>Divide to obtain the current harmonics.</li>
+    <li>Form the distortion of the voltage and of the current.</li>
+    </ol>
+    <p>One phase is enough because the load is balanced. The neutral is floating, but its effect is already contained in the line-to-neutral voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example: (D. Hart . 8-12)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Example: (D. Hart . 8-12)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Amplitude for load current at each frequency:</p>
+      <p class="t2"><span class="tex">I_n=\dfrac{V_{n,L-N}}{Z_n}</span> <span data-step="1"><span class="tex">=\dfrac{V_{n,L-N}}{\sqrt{R²+(n \omega L)²}}</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Every harmonic has its own frequency <span class="tex">n\omega</span>, so the inductance has its own reactance <span class="tex">n\omega L</span> for each. By superposition we solve one AC circuit per harmonic.</p>
+    <p>The resistance stays constant and the reactance grows with <span class="tex">n</span>. For high <span class="tex">n</span> the current is about <span class="tex">V_n/(n\omega L)</span>. As <span class="tex">V_n</span> itself falls with <span class="tex">1/n</span>, the current harmonics fall with <span class="tex">1/n^2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example: (D. Hart . 8-12)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Example: (D. Hart . 8-12)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Amplitude for load current at each frequency:</p>
+      <p class="t2"><span class="tex">I_n=\dfrac{V_{n,L-N}}{Z_n} = \dfrac{V_{n,L-N}}{\sqrt{10²+(n 2 \pi 60 \, 0.02)²}}</span></p>
+      <p class="t2" data-step="1">Line-to-Neutral Harmonics</p>
+      <p class="t2" data-step="1"><span class="tex">\hat{V}_{n,l-N} = \dfrac{1}{n}\dfrac{2}{\pi}V_{dc}</span></p>
+      <p class="t2" data-step="1">For: <span class="tex">n = 6k \pm 1 = 1,5,7,11,13...</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Insert <span class="tex">V_{dc}=100</span> V: <span class="tex">\hat V_n=\frac{2}{\pi}\frac{100}{n}=\frac{63.7}{n}</span> V, and <span class="tex">\omega L=377\cdot 0.02=7.54\ \Omega</span>.</p>
+    <ul>
+    <li><span class="tex">n=1</span>: 63.7 V, <span class="tex">12.5\ \Omega</span>, 5.08 A</li>
+    <li><span class="tex">n=5</span>: 12.7 V, <span class="tex">39.0\ \Omega</span>, 0.33 A</li>
+    <li><span class="tex">n=7</span>: 9.09 V, <span class="tex">53.7\ \Omega</span>, 0.17 A</li>
+    <li><span class="tex">n=11</span>: 5.79 V, <span class="tex">83.5\ \Omega</span>, 0.07 A</li>
+    <li><span class="tex">n=13</span>: 4.90 V, <span class="tex">98.5\ \Omega</span>, 0.05 A</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage THD=">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Voltage THD=</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_ex.svg" alt="Voltage THD=" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t3" data-step="1"><span class="tex">\dfrac{\sqrt{ \sum_{n=2}^{\infty} V_n²}}{V_{1,rms}} \approx \dfrac{\sqrt{12.73²+9.09²+5.79²+4.90²}}{63.6}=0.31=31\%</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltage distortion of every six-step inverter is 31 %, independent of the load and of <span class="tex">V_{dc}</span>.</p>
+    <p>A detail of the arithmetic: the four harmonics in the table alone give
+    <span class="tex d">\frac{\sqrt{12.73^2+9.09^2+5.79^2+4.90^2}}{63.6}=0.27</span></p>
+    <p>The result 0.31 is the sum over all harmonics, <span class="tex">\sqrt{\sum 1/n^2}</span> for <span class="tex">n=5,7,11,13,17,\dots</span>. The series converges slowly, so a truncated sum gives too small a value. All values are peak values, which is fine because the ratio is the same with rms values.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Current THD=">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Current THD=</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/six_step_ex.svg" alt="Current THD=" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t3" data-step="1"><span class="tex">\dfrac{\sqrt{ \sum_{n=2}^{\infty} I_n²}}{I_{1,rms}} \approx \dfrac{\sqrt{0.23²+0.12²+0.05²+0.04²}}{3.59}=0.07=7\%</span></p>
+      <p class="t2" data-step="2"><a href="https://www.google.com.tr/search?ei=1E_DWtwJhZLoBITenLgK&amp;q=sin%28x%29%2Bsin%285x%29%2F5%2Bsin%287x%29%2F7%2Bsin%2811x%29%2F11%2Bsin%2813x%29%2F13&amp;oq=sin%28x%29%2Bsin%285x%29%2F5%2Bsin%287x%29%2F7%2Bsin%2811x%29%2F11%2Bsin%2813x%29%2F13&amp;gs_l=psy-ab.3...3238.6702.0.9540.3.3.0.0.0.0.154.392.0j3.3.0....0...1c.1.64.psy-ab..0.0.0....0.ut757zYR-Lg" target="_blank" rel="noopener">Voltage Plot</a>, <a href="https://www.google.com.tr/search?ei=_tjEWrz2McHv6QSByb3IBQ&amp;q=plot+5.08*sin%28x%29%2B0.33*sin%285x%29%2B0.17*sin%287x%29%2B0.07*sin%2811x%29%2B0.05*sin%2813x%29&amp;oq=plot+5.08*sin%28x%29%2B0.33*sin%285x%29%2B0.17*sin%287x%29%2B0.07*sin%2811x%29%2B0.05*sin%2813x%29&amp;gs_l=psy-ab.3...6798.8060.0.8402.5.5.0.0.0.0.298.740.0j1j2.3.0....0...1c.1.64.psy-ab..2.0.0....0.ijL6lnnGqOQ" target="_blank" rel="noopener">Current Plot</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex d">THD_I=\frac{\sqrt{0.23^2+0.12^2+0.05^2+0.04^2}}{3.59}=0.074\approx 7\ \%</span></p>
+    <p>Here four terms are enough, because the current harmonics fall with <span class="tex">1/n^2</span>. The inductance reduces the distortion from 31 % to 7 %. With a larger <span class="tex">L/R</span> it would be even smaller.</p>
+    <p>The links plot the sums of the harmonics: the voltage looks like the staircase, the current almost like a sine wave.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase Voltage-Source Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Three Phase Voltage-Source Inverter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/three_phase_inverter.svg" alt="Three Phase Voltage-Source Inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>We return to the inverter and change only the gate signals: many pulses per period in place of one. Each leg works as the single leg of the previous lecture, so everything known about <span class="tex">m_a</span>, <span class="tex">m_f</span> and the sidebands holds for <span class="tex">v_{Ao}</span>, <span class="tex">v_{Bo}</span> and <span class="tex">v_{Co}</span>. New are the line voltages, where harmonics of two legs can cancel.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM (SPWM)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Sinusoidal PWM (SPWM)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">A triangular carrier wave is generated and compared with each phase.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/3ph_carrier.svg" alt="Sinusoidal PWM (SPWM)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One triangle serves all three legs. The three sine references have the same amplitude and are shifted by <span class="tex">120°</span>. Each crossing of a reference with the triangle switches the leg of this phase.</p>
+    <p>Why one common carrier: the carrier components are then equal in all three legs and cancel in the line voltage. With three different carriers this advantage would be lost.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM (SPWM)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Sinusoidal PWM (SPWM)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">Vd or 0 voltage is generated at <span class="tex">V_{AN}</span> depending on the comparison.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/3ph_van.svg" alt="Sinusoidal PWM (SPWM)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Leg A is at <span class="tex">V_d</span> while <span class="tex">v_{control,A}&gt;v_{tri}</span>, otherwise at 0. The pulses of <span class="tex">v_{BN}</span> have the same pattern <span class="tex">120°</span> later.</p>
+    <p>These voltages are measured from the negative rail <span class="tex">N</span>, so they contain a DC part of <span class="tex">V_d/2</span>. It is the same in all legs and disappears in the line voltages. The motor never sees it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM (SPWM)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Sinusoidal PWM (SPWM)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Line to line voltage (<span class="tex">V_{AB}=V_{AN}-V_{BN}</span>)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/3ph_vll.svg" alt="Sinusoidal PWM (SPWM)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The difference of two legs has three levels: <span class="tex">+V_d</span>, 0 and <span class="tex">-V_d</span>. In the positive half period it switches between 0 and <span class="tex">V_d</span>, like the unipolar single-phase bridge.</p>
+    <p>The fundamental is <span class="tex">\hat V_{LL1}=\sqrt 3\,m_a\frac{V_d}{2}</span>. For <span class="tex">m_a=0.8</span> this is <span class="tex">0.693\,V_d</span>. It leads the reference of phase A by <span class="tex">30°</span>, which you can see at the left edge: the dashed curve starts above zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM (SPWM)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Sinusoidal PWM (SPWM)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>Harmonics in the line voltage</h3>
+      <p class="t2" data-step="1">Harmonics at the side bands,</p>
+      <p class="t2" data-step="1">Like the unipolar but starts at mf.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_vll_harmonics.svg" alt="Sinusoidal PWM (SPWM)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The large component at <span class="tex">m_f</span> is missing, because it has the same phase in all legs. The sidebands <span class="tex">m_f\pm 2</span> remain: they contain the phase shift of the references and do not cancel.</p>
+    <p>In the unipolar bridge the references are shifted by <span class="tex">180°</span> and everything around <span class="tex">m_f</span> cancels. With <span class="tex">120°</span> the cancellation is partial, so here the first group still lies around <span class="tex">m_f</span>, with <span class="tex">0.19\,V_d</span> at <span class="tex">m_f\pm2</span> for <span class="tex">m_a=0.8</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM (SPWM)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Sinusoidal PWM (SPWM)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Harmonics in the line voltage</h3>
+      <p class="t2" data-step="1">If mf is small, it is better to use synchronized PWM, and mf should be an odd interger, preferably multiple of 3 to reduce harmonics.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_vll_harmonics.svg" alt="Sinusoidal PWM (SPWM)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A reminder of the rules for a small <span class="tex">m_f</span> (below about 21):</p>
+    <ul>
+    <li><strong>Synchronised</strong>: no subharmonics.</li>
+    <li><strong>Odd</strong>: no even harmonics.</li>
+    <li><strong>Multiple of 3</strong>: the pattern is then the same in all three phases, and the component at <span class="tex">m_f</span> has the same phase in each leg. A shift of <span class="tex">120°</span> in the output is <span class="tex">m_f\cdot 120°</span> in the carrier, which must be a multiple of <span class="tex">360°</span>.</li>
+    </ul>
+    <p>So 9, 15 and 21 are good choices. Above 21 the harmonics are far away and small, and these rules are less important.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM (SPWM)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Sinusoidal PWM (SPWM)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Harmonics in the line voltage</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_vll_harmonics2.svg" alt="Sinusoidal PWM (SPWM)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table gives rms values of the line voltage harmonics relative to <span class="tex">V_d</span>. The first row is <span class="tex">\frac{\sqrt 3}{2\sqrt 2}m_a=0.612\,m_a</span>.</p>
+    <p><strong>Example:</strong> <span class="tex">V_d=540</span> V, <span class="tex">m_a=0.8</span>: the fundamental is <span class="tex">0.490\cdot 540=265</span> V, the harmonics at <span class="tex">m_f\pm2</span> are <span class="tex">0.135\cdot 540=73</span> V and at <span class="tex">2m_f\pm1</span> they are <span class="tex">0.192\cdot 540=104</span> V.</p>
+    <p>Each number is the value of the single leg table times 0.612; for example <span class="tex">0.220\cdot 0.612=0.135</span>. Missing rows such as <span class="tex">m_f</span>, <span class="tex">3m_f</span> and <span class="tex">2m_f\pm 3</span> are multiples of 3 and cancel.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three-phase PWM, live">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Three-phase PWM, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a15_sine_pwm.html?embed&amp;mode=ll" title="Three-phase PWM, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The red and orange curves are the references of legs A and B. The output is the line voltage <span class="tex">v_{AB}</span>.</p>
+    <ul>
+    <li>Compare &quot;One leg&quot; with &quot;Three-phase, line&quot;: the bar at <span class="tex">m_f</span> vanishes, the sidebands stay.</li>
+    <li>Raise <span class="tex">m_a</span> above 1: the harmonics 5 and 7 appear, but the 3rd does not.</li>
+    <li>At large <span class="tex">m_a</span> the wave becomes the <span class="tex">120°</span> block of the six-step inverter and the fundamental reaches <span class="tex">1.10\,V_d</span> peak.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Levels?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Voltage Levels?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Linear Region (<span class="tex">m_a \lt 1</span>)</p>
+      <p class="t2" data-step="2"><span class="tex">\hat{V}_{AN1}=m_a\dfrac{V_d}{2}</span></p>
+      <p class="t2" data-step="3"><span class="tex">V_{l-l, rms}= \dfrac{\sqrt{3}}{\sqrt{2}}m_a\dfrac{V_d}{2}</span></p>
+      <p class="t2" data-step="4"><span class="tex">V_{l-l, rms}= 0.612 V_d</span> (max in linear region)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the linear region each leg gives <span class="tex">\hat V_{AN1}=m_a\frac{V_d}{2}</span>. The line voltage is <span class="tex">\sqrt 3</span> times larger, and <span class="tex">\sqrt 2</span> converts to rms:</p>
+    <p><span class="tex d">V_{l-l,rms}=\frac{\sqrt 3}{2\sqrt 2}\,m_aV_d=0.612\,m_aV_d</span></p>
+    <p><strong>Example:</strong> a rectifier on a 400 V grid gives about <span class="tex">V_d=540</span> V. The largest line voltage is then <span class="tex">0.612\cdot 540=331</span> V. A 400 V motor does not get its rated voltage with SPWM. The next lecture shows how to gain 15 %.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Levels?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Voltage Levels?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Overmodulation (<span class="tex">m_a \gt 1</span>)</p>
+      <p class="t1" data-step="2">Square-Wave Operation?</p>
+      <p class="t2" data-step="3"><span class="tex">V_{l-l, rms}= \dfrac{\sqrt{3}}{\sqrt{2}}\dfrac{4}{\pi}m_a\dfrac{V_d}{2}</span></p>
+      <p class="t2" data-step="4"><span class="tex">V_{l-l, rms}= 0.78 V_d</span></p>
+      <p class="t2" data-step="5"><span class="tex">V_{l-l, rms,h}= \dfrac{0.78}{h} V_d</span>  for  <span class="tex">h=6n \pm 1</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In overmodulation the fundamental grows more slowly than <span class="tex">m_a</span>. The limit is square wave operation, the six-step inverter:</p>
+    <p><span class="tex d">V_{l-l,rms}=\frac{\sqrt 3}{\sqrt 2}\cdot\frac{4}{\pi}\cdot\frac{V_d}{2}=0.78\,V_d</span></p>
+    <p>Note that <span class="tex">m_a</span> does not belong in this formula any more. In square wave operation the output does not depend on <span class="tex">m_a</span>, only on <span class="tex">V_d</span>. The harmonics are <span class="tex">0.78V_d/h</span> for <span class="tex">h=6n\pm1</span>. With 540 V the limit is 421 V, against 331 V in the linear region.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Levels?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Voltage Levels?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_voltage_levels.svg" alt="Voltage Levels?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same curve as for one leg, with the line voltage on the vertical axis: 0.612 at the end of the linear region, 0.78 for the square wave, a gain of 27 %.</p>
+    <p>Many motor drives use all three regions. At low speed they work in the linear region with a good current waveform. Near the rated speed the back EMF needs more voltage, and the drive goes into overmodulation or six-step operation. The harmonics are then acceptable, because the output frequency is high.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Harici Slaytlar">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Harici Slaytlar</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>&quot;Harici slaytlar&quot; means additional slides. The rest of the lecture covers the push-pull inverter and compares how well the single-phase inverters use their switches.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Push-Pull Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Similar to Push-Pull Converter</p>
+      <p class="t1" data-step="2">But without the rectifying diodes</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/push_pull.svg" alt="Push-Pull Inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The figure is the push-pull DC-DC converter. Two switches on the primary side connect the two halves of the winding in turn to the source, and the transformer sees an alternating voltage.</p>
+    <p>For an inverter we stop at the secondary winding: without the rectifier diodes and the DC filter the output is AC. The control must now make a sine wave by PWM.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Push-Pull Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/push_pull_inverter.svg" alt="Push-Pull Inverter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="2">T1, T2 operates in sequence</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The positive pole of the source is connected to the centre tap.</p>
+    <ul>
+    <li><span class="tex">T_1</span> on: <span class="tex">V_d</span> is across the upper half, the undotted end is positive, and <span class="tex">v_o=+V_d/n</span> with the dots of the figure.</li>
+    <li><span class="tex">T_2</span> on: <span class="tex">V_d</span> is across the lower half with the other direction, and <span class="tex">v_o=-V_d/n</span>.</li>
+    </ul>
+    <p><span class="tex">D_1</span> and <span class="tex">D_2</span> carry the current when the load returns energy. When <span class="tex">T_1</span> turns off with an inductive load, the current continues through <span class="tex">D_2</span>: the magnetic coupling moves it to the other half winding.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Push-Pull Inverter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Voltage output can be adjusted by the turns-ratio</p>
+      <p class="t1" data-step="2"><span class="tex">\hat{V}_{o1} = m_a \dfrac{V_d}{n}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Between the primary half and the secondary the turns ratio is <span class="tex">n:1</span>. So the output switches between <span class="tex">+V_d/n</span> and <span class="tex">-V_d/n</span>, the same as bipolar PWM of a full bridge with a transformer. The fundamental in the linear region is</p>
+    <p><span class="tex d">\hat V_{o1}=m_a\frac{V_d}{n}\qquad(m_a\le1)</span></p>
+    <p><strong>Example:</strong> a 12 V battery and a 230 V output (325 V peak) with <span class="tex">m_a=0.9</span> need <span class="tex">n=0.9\cdot 12/325=0.033</span>: the secondary has 30 times the turns of one primary half. In overmodulation the limit is <span class="tex">\frac{4}{\pi}\frac{V_d}{n}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Push-Pull Inverter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Advantages?</p>
+      <ul><li class="t2" data-step="1"> Only single transistor conduct at a time, </li></ul>
+      <p data-step="2">small voltage drop</p>
+      <ul><li class="t2" data-step="3"> Especially important for low voltage applications (e.g. fed from a battery) </li>
+        <li class="t2" data-step="4"> There are a few PV applications as well </li>
+        <li class="t2" data-step="5"> Transistors have common ground (no isolation required for gate drives) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>The current passes through one transistor. In a full bridge it passes through two in series.</li>
+    <li><strong>Example:</strong> with a 12 V battery and a drop of 1 V per switch, the push-pull loses 8 % of the voltage, the full bridge 17 %. At 400 V this difference would not matter.</li>
+    <li>Both transistors are connected to the negative rail. One gate supply serves both, without isolation or bootstrap circuit.</li>
+    </ul>
+    <p>Typical applications are small inverters fed from a battery.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Push-Pull Inverter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Disadvantages?</p>
+      <ul><li class="t2" data-step="1"> What is the required voltage rating of the transistors? </li></ul>
+      <p class="t2" data-step="2"><span class="tex">V_T = 2 V_d</span></p>
+      <h3 class="t2" data-step="2">Therefore may not be practical for higher input voltages</h3>
+      <ul><li class="t2" data-step="3"> A good transformer, with high coupling is required (to reduce energy in the leakage inductance) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>When <span class="tex">T_1</span> is on, <span class="tex">V_d</span> is across the upper half winding. The lower half has the same number of turns and is coupled to it, so the same voltage appears there. The open transistor <span class="tex">T_2</span> sees the sum: <span class="tex">V_T=2V_d</span>, plus the spike of the leakage inductance.</p>
+    <p>With a 400 V link the transistors would need more than 800 V, so the circuit is used at low input voltages. The two primary halves must be wound closely together: the energy in the leakage inductance between them is lost or must be handled by a snubber at every switching. A small inequality of the two on-times also drives the core towards saturation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch Utilization in Single Phase Inverters">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Single Phase Inverters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Ratio of the output power to max. power capacity of the switches</p>
+      <p class="t1" data-step="2">Assume highly inductive load, no current harmonics (just the fundamental)</p>
+      <p class="t2" data-step="3"><span class="tex">= \dfrac{V_{o1}I_{o,max}}{q V_T I_T}</span></p>
+      <p class="t1" data-step="4">Maximum utilization occurs at square wave</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Switch utilization tells how much output power we get for the switch capacity we pay for:</p>
+    <p><span class="tex d">\text{utilization}=\frac{V_{o1}I_{o,max}}{q\,V_TI_T}</span></p>
+    <p><span class="tex">q</span> is the number of switches, <span class="tex">V_T</span> and <span class="tex">I_T</span> are the peak voltage and the peak current of each switch, <span class="tex">V_{o1}</span> and <span class="tex">I_{o,max}</span> are rms values. A ratio of 0.16 means that switches of about 6 kVA in total are needed for 1 kVA of output.</p>
+    <p>It is the largest for the square wave, because this gives the highest fundamental from the same <span class="tex">V_d</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch Utilization in Single Phase Inverters">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Single Phase Inverters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Half Bridge Inverter</h3>
+      <p class="t2" data-step="2">Voltage rating?</p>
+      <p class="t2" data-step="3"><span class="tex">V_T = V_{d,max}</span></p>
+      <p class="t2" data-step="4">Current rating?</p>
+      <p class="t2" data-step="5"><span class="tex">I_T = \sqrt{2} I_{o,max}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Voltage.</strong> When one switch is on, the other one blocks the full DC link: <span class="tex">V_T=V_{d,max}</span>, although the output is only <span class="tex">\pm V_d/2</span>.</p>
+    <p><strong>Current.</strong> Each switch carries the peak of the sinusoidal load current. With the rms value <span class="tex">I_{o,max}</span> the peak is <span class="tex">\sqrt 2\,I_{o,max}</span>.</p>
+    <p>In practice you would add a margin for voltage spikes and overload. The comparison uses the ideal values.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch Utilization in Single Phase Inverters">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Single Phase Inverters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Half Bridge Inverter</h3>
+      <p class="t2" data-step="1">Output Voltage: <span class="tex">V_{o1,max} = \dfrac{4}{\pi \sqrt{2}} \dfrac{V_{d,max}}{2}</span></p>
+      <p class="t2" data-step="2">Max. Switch Utilization</p>
+      <p class="t2" data-step="3">q=2</p>
+      <p class="t2" data-step="3"><span class="tex">= \dfrac{1}{2\pi} \approx 0.16</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The fundamental of the square wave has the rms value <span class="tex">V_{o1}=\frac{4}{\pi\sqrt 2}\cdot\frac{V_d}{2}</span>. Insert everything:</p>
+    <p><span class="tex d">\frac{\dfrac{4}{\pi\sqrt 2}\dfrac{V_d}{2}\,I_o}{2\cdot V_d\cdot\sqrt 2\,I_o}=\frac{4}{8\pi}=\frac{1}{2\pi}\approx 0.16</span></p>
+    <p><span class="tex">V_d</span> and <span class="tex">I_o</span> cancel, so the result depends only on the topology.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch Utilization in Full Bridge Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Full Bridge Inverter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Voltage, Current Ratings? <span data-step="2">: Same with Half Bridge</span></p>
+      <p class="t1" data-step="3"><b>q=</b> <span data-step="4">4</span> </p>
+      <p class="t1" data-step="5"><b>Voltage output =</b> <span data-step="6">twice of the half bridge</span> </p>
+      <p class="t1" data-step="7">Switch utilization=?</p>
+      <p class="t2" data-step="8"><span class="tex">= \dfrac{1}{2\pi} \approx 0.16</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each switch blocks <span class="tex">V_d</span> and carries <span class="tex">\sqrt 2I_o</span>, as in the half bridge. There are four switches and the output voltage is twice as high. Both the output and the capacity double:</p>
+    <p><span class="tex d">\frac{\frac{4}{\pi\sqrt 2}V_dI_o}{4\cdot V_d\cdot\sqrt 2I_o}=\frac{1}{2\pi}\approx 0.16</span></p>
+    <p>So with the same devices the full bridge delivers twice the power, but it does not use each device better.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch Utilization in Push-Pull Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Push-Pull Inverter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Voltage, Current Ratings?</p>
+      <p class="t2" data-step="2"><span class="tex">V_T = 2 V_{d,max}</span></p>
+      <p class="t2" data-step="3"><span class="tex">I_T = \sqrt{2} \dfrac{I_{o,max}}{n}</span></p>
+      <p class="t2" data-step="4">Output Voltage: <span class="tex">V_{o1,max} = \dfrac{4}{\pi \sqrt{2}} \dfrac{V_{d,max}}{n}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Voltage:</strong> the open transistor sees <span class="tex">2V_{d,max}</span>, as derived before.</li>
+    <li><strong>Current:</strong> the load current is divided by the turns ratio. The peak in the primary is <span class="tex">\sqrt 2\,I_{o,max}/n</span>.</li>
+    <li><strong>Output:</strong> a square wave of <span class="tex">\pm V_d/n</span> has the fundamental <span class="tex">\frac{4}{\pi\sqrt 2}\frac{V_{d,max}}{n}</span> rms.</li>
+    </ul>
+    <p>The transistors have twice the voltage rating of those in a full bridge, but there are only two of them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch Utilization in Push-Pull Inverter">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Push-Pull Inverter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">q =2</p>
+      <h3 data-step="2">Switch Utilization</h3>
+      <p class="t2" data-step="3"><span class="tex">= \dfrac{1}{2\pi} \approx 0.16</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex d">\frac{\dfrac{4}{\pi\sqrt 2}\dfrac{V_d}{n}I_o}{2\cdot 2V_d\cdot\sqrt 2\,\dfrac{I_o}{n}}=\frac{4}{8\pi}=\frac{1}{2\pi}\approx 0.16</span></p>
+    <p>The turns ratio cancels. All three inverters have the same utilization, so the choice depends on other points: input voltage, gate drive, transformer and voltage drop.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch Utilization in Linear Region">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Inverters</b></div><h2>Switch Utilization in Linear Region</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">= \dfrac{1}{2\pi}\dfrac{\pi}{4} m_a = \dfrac{1}{8} m_a</span></p>
+      <h3 data-step="2">Linear Region</h3>
+      <p class="t2" data-step="2"><span class="tex">= 0.125</span> when  <span class="tex">m_a=1</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With SPWM the fundamental is smaller than that of the square wave by the factor <span class="tex">m_a\big/\frac{4}{\pi}=\frac{\pi}{4}m_a</span>. The ratings of the switches stay the same, so</p>
+    <p><span class="tex d">\frac{1}{2\pi}\cdot\frac{\pi}{4}m_a=\frac{m_a}{8}</span></p>
+    <p>At <span class="tex">m_a=1</span> this is 0.125. For 1 kVA of output we need switches with 8 kVA in total, in theory. With the usual margins for voltage and current the real number is higher. This is the price of a good waveform.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE464 · 3-Phase Inverters</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_three_phase_inverters.html">keysan.me/presentations/ee464_three_phase_inverters.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE464 Static Power Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

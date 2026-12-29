@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetic Losses — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="Magnetic Losses" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">Magnetic Losses</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="B-H Characteristics">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>B-H Characteristics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex d">\vec{B} = \mu \vec{H}</span></p>
+      <h3>Linear Materials</h3>
+      <ul><li class="t1"> Air </li></ul>
+      <h3>Non-linear Materials</h3>
+      <ul><li class="t1"> Iron </li>
+        <li class="t1"> B limit ⇒ Saturation </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In air <span class="tex">\mu</span> is a constant and <span class="tex">B</span> follows <span class="tex">H</span> on a straight line. In iron <span class="tex">\mu</span> depends on the working point, and there is a practical limit for <span class="tex">B</span>: saturation.</p>
+    <p>There is a second difference, and it is the subject of this lecture. Air returns all the energy that you put into its field. Iron returns only a part. The rest becomes heat, by hysteresis and by eddy currents.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Saturation">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Magnetic Saturation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_bh_permeability.svg" alt="B-H curve with apparent and incremental permeability" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The blue curve rises steeply, bends at the knee and then goes on with a small slope. Designers place the peak flux density near the knee: below it the iron is not fully used, above it the current grows quickly for little extra flux.</p>
+    <p>The line from the origin gives the apparent permeability <span class="tex">B/H</span>, the tangent gives the incremental permeability <span class="tex">dB/dH</span>. Both fall in saturation, the tangent much faster. The green line is a linear material such as air. Its slope is drawn far too large, because at true scale it would lie on the axis.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Saturation">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Magnetic Saturation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Residual Magnetism</p>
+    </div>
+    <div class="med c2">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Compactcassette.jpg/1920px-Compactcassette.jpg" alt="Magnetic Saturation" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Compactcassette.jpg/1920px-Compactcassette.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+      <figure class="fig" data-step="1"><img src="../img/ego_karti.jpg" alt="Magnetic Saturation" style="--w:581px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Switch the current off, and iron does not forget. Some domains stay aligned, and a residual flux density remains.</p>
+    <p>Both pictures use this memory. The tape of a music cassette is a plastic strip with a thin magnetic layer. The recording head magnetizes it in step with the sound, and the pattern stays. The bus tickets of Ankara carry a dark magnetic strip that stores the ticket data in the same way.</p>
+    <p>For memory you want a material that is hard to demagnetize. For a transformer you want the opposite, a material that follows the field with as little resistance as possible.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hysteresis Loss">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Hysteresis Loss</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3"><a href="https://youtu.be/hFAOXdXZ5TM?t=4m24s" target="_blank" rel="noopener">How do magnets work?</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_hysteresis_loop.svg" alt="Hysteresis loop with retentivity, coercivity and saturation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the loop in the direction of the arrows. The dashed line is the first magnetization from zero to saturation, point a.</p>
+    <ul>
+    <li>a to b: <span class="tex">H</span> falls to zero, but <span class="tex">B</span> stays at the <strong>retentivity</strong> (also called remanence).</li>
+    <li>b to c: a reverse field is needed to bring <span class="tex">B</span> to zero. Its size is the <strong>coercivity</strong>.</li>
+    <li>c to d: saturation in the opposite direction.</li>
+    <li>d to e to f to a: the same in the other half cycle.</li>
+    </ul>
+    <p><span class="tex">B</span> always lags behind <span class="tex">H</span>, which is what the Greek word hysteresis means. The path up and the path down are different, so the state of the iron depends on its history.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hysteresis Loss">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Hysteresis Loss</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_hysteresis_energy.svg" alt="Energy used to establish the field and energy released by its collapse" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t3"><a href="https://youtu.be/hFAOXdXZ5TM?t=4m24s" target="_blank" rel="noopener">How do magnets work?</a></p>
+      <p class="t1" data-step="1">Hysteresis Loss <span class="tex">\propto</span> Frequency</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The energy per volume that goes into the field is <span class="tex">\int H\,dB</span>, the area between the curve and the <span class="tex">B</span> axis.</p>
+    <p>On the way up from <span class="tex">P_1</span> to <span class="tex">P_2</span> you pay the red area. On the way back from <span class="tex">P_2</span> to <span class="tex">P_3</span> you receive only the smaller green area. The difference stays in the iron as heat. Over a full cycle this difference is exactly the area of the loop.</p>
+    <p><strong>Click 1.</strong> Every cycle costs one loop area, so the power is area times frequency: <span class="tex">P_h = f \cdot W_{loop}</span>. This is why hysteresis loss is proportional to <span class="tex">f</span>, if the peak flux density stays the same.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hysteresis Loss">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Hysteresis Loss</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Variable Hmax</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/B-H_loop.svg" alt="Hysteresis Loss" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These are loops of one steel, measured with different peak values. <span class="tex">B_R</span> and <span class="tex">H_C</span> are marked on the largest one.</p>
+    <p>A larger peak gives a larger loop, but the area does not grow in proportion. Steinmetz found the empirical rule</p>
+    <p><span class="tex d">P_h = k_h\, f\, B_{max}^{\,n}, \qquad n \approx 1.6 \text{ to } 2</span></p>
+    <p>Look at the outer loop. From 1.5 T to 1.7 T the peak field <span class="tex">H</span> grows from about 46 A/m to 138 A/m, three times as much. The last 0.2 T are expensive in current. The tips of the loops together form the normal magnetization curve.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hysteresis loss, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Hysteresis loss, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a02_hysteresis.html?embed" title="Hysteresis loss, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The point runs around the loop in time with <span class="tex">H</span>. The red area is energy going into the iron, the green area is energy coming back. The violet curve adds up both. It goes up and down, but after each full cycle it is higher by exactly one loop area.</p>
+    <ul>
+    <li>With 220 A/m at 50 Hz the loss is 225 J/m³ per cycle, or 11.2 kW/m³. Set 100 Hz and it doubles.</li>
+    <li>Reduce <span class="tex">H_{max}</span> to 100 A/m. <span class="tex">B</span> falls from 1.57 T to 1.18 T, but the loss falls to one third.</li>
+    <li>Look at <span class="tex">B(t)</span> at a high <span class="tex">H_{max}</span>: a sinusoidal current gives a flattened flux.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Lenz's Law">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Lenz's Law</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Why there is a negative sign?</p>
+      <p class="t1"><span class="tex">e = -\frac{d \Phi}{dt}</span></p>
+      <p class="t2" data-step="1">An induced electromotive force (emf) always gives rise to a current whose magnetic field opposes the original change in magnetic flux.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The minus sign gives the direction of the induced voltage: the current it drives makes a flux that opposes the change.</p>
+    <p><strong>Click 1.</strong> Note that it opposes the change, not the flux itself. If the flux through a ring grows, the induced current makes a flux against it. If the flux falls, the induced current tries to keep it up.</p>
+    <p>It could not be otherwise. With the opposite sign, a small increase would drive a current that increases the flux further, and energy would appear from nothing. The current must cost the source energy, and in a resistive ring this energy becomes heat.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Eddy Current Losses">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Eddy Current Losses</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Created by Induced Voltage in a Conductor</p>
+      <p class="t2"><a href="http://www.youtube.com/watch?v=keMpUaoA3Tg" target="_blank" rel="noopener">Magnet in a Copper Tube</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/eddy_current.svg" alt="Eddy Current Losses" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The coil carries alternating current, and its field passes through the metal plate (DUT means device under test). The changing flux induces a voltage around every closed path in the plate. The metal conducts, so currents circulate. They are called eddy currents.</p>
+    <p>In the drawing the coil current is growing, so the eddies run against it. They weaken the field in the plate and heat it with <span class="tex">I^2R</span>.</p>
+    <p>In the linked video a magnet falls slowly through a copper tube. Copper is not magnetic, but the moving magnet induces currents in the tube that brake it. The energy of the fall becomes heat in the copper.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transmission Lines">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Transmission Lines</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Why are the conductors (grouped)?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://i.stack.imgur.com/vCf6K.png" alt="Transmission Lines" style="--w:1013px"><a class="credit" href="http://i.stack.imgur.com/vCf6K.png" target="_blank" rel="noopener">i.stack.imgur.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Look at the wires on the tower: each phase does not consist of one thick conductor, but of a few thinner ones side by side.</p>
+    <p><strong>Click 1.</strong> The answer has to do with the eddy currents of the last slide. Alternating current makes an alternating field inside its own conductor. The next slides show what this does to the current. Keep the question in mind until then.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transmission Lines">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Transmission Lines</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Why are the conductors (grouped)?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://i.stack.imgur.com/Icgxw.png" alt="Transmission Lines" style="--w:1013px"><a class="credit" href="http://i.stack.imgur.com/Icgxw.png" target="_blank" rel="noopener">i.stack.imgur.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>From closer you see that the conductors of one phase run in parallel, at a fixed distance. They carry the same voltage, and the current divides between them. The small dark parts along the line are spacers.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transmission Lines">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Transmission Lines</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Why are the conductors (grouped)?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://i.stack.imgur.com/ZiMjy.png" alt="Transmission Lines" style="--w:760px"><a class="credit" href="http://i.stack.imgur.com/ZiMjy.png" target="_blank" rel="noopener">i.stack.imgur.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here the bundle has three conductors, and a triangular spacer holds them apart. The spacer keeps them from touching or striking each other in the wind, and it also takes the force that parallel currents in the same direction exert on each other: they attract.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Side Question">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Side Question</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">What are red balls on transmission lines?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://66.media.tumblr.com/c709447a8d8ab4a8a1237b336a0bb860/tumblr_inline_nfkavn3fjk1rmzke4.jpg" alt="Side Question" style="--w:950px"><a class="credit" href="http://66.media.tumblr.com/c709447a8d8ab4a8a1237b336a0bb860/tumblr_inline_nfkavn3fjk1rmzke4.jpg" target="_blank" rel="noopener">66.media.tumblr.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The balls are markers for aircraft. The conductors, and above all the thin earth wire at the top, are almost invisible from the air. The balls make the line visible where helicopters and small aircraft fly low, for example at river crossings, in valleys and near airfields. They have no electrical function.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Side Question">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Side Question</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">What are red balls on transmission lines?</p>
+      <p class="t3"><a href="https://www.youtube.com/watch?v=dC_izlGm28c" target="_blank" rel="noopener">Installation of marker balls</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.thetraveltart.com/wp-content/uploads/2015/02/Plane-in-overhead-powerlines.jpg" alt="Side Question" style="--w:811px"><a class="credit" href="https://www.thetraveltart.com/wp-content/uploads/2015/02/Plane-in-overhead-powerlines.jpg" target="_blank" rel="noopener">thetraveltart.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the situation the balls should prevent: a small aircraft in the lines. The video shows how the balls are mounted on a line.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="AC Resistance vs DC Resistance">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>AC Resistance vs DC Resistance</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Which one is higher?</p>
+      <ul><li class="t1" data-step="1"> AC Resistance &gt; DC Resistance </li>
+        <li class="t1" data-step="1"> Why? </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The AC resistance is higher. The copper is the same, so the reason must be the way the current is distributed.</p>
+    <p>Direct current spreads evenly over the cross-section. Alternating current induces eddy currents in its own conductor. They add to the current near the surface and reduce it in the centre. The loss is <span class="tex">\int \rho J^2 dV</span>, and for a given total current it is smallest when <span class="tex">J</span> is uniform. Any other distribution costs more, which we describe as a higher resistance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Skin Depth">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Skin Depth</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <div class="callout">Distribution of Current in a Wire</div>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Skin_depth.svg/1280px-Skin_depth.svg.png" alt="Skin Depth" style="--w:100%"><a class="credit" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Skin_depth.svg/1280px-Skin_depth.svg.png" target="_blank" rel="noopener">thumb.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The colour shows the current density in a round wire at high frequency: high at the edge, almost zero in the middle. The distance <span class="tex">\delta</span> from the surface to the dashed circle is the skin depth. There the density has fallen to <span class="tex">1/e = 37\,\%</span> of its value at the surface.</p>
+    <p>A useful picture: the wire behaves as if all the current flowed evenly in a tube of wall thickness <span class="tex">\delta</span>. The copper in the centre is paid for, but does not work.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Skin Depth">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Skin Depth</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Due to circulating eddy currents</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Skineffect_reason.svg/500px-Skineffect_reason.svg.png" alt="Skin Depth" style="--w:950px"><a class="credit" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Skineffect_reason.svg/500px-Skineffect_reason.svg.png" target="_blank" rel="noopener">thumb.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The main current <span class="tex">I</span> flows upwards. It makes a field <span class="tex">H</span> that circles inside the conductor. This field alternates, so it induces eddy currents <span class="tex">I_w</span> in the planes along the axis.</p>
+    <p>Check the direction for a rising current. By Lenz's law the eddies oppose the change of <span class="tex">H</span>. In the centre they flow against <span class="tex">I</span>, near the surface they flow with <span class="tex">I</span>. The sum is a current pushed outwards. The higher the frequency, the stronger the effect.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Skin Depth">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Skin Depth</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Current Distribution: <span class="tex">J = J_S e ^{-d/\sigma}</span></p>
+      <p class="t1">Skin depth: <span class="tex">\sigma = \sqrt{\frac{2 \rho}{\omega \mu_r \mu_0}}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current density falls exponentially with the distance <span class="tex">d</span> from the surface. The slide writes the skin depth as <span class="tex">\sigma</span>. Most books use <span class="tex">\delta</span>, since <span class="tex">\sigma</span> usually means conductivity.</p>
+    <p><span class="tex d">\delta = \sqrt{\frac{2\rho}{\omega\mu_r\mu_0}}</span></p>
+    <p>Three things make the skin thin: high frequency, low resistivity and high permeability. In copper at 50 Hz, with <span class="tex">\rho = 1.72\cdot10^{-8}</span> Ωm, <span class="tex">\delta = 9.3</span> mm. In electrical steel with <span class="tex">\mu_r = 4000</span> it is only about 0.8 mm at 50 Hz. A solid steel core would carry flux only in a thin outer layer, one more reason for laminations.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Skin Depth for Copper">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Skin Depth for Copper</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> 50 Hz → 9.3 mm </li>
+        <li class="t1" data-step="1"> 1 kHz → 2.1 mm </li>
+        <li class="t1" data-step="2"> 10 kHz → 0.66 mm </li>
+        <li class="t1" data-step="3"> 100 kHz → 0.21 mm </li>
+        <li class="t1" data-step="4"> 1 MHz → 66 um </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All values follow from one of them, because <span class="tex">\delta \propto 1/\sqrt{f}</span>: 100 times the frequency gives one tenth of the depth. An easy rule for copper is <span class="tex">\delta \approx 66/\sqrt{f}</span> mm with <span class="tex">f</span> in hertz.</p>
+    <p>Now choose conductors. A wire helps only if its radius is not much larger than <span class="tex">\delta</span>. At 50 Hz a 10 mm wire is fine. At 100 kHz, a usual frequency in power electronics, 0.21 mm of depth means wires of about 0.4 mm diameter at most. For larger currents one takes many thin insulated strands in parallel (litz wire) or thin foil.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Skin effect, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Skin effect, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a02_skin_effect.html?embed" title="Skin effect, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left side shows the cross-section of a copper wire. Red is current towards you, blue away from you. The curve shows the density across the wire. The total current is the same in all cases.</p>
+    <ul>
+    <li>10 mm at 50 Hz: almost uniform, <span class="tex">R_{ac}/R_{dc} = 1.00</span>.</li>
+    <li>10 mm at 1 kHz: the ratio is 1.45. At some moments the centre carries current in the opposite direction.</li>
+    <li>10 mm at 1 MHz: the ratio is 38. Only a thin ring works.</li>
+    <li>Keep 100 kHz and reduce the diameter to 0.2 mm: the ratio returns to 1.00.</li>
+    </ul>
+    <p>What counts is the diameter compared with <span class="tex">\delta</span>, not the frequency alone.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to increase conductor area without increasing thickness?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>How to increase conductor area without increasing thickness?</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3>Bundled Conductors</h3>
+      <p class="t2">Also helps to reduce <a href="http://www.electricaleasy.com/2016/07/corona-discharge.html" target="_blank" rel="noopener">Corona discharge</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/bundled_conductor.png" alt="How to increase conductor area without increasing thickness?" style="--w:760px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The first answer is the bundle. Several thinner conductors in parallel have the same total copper or aluminium area as a thick one, but each is thin compared with the skin depth, and the current uses all of it.</p>
+    <p>The bundle has two more advantages. The electric field at the surface is lower, because the group acts like a conductor with a large radius. This reduces corona, the discharge in the air around the wire that causes losses, noise and radio interference. And the inductance of the line falls, so the line can carry more power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to increase conductor area without increasing thickness?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>How to increase conductor area without increasing thickness?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Foil Conductors</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A02_foil.svg" alt="Round conductor and foil winding in section" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The second answer is foil. A wide, thin sheet of copper has a large area, but in the direction in which the field enters it is thinner than the skin depth.</p>
+    <p>On the left, a thick round wire carries its current in a ring of depth <span class="tex">\delta</span>, and the centre is nearly empty. On the right, each turn is a foil as high as the winding, insulated from the next one. Foil is common in the low-voltage windings of transformers and in high-frequency magnetics, where few turns carry a large current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Foil windings, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Foil windings, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/winding_loss_explorer.html?embed" title="Foil windings, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Thin foil solves the skin effect of a single conductor. In a winding there is a second effect: each layer also sits in the field of all the other layers. This is called the proximity effect, and it grows with the number of layers.</p>
+    <p>The page shows primary layers P and secondary layers S and the current density in each. With 4 layers of 0.5 mm at 100 kHz the AC resistance is about 20 times the DC value. Then try two remedies: make the foil thinner, or interleave primary and secondary, so that the field in the window does not build up so high.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hollow Conductors">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Hollow Conductors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://cdn.luvata.com/wp-content/uploads/2025/06/05134632/Hollow_Conductors_Main2.jpg" alt="Hollow Conductors" style="--w:100%"><a class="credit" href="https://cdn.luvata.com/wp-content/uploads/2025/06/05134632/Hollow_Conductors_Main2.jpg" target="_blank" rel="noopener">cdn.luvata.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>If the centre carries no current, leave it out. Hollow conductors save material and weight, and the hole can carry cooling water directly inside the copper. They are used in busbars, in induction heating coils and in the windings of very large generators.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="AC Resistance">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>AC Resistance</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">AC Resistance <a href="http://www.clemson.edu/ces/cvel/emc/calculators/Resistance_Calculator/round.html" target="_blank" rel="noopener">Calculator</a></p>
+      <p class="t1" data-step="1">Rule of Thumb: For 50 Hz power systems</p>
+      <p class="t1" data-step="1"><span class="tex d">Rac \simeq 1.1 Rdc</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The calculator gives the AC resistance of a wire for its size and frequency.</p>
+    <p><strong>Click 1.</strong> At 50 Hz the skin effect is small for ordinary sizes. A round copper wire of 10 mm has <span class="tex">R_{ac}/R_{dc} = 1.00</span>, of 20 mm 1.03 and of 28 mm about 1.10. The rule <span class="tex">R_{ac} \simeq 1.1 R_{dc}</span> is therefore a safe estimate for large conductors in power systems, where neighbouring conductors add a little. Do not use it at kilohertz frequencies.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Dissipated due to Eddy Currents">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Power Dissipated due to Eddy Currents</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout"><span class="tex">P= \frac{ V \pi^2 B_{peak}^2 d^2 f^2}{k \rho}</span></div>
+      <p class="t1">Notice the <span class="tex">f^2</span> element</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The formula holds for a sheet of thickness <span class="tex">d</span> with the flux along the sheet, volume <span class="tex">V</span>, and <span class="tex">k = 6</span>. For thin round wires <span class="tex">k</span> is different.</p>
+    <p>It is easy to understand. The induced voltage around a path in the sheet is proportional to <span class="tex">f B d</span>. The loss is voltage squared over resistance, so all three appear squared.</p>
+    <p>Numbers for electrical steel at 1.5 T and 50 Hz with <span class="tex">\rho = 4.7\cdot10^{-7}</span> Ωm: a sheet of 0.35 mm loses about 0.32 W/kg, a sheet of 0.5 mm 0.64 W/kg, a plate of 5 mm 64 W/kg. So we make <span class="tex">d</span> small, and add silicon to raise <span class="tex">\rho</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Losses">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Magnetic Losses</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout">Hysteresis Loss <span class="tex">\propto</span> Frequency</div>
+      <div class="callout">Eddy Loss <span class="tex">\propto</span> Frequency<span class="tex">^2</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both losses together are the core loss (iron loss):</p>
+    <p><span class="tex d">P_{core} = k_h f B^{n} + k_e f^2 B^2</span></p>
+    <p>The frequency separates them. Divide by <span class="tex">f</span> and plot <span class="tex">P/f</span> against <span class="tex">f</span> at constant <span class="tex">B</span>: you get a straight line, whose intercept is the hysteresis part and whose slope is the eddy part.</p>
+    <p>A typical exam question: a core loses 100 W at 50 Hz, 60 W by hysteresis and 40 W by eddy currents. At 100 Hz and the same <span class="tex">B</span> it loses <span class="tex">60\cdot2 + 40\cdot4 = 280</span> W.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Several Applications">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Losses</b></div><h2>Several Applications</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <ul><li> <a href="https://www.youtube.com/watch?v=lywaL2tpLB0" target="_blank" rel="noopener">Eddy Current Brake</a> </li>
+        <li> <a href="https://www.youtube.com/watch?v=ezXVzc64qRE" target="_blank" rel="noopener">Eddy Current Science</a>, <a href="https://www.youtube.com/watch?v=zlwpEzcamcc" target="_blank" rel="noopener">Eddy Current Seperator2</a> </li>
+        <li> <a href="http://www.youtube.com/watch?v=VydPQuLyEns" target="_blank" rel="noopener">Levitating Coil</a> </li>
+        <li> <a href="http://www.youtube.com/watch?v=aOsbIP3y2Wg" target="_blank" rel="noopener">Induction Heater</a>, <a href="https://www.youtube.com/watch?v=T3AI1eQ50iE" target="_blank" rel="noopener">Induction Cooking</a>, <a href="https://www.youtube.com/watch?v=u7Rg0TcHQ4Y" target="_blank" rel="noopener">Electroboom Eddy Curents</a> </li>
+        <li> <a href="https://www.youtube.com/shorts/IyZUNK_8JQM" target="_blank" rel="noopener">Electromagnetic Retarder</a>, <a href="https://www.youtube.com/shorts/WSowe5smSjU" target="_blank" rel="noopener">Rötarder Sesi</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.ahousebythepark.com/journal/wp-content/uploads/2009/02/induction.jpg" alt="Several Applications" style="--w:912px"><a class="credit" href="http://www.ahousebythepark.com/journal/wp-content/uploads/2009/02/induction.jpg" target="_blank" rel="noopener">ahousebythepark.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Eddy currents are not always a loss. Two effects are used: heat and force.</p>
+    <ul>
+    <li><strong>Brakes and retarders:</strong> a conducting disc turns between magnets. The induced currents brake it without contact and without wear. The force vanishes at standstill, so a friction brake is still needed.</li>
+    <li><strong>Separators:</strong> a rotating magnet drum throws aluminium and copper pieces out of a stream of waste.</li>
+    <li><strong>Levitating coil:</strong> the repulsion between a coil and its image currents in a metal plate carries the weight.</li>
+    <li><strong>Induction heating and cooking:</strong> the coil heats the pot, not the glass. In the photo the water boils in half a pot while the ice beside it, on the same hob, does not melt.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · Magnetic Losses</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_hystresis_losses.html">keysan.me/presentations/ee361_hystresis_losses.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

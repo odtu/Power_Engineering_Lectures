@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volt-second balance of an inductor</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// switch node alternates between V_g and 0, the other end of L sits at a constant V: di/dt = (v_s - V) / L
+const Vg = 100, V = 50, T = 10, L = 100, N = 8, I0 = 6;            // V, V, us, uH, periods, A (average at the start)
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { D: ['Duty ratio D', .45, .55, .01, .5] },
+  draw(g, t, p) {
+    const { C } = g, up = (Vg - V) * p.D * T / L, dn = V * (1 - p.D) * T / L, net = up - dn, tt = (t * 9) % (N * T), on = (tt % T) < p.D * T;
+    const i = (x) => { const k = Math.floor(x / T), y = x - k * T; return I0 - up / 2 + k * net + (y < p.D * T ? (Vg - V) * y / L : up - V * (y - p.D * T) / L); };
+    // circuit
+    const x0 = 40, xs = 145, xl = 185, xr = 330, yt = 110, yb = 300, ym = (yt + yb) / 2;
+    const act = on ? [[x0, ym - 24], [x0, yt], [110, yt], [xs, yt], [xr, yt], [xr, yb], [x0, yb], [x0, ym + 24]] : [[xs - 12, yb], [xs - 12, yt + 48], [xs, yt], [xr, yt], [xr, yb], [xs - 12, yb]];
+    g.line([[x0, yt], [104, yt]], C.ink); g.line([[x0, yt], [x0, yb], [xr, yb], [xr, yt], [xs, yt]], C.ink); g.line([[xs - 12, yt + 54], [xs - 12, yb]], C.ink); g.line(act, C.red, 5);
+    g.line([[xs, yt], on ? [112, yt - 2] : [xs - 12, yt + 46]], C.red, 6); for (const q of [[xs, yt], [109, yt], [xs - 12, yt + 49]]) g.circle(q[0], q[1], 5, '#fff', C.ink, 2);
+    g.poly([[xl + 6, yt - 13], [xl + 96, yt - 13], [xl + 96, yt + 13], [xl + 6, yt + 13]], '#fff'); const c = []; for (let k = 0; k <= 80; k++) { const a = Math.PI * (k / 80 * 4 % 1), n = Math.min(3, Math.floor(k / 20)); c.push([xl + 6 + 22.5 * n + 11.25 * (1 - Math.cos(k === 80 ? Math.PI : a)), yt - 15 * Math.sin(k === 80 ? 0 : a)]); } g.line(c, C.ink, 3);
+    g.text('v_L = ' + (on ? '+50 V' : '−50 V'), xl + 51, yt - 38, { color: C.green, align: 'center', size: 22 }); g.text('i_L', xr - 28, yt + 24, { math: true, color: C.red, size: 22 }); g.arrow(xr - 45, yt, xr - 18, yt, C.red, 3);
+    g.flow(act, tt * 8, C.red, 30, 4.5);
+    g.circle(x0, ym, 24, '#fff', C.ink, 2.4); g.text('+', x0, ym - 9, { align: 'center', size: 20 }); g.text('−', x0, ym + 10, { align: 'center', size: 20 }); g.text('100 V', x0 + 32, ym, { color: C.blue });
+    g.circle(xr, ym, 24, '#fff', C.ink, 2.4); g.text('+', xr, ym - 9, { align: 'center', size: 20 }); g.text('−', xr, ym + 10, { align: 'center', size: 20 }); g.text('V = 50 V', xr - 32, ym, { color: C.blue, align: 'right' });
+    g.text(on ? 'Switch at the source' : 'Switch at ground', 185, 345, { align: 'center', bold: true, color: C.red });
+    // waveforms
+    const a = g.axes(470, 44, 480, 126, [0, N * T], [-60, 60], '', ''), b = g.axes(470, 235, 480, 165, [0, N * T], [0, 12], 't (µs)', '');
+    for (let k = 0; k < N; k++) { const u = k * T, m = u + p.D * T, e = u + T, r = (x0, x1, y, col) => { g.ctx.globalAlpha = .22; g.poly([a.at(x0, 0), a.at(x0, y), a.at(x1, y), a.at(x1, 0)], col); g.ctx.globalAlpha = 1; }; r(u, m, 50, C.green); r(m, e, -50, C.red); g.line([a.at(u, -50), a.at(u, 50), a.at(m, 50), a.at(m, -50), a.at(e, -50)], C.green, 2.4); }
+    const q = []; for (let k = 0; k < N; k++) q.push([k * T, i(k * T)], [(k + p.D) * T, i((k + p.D) * T)]); q.push([N * T, I0 - up / 2 + N * net]); g.line(q.map(([u, v]) => b.at(u, v)), C.red, 2.8);
+    g.line([b.at(0, I0), b.at(N * T, I0 + N * net)], C.ink, 2, [8, 6]); g.text('v_L', 455, 14, { math: true, color: C.green, align: 'right', size: 22 }); g.text('i_L', 455, 206, { math: true, color: C.red, align: 'right', size: 22 });
+    for (const [ax, y, s] of [[a, 50, '50 V'], [a, -50, '−50 V'], [b, 6, '6 A'], [b, 12, '12 A']]) g.text(s, 460, ax.Y(y), { align: 'right', size: 16 }); for (let k = 20; k < 80; k += 20) b.tick(k, String(k));
+    a.cursor(tt); b.cursor(tt); a.dot(tt, on ? 50 : -50, C.green); b.dot(tt, i(tt), C.red);
+  },
+  info: (p) => { const A = 50 * p.D * 10, B = 50 * (1 - p.D) * 10, d = A - B; return `Per period: +${A.toFixed(0)} Vµs and −${B.toFixed(0)} Vµs. ` + (Math.abs(d) < .01 ? '<b>Balanced:</b> the average current (dashed) stays the same. This is steady state.' : `<b>Not balanced:</b> the average current ${d > 0 ? 'rises' : 'falls'} by ${(Math.abs(d) / 100).toFixed(1)} A every period.`); },
+});
+</script>
+</body>
+</html>

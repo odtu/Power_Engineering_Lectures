@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque-speed curve and run-up of an induction motor</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a07_sweep.js"></script>
+<script>
+// per unit: Vth = 1, Rth = 0.03, Xth + X2' = 0.25, r2' = 0.03 k; T = V² (r2/s) / ((Rth + r2/s)² + X²); J dω/dt = T - TL
+const S = { t: 0, n: 0, hold: 0, log: [] }, X = .25, Rt = .03, T = (n, p) => { const s = 1 - n; if (Math.abs(s) < 1e-6) return 0; const r = .03 * p.k; return p.V * p.V / 1e4 * (r / s) / ((Rt + r / s) ** 2 + X * X); };
+Anim({
+  w: 1000, h: 440,
+  controls: { k: ['Rotor resistance r′<sub>2</sub>', 1, 8, .25, 1, ' ×'], V: ['Voltage', 50, 110, 1, 100, ' %'], TL: ['Load torque', 0, 1.6, .05, .3, ' pu'], on: { label: 'Supply', options: { on: 'on', off: 'off' }, value: 'on' } },
+  draw(g, t, p) {
+    const { C } = g, dt = Math.max(0, Math.min(.2, t - S.t)); S.t = t; const on = p.on === 'on';
+    for (let i = 0; i < 20 && dt > 0; i++) { const te = on ? T(S.n, p) : 0, a = (te - p.TL) / 1.6; S.n = Math.max(0, Math.min(1, S.n + a * dt / 20)); }
+    if (dt > 0) { S.log.push([t, S.n]); while (S.log[0][0] < t - 11) S.log.shift(); const still = on && Math.abs(T(S.n, p) - p.TL) < .01; S.hold = still ? S.hold + dt : 0; if (S.hold > 4) { S.n = 0; S.hold = 0; S.log = []; } }
+    const a = g.axes(60, 40, 540, 350, [0, 1.06], [0, 2.4], 'n', 'T'), ref = { k: 1, V: 100 }; g.text('0', 60, 408, { size: 16, align: 'center' }); a.tick(1, 'n_s'); a.tick(.5, '0.5 n_s');
+    a.plot((n) => T(n, ref), C.light, 2.6, 0, 1); a.plot((n) => T(n, p), C.blue, 3.6, 0, 1); g.line([a.at(0, p.TL), a.at(1.04, p.TL)], C.green, 2.4, [7, 5]); g.text('load', a.X(1.05), a.Y(p.TL) - 14, { size: 17, color: C.green, align: 'right' });
+    const r = .03 * p.k, sm = r / Math.hypot(Rt, X), nm = 1 - sm, Tm = p.V * p.V / 1e4 * .5 / (Rt + Math.hypot(Rt, X)); g.line([a.at(0, Tm), a.at(1, Tm)], C.grey, 1.2, [4, 5]); g.text('T_{max}', a.X(.02), a.Y(Tm) - 14, { math: true, size: 19 }); if (nm >= 0) { a.dot(nm, Tm, C.ink); }
+    const te = on ? T(S.n, p) : 0, A = a.at(S.n, p.TL), B = a.at(S.n, te); if (Math.abs(te - p.TL) > .04) { g.arrow(...A, ...B, C.orange, 3); } if (on) a.dot(S.n, te, C.red); else a.dot(S.n, 0, C.red);
+    const T0 = Math.max(0, t - 10), b = g.axes(690, 60, 260, 150, [T0, T0 + 10], [0, 1.1], 't', 'n'), L = S.log.filter((q) => q[0] >= T0); g.line([b.at(T0, 1), b.at(T0 + 10, 1)], C.grey, 1.2, [5, 5]); g.text('n_s', 682, b.Y(1), { math: true, size: 17, align: 'right' }); if (L.length > 1) g.line(L.map((q) => b.at(q[0], q[1])), C.red, 3);
+    S.ph = (S.ph || 0) + 9 * S.n * dt; const cx = 820, cy = 330; g.circle(cx, cy, 74, C.steel, C.ink); g.circle(cx, cy, 56, '#fff', C.ink); g.circle(cx, cy, 50, '#eef0f3', C.ink); for (let i = 0; i < 12; i++) { const q = S.ph + i * Math.PI / 6; g.circle(cx + 41 * Math.cos(q), cy - 41 * Math.sin(q), 5, i ? C.orange : C.red, C.ink, 1.2); } g.circle(cx, cy, 9, '#fff', C.ink);
+  },
+  info: (p) => { const r = .03 * p.k, ts = T(0, p), stuck = p.on === 'on' && S.n < .001 && ts <= p.TL; return stuck ? `<b>The motor does not start:</b> starting torque ${ts.toFixed(2)} pu is below the load torque ${p.TL.toFixed(2)} pu` : `starting torque <b>${ts.toFixed(2)} pu</b> &emsp; T<sub>max</sub> = <b>${(p.V * p.V / 1e4 * .5 / (Rt + Math.hypot(Rt, X))).toFixed(2)} pu</b> at s = <b>${(r / Math.hypot(Rt, X)).toFixed(2)}</b> &emsp; slip now <b>${(1 - S.n).toFixed(3)}</b>`; },
+});
+</script>
+</body>
+</html>

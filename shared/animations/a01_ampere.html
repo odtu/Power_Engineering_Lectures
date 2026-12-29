@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ampere's law around a wire</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, MU0 = 4e-7 * Math.PI, N = 720;
+// path: circle of radius r (m), its centre d (m) to the right of the wire; H of a long straight wire, current out of the page positive
+function H(I, x, y) { const q = TAU * (x * x + y * y); return [-I * y / q, I * x / q]; }
+function along(p, a) { const r = p.r / 1000, x = p.d / 1000 + r * Math.cos(a), y = r * Math.sin(a), h = H(p.I, x, y); return { x, y, h, t: -h[0] * Math.sin(a) + h[1] * Math.cos(a) }; }
+Anim({
+  w: 1000, h: 430,
+  controls: { I: ['Current I', -100, 100, 5, 60, ' A'], r: ['Path radius r', 20, 100, 1, 60, ' mm'], d: ['Path centre', 0, 90, 1, 0, ' mm beside the wire'] },
+  draw(g, t, p) {
+    const { C } = g, cx = 190, cy = 215, k = 1.75, a = (.9 * t) % TAU, P = (x, y) => [cx + 1000 * k * x, cy - 1000 * k * y], hit = Math.abs(p.r - p.d) < 6;
+    for (const r of [25, 45, 65, 85, 105]) { g.circle(cx, cy, r * k, null, '#d5dff0', 1.4); if (p.I) for (const b of [.7, .7 + Math.PI]) { const s = Math.sign(p.I), q = [cx + r * k * Math.cos(b), cy - r * k * Math.sin(b)]; g.arrow(q[0] + 7 * s * Math.sin(b), q[1] + 7 * s * Math.cos(b), q[0] - 7 * s * Math.sin(b), q[1] - 7 * s * Math.cos(b), '#9db4dc', 2); } }
+    g.wire(cx, cy, 15, Math.sign(p.I), C.orange); g.text(p.I > 0 ? 'I out of the page' : p.I < 0 ? 'I into the page' : 'I = 0', cx, 418, { align: 'center', size: 17, color: C.orange });
+    const c = P(p.d / 1000, 0), q = along(p, a), z = P(q.x, q.y), L = Math.min(105, .32 * Math.hypot(...q.h)), n = Math.hypot(...q.h) || 1; g.circle(c[0], c[1], p.r * k, null, C.light, 2.4); const pts = []; for (let i = 0; i <= 90; i++) pts.push([c[0] + p.r * k * Math.cos(a * i / 90), c[1] - p.r * k * Math.sin(a * i / 90)]); g.line(pts, C.ink, 4);
+    if (!hit && p.I) { g.arrow(z[0], z[1], z[0] + L * q.h[0] / n, z[1] - L * q.h[1] / n, C.blue, 4); g.text('H', z[0] + (L + 18) * q.h[0] / n, z[1] - (L + 18) * q.h[1] / n, { math: true, color: C.blue, size: 23, align: 'center' }); }
+    g.circle(z[0], z[1], 6, C.ink, '#fff', 2); g.line([[c[0], c[1]], z], C.grey, 1.2, [4, 4]);
+    let peak = 1; const T = [], S = [0]; for (let i = 0; i <= N; i++) { T[i] = along(p, TAU * i / N).t; if (i) S[i] = S[i - 1] + (T[i] + T[i - 1]) / 2 * p.r / 1000 * TAU / N; peak = Math.max(peak, Math.abs(T[i])); } if (hit) peak = Math.min(peak, 2000);
+    const at = (F) => (u) => F[Math.min(N, Math.round(u / TAU * N))], clip = (u) => Math.max(-peak, Math.min(peak, at(T)(u))), M = Math.max(20, Math.abs(p.I)) * 1.12;
+    const A = g.axes(560, 40, 380, 140, [0, TAU], [-peak * 1.1, peak * 1.1], '', ''), B = g.axes(560, 250, 380, 140, [0, TAU], [-M, M], '', '');
+    g.text('H along the path (A/m)', 572, 24, { size: 18, color: C.blue }); g.text('Sum of H·dl so far (A)', 572, 234, { size: 18, color: C.red }); g.text(Math.round(peak) + '', 552, A.Y(peak), { size: 15, align: 'right' });
+    A.plot(clip, C.blue); A.cursor(a); A.dot(a, clip(a), C.blue); B.plot(() => p.I, C.light, 1.6); B.plot(at(S), '#eeb3bd', 2); if (a > .02) B.plot(at(S), C.red, 3.4, 0, a); B.cursor(a); B.dot(a, at(S)(a), C.red); g.text(`I = ${(p.I + '').replace('-', '−')}`, 552, B.Y(p.I), { size: 16, align: 'right' }); for (const x of [A, B]) { x.tick(Math.PI, '180°'); x.tick(TAU, '360°'); }
+  },
+  info(p) {
+    const f = (x) => (x + '').replace('-', '−'), h = Math.abs(p.I) / (TAU * p.r / 1000);
+    if (Math.abs(p.r - p.d) < 6) return 'The path runs through the wire. Move it a little to one side.';
+    if (p.d > p.r) return 'The wire is outside the path: H is not zero, but its contributions cancel and the sum around the path is <b>0</b>.';
+    return p.d === 0 ? `Path around the wire: H = I / (2πr) = <b>${h.toFixed(0)} A/m</b> everywhere, B = μ<sub>0</sub>H = <b>${(1e6 * MU0 * h).toFixed(0)} µT</b>, and H · 2πr = I = <b>${f(p.I)} A</b> for any radius.` : `H now changes along the path, but the sum after one full turn is still <b>${f(p.I)} A</b>, the enclosed current.`;
+  },
+});
+</script>
+</body>
+</html>

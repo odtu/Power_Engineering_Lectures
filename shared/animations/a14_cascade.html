@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascaded H-bridges build a staircase</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, PI = Math.PI, HU = ['#1f4e9c', '#2e7d32', '#d97706', '#7b3fa0', '#cf0a2c', '#0e7c86', '#8a4b08'];
+const cell = (u, a) => { u = ((u % TAU) + TAU) % TAU; const q = u < PI ? u : u - PI; return q > a && q < PI - a ? (u < PI ? 1 : -1) : 0; };
+const angles = (p) => { const r = []; for (let k = 1; k <= p.n; k++) { const s = (k - .5) / (p.n * p.m); r.push(s < 1 ? Math.asin(s) : null); } return r; };
+const harm = (A, h) => 4 / (PI * h) * A.reduce((s, a) => s + (a === null ? 0 : Math.cos(h * a)), 0);
+function thd(A) { const q = A.filter((a) => a !== null), n = q.length; let ms = 0; for (let k = 0; k < n; k++) ms += (k + 1) ** 2 * ((k < n - 1 ? q[k + 1] : PI / 2) - q[k]); ms *= 2 / PI; const b = harm(A, 1); return Math.sqrt(Math.max(0, ms - b * b / 2)) / (b / Math.SQRT2); }
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { n: ['H-bridges per phase', 1, 7, 1, 3, ''], m: ['Modulation m', .6, 1.1, .01, 1, ''] },
+  draw(g, t, p) {
+    const { C } = g, A = angles(p), th = (.7 * t) % TAU, n = p.n, a = g.axes(80, 30, 470, 200, [0, TAU], [-n, n], 'ωt', ''); g.text('phase voltage = sum of all bridges', 92, 10, { size: 17 });
+    const poly = (f) => { const q = [[0, f(1e-6)]]; const e = A.filter((x) => x !== null).flatMap((x) => [x, PI - x, PI + x, TAU - x]).sort((x, y) => x - y); for (const x of e) q.push([x, f(x - 1e-6)], [x, f(x + 1e-6)]); q.push([TAU, f(TAU - 1e-6)]); return q; }, sum = (u) => A.reduce((s, x) => s + (x === null ? 0 : cell(u, x)), 0);
+    for (let k = 0; k < n; k++) { const f = (u) => { const s = sum(u); return Math.sign(s) * Math.min(Math.abs(s), k); }, F = (u) => { const s = sum(u); return Math.sign(s) * Math.min(Math.abs(s), k + 1); }; g.ctx.globalAlpha = .3; g.poly([...poly(F).map(([u, v]) => a.at(u, v)), ...poly(f).reverse().map(([u, v]) => a.at(u, v))], HU[k]); g.ctx.globalAlpha = 1; }
+    a.plot((u) => n * p.m * Math.sin(u), C.red, 1.8); g.line(poly(sum).map(([u, v]) => a.at(u, v)), C.ink, 2.8); a.cursor(th); a.dot(th, sum(th), C.ink); [n, -n].forEach((v) => g.text(`${v < 0 ? '−' : ''}${n > 1 ? n : ''}V_{dc}`, 72, a.Y(v), { size: 16, align: 'right' }));
+    const h = Math.min(40, 180 / n); for (let k = 0; k < n; k++) { const y = 258 + h * (k + .5), x0 = A[k] === null ? PI : A[k], q = poly((u) => A[k] === null ? 0 : cell(u, A[k])); g.line([[80, y], [550, y]], C.light, 1); g.line(q.map(([u, v]) => [80 + u / TAU * 470, y - v * h * .38]), HU[k], 2.4); const v = A[k] === null ? 0 : cell(th, A[k]); g.text('v_' + (k + 1), 72, y, { math: true, size: 17, align: 'right', color: HU[k] }); g.poly([[566, y - h * .36], [622, y - h * .36], [622, y + h * .36], [566, y + h * .36]], v ? HU[k] : '#fff', HU[k], 1.8); g.text(v > 0 ? '+V_{dc}' : v < 0 ? '−V_{dc}' : '0', 594, y, { size: Math.min(15, h * .55), align: 'center', color: v ? '#fff' : HU[k] }); }
+    g.line([[80 + th / TAU * 470, 252], [80 + th / TAU * 470, 440]], C.grey, 1.2, [5, 5]);
+    const bx = 690, bw = 280, by = 390, bh = 330, b1 = Math.abs(harm(A, 1)), B = Array.from({ length: 14 }, (_, k) => 100 * Math.abs(harm(A, 3 + 2 * k)) / b1), top = [10, 20, 40, 60].find((v) => v >= Math.max(...B)) || 60; g.text('harmonics in % of the fundamental', 690, 10, { size: 17 }); g.line([[bx, by - bh], [bx, by], [bx + bw, by]], C.ink, 1.4); [.25, .5, .75, 1].map((q) => q * top).forEach((v) => { const y = by - v / top * bh; g.line([[bx, y], [bx + bw, y]], C.soft, 1.2); g.text(v, bx - 8, y, { size: 15, align: 'right' }); });
+    for (let k = 0; k < 14; k++) { const H = 3 + 2 * k, v = Math.min(top, B[k]), x = bx + 12 + k * 19.3; g.poly([[x, by], [x + 13, by], [x + 13, by - v / top * bh], [x, by - v / top * bh]], H % 3 ? C.blue : C.light); if (k % 2 === 0) g.text(H, x + 6, by + 16, { size: 15, align: 'center' }); }
+    g.text('grey: multiples of 3, absent in the line voltage', bx, by + 40, { size: 14, color: C.grey });
+  },
+  info: (p) => { const A = angles(p), k = A.filter((a) => a !== null).length; return `<b>${2 * k + 1} levels</b> with ${p.n} bridge${p.n > 1 ? 's' : ''}${k < p.n ? ` (${p.n - k} idle at this modulation)` : ''}, angles ${A.filter((a) => a !== null).map((a) => (a * 180 / PI).toFixed(1) + '°').join(', ')}. Phase voltage THD <b>${(100 * thd(A)).toFixed(1)} %</b>, and every switch turns on only once per period.`; },
+});
+</script>
+</body>
+</html>

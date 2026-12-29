@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarke and Park transformations</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// amplitude-invariant transforms: i_alpha = 2/3 (ia - ib/2 - ic/2), i_beta = (ib - ic)/sqrt3; i_d = i_alpha cos(th) + i_beta sin(th), i_q = i_beta cos(th) - i_alpha sin(th)
+const TAU = 2 * Math.PI, D = Math.PI / 180, W = .9, sh = [0, TAU / 3, 2 * TAU / 3];
+const abc = (x) => sh.map((s) => Math.cos(x - s)), ab = (x) => { const [a, b, c] = abc(x); return [2 / 3 * (a - b / 2 - c / 2), (b - c) / Math.sqrt(3)]; };
+const dq = (x, th) => { const [a, b] = ab(x); return [a * Math.cos(th) + b * Math.sin(th), b * Math.cos(th) - a * Math.sin(th)]; };
+Anim({
+  w: 1000, h: 440,
+  controls: { show: { label: 'Show', options: { abc: 'a b c', ab: 'α β', dq: 'd q' }, value: 'dq' }, k: ['Frame speed / current frequency', 0, 150, 5, 100, ' %'], del: ['Angle of i from d', 0, 180, 5, 60, '°'] },
+  draw(g, t, p) {
+    const { C } = g, x = W * t, k = p.k / 100, off = (u) => k * u - p.del * D, th = off(x), i = abc(x), [al, be] = ab(x), [d, q] = dq(x, th), cx = 215, cy = 222, R = 150, col = [C.a, C.b, C.c];
+    const P = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)], axis = (a, name, c, on) => { g.line([P(-.25 * R, a), P(1.22 * R, a)], on ? c : C.light, on ? 1.8 : 1.2, on ? null : [5, 5]); g.text(name, ...P(1.33 * R, a), { math: true, align: 'center', size: 22, color: on ? c : C.grey }); };
+    g.circle(cx, cy, R, null, C.light, 1.4);
+    if (p.show === 'abc') { sh.forEach((s, n) => axis(s, 'abc'[n], col[n], true)); let sx = cx, sy = cy; sh.forEach((s, n) => { const v = R * 2 / 3 * i[n], a = [sx + v * Math.cos(s), sy - v * Math.sin(s)]; g.arrow(sx, sy, ...a, col[n], 5); [sx, sy] = a; }); }
+    if (p.show !== 'abc') { axis(0, 'α', C.green, p.show === 'ab'); axis(TAU / 4, 'β', C.purple, p.show === 'ab'); }
+    const V = P(R, x), comp = (a, u, b, v, c1, c2) => { const A = P(R * u, a), B = P(R * v, b); g.line([A, V], C.grey, 1.3, [5, 4]); g.line([B, V], C.grey, 1.3, [5, 4]); g.arrow(cx, cy, ...A, c1, 5); g.arrow(cx, cy, ...B, c2, 5); };
+    if (p.show === 'ab') comp(0, al, TAU / 4, be, C.green, C.purple);
+    if (p.show === 'dq') { axis(th, 'd', C.red, true); axis(th + TAU / 4, 'q', C.blue, true); comp(th, d, th + TAU / 4, q, C.red, C.blue); g.arc(cx, cy, 44, 0, ((th % TAU) + TAU) % TAU, C.ink, 1.6); g.text('θ', ...P(60, (((th % TAU) + TAU) % TAU) / 2), { math: true, size: 20, align: 'center' }); }
+    g.arrow(cx, cy, ...V, C.ink, 3.5); g.text('i', ...P(R + 16, x + .1), { math: true, size: 23, align: 'center' });
+    const T = 2.2 * TAU / W, t0 = Math.max(0, t - T * .8), rows = [[34, abc, ['i_a', 'i_b', 'i_c'], col, 'abc', 'measured, three axes'], [176, ab, ['i_{α}', 'i_{β}'], [C.green, C.purple], 'ab', 'after Clarke, two fixed axes'], [318, (u) => dq(u, off(u)), ['i_d', 'i_q'], [C.red, C.blue], 'dq', 'after Park, two turning axes']];
+    for (const [y, f, n, c, key, s] of rows) {
+      const a = g.axes(545, y, 405, 92, [t0, t0 + T], [-1.05, 1.05], 't', ''), on = key === p.show; n.forEach((m, j) => { a.plot((u) => f(W * u)[j], C.light, 1.4); a.plot((u) => f(W * u)[j], c[j], on ? 3 : 2, t0, Math.max(t0 + .01, t)); a.dot(t, f(x)[j], c[j]); g.text(m, 505, y + 18 + 27 * j, { math: true, size: 21, color: c[j], align: 'center' }); }); g.text(s, 950, y - 14, { size: 17, color: on ? C.ink : C.grey, align: 'right', bold: on });
+    }
+  },
+  info(p, t) { const x = W * t, [d, q] = dq(x, p.k / 100 * x - p.del * D), f = (v) => v.toFixed(2).replace('-', '−'); return `i<sub>d</sub> = <b>${f(d)}</b> &nbsp; i<sub>q</sub> = <b>${f(q)}</b> &emsp; ` + (p.k === 100 ? 'The frame turns with the current: d and q are constant, a PI controller can handle them.' : p.k === 0 ? 'The frame stands still: d and q alternate just like α and β.' : 'The frame turns at the wrong speed: d and q alternate at the difference frequency.'); },
+});
+</script>
+</body>
+</html>

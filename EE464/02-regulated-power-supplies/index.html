@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulated Power Supplies — EE464</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE464" data-cname="Static Power Conversion-II" data-topic="Regulated Power Supplies" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE464</div>
+    <div class="cname">Static Power Conversion-II</div>
+    <div class="topic">Regulated Power Supplies</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee464">keysan.me/ee464</a></span></div>
+</section>
+
+<section class="slide" data-title="Regulated Power Supplies">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Regulated Power Supplies</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Regulated Output Voltage </li>
+        <li class="t1" data-step="2"> Electric Isolation </li>
+        <li class="t1" data-step="3"> Minimum size, weight </li>
+        <li class="t1" data-step="4"> Minimum cost </li>
+        <li class="t1" data-step="5"> Maximum efficiency </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A regulated supply must hold its output voltage constant while the input voltage, the load and the temperature change. Feedback does this job.</p>
+    <p>Isolation protects the user from the grid, allows different grounds on both sides and lets one transformer make several outputs. The last three points work against each other. A higher switching frequency makes transformer and filter smaller, but it increases the switching loss. A cheap device costs efficiency, and lost power needs a bigger heat sink. Every topology of this lecture is another compromise between these five points.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linear Regulators">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Linear Regulators</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://c.76.my/Malaysia/lm7805-voltage-regulator-arelectronics-1710-24-F582919_1.jpg" alt="Linear Regulators" style="--w:1140px"><a class="credit" href="https://c.76.my/Malaysia/lm7805-voltage-regulator-arelectronics-1710-24-F582919_1.jpg" target="_blank" rel="noopener">c.76.my</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The photo shows a 7805, a three-terminal regulator for 5 V. Its pins are input, ground and output. Inside, a transistor in series with the load acts as an adjustable resistor and drops the difference between input and output.</p>
+    <p>The input current is almost equal to the output current, so the best possible efficiency is <span class="tex">\eta=V_o/V_{in}</span>. From 12 V to 5 V at 1 A the regulator burns <span class="tex">7\,\text{V}\cdot1\,\text{A}=7</span> W to deliver 5 W: 42%. The metal tab is there for the heat sink.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linear Power Supplies">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Linear Power Supplies</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/linear_power_supply.svg" alt="Linear Power Supplies" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The line-frequency transformer steps the voltage down and isolates. The rectifier with its capacitor makes <span class="tex">v_d</span>. The transistor in series absorbs whatever is too much, <span class="tex">v_{CE}=v_d-V_o</span>. The error amplifier compares <span class="tex">V_o</span> with <span class="tex">V_{o,ref}</span> and adjusts the base current, so the transistor behaves like the variable resistor drawn above it.</p>
+    <p>In the lower plot the shaded band is the range of <span class="tex">v_d</span>: ripple plus grid tolerance. The design rule is <span class="tex">V_{d,min}&gt;V_o</span> at the lowest grid voltage and full load, plus a margin for the transistor. At high grid voltage the whole distance between band and <span class="tex">V_o</span> becomes heat.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linear Power Supplies">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Linear Power Supplies</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Low frequency transformer: large and heavy </li>
+        <li class="t1" data-step="2"> BJT operates in linear region: dissipates heat </li>
+        <li class="t1" data-step="3"> Efficiency is around 30-60% </li>
+        <li class="t1" data-step="4"> Advantage: </li></ul>
+      <p data-step="5">Minimum EMI Problems</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Transformer:</strong> from <span class="tex">V=4.44fN\hat BA_c</span>, the area times the turns is proportional to <span class="tex">1/f</span>. At 50 Hz the core is large and heavy.</li>
+    <li><strong>Loss:</strong> the transistor conducts the full load current while a voltage stands across it, <span class="tex">P=(V_d-V_o)I_o</span>.</li>
+    <li><strong>Efficiency:</strong> the tolerance of the grid forces a high <span class="tex">V_d</span>, which leaves 30 to 60%.</li>
+    <li><strong>Advantage:</strong> no fast switching, so there is hardly any electromagnetic interference and very little output ripple. Sensitive analog circuits and measuring instruments still use linear regulators, often behind a switching supply that does the rough work.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switching DC Power Supply">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Switching DC Power Supply</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/smps.svg" alt="Switching DC Power Supply" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The grid voltage is filtered and rectified directly, without a 50 Hz transformer. A transistor chops the dc voltage at high frequency, a small high-frequency transformer isolates and scales it, and a second rectifier with filter makes dc again.</p>
+    <p>The red dashed line is the isolation boundary. Power crosses it through the HF transformer. The control signal must cross it too: the error amplifier sits at the output, the transistor at the input. A signal transformer does this here; an optocoupler is the common alternative. A direct wire across the line would destroy the isolation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switching DC Power Supply">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Switching DC Power Supply</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Multiple Output Case</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/smps_multiple.svg" alt="Switching DC Power Supply" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One transformer with several secondaries gives several isolated voltages from one switch. There is only one duty ratio, so the feedback can regulate only one output, here <span class="tex">V_{o1}</span>.</p>
+    <p>The other outputs follow the turns ratio approximately. Their voltages move when the load of any output changes, because of winding resistance, diode drops and leakage inductance. This is called <strong>cross regulation</strong>. Outputs that need more accuracy get a small post-regulator, for example a linear regulator with a low voltage drop.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Case Study">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Case Study</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1"><a href="http://www.righto.com/2015/11/macbook-charger-teardown-surprising.html" target="_blank" rel="noopener">Apple Charger Teardown</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://static.righto.com/images/magsafe/inside-w600.jpg" alt="Case Study" style="--w:1140px"><a class="credit" href="http://static.righto.com/images/magsafe/inside-w600.jpg" target="_blank" rel="noopener">static.righto.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The photo shows the opened charger of a laptop. Almost the whole volume belongs to passive parts: transformer, inductors, electrolytic capacitors and the input filter. The transistors are small in comparison.</p>
+    <p>This is why designers want a higher switching frequency: it shrinks the magnetic parts and the filter capacitors. The text behind the link explains the board part by part and is worth reading with the block diagram of slide 6 beside it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Apple Charger Teardown">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2><a href="http://www.righto.com/2015/11/macbook-charger-teardown-surprising.html" target="_blank" rel="noopener">Apple Charger Teardown</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://static.righto.com/images/magsafe/components1-w750.png" alt="Apple Charger Teardown" style="--w:1425px"><a class="credit" href="http://static.righto.com/images/magsafe/components1-w750.png" target="_blank" rel="noopener">static.righto.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Find the blocks of slide 6 on the board:</p>
+    <ul>
+    <li><strong>Input:</strong> pins, fuse, X capacitor, filter inductors, bridge rectifier.</li>
+    <li><strong>PFC circuit:</strong> boost inductor, transistor, diodes, and the large PFC capacitor. It makes the line current sinusoidal; see the lecture on bridge converters.</li>
+    <li><strong>Primary:</strong> drive transistors, resonant capacitor, transformer.</li>
+    <li><strong>Secondary:</strong> diodes and filter capacitors for the low dc voltage.</li>
+    </ul>
+    <p>The optoisolator carries the feedback signal across the isolation boundary. The resonant capacitor and the pair of drive transistors point to a resonant converter, not a simple flyback, which suits this higher power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="New Versions of Chargers">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>New Versions of Chargers</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> <a href="https://www.youtube.com/watch?v=W-FlBXTAKDs" target="_blank" rel="noopener">Apple 20W USB-C Charger Teardown</a> </li>
+        <li class="t1"> <a href="https://www.chargerlab.com/teardown-of-brand-new-apple-140w-usb-c-gan-charger/" target="_blank" rel="noopener">Teardown Apple 140W USB-C GaN Charger</a> </li>
+        <li class="t1"> <a href="https://www.st.com/content/ccc/resource/sales_and_marketing/presentation/product_presentation/group0/5a/b1/8e/6c/2b/0d/46/3c/Apec/files/APEC_2016_USB_Power.pdf/_jcr_content/translations/en.APEC_2016_USB_Power.pdf" target="_blank" rel="noopener">USB Type-C PD: Power Delivery</a> </li>
+        <li class="t1"> <a href="https://www.ti.com/lit/wp/slyy109a/slyy109a.pdf" target="_blank" rel="noopener">A Primer on USB Type-C and USB Power Delivery</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These links show two things that changed. <strong>GaN transistors</strong> switch faster with less loss than silicon ones, so the frequency can rise and the charger shrinks. <strong>USB Power Delivery</strong> lets the device ask the charger for a voltage: the two negotiate over the cable, and the charger then moves its output voltage.</p>
+    <p>For the converter this means a wide range of output voltage, and therefore a wide range of duty ratio, at good efficiency. A charger of 20 W is a typical flyback application.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_photo.png" alt="Flyback Converter" style="--w:1328px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The photo shows a small isolated converter. The transformer in the middle is the largest part, with a tape around the core. The capacitors stand at the input and the output, and the small white part at the board edge has the shape of an optocoupler.</p>
+    <p>The flyback is the most common isolated topology below about 100 W, because it needs only one transistor, one diode, one magnetic part and one output capacitor. The next slides derive it from the buck-boost converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter Evolution">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter Evolution</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback1.svg" alt="Flyback Converter Evolution" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Start from the buck-boost converter</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with the buck-boost converter of EE463. When <span class="tex">Q_1</span> is on, the inductor takes energy from the source. When it is off, the inductor gives its energy to the output through <span class="tex">D_1</span>. The output polarity is inverted, so the + sign is at the bottom.</p>
+    <p>Source and load are never connected to each other at the same time. All energy passes through the inductor. That property makes isolation possible in the next steps.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter Evolution">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter Evolution</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback2.svg" alt="Flyback Converter Evolution" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <h3>Wound the inductor with two parallel wires</h3>
+      <p class="t2">Don't get confused with the dots yet!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Wind the inductor with two wires side by side and connect them in parallel at both ends. Nothing changes electrically: same core, same number of turns, same flux, same voltage. Each wire carries part of the current.</p>
+    <p>The dots mark ends with the same polarity. Both are at the top here because both wires run together in the same direction. They only say how the wires are wound, not how the current flows.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter Evolution">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter Evolution</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback3.svg" alt="Flyback Converter Evolution" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Isolate inductor wires (isolated converter)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now cut the connections between the two wires. The left wire stays with the source and the transistor, the right wire with the diode and the load. The circuit still works, because the wires never had to conduct together: the left one conducts while <span class="tex">Q_1</span> is on, the right one while <span class="tex">D_1</span> is on.</p>
+    <p>The <strong>flux</strong> cannot jump. When the left current stops, the right current starts at the value that keeps the ampere-turns constant. The converter is now isolated. <span class="tex">L_M</span> is the inductance of the old inductor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter Evolution">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter Evolution</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback4.svg" alt="Flyback Converter Evolution" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Modify turns ratio to adjust output voltage and direction to get positive output</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two last changes:</p>
+    <ul>
+    <li>A turns ratio <span class="tex">1:n</span> shifts the output voltage, so the duty ratio can stay near a comfortable value even for a large step.</li>
+    <li>Turning the secondary round (its dot is now at the bottom) and reversing the diode gives a positive output voltage.</li>
+    </ul>
+    <p><span class="tex">Q_1</span> moves to the lower side of the primary, where its source is connected to the negative input terminal and the gate drive is simple. The dots are now at opposite ends, and this is the mark of a flyback converter. If you copy the dots wrongly, you build a different converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Back to EE361">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Back to EE361</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Ideal Transformer</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/transformer_symbol.svg" alt="Back to EE361" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In an ideal transformer both windings see the same flux, so <span class="tex">\frac{v_1}{v_2}=\frac{N_1}{N_2}</span>. The core needs no magnetizing current, so the ampere-turns cancel: <span class="tex">N_1i_1=N_2i_2</span> with the arrows of the figure.</p>
+    <p>The dot rule in one sentence: <strong>a current that enters a dot at one winding makes a current leave the dot at the other winding, and all dotted ends are positive at the same time.</strong> An ideal transformer stores no energy. What enters on the left leaves on the right in the same instant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Back to EE361">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Back to EE361</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Ideal Transformer</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/transformer_core.svg" alt="Back to EE361" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The core shows where the dots come from. Current <span class="tex">i_1</span> enters the upper terminal and crosses the front of the left limb. With the right-hand rule the flux goes up in the left limb and down in the right limb.</p>
+    <p>A current that enters the <em>upper</em> terminal of the right winding would also drive the flux down there. Both upper terminals therefore support the same flux direction and both get a dot. The real <span class="tex">i_2</span> leaves the upper terminal, so it opposes the flux of <span class="tex">i_1</span>, as Lenz's law demands.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Back to EE361">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Back to EE361</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Realistic Transformer Equivalent Circuit</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/transformer_full.svg" alt="Back to EE361" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The real transformer adds the following parts:</p>
+    <ul>
+    <li><span class="tex">r_1</span>, <span class="tex">r_2</span>: winding resistances (copper loss)</li>
+    <li><span class="tex">L_1</span>, <span class="tex">L_2</span>: leakage inductances, flux that links only one winding</li>
+    <li><span class="tex">L_m</span>: magnetizing inductance, the current that builds the common flux</li>
+    <li><span class="tex">r_m</span>: core loss</li>
+    </ul>
+    <p>At high switching frequency the leakage inductance matters more than the resistance. Its energy has nowhere to go when the transistor turns off, and it causes the voltage spikes that need a snubber.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Let's ignore resistive parts and leakage flux for now</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/transformer_simple.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Keep only <span class="tex">L_m</span> and the ideal transformer. This model is enough to explain the operation.</p>
+    <p><span class="tex">L_m</span> takes the role of the inductor in the buck-boost converter: it stores the energy. The ideal transformer beside it only scales voltage and current. In a flyback converter <span class="tex">L_m</span> is made small on purpose, with an <strong>air gap</strong> in the core, because the stored energy <span class="tex">\frac12L_m\hat i^2=\frac{\hat B^2}{2\mu_0}\cdot V_{gap}</span> sits almost completely in the gap. The part is more a coupled inductor than a transformer.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter with Transformer">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter with Transformer</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_schematic.svg" alt="Flyback Converter with Transformer" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same circuit with the real core. Look at the winding directions. On the left the upper lead crosses the front of the limb, on the right the <em>lower</em> lead does. The windings have opposite senses, so the dots are at the upper primary end and at the lower secondary end.</p>
+    <p>While the switch is closed, the upper end of the secondary is negative and the diode blocks. The primary current alone magnetizes the core. When the switch opens, the falling flux reverses the voltages and the diode conducts.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter with Transformer">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter with Transformer</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_schematic2.svg" alt="Flyback Converter with Transformer" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Can you plot the operating modes?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Replace the core by <span class="tex">L_m</span> and an ideal transformer. Read the dots: <span class="tex">v_1</span> positive at its upper end means that <span class="tex">v_2</span> is positive at its <em>lower</em> end, as the signs show.</p>
+    <p>For the operating modes ask two questions. Which device conducts? What is the voltage across <span class="tex">L_m</span>?</p>
+    <ul>
+    <li><strong>Switch on:</strong> <span class="tex">v_1=V_s</span>, the diode is reverse biased, <span class="tex">L_m</span> charges.</li>
+    <li><strong>Switch off:</strong> the diode conducts, <span class="tex">v_1=-V_oN_1/N_2</span>, <span class="tex">L_m</span> discharges into the output.</li>
+    <li><strong>Both off (only DCM):</strong> no winding current; the capacitor feeds the load.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Switch ON</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_on.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The source lies across <span class="tex">L_m</span>, so <span class="tex">v_1=V_s</span> and</p>
+    <p><span class="tex d">\Delta i_{L_m}=\frac{V_sDT}{L_m}</span></p>
+    <p>The secondary voltage puts the diode in reverse with <span class="tex">V_o+V_sN_2/N_1</span>. No secondary current means no current in the ideal primary either. That is the 0 above the arrow: the whole source current is magnetizing current, <span class="tex">i_s=i_{L_m}</span>. The output capacitor alone feeds the load.</p>
+    <p>An ordinary transformer transfers power while the switch is on. Here nothing reaches the output in this interval; energy is only stored.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Switch OFF</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_off.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch opens, but the magnetizing current cannot jump. It circulates through the ideal primary, <em>out of</em> the dot, and the secondary current must then enter its own dot at the bottom and leave at the top, through the diode: <span class="tex">i_D=i_{L_m}N_1/N_2</span>.</p>
+    <p>The conducting diode clamps the secondary to the output, so <span class="tex">v_2=-V_o</span> with the signs of the figure, and <span class="tex">v_1=-V_oN_1/N_2</span>. The current in <span class="tex">L_m</span> falls. KVL on the left gives the switch voltage</p>
+    <p><span class="tex d">v_{SW}=V_s+V_o\frac{N_1}{N_2}</span></p>
+    <p>The switch must block more than the input voltage. The leakage inductance adds a spike on top.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2><a href="https://www.plexim.com/academy/power-electronics/flyback-conv" target="_blank" rel="noopener">Flyback Converter</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_waveform1.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The magnetizing current rises during <span class="tex">DT</span> and falls during <span class="tex">(1-D)T</span>. It never jumps, because it represents the flux. The switch carries the rising part, the diode the falling part, scaled by the turns ratio.</p>
+    <p>So the current moves from one winding to the other at <span class="tex">DT</span> and back at <span class="tex">T</span>. <span class="tex">i_s</span> and <span class="tex">i_D</span> are both pulsed, and their edges are steep. This gives high rms currents in the windings and in both capacitors, the main disadvantage of the flyback at higher power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2><a href="https://www.plexim.com/academy/power-electronics/flyback-conv" target="_blank" rel="noopener">Flyback Converter</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_waveform2.svg" alt="Flyback Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Upper plot:</strong> <span class="tex">i_C=i_D-I_o</span>. While the switch is on, the capacitor alone feeds the load with <span class="tex">V_o/R</span>. The gray area is the charge it loses, and the red area is the charge it gets back; they are equal. The gray area gives the ripple:</p>
+    <p><span class="tex d">\Delta V_o=\frac{I_oDT}{C}\quad\Rightarrow\quad\frac{\Delta V_o}{V_o}=\frac{D}{RCf}</span></p>
+    <p><strong>Lower plot:</strong> the primary voltage. Its two areas are equal as well, because the flux returns to the same value after each period. That equality gives the conversion ratio on slide 27.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/flyback_converter_explorer.html?embed&amp;view=mag" title="Flyback converter explorer" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page shows the circuit, the flux in the core and the <span class="tex">B</span>-<span class="tex">H</span> characteristic together. With 48 V, <span class="tex">D=0.4</span> and <span class="tex">N_1:N_2=40:20</span> the output is 16 V.</p>
+    <p>Try these steps:</p>
+    <ul>
+    <li>Follow the ampere-turns at the moment of turn-off: <span class="tex">N_1i_1</span> disappears and <span class="tex">N_2i_2</span> appears with the same value.</li>
+    <li>Reduce the air gap. <span class="tex">L_m</span> becomes larger and the ripple smaller, but <span class="tex">B</span> comes closer to saturation.</li>
+    <li>See how much energy is in the gap: more than 90%.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 class="t2">Conversion ratio can be calculated in three different ways:</h3>
+      <ul><li class="t2"> Magnetic Circuit: Transformer Flux </li>
+        <li class="t2"> Steady state current </li>
+        <li class="t2"> Graphically: Voltage-seconds area of the inductor </li></ul>
+      <div class="callout" data-step="1"><span class="tex">\dfrac{V_o}{V_d} = \dfrac{D}{(1-D)} \dfrac{N_2}{N_1}</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All three ways describe the same steady state.</p>
+    <ol>
+    <li><strong>Flux:</strong> <span class="tex">\Delta\Phi_{on}=\frac{V_dDT_s}{N_1}</span> must equal <span class="tex">\Delta\Phi_{off}=\frac{V_o(1-D)T_s}{N_2}</span>.</li>
+    <li><strong>Current:</strong> the rise <span class="tex">\frac{V_dDT_s}{L_m}</span> equals the fall <span class="tex">\frac{V_oN_1}{N_2}\cdot\frac{(1-D)T_s}{L_m}</span>.</li>
+    <li><strong>Volt-seconds:</strong> the average of <span class="tex">v_1</span> is zero, <span class="tex">V_dD=V_o\frac{N_1}{N_2}(1-D)</span>.</li>
+    </ol>
+    <p><strong>Click 1</strong> gives the result. It is the buck-boost ratio times <span class="tex">N_2/N_1</span>. The formula holds for CCM only.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switch Selection">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Switch Selection</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1">Peak Switch Current</p>
+      <p class="t2" data-step="2"><span class="tex">\hat{I}_{sw}=  \dfrac{1}{(1-D)} \dfrac{N_2}{N_1} I_o + \dfrac{N_1}{N_2} \dfrac{(1-D)T_s}{2L_m}V_o</span></p>
+      <p class="t2" data-step="3">Peak Switch Voltage</p>
+      <p class="t2" data-step="4"><span class="tex">\hat{V}_{sw} = V_d + \dfrac{N_1}{N_2}V_o</span> <span data-step="5"><span class="tex">=\dfrac{V_d}{(1-D)}</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Current:</strong> the average of <span class="tex">i_{L_m}</span> during conduction is <span class="tex">\frac{1}{1-D}\frac{N_2}{N_1}I_o</span>, because the diode carries the load current only during <span class="tex">1-D</span>. Half of the ripple comes on top; this is the second term.</p>
+    <p><strong>Voltage:</strong> <span class="tex">V_d+\frac{N_1}{N_2}V_o</span>. Insert the conversion ratio and it becomes <span class="tex">\frac{V_d}{1-D}</span>.</p>
+    <p>A larger <span class="tex">D</span> lowers the peak current but raises the switch voltage. With <span class="tex">D=0.5</span> the switch blocks <span class="tex">2V_d</span>. Add a margin for the leakage spike: for a rectified 230 V grid (325 V) people use transistors of 650 to 800 V and keep <span class="tex">D</span> below 0.5. The diode blocks <span class="tex">V_o+V_dN_2/N_1</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter: DCM">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter: DCM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_dcm.svg" alt="Flyback Converter: DCM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In discontinuous conduction mode the magnetizing current starts from zero in every period, rises during <span class="tex">DT</span>, falls back to zero and stays there until <span class="tex">T</span>. All stored energy goes to the output in each cycle:</p>
+    <p><span class="tex d">P=\tfrac12L_m\hat i^2f_s=\frac{V_d^2D^2}{2L_mf_s}</span></p>
+    <p>The power depends on <span class="tex">D</span>, not the voltage. For a resistive load <span class="tex">V_o=V_dD\sqrt{\frac{R}{2L_mf_s}}</span>. The output voltage now changes with the load, and the turns ratio does not appear.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter: DCM">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter: DCM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://media.monolithicpower.com/wysiwyg/3_45.png" alt="Flyback Converter: DCM" style="--w:100%"><a class="credit" href="https://media.monolithicpower.com/wysiwyg/3_45.png" target="_blank" rel="noopener">media.monolithicpower.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t3">Voltage and currents in CCM, (VD: Diode voltage, VDS:transistor drain-source voltage)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This picture shows <strong>continuous</strong> conduction, although the slide has DCM in its title. The upper plot has the primary current (red) and the secondary current (green). Both have a step at the switching moment, so the flux never returns to zero.</p>
+    <p>The lower plot shows <span class="tex">V_{DS}</span>. After turn-off it rises to <span class="tex">V_{in}+V_oN_1/N_2</span>. The ringing on top comes from the leakage inductance with the capacitance of the transistor. The transistor must survive the peak of that ringing, not only the flat value.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter: DCM">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter: DCM</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3">Voltage and currents in CCM, (VD: Diode voltage, VDS:transistor drain-source voltage)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://media.monolithicpower.com/wysiwyg/4_39.png" alt="Flyback Converter: DCM" style="--w:100%"><a class="credit" href="https://media.monolithicpower.com/wysiwyg/4_39.png" target="_blank" rel="noopener">media.monolithicpower.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the <strong>discontinuous</strong> case; the text beside the picture still says CCM. Each current triangle starts at zero, and the peaks are higher than on the last slide for the same power.</p>
+    <p>After the secondary current has reached zero, both devices are off. <span class="tex">V_{DS}</span> then falls from <span class="tex">V_{in}+V_oN_1/N_2</span> and oscillates around <span class="tex">V_{in}</span>: the magnetizing inductance rings with the drain capacitance. A <strong>valley-switching</strong> controller turns the transistor on in a minimum of this oscillation, which reduces the turn-on loss.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Converter: DCM, live">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Converter: DCM, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/flyback_converter_explorer.html?embed&amp;view=wf&amp;R=40" title="Flyback converter explorer, waveforms" allowfullscreen style="--z:0.72"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page starts with a load of 40 Ω, well above the boundary of 13.2 Ω, so the converter is in DCM and a gray interval with both devices off appears. In this interval the switch sees only <span class="tex">V_d</span> and the primary voltage is zero.</p>
+    <p>Reduce <span class="tex">R</span> slowly. The gray interval becomes shorter and disappears at the boundary. The output voltage, which was above 16 V, settles at the CCM value and stays there. Scroll down inside the page for the winding currents.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback DCM vs CCM">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback DCM vs CCM</h2></div></div>
+  <div class="body l-text" style="--fs:1.2">
+    <div class="txt">
+      <h3 class="t2">Efficiency is usually higher:</h3>
+      <ul><li class="t2" data-step="1"> Soft turn-on for transistor (reduced switching loss) </li>
+        <li class="t2" data-step="1"> no reverse recovery loss in the diode </li></ul>
+      <p class="t2" data-step="2">Smaller core (better flux density utilization)</p>
+      <h3 class="t2" data-step="3">Current peaks get higher</h3>
+      <ul><li class="t2" data-step="4"> Higher current rating for diode and transistor </li>
+        <li class="t2" data-step="4"> Can cause increase in conduction losses </li></ul>
+      <p class="t2" data-step="5">DCM has a better stability in transient control</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Why DCM can be more efficient:</strong> the transistor turns on at zero current, and the diode has already stopped, so there is no reverse recovery. <span class="tex">L_m</span> is smaller, so the magnetic part can be smaller too.</p>
+    <p><strong>The price:</strong> for the same average current a triangle from zero has at least twice the peak of a flat pulse. The rms current, the conduction loss and the flux swing are higher.</p>
+    <p><strong>Control:</strong> in CCM a longer <span class="tex">D</span> first <em>reduces</em> the diode time, so the output voltage dips before it rises. This right-half-plane zero limits the control bandwidth. In DCM it moves to very high frequency. As a rule: DCM for small power and high voltage, CCM for larger current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Example">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Example</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Hart 7.1</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/flyback_example.svg" alt="Flyback Example" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>(a)</strong> <span class="tex">V_o=V_s\frac{D}{1-D}\frac{N_2}{N_1}</span> gives <span class="tex">\frac{D}{1-D}=\frac{5\cdot3}{24}=0.625</span>, so <span class="tex">D=0.385</span>.</p>
+    <p><strong>(b)</strong> <span class="tex">I_{L_m}=\frac{V_o^2/R}{V_sD}=\frac{5}{24\cdot0.385}=0.542</span> A. The ripple is <span class="tex">\Delta i=\frac{V_sDT}{L_m}=\frac{24\cdot0.385\cdot25\,\mu s}{500\,\mu H}=0.462</span> A. So <span class="tex">i_{max}=0.542+0.231=0.773</span> A and <span class="tex">i_{min}=0.311</span> A. The minimum is above zero, which confirms CCM.</p>
+    <p><strong>(c)</strong> <span class="tex">\frac{\Delta V_o}{V_o}=\frac{D}{RCf}=\frac{0.385}{5\cdot200\cdot10^{-6}\cdot40\,000}=0.0096</span>, about 1% or 48 mV.</p>
+    <p>Check of the switch: <span class="tex">24+3\cdot5=39</span> V. The converter leaves CCM below <span class="tex">L_m=\frac{(1-D)^2R}{2f}\left(\frac{N_1}{N_2}\right)^2=213\,\mu</span>H.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Reading Materials">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Reading Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> <a href="https://pdf4pro.com/view/the-flyback-converter-university-of-colorado-boulder-5bb172.html" target="_blank" rel="noopener">The Flyback Converter</a> </li>
+        <li class="t1"> <a href="https://www.eetimes.com/document.asp?doc_id=1273089" target="_blank" rel="noopener">Flyback transformer tutorial: function and design</a> </li>
+        <li class="t1"> <a href="https://training.ti.com/understanding-basics-flyback-converter" target="_blank" rel="noopener">Flyback Converter Video</a> </li>
+        <li class="t1"> <a href="https://www.edn.com/power-tips-98-designing-a-dcm-flyback-converter/" target="_blank" rel="noopener">Designing a DCM flyback converter</a> </li>
+        <li class="t1"> <a href="https://www.icbanq.com/icbank_data/online_seminar_image/Flyback_CCMVsDCM_Rev1p2.pdf" target="_blank" rel="noopener">Flyback DCM vs CCM</a> </li>
+        <li class="t1"> <a href="https://www.monolithicpower.com/en/the-difference-between-ccm-and-dcm-explained" target="_blank" rel="noopener">The Difference between CCM and DCM Explained</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the first two links for the operation and the transformer design, and the DCM design guide when you do a project. While reading, compare two things with this lecture: which mode the author assumes, and in which direction the turns ratio is defined. Many texts write <span class="tex">n=N_1/N_2</span>, others <span class="tex">n=N_2/N_1</span>, and formulas copied with the wrong definition are a common source of errors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Variations: Two Transistor Flyback">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Variations: Two Transistor Flyback</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t3" data-step="1"> <a href="https://www.ti.com/lit/an/snva716/snva716.pdf" target="_blank" rel="noopener">Improving the Performance of Traditional Flyback with Two Switch Approach</a> </li>
+        <li class="t3" data-step="1"> <a href="https://www.embedded.com/operation-benefits-of-two-switch-forward-flyback-power-converter-topologies/" target="_blank" rel="noopener">Operation &amp; Benefits of Two-Switch Forward/Flyback Power Converter Topologies</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/two_transistor_flyback.svg" alt="Flyback Variations: Two Transistor Flyback" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">T_1</span> and <span class="tex">T_2</span> turn on and off together and put the full input voltage across the primary. When they open, the leakage current needs a path. It flows from the negative rail through the lower-left diode, through the primary, and through the upper diode to the positive rail.</p>
+    <p>This does two good things. Each transistor is clamped to <span class="tex">V_d</span>, so no switch sees more than the input voltage. The leakage energy returns to the source instead of heating a snubber. The condition is that the reflected voltage <span class="tex">V_oN_1/N_2</span> stays below <span class="tex">V_d</span>, because otherwise the clamp diodes would take the magnetizing energy too. This means <span class="tex">D&lt;0.5</span> in CCM. The upper transistor needs a floating gate drive.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Two Transistor Flyback, live">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Two Transistor Flyback, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/two_switch_flyback_explorer.html?embed&amp;view=wf" title="Two-switch flyback explorer" allowfullscreen style="--z:0.72"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The narrow red intervals after turn-off are the clamp intervals. The leakage current flows through <span class="tex">D_1</span> and <span class="tex">D_2</span> back into the source and both switch voltages sit at <span class="tex">V_d</span>. After that only the secondary conducts, and each switch sees about half of <span class="tex">V_d+V_oN_1/N_2</span>.</p>
+    <p>Compare with the dashed line, the voltage of a single-switch flyback without its spike. Increase the leakage inductance: the clamp interval becomes longer, but the switch voltage does not rise. In a single-switch flyback the spike would grow.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flyback Variations: Paralled Flyback">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flyback Variations: Paralled Flyback</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/parallel_flyback.svg" alt="Flyback Variations: Paralled Flyback" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two flyback converters share input and output. Each carries half of the power, so the transistors, diodes and transformers are smaller and the heat is distributed.</p>
+    <p>The gate signals are shifted by half a period. The current pulses of the two diodes then fill each other's gaps. The capacitors see a smaller ripple at twice the frequency, which is the real benefit, because high capacitor current is the weak point of the flyback. Current sharing is not automatic; each converter needs its own current control.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Derived from the Buck Converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/forward_converter.svg" alt="Forward Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Take a buck converter and insert a transformer between the switch and the diode. The dots are now at the <strong>same</strong> ends. When the switch closes, <span class="tex">D_1</span> conducts at the same time and the power goes straight <em>forward</em> to the output.</p>
+    <p><span class="tex">D_2</span> is the free-wheeling diode of the buck converter and <span class="tex">L</span> its output inductor. The transformer only scales the voltage and isolates. It should store as little energy as possible, so its core has no air gap. That is the main difference to the flyback, where the transformer <em>is</em> the energy store.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Let's obtain the output voltage characteristics</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Use the volt-second balance of <span class="tex">L</span>. While the switch is on, the secondary voltage is <span class="tex">V_dN_2/N_1</span> and</p>
+    <p><span class="tex d">v_L=\frac{N_2}{N_1}V_d-V_o</span></p>
+    <p>While it is off, <span class="tex">L</span> free-wheels through <span class="tex">D_2</span> and <span class="tex">v_L=-V_o</span>. The average must be zero:</p>
+    <p><span class="tex d">\left(\frac{N_2}{N_1}V_d-V_o\right)D=V_o(1-D)</span></p>
+    <p>Solve for <span class="tex">V_o</span> before you go to the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">A buck converter with added turns ratio</p>
+      <div class="callout"><span class="tex">\dfrac{V_o}{V_d} =\dfrac{N_2}{N_1} D</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The result is the buck formula with an input voltage of <span class="tex">V_dN_2/N_1</span>. The turns ratio does the large voltage step and <span class="tex">D</span> does the regulation.</p>
+    <p>Example: from 48 V to 5 V a buck converter needs <span class="tex">D=0.10</span>, with narrow pulses and high peak current. With <span class="tex">N_1/N_2=4</span> the forward converter works at <span class="tex">D=0.42</span>. The formula assumes CCM of the output inductor and an ideal transformer. Both assumptions need care, as the next slides show.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_converter.svg" alt="Forward Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">What happens at the instant when the switch is turned-off, if the transformer is not ideal?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A real transformer has a magnetizing current. While the switch is on, it rises to <span class="tex">\hat i_m=\frac{V_dDT_s}{L_m}</span> on top of the reflected load current.</p>
+    <p>When the switch opens, <span class="tex">i_m</span> must continue, but there is no path: the switch is open, and <span class="tex">D_1</span> cannot conduct the reversed current, because the dots are at the same ends. The voltage across the switch rises until something breaks down. A flyback does not have this problem, since its secondary diode takes over the current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_converter.svg" alt="Forward Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">A discharging path for Lm should be added.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">L_m</span> must be discharged in every period. The volt-seconds of the on interval have to be removed by a negative voltage in the off interval. Otherwise the flux starts each period from a higher value and the core saturates after a few cycles.</p>
+    <p>There are three common solutions: burn the energy in a resistor (RCD circuit), return it to the source with a third winding, or return it with two switches and two diodes. The next slides treat them in this order.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simple Solution: RCD Reset Circuit">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Simple Solution: RCD Reset Circuit</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_rcd.svg" alt="Simple Solution: RCD Reset Circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Magnetizing current dissipates through RCD circuit</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>After turn-off the magnetizing current flows through <span class="tex">D_{reset}</span> into the capacitor. The capacitor voltage <span class="tex">V_{sn}</span> appears across <span class="tex">L_m</span> with reversed sign and drives the current back to zero.</p>
+    <p>The resistor discharges the capacitor continuously, and <span class="tex">V_{sn}</span> settles where the energy delivered equals the energy burnt. The switch must block <span class="tex">V_{DC}+V_{sn}</span>. A higher <span class="tex">V_{sn}</span> resets the core faster and allows a larger <span class="tex">D</span>: the balance is <span class="tex">V_{DC}D=V_{sn}D_{reset}</span> with <span class="tex">D_{reset}\le1-D</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simple Solution: RCD Reset Circuit">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Simple Solution: RCD Reset Circuit</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_rcd.svg" alt="Simple Solution: RCD Reset Circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Cheap but inefficient</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three cheap parts and no extra winding: that is the advantage. The disadvantage is the loss. All magnetizing and leakage energy becomes heat:</p>
+    <p><span class="tex d">P\approx\tfrac12L_m\hat i_m^2f_s+\tfrac12L_{lk}\hat i^2f_s</span></p>
+    <p>The loss grows with the switching frequency. Therefore the circuit is used at low power, or where a wide input range asks for a duty ratio above 0.5.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RCD Snubber">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>RCD Snubber</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Note a similar circuit can be used for the Flyback converter (to reduce inductance leakage ringing)</p>
+      <p class="t2" data-step="1">Suggested Reading: <a href="http://ridleyengineering.com/images/phocadownload/12%20flyback%20snubber%20design.pdf" target="_blank" rel="noopener">Flyback Converter Snubber Design</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/flyback_rcd.svg" alt="RCD Snubber" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The circuit is the same as before, but its task in a flyback is different. The magnetizing energy of a flyback goes to the output, so it needs no reset. Only the energy of the <strong>leakage</strong> inductance is left over, and the RCD clamp takes it.</p>
+    <p>The clamp voltage must be higher than the reflected voltage <span class="tex">V_oN_1/N_2</span>. If it is equal or lower, the clamp also swallows the useful energy. The resistor dissipates</p>
+    <p><span class="tex d">P=\tfrac12L_{lk}\hat i^2f_s\,\frac{V_{sn}}{V_{sn}-V_oN_1/N_2}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RCD Clamp, live">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>RCD Clamp, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/rcd_clamp_explorer.html?embed" title="RCD clamp explorer" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left plot shows the drain voltage with the clamped spike, the right plot the clamp loss against the clamp voltage. The loss rises steeply when <span class="tex">V_{sn}</span> comes close to the reflected voltage <span class="tex">V_{ro}</span>.</p>
+    <p>Change <span class="tex">R_{sn}</span>. A small resistor gives a low clamp voltage and a high loss; a large one saves power but pushes the drain voltage towards the rating of the MOSFET. A usual start value is <span class="tex">V_{sn}\approx2V_{ro}</span>. Then double <span class="tex">L_{lk}</span>: the loss doubles for the same clamp voltage. A better transformer is the best snubber.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Practical Forward Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/practical_forward.svg" alt="Practical Forward Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <h3>A transformer with two-primary windings</h3>
+      <p class="t2">Third winding is added to discharge the energy stored in Lm</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">N_3</span> is wound on the same core as <span class="tex">N_1</span>, but its dot is at the other end, and <span class="tex">D_3</span> is in series with it. While the switch is on, the lower end of <span class="tex">N_3</span> is positive and <span class="tex">D_3</span> blocks with <span class="tex">V_d(1+N_3/N_1)</span>.</p>
+    <p>When the switch opens, all winding voltages reverse. <span class="tex">D_3</span> conducts, and the magnetizing current flows into the dot of <span class="tex">N_3</span> and back into the positive terminal of the source. The energy is <strong>recovered</strong>, not burnt. Always check the dot of the reset winding first: with the dot at the wrong end, <span class="tex">D_3</span> would conduct during the on interval.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Practical Forward Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/practical_forward_Lm.svg" alt="Practical Forward Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <h3>A transformer with two-primary windings</h3>
+      <p class="t2">Third winding is added to discharge the energy store</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same circuit with <span class="tex">L_m</span> drawn outside the ideal transformer. The switch carries the sum <span class="tex">i_{sw}=i_m+i_1</span>.</p>
+    <p>At turn-off <span class="tex">i_{sw}</span> becomes zero, so <span class="tex">i_1=-i_m</span>: the magnetizing current turns through <span class="tex">N_1</span>. The ideal transformer passes it on to the reset winding, <span class="tex">i_3=\frac{N_1}{N_3}i_m</span>. <span class="tex">N_3</span> is clamped to <span class="tex">V_d</span>, therefore <span class="tex">v_1=-V_dN_1/N_3</span> and the switch blocks</p>
+    <p><span class="tex d">v_{sw}=V_d\left(1+\frac{N_1}{N_3}\right)</span></p>
+    <p>For <span class="tex">N_3=N_1</span> this is <span class="tex">2V_d</span>. <span class="tex">N_1</span> and <span class="tex">N_3</span> are wound together (bifilar), because leakage between them would cause a spike.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward1.svg" alt="Forward Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same converter in the notation of Hart. <span class="tex">N_3</span> sits above <span class="tex">N_1</span> and is joined to it at the positive terminal of the source. The dots of all three windings are at their upper ends.</p>
+    <p><span class="tex">D_3</span> is in series with the upper end of <span class="tex">N_3</span> here. That is electrically the same as on the last slide: the current <span class="tex">i_3</span> enters the dot of <span class="tex">N_3</span> and leaves at the source terminal. Do not look at the position of a dot alone; ask which way the diode lets the current pass through the winding.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter: Switch is ON">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter: Switch is ON</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward2.svg" alt="Forward Converter: Switch is ON" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Lm is charged by input voltage, Lx is also charging</p>
+      <p class="t2">D1 On, D2 Off, D3 Off</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Primary:</strong> <span class="tex">v_1=V_s</span>, so <span class="tex">i_{L_m}</span> rises with <span class="tex">V_s/L_m</span>.</li>
+    <li><strong>Secondary:</strong> the dotted end is positive, <span class="tex">D_1</span> conducts, <span class="tex">v_x=V_sN_2/N_1</span>. The inductor voltage <span class="tex">v_x-V_o</span> is positive and <span class="tex">i_{L_x}</span> rises.</li>
+    <li><strong>Reset winding:</strong> <span class="tex">v_3</span> has + at the dot, <span class="tex">D_3</span> sees <span class="tex">-V_s(1+N_3/N_1)</span> and blocks.</li>
+    </ul>
+    <p>The source supplies the reflected load current and the magnetizing current together: <span class="tex">i_s=\frac{N_2}{N_1}i_{L_x}+i_{L_m}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter: Switch is OFF">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter: Switch is OFF</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward3.svg" alt="Forward Converter: Switch is OFF" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Lx feeds the load, Lm is discharged to the source: <span class="tex">i_{1} = - i_{Lm}</span></p>
+      <p class="t2">KCL: <span class="tex">N_1 i_1 = N_2 i_2 - N_3 i_3</span></p>
+      <p class="t2">For proper operation the transformer should be "reset" before next ON period</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Left side:</strong> <span class="tex">i_{L_m}</span> circulates through <span class="tex">N_1</span> against the direction of <span class="tex">i_1</span>, so <span class="tex">i_1=-i_{L_m}</span>. The current leaves the dot of <span class="tex">N_1</span>, therefore another current must enter a dot. <span class="tex">D_1</span> forbids it on the secondary, so it enters <span class="tex">N_3</span>:</p>
+    <p><span class="tex d">N_1i_1=N_2i_2-N_3i_3,\quad i_2=0\;\Rightarrow\; i_3=\frac{N_1}{N_3}i_{L_m}</span></p>
+    <p>This current returns to the source.</p>
+    <p><strong>Right side:</strong> <span class="tex">D_1</span> blocks, <span class="tex">D_2</span> carries <span class="tex">i_{L_x}</span>, <span class="tex">v_x=0</span>. Reset and free-wheeling are two independent processes. The reset must be finished before the next on interval; the free-wheeling lasts for the whole off interval.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter: Switch is OFF">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter: Switch is OFF</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>This slide is left empty for the derivation at the board: the time that the reset needs.</p>
+    <p>During the reset <span class="tex">v_3=-V_s</span>, so <span class="tex">v_1=-V_s\frac{N_1}{N_3}</span>. The magnetizing current rose by <span class="tex">\frac{V_sDT}{L_m}</span> and now falls with the slope <span class="tex">\frac{V_sN_1}{L_mN_3}</span>. It reaches zero after</p>
+    <p><span class="tex d">\Delta T_x=DT\,\frac{N_3}{N_1}</span></p>
+    <p>A smaller <span class="tex">N_3</span> gives a faster reset, but also a higher switch voltage <span class="tex">V_s(1+N_1/N_3)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_current.svg" alt="Forward Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two inductor currents behave differently. <span class="tex">i_{L_x}</span> is the output current with its ripple. It is continuous, and it never comes near zero at normal load. <span class="tex">i_{L_m}</span> starts from zero, rises during <span class="tex">DT</span>, returns to zero at <span class="tex">t_0=DT+\Delta T_x</span> and waits.</p>
+    <p>Two rules follow. <span class="tex">L_x</span> <em>should</em> stay in CCM, so that <span class="tex">V_o</span> does not depend on the load. <span class="tex">L_m</span> <em>must</em> return to zero, so that the core does not saturate. The magnetizing current is drawn too large here; normally it is a few percent of the load current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_current2.svg" alt="Forward Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow one period from top to bottom:</p>
+    <ul>
+    <li><span class="tex">i_1</span>: the reflected current <span class="tex">\frac{N_2}{N_1}i_2</span> during the on interval, then <span class="tex">-i_{L_m}</span> during the reset.</li>
+    <li><span class="tex">i_2</span>: a piece of the inductor current <span class="tex">i_{L_x}</span>, only while <span class="tex">D_1</span> conducts.</li>
+    <li><span class="tex">i_3</span>: starts at <span class="tex">\frac{N_1}{N_3}\hat i_{L_m}</span> at <span class="tex">DT</span> and falls to zero at <span class="tex">t_0</span>.</li>
+    <li><span class="tex">v_x</span>: the chopped voltage. Its average is <span class="tex">V_o=DV_sN_2/N_1</span>.</li>
+    </ul>
+    <p><span class="tex">i_1</span> is the current of the ideal winding. The switch current is <span class="tex">i_1+i_{L_m}</span>, which is zero during the reset, as it must be.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/forward_converter_explorer.html?embed&amp;view=mag" title="Forward converter explorer" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Run the page and watch the core in the middle. During the on interval <span class="tex">N_1i_1</span> and <span class="tex">N_2i_2</span> almost cancel; only the small difference magnetizes the core. This is why a forward transformer needs no air gap.</p>
+    <p>Then press <em>D &gt; Dmax</em> or raise <span class="tex">D</span> above 0.5 with <span class="tex">N_3=N_1</span>. The operating point on the <span class="tex">B</span>-<span class="tex">H</span> curve climbs from period to period until it reaches <span class="tex">B_{sat}</span>. Reduce <span class="tex">N_3</span>: the reset becomes faster and the larger duty ratio works again, but look at the peak switch voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Practical Forward Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">For proper operation the transformer should be "reset" before next ON period</p>
+      <p class="t1"><span class="tex">t_m &lt; (1-D) T_s</span></p>
+      <p class="t1" data-step="1"><span class="tex">D_{max}</span> <span data-step="2"><span class="tex">=\dfrac{1}{1+ (N_3 / N_1)}</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The reset time is <span class="tex">t_m=DT_sN_3/N_1</span>, and it must fit into the off interval <span class="tex">(1-D)T_s</span>:</p>
+    <p><span class="tex d">D\frac{N_3}{N_1}&lt;1-D\quad\Rightarrow\quad D_{max}=\frac{1}{1+N_3/N_1}</span></p>
+    <ul>
+    <li><span class="tex">N_3=N_1</span>: <span class="tex">D_{max}=0.5</span>, switch voltage <span class="tex">2V_d</span> (the usual choice)</li>
+    <li><span class="tex">N_3=N_1/2</span>: <span class="tex">D_{max}=0.67</span>, switch voltage <span class="tex">3V_d</span></li>
+    <li><span class="tex">N_3=2N_1</span>: <span class="tex">D_{max}=0.33</span>, switch voltage <span class="tex">1.5V_d</span></li>
+    </ul>
+    <p>The product rule behind it is <span class="tex">V_{sw,max}=V_d/(1-D_{max})</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Forward Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Practical Forward Converter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">What happens if D is large, and transformer does not reset completely?</p>
+      <p class="t3" data-step="1">In the figure Dmax=0.5</p>
+      <p class="t2" data-step="1">Saturation, increased core losses, reduced Lm, problem in power transfer</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/forward_saturation.svg" alt="Practical Forward Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Upper plot, <span class="tex">D&lt;0.5</span>:</strong> charging, reset and a rest interval <span class="tex">D_3T_s</span> fit into one period. Each period starts from zero.</p>
+    <p><strong>Lower plot, <span class="tex">D&gt;0.5</span>:</strong> the off interval is too short. A part of the current remains, and the next period starts from there. The current climbs like a staircase.</p>
+    <p><strong>Click 1:</strong> the flux follows the current, the core saturates, and <span class="tex">L_m</span> collapses. Without <span class="tex">L_m</span> the primary is almost a short circuit, and the switch current rises until the protection acts or the transistor fails. Controllers for forward converters therefore limit <span class="tex">D</span> in hardware.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transformer Reset, live">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Transformer Reset, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/forward_converter_explorer.html?embed&amp;view=wf" title="Forward converter explorer, waveforms" allowfullscreen style="--z:0.69"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here the waveforms show the same thing. The orange area A is the volt-seconds applied to the primary, the green area B the volt-seconds removed. With <span class="tex">D=0.4</span> both are 384 Vµs, and the flux returns to zero before the period ends.</p>
+    <p>Move <span class="tex">D</span> to 0.5: the interval <em>reset done</em> disappears. Go beyond it and area B can no longer be as large as area A. The switch voltage has three levels: 0 while on, <span class="tex">V_d(1+N_1/N_3)</span> during the reset and <span class="tex">V_d</span> afterwards.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Advantages over Flyback">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Advantages over Flyback</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Better utilization of transformer (direct power transfer, higher) </li>
+        <li class="t1"> A gapless core can be used (higher Lm, less ripple) </li>
+        <li class="t1"> Output inductor and diode ensure continuous output current </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Transformer:</strong> power passes directly from primary to secondary while the switch is on. The core does not store the transferred energy, so the same core handles more power.</li>
+    <li><strong>No gap:</strong> <span class="tex">L_m</span> is large and the magnetizing current small. The peak current in the switch is lower.</li>
+    <li><strong>Output:</strong> the inductor <span class="tex">L</span> feeds the capacitor continuously. The capacitor sees only a small triangular ripple instead of the pulsed diode current of a flyback, so it can be much smaller.</li>
+    </ul>
+    <p>The forward converter is therefore preferred for low output voltage with high current, from about 100 W upwards.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Drawbacks compared to Flyback">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Drawbacks compared to Flyback</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Increased cost (extra diode and inductor) </li>
+        <li class="t1"> Gain changes a lot in DCM </li>
+        <li class="t1"> Higher voltage requirement for MOSFET </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Cost:</strong> an extra inductor, an extra diode and a reset circuit.</li>
+    <li><strong>DCM:</strong> at light load <span class="tex">L</span> enters DCM and the voltage rises towards <span class="tex">V_dN_2/N_1</span>. The controller must then reduce <span class="tex">D</span> a lot. A minimum load or a larger inductor avoids this.</li>
+    <li><strong>MOSFET voltage:</strong> with <span class="tex">N_3=N_1</span> the switch must block <span class="tex">2V_d</span> at any duty ratio. In a flyback it is <span class="tex">V_d/(1-D)</span>, which is lower for <span class="tex">D&lt;0.5</span>.</li>
+    </ul>
+    <p>With several outputs the forward converter needs one inductor per output, while the flyback needs only a diode and a capacitor for each.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter Alternatives">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter Alternatives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Two-switch forward converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/forward_two_switch.svg" alt="Forward Converter Alternatives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both switches turn on and off together. When they open, the magnetizing current flows through the two diodes back to the source, exactly as in the two-transistor flyback. The primary itself is reset with <span class="tex">-V_d</span>, and no third winding is needed.</p>
+    <p>Charging and reset use the same voltage, so they take the same time and <span class="tex">D</span> must stay below 0.5. In return each switch blocks only <span class="tex">V_d</span> instead of <span class="tex">2V_d</span>. Compare the dots with the flyback version: here they are at the same ends, and the output has the inductor of a forward converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter Alternatives">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter Alternatives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Two-switch forward converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_two_switch2.svg" alt="Forward Converter Alternatives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Left, ON:</strong> the current runs from <span class="tex">C_{in}</span> through <span class="tex">Q_1</span>, the primary and <span class="tex">Q_2</span> back to <span class="tex">C_{in}</span>. On the secondary the forward diode conducts through the inductor into the load. The gray devices are off.</p>
+    <p><strong>Right, OFF:</strong> the magnetizing current keeps its direction in the winding. It now comes from the negative rail through <span class="tex">D_1</span>, passes the primary from the dot downwards and goes through <span class="tex">D_2</span> to the positive rail. It flows <em>into</em> <span class="tex">C_{in}</span>, so the energy returns. The load current free-wheels through the second diode, independent of the primary side.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Two-switch forward converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Two-switch forward converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Advantages:</h3>
+      <ul><li class="t1"> Does not require a snubber circuit </li>
+        <li class="t1"> Less voltage stress on MOSFETs </li>
+        <li class="t1"> Can supply multiple isolated outputs </li>
+        <li class="t1"> Low power losses and noise </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>No snubber:</strong> the diodes clamp the switches to <span class="tex">V_d</span> and recover the leakage energy.</li>
+    <li><strong>Less voltage stress:</strong> after a 400 V dc link, transistors of 600 V are enough. A single-switch circuit would need more than 800 V. Transistors with lower voltage rating also have a lower on-resistance.</li>
+    <li><strong>Several outputs:</strong> add secondary windings as in any transformer converter.</li>
+    <li><strong>Low loss and noise:</strong> no ringing at high voltage, no energy burnt in resistors.</li>
+    </ul>
+    <p>It is robust as well: the two switches in series can never short-circuit the source directly, because the transformer lies between them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Two-switch forward converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Two-switch forward converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Disadvantages:</h3>
+      <ul><li class="t1"> Slightly more expensive </li>
+        <li class="t1"> Higher component count </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The circuit needs a second transistor and two fast diodes. The upper transistor has its source terminal at a moving potential, so it needs a floating gate drive: a gate transformer or a bootstrap circuit.</p>
+    <p>The current passes two transistors in series, which adds conduction loss. The duty ratio is limited to 0.5. In the range of about 150 to 750 W these points usually cost less than the snubber and the high-voltage transistor of the single-switch version.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaved forward converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Interleaved forward converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/interleaved_forward.svg" alt="Interleaved forward converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two forward converters work with a phase shift of half a period on the same output filter. Each has its own transformer, reset winding (middle winding, dot at the lower end) and diode to the positive rail.</p>
+    <p>The inductor sees the pulses of both, so its voltage has twice the switching frequency:</p>
+    <p><span class="tex d">V_o=2D\,\frac{N_2}{N_1}V_d,\qquad D&lt;0.5</span></p>
+    <p>The common duty ratio approaches 1, the ripple becomes small, and <span class="tex">L</span> and <span class="tex">C</span> shrink. Each transistor carries half of the power, and the input current is smoother as well.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Forward Converter Reading Materials">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Forward Converter Reading Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> <a href="https://www.mouser.com/pdfdocs/2-10.pdf" target="_blank" rel="noopener">Infineon, Forward Converter Design Note</a> </li>
+        <li class="t1"> <a href="https://www.onsemi.com/pub/Collateral/AN-4134.PDF" target="_blank" rel="noopener">Fairchild Forward Converter Application Note</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both application notes go through a complete design: choice of <span class="tex">D_{max}</span> and turns ratio, core size, output inductor, stress of the devices, reset winding. Use them as a checklist for a project. Follow one design with your own numbers and compare each step with the formulas of slides 41, 57 and 68.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Example</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Hart - Power Electronics Ex. 7-4</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_example.svg" alt="Example" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>(a)</strong> <span class="tex">V_o=V_sD\frac{N_2}{N_1}=\frac{48\cdot0.4}{1.5}=12.8</span> V and <span class="tex">I_{L_x}=V_o/R=1.28</span> A.</p>
+    <p><span class="tex">\Delta i_{L_x}=\frac{V_o(1-D)}{L_xf}=\frac{12.8\cdot0.6}{0.4\,\text{mH}\cdot35\,\text{kHz}}=0.55</span> A, so <span class="tex">i_{max}=1.55</span> A and <span class="tex">i_{min}=1.01</span> A.</p>
+    <p><span class="tex">\frac{\Delta V_o}{V_o}=\frac{1-D}{8L_xCf^2}=0.0015</span>, that is 0.15%.</p>
+    <p><strong>(b)</strong> <span class="tex">\hat i_{L_m}=\frac{V_sD}{L_mf}=0.11</span> A. The peak primary current is <span class="tex">\frac{1.55}{1.5}+0.11=1.15</span> A.</p>
+    <p><strong>Reset:</strong> <span class="tex">\Delta T_x=DT\frac{N_3}{N_1}=0.4T</span>. The flux is back at zero at <span class="tex">0.8T=22.9\,\mu</span>s, before the period of 28.6 µs ends.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Example</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Hart - Power Electronics Ex. 7-4</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/forward_example2.svg" alt="Example" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Use the circuit to place the numbers of the last slide. During the on interval <span class="tex">v_x=48/1.5=32</span> V, so <span class="tex">v_{L_x}=32-12.8=19.2</span> V, and during the off interval <span class="tex">v_{L_x}=-12.8</span> V. Check: <span class="tex">19.2\cdot0.4=12.8\cdot0.6=7.68</span>.</p>
+    <p>With <span class="tex">N_1=N_3</span> the switch blocks <span class="tex">2\cdot48=96</span> V during the reset and 48 V afterwards. <span class="tex">D_3</span> blocks 96 V during the on interval, <span class="tex">D_1</span> 32 V during the reset, and <span class="tex">D_2</span> 32 V during the on interval.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/push_pull.svg" alt="Push-Pull Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Uses a center-tapped transformer</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The primary has a centre tap connected to the source. <span class="tex">Sw_1</span> connects the lower half <span class="tex">P_1</span> to the source, <span class="tex">Sw_2</span> the upper half <span class="tex">P_2</span>. All dots are at the upper ends, so <span class="tex">Sw_1</span> makes the dotted ends positive and <span class="tex">Sw_2</span> makes them negative. The transformer gets an <strong>alternating</strong> voltage from a dc source.</p>
+    <p>On the secondary, <span class="tex">D_1</span> and <span class="tex">D_2</span> form a full-wave rectifier, followed by the <span class="tex">LC</span> filter of a buck converter. Both switches are referred to the negative terminal, so the gate drive is simple. The price is the switch voltage: while one half has <span class="tex">V_s</span>, the other half induces <span class="tex">V_s</span> as well, and the open switch sees <span class="tex">2V_s</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/push_pull_operation_modes.svg" alt="Push-Pull Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Three operating sections</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each switch is on for <span class="tex">DT</span>, and the two pulses are shifted by <span class="tex">T/2</span>. Between them both switches are off.</p>
+    <p>The three sections are: <span class="tex">Sw_1</span> on, both off, <span class="tex">Sw_2</span> on (followed again by both off). Each switch must turn off before the other one turns on, so <span class="tex">D&lt;0.5</span>. If both conducted at the same time, the two primary halves would cancel each other's flux and short-circuit the source.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Switch(T1) ON, Switch(T2) OFF</h3>
+      <p class="t2">D1 conducts, D2 reverse-biased</p>
+      <p class="t2" data-step="1"><span class="tex">v_{x}= \dfrac{N_2}{N_1} V_s</span></p>
+      <p class="t2" data-step="2"><span class="tex">v_{L}= v_{x} - V_o = \dfrac{N_2}{N_1} V_s - V_o</span></p>
+      <p class="t2" data-step="2"><span class="tex">i_L</span> increases linearly</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">P_1</span> has <span class="tex">V_s</span> across it with + at the dot. Every winding then has + at its dot: the upper secondary half drives current through <span class="tex">D_1</span>, and the lower half puts <span class="tex">D_2</span> in reverse with <span class="tex">2V_sN_2/N_1</span>.</p>
+    <p>The filter input is <span class="tex">v_x=V_sN_2/N_1</span> and the inductor voltage is <span class="tex">v_x-V_o</span>. It is positive, so <span class="tex">i_L</span> rises linearly. On the primary the switch carries <span class="tex">i_LN_2/N_1</span> plus the small magnetizing current. <span class="tex">T1</span> and <span class="tex">T2</span> in the text are <span class="tex">Sw_1</span> and <span class="tex">Sw_2</span> in the figure.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Switch(T2) ON, Switch(T1) OFF</h3>
+      <p class="t2">Symmetrical operation with the previous</p>
+      <p class="t2"><span class="tex">v_{x}= \dfrac{N_2}{N_1} V_s</span></p>
+      <p class="t2" data-step="1"><span class="tex">v_{L}= v_{x} - V_o = \dfrac{N_2}{N_1} V_s - V_o</span></p>
+      <p class="t2" data-step="1"><span class="tex">i_L</span> increases linearly</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All winding voltages are reversed, the flux moves in the opposite direction, and <span class="tex">D_2</span> takes over from <span class="tex">D_1</span>. After the rectifier nothing has changed: <span class="tex">v_x</span> and <span class="tex">v_L</span> have the same values as before.</p>
+    <p>The output filter cannot distinguish the two halves of the period. For the filter the converter is a buck converter with the frequency <span class="tex">2f_s</span>. The core does notice the difference: its flux changes sign, which uses the core better and resets it without an extra winding.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Both Switches are OFF</h3>
+      <p class="t2">for a period of <span class="tex">\Delta</span></p>
+      <p class="t2" data-step="1">Both D1 and D2 conducts</p>
+      <p class="t2" data-step="1"><span class="tex">I_{D1} = I_{D2} = 0.5 I_{L}</span></p>
+      <p class="t2" data-step="1"><span class="tex">v_{x}= 0</span></p>
+      <p class="t2" data-step="2">Therefore <span class="tex">v_{L}= -V_o</span></p>
+      <p class="t2" data-step="2">Inductor discharges and feeds the load</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inductor current must continue. It splits between the two secondary halves: half of it enters each diode. The ampere-turns of the two halves are opposite and cancel, so they produce no flux. The two diodes together short-circuit the secondary, therefore all winding voltages are zero, <span class="tex">v_x=0</span> and <span class="tex">v_L=-V_o</span>.</p>
+    <p>The flux does not change during <span class="tex">\Delta</span>; it stays at the value reached before. The equal split is an approximation. The magnetizing current makes one diode carry slightly more than the other.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Repeating waveforms for every Ts/2">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Repeating waveforms for every Ts/2</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/push_pull_operation2.svg" alt="Repeating waveforms for every Ts/2" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>From top to bottom: the two gate signals, the rectified voltage <span class="tex">v_x</span> and the inductor current. The gate signals have the period <span class="tex">T</span>, but <span class="tex">v_x</span> and <span class="tex">i_{L_x}</span> repeat after <span class="tex">T/2</span>.</p>
+    <p>The ripple frequency of the output is twice the switching frequency of each transistor. For the same ripple the filter inductor can be half as large as in a forward converter with the same switching frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/push_pull_converter_explorer.html?embed&amp;view=wf" title="Push-pull converter explorer, waveforms" allowfullscreen style="--z:0.67"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Watch the voltage of the open switch: 96 V with a source of 48 V, and 48 V when both are off. Then look at <span class="tex">i_{D1}</span> and <span class="tex">i_{D2}</span>, which share the inductor current during <span class="tex">\Delta</span>.</p>
+    <p>Move the slider <em>T1 longer by</em> away from zero. The positive and negative volt-seconds of the primary are no longer equal, and the flux drifts to one side until the core saturates. This <strong>flux walking</strong> is the weak point of the push-pull converter. Current-mode control solves it, because it ends each pulse at the same peak current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Repeating waveforms for every Ts/2</p>
+      <p class="t1"><span class="tex">D T_s + \Delta = \dfrac{T_s}{2}</span></p>
+      <p class="t1"><span class="tex">\Delta  = \dfrac{(1-2D)}{2}T_s</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Half a period contains one on interval and one interval with both switches off: <span class="tex">DT_s+\Delta=T_s/2</span>, so <span class="tex">\Delta=\frac{(1-2D)}{2}T_s</span>.</p>
+    <p><span class="tex">D</span> is defined for <em>one</em> switch and the <em>full</em> period, so its maximum is 0.5, where <span class="tex">\Delta=0</span>. Some books define <span class="tex">D</span> with <span class="tex">T_s/2</span> and get values up to 1. Check the definition before you use a formula from another source.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Output voltage characteristics?</p>
+      <p class="t1" data-step="1">Use the inductor voltage</p>
+      <div class="callout" data-step="2"><span class="tex">\dfrac{V_o}{V_d} =\dfrac{2N_2}{N_1} D</span></div>
+      <p class="t2" data-step="2">Twice of the forward converter</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Volt-second balance over half a period:</p>
+    <p><span class="tex d">\left(\frac{N_2}{N_1}V_d-V_o\right)DT_s=V_o\Delta=V_o\left(\tfrac12-D\right)T_s</span></p>
+    <p><strong>Click 1:</strong> this gives <span class="tex">V_o=2D\frac{N_2}{N_1}V_d</span>. <strong>Click 2:</strong> it is twice the forward converter for the same <span class="tex">D</span>, because there are two pulses per period. As the average of <span class="tex">v_x</span> the result is visible at once: height <span class="tex">V_dN_2/N_1</span>, width <span class="tex">DT_s</span>, twice per period. <span class="tex">N_1</span> is one half of the primary and <span class="tex">N_2</span> one half of the secondary.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Push-Pull Converter">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Push-Pull Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Comparison of Magnetic Flux in the Core</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/push_pull_magnetic.svg" alt="Push-Pull Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Left:</strong> the forward converter magnetizes in one direction only. The flux moves between the remanence <span class="tex">B_R</span> and a value below <span class="tex">B_{SAT}</span>, so the usable swing is <span class="tex">B_{SAT}-B_R</span>.</p>
+    <p><strong>Right:</strong> the push-pull converter uses both directions, from <span class="tex">-\hat B</span> to <span class="tex">+\hat B</span>. The usable swing is about twice as large or more, so the same volt-seconds need half the turns or half the core area.</p>
+    <p>This advantage is complete only at moderate frequency. At several hundred kilohertz the core loss, not saturation, limits the flux swing, and the loss depends on the swing in both cases. (10 000 gauss = 1 T.)</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flux in the Push-Pull Core, live">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Flux in the Push-Pull Core, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/push_pull_converter_explorer.html?embed&amp;view=mag" title="Push-pull converter explorer" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">T_1</span> drives the flux up, <span class="tex">T_2</span> drives it down, and during <span class="tex">\Delta</span> it stays constant. On the <span class="tex">B</span>-<span class="tex">H</span> plot the point moves through the origin symmetrically, while the forward converter with the same data uses only the marked upper part.</p>
+    <p>For 48 V, <span class="tex">D=0.4</span> and 40 turns the flux density swings between <span class="tex">-0.096</span> T and <span class="tex">+0.096</span> T. The forward converter goes from 0 to 0.192 T with the same swing. The push-pull core therefore keeps more distance from saturation, or it can be made smaller.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Extra Materials">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Extra Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.2">
+    <div class="txt">
+      <h3>Flyback Converter</h3>
+      <p class="t3"><a href="http://ecee.colorado.edu/ecen4517/materials/flyback.pdf" target="_blank" rel="noopener">ECEN4517 Lecture Notes</a></p>
+      <p class="t3"><a href="https://www.eetimes.com/document.asp?doc_id=1273089" target="_blank" rel="noopener">Flyback Transformer Tutorial</a></p>
+      <p class="t3"><a href="http://www.eenewspower.com/content/step-step-optimised-flyback-design" target="_blank" rel="noopener">Optimised Flyback Design</a></p>
+      <p class="t3"><a href="http://ww1.microchip.com/downloads/en/AppNotes/01207B.pdf" target="_blank" rel="noopener">Switch Mode Power Supply (SMPS) Topologies</a></p>
+      <p class="t3"><a href="http://ecee.colorado.edu/~ecen5797/course_material/Ch6slides.pdf" target="_blank" rel="noopener">ECE5797 SMPSs</a></p>
+      <p class="t3"><a href="https://coefs.uncc.edu/mnoras/files/2013/03/Transformer-and-Inductor-Design-Handbook_Chapter_13.pdf" target="_blank" rel="noopener">Flyback Converter, Transformer Design</a></p>
+      <p class="t3"><a href="https://www.fairchildsemi.com/application-notes/AN/AN-4137.pdf" target="_blank" rel="noopener">Design Guide Flyback Converter</a></p>
+      <p class="t3"><a href="https://www.monolithicpower.com/Portals/0/Documents/Products/Documents/appnotes/AN069_r1.0.pdf" target="_blank" rel="noopener">Design Guidelines for Flyback Converter</a></p>
+      <p class="t2"><a href="https://www.digikey.com/Web%20Export/Supplier%20Content/Wurth_732/PDF/Wurth_CookbookforTransformerDesign.pdf?redirected=1" target="_blank" rel="noopener">Transformer Design Cookbook</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These links go deeper into the flyback converter. The university lecture notes derive the equations, the application notes give complete designs, and the transformer texts explain how to choose core, air gap and turns. Start with the topology overview if you are not sure which converter suits your project, then read one design guide from beginning to end.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Extra Materials">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Extra Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Forward Converter</h3>
+      <p class="t2"><a href="https://coefs.uncc.edu/mnoras/files/2013/03/Transformer-and-Inductor-Design-Handbook_Chapter_14.pdf" target="_blank" rel="noopener">Forward Converter, Transformer, Inductor Design</a></p>
+      <p class="t2"><a href="https://www.mouser.com/pdfdocs/2-10.pdf" target="_blank" rel="noopener">Forward Converter Design</a></p>
+      <p class="t2"><a href="https://training.ti.com/topology-tutorial-what-forward-converter" target="_blank" rel="noopener">Forward Converter Tutorial Video</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same for the forward converter: magnetic design of transformer and output inductor, a full converter design, and a video. While you read, check which reset method each design uses, because it decides the maximum duty ratio and the voltage rating of the transistor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Design Exercise">
+  <div class="sh"><div><div class="kicker"><b>Regulated Power Supplies</b></div><h2>Design Exercise</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><a href="https://www.mouser.com/pdfdocs/2-10.pdf" target="_blank" rel="noopener">Forward Converter Design</a></p>
+      <p class="t2" data-step="1"><a href="https://www.tdk-electronics.tdk.com/inf/80/db/fer/etd_34_17_11.pdf" target="_blank" rel="noopener">ETD 34/17/11</a></p>
+      <p class="t2" data-step="2"><a href="https://www.allaboutcircuits.com/tools/skin-depth-calculator/" target="_blank" rel="noopener">Skin Effect Calculator</a></p>
+      <p class="t2" data-step="2"><a href="https://en.wikipedia.org/wiki/American_wire_gauge" target="_blank" rel="noopener">AWG Conductors</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Order of the design steps:</p>
+    <ol>
+    <li>Choose <span class="tex">D_{max}</span> (0.45 with <span class="tex">N_3=N_1</span>) and the turns ratio from <span class="tex">V_o=DV_dN_2/N_1</span> at the <em>lowest</em> input voltage.</li>
+    <li>Find the primary turns from <span class="tex">N_1=\frac{V_dD}{f_s\,\Delta B\,A_e}</span>. The ETD 34 core has <span class="tex">A_e\approx97</span> mm².</li>
+    <li>Compute the rms currents and choose the wire size. The skin depth in copper is about <span class="tex">0.21</span> mm at 100 kHz, so use strands thinner than about 0.4 mm.</li>
+    <li>Check that all windings fit into the window with a fill factor of about 0.3 to 0.4.</li>
+    </ol>
+    <p>If they do not fit, take a larger core or a higher frequency. The links give the core data, a skin effect calculator and the table of AWG wire sizes.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE464 · Regulated Power Supplies</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_power_supplies.html">keysan.me/presentations/ee464_power_supplies.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE464 Static Power Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

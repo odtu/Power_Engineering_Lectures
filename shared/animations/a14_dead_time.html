@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead time: the current decides the voltage</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a14_parts.js"></script>
+<script>
+const D = .6; let gp = 0, gn = 0, v = 0;
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { dir: { label: 'Load current', options: { pos: 'out, i<sub>A</sub> > 0', neg: 'in, i<sub>A</sub> < 0' }, value: 'pos' }, td: ['Dead time', 0, 12, .5, 6, ' % of T<sub>s</sub>'] },
+  draw(g, t, p) {
+    const { C } = g, td = p.td / 100, x = (.13 * t) % 1, out = p.dir === 'pos';
+    // ideal: T+ on from .2 to .2 + D. Turning on waits for td, turning off does not
+    const up = (u) => u >= .2 + td && u < .2 + D, dn = (u) => u < .2 || u >= .2 + D + td, ideal = (u) => (u >= .2 && u < .2 + D ? 1 : 0), act = (u) => (up(u) ? 1 : dn(u) ? 0 : out ? 0 : 1); gp = up(x); gn = dn(x); v = act(x);
+    const xl = 270, xc = 80, top = 25, mid = 220, bot = 415, Y = [122, 318], xo = 430; g.line([[xc, top], [xl, top], [xl, 62]], C.ink, 2.4); g.line([[xc, bot], [xl, bot], [xl, 378]], C.ink, 2.4); A14.cap(g, xc, 220, 390); g.text('V_d', xc - 24, 220, { math: true, size: 22, color: C.blue, align: 'right' }); g.line([[xl, 182], [xl, 258]], C.ink, 2.2); g.line([[xl, mid], [xo, mid]], C.ink, 2.2);
+    A14.igbt(g, xl, Y[0], 'T_{A+}', gp, 120); A14.igbt(g, xl, Y[1], 'T_{A−}', gn, 120); g.text('D_{A+}', xl + 46, Y[0], { math: true, size: 20 }); g.text('D_{A−}', xl + 46, Y[1], { math: true, size: 20 }); [[xl, top], [xl, bot], [xl, mid]].forEach((q) => A14.dot(g, ...q)); g.circle(xo, mid, 5.5, '#fff', C.ink, 2.2); g.text('A', xo + 5, mid + 22, { math: true, size: 20 }); g.text('N', xl, bot + 17, { math: true, size: 20, align: 'center' });
+    const T = (k) => A14.t(xl, Y[k], 120), Q = (k) => A14.d(xl, Y[k], 120), rev = (q) => [...q].reverse(), o = [[xl, mid], [xo, mid]], way = out ? (gp ? [[xc, top], [xl, top], ...T(0), ...o] : [[xc, bot], [xl, bot], ...rev(Q(1)), ...o]) : (gn ? [...rev(o), ...T(1), [xl, bot], [xc, bot]] : [...rev(o), ...rev(Q(0)), [xl, top], [xc, top]]);
+    A14.path(g, way, 70 * t); g.arrow(out ? 372 : 418, mid - 22, out ? 418 : 372, mid - 22, C.red, 3); g.text('i_A', 395, mid - 44, { math: true, size: 21, color: C.red, align: 'center' });
+    const row = (y, f, name, color, w = 2.8) => { const X = (u) => 580 + 380 * u, q = []; let s = f(0); q.push([X(0), y - 58 * s]); for (let k = 1; k <= 2000; k++) { const z = +f(k / 2000); if (z !== +s) { q.push([X(k / 2000), y - 58 * s], [X(k / 2000), y - 58 * z]); s = z; } } q.push([X(1), y - 58 * s]); g.line([[580, y], [975, y]], C.light, 1.4); g.line(q, color, w); g.text(name, 568, y - 28, { math: true, size: 19, align: 'right', color }); };
+    const X = (u) => 580 + 380 * u; if (td > 0) for (const u of [.2, .2 + D]) g.poly([[X(u), 20], [X(u + td), 20], [X(u + td), 405], [X(u), 405]], '#fbeccf');
+    row(95, (u) => +up(u), 'gate T_{A+}', C.green); row(185, (u) => +dn(u), 'gate T_{A−}', C.green); row(290, ideal, 'ideal v_{AN}', C.grey, 2.2); row(395, act, 'v_{AN}', C.blue, 3.4);
+    if (td > 0) { const u = out ? .2 : .2 + D, c = out ? C.red : C.green; g.ctx.globalAlpha = .35; g.poly([[X(u), 337], [X(u + td), 337], [X(u + td), 395], [X(u), 395]], c); g.ctx.globalAlpha = 1; g.text(out ? 'loss' : 'gain', X(u + td / 2), 322, { size: 18, color: c, align: 'center', bold: true }); }
+    g.line([[X(x), 20], [X(x), 405]], C.ink, 1.3, [5, 5]); g.text('one switching period T_s', 770, 425, { size: 16, align: 'center' });
+  },
+  info: (p) => `${gp ? 'T<sub>A+</sub> is on' : gn ? 'T<sub>A−</sub> is on' : '<b>Dead time, both off:</b> the current finds diode ' + (p.dir === 'pos' ? 'D<sub>A−</sub>' : 'D<sub>A+</sub>')}, v<sub>AN</sub> = <b>${v ? 'V<sub>d</sub>' : '0'}</b>. Average: ideal ${D.toFixed(2)} V<sub>d</sub>, actual <b>${(D + (p.dir === 'pos' ? -1 : 1) * p.td / 100).toFixed(3)} V<sub>d</sub></b>.`,
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Motors — EE462</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE462" data-cname="Utilization of Electric Energy" data-topic="DC Motors" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE462</div>
+    <div class="cname">Utilization of Electric Energy</div>
+    <div class="topic">DC Motors</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee462">keysan.me/ee462</a></span></div>
+</section>
+
+<section class="slide" data-title="Operation Principle of DC Motors">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Operation Principle of DC Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 data-step="1">Lorenz Force</h3>
+      <p class="t1" data-step="1"><span class="tex">\vec{F} = \vec{J} \times \vec{B}</span></p>
+      <p class="t3" data-step="1"><a href="http://www.youtube.com/watch?v=1TKSfAkWWN0" target="_blank" rel="noopener">Magnetic Force and Relativity</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Regla_mano_derecha_Laplace.svg" alt="Operation Principle of DC Motors" style="--w:100%"><a class="credit" href="http://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Regla_mano_derecha_Laplace.svg/400px-Regla_mano_derecha_Laplace.svg.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A conductor of length <span class="tex">l</span> with current <span class="tex">I</span> in a field <span class="tex">B</span> feels the force</p>
+    <p><span class="tex d">\vec F = I\,\vec l\times\vec B, \qquad F = BIl\sin\alpha</span></p>
+    <p>The formula on the slide uses the current density <span class="tex">\vec J</span> and gives the force per volume. Integrate it over the conductor to get the formula above. The name is Lorentz force, after Hendrik Lorentz.</p>
+    <p>The right hand in the figure shows the directions: thumb along the current, fingers along the field, and the force comes out of the palm. The force is largest when conductor and field are perpendicular (<span class="tex">\alpha=90°</span>). All electric machines are built this way.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machine Working Principle">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>DC Machine Working Principle</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor.gif" alt="DC Machine Working Principle" style="--w:1040px"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="http://www.youtube.com/watch?v=LAtPHANEfQo" target="_blank" rel="noopener">How DC motors work?</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The coil lies between a north and a south pole. The current flows away from us in one side and towards us in the other, so the two forces have opposite directions and turn the coil.</p>
+    <p>After half a turn each side is under the other pole. With an unchanged current the torque would now turn the coil back. The commutator prevents this: the split ring reverses the coil current exactly when the coil passes the neutral position. The torque keeps its direction.</p>
+    <p>The brushes stand still and the ring turns. The current in the coil is alternating, only the current at the terminals is dc.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Commutator, live">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>DC Commutator, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/dc_commutator_explorer.html?embed" title="DC Commutator, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Rotate the coil and watch the voltage at the brushes. The thin line is the voltage of the coil, the thick line the voltage after the commutator.</p>
+    <ul>
+    <li>With <strong>one coil</strong> the commutator only rectifies the sine. The voltage falls to zero twice per turn.</li>
+    <li>Add more coils. The ripple falls quickly, because another coil is always near its maximum. Real motors have many coils and commutator segments, so the voltage is almost pure dc.</li>
+    <li>Change to the torque plot. It has the same shape, because voltage and torque come from the same product of flux and conductors.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ways to increase torque in a DC Motor?">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Ways to increase torque in a DC Motor?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Increase Field Density (More Magnet, or less reluctance) </li>
+        <li class="t1" data-step="2"> More Current (Limited by cooling) </li>
+        <li class="t1" data-step="3"> Increase the length (force increases) </li>
+        <li class="t1" data-step="4"> Increase the radius (torque increases) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All four follow from <span class="tex">T = r\cdot F = r\cdot BIl</span> per conductor.</p>
+    <ul>
+    <li><strong>Click 1:</strong> more flux density. Stronger magnets or a smaller air gap. Saturation of the iron limits it to about 1 T in the air gap.</li>
+    <li><strong>Click 2:</strong> more current. The copper loss grows with <span class="tex">I^2</span>, so cooling is the limit. A short overload is possible.</li>
+    <li><strong>Click 3:</strong> a longer machine. The force grows in proportion to <span class="tex">l</span>.</li>
+    <li><strong>Click 4:</strong> a larger radius. The lever arm grows, and there is more space for conductors on the circumference. For the same current per length of circumference the torque grows with <span class="tex">r^2l</span>.</li>
+    </ul>
+    <p>The torque therefore depends on the rotor volume. For high power from a small motor, raise the speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machine Parts">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>DC Machine Parts</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_dc_parts.svg" alt="Section of a permanent magnet dc motor with its parts named" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The section shows a small motor with permanent magnets.</p>
+    <ul>
+    <li><strong>Stator:</strong> the outer case carries the magnets and closes the magnetic circuit. The magnet holders keep them in place.</li>
+    <li><strong>Rotor (armature):</strong> a stack of laminated iron with the winding in its slots. The iron is laminated because it sees an alternating flux as it turns.</li>
+    <li><strong>Commutator and brushes:</strong> they carry the current from the fixed terminals to the rotating winding. Springs press the brushes on the commutator. Brushes wear and need replacement.</li>
+    <li><strong>Capacitor (&quot;condensor&quot;):</strong> it reduces the radio interference from the sparks at the brushes.</li>
+    </ul>
+    <p>In larger motors a field winding replaces the magnets.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Model of DC Motors">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Model of DC Motors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://image.slidesharecdn.com/new-economic-models-of-search-2-140709223709-phpapp01/95/modelling-search-interaction-with-economic-models-4-638.jpg" alt="Model of DC Motors" style="--w:1212px"><a class="credit" href="http://image.slidesharecdn.com/new-economic-models-of-search-2-140709223709-phpapp01/95/modelling-search-interaction-with-economic-models-4-638.jpg" target="_blank" rel="noopener">image.slidesharecdn.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A quotation of the statistician George Box: &quot;All models are wrong but some are useful.&quot;</p>
+    <p>The equivalent circuit on the next slide ignores the brush voltage drop, the armature reaction, the iron loss and the change of resistance with temperature. It is still good enough to calculate speed, torque and current within a few percent.</p>
+    <p>An engineer should know what a model leaves out, and when this matters.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Simplest Equivalent Circuit of a DC Machine">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Simplest Equivalent Circuit of a DC Machine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">A voltage source (proportional to speed) connected in series with a resistance (Armature resistance)</p>
+      <p class="t2" data-step="1">Under constant flux (as in permanent magnet DC machine)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A08_dc_simple.svg" alt="Equivalent circuit: supply, armature resistance and back emf" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The armature is a resistance <span class="tex">R_a</span> in series with a voltage source. The source <span class="tex">E_b</span> is the voltage induced by the rotation. It is called back emf, because in a motor it acts against the supply voltage.</p>
+    <p><span class="tex d">V = E_b + I R_a</span></p>
+    <p><strong>Click 1.</strong> With constant flux, as with permanent magnets, <span class="tex">E_b</span> is proportional to the speed. The current follows from the difference of two voltages: <span class="tex">I=(V-E_b)/R_a</span>. <span class="tex">R_a</span> is small, so a small change of speed gives a large change of current.</p>
+    <p>In a transient the armature inductance <span class="tex">L_a</span> must be added in series.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Induced Voltage in Armature">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Induced Voltage in Armature</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1"><span class="tex">E_a = K_a \omega_m \Phi_{pp}</span></div>
+      <ul><li class="t2" data-step="2"> <span class="tex">E_a</span>: Induced armature voltage </li>
+        <li class="t2" data-step="2"> <span class="tex">K_a</span>: Armature Constant </li>
+        <li class="t2" data-step="2"> <span class="tex">\omega_m</span>: Mechanical Speed (rad/s) </li>
+        <li class="t2" data-step="2"> <span class="tex">\Phi_{pp}</span>: Flux per-pole </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The voltage of a conductor that moves through a field is <span class="tex">Blv</span>. The sum over all conductors between the brushes is proportional to the flux per pole and to the speed.</p>
+    <p><strong>Click 2.</strong> <span class="tex">K_a</span> depends only on the construction: with <span class="tex">p</span> poles, <span class="tex">Z</span> conductors and <span class="tex">a</span> parallel paths, <span class="tex">K_a=\dfrac{pZ}{2\pi a}</span>.</p>
+    <ul>
+    <li><span class="tex">\omega_m</span> must be in rad/s: <span class="tex">\omega_m = 2\pi n/60</span>. The usual mistake is to insert rpm.</li>
+    <li><span class="tex">\Phi_{pp}</span> is the flux per pole in Wb. In a machine with a field winding it follows the field current until the iron saturates.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machines">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>DC Machines</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Motor Action: Electrical Energy is converted to Mechanical Energy</p>
+      <p class="t1" data-step="2">Generator Action: Mechancial Energy is converted to Electrical Energy</p>
+      <p class="t1" data-step="3">No difference between a <a href="http://www.youtube.com/watch?v=6kgzrXFSDwA" target="_blank" rel="noopener">DC motor and generator</a></p>
+      <p class="t1" data-step="3">Just a mode of operating point</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The direction of the armature current decides the mode.</p>
+    <ul>
+    <li><strong>Click 1, motor:</strong> <span class="tex">V_t&gt;E_a</span>. The current flows into the machine, and the torque drives the shaft.</li>
+    <li><strong>Click 2, generator:</strong> <span class="tex">V_t&lt;E_a</span>. The current flows out, and the torque brakes the shaft.</li>
+    <li><strong>Click 3:</strong> the same machine, the same connections. If a load pulls the shaft faster than the no-load speed, or if we lower the terminal voltage, the motor becomes a generator at once.</li>
+    </ul>
+    <p>This is the basis for regenerative braking in the next lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electromechanical Power">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Electromechanical Power</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor1.svg" alt="Electromechanical Power" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Electromechanical Power = Armature Power - Armature Losses</p>
+      <p class="t1" data-step="1"><span class="tex">P_{e} = V_a I_a - I_a R_a = E_a I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Multiply the voltage equation <span class="tex">V_a = E_a + I_aR_a</span> by <span class="tex">I_a</span>:</p>
+    <p><span class="tex d">V_aI_a = E_aI_a + I_a^2R_a</span></p>
+    <p><strong>Click 1.</strong> The left side is the armature input power. The part <span class="tex">I_a^2R_a</span> becomes heat. The rest, <span class="tex">E_aI_a</span>, is converted to mechanical power. On the slide the loss term is written without the square; it must be <span class="tex">I_a^2R_a</span> to be a power.</p>
+    <p>The field circuit on the right takes the power <span class="tex">V_fI_f</span>. All of it becomes heat, because a constant field needs energy only once, when it is built up.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electromechanical Power">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Electromechanical Power</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor1.svg" alt="Electromechanical Power" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Electromechanical Power = <span class="tex">E_a I_a</span></p>
+      <p class="t2">Either converted from electrical energy to mechanical energy (motoring mode)</p>
+      <p class="t2">or converted from mechanical energy to electrical energy (generating mode)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">E_aI_a</span> is the power at the border between the electrical and the mechanical side.</p>
+    <ul>
+    <li><span class="tex">E_a</span> and <span class="tex">I_a</span> in opposition, as in the figure: the source <span class="tex">E_a</span> absorbs power, and the machine is a motor.</li>
+    <li><span class="tex">I_a</span> reversed: <span class="tex">E_a</span> delivers power, and the machine is a generator.</li>
+    </ul>
+    <p>Not all of this power reaches the shaft of a motor. Friction, windage and iron loss are still subtracted. In a generator they are added to the required shaft power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque Relations">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Torque Relations</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor1.svg" alt="Torque Relations" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">P_{mech} =</span> <span data-step="1"><span class="tex">T \omega = E_a I_a</span></span></p>
+      <p class="t1" data-step="2"><span class="tex">T \omega = K_a \omega \Phi_{pp} I_a</span></p>
+      <p class="t1" data-step="3"><span class="tex">T =K_a  \Phi_{pp} I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The converted power is the same seen from both sides.</p>
+    <p><strong>Click 1.</strong> Electrical side: <span class="tex">E_aI_a</span>. Mechanical side: <span class="tex">T\omega</span>.</p>
+    <p><strong>Click 2.</strong> Insert <span class="tex">E_a=K_a\omega\Phi_{pp}</span>.</p>
+    <p><strong>Click 3.</strong> The speed cancels: <span class="tex">T=K_a\Phi_{pp}I_a</span>.</p>
+    <p>The same constant <span class="tex">K_a\Phi_{pp}</span> appears in both equations. In SI units the voltage constant in V·s/rad and the torque constant in N·m/A have the same value. Data sheets give the voltage constant often in V per 1000 rpm, so convert it first.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque Proportional to Current">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Torque Proportional to Current</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout"><span class="tex">T =K_a  \Phi_{pp} I_a</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With constant flux the torque depends only on the armature current. The speed does not matter.</p>
+    <p>Two conclusions for drives:</p>
+    <ul>
+    <li><strong>To control the torque, control the current.</strong> This is the inner loop of every dc drive.</li>
+    <li><strong>The load decides the current.</strong> In steady state <span class="tex">T=T_{load}</span>, so <span class="tex">I_a=T_{load}/(K_a\Phi_{pp})</span>. A higher supply voltage gives a higher speed and not a higher steady current.</li>
+    </ul>
+    <p>The torque changes as fast as the current, within milliseconds. This made the dc motor the standard for controlled drives for a long time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What happens to DC motor at start-up?">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>What happens to DC motor at start-up?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Rotor speed is zero: <span class="tex">\omega =0</span></p>
+      <p class="t2" data-step="1"><b>Induced armature voltage:</b> <span data-step="2"><span class="tex">E_a = K_a \omega_m \Phi_{pp}=0</span></span> </p>
+      <p class="t1" data-step="3">Armature Current: <span class="tex">I_a = (V_t -E_a)/R_a</span></p>
+      <p class="t1" data-step="3">Maximum Torque at Startup</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1 and 2.</strong> At standstill there is no back emf.</p>
+    <p><strong>Click 3.</strong> Only <span class="tex">R_a</span> limits the current. Example: <span class="tex">V_t=220</span> V and <span class="tex">R_a=0.1\ \Omega</span> give <span class="tex">I_a = 2200</span> A. If the rated current is 100 A, this is 22 times as much.</p>
+    <p>The torque is very high at this moment, but the commutator, the brushes and the shaft would be damaged. In practice the current must be limited with a series resistor or, better, with a lower voltage: 20 V are enough for 200 A in the example. A chopper with current control does this automatically.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Speed Control of DC Motors">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Speed Control of DC Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Armature Voltage Control (<span class="tex">V_t</span>) </li>
+        <li class="t1" data-step="2"> Field Current Control (<span class="tex">I_f</span>) (and hence flux) </li>
+        <li class="t1" data-step="3"> Vary Both </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Solve the voltage equation for the speed:</p>
+    <p><span class="tex d">\omega_m=\frac{V_t-I_aR_a}{K_a\Phi_{pp}}=\frac{V_t}{K_a\Phi_{pp}}-\frac{R_a}{(K_a\Phi_{pp})^2}T</span></p>
+    <ul>
+    <li><strong>Click 1:</strong> <span class="tex">V_t</span> moves the no-load speed in proportion.</li>
+    <li><strong>Click 2:</strong> a smaller <span class="tex">I_f</span> reduces the flux and raises the speed.</li>
+    <li><strong>Click 3:</strong> drives use the voltage up to the rated speed, and the field above it.</li>
+    </ul>
+    <p>A series resistor in the armature is the third term in the formula. It works, but it wastes energy.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Armature Voltage Control">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Armature Voltage Control</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Speed Control over a wide range </li>
+        <li class="t1" data-step="1"> Commonly used </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The no-load speed is proportional to the voltage, so the speed can be set from standstill to the rated value. The flux stays at its full value, so the motor can give its rated torque at each speed.</p>
+    <p>It is commonly used because power electronics makes a variable dc voltage cheaply: a chopper from a dc source, a thyristor rectifier from an ac source.</p>
+    <p>The upper limit is the rated voltage. The insulation and the commutator do not allow much more.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Armature Voltage Control">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Armature Voltage Control</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_armature_voltage.svg" alt="Speed-torque curves for three armature voltages, separate and series excitation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Separate excitation (left):</strong> the lines are parallel. The slope <span class="tex">R_a/(K_a\Phi)^2</span> does not depend on the voltage. The speed drops only a little from no load to full load.</p>
+    <p><strong>Series excitation (right):</strong> the armature current is also the field current. Without saturation <span class="tex">T\propto I^2</span>, so</p>
+    <p><span class="tex d">\omega\approx\frac{V}{\sqrt{K\,T}}-\frac{R}{K}</span></p>
+    <p>The speed falls strongly with the torque, and the torque at low speed is high. This suits traction and cranes. At no load the speed grows without limit, so a series motor must never run without load.</p>
+    <p>A lower voltage moves the curves down in both cases.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Field Current Control">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Field Current Control</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> An external resistor or variable voltage supply </li>
+        <li class="t1" data-step="2"> Usually used to achieve higher speeds → </li></ul>
+      <p data-step="3">Decrease <span class="tex">I_f</span> (Flux weakening)</p>
+      <ul><li class="t1" data-step="4"> Speed control over a narrow range </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The field current is small, a few percent of the armature current, so a small resistor or converter is enough.</p>
+    <p><strong>Click 2 and 3.</strong> Less flux gives less back emf at the same speed. The armature current rises, the motor accelerates, and a new balance appears at a higher speed.</p>
+    <p><strong>Click 4.</strong> The range is narrow. Downwards the iron saturates, so the flux cannot rise much above its rated value. Upwards commutation, centrifugal force and the falling torque set the limit.</p>
+    <p>Never open the field circuit of a running motor. The flux falls to the small residual value and the speed or the current rises to a dangerous value.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Field Current Control">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Field Current Control</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_field_flux.svg" alt="Speed-torque curves for three field fluxes, separate and series excitation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With <span class="tex">\phi_r&gt;\phi_1&gt;\phi_2</span> the speed rises when the flux falls.</p>
+    <p><strong>Separate excitation:</strong> the no-load speed is <span class="tex">V/(K\phi)</span>. The slope is <span class="tex">R_a/(K\phi)^2</span>, so the lines for a weaker field are steeper. Compare this with voltage control, where the slope stays the same.</p>
+    <p><strong>Series excitation:</strong> a resistor parallel to the field winding takes a part of the current. The flux is smaller for the same armature current, and the curve moves up.</p>
+    <p>For the same torque a weaker field needs more current, because <span class="tex">T=K\phi I_a</span>. The rated current is therefore reached at a smaller torque.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage and Field Control, live">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Voltage and Field Control, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/dc_motor_explorer.html?embed" title="Voltage and Field Control, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Change the armature voltage first, then the field.</p>
+    <ul>
+    <li>Voltage: the line moves parallel to itself.</li>
+    <li>Field: the line moves up <strong>and</strong> becomes steeper.</li>
+    <li>Raise the load torque: the speed falls a little and the current rises. The bars show the power balance between input, copper loss and mechanical output.</li>
+    <li>Drive the shaft, or lower the voltage while the motor turns: the current becomes negative and the motor generates.</li>
+    <li>Use &quot;Start from rest&quot; without the current limit to see the starting current, then switch the limit on.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Field Current Control">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Field Current Control</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Which one is larger <span class="tex">L_a</span> or <span class="tex">L_f</span>?</p>
+      <p class="t2" data-step="2">Field current is easier to control due to low current values, but has a much higher electrical time constant → sluggish response</p>
+      <p class="t2" data-step="2"><span class="tex">\tau_a = 50ms \quad\quad \tau_f = 1s</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/dc_field_control.svg" alt="Field Current Control" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> <span class="tex">L_f</span> is much larger. The field winding has many turns of thin wire around iron poles, and <span class="tex">L\propto N^2</span>. Here <span class="tex">L_f=20</span> H and <span class="tex">L_a=5</span> mH.</p>
+    <p><strong>Click 2.</strong> The time constants are</p>
+    <p><span class="tex d">\tau_a=\frac{L_a}{R_a}=\frac{0.005}{0.1}=50\ \text{ms}, \qquad \tau_f=\frac{L_f}{R_f}=\frac{20}{20}=1\ \text{s}</span></p>
+    <p>The field current is twenty times slower. After a step of the field voltage it needs about 3 to 4 seconds to settle.</p>
+    <p>So the field converter is small and cheap, but the control is slow. Fast torque control always uses the armature current, with a constant field.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Armature-Field Current Control">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Armature-Field Current Control</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Armature Voltage Control region is also known as Constant Torque region</p>
+      <p class="t2" data-step="1">Field Current Control region is also known as Field Weakening or Constant Power region.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Armature voltage control:</strong> flux and permitted current are constant, so the maximum torque <span class="tex">K_a\Phi I_{rated}</span> is constant too. The power rises with the speed.</p>
+    <p><strong>Click 1. Field control:</strong> the voltage is at its limit. <span class="tex">E_a</span> and <span class="tex">I_a</span> stay constant, so the power <span class="tex">E_aI_a</span> is constant. The permitted torque falls as <span class="tex">1/\omega</span>.</p>
+    <p>These names describe the capability of the motor, not the load. In the constant torque region the motor <strong>can</strong> give rated torque at each speed. How much it gives depends on the load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Armature-Field Current Control">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Armature-Field Current Control</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_torque_power.svg" alt="Maximum allowable torque and power against speed" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper diagram is the permitted continuous torque, the lower one the permitted power. Both have the speed as their axis.</p>
+    <ul>
+    <li>Below the base speed: the torque is limited by the current at full flux. The power grows in proportion to the speed.</li>
+    <li>Above the base speed: the power is limited by voltage and current. The torque falls as a hyperbola.</li>
+    </ul>
+    <p>At the base speed both limits meet. It is the speed with rated voltage, rated flux and rated current, usually the nameplate speed. An operating point must lie under the curve for continuous operation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Armature-Field Current Control">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Armature-Field Current Control</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">For standard motors: <span class="tex">\omega_{max} \approx 1.15 \omega_{base}</span></p>
+      <p class="t2" data-step="1">For special motors: <span class="tex">\omega_{max} \approx 1.7 \omega_{base}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/armature_fiels.svg" alt="Armature-Field Current Control" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same diagram with both curves in one plot. The maximum speed in the field range depends on the construction.</p>
+    <ul>
+    <li>A standard motor allows only about 15 % above the base speed.</li>
+    <li><strong>Click 1.</strong> A motor designed for field weakening reaches about 1.7 times the base speed. The figure is drawn for this case: at <span class="tex">1.7\,\omega_{base}</span> the permitted torque is <span class="tex">1/1.7=59\,\%</span>.</li>
+    </ul>
+    <p>The limits are the centrifugal force on the winding and commutator, and the commutation: with a weak field the armature reaction distorts the flux more, and the brushes spark.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Overloading Capability">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Overloading Capability</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/overload.svg" alt="Overloading Capability" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">It is possible to achieve higher drive performance by exploiting overloading capacity</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The rated values apply to continuous operation, where the temperature is constant. For a short time the motor may deliver more, because its mass absorbs the heat.</p>
+    <p>Read the table: a motor without compensation winding gives 1.6 times the rated torque for 15 s or 1.8 times for 5 s. With a compensation winding the values are 1.8 and 2.0.</p>
+    <p>The current rises more than the torque, for example 1.85 against 1.6. The reason is saturation by the armature reaction. A compensation winding in the pole faces cancels it, so the torque per ampere stays higher.</p>
+    <p>Use the overload for acceleration, and choose the motor by the rms torque of the duty cycle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Permanent Magnet DC Motors">
+  <div class="sh"><div><div class="kicker"><b>DC Motors</b></div><h2>Permanent Magnet DC Motors</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>Permanent magnets replace the field winding.</p>
+    <ul>
+    <li><strong>Advantages:</strong> no field current and no field loss, a smaller and lighter motor, a simple two-wire connection, and a linear speed-torque line, because the flux is constant.</li>
+    <li><strong>Disadvantages:</strong> the flux cannot be changed, so there is no field weakening. The speed is controlled only with the voltage. High temperature or a very large armature current can demagnetize the magnets.</li>
+    </ul>
+    <p>The equations of this lecture remain valid with <span class="tex">K_a\Phi=K=\text{constant}</span>: <span class="tex">E=K\omega</span> and <span class="tex">T=KI</span>. These motors are common at low power: toys, tools, fans and window lifts in cars.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE462 · DC Motors</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee462_dc_motors.html">keysan.me/presentations/ee462_dc_motors.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE462 Utilization of Electric Energy</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

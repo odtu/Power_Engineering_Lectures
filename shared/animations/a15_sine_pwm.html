@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sine-triangle PWM and its spectrum</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// carrier: zero and falling at 0, amplitude 1. One leg: v = v_Ao / (V_d/2); full bridge and line-to-line voltages in V_d
+const PI = Math.PI, TAU = 2 * PI, tri = (u, mf) => -2 / PI * Math.asin(Math.sin(mf * u)), up = (r, c) => (r > c ? 1 : 0);
+const mode0 = new URLSearchParams(location.search).get('mode') || 'leg', MODES = { leg: 'One leg', bi: 'Bipolar bridge', uni: 'Unipolar bridge', ll: 'Three-phase, line' };
+const refs = { leg: [0], bi: [0], uni: [0, PI], ll: [0, TAU / 3] }, name = { leg: 'v_{Ao}', bi: 'v_o', uni: 'v_o', ll: 'v_{AB}' };
+let key = '', S;
+function solve(p) {
+  if (key === (key = p.mode + p.ma + '/' + p.mf)) return S;
+  const n = 480 * p.mf, v = new Float32Array(n), two = refs[p.mode].length > 1, hm = Math.round(3.45 * p.mf), H = [];
+  for (let i = 0; i < n; i++) { const u = (i + .5) / n * TAU, c = tri(u, p.mf), a = up(p.ma * Math.sin(u), c); v[i] = two ? a - up(p.ma * Math.sin(u - refs[p.mode][1]), c) : 2 * a - 1; }
+  let r2 = 0; for (const x of v) r2 += x * x / n;
+  for (let h = 1; h <= hm; h++) { let a = 0, b = 0; for (let i = 0; i < n; i++) { if (!v[i]) continue; const u = (i + .5) / n * TAU * h; a += v[i] * Math.cos(u); b += v[i] * Math.sin(u); } H[h] = 2 * Math.hypot(a, b) / n; }
+  return S = { v, n, H, hm, thd: Math.sqrt(Math.max(0, 2 * r2 / H[1] ** 2 - 1)) };
+}
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { mode: { label: '', options: MODES, value: MODES[mode0] ? mode0 : 'leg' }, ma: ['m<sub>a</sub>', .1, 3.5, .05, .8, ''], mf: ['m<sub>f</sub>', 9, 39, 6, 15, ''] },
+  draw(g, t, p) {
+    const { C } = g, s = solve(p), u0 = (.55 * t) % TAU, A = Math.max(1, p.ma), rc = [p.mode === 'uni' || p.mode === 'll' ? C.a : C.blue, p.mode === 'uni' ? C.blue : C.b];
+    const a = g.axes(62, 40, 480, 140, [0, TAU], [-A, A], 'ωt', ''), q = [a.at(0, 0)]; for (let k = 0; k < 2 * p.mf; k++) { const u = (k + .5) * PI / p.mf; q.push(a.at(u, tri(u, p.mf))); } q.push(a.at(TAU, 0)); g.line(q, C.grey, 1.4);
+    refs[p.mode].forEach((sh, k) => { a.plot((u) => p.ma * Math.sin(u - sh), rc[k], 3); a.dot(u0, p.ma * Math.sin(u0 - sh), rc[k]); }); a.dot(u0, tri(u0, p.mf), C.grey); a.cursor(u0);
+    g.text('carrier', 70, 16, { color: C.grey, size: 18 }); g.text(p.mode === 'uni' ? 'v_{control}' : p.mode === 'll' ? 'v_{control,A}' : 'v_{control}', 145, 16, { color: rc[0], size: 20, math: true }); if (p.mode === 'uni' || p.mode === 'll') g.text(p.mode === 'uni' ? '−v_{control}' : 'v_{control,B}', 250, 16, { color: rc[1], size: 20, math: true });
+    const b = g.axes(62, 262, 480, 130, [0, TAU], [-1, 1], 'ωt', ''), wave = (u1, col, w) => { const w0 = [b.at(0, s.v[0])]; let l = s.v[0]; const e = Math.floor(u1 / TAU * s.n); for (let i = 1; i < e; i++) if (s.v[i] !== l) { const x = i / s.n * TAU; w0.push(b.at(x, l), b.at(x, s.v[i])); l = s.v[i]; } w0.push(b.at(u1, l)); g.line(w0, col, w); };
+    wave(TAU, C.light, 1.4); wave(u0, C.ink, 2.2); const ph = p.mode === 'll' ? PI / 6 : 0; b.plot((u) => s.H[1] * Math.sin(u + ph), C.blue, 2.6); b.cursor(u0);
+    g.text(name[p.mode], 70, 236, { math: true, size: 21 }); g.text('and its fundamental', 112, 236, { size: 18, color: C.blue }); const V = p.mode === 'leg' ? '½V_d' : 'V_d'; g.text(V, 54, 262, { math: true, size: 17, align: 'right' }); g.text('−' + V, 54, 392, { math: true, size: 17, align: 'right' });
+    const f = g.axes(628, 60, 340, 290, [0, s.hm + 1], [0, 1.3], '', ''); for (const y of [.5, 1]) { g.line([f.at(0, y), f.at(s.hm, y)], C.soft, 1.4); g.text(y.toFixed(1), 620, f.Y(y), { size: 16, align: 'right' }); }
+    for (let h = 1; h <= s.hm; h++) if (s.H[h] > .004) g.line([f.at(h, 0), f.at(h, s.H[h])], h === 1 ? C.blue : C.red, 5);
+    f.tick(1, '1'); f.tick(p.mf, 'm_f'); f.tick(2 * p.mf, '2m_f'); f.tick(3 * p.mf, '3m_f'); g.text('harmonic amplitude / ' + (p.mode === 'leg' ? '(V_d/2)' : 'V_d'), 640, 30, { size: 18 }); g.text('harmonic order h', 800, 402, { size: 18, align: 'center' });
+  },
+  info: (p) => { const s = solve(p); return `fundamental = <b>${s.H[1].toFixed(3)}</b> · ${p.mode === 'leg' ? 'V<sub>d</sub>/2' : 'V<sub>d</sub>'} &nbsp; THD of the voltage = <b>${(100 * s.thd).toFixed(0)} %</b> &nbsp; ${p.ma <= 1 ? 'linear region' : p.ma < 1 / Math.sin(3 * Math.PI / 2 / p.mf) ? 'overmodulation: low order harmonics (3, 5, 7…) appear' + (p.mode === 'll' ? ', the 3rd cancels between the lines' : '') : 'square wave: no pulses left'}`; },
+});
+</script>
+</body>
+</html>

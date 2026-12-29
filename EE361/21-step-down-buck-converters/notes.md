@@ -1,0 +1,170 @@
+## 2. DC/DC Converters
+A transformer cannot change a DC voltage, because its flux must change with time. DC/DC converters do this job with switches, inductors and capacitors.
+
+- **Buck**: the output is lower than the input, for example 12 V to 1 V for a processor.
+- **Boost**: the output is higher, for example from a battery to a motor drive.
+- **Buck-boost**: the output can be lower or higher. This helps when a battery starts above the desired voltage and ends below it.
+
+## 3. Let's start with a simple Step down Converter
+The task: a source of 100 V must supply a 5 Ω load with 50 V. The load current is $I=50/5=10$ A and the load power is $50\times10=500$ W.
+
+The converter must therefore drop 50 V while 10 A flow, whatever is inside the box. Try to find a circuit before you see the next slides, and always ask the second question: where does the remaining power go?
+
+## 4. Resistive Voltage Divider
+The simplest idea is a series resistor. It must drop 50 V at 10 A, so $R_s=5$ Ω, and it works: the load gets 50 V.
+
+The price is high. The resistor turns $50\times10=500$ W into heat, as much as the load receives. The source supplies $100\times10=1000$ W and the efficiency is 50 %.
+
+There is a second problem. If the load current changes, the voltage drop changes too, so somebody must adjust the resistor all the time. The arrow through the symbol stands for this adjustment.
+
+## 5. Series Regulator (Transistor in linear mode)
+A transistor replaces the adjustable resistor. The circuit compares the output voltage with $V_{ref}$, amplifies the difference and drives the base. If the output is too low, the transistor conducts more. The output voltage stays constant without any manual adjustment.
+
+The loss has not changed. The transistor still carries 10 A with 50 V across it, so it burns about 500 W. In general the efficiency of a linear regulator is
+$$\eta=\frac{V_o I}{V_g I}=\frac{V_o}{V_g}$$
+
+Linear regulators are still used where the voltage difference or the current is small, because their output is very clean and they need no inductor.
+
+## 6. Avoid lossy elements for high efficiency!
+Sort the components by their loss.
+
+- A **resistor** always turns power into heat.
+- Ideal **capacitors** and **magnetic components** (inductors, transformers) store energy and give it back.
+- A **transistor in linear mode** has voltage and current at the same time, so it behaves like a resistor.
+- A **transistor in switched mode** is either on, with $v\approx0$, or off, with $i=0$. In both states $p=v\,i\approx0$.
+
+A high-efficiency converter therefore contains only switches, inductors and capacitors. The small pulse diagram shows the gate signal: on for the time $DT_s$, off for the rest of the period $T_s$.
+
+## 7. DC/DC Converter Applications
+Almost every electronic device contains several DC/DC converters: computers, phones, lamps, cars, satellites. The board in the picture has the parts that you will meet in this lecture: the black block in the middle is the inductor, the cylinders are the input and output capacitors, and the flat packages are the semiconductor switches and the control circuit. The green and blue terminals carry the input and the output.
+
+## 8. Which components do you see?
+Look for these parts:
+
+- **Inductor**: the ring core with thick copper wire in the centre.
+- **Capacitors**: the cylinders, at the input and at the output.
+- **Heat sinks**: the aluminium fins at both sides. Transistors and diodes are usually mounted against them.
+- **Potentiometers**: the small blue blocks with a screw. They set the output voltage or the current limit.
+
+The thick wire shows that the inductor carries the full load current. A large heat sink shows that the efficiency is high, but not 100 %.
+
+## 9. Which components do you see?
+The same parts, now smaller:
+
+- the dark square blocks are shielded inductors,
+- the silver cylinders are electrolytic capacitors at the input and the output,
+- the blue block with the screw is the potentiometer that sets the output voltage,
+- the flat black package is the integrated circuit with switch and controller.
+
+A higher switching frequency allows smaller inductors and capacitors, because they must store energy only for a shorter period. This is why modern converters are so small.
+
+## 10. Step-Down (Buck) Converter
+Replace the resistor by a switch. When the switch is closed, the load sees the full input: $v_o=V_d$. When it is open, $v_o=0$.
+
+An ideal switch has no loss in either state: closed, it has no voltage; open, it has no current. All the power that leaves the source reaches the load.
+
+The output is not 50 V at any moment. It jumps between 100 V and 0. But its **average** can be 50 V, and the ratio of the two times sets this average.
+
+## 11. Step-Down (Buck) Converter
+The switch is closed for $t_{on}$ and open for $t_{off}$. Together they form the switching period $T_s$, which repeats thousands of times per second.
+
+The dashed line is the average $V_o$. The rectangle under the dashed line over one period has the same area as the shaded pulse: $V_o\,T_s=V_d\,t_{on}$.
+
+A lamp or a heater would accept this voltage. A processor would not, so the ripple must go. That is the next step after the duty cycle.
+
+## 12. Duty Cycle
+The duty cycle is the part of the period in which the switch is on. It has no unit and lies between 0 and 1.
+
+The average is the area of the pulse divided by the period:
+$$V_o=\frac{1}{T_s}\int_0^{T_s}v_o\,dt=\frac{V_d\,t_{on}}{T_s}=D\,V_d$$
+
+For our task: $D=50/100=0.5$. The switch is closed half of the time.
+
+The frequency does not appear in the result. It decides only how small the filter can be. Changing $D$ at a constant frequency is called pulse width modulation (PWM).
+
+## 13. Let's make the output voltage smoother
+The voltage before the filter, $v_{oi}$, contains the wanted DC part and an AC part at the switching frequency and its multiples. A low-pass filter passes the first and stops the second. $L$ and $C$ do this without loss, a resistor would not.
+
+The filter works well when its corner frequency is far below the switching frequency:
+$$f_c=\frac{1}{2\pi\sqrt{LC}}\ll f_s$$
+
+Then $v_o$ is practically constant, and we write it as $V_o$. The inductor carries the difference $v_L=v_{oi}-V_o$. The link opens a page in which you can change the duty cycle.
+
+## 14. Why do we need the diode?
+The switch can interrupt the source current at once, but the inductor current cannot jump. The energy $\frac12 L i_L^2$ must go somewhere. The diode gives the current a path when the switch is open; it *freewheels*.
+
+**Click 1.** Without the diode the current would have to fall to zero in the short time in which the switch opens. With the numbers of the slide:
+$$|v_L|=L\frac{\Delta i}{\Delta t}=250\,\mu\text{H}\cdot\frac{10\,\text{A}}{100\,\text{ns}}=25\,\text{kV}$$
+
+No transistor survives this voltage. The same effect makes the spark when you open the circuit of a coil.
+
+While the switch is on, the diode sees $V_d$ in reverse and blocks. It needs no control signal.
+
+## 15. Operating Modes of Buck Converter
+The converter has two states.
+
+- **Switch closed (solid line)**: source, switch, inductor, load and back to the source.
+- **Switch open (dashed line)**: inductor, load, diode and back to the inductor. The source is disconnected.
+
+The current in the inductor has the same direction in both states. Only the way back changes: through the source or through the diode. The names here are $V_{IN}$ and $V_{OUT}$; the next slides use $V_d$ and $V_o$.
+
+## 16. Switch ON
+The red part of the circuit carries the current. The left end of the inductor is connected to $V_d$ and the right end to $V_o$, so
+$$v_L=V_d-V_o>0 \quad\Rightarrow\quad \frac{di_L}{dt}=\frac{V_d-V_o}{L}$$
+
+The current rises linearly, because $V_d$ and $V_o$ are constant. The source supplies the load and also increases the energy in the inductor. The diode sees $-V_d$ and blocks.
+
+## 17. Switch OFF
+The switch is open and the diode conducts. It connects the left end of the inductor to the lower rail, so $v_{oi}=0$ and
+$$v_L=0-V_o=-V_o<0 \quad\Rightarrow\quad \frac{di_L}{dt}=-\frac{V_o}{L}$$
+
+The current keeps its direction but falls. The inductor now works as a source and gives back the energy it has stored. The input current is zero in this interval, so the source current of a buck converter has steps, while the output current is smooth.
+
+## 18. Operating Modes
+Everything on one page. The upper curve is the inductor voltage: $V_d-V_o$ during $t_{on}$ and $-V_o$ during $t_{off}$. The lower curve is the inductor current: it rises during $t_{on}$ and falls during $t_{off}$, because $v_L=L\,di_L/dt$. The two circuits below show the state in each interval.
+
+The **areas A and B are equal**. If A were larger, the current would end each period higher than it started and would grow without limit.
+
+The dashed line is the average inductor current. It equals the load current, $I_L=I_o$, because a capacitor carries no DC current in steady state.
+
+## 19. Voltage and Current Waveforms
+The two assumptions make the analysis simple. In **steady state** every period looks like the one before, so $i_L(0)=i_L(T)$. With a **large capacitor** $V_o$ is constant, so all voltages are steps and all currents are straight lines.
+
+Read the diagram from top to bottom: switch state, voltages, current. It uses $V_i$ for the input voltage. The black curve $V_D$ is the voltage across the diode, the red curve is the inductor voltage. The yellow area equals the orange area.
+
+In this example $t_{on}$ is about one third of the period, so $V_o\approx V_i/3$, and $v_L$ is $+\frac23V_i$ for one third and $-\frac13V_i$ for two thirds of the time.
+
+The ripple of the current is $\Delta i_L=\dfrac{(V_d-V_o)\,D\,T_s}{L}$: a larger inductor or a higher frequency makes it smaller.
+
+## 20. Voltage Output Characteristics
+This balance is the main tool for all DC/DC converters.
+
+**Click 1.** Write $v_L$ for both intervals.
+**Click 2.** The rise and the fall of the current are equal, so the two volt-second areas are equal.
+**Click 3.** Solve it: $V_dD-V_oD=V_o-V_oD$, and therefore $V_o=D\,V_d$.
+
+The result agrees with the average of the chopped voltage. This is no surprise: the inductor has no average voltage, so the average of $v_{oi}$ must appear at the output.
+
+The formula holds as long as the inductor current never reaches zero (continuous conduction). At light load the diode stops the current for part of the period, and the output voltage becomes higher than $D\,V_d$.
+
+## 21. Step-Down (Buck) Converter
+The ideal converter has no loss, so input and output power are equal:
+$$V_dI_d=V_oI_o \quad\Rightarrow\quad I_o=\frac{V_d}{V_o}I_d=\frac{I_d}{D}$$
+
+For our example: 100 V and 5 A at the input, 50 V and 10 A at the output, 500 W on both sides. $I_d$ is the average of the pulsed input current: 10 A for half of the time.
+
+The step-down converter lowers the voltage and raises the current, like a transformer with the turns ratio $1:D$. Unlike a transformer it works with DC, its ratio can be changed at any time, and it gives no galvanic isolation.
+
+## 22. Try It: Buck Converter Basics
+The page uses the example of this lecture: 100 V input, 5 Ω load.
+
+- Press "Switch ON" and "Switch OFF" and follow the current path. The current through $R$ hardly changes.
+- Move $D$. The output voltage and the load current follow in proportion; the average of $v_{oi}$ is always $V_o$.
+- At $D=0.5$: 50 V and 10 A at the output, 5 A average at the input.
+
+Watch the slopes of $i_L$. With a small $D$ the current rises steeply for a short time and falls slowly for a long time.
+
+## 23. Summary
+Four sentences to remember. A resistor or a linear transistor pays for the voltage difference with heat. A switch chops the voltage instead, and the average follows the duty cycle. The inductor and the capacitor make it smooth, and the diode gives the inductor current a path when the switch is open. The converter then behaves like an ideal DC transformer.
+
+The answer to the last question is yes. If the same parts are arranged in another order, so that the inductor sits at the input, the voltage rises.

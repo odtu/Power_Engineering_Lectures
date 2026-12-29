@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One pulsating field is two rotating fields</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// main winding: current cos(wt), axis 0 deg; auxiliary winding: current k cos(wt + phi), axis -90 deg. Forward = anticlockwise
+const TAU = 2 * Math.PI, q0 = new URLSearchParams(location.search), rad = Math.PI / 180;
+Anim({
+  w: 1000, h: 440,
+  controls: { k: ['Auxiliary current', 0, 1, .05, +(q0.get('k') || 0), ''], phi: ['Phase lead', 0, 90, 5, +(q0.get('phi') || 90), '°'], show: { label: 'Show', options: { all: 'All', sum: 'Only the sum' }, value: 'all' } },
+  draw(g, t, p) {
+    const { C } = g, wt = 1.2 * t, ph = p.phi * rad, cx = 225, cy = 222, R = 200, r = 146, S = 122, i1 = Math.cos(wt), i2 = p.k * Math.cos(wt + ph);
+    const Ar = .5 * (1 + p.k * Math.sin(ph)), Ai = -.5 * p.k * Math.cos(ph), Br = .5 * (1 - p.k * Math.sin(ph)), Bi = -.5 * p.k * Math.cos(ph), A = Math.hypot(Ar, Ai), B = Math.hypot(Br, Bi), fa = Math.atan2(Ai, Ar) + wt, ba = Math.atan2(Bi, Br) - wt;
+    g.circle(cx, cy, R, C.steel, C.ink); g.circle(cx, cy, r, '#fff', C.ink);
+    const wire = (deg, cur, col) => { for (const s of [1, -1]) { const q = (deg + 90 * s) * rad; g.wire(cx + 173 * Math.cos(q), cy - 173 * Math.sin(q), 17, Math.abs(cur) < .04 ? 0 : s * Math.sign(cur), col); } };
+    wire(0, i1, C.orange); if (p.k > 0) wire(-90, i2, C.purple);
+    g.line([[cx - r, cy], [cx + r, cy]], C.light, 1.2, [5, 5]); if (p.k > 0) g.line([[cx, cy - r], [cx, cy + r]], C.light, 1.2, [5, 5]);
+    const loc = []; for (let j = 0; j <= 90; j++) { const u = j / 90 * TAU; loc.push([cx + S * Math.cos(u), cy + S * p.k * Math.cos(u + ph)]); } g.line(loc, C.light, 2.4);
+    const F = [A * Math.cos(fa), A * Math.sin(fa)], G = [B * Math.cos(ba), B * Math.sin(ba)], x = F[0] + G[0], y = F[1] + G[1], P = (v) => [cx + S * v[0], cy - S * v[1]];
+    if (p.show === 'all') { g.line([P(F), P([x, y])], C.blue, 1.4, [4, 4]); g.line([P(G), P([x, y])], C.red, 1.4, [4, 4]); g.arrow(cx, cy, ...P(F), C.red, 4); g.arrow(cx, cy, ...P(G), C.blue, 4); }
+    g.arrow(cx, cy, ...P([x, y]), C.ink, 6);
+    const a = g.axes(510, 50, 440, 250, [0, TAU], [-1.1, 1.1], 'θ', 'F'), f = (th) => A * Math.cos(th - fa), b = (th) => B * Math.cos(th - ba);
+    if (p.show === 'all') { a.plot(f, C.red, 2.4); a.plot(b, C.blue, 2.4); const top = (q) => ((q % TAU) + TAU) % TAU; a.dot(top(fa), A, C.red); g.arrow(a.X(top(fa)), a.Y(A) - 14, a.X(top(fa)) + 34, a.Y(A) - 14, C.red, 2.4); if (B > .02) { a.dot(top(ba), B, C.blue); g.arrow(a.X(top(ba)), a.Y(B) - 14, a.X(top(ba)) - 34, a.Y(B) - 14, C.blue, 2.4); } }
+    a.plot((th) => f(th) + b(th), C.ink, 4); a.tick(TAU / 4, '90°'); a.tick(TAU / 2, '180°'); a.tick(TAU * .75, '270°'); a.tick(TAU, '360°');
+    [['Forward field', A, C.red], ['Backward field', B, C.blue]].forEach(([n, v, c], j) => { const yy = 352 + 42 * j; g.text(n, 510, yy, { size: 20, color: c }); g.poly([[660, yy - 8], [900, yy - 8], [900, yy + 8], [660, yy + 8]], C.soft); if (v > .004) g.poly([[660, yy - 8], [660 + 240 * v, yy - 8], [660 + 240 * v, yy + 8], [660, yy + 8]], c); g.text((100 * v).toFixed(0) + ' %', 965, yy, { size: 20, align: 'right', color: c, bold: true }); });
+  },
+  info: (p) => p.k === 0 ? 'Main winding alone: the sum only pulsates along one axis. Its two halves have the same length and turn in opposite directions.' : (p.k === 1 && p.phi === 90 ? 'Equal currents, 90° apart: the backward field is gone and a field of constant length rotates.' : p.phi === 0 ? 'Without a phase shift the field still pulsates, only along a tilted axis: no starting torque.' : 'Unequal fields: the tip of the sum runs along an ellipse. The stronger field wins, so there is a starting torque.'),
+});
+</script>
+</body>
+</html>

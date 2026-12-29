@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin effect in a round copper wire</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, RHO = 1.72e-8, MU0 = 4e-7 * Math.PI;
+const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div = (a, b) => { const d = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+// modified Bessel function I_n (n = 0, 1) of z = x(1 + j), returned as [value, exponent] so that large arguments do not overflow
+function bes(n, x) {
+  const z = [x, x];
+  if (x < 9) { const q = mul(z, z).map((v) => v / 4); let s = n ? [x / 2, x / 2] : [1, 0], T = s; for (let k = 1; k < 60; k++) { T = mul(T, q).map((v) => v / (k * (k + n))); s = [s[0] + T[0], s[1] + T[1]]; } return [s, 0]; }
+  const m = 4 * n * n; let s = [1, 0], T = [1, 0]; for (let k = 1; k < 6; k++) { T = div(T.map((v) => -v * (m - (2 * k - 1) ** 2) / (k * 8)), z); s = [s[0] + T[0], s[1] + T[1]]; }
+  const r = Math.sqrt(TAU * x * Math.SQRT2), c = [Math.cos(x - Math.PI / 8) / r, Math.sin(x - Math.PI / 8) / r]; return [mul(s, c), x];
+}
+const setup = (p) => { const f = +p.f, dl = Math.sqrt(RHO / (Math.PI * f * MU0)) * 1e3, X = p.d / 2 / dl, i1 = bes(1, X), J = (r) => { const b = bes(0, X * r), e = Math.exp(b[1] - i1[1]); return mul(div(b[0], i1[0]), [X / 2 * e, X / 2 * e]); }; return { f, dl, X, J, R: J(1)[0] }; };
+const col = (v) => { const s = Math.min(1, Math.abs(v)), c = v >= 0 ? [207, 10, 44] : [31, 78, 156]; return `rgb(${c.map((q) => Math.round(255 + (q - 255) * s)).join(',')})`; };
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { f: { label: 'Frequency', options: { 50: '50 Hz', 1000: '1 kHz', 10000: '10 kHz', 100000: '100 kHz', 1000000: '1 MHz' }, value: '1000' }, d: ['Wire diameter', .2, 30, .2, 10, ' mm'] },
+  draw(g, t, p) {
+    const { C } = g, S = setup(p), wt = 1.6 * t, cx = 215, cy = 215, R = 175, c = [Math.cos(wt), Math.sin(wt)], now = (r) => { const j = S.J(r); return j[0] * c[0] - j[1] * c[1]; }, mag = (r) => Math.hypot(...S.J(r));
+    const top = Math.max(1.6, mag(1)), n = 90; for (let i = n; i > 0; i--) { const r = 1 - (1 - i / n) ** 1; g.circle(cx, cy, R * r, col(now(r - .5 / n) / top)); }
+    g.circle(cx, cy, R, null, C.ink, 2); if (S.dl < p.d / 2) { g.ctx.setLineDash([6, 5]); g.circle(cx, cy, R * (1 - 1 / S.X), null, C.ink, 1.5); g.ctx.setLineDash([]); }
+    const a = g.axes(520, 50, 430, 320, [-1, 1], [-top * 1.05, top * 1.05]); g.text('J / J_{dc}', 512, 28, { size: 18 }); g.text('position across the wire', 735, 392, { size: 16, align: 'center' });
+    g.line([a.at(-1, 1), a.at(1, 1)], C.light, 1.4, [5, 5]); g.text('1', 508, a.Y(1), { size: 16, align: 'right' });
+    a.plot((x) => mag(Math.abs(x)), C.grey, 1.8, -1, 1, 600); a.plot((x) => -mag(Math.abs(x)), C.grey, 1.8, -1, 1, 600); a.plot((x) => now(Math.abs(x)), C.red, 3.2, -1, 1, 600);
+    if (S.dl < p.d / 2) { const y = 60; g.line([a.at(1, top), a.at(1, -top)], C.light, 1.2, [4, 4]); g.line([a.at(1 - 1 / S.X, top), a.at(1 - 1 / S.X, -top)], C.light, 1.2, [4, 4]); g.text('δ', (a.X(1) + a.X(1 - 1 / S.X)) / 2, 38, { math: true, align: 'center', size: 22 }); }
+    g.text('red: now, grey: peak value', 735, 412, { size: 15, align: 'center', color: C.grey });
+  },
+  info(p) { const S = setup(p), d = S.dl; return `Skin depth δ = <b>${d >= 1 ? d.toFixed(1) + ' mm' : d >= .1 ? d.toFixed(2) + ' mm' : (d * 1000).toFixed(0) + ' µm'}</b> &nbsp; d/δ = <b>${(p.d / d).toFixed(1)}</b> &nbsp; R<sub>ac</sub>/R<sub>dc</sub> = <b>${S.R.toFixed(S.R < 10 ? 2 : 0)}</b> &nbsp; The total current is the same in all cases.`; },
+});
+</script>
+</body>
+</html>

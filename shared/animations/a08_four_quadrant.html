@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-quadrant chopper: who carries the current?</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// bipolar PWM: T1 T2 on for d of the period (v_o = +Vs), T3 T4 for the rest (v_o = -Vs). Ra = 2 ohm, T/tau = 0.8
+const Vs = 100, R = 2, K = .8;
+function cur(d, E) { // periodic current: i1 at the start of the positive interval
+  const p = (Vs - E) / R, m = (-Vs - E) / R, q1 = Math.exp(-d * K), q2 = Math.exp(-(1 - d) * K), i1 = (m * (1 - q2) + q2 * p * (1 - q1)) / (1 - q1 * q2), i2 = p + (i1 - p) * q1;
+  return (u) => { u = ((u % 1) + 1) % 1; return u < d ? p + (i1 - p) * Math.exp(-u * K) : m + (i2 - m) * Math.exp(-(u - d) * K); };
+}
+Anim({
+  w: 1000, h: 440,
+  controls: { d: ['Duty of T<sub>1</sub>T<sub>2</sub>', .05, .95, .01, .8, ''], E: ['Back emf E', -90, 90, 5, 40, ' V'] },
+  draw(g, t, p) {
+    const { C } = g, u = (t / 5) % 1, i = cur(p.d, p.E), I = i(u), plus = u < p.d, Vo = (2 * p.d - 1) * Vs, Ia = (Vo - p.E) / R, xs = 60, xa = 215, xb = 470, yt = 45, yb = 395, ym = 220;
+    const zero = Math.abs(I) < .25, on = zero ? [] : plus ? (I > 0 ? ['T1', 'T2'] : ['D1', 'D2']) : (I > 0 ? ['D3', 'D4'] : ['T3', 'T4']);
+    const w = (q, c = C.ink) => g.line(q, c, 2.4); w([[xs, 200], [xs, yt], [xb, yt]]); w([[xs, 240], [xs, yb], [xb, yb]]); w([[xs - 24, 200], [xs + 24, 200]]); g.line([[xs - 12, 212], [xs + 12, 212]], C.ink, 5); w([[xs - 24, 224], [xs + 24, 224]]); g.line([[xs - 12, 236], [xs + 12, 236]], C.ink, 5); g.text('V_s', xs - 30, 185, { math: true, color: C.blue, align: 'right', size: 22 }); g.text('+', xs + 22, 184, { color: C.blue });
+    const leg = (x, y, n) => { const T = on.includes('T' + n), D = on.includes('D' + n), gate = plus ? n < 3 : n > 2, ct = T ? C.red : gate ? C.ink : C.grey, cd = D ? C.red : C.grey, lt = T ? 4 : 2.2, ld = D ? 4 : 2.2; // transistor on the wire, diode to its right
+      w([[x, y - 88], [x, y - 40]]); w([[x, y + 40], [x, y + 87]]); g.line([[x, y - 40], [x, y - 22], [x - 24, y - 8]], ct, lt); g.line([[x - 24, y + 8], [x, y + 22], [x, y + 40]], ct, lt); g.line([[x - 24, y - 20], [x - 24, y + 20]], ct, 4); g.line([[x - 24, y], [x - 44, y]], gate ? C.green : C.grey, gate ? 3.4 : 2); const a = Math.atan2(14, 24), px = x - 5, py = y + 19; g.poly([[px, py], [px - 11 * Math.cos(a - .45), py - 11 * Math.sin(a - .45)], [px - 11 * Math.cos(a + .45), py - 11 * Math.sin(a + .45)]], ct);
+      g.line([[x, y - 40], [x + 36, y - 40], [x + 36, y + 40], [x, y + 40]], cd, ld); g.poly([[x + 25, y + 10], [x + 47, y + 10], [x + 36, y - 9]], D ? C.red : '#fff', cd, 2.2); g.line([[x + 24, y - 10], [x + 48, y - 10]], cd, 3); g.text('T_' + n, x - 50, y - 16, { math: true, align: 'right', color: ct, size: 20 }); g.text('D_' + n, x + 54, y, { math: true, color: cd, size: 20 }); };
+    leg(xa, 133, 1); leg(xa, 308, 4); leg(xb, 133, 3); leg(xb, 308, 2);
+    w([[xa, ym], [xa + 38, ym]]); const z = [[xa + 38, ym]]; for (let k = 0; k < 6; k++) z.push([xa + 42 + 7 * k, ym + (k % 2 ? 9 : -9)]); z.push([xa + 82, ym]); w(z); w([[xa + 82, ym], [xa + 96, ym]]); for (let k = 0; k < 4; k++) { const s = []; for (let j = 0; j <= 10; j++) s.push([xa + 104 + 16 * k - 8 * Math.cos(j / 10 * Math.PI), ym - 10 * Math.sin(j / 10 * Math.PI)]); w(s); } w([[xa + 160, ym], [xa + 178, ym]]); g.circle(xa + 201, ym, 23, '#fff', C.ink, 2.4); g.text('E', xa + 201, ym, { math: true, align: 'center' }); w([[xa + 224, ym], [xb, ym]]); g.text('+', xa + 174, ym - 15, { color: C.blue, size: 18, align: 'center' }); g.text('−', xa + 232, ym - 15, { color: C.blue, size: 18, align: 'center' });
+    for (const [x, y] of [[xa, ym], [xb, ym]]) g.circle(x, y, 5, C.ink); g.text('v_o = ' + (plus ? '+V_s' : '−V_s'), xa + 118, ym + 44, { math: true, color: C.blue, align: 'center', size: 21 });
+    if (!zero) { const s = Math.sign(I), x0 = xa + 52, x1 = xa + 106; g.arrow(s > 0 ? x0 : x1, ym - 30, s > 0 ? x1 : x0, ym - 30, C.red, 3); g.text('i_a', xa + 124, ym - 34, { math: true, color: C.red });
+      const via = (x, y, d) => (d ? [[x, y - 40], [x + 36, y - 40], [x + 36, y + 40], [x, y + 40]] : [[x, y - 40], [x, y + 40]]), dio = on[0][0] === 'D', top = plus === true ? xa : xb, bot = plus ? xb : xa, ytop = 133, ybot = 308; // path from + of the source through the upper device, the load and the lower device back to -
+      let path = [[xs, 200], [xs, yt], [top, yt], ...via(top, ytop, dio), [top, ym], [bot, ym], ...via(bot, ybot, dio), [bot, yb], [xs, yb], [xs, 236]]; if (dio) path = path.reverse(); g.flow(path, 45 * t * (0.6 + Math.abs(I) / 25), C.red, 24, 4.2); }
+    const mx = Math.max(20, 1.2 * Math.max(...Array.from({ length: 60 }, (_, k) => Math.abs(i(k / 60))))), a = g.axes(600, 40, 215, 120, [0, 2], [-115, 115], 't', ''), b = g.axes(600, 220, 215, 130, [0, 2], [-mx, mx], 't', ''), sq = []; for (const n of [0, 1]) sq.push(a.at(n, Vs), a.at(n + p.d, Vs), a.at(n + p.d, -Vs), a.at(n + 1, -Vs)); g.line(sq, C.blue, 2.8); g.line([a.at(0, Vo), a.at(2, Vo)], C.green, 2, [6, 4]); a.cursor(u); g.text('v_o', 592, 34, { math: true, color: C.blue, align: 'right' }); g.text('average', 822, a.Y(Vo), { color: C.green, size: 15 });
+    b.plot(i, C.red, 2.8); g.line([b.at(0, Ia), b.at(2, Ia)], C.green, 2, [6, 4]); b.cursor(u); b.dot(u, I, C.red); g.text('i_a', 592, 212, { math: true, color: C.red, align: 'right' });
+    const qx = 932, qy = 300, qr = 46, quad = Vo >= 0 ? (Ia >= 0 ? 0 : 1) : (Ia >= 0 ? 3 : 2), name = ['I', 'II', 'III', 'IV'][quad], sg = [[1, -1], [-1, -1], [-1, 1], [1, 1]][quad]; g.poly([[qx, qy], [qx + sg[0] * qr, qy], [qx + sg[0] * qr, qy + sg[1] * qr], [qx, qy + sg[1] * qr]], '#dce9f7'); g.arrow(qx - qr - 6, qy, qx + qr + 8, qy, C.ink, 1.4); g.arrow(qx, qy + qr + 6, qx, qy - qr - 8, C.ink, 1.4); g.circle(qx + Ia / 95 * qr, qy - Vo / 100 * qr, 6, C.red, '#fff', 2); g.text('V_o', qx + 6, qy - qr - 14, { math: true, size: 17 }); g.text('I_a', qx + qr + 2, qy + 16, { math: true, size: 17, align: 'center' });
+    g.text('Quadrant ' + name, qx, 395, { size: 21, bold: true, align: 'center' }); g.text(on.length ? 'Conducting: ' + on.map((s) => s[0] + '_' + s[1]).join(', ') : 'Current crosses zero', 720, 395, { size: 21, bold: true, align: 'center', color: C.red });
+  },
+  info(p) { const Vo = (2 * p.d - 1) * Vs, I = (Vo - p.E) / R, P = Vo * I, f = (v) => v.toFixed(0).replace('-', '−'); return `V<sub>o</sub> = (2d − 1)V<sub>s</sub> = <b>${f(Vo)} V</b>, I<sub>a</sub> = (V<sub>o</sub> − E)/R<sub>a</sub> = <b>${f(I)} A</b>. ` + (Math.abs(P) < 1 ? 'No average power flows.' : P > 0 ? 'The supply delivers power.' : 'Power returns to the supply: regenerative braking.'); },
+});
+</script>
+</body>
+</html>

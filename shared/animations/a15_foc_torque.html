@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field oriented control: keep the current ahead of the magnet</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// surface magnet machine, amplitudes 1: i_d = i cos(delta), i_q = i sin(delta), torque ~ i_q. delta = angle from the rotor d axis to the current vector
+const TAU = 2 * Math.PI, D = Math.PI / 180, sh = [0, TAU / 3, 2 * TAU / 3], W = .9;
+const del = (p, t) => (p.mode === 'foc' ? p.d * D : p.d * D + .22 * W * t);
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { mode: { label: 'Current vector', options: { foc: 'turns with the rotor', free: 'turns 22 % faster' }, value: 'foc' }, d: ['Angle from the d axis δ', 0, 180, 1, 90, '°'] },
+  draw(g, t, p) {
+    const { C } = g, th = W * t, dl = del(p, t), ai = th + dl, col = [C.a, C.b, C.c], cx = 220, cy = 220, pt = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)], cur = (k, u) => Math.cos(W * u + del(p, u) - sh[k]);
+    g.circle(cx, cy, 195, C.steel, C.ink); g.circle(cx, cy, 142, '#fff', C.ink);
+    for (let k = 0; k < 3; k++) for (const s of [1, -1]) { const q = sh[k] + s * TAU / 4, i = cur(k, t); g.wire(...pt(168, q), 16, s * Math.sign(Math.abs(i) < .04 ? 0 : i), col[k]); g.text('abc'[k] + (s < 0 ? '′' : ''), ...pt(209, q), { math: true, align: 'center', color: col[k], size: 20 }); }
+    const half = (a0, c) => { const q = []; for (let k = 0; k <= 30; k++) q.push(pt(72, a0 - Math.PI / 2 + Math.PI * k / 30)); g.poly(q, c, C.ink); }; half(th, '#f3c6cd'); half(th + Math.PI, '#c9d5ea'); g.text('N', ...pt(42, th), { align: 'center', bold: true }); g.text('S', ...pt(42, th + Math.PI), { align: 'center', bold: true });
+    g.arrow(cx, cy, ...pt(128, th), C.ink, 2.4); g.text('d', ...pt(134, th - .12), { math: true, size: 22, align: 'center' }); g.arrow(...pt(72, th + TAU / 4), ...pt(128, th + TAU / 4), C.grey, 2); g.text('q', ...pt(134, th + TAU / 4 + .12), { math: true, size: 22, align: 'center', color: C.grey });
+    g.arrow(cx, cy, ...pt(112, ai), C.red, 6); g.text('i_s', ...pt(104, ai - .24), { math: true, size: 23, align: 'center', color: C.red }); const T = Math.sin(dl); if (Math.abs(T) > .03) { const q = [], a1 = th + Math.PI + .9 * T; for (let k = 0; k <= 20; k++) q.push(pt(88, th + Math.PI + .9 * T * k / 20)); g.line(q, C.green, 5); const e = pt(88, a1), s = Math.sign(T); g.arrow(...e, e[0] - 14 * s * Math.sin(a1), e[1] - 14 * s * Math.cos(a1), C.green, 5); }
+    const X = Math.max(0, t - 9), a = g.axes(520, 34, 430, 130, [X, X + 12], [-1.05, 1.05], 't', ''), b = g.axes(520, 226, 430, 80, [X, X + 12], [-1.05, 1.05], 't', ''), c = g.axes(520, 350, 430, 66, [X, X + 12], [-1.05, 1.05], 't', '');
+    for (let k = 0; k < 3; k++) { a.plot((u) => cur(k, u), col[k], 2.6, X, t); a.dot(t, cur(k, t), col[k]); g.text('i_' + 'abc'[k], 534 + 40 * k, 16, { math: true, color: col[k], size: 21 }); }
+    b.plot((u) => Math.cos(del(p, u)), C.purple, 3, X, t); b.plot((u) => Math.sin(del(p, u)), C.orange, 3, X, t); g.text('i_d', 534, 204, { math: true, color: C.purple, size: 21 }); g.text('i_q', 574, 204, { math: true, color: C.orange, size: 21 }); c.plot((u) => Math.sin(del(p, u)), C.green, 3, X, t); g.text('torque', 534, 334, { color: C.green, size: 18 });
+  },
+  info: (p, t) => { const d = del(p, t), n = (x) => x.toFixed(2).replace('-', '−'); return `i<sub>d</sub> = <b>${n(Math.cos(d))}</b>, &nbsp; i<sub>q</sub> = <b>${n(Math.sin(d))}</b>, &nbsp; torque = <b>${n(100 * Math.sin(d)).split('.')[0]} %</b> of the maximum. ${p.mode === 'foc' ? 'The phase currents alternate, i<sub>d</sub> and i<sub>q</sub> stay constant.' : 'Without the rotor position the torque changes its sign all the time.'}`; },
+});
+</script>
+</body>
+</html>

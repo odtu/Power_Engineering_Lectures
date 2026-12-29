@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage regulation: load, power factor and leakage impedance</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const D = Math.PI / 180, vs = (p, phi) => { const c = Math.cos(phi), s = Math.sin(phi), i = p.load / 100; return [1 + i * (p.r * c + p.x * s) / 100, i * (p.x * c - p.r * s) / 100]; };   // V_S = V_L + I (R + jX), I lags by phi
+Anim({
+  w: 1000, h: 420, still: true, controls: { phi: ['Load angle φ', -90, 90, 1, 37, '°'], load: ['Load current', 0, 150, 1, 100, ' %'], r: ['R<sub>eq</sub>', 0, 10, .5, 4, ' %'], x: ['X<sub>eq</sub>', 0, 20, .5, 14, ' %'] },
+  draw(g, _, p) {
+    const { C } = g, phi = p.phi * D, [a, b] = vs(p, phi), i = p.load / 100, S = 390, ox = 45, oy = 235, P = (x, y) => [ox + S * x, oy - S * y], ir = [i * p.r / 100 * Math.cos(phi), -i * p.r / 100 * Math.sin(phi)], A = (u, v, c, w) => g.arrow(...u, ...v, c, w);
+    g.arc(ox, oy, S, -14 * D, 24 * D, C.light, 1.4); g.text('constant |V_L|', ox + S * .905, oy + 122, { size: 16, color: C.grey, align: 'right' });
+    A(P(0, 0), P(a, b), C.purple, 4); A(P(0, 0), P(1, 0), C.blue, 4); A(P(1, 0), P(1 + ir[0], ir[1]), C.orange, 3.4); A(P(1 + ir[0], ir[1]), P(a, b), C.green, 3.4); if (i) A(P(0, 0), P(.42 * i * Math.cos(phi), -.42 * i * Math.sin(phi)), C.red, 3.4);
+    g.text('V_L', ...P(.72, -.06), { math: true, color: C.blue, size: 24 }); g.text('V_S', ...P(.62 * a, .62 * b + .055), { math: true, color: C.purple, size: 24 }); g.text('I', ...P(.42 * i * Math.cos(phi) + .03, -.42 * i * Math.sin(phi) + (phi < 0 ? .05 : -.05)), { math: true, color: C.red, size: 24 });
+    g.text('I R', 45, 392, { math: true, color: C.orange, size: 21 }); g.text('I X', 95, 392, { math: true, color: C.green, size: 21 }); g.text(p.phi > 0 ? 'lagging (inductive load)' : p.phi < 0 ? 'leading (capacitive load)' : 'unity (resistive load)', 160, 392, { size: 20 });
+    const ax = g.axes(590, 40, 350, 330, [-90, 90], [-20, 20], 'φ', ''), reg = (q) => 100 * (Math.hypot(...vs(p, q * D)) - 1); g.line([[ax.X(0), 40], [ax.X(0), 370]], C.light, 1.4); g.text('Regulation [%]', 600, 24, { size: 18, color: C.red });
+    ax.plot(reg, C.red); [-90, -45, 45, 90].forEach((q) => ax.tick(q, String(q).replace('-', '−') + '°')); [-20, -10, 10, 20].forEach((v) => g.text(String(v).replace('-', '−'), 582, ax.Y(v), { size: 16, align: 'right' })); g.text('leading', 640, 392, { size: 18, color: C.grey }); g.text('lagging', 890, 392, { size: 18, color: C.grey, align: 'right' });
+    const R = reg(p.phi); ax.cursor(p.phi); ax.dot(p.phi, Math.max(-20, Math.min(20, R)), C.red);
+  },
+  info: (p) => { const [a, b] = vs(p, p.phi * D), r = 100 * (Math.hypot(a, b) - 1); return `pf = <b>${Math.cos(p.phi * D).toFixed(2)}</b>, |V<sub>S</sub>| = <b>${Math.hypot(a, b).toFixed(3)}</b> |V<sub>L</sub>|, regulation = <b>${r.toFixed(1).replace('-', '−')} %</b>. ${r < -.05 ? 'The load voltage rises above its no-load value.' : r > .05 ? 'The load voltage drops when the load is connected.' : 'The load voltage does not change.'}`; },
+});
+</script>
+</body>
+</html>

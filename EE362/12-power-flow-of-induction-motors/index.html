@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Flow of Induction Motors — EE362</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE362" data-cname="Electromechanical Energy Conversion-II" data-topic="Power Flow of Induction Motors" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE362</div>
+    <div class="cname">Electromechanical Energy Conversion-II</div>
+    <div class="topic">Power Flow of Induction Motors</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee362">keysan.me/ee362</a></span></div>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Equivalent Circuit of Induction Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_full_circuit.svg" alt="Equivalent circuit with an ideal transformer between stator and rotor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">The rotor can be referred to the stator side</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the complete circuit per phase. On the left are the stator resistance, the leakage reactance and the excitation branch. The ideal transformer in the middle stands for the air gap with the effective turns ratio <span class="tex">a = E_1/E_2</span>. On the right is the rotor, already converted to stator frequency, with <span class="tex">R_2/s</span>.</p>
+    <p>To remove the transformer, refer the rotor to the stator: <span class="tex">R'_2 = a^2R_2</span>, <span class="tex">X'_2 = a^2X_2</span> and <span class="tex">I'_2 = I_2/a</span>. In a cage rotor you cannot measure <span class="tex">R_2</span> or <span class="tex">a</span> directly, but you never need them. The tests give the referred values.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit with Referred Rotor">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Equivalent Circuit with Referred Rotor</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_referred_circuit.svg" alt="Equivalent circuit with the rotor referred to the stator" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>After referring, the rotor hangs directly on the excitation branch. The slip appears in one element only, <span class="tex">R'_2/s</span>. The circuit gives everything you need for a known slip: the input current, the power factor, the losses and the torque.</p>
+    <p>The excitation branch is between <span class="tex">X_1</span> and <span class="tex">X'_2</span> here. For quick calculations you can move it to the terminals, as in the previous lecture. This simplifies <span class="tex">I'_2</span> and makes it a few percent too large.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Flow in Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Power Flow in Induction Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Total Power: <span class="tex">P_{in}=3V_{1} I_{1} cos(\theta)</span> </li>
+        <li class="t1" data-step="2"> Stator Copper Loss: <span class="tex">P_{cu1}=3 I_{1}^2 r_1</span> </li>
+        <li class="t1" data-step="3"> Core Loss: <span class="tex">P_{c}=3 \dfrac{E_1^2}{R_c} \approxeq 3 \dfrac{V_1^2}{R_c}</span> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the power from the grid into the machine.</p>
+    <ul>
+    <li><span class="tex">P_{in} = 3V_1I_1\cos\theta</span> with phase values, or <span class="tex">\sqrt{3}V_LI_L\cos\theta</span> with line values.</li>
+    <li>The stator winding turns <span class="tex">3I_1^2r_1</span> into heat.</li>
+    <li>The stator core turns <span class="tex">3E_1^2/R_c</span> into heat. <span class="tex">E_1</span> is only slightly smaller than <span class="tex">V_1</span>, so <span class="tex">V_1</span> is a good approximation. It is exact if the branch is moved to the terminals.</li>
+    </ul>
+    <p>The rotor core loss is neglected, because the rotor frequency is only a few hertz in normal operation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Flow in Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Power Flow in Induction Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Electrical Power Transferred to Rotor?</p>
+      <ul><li class="t1" data-step="1"> Air-gap Power: <span class="tex">P_{ag} = P_{in}-P_{cu1}-P_{c}</span> </li></ul>
+      <p class="t1" data-step="1">or</p>
+      <p class="t1" data-step="2"><span class="tex">P_{ag} = 3 I_{2}'^2 \dfrac{r'_2}{s}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>What is left after the stator losses crosses the air gap through the rotating field. There is no wire to the rotor. The field transfers the power like a clutch.</p>
+    <p>The second formula comes from the circuit. Behind the air gap there is only one resistor, <span class="tex">r'_2/s</span>, so all active power that crosses the gap must be the power in this resistor:</p>
+    <p><span class="tex d">P_{ag} = 3I_2'^2\frac{r'_2}{s}</span></p>
+    <p>Use the first formula if you have measured the input, the second if you know the circuit and the slip. Both must agree, which is a good check of a calculation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Flow in Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Power Flow in Induction Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Not all the air-gap power dissipates as heat, most of it is converted to mechanical power</p>
+      <p class="t2" data-step="1">The equivalent circuit (<span class="tex">\dfrac{r'_2}{s}</span>) can be separated into two components:</p>
+      <p class="t2" data-step="1"><span class="tex">\dfrac{r'_2}{s} = r'_2  + \dfrac{1-s}{s}r'_2</span></p>
+      <p class="t2" data-step="1"><span class="tex">P_{ag} = P_{cu2}+P_{mech}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The real rotor has only the resistance <span class="tex">r'_2</span>, so only <span class="tex">3I_2'^2r'_2</span> becomes heat. The rest of <span class="tex">r'_2/s</span> does not exist as a resistor. It represents the mechanical power:</p>
+    <p><span class="tex d">\frac{r'_2}{s} - r'_2 = \frac{1-s}{s}r'_2</span></p>
+    <p>Check the limits. At <span class="tex">s = 1</span> the mechanical part is zero: a locked rotor does no work and all power becomes heat. For <span class="tex">s \to 0</span> it becomes very large and little current flows. For negative slip the resistance is negative, which means that the machine delivers power: it is a generator.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Rotor Side Equivalent Circuit">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Rotor Side Equivalent Circuit</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/rotor_side_equivalent.svg" alt="Rotor Side Equivalent Circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">(<span class="tex">\dfrac{r'_2}{s}</span>) is separated into two components</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The figure shows the split. The air-gap power enters from the left. The upper resistor <span class="tex">R_r</span> is the real copper of the rotor and makes heat. The lower resistor <span class="tex">R_r(1-s)/s</span> is the electrical picture of the shaft.</p>
+    <p>Both carry the same current, so the power divides like the resistances:</p>
+    <p><span class="tex d">P_{cu2} : P_{mech} = s : (1-s)</span></p>
+    <p>Note the symbols: the figure uses <span class="tex">R_r</span>, <span class="tex">X_{lr}</span>, <span class="tex">I_r</span> and <span class="tex">E_r</span> for what the text calls <span class="tex">r'_2</span>, <span class="tex">X'_2</span>, <span class="tex">I'_2</span> and the rotor voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Equivalent Circuit of Induction Motors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_power_circuit.svg" alt="Equivalent circuit with the places where the power goes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here every loss has its place in the circuit. SCL is the stator copper loss in <span class="tex">R_1</span>, the core loss is in <span class="tex">R_C</span>, RCL is the rotor copper loss in <span class="tex">R_2</span>, and the converted power is in <span class="tex">R_2(1-s)/s</span>.</p>
+    <p>The green line below shows the same path in words: <span class="tex">P_{in}</span> at the terminals, <span class="tex">P_{AG}</span> after the excitation branch, <span class="tex">P_{conv}</span> in the last resistor. <span class="tex">P_{out}</span> is outside the circuit, because friction and windage are not part of it. <span class="tex">R_2</span> and <span class="tex">X_2</span> are the referred values.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Mechanical Power">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Mechanical Power</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Gap Power: <span class="tex">P_{ag} = 3 I_{2}'^2 \dfrac{r'_2}{s}</span></p>
+      <p class="t1">Rotor Copper Loss: <span class="tex">P_{cu2}=3 I_1^2 r'_2</span></p>
+      <p class="t1"><span class="tex">P_{cu2}</span> can also be expressed in terms of <span class="tex">P_{ag}</span></p>
+      <p class="t1"><span class="tex">P_{cu2} = s  P_{ag}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Divide the two expressions and the current cancels:</p>
+    <p><span class="tex d">\frac{P_{cu2}}{P_{ag}} = \frac{3I_2'^2r'_2}{3I_2'^2r'_2/s} = s</span></p>
+    <p>So the slip is the share of the air-gap power that heats the rotor. A motor with 3 % slip loses 3 % of its air-gap power in the rotor. A motor that starts turns all air-gap power into heat.</p>
+    <p>The rotor copper loss has to be calculated with the rotor current <span class="tex">I'_2</span>. The slide shows <span class="tex">I_1</span> in this line, which would only be correct if the excitation current were zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Mechanical Power">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Mechanical Power</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Gross Mech. Power = Gap Power - Rotor Copper Loss</p>
+      <p class="t1" data-step="1">Gap Power: <span class="tex">P_{ag} = 3 I_{2}'^2 \dfrac{r'_2}{s}</span></p>
+      <p class="t1" data-step="1"><span class="tex">P_{mech} = 3 I_{2}'^2 \dfrac{(1-s)}{s}r'_2</span></p>
+      <p class="t1" data-step="1"><span class="tex">P_{mech}  = (1-s)  P_{ag}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>What the rotor does not lose as heat becomes mechanical power:</p>
+    <p><span class="tex d">P_{mech} = P_{ag} - P_{cu2} = (1-s)P_{ag}</span></p>
+    <p>Remember the ratio <span class="tex">P_{ag} : P_{cu2} : P_{mech} = 1 : s : (1-s)</span>. If you know one of the three and the slip, you know all of them.</p>
+    <p>It also explains why an induction motor should not run at a high slip. At half speed at least half of the air-gap power is lost in the rotor. Lowering the speed by raising the slip is a wasteful method.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Mechanical Power">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Mechanical Power</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Gross mechanical power is the power converted into mechanical form</p>
+      <p class="t1">Net power is the useful mechanical energy to drive the mechanical load</p>
+      <p class="t1" data-step="1">Net Power = Gross Power - Rotational Losses</p>
+      <p class="t1" data-step="1"><span class="tex">P_{net} = P_{mech} - P_{rot}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The gross power <span class="tex">P_{mech}</span> is developed by the magnetic forces on the rotor. On the way to the load it loses the rotational losses: bearing friction, the cooling fan and air resistance.</p>
+    <p><span class="tex d">P_{net} = P_{mech} - P_{rot}</span></p>
+    <p>The rating plate of a motor gives the net power at the shaft, not the electrical input. The same distinction holds for the torque: the electromagnetic torque is <span class="tex">P_{mech}/\omega_r</span>, the shaft torque is <span class="tex">P_{net}/\omega_r</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Flow in Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Power Flow in Induction Motors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/induction_motor_power_flow.png" alt="Power Flow in Induction Motors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The drawing takes the motor apart to show where each loss happens.</p>
+    <ol>
+    <li><span class="tex">P_{in}</span> enters at the terminal box.</li>
+    <li>In the stator, <span class="tex">P_s</span> heats the copper and <span class="tex">P_f</span> the iron.</li>
+    <li><span class="tex">P_{ag}</span> crosses the gap to the cage.</li>
+    <li>In the rotor, <span class="tex">P_r</span> heats the bars and end rings.</li>
+    <li><span class="tex">P_{mech}</span> turns the shaft. <span class="tex">P_v</span> covers friction and the fan, and stray-load losses add a small part from leakage fields and harmonics.</li>
+    <li><span class="tex">P_{out}</span> goes to the load.</li>
+    </ol>
+    <p>The stator can pass its heat to the frame and its cooling fins. The rotor heat has to cross the air gap or leave through the shaft, so rotor losses are the more difficult ones to cool.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Flow, live">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Power Flow, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a07_power_flow.html?embed" title="Power Flow" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The values belong to the 30 kW motor from the example. The width of each arrow is its share of the input power.</p>
+    <ul>
+    <li>At very small slip the motor delivers little power, and the constant losses (core, friction) take a large share.</li>
+    <li>The efficiency has its maximum at a slip of a few percent.</li>
+    <li>At larger slip the copper losses grow with the square of the current. The grey line <span class="tex">1-s</span> is the upper limit of the efficiency. No motor can be better.</li>
+    <li>At <span class="tex">s = 1</span> all power becomes heat, about 65 kW in this case. A motor that is locked at full voltage burns out quickly.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Efficiency">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Efficiency</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout">Output Power / Input Power</div>
+      <div class="callout" data-step="1"><span class="tex">\eta=\dfrac{P_{out}}{P_{in}}</span></div>
+      <p class="t1" data-step="1">Don't forget the rotational losses!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex d">\eta = \frac{P_{out}}{P_{in}} = \frac{P_{in} - P_{cu1} - P_c - P_{cu2} - P_{rot}}{P_{in}}</span></p>
+    <p><span class="tex">P_{out}</span> is the net power after the rotational losses. If you use <span class="tex">P_{mech}</span> instead, the result is too good.</p>
+    <p>For a quick check use the limit <span class="tex">\eta &lt; 1 - s</span>. A motor with 5 % slip cannot reach 95 % efficiency. High efficiency motors therefore run at a very small slip, with copper cages and more active material.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Power Flow of Induction Motors</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">What is the efficiency of the motor in the last exercise if the rotor is running with a slip of s=0.05?</p>
+      <p>(Assume the parallel branch is moved to the primary side.)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Values from the last exercise, per phase: <span class="tex">V = 415</span> V, <span class="tex">r_1 = 0.483\ \Omega</span>, <span class="tex">r'_2 = 0.596\ \Omega</span>, <span class="tex">X_1 + X'_2 = 2.718\ \Omega</span>, <span class="tex">R_c = 1033\ \Omega</span>, <span class="tex">P_{rot} = 1.15</span> kW.</p>
+    <ul>
+    <li><span class="tex">r'_2/s = 11.92\ \Omega</span>, so <span class="tex">I'_2 = 415/\sqrt{(0.483 + 11.92)^2 + 2.718^2} = 32.7</span> A</li>
+    <li><span class="tex">P_{ag} = 3\cdot 32.68^2\cdot 11.92 = 38.20</span> kW</li>
+    <li><span class="tex">P_{cu2} = 0.05\cdot 38.20 = 1.91</span> kW and <span class="tex">P_{mech} = 36.29</span> kW</li>
+    <li><span class="tex">P_{out} = 36.29 - 1.15 = 35.14</span> kW</li>
+    <li><span class="tex">P_{cu1} = 3\cdot 32.68^2\cdot 0.483 = 1.55</span> kW and <span class="tex">P_c = 0.50</span> kW</li>
+    <li><span class="tex">P_{in} = 38.20 + 1.55 + 0.50 = 40.25</span> kW</li>
+    </ul>
+    <p><span class="tex d">\eta = \frac{35.14}{40.25} = 87.3\%</span></p>
+    <p>The output is above the rated 30 kW, so this slip is an overload for the motor. The rated slip is a little smaller.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE362 · Power Flow of Induction Motors</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee362_induction_motor_power_torque.html">keysan.me/presentations/ee362_induction_motor_power_torque.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE362 Electromechanical Energy Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

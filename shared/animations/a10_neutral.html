@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutral current of three single-phase loads</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, sh = TAU / 3, wr = (x) => ((x % TAU) + TAU) % TAU;
+const F = { lin: Math.sin, sq: (x) => (wr(x) < Math.PI ? 1 : -1), pulse: (x) => { const u = wr(x), s = u < Math.PI ? 1 : -1, d = (u % Math.PI) - Math.PI / 2; return Math.abs(d) < Math.PI / 6 ? s * Math.cos(3 * d) : 0; } }, K = { lin: 1, sq: 1, pulse: 1.4 };
+const four = (f, h) => { let a = 0, n = 3600; for (let k = 0; k < n; k++) a += f((k + .5) / n * TAU) * Math.sin(h * (k + .5) / n * TAU); return 2 * a / n; }, rms = (f) => { let a = 0, n = 3600; for (let k = 0; k < n; k++) a += f((k + .5) / n * TAU) ** 2; return Math.sqrt(a / n); };
+const B = {}; for (const k in F) { const sum = (x) => F[k](x) + F[k](x - sh) + F[k](x + sh); B[k] = { sum, b1: four(F[k], 1), b3: four(F[k], 3), r: rms(F[k]), n: rms(sum) }; }
+Anim({
+  w: 1000, h: 450, speed: 1,
+  controls: { load: { label: 'Load in each phase', options: { lin: 'Resistor', sq: 'Rectifier, constant I<sub>d</sub>', pulse: 'Rectifier with capacitor' }, value: 'pulse' } },
+  draw(g, t, p) {
+    const { C } = g, w = .9 * t, f = F[p.load], q = B[p.load], col = [C.a, C.b, C.c], nm = 'abc', X = 430, W = 510;
+    // phasors
+    const ph = (cy, h, A, title) => {
+      const cx = 170, R = 62, len = (v) => v / Math.abs(q.b1) * R; g.text(title, 20, cy - 84, { bold: true, size: 19 }); g.circle(cx, cy, len(Math.abs(A)), null, C.light, 1.2); let sx = 0, sy = 0;
+      for (let k = 0; k < 3; k++) { const a = h * (w - k * sh), dx = len(A) * Math.cos(a), dy = -len(A) * Math.sin(a), o = h === 3 ? (k - 1) * 7 : 0, ox = o * Math.sin(a), oy = o * Math.cos(a); g.arrow(cx + ox, cy + oy, cx + dx + ox, cy + dy + oy, col[k], 3.4); sx += dx; sy += dy; }
+      const s = Math.hypot(sx, sy); g.text('Sum:', 290, cy - 12, { size: 19 }); g.text(s < .5 ? '0' : '3 × ' + Math.abs(A).toFixed(2) + ' Î', 290, cy + 12, { size: 20, bold: true, color: s < .5 ? C.green : C.purple });
+    };
+    ph(110, 1, q.b1, 'Fundamental, 120° apart'); ph(330, 3, q.b3, 'Third harmonic, in phase'); if (Math.abs(q.b3) < .01) g.text('none', 170, 330, { align: 'center', color: C.grey });
+    // waveforms, the cursor shows now
+    const u = w % (2 * TAU); [0, 1, 2].forEach((k) => { const a = g.axes(X, 26 + 78 * k, W, 56, [0, 2 * TAU], [-1.1, 1.1], '', ''); a.plot((x) => f(x - k * sh), col[k], 2.6, 0, 2 * TAU, 900); a.cursor(u); a.dot(u, f(u - k * sh), col[k]); g.text('i_' + nm[k], X - 12, 54 + 78 * k, { math: true, color: col[k], size: 23, align: 'right' }); });
+    const m = p.load === 'sq' ? 1.2 : 1.2, a = g.axes(X, 280, W, 130, [0, 2 * TAU], [-m, m], 'ωt', ''); a.plot(q.sum, C.purple, 3.4, 0, 2 * TAU, 1200); a.cursor(u); a.dot(u, q.sum(u), C.purple); g.text('i_n', X - 12, 345, { math: true, color: C.purple, size: 25, align: 'right' }); g.text('i_n = i_a + i_b + i_c', X + 14, 270, { math: true, size: 19 });
+  },
+  info: (p) => { const q = B[p.load]; return p.load === 'lin' ? 'Sinusoidal balanced currents cancel: the neutral carries <b>nothing</b>.' : `Î is the peak phase current. Neutral RMS / phase RMS = <b>${(q.n / q.r).toFixed(2)}</b>. The neutral carries only orders 3, 9, 15 …: 150 Hz on a 50 Hz grid.`; },
+});
+</script>
+</body>
+</html>

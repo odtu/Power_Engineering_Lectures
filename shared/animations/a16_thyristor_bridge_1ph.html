@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-phase thyristor bridge: firing angle, load and freewheeling</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a16_lib.js"></script>
+<script>
+// voltages in units of the peak V_m, currents of the R-L load in units of V_m/R, angles in radians
+const PI = Math.PI, mod = (a, n) => ((a % n) + n) % n;
+let key = '', sol = null;
+function solve(a, load, tq, fw) {         // one half period from the firing: v(x), i(x), on = conducting valves: 'T' pair, 'F' freewheeling, '-' none
+  const end = (x) => x > PI - 1e-9, seg = (x) => (fw && x > PI ? 'F' : 'T');
+  if (load === 'id') return { v: (x) => (seg(x) === 'F' ? 0 : Math.sin(x)), i: () => 1, on: seg, note: '' };
+  const ph = Math.atan(tq), c = Math.cos(ph), f = (x) => c * Math.sin(x - ph), T = Math.max(tq, .001), ex = (d) => Math.exp(-d / T);
+  if (fw) { const I0 = (f(PI) - f(a) * ex(PI - a)) * ex(a) / (1 - ex(PI)), ip = f(PI) + (I0 - f(a)) * ex(PI - a); return { v: (x) => (x < PI ? Math.sin(x) : 0), i: (x) => (x < PI ? f(x) + (I0 - f(a)) * ex(x - a) : ip * ex(x - PI)), on: (x) => (x < PI ? 'T' : ip * ex(x - PI) > .004 ? 'F' : '-'), note: ip * ex(a) > .004 ? 'continuous' : 'discontinuous' }; }
+  if (a < ph) { const I0 = 2 * c * Math.sin(ph - a) / (1 - ex(PI)); return { v: (x) => Math.sin(x), i: (x) => f(x) + I0 * ex(x - a), on: () => 'T', note: 'continuous' }; }
+  const g = (x) => f(x) - f(a) * ex(x - a), b = A16.bisect(g, Math.max(a + 1e-3, Math.min(PI - .001, PI)), PI + ph + .01); return { v: (x) => (x < b ? Math.sin(x) : 0), i: (x) => (x < b ? Math.max(g(x), 0) : 0), on: (x) => (x < b ? 'T' : '-'), b, note: 'discontinuous' };
+}
+Anim({
+  w: 1000, h: 425, speed: 1,
+  controls: { a: ['Firing angle α', 0, 175, 1, 45, '°'], load: { label: 'Load', options: { id: 'Constant I<sub>d</sub>', rl: 'R-L' }, value: 'id' }, tq: ['ωL/R', 0, 6, .1, 1.5, ''], fw: { label: 'Freewheeling diode', options: { no: 'No', yes: 'Yes' }, value: 'no' } },
+  draw(g, t, p) {
+    const { C } = g, a = p.a * D2R, fw = p.fw === 'yes', k = [p.a, p.load, p.tq, p.fw].join(); if (k !== key) { key = k; sol = solve(a, p.load, p.tq, fw); }
+    const at = (w) => { const n = Math.floor((w - a) / PI), x = w - n * PI; return { x, pos: mod(n, 2) === 0 }; }, vd = (w) => sol.v(at(w).x), id = (w) => sol.i(at(w).x), is = (w) => { const q = at(w); return sol.on(q.x) === 'T' ? (q.pos ? 1 : -1) * sol.i(q.x) : 0; };
+    const wt = mod(.75 * t, 2 * PI), q = at(wt), st = sol.on(q.x), T12 = st === 'T' && q.pos, T34 = st === 'T' && !q.pos, F = st === 'F', x1 = 165, x2 = 245, yt = 45, yb = 375, y1 = 185, y2 = 235, xf = 315, xl = 385, yT = 110, yB = 310, ps = 55 * t;
+    const base = [[[45, 210], [45, y1], [x1, y1]], [[45, 210], [45, y2], [x2, y2]], [[x1, yt], [x1, yb]], [[x2, yt], [x2, yb]], [[x1, yt], [xl, yt], [xl, yb], [x1, yb]]]; if (fw) base.push([[xf, yt], [xf, yb]]);
+    base.forEach((b) => g.line(b, C.ink, 2));
+    const path = T12 ? [[45, 210], [45, y1], [x1, y1], [x1, yt], [xl, yt], [xl, yb], [x2, yb], [x2, y2], [45, y2], [45, 210]] : T34 ? [[45, 210], [45, y2], [x2, y2], [x2, yt], [xl, yt], [xl, yb], [x1, yb], [x1, y1], [45, y1], [45, 210]] : F ? [[xf, yb], [xf, yt], [xl, yt], [xl, yb], [xf, yb]] : null;
+    if (path) { g.line(path, C.red, 4.2); g.flow(path, ps, C.orange, 28, 4.2); }
+    A16.sine(g, 45, 210, 20, C.blue); g.text('v_s', 14, 178, { math: true, color: C.blue }); g.text('+', 58, 178, { color: C.blue, size: 18 }); g.circle(x1, y1, 4, C.ink); g.circle(x2, y2, 4, C.ink);
+    A16.valve(g, x1, yT, T12, { label: 'T_1' }); A16.valve(g, x2, yT, T34, { label: 'T_3' }); A16.valve(g, x1, yB, T34, { label: 'T_4' }); A16.valve(g, x2, yB, T12, { label: 'T_2' }); if (fw) A16.valve(g, xf, 210, F, { thy: false, label: 'D' });
+    if (p.load === 'id') { A16.isrc(g, xl, 210); g.text('I_d', xl + 26, 210, { math: true, color: C.red }); } else { A16.res(g, xl, 115, 175, !!path); if (p.tq > 0) A16.coilv(g, xl, 245, 310, !!path); g.text('R', xl + 16, 145, { math: true }); if (p.tq > 0) g.text('L', xl + 18, 278, { math: true }); }
+    g.text('i_s', 105, y1 - 18, { math: true, color: C.red, align: 'center' }); g.arrow(80, y1 - 7, 128, y1 - 7, C.red, 1.6); g.text('+', xl + 30, 62, { color: C.blue, align: 'center' }); g.text('v_d', xl + 32, 92, { math: true, color: C.blue, align: 'center' }); g.text('−', xl + 30, 358, { color: C.blue, align: 'center' });
+    // waveforms
+    const A = g.axes(490, 30, 450, 170, [0, 2 * PI], [-1.08, 1.08], 'ωt', 'v_d'), im = p.load === 'id' ? 1 : Math.max(.05, ...Array.from({ length: 90 }, (_, n) => sol.i(a + n * PI / 90))), B = g.axes(490, 255, 450, 150, [0, 2 * PI], [-1.15, 1.15], 'ωt', 'i');
+    A.plot(Math.sin, C.light, 1.6, 0, 2 * PI, 200); A.plot((w) => -Math.sin(w), C.light, 1.6, 0, 2 * PI, 200); A.plot(vd, C.blue, 3.2, 0, 2 * PI, 1400); let m = 0; for (let n = 0; n < 720; n++) m += sol.v(a + (n + .5) * PI / 720) / 720; sol.V = m; g.line([A.at(0, m), A.at(2 * PI, m)], C.green, 2, [7, 5]); g.text('V_d', A.X(2 * PI) + 6, A.Y(m) - 11, { math: true, color: C.green, size: 18 });
+    B.plot((w) => is(w) / im, C.red, 3, 0, 2 * PI, 1400); B.plot((w) => id(w) / im, C.purple, 2, 0, 2 * PI, 700); g.text('i_s', 895, 246, { math: true, color: C.red, size: 22 }); g.text('i_d', 930, 246, { math: true, color: C.purple, size: 22 }); g.text('v_s, −v_s', 890, 20, { math: true, color: C.grey, size: 18 });
+    for (const ax of [A, B]) { ax.tick(PI, 'π'); ax.tick(2 * PI, '2π'); ax.cursor(wt); } A.dot(wt, vd(wt), C.blue); B.dot(wt, is(wt) / im, C.red);
+    if (p.a > 3) { const y = A.Y(-1.08) + 6; g.line([A.at(0, 0), [A.X(0), y]], C.green, 1.2, [3, 3]); g.line([[A.X(a), A.Y(0)], [A.X(a), y]], C.green, 1.2, [3, 3]); g.arrow(A.X(0), y, A.X(a), y, C.green, 1.8); g.text('α', A.X(a) + 9, y + 2, { math: true, color: C.green }); }
+    sol.txt = T12 ? 'T1 and T2 conduct, v<sub>d</sub> = v<sub>s</sub>' : T34 ? 'T3 and T4 conduct, v<sub>d</sub> = −v<sub>s</sub>' : F ? 'the diode freewheels, v<sub>d</sub> = 0' : 'nothing conducts';
+  },
+  info(p) { const V = sol.V; return `Now: <b>${sol.txt}</b> &nbsp;·&nbsp; V<sub>d</sub> = <b>${V.toFixed(2).replace('-', '−')}</b> V<sub>m</sub> &nbsp;·&nbsp; ${p.load === 'id' ? (Math.abs(V) < .01 ? 'no average power' : V > 0 ? 'rectifier: power flows to the load' : 'inverter: the dc side must deliver power') : 'load current <b>' + sol.note + '</b>' + (sol.b ? `, extinction angle β = <b>${(sol.b / D2R).toFixed(0)}°</b>` : '')}`; },
+});
+</script>
+</body>
+</html>

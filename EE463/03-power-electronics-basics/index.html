@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Electronics Basics — EE463</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE463" data-cname="Static Power Conversion-I" data-topic="Power Electronics Basics" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE463</div>
+    <div class="cname">Static Power Conversion-I</div>
+    <div class="topic">Power Electronics Basics</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee463">keysan.me/ee463</a></span></div>
+</section>
+
+<section class="slide" data-title="Let's start with a simple DC-DC Converter">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Let's start with a simple DC-DC Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/simple_dc_dc.svg" alt="Let's start with a simple DC-DC Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">Can you design this converter?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The task: feed a 5 Ω load with 50 V from a 100 V source. The load takes <span class="tex">I = 50/5 = 10</span> A and <span class="tex">P_{out} = 50 \cdot 10 = 500</span> W.</p>
+    <p>Many circuits can do this. The question is what happens to the other 50 V, and how much power it costs. The next four slides compare the options.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resistive Voltage Divider">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Resistive Voltage Divider</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/resistive_voltage_divider.svg" alt="Resistive Voltage Divider" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A series resistor drops the remaining 50 V at 10 A, so it must be 5 Ω. It turns <span class="tex">50 \cdot 10 = 500</span> W into heat. The source delivers 1000 W for a 500 W load: the efficiency is 50 %.</p>
+    <p>The circuit has a second fault. If the load current changes, the drop across the resistor changes too, and the output voltage does not stay at 50 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Regulator (Transistor in linear mode)">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Series Regulator (Transistor in linear mode)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/linear_regulator.svg" alt="Series Regulator (Transistor in linear mode)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Efficiency= 50% !</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A transistor in its linear region acts as an automatic resistor. The amplifier compares the output with <span class="tex">V_{ref}</span> and drives the base until the output is 50 V, so the regulation problem is solved.</p>
+    <p>The loss is not. The transistor carries the full load current and drops the voltage difference: <span class="tex">P_{loss} = (V_g - V)\,I = 500</span> W. For any linear regulator</p>
+    <p><span class="tex d">\eta \approx \frac{V}{V_g}</span></p>
+    <p>This is acceptable only when the power is small or the two voltages are close. Its advantage is a very clean output without switching noise.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Use an Ideal (Two Position) Switch">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Use an Ideal (Two Position) Switch</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/spdt.svg" alt="Use an Ideal (Two Position) Switch" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Replace the transistor by a switch. In position 1, <span class="tex">v_s</span> equals <span class="tex">V_g</span>; in position 2 it is zero. The average over one period is the area divided by <span class="tex">T_s</span>:</p>
+    <p><span class="tex d">V_s = \frac{1}{T_s}\,(D T_s V_g) = D V_g</span></p>
+    <p>For 50 V from 100 V you need <span class="tex">D = 0.5</span>.</p>
+    <p>An ideal switch loses nothing: when it is closed its voltage is zero, when it is open its current is zero, so the product is always zero. What remains is a problem of shape. The load wants 50 V DC, and <span class="tex">v_s</span> is a square wave. The gap between the switch and the load is where a filter must go.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="With L-C (Low-Pass) Filter">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>With L-C (Low-Pass) Filter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/spdt_lc.svg" alt="With L-C (Low-Pass) Filter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Notice high efficiency</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The square wave <span class="tex">v_s</span> contains its average <span class="tex">DV_g</span> and harmonics at the switching frequency and above. The L-C filter passes the average and blocks the harmonics: the inductor has a high impedance at high frequency and the capacitor a low one.</p>
+    <p>Choose the corner frequency far below the switching frequency:</p>
+    <p><span class="tex d">f_0 = \frac{1}{2\pi\sqrt{LC}} \ll f_s</span></p>
+    <p>Ideal inductors and capacitors store energy but do not lose it. The input power is therefore almost equal to the 500 W of the load. A higher <span class="tex">f_s</span> allows a smaller <span class="tex">L</span> and <span class="tex">C</span>, which is the reason for fast switching.</p>
+  </aside>
+</section>
+<section class="slide" data-title="With L-C (Low-Pass) Filter, live">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>With L-C (Low-Pass) Filter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_basics_explorer.html?embed" title="With L-C (Low-Pass) Filter, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move the slider for <span class="tex">D</span> and watch three things.</p>
+    <ul>
+    <li>The average of the switch voltage, and so the output, follows <span class="tex">D V_d</span>.</li>
+    <li>The inductor current rises while the switch is on, because the inductor sees <span class="tex">V_d - V_o</span>, and falls while it is off, because the inductor sees <span class="tex">-V_o</span>.</li>
+    <li>The source current flows only during the on time. Its average is <span class="tex">D I_o</span>, so the input power equals the output power.</li>
+    </ul>
+    <p>The inductor current never jumps. When the switch opens, the diode takes over at the same current.</p>
+  </aside>
+</section>
+<section class="slide" data-title="A more realistic example (Buck converter)">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>A more realistic example (Buck converter)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_converter.svg" alt="A more realistic example (Buck converter)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Position 1 of the ideal switch becomes a MOSFET and position 2 becomes a diode. When the MOSFET turns off, the inductor current must go on, and the only path is through the diode.</p>
+    <p>The lower part is the control loop. The sensor <span class="tex">H(s)</span> measures the output and the result is subtracted from <span class="tex">v_{ref}</span>. The compensator <span class="tex">G_c(s)</span> turns the error <span class="tex">v_e</span> into the control voltage <span class="tex">v_c</span>. The modulator turns <span class="tex">v_c</span> into pulses with duty ratio <span class="tex">d</span>. If the output falls, the error grows, <span class="tex">d</span> increases and the output returns.</p>
+    <p>The source terminal of the MOSFET jumps between 0 and <span class="tex">V_g</span>. The gate driver must follow this jump, so it needs a floating supply.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generating AC: Single-Phase Inverter">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Generating AC: Single-Phase Inverter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/single_phase_inverter.svg" alt="Generating AC: Single-Phase Inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two change-over switches form an H-bridge. With both in position 1, the load sees <span class="tex">+V_g</span>; with both in position 2, it sees <span class="tex">-V_g</span>. A constant duty ratio gives a constant average</p>
+    <p><span class="tex d">V_s = (2D-1)\,V_g</span></p>
+    <p>If you change <span class="tex">D</span> slowly along a sine, the average over each switching period follows the dashed sine. This is sinusoidal pulse width modulation. The L-C filter removes the switching frequency and keeps the slow sine, so the load receives AC from a DC source.</p>
+    <p>The pulses are widest near the positive peak and narrowest near the negative peak. The waveform has a constant height; only the width carries the information.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Common Points">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Common Points</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Avoid lossy elements!</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/lossy_elements.svg" alt="Common Points" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All good converters use the same few components. Resistors and transistors in linear mode turn power into heat, so they are crossed out of the power path. Capacitors and magnetic components store energy and give it back. A transistor in switched mode has either no voltage or no current.</p>
+    <p>Resistors still appear in sensing, gate drive and snubber circuits, where the power is small.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ideal Switch">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Ideal Switch</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/ideal_switch.svg" alt="Ideal Switch" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <div class="callout" data-step="1">Which factors make a switch ideal?</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Think about both states and about the moment between them. In the on state, which voltage should remain? In the off state, which current? How long should the change take, and which voltage and current must the device survive? The next slide gives the answers.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ideal Switch">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Ideal Switch</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> No voltage drop in the on-state </li>
+        <li class="t1" data-step="2"> Zero switching time </li>
+        <li class="t1" data-step="3"> No leakage current in the off-state </li>
+        <li class="t1" data-step="4"> Infinite breakdown voltage and current capacity </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The clicks list the four properties.</p>
+    <ol>
+    <li>No voltage drop when on: the conduction loss <span class="tex">v\,i</span> is zero.</li>
+    <li>Zero switching time: voltage and current never overlap, so there is no switching loss.</li>
+    <li>No leakage current when off: the blocking loss is zero.</li>
+    <li>Unlimited voltage and current.</li>
+    </ol>
+    <p>A good gate or control terminal also needs no power. With this ideal switch we can study the topology first, and add the losses later.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What happens if you turn off a inductive load?">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>What happens if you turn off a inductive load?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1">or</div>
+      <div class="callout" data-step="1">What happens if turn-on with a capacitive load?</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two cases mirror each other.</p>
+    <p><strong>Turning off an inductive load.</strong> <span class="tex">v = L\,di/dt</span>. If the current falls from 10 A to zero in 100 ns in an inductor of 1 mH, the voltage is <span class="tex">10^{-3} \cdot 10/10^{-7} = 100</span> kV. The switch breaks down or an arc forms. The remedy is a freewheeling diode, which gives the current another path.</p>
+    <p><strong>Turning on with a capacitive load.</strong> <span class="tex">i = C\,dv/dt</span>. A discharged capacitor looks like a short circuit, and a very large current flows through the switch. The remedy is a series inductor, a precharge resistor, or soft switching.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Switch">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Practical Switch</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Conduction losses (voltage drop, leakage current) </li>
+        <li class="t1" data-step="2"> Finite switching time </li>
+        <li class="t1" data-step="3"> Switching losses </li>
+        <li class="t1" data-step="4"> Limited current and voltage capacity </li>
+        <li class="t1" data-step="5"> Limited dv/dt and di/dt rating </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A real switch departs from each ideal property.</p>
+    <ul>
+    <li><strong>Conduction loss:</strong> a diode or IGBT drops about 1 to 2 V, a MOSFET drops <span class="tex">R_{DS(on)}\,I</span>. A small leakage current flows in the off state.</li>
+    <li><strong>Switching time and loss:</strong> during the transition the device has high voltage and high current together. The energy per transition is roughly <span class="tex">\tfrac12 V I t_{sw}</span>, so the loss grows in proportion to the switching frequency.</li>
+    <li><strong>Limited ratings:</strong> exceeding the voltage rating destroys the device within microseconds, exceeding the current rating overheats it.</li>
+    <li><strong>Limited dv/dt and di/dt:</strong> a fast voltage change can turn a device on by itself through its capacitances.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="General Rules in Power Electronics">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>General Rules in Power Electronics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Do not short circuit voltage sources (Unless V=0)</p>
+      <p class="t1" data-step="2">Do not open (turn-off) current sources (Unless I=0)</p>
+      <p class="t1" data-step="3">Inductors behave like current sources</p>
+      <p class="t1" data-step="4">Capacitors behave like voltage sources</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These rules decide which switch combinations are allowed in every converter of this course.</p>
+    <ul>
+    <li>A short circuit across a voltage source gives an unlimited current.</li>
+    <li>An open circuit in series with a current source gives an unlimited voltage.</li>
+    <li>The current of an inductor cannot jump. Treat it as a current source: there must always be a closed path for it.</li>
+    <li>The voltage of a capacitor cannot jump. Treat it as a voltage source: never close a switch across a charged one.</li>
+    </ul>
+    <p>When you see a new circuit, check each switch state against these four rules before you calculate anything.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inductors in Steady-State Operation">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Inductors in Steady-State Operation</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">a.k.a. Inductor Volts-Seconds Balance</h3>
+      <p class="t2" data-step="1">Average value of inductor voltage is zero in steady-state</p>
+      <p class="t2" data-step="1">(Positive and negative areas of inductor voltage cancel each other)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/inductor_volt_seconds.svg" alt="Inductors in Steady-State Operation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>From <span class="tex">v_L = L\,di_L/dt</span>, the current change over one period is</p>
+    <p><span class="tex d">i_L(T) - i_L(0) = \frac{1}{L}\int_0^T v_L\,dt</span></p>
+    <p>In steady state the current repeats, so the left side is zero and the integral must be zero. The positive and the negative volt-second areas are equal.</p>
+    <p>The plot shows both cases. Before 30 ms the voltage is symmetrical, ±10 V, and the average current is constant. After 30 ms a small positive offset appears, too small to notice in the voltage. The average current climbs steadily. In a real core this leads to saturation. This rule gives the voltage ratio of every DC/DC converter.</p>
+  </aside>
+</section>
+<section class="slide" data-title="Volt-Seconds Balance, live">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Volt-Seconds Balance, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a10_volt_seconds.html?embed" title="Volt-Seconds Balance, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The inductor sits between a switch node (100 V or 0) and a constant 50 V. So <span class="tex">v_L</span> is <span class="tex">+50</span> V or <span class="tex">-50</span> V.</p>
+    <p>At <span class="tex">D = 0.5</span> the two areas are 250 Vµs each and the current repeats. Now set <span class="tex">D = 0.55</span>: the areas become 275 and 225 Vµs. The difference of 50 Vµs divided by <span class="tex">L = 100</span> µH gives a rise of 0.5 A in every period. At <span class="tex">D = 0.45</span> the current falls by the same amount.</p>
+    <p>Only one duty ratio gives steady state here: <span class="tex">D V_g = V</span>. This is the buck converter equation, found without solving a differential equation.</p>
+  </aside>
+</section>
+<section class="slide" data-title="Capacitors in Steady-State Operation">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Capacitors in Steady-State Operation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>a.k.a. Capacitor Charge (or Ampere-seconds) Balance</h3>
+      <p class="t2" data-step="1">(Positive and negative areas of capacitor current cancel each other)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the same rule with voltage and current exchanged. From <span class="tex">i_C = C\,dv_C/dt</span>,</p>
+    <p><span class="tex d">v_C(T) - v_C(0) = \frac1C\int_0^T i_C\,dt = 0</span></p>
+    <p>The average capacitor current is zero in steady state: the charge that enters in one part of the period leaves in the other part.</p>
+    <p>A practical result: in a rectifier with a filter capacitor, the average rectifier current equals the average load current, however pulsed the rectifier current looks.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Performance Parameters for Waveforms">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Performance Parameters for Waveforms</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">i.e. How do you decide an output is better than another?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>No real output is a perfect DC or a perfect sine. To say that one waveform is better than another, we need a number. The next slides give two examples where the eye is not enough, and then define the numbers: RMS, distortion factor, power factor and THD.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="For example, can you tell which one of the DC supply voltage is better?">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>For example, can you tell which one of the DC supply voltage is better?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t2"> <a href="https://www.google.com.tr/search?client=ubuntu&amp;hs=a00&amp;channel=fs&amp;dcr=0&amp;q=plot+%285+%2B+0.5*sin%28x%29%29&amp;oq=plot+%285+%2B+0.5*sin%28x%29%29&amp;gs_l=psy-ab.3...8005.8005.0.8351.1.1.0.0.0.0.111.111.0j1.1.0....0...1.1.64.psy-ab..0.0.0....0.14FW91dDBMU" target="_blank" rel="noopener">5 + 0.5sin(x)</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/sin1.svg" alt="For example, can you tell which one of the DC supply voltage is better?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The average is 5 and the ripple is one sine with a peak of 0.5. The ripple has an RMS value of <span class="tex">0.5/\sqrt2 = 0.354</span>, which is 7.1 % of the DC value. The peak-to-peak ripple is 1. Keep these numbers for the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="For example, can you tell which one of the DC supply voltage is better?">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>For example, can you tell which one of the DC supply voltage is better?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3 class="t2">or</h3>
+      <ul><li class="t2"> <a href="https://www.google.com.tr/search?client=ubuntu&amp;hs=nKs&amp;channel=fs&amp;dcr=0&amp;sxsrf=ALeKk01hPIMt3M_xlJsWnnme8lTzW-kinA%3A1602792352635&amp;ei=oKuIX8aDJuXyqwGb0KuACQ&amp;q=plot+%285+%2B+0.25*sin%28x%29%2B+0.25*sin%2810x%29%29&amp;oq=plot+%285+%2B+0.25*sin%28x%29%2B+0.25*sin%2810x%29%29&amp;gs_lcp=CgZwc3ktYWIQAzoHCAAQRxCwA1CbsRFY-8ERYPLPEWgBcAB4AIABiQOIAewLkgEFMi0zLjKYAQCgAQGqAQdnd3Mtd2l6yAEIwAEB&amp;sclient=psy-ab&amp;ved=0ahUKEwjG087msrfsAhVl-SoKHRvoCpAQ4dUDCAw&amp;uact=5" target="_blank" rel="noopener">5+​0.25<em>​sin(​x)+​0.25</em>​sin(​10*x)</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/sin2.svg" alt="For example, can you tell which one of the DC supply voltage is better?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The average is again 5, and the peak-to-peak ripple is again almost 1. But the ripple now has two parts of 0.25 each, so its RMS value is</p>
+    <p><span class="tex d">\sqrt{\frac{0.25^2}{2} + \frac{0.25^2}{2}} = 0.25</span></p>
+    <p>or 5 % of the DC value. By RMS ripple this supply is better. Half of its ripple is also at ten times the frequency, where a small filter removes it easily.</p>
+    <p>The answer depends on the load. A sensitive radio circuit may suffer more from the high-frequency part. You must state which measure you use.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Or can you tell which &quot;more sinusoidal&quot;?">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Or can you tell which "more sinusoidal"?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> <a href="https://www.google.com.tr/search?client=ubuntu&amp;channel=fs&amp;dcr=0&amp;q=plot+%28sin%28x%29%2B0.3sin%283x%29%29&amp;oq=plot+%28sin%28x%29%2B0.3sin%283x%29%29&amp;gs_l=psy-ab.3...399088.399088.0.399490.1.1.0.0.0.0.283.283.2-1.1.0....0...1.1.64.psy-ab..0.0.0....0.zn-Ff1RFWRY" target="_blank" rel="noopener">sin(x) + 0.3sin(3x)</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/sin4.svg" alt="Or can you tell which &quot;more sinusoidal&quot;?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Adding a third harmonic in this phase makes the top flatter: the peak falls from 1 to about 0.92. Inverters use this effect to get more output from the same DC voltage.</p>
+    <p>The waveform starts to look like a square wave, whose third harmonic has the same sign.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Or can you tell which &quot;more sinusoidal&quot;?">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Or can you tell which "more sinusoidal"?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3 class="t2">or</h3>
+      <ul><li class="t2"> <a href="https://www.google.com.tr/search?client=ubuntu&amp;channel=fs&amp;dcr=0&amp;q=plot+%28sin%28x%29-0.3sin%283x%29%29&amp;oq=plot+%28sin%28x%29-0.3sin%283x%29%29&amp;gs_l=psy-ab.3...4386.5198.0.5884.3.3.0.0.0.0.420.683.2-1j0j1.2.0....0...1.1.64.psy-ab..1.0.0....0.DUWQhKX7g00" target="_blank" rel="noopener">sin(x) - 0.3sin(3x)</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/sin3.svg" alt="Or can you tell which &quot;more sinusoidal&quot;?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With the opposite sign the wave becomes pointed, with a peak of 1.3. It looks quite different from the previous one.</p>
+    <p>Yet the two are equally distorted. Both have a fundamental of 1 and a third harmonic of 0.3, so both have the RMS value <span class="tex">\sqrt{(1+0.09)/2} = 0.738</span> and a THD of 30 %. RMS and THD depend only on the size of the harmonics, not on their phase. The eye judges the shape; the numbers judge the content.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RMS">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>RMS</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p data-step="1">(Root Mean Square)</p>
+      <p class="t1" data-step="2"><span class="tex">I_{RMS}= \sqrt{\dfrac{1}{T}\int_0^T i^2(t) dt}</span></p>
+      <p class="t1" data-step="3">What is the physical meaning?</p>
+      <p class="t1" data-step="4">Average power dissipated if connected to <span class="tex">1 \: \Omega</span> resistor</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the name from right to left: square the current, take its mean over a period, take the root.</p>
+    <p>The physical meaning is heat. A resistor takes the instantaneous power <span class="tex">i^2R</span>, so the average power is <span class="tex">R\,I_{RMS}^2</span>. The RMS value is the DC current that would heat the resistor equally. In a resistor of 1 Ω, the average power equals <span class="tex">I_{RMS}^2</span> in watts.</p>
+    <p>For a sine the result is peak<span class="tex">/\sqrt2</span>. This factor holds only for a sine. A square wave of ±1 has an RMS value of 1.</p>
+  </aside>
+</section>
+<section class="slide" data-title="Peak and RMS, live">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Peak and RMS, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/rms_peak_explorer.html?embed" title="Peak and RMS, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The rotating arrow and the sine show the same voltage. The lower curve is <span class="tex">v^2</span>, which is proportional to the heating power. Its average is <span class="tex">V_{rms}^2</span>.</p>
+    <p>Try 230 V: the peak is <span class="tex">230\sqrt2 = 325</span> V. This is the value that charges the capacitor of a rectifier and that the diodes must block, so you will use 325 V often in the next lectures. Power calculations use 230 V.</p>
+  </aside>
+</section>
+<section class="slide" data-title="RMS (Root Mean Square)">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>RMS (Root Mean Square)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">What is the RMS of a signal with harmonics?</p>
+      <p class="t1"><span class="tex">I= I_1 + I_2 + I_3 ...</span></p>
+      <p class="t1" data-step="1"><span class="tex">I_{RMS}= \sqrt{I_{1_{RMS}}^2+I_{2_{RMS}}^2+I_{3_{RMS}}^2...}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Square the sum of the harmonics and average it. The squares give <span class="tex">I_1^2</span>, <span class="tex">I_2^2</span> and so on. Every mixed product, such as <span class="tex">i_1 i_3</span>, averages to zero over a period, because sines of different frequencies are orthogonal. Only the squares remain:</p>
+    <p><span class="tex d">I_{RMS} = \sqrt{I_{1}^2 + I_{2}^2 + I_{3}^2 + \dots}</span></p>
+    <p>with all values as RMS. A DC component enters the sum in the same way, as <span class="tex">I_0^2</span>.</p>
+    <p>The usual mistake is to add RMS values directly. A fundamental of 10 A with a third harmonic of 3 A gives 10.44 A, not 13 A.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Distortion Factor">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Distortion Factor</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Ratio of Fundamental RMS to Total RMS</p>
+      <p class="t1" data-step="2"><span class="tex">DF=\dfrac{I_{1_{RMS}}}{I_{s_{RMS}}}</span></p>
+      <p class="t1" data-step="2">Quick Question: What is the DF for a square wave?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The distortion factor tells which part of the RMS current is useful fundamental. A pure sine has <span class="tex">DF = 1</span>.</p>
+    <p><strong>Quick question.</strong> A square wave of height <span class="tex">I_d</span> has the RMS value <span class="tex">I_d</span>. Its fundamental has the peak <span class="tex">4I_d/\pi</span>, so</p>
+    <p><span class="tex d">DF = \frac{4}{\pi\sqrt2} = \frac{2\sqrt2}{\pi} = 0.90</span></p>
+    <p>This is the line current of a single-phase rectifier with a smooth load current. Remember the value 0.9.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Displacement Power Factor">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Displacement Power Factor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Power factor for the fundamental component</p>
+      <p class="t1" data-step="1">i.e. DPF=<span class="tex">cos(\phi)</span> , where <span class="tex">\phi</span> is the phase difference between the FUNDAMENTAL components of V and I.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A10_dpf.svg" alt="Voltage and fundamental current, displaced by the angle phi" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>DPF looks only at the fundamental waves of voltage and current. In the figure the current <span class="tex">i_1</span> crosses zero later than <span class="tex">v</span> by the angle <span class="tex">\phi</span>, so it lags and <span class="tex">DPF = \cos\phi</span>.</p>
+    <p>This is the <span class="tex">\cos\phi</span> you know from linear AC circuits. When the current is distorted, find its fundamental first, then measure <span class="tex">\phi</span> between the fundamentals. The zero crossing of the distorted current itself can be misleading.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(True) Power Factor">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>(True) Power Factor</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Ratio of Real Power (P) to Apparent Power (S)</p>
+      <div class="callout" data-step="1"><span class="tex">PF = \dfrac{P}{S}</span></div>
+      <p class="t1" data-step="1">True Power Factor includes all harmonics, whereas DPF includes only the fundamental component.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This definition always holds, for any waveform. <span class="tex">P</span> is the average of <span class="tex">v \cdot i</span>, and <span class="tex">S = V_{RMS} I_{RMS}</span>.</p>
+    <p>If the voltage is a pure sine, only the fundamental current carries average power: <span class="tex">P = V I_1\cos\phi</span>. Then</p>
+    <p><span class="tex d">PF = \frac{V I_1 \cos\phi}{V I_s} = \frac{I_1}{I_s}\cos\phi = DF \cdot DPF</span></p>
+    <p>A low power factor means that the cables and the transformer carry more current than the power requires. A capacitor can correct a poor DPF, but it cannot correct a poor DF. For that you need a filter or an active rectifier.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="(True) Power Factor">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>(True) Power Factor</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout">For perfect sine wave</div>
+      <div class="callout" data-step="1">DF = 1 and DPF = PF</div>
+      <div class="callout" data-step="2">For distorted waves</div>
+      <div class="callout" data-step="3">DF&lt;1 and PF&lt;DPF</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Use <span class="tex">PF = DF \cdot DPF</span> from the previous slide.</p>
+    <p>For a sine there are no harmonics, so <span class="tex">DF = 1</span> and the two power factors are the same. For a distorted current <span class="tex">DF</span> is below 1, so the true power factor is always smaller than the displacement power factor.</p>
+    <p>Example: <span class="tex">DPF = 0.95</span> and <span class="tex">DF = 0.7</span> give <span class="tex">PF = 0.67</span>. An instrument that shows only <span class="tex">\cos\phi</span> would report 0.95 and hide the problem.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="For this waveform">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>For this waveform</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.powermag.com/wp-content/uploads/2018/10/fig-4_non-linear-loads.jpg" alt="For this waveform" style="--w:1140px"><a class="credit" href="https://www.powermag.com/wp-content/uploads/2018/10/fig-4_non-linear-loads.jpg" target="_blank" rel="noopener">powermag.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">displacement power factor (DPF) = 1</p>
+      <p class="t1">but true power factor is &lt; 1</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current flows in short pulses near the peaks of the voltage. This is the typical input current of a rectifier with a capacitor.</p>
+    <p>Each pulse sits almost at the centre of the half cycle, so the fundamental of the current is in phase with the voltage: <span class="tex">DPF \approx 1</span>. But the pulses contain strong harmonics, so <span class="tex">DF</span> and the true power factor are well below 1. The load looks resistive to a <span class="tex">\cos\phi</span> meter, and still the wires carry a much larger RMS current than the power needs.</p>
+  </aside>
+</section>
+<section class="slide" data-title="Power Factor of a Distorted Current, live">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Power Factor of a Distorted Current, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a10_power_factor.html?embed" title="Power Factor of a Distorted Current, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two sliders separate the two causes of a poor power factor.</p>
+    <ul>
+    <li>Set the harmonic to zero and increase the lag: DF stays 1, PF follows <span class="tex">\cos\phi</span>, and parts of the power curve become negative. Energy swings back to the source.</li>
+    <li>Set the lag to zero and increase the harmonic: DPF stays 1, but DF falls. The average power <span class="tex">P</span> does not change at all, while <span class="tex">S</span> grows.</li>
+    </ul>
+    <p>With a 30° lag and a 60 % third harmonic, <span class="tex">PF = 0.866 \cdot 0.857 = 0.74</span>.</p>
+  </aside>
+</section>
+<section class="slide" data-title="THD">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>THD</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p data-step="1">(Total Harmonic Distortion)</p>
+      <p class="t1" data-step="2">Ratio of the RMS of the harmonics (excluding the fundamental) to RMS of the fundamental component</p>
+      <p class="t1" data-step="3"><span class="tex">THD= \dfrac{\sqrt{\sum\limits_{h=2}^{\infty}I_h^2}}{I_1}</span></p>
+      <p class="t1" data-step="4">i.e. ratio of power in harmonics to power in the fundamental component</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>THD compares everything that you do not want with the part that you want. A sine has a THD of zero. THD can be larger than 100 %, which happens when the harmonics together exceed the fundamental.</p>
+    <p>Be careful with the last line. In a resistor the power is proportional to the square of the current, so the ratio of harmonic power to fundamental power is <span class="tex">THD^2</span>. A THD of 30 % means that the harmonics carry 9 % of the power of the fundamental.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="THD (Total Harmonic Distortion)">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>THD (Total Harmonic Distortion)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Very important for power quality, and limited by many standards.</p>
+      <p class="t2" data-step="1"><a href="https://www.aadc.ae/img/41f76c6a-90c5-46e4-aabc-1414e6e4896b.pdf" target="_blank" rel="noopener">Used to be less than 5% for LV</a></p>
+      <p class="t2" data-step="2">In 2014, it was <a href="https://ieeexplore.ieee.org/document/6826459" target="_blank" rel="noopener">increased to 8%</a>. Why?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The limits on this slide refer to the <em>voltage</em> distortion at the point where the customer connects to the grid. IEEE 519 raised the limit for low voltage (up to 1 kV) from 5 % to 8 % in its 2014 edition.</p>
+    <p><strong>Why?</strong> Most small loads today contain a rectifier: chargers, computers, LED lamps. Low-voltage networks with more than 5 % became common, while modern equipment tolerates a flat-topped voltage well. The value 8 % also agrees with the compatibility level of the IEC standards. At higher voltage levels the limits stay stricter, because the distortion there reaches many more customers.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="THD (Total Harmonic Distortion)">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>THD (Total Harmonic Distortion)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">THD= \dfrac{\sqrt{\sum\limits_{h=2}^{\infty}I_h^2}}{I_1}</span> <span data-step="1"><span class="tex">= \dfrac{\sqrt{I_s^2-I_1^2}}{I_1}</span></span></p>
+      <p class="t2" data-step="2">Distortion factor can be expressed in terms of THD</p>
+      <p class="t1" data-step="2"><span class="tex">DF=\dfrac{1}{\sqrt{1+THD^2}}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Click 1: the harmonics satisfy <span class="tex">I_s^2 = I_1^2 + \sum I_h^2</span>. So you do not need to calculate every harmonic. The total RMS value and the fundamental are enough.</p>
+    <p>Click 2: divide that equation by <span class="tex">I_1^2</span>. This gives <span class="tex">(I_s/I_1)^2 = 1 + THD^2</span>, and since <span class="tex">DF = I_1/I_s</span>,</p>
+    <p><span class="tex d">DF = \frac{1}{\sqrt{1+THD^2}}</span></p>
+    <p>A THD of 100 % gives <span class="tex">DF = 0.71</span>. A THD of 20 % gives 0.98: moderate distortion has little effect on the power factor, but it can still break a harmonic limit.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Quick Question: Derive the THD of a square waveform">
+  <div class="sh"><div><div class="kicker"><b>Power Electronics Basics</b></div><h2>Quick Question: Derive the THD of a square waveform</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A10_square.svg" alt="Square wave current and its fundamental" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The RMS value of the square wave is <span class="tex">I_s = I_d</span>. The fundamental, dashed in the figure, has the peak <span class="tex">4I_d/\pi</span>, so <span class="tex">I_{s1} = \dfrac{4}{\pi\sqrt2}I_d = 0.900\,I_d</span>. Then</p>
+    <p><span class="tex d">THD = \frac{\sqrt{I_s^2 - I_{s1}^2}}{I_{s1}} = \sqrt{\frac{\pi^2}{8}-1} = 0.483</span></p>
+    <p>The result is 48.3 %. It does not depend on <span class="tex">I_d</span> or on the frequency.</p>
+    <p>You can check it with the series: the harmonics are <span class="tex">1/3, 1/5, 1/7, \dots</span> of the fundamental, and the root of <span class="tex">1/9 + 1/25 + 1/49 + \dots</span> gives the same value.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE463 · Power Electronics Basics</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee463_basics.html">keysan.me/presentations/ee463_basics.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE463 Static Power Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

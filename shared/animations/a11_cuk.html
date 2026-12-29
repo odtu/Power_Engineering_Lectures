@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ćuk converter: energy travels through C1</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+const Vd = 10, R = 10, Ts = 20e-6, L = 200e-6, C1 = 4.7e-6;
+function st(p) { const D = p.D, Vo = Vd * D / (1 - D), Io = Vo / R, Id = Io * D / (1 - D), VC = Vd + Vo, di = Vd * D * Ts / L, dv = Io * D * Ts / C1, tri = (x) => (x < D ? -.5 + x / D : .5 - (x - D) / (1 - D)); return { D, Vo, Io, Id, VC, di, dv, i1: (x) => Id + di * tri(x), i2: (x) => Io + di * tri(x), vc: (x) => VC - dv * tri(x) }; }
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { D: ['Duty cycle D', .3, .7, .01, .6, ''], mode: { label: 'Switch', options: { run: 'Running', on: 'Hold ON', off: 'Hold OFF' }, value: 'run' } },
+  draw(g, T, p) {
+    const { C } = g, P = Parts(g), s = st(p), D = s.D, x = p.mode === 'run' ? (T / 6) % 1 : p.mode === 'on' ? D / 2 : (1 + D) / 2, on = x < D, i1 = s.i1(x), i2 = s.i2(x);
+    const y0 = 60, y1 = 205, xs = 60, xa = 270, xb = 420, xc = 640, xr = 740; P.src([xs, y1], [xs, y0]); P.ind([xs, y0], [xa, y0]); P.cap([xa, y0], [xb, y0]); P.ind([xb, y0], [xc, y0]); P.wire([xc, y0], [xr, y0]); P.wire([xs, y1], [xr, y1]); P.sw([xa, y0], [xa, y1], on); P.diode([xb, y0], [xb, y1], !on); P.cap([xc, y0], [xc, y1]); P.res([xr, y0], [xr, y1]); P.dot([xa, y0], [xa, y1], [xb, y0], [xb, y1], [xc, y0], [xc, y1]);
+    const t = (q, a, b, c = C.ink) => g.text(q, a, b, { math: true, size: 21, align: 'center', color: c }); t('V_d', xs - 36, 132, C.blue); t('L_1', 165, 84); t('C_1', 345, 92); t('L_2', 530, 84); t('T', xa - 42, 132); t('D', xb + 32, 132, on ? C.light : C.ink); t('C', xc - 32, 132); t('R', xr - 26, 132); P.pm([xr + 32, 185], [xr + 32, 82], 'V_o'); g.text('+', 318, 42, { color: C.blue, align: 'center' }); g.text('−', 372, 42, { color: C.blue, align: 'center' });
+    const k = 26 / Math.max(s.Id, s.Io), f1 = T * k * i1 * 3, f2 = T * k * i2 * 3, A = C.red, B = C.orange;
+    if (on) { g.flow([[xs, y1], [xs, y0], [xa, y0], [xa, y1], [xs, y1]], f1, A, 26, 4.5); g.flow([[xa, y0], [xa, y1], [xr, y1], [xr, y0], [xa, y0]], f2, B, 26, 4.5); } else { g.flow([[xs, y1], [xs, y0], [xb, y0], [xb, y1], [xs, y1]], f1, A, 26, 4.5); g.flow([[xb, y0], [xb, y1], [xr, y1], [xr, y0], [xb, y0]], f2, B, 26, 4.5); }
+    g.arrow(140, 30, 190, 30, A, 2.5); t('i_{L1}', 118, 28, A); g.arrow(555, 30, 505, 30, B, 2.5); t('i_{L2}', 580, 28, B);
+    // stored energy: bar beside the circuit
+    const e = (.5 * C1 * s.vc(x) ** 2) / (.5 * C1 * (s.VC + s.dv / 2) ** 2), bx = 858; g.poly([[bx, 60], [bx + 46, 60], [bx + 46, 205], [bx, 205]], C.soft, C.ink, 1.6); g.poly([[bx, 205 - 145 * e], [bx + 46, 205 - 145 * e], [bx + 46, 205], [bx, 205]], C.purple); g.text('energy in C_1', bx + 23, 38, { align: 'center', size: 18, color: C.purple }); g.text(on ? 'falls: C_1 feeds the output' : 'rises: C_1 stores input energy', bx + 23, 228, { align: 'center', size: 17 });
+    // waveforms over two periods
+    const X = 75, W = 385, m = (q) => ((q % 1) + 1) % 1, top = 1.12 * (Math.max(s.Id, s.Io) + s.di / 2), a = g.axes(X, 268, W, 135, [0, 2], [0, top], 't', 'i'), b = g.axes(585, 268, W, 135, [0, 2], [0, 1.15 * (s.VC + s.dv / 2)], 't', 'v');
+    for (const q of [a, b]) for (const j of [0, 1]) g.poly([[q.X(j), 268], [q.X(j + D), 268], [q.X(j + D), 403], [q.X(j), 403]], 'rgba(207,10,44,.07)'); a.plot((q) => s.i1(m(q)), A, 2.8, 0, 2, 600); a.plot((q) => s.i2(m(q)), B, 2.8, 0, 2, 600); b.plot((q) => s.vc(m(q)), C.purple, 2.8, 0, 2, 600); g.line([b.at(0, s.Vo), b.at(2, s.Vo)], C.blue, 2.2); 
+    g.text('V_o', 976, b.Y(s.Vo) - 14, { math: true, size: 18, color: C.blue, align: 'right' }); g.text('v_{C1}', 976, b.Y(s.VC) - 24, { math: true, size: 19, color: C.purple, align: 'right' }); for (const q of [a, b]) { g.text('T on', q.X(D / 2), 416, { size: 16, align: 'center' }); g.text('D on', q.X((1 + D) / 2), 416, { size: 16, align: 'center' }); q.cursor(x); }
+    a.dot(x, i1, A); a.dot(x, i2, B); b.dot(x, s.vc(x), C.purple); g.text(top.toFixed(1) + ' A', X - 6, 290, { size: 15, align: 'right' }); g.text((1.15 * (s.VC + s.dv / 2)).toFixed(0) + ' V', 579, 290, { size: 15, align: 'right' });
+  },
+  info: (p) => { const s = st(p); return `V<sub>d</sub> = 10 V: V<sub>o</sub> = D/(1−D) V<sub>d</sub> = <b>${s.Vo.toFixed(1)} V</b> (negative on top), V<sub>C1</sub> = V<sub>d</sub> + V<sub>o</sub> = <b>${s.VC.toFixed(1)} V</b>, I<sub>L1</sub> = ${s.Id.toFixed(2)} A, I<sub>L2</sub> = ${s.Io.toFixed(2)} A. Both currents flow without interruption.`; },
+});
+</script>
+</body>
+</html>

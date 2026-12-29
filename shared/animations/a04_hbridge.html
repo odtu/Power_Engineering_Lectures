@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H-bridge: four quadrants with four switches</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// per unit: supply 1, i = torque (KΦ = 1). S1 S2 upper left and right, S3 S4 lower left and right. Positive current flows from A to B.
+// d > 0: S4 stays closed, S1 and S3 alternate. d < 0: S3 stays closed, S2 and S4 alternate.
+const TAU3 = 2 * Math.PI / 3, RA = .15, TP = 4, st = (p, t) => {
+  const d = p.d / 100, m = p.T / 100, e = d - RA * m, D = Math.abs(d), x = (t / TP) % 1, on = x < D, s = Math.sign(d) || 1, dl = 1.1 * D * (1 - D), saw = on ? (D ? x / D - .5 : 0) : .5 - (x - D) / (1 - D || 1);
+  return { d, m, e, on, s, x, D, dl, i: m + s * dl * saw, va: on ? s : 0 };
+};
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { d: ['Duty D (sign = polarity)', -100, 100, 1, 60, ' %'], T: ['Load torque', -100, 100, 1, 70, ' %'] },
+  draw(g, t, p) {
+    const { C } = g, q = st(p, t), xa = 95, xb = 395, y0 = 45, ym = 212, y1 = 380, s1 = q.on && q.s > 0, s2 = q.on && q.s < 0, s3 = !s1, s4 = !s2;
+    g.line([[30, y0], [xb, y0]]); g.line([[30, y1], [xb, y1]]); g.text('+V_{DC}', 26, y0 - 20, { math: true, size: 19 }); g.text('GND', 22, y1 + 20, { size: 17 });
+    const sw = (x, y, c, n, side) => { g.line([[x, y - 84], [x, y - 28]]); g.line([[x, y + 28], [x, y + 83]]); g.line(c ? [[x, y + 28], [x, y - 28]] : [[x, y + 28], [x + side * 26, y - 22]], c ? C.red : C.ink, c ? 5 : 3); g.circle(x, y - 28, 5, '#fff', C.ink, 2); g.circle(x, y + 28, 5, '#fff', C.ink, 2); g.text(n, x - side * 18, y, { size: 21, align: side > 0 ? 'right' : 'left', color: c ? C.red : C.ink, bold: c }); };
+    sw(xa, 129, s1, 'S1', 1); sw(xb, 129, s2, 'S2', -1); sw(xa, 296, s3, 'S3', 1); sw(xb, 296, s4, 'S4', -1);
+    g.line([[xa, ym], [xb, ym]]); for (const [x, n] of [[xa, 'A'], [xb, 'B']]) { g.circle(x, ym, 5, C.ink); g.text(n, x + (n === 'A' ? 10 : -10), ym - 18, { size: 19, align: n === 'A' ? 'left' : 'right' }); }
+    const P = q.on ? (q.s > 0 ? [[30, y0], [xa, y0], [xa, ym], [xb, ym], [xb, y1], [30, y1]] : [[30, y1], [xa, y1], [xa, ym], [xb, ym], [xb, y0], [30, y0]]) : [[xa, ym], [xb, ym], [xb, y1], [xa, y1], [xa, ym]];
+    this.f = (this.f || 0) + (t - (this.t0 || 0)) * 75 * q.i; this.t0 = t; g.flow(P, this.f, C.orange, 26, 5);
+    const cx = 245; g.poly([[cx - 52, ym - 10], [cx + 52, ym - 10], [cx + 52, ym + 10], [cx - 52, ym + 10]], C.ink); g.circle(cx, ym, 42, '#fff', C.ink, 2.6); this.a = (this.a || 0) + (t - (this.t1 || 0)) * 4 * q.e; this.t1 = t; for (let k = 0; k < 3; k++) { const a = -this.a + k * TAU3; g.line([[cx, ym], [cx + 30 * Math.cos(a), ym + 30 * Math.sin(a)]], C.grey, 5); } g.circle(cx, ym, 7, C.ink);
+    if (Math.abs(q.i) > .03) g.arrow(cx - 34 * Math.sign(q.i), ym - 62, cx + 34 * Math.sign(q.i), ym - 62, C.orange, 3); g.text('i', cx + 48, ym - 62, { math: true, size: 22, color: C.orange });
+    const flow = !q.on ? 'the current circulates, the supply is not used' : q.va * q.i > 0 ? 'the supply feeds the motor' : 'the motor feeds the supply'; g.text(flow, cx, 425, { size: 19, align: 'center', color: !q.on ? C.grey : q.va * q.i > 0 ? C.ink : C.green, bold: true });
+    // waveforms over two periods
+    const u = (t / TP) % 2, w = (x) => st(p, x * TP), a = g.axes(545, 40, 380, 82, [0, 2], [-1.15, 1.15], 't', 'v_{AB}'), I = Math.max(1.1, Math.abs(q.m) + .35), b = g.axes(545, 160, 380, 82, [0, 2], [-I, I], 't', 'i');
+    const v = []; for (let k = 0; k < 2; k++) v.push(a.at(k, q.s * (q.D > 0)), a.at(k + q.D, q.s * (q.D > 0)), a.at(k + q.D, q.D < 1 ? 0 : q.s), a.at(k + 1, q.D < 1 ? 0 : q.s)); g.line(v, C.blue, 3); g.line([a.at(0, q.d), a.at(2, q.d)], C.red, 1.6, [6, 5]); g.text('mean', a.X(2) + 6, a.Y(q.d) - (Math.abs(q.d) < .2 ? 14 : 0), { size: 15, color: C.red });
+    b.plot((x) => w(Math.min(x, 1.9999)).i, C.orange, 3); a.cursor(u); b.cursor(u); a.dot(u, q.va, C.blue); b.dot(u, q.i, C.orange);
+    // quadrants
+    const ox = 735, oy = 345, sx = 120, sy = 68; g.ctx.globalAlpha = .1; for (const s of [1, -1]) { g.poly([[ox, oy], [ox + s * sx * 1.25, oy], [ox + s * sx * 1.25, oy - s * sy * 1.2], [ox, oy - s * sy * 1.2]], C.blue); g.poly([[ox, oy], [ox - s * sx * 1.25, oy], [ox - s * sx * 1.25, oy - s * sy * 1.2], [ox, oy - s * sy * 1.2]], C.green); } g.ctx.globalAlpha = 1;
+    g.arrow(ox - 160, oy, ox + 165, oy, C.ink, 1.5); g.arrow(ox, oy + 86, ox, oy - 90, C.ink, 1.5); g.text('T', ox + 176, oy, { math: true, size: 20 }); g.text('ω', ox + 10, oy - 84, { math: true, size: 20 });
+    for (const [x, y, n, s] of [[1, 1, 'I', 'motoring'], [-1, 1, 'II', 'braking'], [-1, -1, 'III', 'motoring'], [1, -1, 'IV', 'braking']]) { g.text(n, ox + x * 142, oy - y * 70, { size: 17, align: 'center' }); g.text(s, ox + x * 80, oy - y * 70, { size: 16, align: 'center', color: C.grey }); }
+    g.circle(ox + sx * q.m, oy - sy * q.e, 8, C.red, '#fff', 2);
+  },
+  info: (p) => { const q = st(p, 0), P = q.e * q.m; return `Mean voltage D·V<sub>DC</sub> = <b>${(q.d).toFixed(2).replace('-', '−')}</b>, speed = <b>${q.e.toFixed(2).replace('-', '−')}</b>, torque = <b>${q.m.toFixed(2).replace('-', '−')}</b> (per unit). ` + (Math.abs(P) < .005 ? '' : P > 0 ? 'Speed and torque have the same sign: motoring.' : 'Speed and torque have opposite signs: braking' + (q.d * q.m < 0 ? ', the energy returns to the supply.' : ', but at this low speed all of it is lost in R<sub>a</sub>.')); },
+});
+</script>
+</body>
+</html>

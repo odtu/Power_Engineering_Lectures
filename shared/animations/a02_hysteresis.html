@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hysteresis loop, traced in time</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, HC = 42, W = 95, BS = 1.55, MU = 2.6e-4; // electrical steel: coercivity A/m, shape, T, H/m
+const gB = (h) => BS * Math.tanh(h / W) + MU * h;
+function loop(Hm) { // closed loop between -Hm and Hm: rising and falling branch
+  const c = HC * (1 - Math.exp(-Hm / (1.3 * HC))), d = (gB(Hm + c) - gB(Hm - c)) / 2;
+  const up = (h) => gB(h - c) + d, dn = (h) => gB(h + c) - d; let A = 0; const n = 600;
+  for (let i = 0; i < n; i++) { const h = -Hm + 2 * Hm * (i + .5) / n; A += (dn(h) - up(h)) * 2 * Hm / n; }
+  return { up, dn, A };
+}
+const at = (L, Hm, u) => { const h = Hm * Math.sin(u), rise = Math.cos(u) >= 0; return [h, (rise ? L.up : L.dn)(h)]; };
+// axes through the origin
+const plane = (g, ax, ay, aw, ah, [x0, x1], [y0, y1]) => { const X = (v) => ax + (v - x0) / (x1 - x0) * aw, Y = (v) => ay + ah - (v - y0) / (y1 - y0) * ah; g.arrow(ax, Y(0), ax + aw + 16, Y(0), g.C.ink, 1.4); g.arrow(X(0), ay + ah, X(0), ay - 14, g.C.ink, 1.4); return { X, Y, at: (u, v) => [X(u), Y(v)], plot(f, c, w = 2.6, a = x0, b = x1, n = 700) { const q = []; for (let i = 0; i <= n; i++) { const u = a + (b - a) * i / n; q.push([X(u), Y(f(u))]); } g.line(q, c, w); }, tick(u, s) { g.line([[X(u), Y(0) - 4], [X(u), Y(0) + 4]], g.C.ink, 1.4); g.text(s, X(u), Y(0) + 17, { size: 15, align: 'center' }); } }; };
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { Hm: ['Peak field H<sub>max</sub>', 30, 400, 10, 220, ' A/m'], f: ['Frequency f', 10, 100, 5, 50, ' Hz'] },
+  draw(g, t, p) {
+    const { C } = g, L = loop(p.Hm), Hm = p.Hm, u = (.9 * t * p.f / 50) % (2 * TAU), v = u % TAU;
+    const a = plane(g, 50, 40, 400, 360, [-420, 420], [-1.9, 1.9]); g.text('H (A/m)', 440, 204, { size: 17, align: 'center' }); g.text('B (T)', 262, 28, { size: 17 });
+    // energy: area between the path and the B axis, in while |H| rises, back while it falls
+    const area = (u0, u1, col) => { const q = [a.at(0, at(L, Hm, u0 + 1e-6)[1])]; for (let i = 0; i <= 80; i++) q.push(a.at(...at(L, Hm, u0 + 1e-6 + (u1 - u0 - 2e-6) * i / 80))); q.push(a.at(0, at(L, Hm, Math.max(u0, u1 - 1e-6))[1])); g.poly(q, col); };
+    const half = v < Math.PI ? 0 : Math.PI, w = v - half; area(half, half + Math.min(w, TAU / 4), 'rgba(207,10,44,.20)'); if (w > TAU / 4) area(half + TAU / 4, half + w, 'rgba(46,125,50,.30)');
+    const q = []; for (let i = 0; i <= 400; i++) q.push(a.at(...at(L, Hm, TAU * i / 400))); g.line(q, C.light, 2.4);
+    const tr = []; for (let i = 0; i <= 200; i++) tr.push(a.at(...at(L, Hm, u - Math.min(u, 2.4) * (1 - i / 200)))); g.line(tr, C.ink, 3.4);
+    const [h, b] = at(L, Hm, u); g.line([a.at(h, 0), a.at(h, b), a.at(0, b)], C.grey, 1.2, [5, 5]); g.circle(...a.at(h, b), 8, C.ink, '#fff', 2);
+    const br = L.dn(0), hc = (() => { let lo = -Hm, hi = 0; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; L.dn(m) > 0 ? hi = m : lo = m; } return hi; })();
+    g.circle(...a.at(0, br), 4, C.ink); for (const z of [-400, -200, 200, 400]) a.tick(z, String(z).replace('-', '−')); for (const z of [-1.5, 1.5]) g.text(z < 0 ? '−1.5' : '1.5', a.X(0) + 8, a.Y(z), { size: 15 }); g.text('B_r', a.X(0) + 9, a.Y(br) - 6, { math: true }); g.circle(...a.at(hc, 0), 4, C.ink); g.text('−H_c', a.X(hc) - 8, a.Y(0) - 14, { math: true, align: 'right' });
+    // time axes
+    const x = g.axes(560, 40, 400, 150, [0, 2 * TAU], [-1.1, 1.1], 'ωt'); x.plot((z) => Math.sin(z) * Hm / 400, C.red); x.plot((z) => at(L, Hm, z)[1] / 1.75, C.blue); x.cursor(u); x.dot(u, h / 400, C.red); x.dot(u, b / 1.75, C.blue); g.text('H(t)', 575, 206, { math: true, color: C.red }); g.text('B(t)', 635, 206, { math: true, color: C.blue });
+    const Wt = [0], n = 480; let s = 0, o = at(L, Hm, 0); for (let i = 1; i <= n; i++) { const r = at(L, Hm, 2 * TAU * i / n - 1e-9); s += (r[0] + o[0]) / 2 * (r[1] - o[1]); Wt.push(s); o = r; }
+    const top = Math.max(...Wt) * 1.08, e = g.axes(560, 250, 400, 150, [0, 2 * TAU], [0, top], 'ωt'), wf = (z) => { const k = Math.min(n, z / (2 * TAU) * n), i = Math.floor(k); return i >= n ? Wt[n] : Wt[i] + (k - i) * (Wt[i + 1] - Wt[i]); };
+    for (const k of [1, 2]) { g.line([e.at(0, k * L.A), e.at(2 * TAU, k * L.A)], C.light, 1.2, [5, 5]); g.text(k === 1 ? '1 loop' : '2 loops', 550, e.Y(k * L.A), { size: 15, align: 'right' }); }
+    e.plot(wf, C.purple, 2.6, 0, 2 * TAU, 480); e.cursor(u); e.dot(u, wf(u), C.purple); g.text('Energy taken from the source, ∫H dB', 575, 236, { size: 17, color: C.purple }); e.tick(TAU, '2π'); e.tick(2 * TAU, '4π');
+  },
+  info(p) { const L = loop(p.Hm); return `Loop area = energy lost per cycle: <b>${L.A.toFixed(0)} J/m³</b> &nbsp; × f = <b>${(L.A * p.f / 1000).toFixed(1)} kW/m³</b> (${(L.A * p.f / 7650).toFixed(2)} W/kg) &nbsp; <span style="color:#cf0a2c">red: energy in</span>, <span style="color:#2e7d32">green: energy returned</span>`; },
+});
+</script>
+</body>
+</html>

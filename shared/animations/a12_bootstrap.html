@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap supply of the high-side driver</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const VDD = 12, VF = 0.6, RB = 10, QG = 50, IL = 0.1, FS = 100, VIN = 48, UV = 8;   // V, V, ohm, nC, mA, kHz, V, V. R in ohm and C in nF give RC in ns
+function boot(p) {
+  const T = 1e6 / FS, D = p.D / 100, tc = (1 - D) * T, tau = RB * p.C, e = Math.exp(-tc / tau), top = VDD - VF, dq = QG / p.C, dl = IL * D * T / p.C / 1000, dV = dq + dl, v1 = top - dV * e / (1 - e), v0 = v1 - dV;
+  // u = 0..1: low side on during 0..1-D (charging), then the high side is on
+  return { v1, v0, dV, tau, tc, D, v: (u) => (u < 1 - D ? top - (top - v0) * Math.exp(-u * T / tau) : v1 - dq * Math.min(1, (u - 1 + D) / 0.02) - dl * (u - 1 + D) / D) };
+}
+Anim({
+  w: 1000, h: 440,
+  controls: { C: ['C_boot'.replace('_boot', '<sub>boot</sub>'), 10, 470, 5, 100, ' nF'], D: ['Duty cycle D of the high side', 5, 99, 1, 50, ' %'] },
+  draw(g, t, p) {
+    const { C } = g, b = boot(p), s = (t / 5) % 2, u = s % 1, lo = u < 1 - b.D, v = b.v(u), ph = 60 * t, W = C.ink, L = (q, c = W, w = 2.4) => g.line(q, c, w), hs = lo ? 0 : VIN;
+    const xd = 40, xc = 215, xo = 270, xh = 390, yt = 50, yhb = 130, yhs = 250, yg = 190, yb = 410;
+    // supply, resistor, diode, bootstrap capacitor
+    L([[xd, yt], [70, yt]]); { const z = [[70, yt]]; for (let i = 0; i < 6; i++) z.push([74 + 8 * i, yt + (i % 2 ? 8 : -8)]); z.push([120, yt]); L(z); } L([[120, yt], [xc, yt], [xc, 185]]); g.poly([[150, yt - 11], [150, yt + 11], [168, yt]], '#fff', W, 2.4); L([[168, yt - 11], [168, yt + 11]]);
+    g.text('V_{DD} = 12 V', 6, yt - 32, { size: 18, color: C.blue }); g.text('R_{boot}', 95, yt + 26, { math: true, align: 'center', size: 18 }); g.text('D_{boot}', 160, yt + 28, { math: true, align: 'center', size: 18 }); g.circle(xd, yt, 5, '#fff', W);
+    L([[xc - 20, 185], [xc + 20, 185]], C.blue, 4); L([[xc - 20, 196], [xc + 20, 196]], C.blue, 4); L([[xc, 196], [xc, yhs], [xh, yhs]]); g.text('C_{boot}', xc - 28, 178, { math: true, align: 'right', color: C.blue }); g.text(v.toFixed(1) + ' V', xc - 28, 204, { align: 'right', color: v < UV ? C.red : C.blue, bold: true });
+    // high-side driver
+    const sup = [[xc, yhb], [300, yhb], [300, 163]]; L(sup); L([[300, 217], [300, yhs]]); g.poly([[xo + 5, 160], [xo + 5, 220], [xo + 63, yg]], '#dbe7f6', W, 2.4); L([[xo + 63, yg], [xh - 26, yg]]); g.circle(xc, yhb, 4.5, W); g.circle(xc, yhs, 4.5, W); g.circle(300, yhs, 4.5, W);
+    // half bridge
+    const sw = (y0, y1, on, n) => { const m = (y0 + y1) / 2; L([[xh, y0], [xh, m - 20]]); L([[xh, m + 20], [xh, y1]]); g.circle(xh, m - 20, 4, W); g.circle(xh, m + 20, 4, W); L([[xh, m + 20], [on ? xh : xh + 20, m - 18]], on ? C.green : C.red, 5); g.text(n + (on ? ' on' : ' off'), xh + 26, m, { color: on ? C.green : C.red, bold: true }); L([[xh - 26, m - 17], [xh - 26, m + 17]], W, 2); };
+    sw(yt + 60, yhs, !lo, 'Q1'); L([[xh, yt], [xh, yt + 60]]); sw(yhs, yb, lo, 'Q2'); g.text('48 V', xh, yt - 16, { align: 'center', color: C.blue }); L([[xh - 14, yt], [xh + 14, yt]], W, 3); [[16], [10], [4]].forEach(([w], i) => L([[xh - w, yb + 6 * i], [xh + w, yb + 6 * i]])); g.circle(xh, yhs, 5, W); g.text('HS = ' + hs + ' V', xh + 14, yhs, { color: C.blue, bold: true }); g.text('HB = ' + (hs + v).toFixed(0) + ' V', xc + 8, yhb - 18, { color: C.blue, bold: true, size: 18 });
+    // current paths
+    const uo = (u - 1 + b.D) / b.D, chg = lo && VDD - VF - v > 0.02 * b.dV;
+    if (chg) g.flow([[xd, yt], [xc, yt], [xc, 185]], ph, C.red), g.flow([[xc, 196], [xc, yhs], [xh, yhs], [xh, yb]], ph, C.red);
+    if (!lo && uo < 0.3) g.flow([[xc, 185], [xc, yhb], [300, yhb], [300, yg], [xh - 26, yg]], ph, C.red), g.flow([[xh, yhs - 30], [xh, yhs], [xc, yhs], [xc, 196]], ph, C.red);
+    const say = lo ? (chg ? 'Q2 on: C_{boot} charges from V_{DD}' : 'Q2 on: C_{boot} is full') : uo < 0.3 ? 'Q1 turns on: C_{boot} gives|the gate charge' : 'Q1 on: C_{boot} floats up with HS,|the diode blocks'; say.split('|').forEach((q, i, all) => g.text(q, 20, 335 - 11 * (all.length - 1) + 22 * i, { size: 18, bold: true }));
+    g.text('Q_g = 50 nC, R_{boot} = 10 Ω, f = 100 kHz', 20, 368, { size: 16, color: C.grey });
+    // waveforms
+    const a = g.axes(560, 40, 385, 145, [0, 2], [0, 64], '', 'v'), cyc = (f) => (x) => f(x % 1), n = 1600; g.text('t', 975, a.Y(0) + 14, { math: true });
+    a.plot(cyc((x) => (x < 1 - b.D ? 0 : VIN)), C.ink, 2.6, 0, 1.9999, n); a.plot(cyc((x) => (x < 1 - b.D ? 0 : VIN) + b.v(x)), C.blue, 2.6, 0, 1.9999, n); g.text('HB', 952, a.Y(b.D > 0.12 ? VIN + b.v0 : 14) - 6, { color: C.blue, size: 17 }); g.text('HS', 952, a.Y(b.D > 0.12 ? VIN : 3) + 4, { size: 17 }); a.cursor(s); a.dot(s, hs + v, C.blue); a.dot(s, hs, C.ink); g.text('48', 552, a.Y(48), { size: 15, align: 'right' });
+    const lowV = Math.min(6, Math.floor(b.v0 - 0.5)), z = g.axes(560, 245, 385, 150, [0, 2], [lowV, 12.5], 't', 'v_{Cboot}'); for (let k = Math.ceil(lowV); k <= 12; k += lowV < 2 ? 4 : 2) g.text(String(k), 552, z.Y(k), { size: 15, align: 'right' });
+    g.line([z.at(0, UV), z.at(2, UV)], C.red, 1.6, [7, 5]); g.text('driver shuts down below 8 V (UVLO)', z.X(2), z.Y(UV) + (b.v0 < UV ? -14 : 14), { size: 15, color: C.red, align: 'right' }); g.line([z.at(0, VDD - VF), z.at(2, VDD - VF)], C.grey, 1.4, [4, 4]); g.text('V_{DD} − V_F', z.X(2), z.Y(VDD - VF) - 13, { size: 15, color: C.grey, align: 'right' });
+    z.plot(cyc(b.v), C.blue, 3, 0, 1.9999, n); z.cursor(s); z.dot(s, v, C.blue);
+  },
+  info: (p) => { const b = boot(p); return `Droop per cycle Q/C = <b>${b.dV.toFixed(2)} V</b>. Charging time (1 − D)T = <b>${(b.tc / 1000).toFixed(1)} µs</b>, time constant R<sub>boot</sub>C<sub>boot</sub> = <b>${(b.tau / 1000).toFixed(2)} µs</b>. Lowest voltage <b style="color:${b.v0 < UV ? '#cf0a2c' : '#2e7d32'}">${b.v0.toFixed(1)} V</b>`; },
+});
+</script>
+</body>
+</html>

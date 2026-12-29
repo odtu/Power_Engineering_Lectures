@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoist: one working cycle through the four quadrants</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a05_parts.js"></script>
+<script>
+// drum radius r, load mass m, counterweight mc. Positive = hoisting. T = (m − mc) g r + J dw/dt + B w
+const r = .5, G = 9.81, Jd = 200, B = 60, wm = 4, S = [[0, 1], [1, 3], [4, 1], [5, 1], [6, 1], [7, 3], [10, 1], [11, 1]], CY = 12;
+const speed = (u, ta) => { const T = 12, s = u * T / CY, h = (x) => (x < ta ? x / ta : x < 5 - ta ? 1 : x < 5 ? (5 - x) / ta : 0), acc = (x) => (x < ta ? 1 / ta : x < 5 - ta ? 0 : x < 5 ? -1 / ta : 0); return s < 6 ? [wm * h(s), wm * acc(s)] : [-wm * h(s - 6), -wm * acc(s - 6)]; };
+const pos = (u, ta) => { let z = 0; const n = 240; for (let i = 0; i < n * u / CY; i++) z += speed((i + .5) * CY / n, ta)[0] * CY / n; return z; };
+const torque = (u, p) => { const [w, a] = speed(u, p.ta); return (p.m - p.mc) * G * r + (Jd + (p.m + p.mc) * r * r) * a + B * w; };
+const Q = ['', '1: hoisting', '2: braking', '3: power lowering', '4: braking (overhauling)'], quad = (T, w) => (Math.abs(w) < .02 ? 0 : w > 0 ? (T >= 0 ? 1 : 2) : T < 0 ? 3 : 4);
+Anim({
+  w: 1000, h: 420,
+  controls: { m: ['Load', 0, 1000, 50, 800, ' kg'], mc: ['Counterweight', 0, 1000, 50, 0, ' kg'], ta: ['Acceleration time', .4, 2, .1, 1, ' s'] },
+  draw(g, t, p) {
+    const { C } = g, k = Parts(g), u = (t * .8) % CY, [w] = speed(u, p.ta), T = torque(u, p), P = T * w, q = quad(T, w), z = pos(u, p.ta), zm = pos(6, p.ta), th = z, cx = 135, cy = 104, R = 46;
+    // hoist: the rope of the load hangs on the right, so hoisting turns the drum anticlockwise
+    const yl = 335 - 180 * z / zm, yc = 155 + 180 * z / zm, sz = 13 + 15 * Math.cbrt(p.m / 1000), sq = 13 + 15 * Math.cbrt(p.mc / 1000);
+    g.line([[30, 10], [240, 10]], C.ink, 4); g.line([[cx, 10], [cx, cy]], C.ink, 4); g.line([[cx + R, cy], [cx + R, yl]], C.ink, 2.5); g.poly([[cx + R - sz, yl], [cx + R + sz, yl], [cx + R + sz, yl + 1.5 * sz], [cx + R - sz, yl + 1.5 * sz]], C.blue, C.ink); if (p.mc) { g.line([[cx - R, cy], [cx - R, yc]], C.ink, 2.5); g.poly([[cx - R - sq, yc], [cx - R + sq, yc], [cx - R + sq, yc + 1.5 * sq], [cx - R - sq, yc + 1.5 * sq]], C.grey, C.ink); }
+    g.circle(cx, cy, R, C.steel, C.ink, 2.5); for (let i = 0; i < 3; i++) g.line([[cx + 38 * Math.cos(th + i * 2.094), cy - 38 * Math.sin(th + i * 2.094)], [cx, cy]], C.grey, 3); g.circle(cx, cy, 6, C.ink); g.line([[30, 385], [240, 385]], C.grey, 3);
+    const Tm = 8000, up = Math.PI / 2, tr = (x, rr, col, max) => { const s = Math.max(-1, Math.min(1, x / max)); if (Math.abs(s) > .02) k.turn(cx, cy, rr, up - Math.sign(s) * .3, up - Math.sign(s) * .3 + s * 1.0 + Math.sign(s) * .35, col, 4.5); }; tr(w, R + 13, C.blue, wm); tr(T, R + 34, C.red, 6000);
+    g.text('T', cx + 92, 40, { math: true, size: 24, color: C.red }); g.text('ω', cx + 92, 70, { math: true, size: 24, color: C.blue }); if (Math.abs(w) > .05) g.arrow(cx + R + 45, yl + 12 + 22 * Math.sign(w), cx + R + 45, yl + 12 - 22 * Math.sign(w), C.blue, 3);
+    // power flow
+    const s = Math.min(1, Math.abs(P) / 20000); if (Math.abs(P) > 60) { const len = 26 + 60 * s; P > 0 ? g.arrow(262, 218, 262, 218 - len, C.green, 6) : g.arrow(262, 218 - len, 262, 218, C.orange, 6); } g.text(P > 60 ? 'motoring' : P < -60 ? 'generating' : '', 278, 180, { size: 18, color: P > 0 ? C.green : C.orange }); g.text(`P = ${(P / 1000).toFixed(1).replace('-', '−')} kW`, 278, 206, { size: 18 });
+    // T-omega plane
+    const X = 385, W = 300, A = [X + W / 2, 200], fx = (v) => A[0] + Math.max(-1, Math.min(1, v / Tm)) * W / 2, fy = (v) => A[1] - v / 5 * 160, cell = { 1: [A[0], 40], 2: [X, 40], 3: [X, 200], 4: [A[0], 200] }; if (q) { const [a, b] = cell[q]; g.poly([[a, b], [a + W / 2, b], [a + W / 2, b + 160], [a, b + 160]], q % 2 ? 'rgba(46,125,50,.13)' : 'rgba(217,119,6,.16)'); }
+    g.arrow(X - 5, A[1], X + W + 14, A[1], C.ink, 1.5); g.arrow(A[0], 365, A[0], 26, C.ink, 1.5); g.text('T', X + W + 22, A[1] + 16, { math: true, size: 22, color: C.red }); g.text('ω', A[0] - 16, 28, { math: true, size: 22, color: C.blue, align: 'right' });
+    const path = []; for (let i = 0; i <= 480; i++) { const v = i / 480 * CY * .99999; path.push([fx(torque(v, p)), fy(speed(v, p.ta)[0])]); } g.line(path, C.light, 2.5); g.circle(fx(T), fy(w), 9, C.ink, '#fff', 2.5);
+    for (const [n, x, y, s1, s2] of [[1, X + W - 4, 52, '1', 'hoisting'], [2, X + 4, 52, '2', 'braking'], [3, X + 4, 350, '3', 'power lowering'], [4, X + W - 4, 350, '4', 'overhauling']]) g.text(s1 + '  ' + s2, x, y, { size: 17, align: n === 1 || n === 4 ? 'right' : 'left', bold: q === n, color: q === n ? C.ink : C.grey });
+    // time curves
+    const a = g.axes(745, 40, 220, 75, [0, CY], [-5, 5], '', 'ω'), b = g.axes(745, 165, 220, 75, [0, CY], [-9, 9], '', 'T'), c = g.axes(745, 290, 220, 75, [0, CY], [-30, 30], 't', 'P'), clip = (v, m) => Math.max(-m, Math.min(m, v)); a.plot((x) => speed(x % CY, p.ta)[0], C.blue); b.plot((x) => clip(torque(x % CY, p) / 1000, 9), C.red, 2.6, 0, CY, 900); c.plot((x) => clip(torque(x % CY, p) * speed(x % CY, p.ta)[0] / 1000, 30), C.green, 2.6, 0, CY, 900); [a, b, c].forEach((z1) => z1.cursor(u)); a.dot(u, w, C.blue); b.dot(u, clip(T / 1000, 9), C.red); c.dot(u, clip(P / 1000, 30), C.green);
+  },
+  info: (p) => { const T0 = (p.m - p.mc) * G * r; return `Torque to hold the load: <b>${(T0 / 1000).toFixed(1).replace('-', '−')} kN·m</b>. ` + (T0 > 2500 ? 'A heavy load works in quadrants 1 and 4: lowering returns energy. Take some load off, or add a counterweight.' : T0 < -500 ? 'The counterweight is heavier: hoisting returns energy, lowering needs power (quadrants 2 and 3).' : 'With a small net load the torque changes its sign: the drive passes through all four quadrants.'); },
+});
+</script>
+</body>
+</html>

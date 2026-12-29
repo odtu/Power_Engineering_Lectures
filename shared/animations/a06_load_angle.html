@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotor locked to the rotating field</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// δ = angle of the rotor ahead of the resultant field. Swing equation: δ'' = k (T_shaft − T_e) − d δ', T_e = I_f sin δ + ρ sin 2δ. Shaft torque > 0: turbine drives, < 0: load brakes.
+const PI = Math.PI, TAU = 2 * PI, st = { d: .4, w: 0, t: 0 };
+const mix = (c, a) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * a + parseInt('#d9dde3'.slice(i, i + 2), 16) * (1 - a)).toString(16).padStart(2, '0')).join('');
+const Te = (d, p) => p.If * Math.sin(d) + (p.rotor === 'sal' ? .3 * Math.sin(2 * d) : 0), wrap = (d) => ((d + PI) % TAU + TAU) % TAU - PI;
+const peak = (p) => { let m = 0; for (let i = 0; i < 180; i++) m = Math.max(m, Te(i * PI / 180, p)); return m; };
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { T: ['Shaft torque', -1.5, 1.5, .05, .5, ''], If: ['Field current I<sub>f</sub>', .4, 1.4, .1, 1, ''], rotor: { label: 'Rotor', options: { cyl: 'cylindrical', sal: 'salient' }, value: 'cyl' } },
+  draw(g, t, p) {
+    let dt = Math.max(0, Math.min(.2, t - st.t)); st.t = t;
+    for (let i = 0; i < 20; i++) { const h = dt / 20; st.w += h * (9 * (p.T - Te(st.d, p)) - 1.6 * st.w); st.w = Math.max(-9, Math.min(9, st.w)); st.d += h * st.w; }
+    const { C, ctx } = g, cx = 215, cy = 214, R = 198, r = 150, fa = PI / 2 + .8 * t, ra = fa + st.d, d = wrap(st.d);
+    // stator with the poles of the rotating field on its inner face (S pole of the stator faces the rotor's N)
+    g.circle(cx, cy, R, C.steel, C.ink);
+    for (const [q, col] of [[0, C.blue], [PI, C.red]]) for (let i = -9; i < 9; i++) { const a0 = fa + q + i * PI / 20, a1 = a0 + PI / 20 + .01; ctx.beginPath(); ctx.arc(cx, cy, 174, -a0, -a1, true); ctx.strokeStyle = mix(col, .75 * Math.max(0, Math.cos((i + .5) * PI / 20))); ctx.lineWidth = 46; ctx.lineCap = 'butt'; ctx.stroke(); }
+    g.circle(cx, cy, R, null, C.ink); g.circle(cx, cy, r, '#fff', C.ink);
+    const at = (x, y) => [cx + x * Math.cos(ra) - y * Math.sin(ra), cy - x * Math.sin(ra) - y * Math.cos(ra)];
+    if (p.rotor === 'sal') { const pole = []; for (const s of [1, -1]) { pole.push(at(0, -40 * s), at(98 * s, -40 * s), at(108 * s, -84 * s)); for (let i = 0; i <= 14; i++) { const w = -.64 + 1.28 * i / 14; pole.push(at(s * 137 * Math.cos(w), s * 137 * Math.sin(w))); } pole.push(at(108 * s, 84 * s), at(98 * s, 40 * s), at(0, 40 * s)); } g.poly(pole, '#dfe3e9', C.ink); for (const x of [62, -62]) for (const y of [-1, 1]) g.wire(...at(x, y * 54), 11, -y, C.ink); }
+    else { g.circle(cx, cy, 137, '#dfe3e9', C.ink); for (const y of [-1, 1]) for (let k = -2; k <= 2; k++) { const q = y * PI / 2 + k * .27; g.wire(...at(118 * Math.cos(q), 118 * Math.sin(q)), 11, -y, C.ink); } }
+    g.text('N', ...at(108, 22), { bold: true, color: C.red, align: 'center', size: 22 }); g.text('S', ...at(-108, 22), { bold: true, color: C.blue, align: 'center', size: 22 });
+    g.arrow(cx, cy, cx + 132 * Math.cos(fa), cy - 132 * Math.sin(fa), C.blue, 5); g.arrow(cx, cy, ...at(108, 0), C.red, 5); g.arc(cx, cy, 52, fa, fa + d, C.ink, 2); if (Math.abs(d) > .2) g.text('δ', cx + 68 * Math.cos(fa + d / 2), cy - 68 * Math.sin(fa + d / 2), { math: true, size: 23, align: 'center' });
+    const a = g.axes(520, 40, 430, 330, [-180, 180], [-1.75, 1.75], 'δ', 'T');
+    ctx.globalAlpha = .09; g.poly([a.at(0, 0), a.at(180, 0), a.at(180, 1.75), a.at(0, 1.75)], C.green); g.poly([a.at(0, 0), a.at(-180, 0), a.at(-180, -1.75), a.at(0, -1.75)], C.purple); ctx.globalAlpha = 1;
+    g.line([a.at(0, -1.75), a.at(0, 1.75)], C.light, 1.4); a.plot((x) => Te(x * PI / 180, p), C.ink, 3); g.line([a.at(-180, p.T), a.at(180, p.T)], C.orange, 2, [7, 5]); g.text('shaft torque', p.T >= 0 ? 530 : 945, a.Y(p.T) + (p.T >= 0 ? -13 : 15), { color: C.orange, size: 17, align: p.T >= 0 ? 'left' : 'right' });
+    a.dot(d * 180 / PI, Te(st.d, p), C.red); for (const q of [-180, -90, 90, 180]) a.tick(q, String(q).replace('-', '−') + '°'); g.text('Generator', a.X(128), a.Y(1.6), { size: 19, align: 'center', color: C.green }); g.text('Motor', a.X(-128), a.Y(-1.6), { size: 19, align: 'center', color: C.purple });
+    g.text('blue: resultant field Φ_R', 520, 412, { color: C.blue, size: 17 }); g.text('red: rotor field Φ_f', 735, 412, { color: C.red, size: 17 });
+  },
+  info: (p) => { const m = peak(p), out = Math.abs(p.T) > m, d = wrap(st.d) * 180 / PI; return out ? `Shaft torque ${Math.abs(p.T).toFixed(2)} &gt; maximum torque ${m.toFixed(2)}: <b>the rotor loses synchronism</b> and slips past the field. Reduce the torque and it locks again.` : `δ = <b>${Math.abs(d) < .5 ? 0 : d.toFixed(0).replace('-', '−')}°</b>, maximum torque ${m.toFixed(2)}. ${Math.abs(p.T) < .03 ? 'No torque: the rotor sits on the field.' : p.T > 0 ? 'The turbine pushes the rotor ahead of the field: generator.' : 'The load holds the rotor behind the field: motor.'}`; },
+});
+</script>
+</body>
+</html>

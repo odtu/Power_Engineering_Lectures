@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass, spring and damper</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// M x'' + B x' + k x = f, released at x = 1 (f = 0) or from rest with a constant force f = k (final position 1)
+const sys = (p) => { const wn = Math.sqrt(p.k / p.M), z = p.B / (2 * Math.sqrt(p.k * p.M)); return { wn, z }; };
+const free = (t, p) => { const { wn, z } = sys(p), a = z * wn; if (Math.abs(z - 1) < 1e-3) return (1 + wn * t) * Math.exp(-wn * t); if (z < 1) { const w = wn * Math.sqrt(1 - z * z); return Math.exp(-a * t) * (Math.cos(w * t) + a / w * Math.sin(w * t)); } const w = wn * Math.sqrt(z * z - 1); return Math.exp(-a * t) * (Math.cosh(w * t) + a / w * Math.sinh(w * t)); };
+Anim({
+  w: 1000, h: 420, speed: 1,
+  controls: { M: ['M', .5, 4, .1, 1, ' kg'], B: ['B', 0, 12, .1, .8, ' Ns/m'], k: ['k', 1, 20, .5, 9, ' N/m'], mode: { label: '', options: { free: 'Release', step: 'Constant force' }, value: 'free' } },
+  draw(g, t, p) {
+    const { C } = g, T = 10, u = t % T, x = (s) => p.mode === 'free' ? free(s, p) : 1 - free(s, p), X = 268 + 62 * x(u), y = 200, s = 44 + 9 * p.M, wall = 40;
+    for (let i = 0; i < 9; i++) g.line([[wall, 120 + 20 * i], [wall - 14, 132 + 20 * i]], C.grey, 1.6); g.line([[wall, 112], [wall, 300]], C.ink, 3); g.line([[wall, y + s / 2 + 2], [440, y + s / 2 + 2]], C.ink, 2);
+    const x0 = X - s / 2, ys = y - s / 4, yd = y + s / 4, z = [[wall, ys], [wall + 18, ys]], n = 9, L = x0 - wall - 36; for (let i = 0; i < n; i++) z.push([wall + 18 + L * (i + .5) / n, ys + (i % 2 ? 11 : -11)]); z.push([x0 - 18, ys], [x0, ys]); g.line(z, C.green, 2.8);
+    g.line([[wall, yd], [120, yd]], C.blue, 2.8); g.line([[180, yd - 12], [120, yd - 12], [120, yd + 12], [180, yd + 12]], C.blue, 2.8); const pi = Math.max(128, Math.min(174, 150 + .35 * (X - 299))); g.line([[pi, yd - 9], [pi, yd + 9]], C.blue, 5); g.line([[pi, yd], [x0, yd]], C.blue, 2.8);
+    g.poly([[x0, y - s / 2], [x0 + s, y - s / 2], [x0 + s, y + s / 2], [x0, y + s / 2]], '#e8c9a4', C.ink); g.text('M', X, y, { math: true, align: 'center', size: 24 }); g.text('k', 105, ys - 28, { math: true, color: C.green, size: 23 }); g.text('B', 145, yd + 32, { math: true, color: C.blue, size: 23 });
+    g.line([[268, 78], [268, 128]], C.light, 1.4, [4, 4]); g.text('x = 0', 268, 64, { align: 'center', size: 17 }); g.arrow(268, 104, X, 104, C.red, 3); if (p.mode === 'step') { g.arrow(x0 + s, y, x0 + s + 52, y, C.orange, 4); g.text('f', x0 + s + 60, y - 16, { math: true, color: C.orange, size: 23 }); }
+    const a = g.axes(540, 40, 410, 310, [0, T], [-1.05, 2.05], 't (s)', 'x'); if (p.mode === 'step') { g.line([a.at(0, 1), a.at(T, 1)], C.grey, 1.2, [5, 5]); g.text('f / k', a.X(T) + 6, a.Y(1), { math: true, size: 17 }); }
+    a.plot(x, C.light, 2); a.plot(x, C.red, 3, 0, Math.max(u, .01)); a.dot(u, x(u), C.red); for (const q of [2, 4, 6, 8]) a.tick(q, q);
+  },
+  info: (p) => { const { wn, z } = sys(p); return `Undamped frequency √(k/M) = <b>${wn.toFixed(2)} rad/s</b>, damping ratio B / 2√(kM) = <b>${z.toFixed(2)}</b>: ${z < .001 ? 'no damping, the energy moves between spring and mass for ever' : z < .995 ? 'underdamped, it oscillates' : z < 1.005 ? 'critically damped' : 'overdamped, no overshoot'}.`; },
+});
+</script>
+</body>
+</html>

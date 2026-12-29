@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque in Induction Motors — EE362</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE362" data-cname="Electromechanical Energy Conversion-II" data-topic="Torque in Induction Motors" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE362</div>
+    <div class="cname">Electromechanical Energy Conversion-II</div>
+    <div class="topic">Torque in Induction Motors</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee362">keysan.me/ee362</a></span></div>
+</section>
+
+<section class="slide" data-title="Mechanical Power">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Mechanical Power</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Linear Motion</p>
+      <h3>Power(W) = Force (N) x Speed (m/s)</h3>
+      <p class="t2" data-step="1">Rotational Motion</p>
+      <p class="t1" data-step="2">Power(W) = Torque (Nm) x Rotational Speed (rad/s)</p>
+      <p class="t1" data-step="2"><span class="tex">P = T \omega</span> <span class="tex">\rightarrow T = \dfrac{P}{\omega}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Power is force times speed. For rotation, force becomes torque and speed becomes angular speed. The speed must be in rad/s: <span class="tex">\omega = 2\pi n/60</span>.</p>
+    <p>Example: 30 kW at 1455 rpm. <span class="tex">\omega = 152.4</span> rad/s and <span class="tex">T = 30000/152.4 = 197</span> Nm.</p>
+    <p>The same power can come from a high torque at low speed or a low torque at high speed. The size of a motor depends mainly on its torque, because torque needs flux and current. That is why a fast motor with a gearbox can be smaller than a slow one with the same power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Mechanical Power">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Mechanical Power</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Can you guess a few applications that require high start-up torque?</p>
+      <p class="t1" data-step="1"><b>Electric Cars:</b> <span data-step="2"><a href="https://www.ultimatespecs.com/car-specs/BMW/M10167/i3" target="_blank" rel="noopener">BMW i3</a></span> </p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="https://cdn.motor1.com/images/mgl/eAoeM/s1/2018-bmw-i3.jpg" alt="Mechanical Power" style="--w:100%"><a class="credit" href="https://cdn.motor1.com/images/mgl/eAoeM/s1/2018-bmw-i3.jpg" target="_blank" rel="noopener">cdn.motor1.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Loads that need a high torque from standstill: cranes and lifts, conveyors with material on them, crushers and mills, compressors, trains and cars.</p>
+    <p>Fans and centrifugal pumps are the opposite. Their torque grows with the square of the speed, so they need little at the start.</p>
+    <p>A combustion engine gives no torque at standstill and needs a clutch. An electric motor gives its full torque at zero speed, which makes electric cars quick in the first metres.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Start-up Torque">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Start-up Torque</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/bmw_i3_specs.svg" alt="Start-up Torque" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">For curious students: <a href="https://www.press.bmwgroup.com/global/article/attachment/T0284828EN/421721/Specifications_BMW_i3_(120_Ah)_BMW_i3s_(120_Ah).pdf" target="_blank" rel="noopener">BMW i3 Specs</a>,</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The line to look at is <strong>Torque / at: 250 Nm at 0 rpm</strong>. The motor delivers its maximum torque from standstill.</p>
+    <p>Check the table: 125 kW at the corner speed of the next slide, 4775 rpm or 500 rad/s, is exactly 250 Nm. The rated (continuous) output of 75 kW is lower than the maximum of 125 kW. The peak is possible only for a short time, until the motor becomes too hot.</p>
+    <p>This motor is a hybrid synchronous machine with magnets and reluctance torque, not an induction motor. It serves as an example of the importance of starting torque.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Importance of Start-up Torque: BMW i3 vs WV Golf GTI">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Importance of Start-up Torque: <a href="https://www.youtube.com/watch?v=jhm3Iv3tAcA" target="_blank" rel="noopener">BMW i3 vs WV Golf GTI</a></h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p>For curious students: <a href="https://www.youtube.com/watch?v=oVge8I6kxPY" target="_blank" rel="noopener">Tesla Induction Motor Teardown</a>, <a href="https://www.youtube.com/watch?v=SRUrB7ruh-8" target="_blank" rel="noopener">Tesla Model 3 and Y Motors</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/bmw_i3_torque.svg" alt="Importance of Start-up Torque: BMW i3 vs WV Golf GTI" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two regions are visible.</p>
+    <ul>
+    <li><strong>Up to 4775 rpm:</strong> the torque is constant at 250 Nm (red, left scale). The current limit of the inverter decides. The power (blue, right scale) grows with the speed up to 125 kW.</li>
+    <li><strong>Above 4775 rpm:</strong> the voltage limit is reached. The field has to be weakened, and the torque falls. The power also falls slowly, to about 84 kW at 11400 rpm.</li>
+    </ul>
+    <p>A combustion engine reaches its maximum torque only at higher speed and has to change gears. In a short race the car with the torque at zero speed wins the start, even when the other one has more power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque-Power Relation">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Torque-Power Relation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">P_{mech} = 3 I_{2}'^2 \dfrac{(1-s)}{s}r'_2</span></p>
+      <p class="t1" data-step="2"><span class="tex">T = \dfrac{P}{\omega}</span></p>
+      <p class="t1" data-step="2">What is <span class="tex">\omega</span> of the rotor?</p>
+      <p class="t1" data-step="3"><span class="tex">\omega_r</span> <span data-step="4"><span class="tex">= (1-s)\omega_s</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with the mechanical power from the previous lecture and divide by the speed of the rotor.</p>
+    <p><strong>Click 2</strong> asks for the right <span class="tex">\omega</span>. The mechanical power appears at the shaft, so its speed is the rotor speed <span class="tex">\omega_r = (1-s)\omega_s</span>, not the speed of the field. Using <span class="tex">\omega_s</span> with <span class="tex">P_{mech}</span> is a common mistake.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque-Power Relation">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Torque-Power Relation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">P_{mech} = T (1-s) \omega_s = 3 I_{2}'^2 \dfrac{(1-s)}{s}r'_2</span></p>
+      <p class="t2" data-step="1"><span class="tex">T \omega_s = 3 I_{2}'^2 \dfrac{r'_2}{s}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Write the mechanical power as torque times rotor speed on one side and with the circuit on the other. The factor <span class="tex">(1-s)</span> appears on both sides and cancels.</p>
+    <p><span class="tex d">T\omega_s = 3I_2'^2\frac{r'_2}{s} = P_{ag}</span></p>
+    <p>So the torque is proportional to the air-gap power, and the constant is the synchronous speed. This is very convenient, because <span class="tex">\omega_s</span> does not change with the load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generated Torque">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Generated Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">T = 3 I_{2}'^2 \dfrac{r'_2}{s} \dfrac{1}{\omega_s}</span> <span data-step="1">, which is equal to:</span></p>
+      <p class="t1" data-step="1"><span class="tex">T = \dfrac{P_{ag}}{\omega_s}</span> <span data-step="2">or <span class="tex">T = \dfrac{P_{mech}}{\omega_r}</span></span></p>
+      <p class="t2" data-step="3"><span class="tex">\omega_s</span> is the mechanical synchronous speed! <span class="tex">\omega_s = \dfrac{2 \pi f_e}{(p/2)}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both expressions give the same torque:</p>
+    <p><span class="tex d">T = \frac{P_{ag}}{\omega_s} = \frac{(1-s)P_{ag}}{(1-s)\omega_s} = \frac{P_{mech}}{\omega_r}</span></p>
+    <p>The pairs belong together: gap power with synchronous speed, mechanical power with rotor speed. At standstill the second form is <span class="tex">0/0</span> and useless, while the first still works. A locked motor develops torque although it does no mechanical work.</p>
+    <p><span class="tex">\omega_s</span> is the mechanical synchronous speed. For four poles and 50 Hz it is 157.1 rad/s.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generated Torque">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Generated Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">T = 3 I_{2}'^2 \dfrac{r'_2}{s} \dfrac{1}{\omega_s}</span> We know:</p>
+      <ul><li class="t2" data-step="1"> <span class="tex">\omega_s</span>, if we know <span class="tex">f_e</span> and number of poles </li>
+        <li class="t2" data-step="2"> <span class="tex">s</span>: if we know rotor speed </li>
+        <li class="t2" data-step="3"> <span class="tex">r'_2</span> from locked-rotor test </li></ul>
+      <p class="t1" data-step="4">How can we calculate <span class="tex">I'_2</span>?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the torque formula everything is known except the current.</p>
+    <ul>
+    <li><span class="tex">\omega_s</span> follows from the frequency and the number of poles.</li>
+    <li><span class="tex">s</span> follows from the measured speed.</li>
+    <li><span class="tex">r'_2</span> comes from the locked-rotor test.</li>
+    <li><span class="tex">I'_2</span> cannot be measured in a cage motor. We have to calculate it from the terminal voltage with the equivalent circuit.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="How can we calculate I'_2?">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>How can we calculate <span class="tex">I'_2</span>?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_referred_circuit.svg" alt="Equivalent circuit with the rotor referred to the stator" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Inaccurate but easy: Move parallel branch to source side </li>
+        <li class="t1" data-step="2"> More accurate: Calculate Thevenin equivalent as seen from the rotor side </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The input current <span class="tex">I_s</span> divides between the excitation branch and the rotor, so <span class="tex">I'_2</span> is not simply <span class="tex">V_1</span> over a series impedance.</p>
+    <ul>
+    <li><strong>Click 1:</strong> move the parallel branch to the terminals. Then <span class="tex">I'_2 = V_1/|R_1 + R'_2/s + j(X_1 + X'_2)|</span>. The error is a few percent, because the voltage drop of the excitation current in <span class="tex">R_1</span> and <span class="tex">X_1</span> is ignored.</li>
+    <li><strong>Click 2:</strong> replace everything to the left of <span class="tex">X'_2</span> by its Thevenin equivalent. This is exact for the given circuit and has the same simple form afterwards.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Thevenin Equivalent Circuit">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Thevenin Equivalent Circuit</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_thevenin.svg" alt="Thevenin equivalent seen from the rotor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">V_{th} = \dfrac{(R_c // jX_m)}{R_1 + jX_1 + (R_c // jX_m)}V_1</span></p>
+      <p class="t2" data-step="2"><span class="tex">Z_{th} = (R_1 + jX_1) // (R_c // jX_m)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Cut the circuit at the excitation branch and look back towards the supply.</p>
+    <ul>
+    <li><strong><span class="tex">V_{th}</span></strong> is the open-circuit voltage: a voltage divider of the stator impedance and the parallel branch.</li>
+    <li><strong><span class="tex">Z_{th} = R_{th} + jX_{th}</span></strong> is the impedance with the source replaced by a short circuit: the stator impedance in parallel with the excitation branch.</li>
+    </ul>
+    <p>For the motor of the previous exercises (<span class="tex">R_1 = 0.483</span>, <span class="tex">X_1 = 1.36</span>, <span class="tex">R_c = 1033</span>, <span class="tex">X_m = 31.5\ \Omega</span>) the values are <span class="tex">V_{th} = 398</span> V instead of 415 V, <span class="tex">R_{th} = 0.446\ \Omega</span> and <span class="tex">X_{th} = 1.31\ \Omega</span>. As <span class="tex">X_m</span> is much larger than <span class="tex">X_1</span>, both changes are only a few percent.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">T_e = \dfrac{3 V_{th}^2}{(R_{th}+\dfrac{r'_2}{s})^2 + (X_{th}+X'_2)^2}\dfrac{r'_2}{s \omega_s}</span></p>
+      <p class="t1" data-step="1">If you're in a hurry, move the parallel branch to motor terminals, which means replacing:</p>
+      <p class="t2" data-step="1"><span class="tex">V_{th} \rightarrow V_1 \quad R_{th} \rightarrow R_1 \quad X_{th} \rightarrow X_1</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The Thevenin circuit is a single loop, so the current is</p>
+    <p><span class="tex d">I'_2 = \frac{V_{th}}{\sqrt{(R_{th} + r'_2/s)^2 + (X_{th} + X'_2)^2}}</span></p>
+    <p>Put its square into <span class="tex">T = 3I_2'^2(r'_2/s)/\omega_s</span> and you have the torque as a function of the slip only.</p>
+    <p>Two facts to keep: the torque is proportional to the square of the voltage, so 10 % less voltage means 19 % less torque. And <span class="tex">V_{th}</span> is a phase voltage, hence the factor 3.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">T_e = \dfrac{3 V_{1}^2}{(R_{1}+\dfrac{r'_2}{s})^2 + (X_{1}+X'_2)^2}\dfrac{r'_2}{s \omega_s}</span></p>
+      <p class="t2"><span class="tex">V_{th} \rightarrow V_1 \quad R_{th} \rightarrow R_1 \quad X_{th} \rightarrow X_1</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the quick version with the parallel branch at the terminals. The form of the equation is the same, only <span class="tex">V_1</span>, <span class="tex">R_1</span> and <span class="tex">X_1</span> take the place of the Thevenin values.</p>
+    <p>The result is slightly too high. For the example motor <span class="tex">V_1^2/V_{th}^2 = (415/398)^2 = 1.09</span>, so the torque at small slip comes out about 8 % too large. For a first estimate this is acceptable. State which circuit you use when you solve a problem.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque Characteristics">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Torque Characteristics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Can you guess the waveform wrt rotor speed?</p>
+      <p class="t2"><span class="tex">T_e = \dfrac{3 V_{th}^2}{(R_{th}+\dfrac{r'_2}{s})^2 + (X_{th}+X'_2)^2}\dfrac{r'_2}{s \omega_s}</span></p>
+      <p class="t1"><a href="https://docs.google.com/spreadsheets/d/1YVq94hV64z6VSiN8q-v7XydcfLR3xLdcp-5GhdYZg6Y/edit?usp=sharing" target="_blank" rel="noopener">Torque Graphs</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Look at the two ends of the slip range before you draw.</p>
+    <ul>
+    <li><span class="tex">s \to 0</span>: <span class="tex">r'_2/s</span> dominates the denominator, and <span class="tex">T \approx 3V_{th}^2s/(r'_2\omega_s)</span>. A straight line that starts at zero.</li>
+    <li><span class="tex">s</span> near 1: the reactances dominate, and <span class="tex">T \approx 3V_{th}^2r'_2/(s\,\omega_s(X_{th} + X'_2)^2)</span>. A hyperbola.</li>
+    </ul>
+    <p>Between a rising line and a falling hyperbola there must be a maximum. Then turn the picture around: <span class="tex">s = 1</span> is standstill on the left, and <span class="tex">s = 0</span> is synchronous speed on the right.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Typical Torque Curve of an Induction Motor">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Typical Torque Curve of an Induction Motor</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/induction_torque_plot.svg" alt="Typical Torque Curve of an Induction Motor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the curve from left to right, as the motor starts.</p>
+    <ul>
+    <li><strong>Starting torque</strong> at zero speed. It must be larger than the load torque, or the motor will not move.</li>
+    <li><strong>Breakdown torque</strong> <span class="tex">T_{max}</span>: the largest torque, typically 2 to 3 times the full-load torque.</li>
+    <li><strong>Normal operation region:</strong> the steep part between no-load and full load. The speed changes by only a few percent.</li>
+    <li><strong>Synchronous speed</strong> <span class="tex">n_s</span>: zero torque. The no-load speed is slightly lower because of friction.</li>
+    </ul>
+    <p>The steep part is stable. If the load increases, the speed falls a little and the torque rises to a new balance. If the load exceeds <span class="tex">T_{max}</span>, the motor stalls, and the large current will overheat it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque characteristics">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Torque characteristics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><b>For small values of slip:</b> <span data-step="1">Torque is proportional to slip</span> </p>
+      <p class="t1" data-step="2"><b>For large values of slip:</b> <span data-step="3">Torque is inversely proportional to slip</span> </p>
+      <p class="t1" data-step="4">Rated slip is usually smaller than 0.05</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Small slip:</strong> the rotor frequency is very low, so the leakage reactance hardly matters. The current is proportional to <span class="tex">s</span> and in phase with the voltage, so torque is proportional to slip.</p>
+    <p><strong>Large slip:</strong> the reactance dominates and the current is almost constant and lags strongly. The torque follows <span class="tex">r'_2/s</span> and falls with growing slip.</p>
+    <p><strong>Click 4:</strong> the rated point is on the straight part. This allows a quick estimate: at half load the slip is about half of the rated slip.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Start-up Torque">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Start-up Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Substitute s=1 in the torque equation</h3>
+      <p class="t2" data-step="1"><span class="tex">T_{start} = \dfrac{3 V_{th}^2}{(R_{th}+r'_2)^2 + (X_{th}+X'_2)^2}\dfrac{r'_2}{\omega_s}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Set <span class="tex">s = 1</span>, because the rotor does not turn yet:</p>
+    <p><span class="tex d">T_{start} = \frac{3V_{th}^2}{\omega_s}\,\frac{r'_2}{(R_{th} + r'_2)^2 + (X_{th} + X'_2)^2}</span></p>
+    <p>As long as <span class="tex">r'_2</span> is smaller than the leakage reactance, a larger rotor resistance gives more starting torque and less starting current at the same time. This is the reason for external resistors in wound rotor motors.</p>
+    <p>For the example motor with four poles assumed, <span class="tex">T_{start} \approx 220</span> Nm and <span class="tex">T_{max} \approx 479</span> Nm, compared with a rated torque of about 200 Nm.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Round #2">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Round #2</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1"><a href="https://youtu.be/r4CnSS4OG4A?t=34s" target="_blank" rel="noopener">Tesla Model S P85D  vs Lamborghini LP570-4 Super Trofeo</a></p>
+      <p class="t3" data-step="1"><a href="https://youtu.be/5Rj4Av2ddsY?t=1m3s" target="_blank" rel="noopener">Tesla P100D vs Lamborghini Hurcan</a></p>
+      <p class="t3" data-step="1">More info: <a href="http://www.roadandtrack.com/new-cars/videos/a32342/the-tesla-model-s-p100d-ludicrous-plus-can-do-0-60-in-239/" target="_blank" rel="noopener">Tesla ModelS P100D 0-100 km in 2.4 seconds</a>, <a href="https://chargedevs.com/newswire/elon-musk-cooling-not-power-to-weight-ratio-is-the-challenge-with-ac-induction-motors/" target="_blank" rel="noopener">Tesla Induction Motor Info</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://www.dsf.my/wp-content/uploads/2014/03/Lamborghini-BlancpainSuper-Trofeo-Race-Series8.jpg" alt="Round #2" style="--w:100%"><a class="credit" href="http://www.dsf.my/wp-content/uploads/2014/03/Lamborghini-BlancpainSuper-Trofeo-Race-Series8.jpg" target="_blank" rel="noopener">dsf.my</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A second race with the same lesson. The electric car has its full torque from the first moment, and its electronics control the torque within milliseconds, so the tyres stay at the limit of their grip. The racing car has a higher top speed and wins on a longer distance.</p>
+    <p>Tesla used induction motors in these Model S cars. The high starting torque does not come from a direct connection to a fixed frequency. The inverter starts with a very low frequency, so the motor always works on the steep part of its curve, with a small slip and a high torque per ampere.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Maximum Torque Point">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Maximum Torque Point</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_torque_speed.svg" alt="Torque-speed curve with stall, pull-out and synchronous points" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">T_e = \dfrac{3 V_{th}^2}{(R_{th}+\dfrac{r'_2}{s})^2 + (X_{th}+X'_2)^2}\dfrac{r'_2}{s \omega_s}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The figure uses other names for the same points: stall torque for the starting torque and breakover or pull-out torque for the maximum.</p>
+    <p>To find the maximum you could set the derivative <span class="tex">dT/ds</span> to zero. It is quicker to notice that the slip appears only as <span class="tex">r'_2/s</span>. Call it <span class="tex">R</span> and ask for which <span class="tex">R</span> the torque is largest. The next two slides answer this with a theorem from circuit theory.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Maximum Torque Point">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Maximum Torque Point</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_thevenin.svg" alt="Thevenin equivalent seen from the rotor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">T_e = \dfrac{P_{ag}}{\omega_s}</span></p>
+      <p class="t2">Maximum torque point = Maximum airgap power point</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The torque is <span class="tex">P_{ag}/\omega_s</span> and <span class="tex">\omega_s</span> is constant. So the torque is largest exactly when the power in the resistor <span class="tex">r'_2/s</span> is largest.</p>
+    <p>The question becomes a circuit problem: a source <span class="tex">V_{th}</span> with the impedance <span class="tex">R_{th} + j(X_{th} + X'_2)</span> feeds a variable resistor. Which resistance receives the most power?</p>
+    <p>Do not confuse this point with the maximum of the mechanical power or of the efficiency. They occur at a smaller slip.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Maximum Torque Point">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Maximum Torque Point</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_thevenin.svg" alt="Thevenin equivalent seen from the rotor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">What is the condition for maximum airgap Power?</p>
+      <p class="t2" data-step="1">Maximum Power Transfer Theorem: <span class="tex">\dfrac{r'_2}{s}= \sqrt{R_{th}^2+ (X_{th}+X'_2)^2}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>If the load is a pure resistor, it receives the most power when its value equals the magnitude of the source impedance:</p>
+    <p><span class="tex d">\frac{r'_2}{s} = \sqrt{R_{th}^2 + (X_{th} + X'_2)^2}</span></p>
+    <p><span class="tex">X'_2</span> counts as part of the source, because it is fixed and we vary only the resistor. The famous rule of the conjugate impedance does not apply here, since we cannot choose a reactance.</p>
+    <p>To prove it, write <span class="tex">P = V^2R/((R_{th} + R)^2 + X^2)</span> and set <span class="tex">dP/dR = 0</span>. You get <span class="tex">R^2 = R_{th}^2 + X^2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Slip for maximum torque">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Slip for maximum torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">s_{maxT}= \dfrac{r'_2}{\sqrt{R_{th}^2+ (X_{th}+X'_2)^2}}</span></p>
+      <h3 data-step="1">Maximum Torque (substitute s)</h3>
+      <p class="t2" data-step="1"><span class="tex">T_{max} = 3 \dfrac{ 0.5 V_{th}^2}{\omega_s}\dfrac{1}{(R_{th}+\sqrt{R_{th}^2 + (X_{th}+X'_2)^2}}</span></p>
+      <p class="t2" data-step="1">Notice that <span class="tex">s_{maxT}</span> depends on <span class="tex">r'_2</span> but <span class="tex">T_{max}</span> doesn't.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Solve the condition for the slip. Then insert it into the torque equation to get the maximum:</p>
+    <p><span class="tex d">T_{max} = \frac{3}{2}\,\frac{V_{th}^2}{\omega_s}\,\frac{1}{R_{th} + \sqrt{R_{th}^2 + (X_{th} + X'_2)^2}}</span></p>
+    <ul>
+    <li><span class="tex">s_{maxT}</span> is proportional to <span class="tex">r'_2</span>. <span class="tex">T_{max}</span> does not contain <span class="tex">r'_2</span> at all.</li>
+    <li>So the rotor resistance shifts the peak along the speed axis without changing its height. With enough resistance the peak lies at standstill.</li>
+    <li>Small leakage reactances give a high breakdown torque.</li>
+    </ul>
+    <p>For the example motor <span class="tex">s_{maxT} = 0.596/\sqrt{0.446^2 + 2.667^2} = 0.22</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque-Speed Curve, live">
+  <div class="sh"><div><div class="kicker"><b>Torque in Induction Motors</b></div><h2>Torque-Speed Curve, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a07_torque_speed.html?embed" title="Torque-Speed Curve" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The motor starts from rest again and again. The orange arrow is the difference between motor torque and load torque. It accelerates the rotor, and it is zero at the operating point.</p>
+    <ul>
+    <li><strong>Rotor resistance:</strong> the peak moves to the left at constant height. The starting torque grows, but the final slip becomes larger, which means more rotor loss. The grey curve is the original motor.</li>
+    <li><strong>Voltage:</strong> at 70 % the whole curve shrinks to 49 %.</li>
+    <li><strong>Load torque:</strong> raise it above the starting torque and the motor does not move. Raise it while the motor runs: it holds until <span class="tex">T_{max}</span> and then stalls.</li>
+    <li><strong>Supply off:</strong> the load brakes the rotor to standstill.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE362 · Torque in Induction Motors</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee362_induction_motor_torque_curve.html">keysan.me/presentations/ee362_induction_motor_torque_curve.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE362 Electromechanical Energy Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

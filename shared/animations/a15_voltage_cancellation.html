@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage cancellation: two square waves and a phase shift</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const D = Math.PI / 180, on = (u, a) => ((((u - a) % 360) + 360) % 360 < 180 ? 1 : 0);
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { al: ['Overlap angle α', 0, 175, 1, 30, '°'] },
+  draw(g, t, p) {
+    const { C } = g, u0 = (45 * t) % 360, sh = 180 - p.al, A = (u) => on(u, 0), B = (u) => on(u, sh), rows = [[30, 80, [0, 1], A, 'v_{AN}', C.a], [160, 80, [0, 1], B, 'v_{BN}', C.blue], [290, 120, [-1, 1], (u) => A(u) - B(u), 'v_o', C.ink]];
+    for (const [y, h, r, f, n, c] of rows) {
+      const a = g.axes(70, y, 470, h, [0, 540], r, 'ωt', ''), e = [...new Set([0, 180, 360, 540, sh, sh + 180, sh + 360, sh - 180].filter((x) => x >= 0 && x <= 540))].sort((x, y) => x - y), q = [];
+      for (let i = 0; i + 1 < e.length; i++) { const v = f((e[i] + e[i + 1]) / 2); q.push(a.at(e[i], v), a.at(e[i + 1], v)); } if (r[0] < 0) { a.plot((u) => 4 / Math.PI * Math.cos(p.al / 2 * D) * Math.sin((u + p.al / 2) * D), C.orange, 2, 0, 540); }
+      g.line(q, c, 3); a.cursor(u0); a.dot(u0, f(u0), c); g.text(n, 62, y + (r[0] < 0 ? 6 : 4), { math: true, size: 21, align: 'right', color: c }); if (r[0] < 0) for (const k of [180, 360, 540]) a.tick(k, k + '°');
+    }
+    const f = g.axes(630, 50, 330, 300, [0, 14.5], [0, 1.05], '', ''); for (const y of [.5, 1]) { g.line([f.at(0, y), f.at(14, y)], C.soft, 1.4); g.text(y.toFixed(1), 622, f.Y(y), { size: 16, align: 'right' }); }
+    const bar = (h, v, c) => g.poly([f.at(h - .3, 0), f.at(h - .3, v), f.at(h + .3, v), f.at(h + .3, 0)], c);
+    for (let h = 1; h < 15; h += 2) { bar(h, 1 / h, C.light); bar(h, Math.abs(Math.cos(h * p.al / 2 * D)) / h, h === 1 ? C.orange : C.red); f.tick(h, '' + h); }
+    g.text('harmonics of v_o / (4V_d/π), grey: α = 0', 640, 20, { size: 18 }); g.text('harmonic order h', 795, 402, { size: 18, align: 'center' });
+  },
+  info: (p, t) => { const u = (45 * t) % 360, a = on(u, 0), b = on(u, 180 - p.al), v1 = 8 / Math.PI ** 2 * Math.cos(p.al / 2 * D) ** 2, thd = Math.sqrt(Math.max(0, (1 - p.al / 180) / v1 - 1)); return `T<sub>A${a ? '+' : '−'}</sub> and T<sub>B${b ? '+' : '−'}</sub> on: v<sub>o</sub> = <b>${a === b ? '0' : a ? '+V<sub>d</sub>' : '−V<sub>d</sub>'}</b> &nbsp; fundamental = <b>${(4 / Math.PI * Math.cos(p.al / 2 * D)).toFixed(2)}</b> V<sub>d</sub> &nbsp; THD = <b>${(100 * thd).toFixed(0)} %</b> &nbsp; h-th harmonic is zero at α = 180°/h`; },
+});
+</script>
+</body>
+</html>

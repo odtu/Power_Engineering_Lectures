@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open- and short-circuit test of a 1000 VA, 230/115 V transformer</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// complex numbers as [re, im]
+const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, add = (a, b) => [a[0] + b[0], a[1] + b[1]], sub = (a, b) => [a[0] - b[0], a[1] - b[1]], abs = (a) => Math.hypot(a[0], a[1]);
+const Rc = 1763, Xm = 534, Z1 = [.279, 1.064], Z2 = [.279, 1.064], Yp = [1 / Rc, -1 / Xm], In = 1000 / 230;   // measured parameters, the series branch shared equally
+function solve(p) {
+  const V = 230 * p.v / 100, Zs = p.test === 'open' ? [1e9, 0] : Z2, Zp = div([1, 0], add(Yp, div([1, 0], Zs))), I = div([V, 0], add(Z1, Zp)), E = mul(I, Zp), I2 = div(E, Zs), I0 = sub(I, I2);
+  return { V, I: abs(I), I2: abs(I2), I0: abs(I0), P: V * I[0], core: abs(E) ** 2 / Rc, cu: abs(I) ** 2 * Z1[0] + (p.test === 'open' ? 0 : abs(I2) ** 2 * Z2[0]) };
+}
+let ph1 = 0, ph2 = 0, ph0 = 0, last = 0;
+const f = (x) => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x >= .995 ? x.toFixed(2) : x.toFixed(3);
+Anim({
+  w: 1000, h: 420, controls: { test: { label: 'Test', options: { open: 'Open circuit', short: 'Short circuit' }, value: 'open' }, v: ['Applied voltage', 0, 110, .25, 100, ' %'] },
+  draw(g, t, p) {
+    const { C } = g, s = solve(p), y0 = 90, y1 = 330, hot = s.I > 1.5 * In, dt = Math.max(0, t - last); last = t; const sp = (i) => i > .001 ? 30 + 45 * Math.log10(1 + 20 * i) : 0; ph1 += dt * sp(s.I); ph2 += dt * sp(s.I2); ph0 += dt * sp(s.I0);
+    const zig = (x, y, v) => { const q = [[0, 0]]; for (let k = 0; k < 6; k++) q.push([8 + k * 9, k % 2 ? 9 : -9]); q.push([62, 0]); const pts = q.map(([a, b]) => v ? [x + b, y + a] : [x + a, y + b]); if (v) g.line([[x, y], [x, y + 62]], '#fff', 5); else g.line([[x, y], [x + 62, y]], '#fff', 5); g.line(pts, C.ink, 2.5); };
+    const coil = (x, y, v) => { const c = g.ctx; if (v) g.line([[x, y], [x, y + 60]], '#fff', 5); else g.line([[x, y], [x + 60, y]], '#fff', 5); c.beginPath(); for (let k = 0; k < 4; k++) v ? c.arc(x, y + 7.5 + 15 * k, 7.5, -Math.PI / 2, Math.PI / 2) : c.arc(x + 7.5 + 15 * k, y, 7.5, Math.PI, 0); c.strokeStyle = C.ink; c.lineWidth = 2.5; c.stroke(); };
+    const L1 = [[40, y0], [430, y0]], xp = 430, xs = 640;
+    g.line([[40, y0], [xs, y0]]); g.line([[40, y1], [xs, y1]]); g.line([[110, y0], [110, y1]]); g.line([[xp, y0], [xp, y0 + 40]]); g.line([[xp - 45, y0 + 170], [xp - 45, y0 + 40], [xp + 45, y0 + 40], [xp + 45, y0 + 200], [xp - 45, y0 + 200], [xp - 45, y0 + 150]]); g.line([[xp, y0 + 200], [xp, y1]]);
+    if (p.test === 'short') g.line([[xs, y0], [xs, y1]], hot ? C.red : C.ink, 4); else { g.circle(xs, y0, 6, '#fff', C.ink, 2.5); g.circle(xs, y1, 6, '#fff', C.ink, 2.5); }
+    if (s.V > 0) { g.flow([[40, y0], [xp, y0]], ph1, C.red); g.flow([[xp, y1], [40, y1]], ph1, C.red); if (p.test === 'short') g.flow([[xp, y0], [xs, y0], [xs, y1], [xp, y1]], ph2, C.red); if (p.test === 'open') g.flow([[xp, y0], [xp, y0 + 40]], ph0, C.red); }
+    zig(275, y0); coil(350, y0); coil(480, y0); zig(555, y0); zig(xp - 45, y0 + 90, 1); coil(xp + 45, y0 + 90, 1);
+    [['R_1', 306, y0 - 26], ['X_1', 380, y0 - 26], ["X′_2", 510, y0 - 26], ["R′_2", 586, y0 - 26], ['R_c', xp - 78, y0 + 122], ['X_m', xp + 84, y0 + 122]].forEach(([a, b, c]) => g.text(a, b, c, { math: true, align: 'center', size: 21 }));
+    g.circle(110, 210, 30, '#fff', C.blue, 3); g.text('V', 110, 210, { align: 'center', color: C.blue, size: 24, bold: true }); g.circle(230, y0, 26, '#fff', C.red, 3); g.text('A', 230, y0, { align: 'center', color: C.red, size: 24, bold: true }); g.circle(165, y0, 26, '#fff', C.green, 3); g.text('W', 165, y0, { align: 'center', color: C.green, size: 22, bold: true });
+    g.text(p.test === 'open' ? 'open' : 'shorted', xs + 14, 210, { size: 18, color: C.grey }); g.circle(40, y0, 5, '#fff', C.ink, 2.5); g.circle(40, y1, 5, '#fff', C.ink, 2.5);
+    [['Voltmeter', f(s.V) + ' V', C.blue], ['Ammeter', f(s.I) + ' A', hot ? C.red : C.ink], ['Wattmeter', f(s.P) + ' W', C.green]].forEach(([a, b, c], k) => { g.text(a, 740, 40 + 40 * k, { size: 21 }); g.text(b, 970, 40 + 40 * k, { size: 25, bold: true, align: 'right', color: c }); });
+    g.line([[740, 145], [970, 145]], C.light, 1.4); g.text('Where the power goes', 740, 170, { size: 18, color: C.grey });
+    const tot = s.core + s.cu || 1; [['Core loss', s.core, C.orange], ['Copper loss', s.cu, C.purple]].forEach(([a, b, c], k) => { const y = 205 + 58 * k; g.text(a, 740, y, { size: 19, color: c }); g.text(f(b) + ' W', 970, y, { size: 19, align: 'right', color: c }); g.poly([[740, y + 14], [970, y + 14], [970, y + 28], [740, y + 28]], C.soft); g.poly([[740, y + 14], [740 + 230 * b / tot, y + 14], [740 + 230 * b / tot, y + 28], [740, y + 28]], c); });
+    g.text('Current ' + (100 * s.I / In).toFixed(0) + ' % of rated (4.35 A)', 740, 340, { size: 19, color: hot ? C.red : C.ink, bold: hot }); if (hot) g.text('Windings overheat', 740, 368, { size: 21, color: C.red, bold: true });
+  },
+  info: (p) => p.test === 'open' ? 'At rated voltage the current is about 10 % of rated and nearly all power is core loss: the test gives <b>R<sub>c</sub></b> and <b>X<sub>m</sub></b>.' : 'About 4 % of rated voltage already drives rated current, and nearly all power is copper loss: the test gives <b>R<sub>eq</sub></b> and <b>X<sub>eq</sub></b>. Keep the voltage low.',
+});
+</script>
+</body>
+</html>

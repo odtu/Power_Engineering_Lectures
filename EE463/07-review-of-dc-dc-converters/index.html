@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review of DC/DC Converters — EE463</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE463" data-cname="Static Power Conversion-I" data-topic="Review of DC/DC Converters" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE463</div>
+    <div class="cname">Static Power Conversion-I</div>
+    <div class="topic">Review of DC/DC Converters</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee463">keysan.me/ee463</a></span></div>
+</section>
+
+<section class="slide" data-title="DC/DC Converters">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>DC/DC Converters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Can be used to:</p>
+      <div class="callout" data-step="2">Step down the input voltage</div>
+      <div class="callout" data-step="3">Step up the input voltage</div>
+      <div class="callout" data-step="4">or Both</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A dc/dc converter changes one dc voltage into another by switching, not by dissipating the difference. That is why it can be efficient: an ideal switch has either zero voltage or zero current.</p>
+    <ul>
+    <li><strong>Click 2:</strong> step down, the buck converter</li>
+    <li><strong>Click 3:</strong> step up, the boost converter</li>
+    <li><strong>Click 4:</strong> both, the buck-boost converter and its relatives</li>
+    </ul>
+    <p>In all of them power is conserved apart from losses. When the voltage goes down, the current goes up by the same factor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC/DC Converter Applications">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>DC/DC Converter Applications</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">All Types of Power Supplies</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://ae01.alicdn.com/kf/HTB1Ba.UJFXXXXbcXVXXq6xXFXXXk/DC-DC-Step-Down-Buck-Converter-Power-Supply-Module-24V-12V-9V-to-5V-5A-25W.jpg" alt="DC/DC Converter Applications" style="--w:1294px"><a class="credit" href="https://ae01.alicdn.com/kf/HTB1Ba.UJFXXXXbcXVXXq6xXFXXXk/DC-DC-Step-Down-Buck-Converter-Power-Supply-Module-24V-12V-9V-to-5V-5A-25W.jpg" target="_blank" rel="noopener">ae01.alicdn.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Almost every electronic device contains several of these converters. The board in the picture is a buck converter that makes 5 V from a higher voltage at up to 25 W.</p>
+    <p>You can identify the parts of the circuit that follows: the grey block is the inductor, the two cans are the input and output capacitors, and the flat black packages are the switching devices. The controller chip measures the output and adjusts the duty cycle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC/DC Converter Applications">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>DC/DC Converter Applications</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Renewables: PV</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A11_pv_system.svg" alt="PV array, DC/DC converter with maximum power point tracking, and DC load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The power of a PV array depends on its terminal voltage and has one maximum. That maximum moves with sunlight and temperature. A directly connected load would fix the voltage and miss it.</p>
+    <p>The converter separates the two sides. The controller measures <span class="tex">i_{pv}</span> and <span class="tex">v_{pv}</span>, computes the power, and changes the duty cycle <span class="tex">D</span> until the power no longer increases. This is maximum power point tracking (MPPT). Seen from the array, the converter is an adjustable load resistance. The dc side then feeds a load, a battery or an inverter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC/DC Converter Applications">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>DC/DC Converter Applications</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Electric Cars/Traction</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.allegromicro.com/~/media/Images/Design/Hall-Effect-Current-Sensing-In-Hybrid-Electric-Vehicle-HEV-Applications/fig1.ashx?w=500&amp;h=300&amp;as=1&amp;la=en&amp;hash=461371BD1D96B5FAA2D1FDB40AC2AE5B783EE728" alt="DC/DC Converter Applications" style="--w:1120px"><a class="credit" href="http://www.allegromicro.com/~/media/Images/Design/Hall-Effect-Current-Sensing-In-Hybrid-Electric-Vehicle-HEV-Applications/fig1.ashx?w=500&amp;h=300&amp;as=1&amp;la=en&amp;hash=461371BD1D96B5FAA2D1FDB40AC2AE5B783EE728" target="_blank" rel="noopener">allegromicro.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In this hybrid vehicle the traction battery and the dc link work at a high voltage, while lamps, electronics and auxiliary systems need 12 to 42 V. One dc/dc converter supplies this low-voltage network. A second one handles the battery and must work in both directions: it feeds the motor inverter during driving and charges the battery during regenerative braking.</p>
+    <p>Follow the coloured arrows in the diagram: green is mechanical power, orange is ac and blue is dc.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC/DC Converter Applications">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>DC/DC Converter Applications</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3>Electric Cars/Traction</h3>
+      <p class="t2"><a href="https://www.iisb.fraunhofer.de/content/dam/iisb2014/en/Documents/Research-Areas/power_electronics/Bidirectional-full-SiC-200kW-DCDC-Converter_FraunhoferIISB.pdf" target="_blank" rel="noopener">200 kW SiC DC/DC Converter</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.iisb.fraunhofer.de/en/research_areas/power_electronics/sic_gan_converters/jcr:content/contentPar/sectioncomponent_2097253328/sectionParsys/textwithasset_839040994/imageComponent/image.img.4col.jpg/1701166649649/Teaser-DC-Dc-Converter-SiC-200kW-Vehicle-electronics.jpg" alt="DC/DC Converter Applications" style="--w:1216px"><a class="credit" href="https://www.iisb.fraunhofer.de/en/research_areas/power_electronics/sic_gan_converters/jcr:content/contentPar/sectioncomponent_2097253328/sectionParsys/textwithasset_839040994/imageComponent/image.img.4col.jpg/1701166649649/Teaser-DC-Dc-Converter-SiC-200kW-Vehicle-electronics.jpg" target="_blank" rel="noopener">iisb.fraunhofer.de</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This converter processes 200 kW in a volume of 1.4 litres, as the label in the picture says, which gives about 143 kW per litre.</p>
+    <p>Two ideas make it possible. SiC switches allow a high switching frequency, so inductors and capacitors become small. And the power is divided over many parallel phases that switch one after the other, so the ripple of the total current is small. This interleaving comes back in the lecture on other dc/dc converters.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Which components do you see?">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Which components do you see?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://hi-z.com/wp-content/uploads/2016/08/DC-to-DC-Converter-TEG-MODULE.jpg" alt="Which components do you see?" style="--w:950px"><a class="credit" href="http://hi-z.com/wp-content/uploads/2016/08/DC-to-DC-Converter-TEG-MODULE.jpg" target="_blank" rel="noopener">hi-z.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Answer:</strong> the ring in the middle is the inductor, copper wire on a toroidal core. The cylinders are electrolytic capacitors for input and output. The aluminium profiles on both sides are heat sinks, and the power transistor and the diode are screwed to them. The blue parts are the screw terminals and the trimmer potentiometers for the output voltage and the current limit.</p>
+    <p>The size tells you where the design effort goes: inductor, capacitors and cooling fill nearly the whole volume. The switches themselves are tiny.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Which components do you see?">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Which components do you see?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://images-na.ssl-images-amazon.com/images/I/51Ds0P5msZL._SX342_.jpg" alt="Which components do you see?" style="--w:960px"><a class="credit" href="https://images-na.ssl-images-amazon.com/images/I/51Ds0P5msZL._SX342_.jpg" target="_blank" rel="noopener">images-na.ssl-images-amazon.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Answer:</strong> two shielded inductors, input and output electrolytic capacitors, a controller chip, a diode and a blue trimmer to set the output voltage.</p>
+    <p>A buck or a boost converter needs only one inductor. Two inductors of equal size suggest a topology such as the SEPIC, which can both raise and lower the voltage, or a two-stage converter. You cannot be sure from a photo, but counting the magnetic parts is a good first step to identify a topology.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Simplest Case</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/switch_mode_dc_dc.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The simplest step-down converter is a switch in series with a resistive load. Closed, the load sees <span class="tex">V_d</span>. Open, it sees zero. By opening and closing the switch quickly you control the average.</p>
+    <p>Compare this with a series resistor or a linear regulator, which would also lower the voltage but turn the difference into heat. Here the ideal switch has no loss.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Simplest Case</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/switch_mode_dc_dc2.svg" alt="Step-Down (Buck) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The output is a rectangular wave between <span class="tex">V_d</span> and 0. Its average is the area divided by the period:</p>
+    <p><span class="tex d">V_o = \frac{1}{T_s}\int_0^{T_s} v_o\,dt = \frac{t_{on}}{T_s}V_d = D\,V_d</span></p>
+    <p><span class="tex">D</span> is the duty cycle, between 0 and 1. The average is right, but the waveform is not acceptable for most loads: its ripple is as large as <span class="tex">V_d</span>. A heater would accept it, a processor would not.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Let's make the output voltage smoother">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Let's make the output voltage smoother</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 data-step="1">Add a Low Pass Filter (eg LC Filter)</h3>
+      <p class="t2" data-step="1"><a href="https://www.multisim.com/content/9zdN2fmAxbMcsVv46Ap9KX/buck-converter/" target="_blank" rel="noopener">Buck Converter Simulation</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/step_down_low_pass.svg" alt="Let's make the output voltage smoother" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>We want the average and not the switching frequency, so a low-pass filter is the natural choice. An LC filter does it without loss in principle, while an RC filter would dissipate power in the resistor.</p>
+    <p>The inductor carries the current to the load, and the capacitor takes the ripple part of it. Note the voltage <span class="tex">v_{oi}</span> at the filter input: it is still the rectangular wave of the previous slide. The filter only passes its average to <span class="tex">V_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Let's make the output voltage smoother">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Let's make the output voltage smoother</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">LC Filter Characteristics (More in the following weeks)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A11_lc_filter.svg" alt="LC low-pass filter and its gain over frequency with the resonant peak and the -40 dB per decade slope" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The filter passes frequencies below its corner frequency</p>
+    <p><span class="tex d">f_c = \frac{1}{2\pi\sqrt{LC}}</span></p>
+    <p>and attenuates higher ones with 40 dB per decade. Place <span class="tex">f_c</span> far below the switching frequency. With <span class="tex">f_s = 100 f_c</span> the ripple at <span class="tex">f_s</span> is reduced by 80 dB, a factor of 10 000.</p>
+    <p>Near <span class="tex">f_c</span> the filter is resonant. With little damping it amplifies, so a load step makes the output ring at this frequency. The control loop must take care of it, and this is the reason why the filter appears again in the lectures on control.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Why do we have the diode for?">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Why do we have the diode for?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/step_down_low_pass.svg" alt="Why do we have the diode for?" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">Freewheeling Diode: Conducts when switch is off</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>When the switch opens, the inductor current cannot jump to zero. Without another path the inductor would raise its voltage, <span class="tex">v_L = L\,di/dt</span>, until the switch breaks down.</p>
+    <p><strong>Click 1:</strong> the diode offers this path. As soon as the switch opens, the inductor pulls the left node below zero, the diode turns on, and the current continues through diode, inductor and load. It is called the freewheeling diode. It also clamps <span class="tex">v_{oi}</span> to zero during the off time, which is exactly what the averaging formula assumes.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Modes (in CCM)">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Operating Modes (in CCM)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_converter_voltages.svg" alt="Operating Modes (in CCM)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p>CCM: Continuous Conduction Mode</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two circuits alternate.</p>
+    <ul>
+    <li><strong>On:</strong> the inductor voltage is <span class="tex">V_d - V_o</span>, positive, and the current rises.</li>
+    <li><strong>Off:</strong> the inductor voltage is <span class="tex">-V_o</span>, and the current falls.</li>
+    </ul>
+    <p>In steady state the current at the end of a period equals the current at its start. So the average inductor voltage must be zero, and the areas A and B are equal:</p>
+    <p><span class="tex d">(V_d-V_o)\,t_{on} = V_o\,t_{off} \;\Rightarrow\; V_o = D V_d</span></p>
+    <p>Continuous conduction mode (CCM) means that <span class="tex">i_L</span> never reaches zero. The average inductor current equals the load current, because the average capacitor current is zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck Converter Basics, live">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Buck Converter Basics, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_basics_explorer.html?embed" title="Buck Converter Basics, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Hold the switch on and off by hand first and watch which path the current takes. Then let it run and move the duty cycle.</p>
+    <p>Two observations are worth making. The output follows <span class="tex">V_o = D V_d</span> exactly, whatever the inductance. And the current through the inductor never jumps, although its path changes twice in every period. The source, however, delivers current only while the switch is on, so <span class="tex">I_d = D I_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Down (Buck) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Step-Down (Buck) Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1"><span class="tex">V_o = D V_d</span></div>
+      <p class="t2" data-step="2">Neglecting losses</p>
+      <div class="callout" data-step="2"><span class="tex">I_o = I_d/D</span></div>
+      <p class="t2" data-step="2">Like a DC transformer with a turns ratio of <span class="tex">D:1</span> !</p>
+      <p class="t2" data-step="2">Try it yourself:  <a href="../../shared/interactive/buck_converter_explorer.html" target="_blank" rel="noopener">Buck converter animation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> <span class="tex">V_o = D V_d</span> holds in continuous conduction with ideal parts.</p>
+    <p><strong>Click 2:</strong> with no losses the powers are equal, <span class="tex">V_d I_d = V_o I_o</span>, so <span class="tex">I_o = I_d/D</span>. The converter behaves like a transformer for dc with a turns ratio that you can adjust by <span class="tex">D</span>.</p>
+    <p>A numerical example: 24 V in, 12 V and 5 A out. Then <span class="tex">D=0.5</span> and <span class="tex">I_d = 2.5</span> A on average. The switch still carries 5 A while it is on. Do not size it for the average input current only.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transition to DCM">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Transition to DCM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_dcm_boundary.svg" alt="Transition to DCM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>When the load current decreases, the triangle of <span class="tex">i_L</span> moves down without changing its shape, since its slopes depend on voltages only. At the boundary it just touches zero at the end of each period.</p>
+    <p>At this point the average current is half the peak: <span class="tex">I_{LB} = \tfrac12 i_{L,peak}</span>. For any smaller load the current would have to become negative, but the diode blocks it. The converter then enters discontinuous conduction mode (DCM).</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transition to DCM">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Transition to DCM</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Boundary Current between CCM and DCM</p>
+      <p class="t1" data-step="1"><span class="tex">I_{LB}= \dfrac{D T_s}{2L} (V_d - V_o)</span></p>
+      <p class="t1" data-step="2">when D=0.5</p>
+      <p class="t1" data-step="2"><span class="tex">I_{LB_{max}}= \dfrac{T_s V_d }{8L}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The boundary current follows from the peak:</p>
+    <p><span class="tex d">I_{LB} = \tfrac12 i_{L,peak} = \frac{1}{2}\,\frac{(V_d-V_o)\,D T_s}{L}</span></p>
+    <p><strong>Click 2:</strong> insert <span class="tex">V_o = D V_d</span> to get <span class="tex">I_{LB} = \dfrac{T_s V_d}{2L}\,D(1-D)</span>. The product <span class="tex">D(1-D)</span> is largest at <span class="tex">D=0.5</span>, where it equals 1/4, so <span class="tex">I_{LB,max} = T_sV_d/(8L)</span>.</p>
+    <p>If the smallest load current is above this value, the converter stays in CCM at every duty cycle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transition to DCM">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Transition to DCM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/buck_dcm_boundary2.svg" alt="Transition to DCM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The curve is the parabola <span class="tex">I_{LB} = 4\,I_{LB,max}\,D(1-D)</span> for constant input voltage. Load currents above the curve give continuous conduction, and currents below it give discontinuous conduction.</p>
+    <p>At <span class="tex">D</span> near 0 or 1 the ripple is small, so even a light load stays continuous. The worst case is in the middle, at <span class="tex">D=0.5</span>. This applies to supplies with a fixed input and a variable output, such as a dc motor drive.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transition to DCM">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Transition to DCM</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Minimum Inductance for Continuous Current</p>
+      <p class="t2"><span class="tex">L_{min}= \dfrac{(1-D) }{2 f_s} R</span></p>
+      <p class="t2" data-step="1">Current Ripple for a given inductance</p>
+      <p class="t2" data-step="1"><span class="tex">\Delta i_{L}= (\dfrac{V_s - V_o}{L}) DT = \dfrac{V_o (1  - D)}{L f_s}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Set the load current <span class="tex">V_o/R</span> equal to the boundary current and solve for <span class="tex">L</span>:</p>
+    <p><span class="tex d">\frac{V_o}{R} = \frac{V_o(1-D)}{2 L f_s} \;\Rightarrow\; L_{min} = \frac{(1-D)R}{2 f_s}</span></p>
+    <p>Use the largest <span class="tex">R</span>, meaning the lightest load, and the smallest <span class="tex">D</span>, meaning the highest input voltage.</p>
+    <p><strong>Click 1:</strong> the ripple <span class="tex">\Delta i_L</span> follows from <span class="tex">v_L = L\,\Delta i/\Delta t</span> in either interval. In practice you choose <span class="tex">L</span> for a ripple of about 20 to 40 % of the full load current, which usually gives more than <span class="tex">L_{min}</span> at full load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Discontinuous Conduction Mode">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Discontinuous Conduction Mode</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_dcm.svg" alt="Discontinuous Conduction Mode" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Details and derivations are in the textbook.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now there are three intervals: the switch conducts for <span class="tex">DT_s</span>, the diode for <span class="tex">\Delta_1T_s</span>, and nothing conducts for <span class="tex">\Delta_2T_s</span>. In the third one <span class="tex">i_L=0</span> and <span class="tex">v_L=0</span>, and the capacitor alone supplies the load.</p>
+    <p>The volt-second balance uses only the first two intervals:</p>
+    <p><span class="tex d">(V_d-V_o)D = V_o\Delta_1 \;\Rightarrow\; \frac{V_o}{V_d} = \frac{D}{D+\Delta_1}</span></p>
+    <p>Since <span class="tex">D+\Delta_1&lt;1</span>, the output voltage is higher than <span class="tex">DV_d</span>. The load current is the average of the triangles, <span class="tex">I_o = \tfrac12 i_{L,peak}(D+\Delta_1)</span>. These two equations together give <span class="tex">V_o</span> as a function of <span class="tex">I_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Discontinuous Conduction Mode">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Discontinuous Conduction Mode</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Output voltage is increases in DCM if Vd and D is kept constant</p>
+      <p class="t2" data-step="1">Critical current is max, when D=0.5</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_cm_dcm.svg" alt="Discontinuous Conduction Mode" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each curve belongs to a fixed duty cycle at constant input voltage. To the right of the dashed line the output is flat: <span class="tex">V_o = DV_d</span>, independent of the load. To the left the voltage rises when the load gets lighter:</p>
+    <p><span class="tex d">\frac{V_o}{V_d} = \frac{D^2}{D^2 + \tfrac14\, I_o/I_{LB,max}}</span></p>
+    <p>At no load <span class="tex">V_o</span> reaches <span class="tex">V_d</span>, because every pulse adds charge to the capacitor and nothing removes it. Check one point: <span class="tex">D=0.5</span> and <span class="tex">I_o=I_{LB,max}</span> give <span class="tex">0.25/(0.25+0.25)=0.5</span>, exactly the boundary.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Discontinuous Conduction Mode">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Discontinuous Conduction Mode</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">or duty cycle needs to be reduced to keep Vo constant</p>
+      <p class="t2" data-step="1">Critical current is max, when D=0.5</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_cm_dcm_contant_vo.svg" alt="Discontinuous Conduction Mode" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Usually the output voltage is regulated, so the controller must change <span class="tex">D</span>. In CCM the duty cycle does not depend on the load. In DCM it has to be reduced:</p>
+    <p><span class="tex d">D = \frac{V_o}{V_d}\sqrt{\frac{I_o/I_{LB,max}}{1-V_o/V_d}}</span></p>
+    <p>For constant <span class="tex">V_o</span> the boundary current is <span class="tex">I_{LB} = \dfrac{T_sV_o}{2L}(1-D)</span>. This is a straight line, the dashed one, and its maximum lies at <span class="tex">D=0</span>, not at <span class="tex">D=0.5</span>. The value <span class="tex">D=0.5</span> belongs to the previous case with constant <span class="tex">V_d</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Ripple">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Voltage Ripple</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_ripple.svg" alt="Voltage Ripple" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the three waveforms from top to bottom. The inductor voltage shapes the inductor current. The load takes the average <span class="tex">I_o</span>, and the capacitor takes the difference <span class="tex">i_C = i_L - I_o</span>.</p>
+    <p>While <span class="tex">i_L</span> is above the average, the capacitor charges and <span class="tex">v_o</span> rises. The shaded triangle is the charge <span class="tex">\Delta Q</span>. Its base is half a period and its height is <span class="tex">\Delta i_L/2</span>. The voltage reaches its extremes where <span class="tex">i_L</span> crosses the average, not where <span class="tex">i_L</span> has its peaks.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Ripple">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Voltage Ripple</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">\Delta V_o = \dfrac{\Delta Q}{C}</span></p>
+      <p class="t2" data-step="2"><span class="tex">\Delta V_o = \dfrac{\Delta i_L T_s}{8C}</span></p>
+      <p class="t2" data-step="3"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{(1-D) T_s^2 }{8LC}</span></p>
+      <p class="t1" data-step="4">Can you put it in a much nicer form?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 2:</strong> the area of the triangle is</p>
+    <p><span class="tex d">\Delta Q = \frac12\cdot\frac{T_s}{2}\cdot\frac{\Delta i_L}{2} = \frac{\Delta i_L\,T_s}{8}</span></p>
+    <p>and <span class="tex">\Delta V_o = \Delta Q/C</span>.</p>
+    <p><strong>Click 3:</strong> insert <span class="tex">\Delta i_L = V_o(1-D)T_s/L</span> to get the relative ripple. It does not depend on the load, as long as the converter is in CCM. Doubling the switching frequency reduces the ripple to a quarter, since <span class="tex">\Delta i_L</span> and the charging time both halve.</p>
+    <p><strong>Click 4:</strong> the nicer form uses the corner frequency of the filter. It is on the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Ripple">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Voltage Ripple</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{(1-D) T_s^2 }{8LC}</span></p>
+      <p class="t2" data-step="1"><span class="tex">\dfrac{\Delta V_o}{V_0}= \dfrac{\pi^2 (1-D) }{2} {\bigg(\dfrac{f_c}{f_s}\bigg)}^2</span></p>
+      <p class="t2" data-step="1">Try it yourself:  <a href="../../shared/interactive/buck_converter_explorer.html" target="_blank" rel="noopener">Buck converter animation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With <span class="tex">f_c = 1/(2\pi\sqrt{LC})</span> we have <span class="tex">1/(LC) = 4\pi^2f_c^2</span>, and the formula becomes</p>
+    <p><span class="tex d">\frac{\Delta V_o}{V_o} = \frac{\pi^2}{2}(1-D)\left(\frac{f_c}{f_s}\right)^2</span></p>
+    <p>Only the ratio of corner frequency to switching frequency matters. Example: <span class="tex">f_c = 1</span> kHz, <span class="tex">f_s=100</span> kHz and <span class="tex">D=0.5</span> give 0.025 %. For 5 V output that is about 1.2 mV peak to peak. In reality the ripple is larger, because of the capacitor's series resistance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Buck Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_converter_explorer.html?embed" title="Buck Converter, live" allowfullscreen style="--z:0.85"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This page shows all waveforms together. Try the following:</p>
+    <ul>
+    <li>Lower the load until the inductor current reaches zero. The output voltage then rises above <span class="tex">DV_d</span>, and the interval with zero current appears.</li>
+    <li>Compare the areas A and B of the inductor voltage. They stay equal in every mode.</li>
+    <li>Halve the inductance or the frequency and watch the ripple double.</li>
+    </ul>
+    <p>Scroll down inside the page if the controls lie below the visible area.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Capacitor ESR">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Effect of Capacitor ESR</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/ESR.svg" alt="Effect of Capacitor ESR" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="2"><span class="tex">\Delta V_{o, ESR} = \Delta i_{c} r_{c} = \Delta i_{L} r_{c}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A real capacitor has an equivalent series resistance <span class="tex">r_C</span>. The whole ripple current of the inductor flows through it, so it adds the voltage <span class="tex">\Delta i_L\,r_C</span>, in phase with the current.</p>
+    <p>Example: <span class="tex">\Delta i_L = 1</span> A and <span class="tex">r_C = 50</span> mΩ give 50 mV. With <span class="tex">C=470</span> µF at 100 kHz the ideal ripple would be only <span class="tex">1/(8\cdot 10^5\cdot 470\cdot10^{-6})\approx 2.7</span> mV. With electrolytic capacitors the ESR determines the ripple, and more capacitance helps only because it usually brings a lower ESR. The same resistance heats the capacitor. Ceramic capacitors in parallel are the usual remedy.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Buck Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Synchronous Buck Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/sync_buck3.svg" alt="Synchronous Buck Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">What is the purpose of the extra MOSFET?</p>
+      <p class="t2" data-step="2">Increased efficiency due to reduced diode loss.</p>
+      <p class="t2" data-step="2">( <span class="tex">R_{ds-on}</span> instead of <span class="tex">V_{forward}</span> )</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Answer:</strong> <span class="tex">S_2</span> replaces the diode during the off time. The diode loses about <span class="tex">V_F I_o</span>, and at low output voltage this is a large share. With <span class="tex">V_F=0.5</span> V and 20 A it is 10 W. A MOSFET with 5 mΩ loses <span class="tex">20^2\cdot0.005=2</span> W while it conducts.</p>
+    <p><span class="tex">S_1</span> and <span class="tex">S_2</span> must never conduct together, since that would short the input. The controller inserts a dead time, and the diode beside <span class="tex">S_2</span> carries the current in this short interval. The current can also reverse in <span class="tex">S_2</span>, so a synchronous buck does not enter DCM unless <span class="tex">S_2</span> is turned off at zero current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Design Decisions">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Design Decisions</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Small Volume is desired:</h3>
+      <ul><li class="t1" data-step="2"> Increase <span class="tex">f_s</span>, LC filter gets smaller. </li>
+        <li class="t1" data-step="2"> Switching loss is increased (also increases heatsink volume) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 2:</strong> the required product <span class="tex">LC</span> falls with <span class="tex">1/f_s^2</span> for a given ripple, so a higher switching frequency shrinks the filter quickly.</p>
+    <p>The switching loss grows in proportion to <span class="tex">f_s</span>, and it needs a larger heat sink. The total volume therefore has a minimum at some frequency. To the left of it the filter dominates, to the right the cooling. Faster devices such as GaN and SiC move the minimum to higher frequencies.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Design Decisions">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Design Decisions</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>High Efficiency is desired:</h3>
+      <ul><li class="t1" data-step="1"> Limit  <span class="tex">f_s</span>, switching loss is reduced. </li>
+        <li class="t1" data-step="1"> LC filter gets bigger </li>
+        <li class="t1" data-step="1"> Use Synchronous Buck (Can achieve higher <span class="tex">f_s</span> for same efficiency) </li>
+        <li class="t1" data-step="1"> Cost of the converter is increased </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>If efficiency is the goal, keep <span class="tex">f_s</span> low. Then the filter grows, and with it the copper and core of the inductor.</p>
+    <p>A synchronous rectifier removes most of the diode loss. The saved loss can be used for a higher frequency at the same efficiency. But it needs a second switch, a second gate driver and dead time control, so the cost rises.</p>
+    <p>No single converter is best in size, efficiency and cost. Write down the priority before you start calculating.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_converter.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The parts are those of the buck converter in a different order: inductor at the input, switch to ground, diode to the output.</p>
+    <p>Two facts are visible without calculation. If the switch never closes, the output is charged to <span class="tex">V_d</span> through inductor and diode, so the output is never below the input. And if the output is short-circuited, the switch cannot interrupt the current, so a boost converter needs an additional protection.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Can you plot the on &amp; off states?</p>
+      <p class="t2" data-step="2">Mechanical Analogy: Ram Pump</p>
+      <p class="t2" data-step="2"><a href="https://www.youtube.com/watch?v=i31hGJ93OTg" target="_blank" rel="noopener">How the ram pump works?</a>, <a href="https://www.youtube.com/watch?v=0S2u_tdZkHs" target="_blank" rel="noopener">How to make a ram pump</a>, <a href="https://www.youtube.com/watch?v=pORYUjKoSuA" target="_blank" rel="noopener">Largest ram pump</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_on_off.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>(a) Switch on:</strong> the inductor is connected directly to the input, <span class="tex">v_L=V_d</span>, and its current rises. The diode blocks, because its anode is at ground and its cathode at <span class="tex">V_o</span>. The capacitor alone supplies the load.</p>
+    <p><strong>(b) Switch off:</strong> the current must continue, so the diode conducts. The inductor voltage becomes <span class="tex">V_d-V_o</span>, which is negative. The current falls, and the energy of the inductor and of the source goes to the output.</p>
+    <p>The ram pump works in the same way: flowing water is stopped suddenly, and its inertia lifts a part of it above the level of the source.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Can you plot the voltage &amp; current waveforms?</p>
+      <p class="t1" data-step="2">Can you find the relation between <span class="tex">V_o</span>  and <span class="tex">V_d</span>?</p>
+      <p class="t1" data-step="3"><a href="https://www.plexim.com/academy/power-electronics/boost-conv" target="_blank" rel="noopener">Plexim Simulation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Try it before you go on. Draw <span class="tex">v_L</span> first: <span class="tex">V_d</span> during <span class="tex">t_{on}</span> and <span class="tex">V_d-V_o</span> during <span class="tex">t_{off}</span>. Then draw <span class="tex">i_L</span> as its integral: straight lines, rising and falling, with the same value at the start and the end of the period.</p>
+    <p>For the relation between the voltages, use the volt-second balance: the average of <span class="tex">v_L</span> over one period is zero. The solution follows on the next slides.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_on_off_voltage.svg" alt="Step-Up (Boost) Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Area A is <span class="tex">V_d t_{on}</span> and area B is <span class="tex">(V_o-V_d)t_{off}</span>. In steady state they are equal. The current rises with the slope <span class="tex">V_d/L</span> and falls with <span class="tex">(V_o-V_d)/L</span>.</p>
+    <p>Note that here <span class="tex">I_L</span> is the average <strong>input</strong> current. In the buck converter it was the output current. The output receives current only during <span class="tex">t_{off}</span>, through the diode.</p>
+    <p>The two circuits at the bottom show why the capacitor is important in the boost converter: during <span class="tex">t_{on}</span> it is the only source for the load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Boost Converter Basics, live">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Boost Converter Basics, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/boost_basics_explorer.html?embed" title="Boost Converter Basics, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Hold the switch in the on position and watch the inductor current rise while the load lives from the capacitor. Then turn it off: the inductor voltage reverses and adds to the source.</p>
+    <p>Move the duty cycle towards 1. The output voltage rises faster and faster, and so does the input current, because the input power must equal the output power. Hold the switch on for too long in a real circuit and the inductor saturates.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step-Up (Boost) Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Step-Up (Boost) Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">V_d t_{on} + (V_d-V_o)t_{off}=0</span></p>
+      <p class="t1" data-step="2"><span class="tex">\dfrac{V_o}{V_d} = \dfrac{T_s}{t_{off}} = \dfrac{1}{1-D}</span></p>
+      <p class="t1" data-step="3"><span class="tex">\dfrac{I_o}{I_d} = (1-D)</span></p>
+      <p class="t2" data-step="3">Try it yourself:  <a href="../../shared/interactive/boost_converter_explorer.html" target="_blank" rel="noopener">Boost converter animation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the volt-second balance of the inductor.</p>
+    <p><strong>Click 2:</strong> <span class="tex">V_d(t_{on}+t_{off}) = V_o t_{off}</span> gives <span class="tex">V_o/V_d = 1/(1-D)</span>.</p>
+    <p><strong>Click 3:</strong> equal power on both sides gives <span class="tex">I_o/I_d = 1-D</span>.</p>
+    <p>Example: 12 V in, 48 V and 1 A out. Then <span class="tex">1-D = 0.25</span>, <span class="tex">D=0.75</span>, and <span class="tex">I_d=4</span> A. The switch must block the output voltage, 48 V, and carry the input current, 4 A plus half the ripple. The common mistake is to use the input voltage for the switch rating.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transition to DCM">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Transition to DCM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_boundary.svg" alt="Transition to DCM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The picture resembles the one for the buck converter, but the inductor voltage is <span class="tex">V_d</span> during the on time. The peak current is <span class="tex">V_dDT_s/L</span>, and the average at the boundary is half of it:</p>
+    <p><span class="tex d">I_{LB} = \frac{V_d D T_s}{2L} = \frac{T_sV_o}{2L}D(1-D)</span></p>
+    <p>The load current at the boundary is smaller than this, since <span class="tex">I_o = (1-D)I_L</span>:</p>
+    <p><span class="tex d">I_{oB} = \frac{T_sV_o}{2L}D(1-D)^2</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transition to DCM">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Transition to DCM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_boundary2.svg" alt="Transition to DCM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both curves are for constant output voltage, the normal case for a boost converter.</p>
+    <ul>
+    <li><span class="tex">I_{LB}\propto D(1-D)</span> has its maximum at <span class="tex">D=0.5</span>, with <span class="tex">T_sV_o/(8L)</span>.</li>
+    <li><span class="tex">I_{oB}\propto D(1-D)^2</span> has its maximum where the derivative is zero, <span class="tex">(1-D)(1-3D)=0</span>, so at <span class="tex">D=1/3</span>. There <span class="tex">D(1-D)^2 = 4/27</span> and <span class="tex">I_{oB,max} = \tfrac{2}{27}\,T_sV_o/L = 0.074\,T_sV_o/L</span>.</li>
+    </ul>
+    <p>A load current above <span class="tex">0.074\,T_sV_o/L</span> keeps the converter in CCM for every duty cycle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DCM">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>DCM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">Occurs at light loads</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_dcm.svg" alt="DCM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At light load the inductor current reaches zero before the period ends. The balance becomes</p>
+    <p><span class="tex d">V_d D = (V_o-V_d)\Delta_1 \;\Rightarrow\; \frac{V_o}{V_d} = \frac{D+\Delta_1}{\Delta_1}</span></p>
+    <p>In every on-interval the inductor stores <span class="tex">\tfrac12 L i_{peak}^2</span> and delivers it to the output. If <span class="tex">D</span> stays constant and the load disappears, this energy has nowhere to go. The output voltage rises until something breaks down. A boost converter must never run without load and without control.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DCM">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>DCM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">In order to keep Vo constant</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/boost_dcm2.svg" alt="DCM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For constant output voltage the duty cycle has to fall in the discontinuous region:</p>
+    <p><span class="tex d">D = \sqrt{\frac{4}{27}\,\frac{V_o}{V_d}\left(\frac{V_o}{V_d}-1\right)\frac{I_o}{I_{oB,max}}}</span></p>
+    <p>To the right of the dashed line <span class="tex">D</span> is constant, <span class="tex">D=1-V_d/V_o</span>. For <span class="tex">V_d/V_o=0.5</span> that is 0.5, for 0.25 it is 0.75, as you can read from the flat parts.</p>
+    <p>The converter behaves differently in the two regions, and so does its small-signal model. A controller tuned for CCM must be checked in DCM as well.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ideal vs. Reality">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Ideal vs. Reality</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">What is Vo as D goes to 1?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/boost_ideal.svg" alt="Ideal vs. Reality" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Answer:</strong> the ideal formula goes to infinity, but the real output voltage goes to zero. At <span class="tex">D=1</span> the switch is always closed, and no energy reaches the output.</p>
+    <p>With only the inductor resistance <span class="tex">r_L</span> the result is</p>
+    <p><span class="tex d">\frac{V_o}{V_d} = \frac{1}{1-D}\cdot\frac{1}{1+\dfrac{r_L}{R(1-D)^2}}</span></p>
+    <p>The gain has a maximum at <span class="tex">1-D=\sqrt{r_L/R}</span>, where the efficiency is only 50 %. In practice a single boost stage is used up to a ratio of about 4 to 5. The falling part of the curve is dangerous for control, since more duty cycle gives less voltage there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Ripple">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Output Ripple</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/boost_ripple.svg" alt="Output Ripple" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Try it yourself:  <a href="../../shared/interactive/boost_converter_explorer.html" target="_blank" rel="noopener">Boost converter animation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper curve is the diode current. While the switch is on, it is zero, and the capacitor delivers the full load current. The charge removed is <span class="tex">\Delta Q = I_oDT_s</span>, so</p>
+    <p><span class="tex d">\Delta V_o = \frac{I_o D T_s}{C}, \qquad \frac{\Delta V_o}{V_o} = \frac{D T_s}{RC}</span></p>
+    <p>While the diode conducts, the same charge flows back. Unlike in the buck converter, the inductor does not smooth the output current, and the ripple is proportional to the load. A boost converter needs a larger output capacitor with a high ripple current rating.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Boost Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Boost Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/boost_converter_explorer.html?embed" title="Boost Converter, live" allowfullscreen style="--z:0.85"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Watch the capacitor current: it is negative and constant during the on time, and positive during the diode interval. Both charges are equal.</p>
+    <ul>
+    <li>Increase <span class="tex">D</span> and observe that the diode conducts for a shorter time with a higher current.</li>
+    <li>Reduce the load until the inductor current reaches zero. The switch voltage then no longer stays at <span class="tex">V_o</span> for the whole off time.</li>
+    <li>Compare the average of the switch voltage with <span class="tex">V_d</span>. They are always equal, because the average inductor voltage is zero.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Can you obtain the operating modes of this converter?">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Can you obtain the operating modes of this converter?</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="2">Buck-Boost Converter</h3>
+      <p class="t1" data-step="2"><a href="https://www.plexim.com/academy/power-electronics/buckboost-conv" target="_blank" rel="noopener">Plexim Simulation</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_boost.svg" alt="Can you obtain the operating modes of this converter?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Inductor and switch have changed places compared with the buck converter: the inductor is now connected to ground.</p>
+    <p><strong>Answer:</strong> with the switch closed, the inductor sees <span class="tex">V_d</span> and charges. The diode has the positive input at its cathode and blocks. With the switch open, the inductor current continues downwards. It comes back through the load and the diode, so it charges the lower side of the capacitor positive. The output voltage has the opposite sign of the input.</p>
+    <p>There is no moment at which the source feeds the load directly. All the energy passes through the inductor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Buck-Boost Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>Operating Modes</h3>
+      <p class="t2" data-step="1">Switch is ON (Inductor Charges)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_boost_1.svg" alt="Buck-Boost Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Switch on: the source drives <span class="tex">I_L</span> downwards through the inductor, and <span class="tex">v_L = V_s</span> makes it rise with the slope <span class="tex">V_s/L</span>. The diode blocks the voltage <span class="tex">V_s+V_o</span> and is not drawn.</p>
+    <p>The right-hand circuit is separate. The capacitor supplies the load. Its current leaves at the positive, lower plate, so the output voltage falls a little.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Buck-Boost Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Operating Modes</h3>
+      <p class="t2" data-step="1">Switch is OFF (Inductor Discharges)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/buck_boost_2.svg" alt="Buck-Boost Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Switch off: the source is disconnected. The inductor current keeps its direction, downwards, flows along the bottom line and returns through the load and the capacitor. In both of them the current goes upwards, so their lower terminals are positive.</p>
+    <p>The inductor voltage is now <span class="tex">-V_o</span>, and the current falls with the slope <span class="tex">V_o/L</span>. The switch must block <span class="tex">V_s+V_o</span>. This is more than in the buck or the boost converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Buck-Boost Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Output Voltage</p>
+      <div class="callout" data-step="1"><span class="tex">V_o = \dfrac{D}{(1-D)} V_d</span></div>
+      <p class="t2" data-step="1">Notice the reverse polarity of Vo in the circuit</p>
+      <p class="t2" data-step="2"><a href="https://www.ti.com/en-us/design-development/educational-resources/video/3873607502001" target="_blank" rel="noopener">DC DC Fundamentals</a></p>
+      <p class="t2" data-step="2">Try it yourself:  <a href="../../shared/interactive/buck_boost_converter_explorer.html" target="_blank" rel="noopener">Buck-boost converter animation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The volt-second balance gives <span class="tex">V_d D = V_o(1-D)</span> and so</p>
+    <p><span class="tex d">V_o = \frac{D}{1-D}V_d</span></p>
+    <p>For <span class="tex">D&lt;0.5</span> the converter steps down, at <span class="tex">D=0.5</span> the magnitudes are equal, and above it steps up. The formula gives the magnitude, and the polarity is reversed as marked in the circuit.</p>
+    <p>You can read the result as buck times boost: <span class="tex">D\cdot\frac{1}{1-D}</span>. Example: 12 V in and 24 V out need <span class="tex">D = 24/36 = 0.67</span>. The current relation is <span class="tex">I_o/I_d = (1-D)/D</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Buck-Boost Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Buck-Boost Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/buck_boost_converter_explorer.html?embed" title="Buck-Boost Converter, live" allowfullscreen style="--z:0.85"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Check three points with the slider: <span class="tex">D=0.33</span> gives half the input voltage, <span class="tex">D=0.5</span> the same magnitude, <span class="tex">D=0.67</span> twice the input.</p>
+    <p>Look at both the source current and the diode current. Each one is chopped, so both the input and the output need good filtering. Watch also the switch voltage in the off state: it is the sum <span class="tex">V_d+V_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Non-Inverting Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Non-Inverting Buck-Boost Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/non_inverting_buck_boost.svg" alt="Non-Inverting Buck-Boost Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">Uses two synchronized switches</p>
+      <h3 data-step="1">Both switches turn on and off simultaneously</h3>
+      <p class="t2" data-step="1"><a href="http://www.ti.com/lit/an/slyt584/slyt584.pdf" target="_blank" rel="noopener">Design tips for an efficient non-inverting buck-boost converter</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This circuit is a buck converter followed by a boost converter, with one shared inductor. The output has the same polarity as the input.</p>
+    <p>With both switches on, the inductor lies between input and ground, <span class="tex">v_L=V_s</span>. With both off, the two diodes conduct and the inductor lies between ground and output, <span class="tex">v_L=-V_o</span>. The result is <span class="tex">V_o = \frac{D}{1-D}V_s</span> without a sign change.</p>
+    <p>Compared with the inverting circuit, each switch has less voltage to block: <span class="tex">Q_1</span> sees <span class="tex">V_s</span> and <span class="tex">Q_2</span> sees <span class="tex">V_o</span>. The price is one more switch and diode, with one more conduction loss.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Non-Inverting Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Non-Inverting Buck-Boost Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/non_inverting_buck_boost.svg" alt="Non-Inverting Buck-Boost Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">It is also possible to use as a buck converter</p>
+      <p class="t1">Q2 always off, Q1 is controlled</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With <span class="tex">Q_2</span> always off, the right half does nothing except pass the current through diode <span class="tex">D</span>. The rest is a normal buck converter: <span class="tex">V_o = D\,V_s</span>.</p>
+    <p>This is better than the buck-boost mode whenever the output is well below the input. Only one switch has switching losses, and the inductor carries only the load current, not <span class="tex">I_o/(1-D)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Non-Inverting Buck-Boost Converter">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Non-Inverting Buck-Boost Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/non_inverting_buck_boost.svg" alt="Non-Inverting Buck-Boost Converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">It is also possible to use as a boost converter</p>
+      <p class="t1">Q1 always on, Q2 is controlled</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With <span class="tex">Q_1</span> always on, the inductor is connected to the input permanently, the first diode blocks, and <span class="tex">Q_2</span> makes a boost converter: <span class="tex">V_o = V_s/(1-D)</span>.</p>
+    <p>A battery-powered device can use this well. While the battery is full, its voltage is above the output and the circuit works as a buck. When the battery is nearly empty, the controller changes to boost. <span class="tex">Q_1</span> also has a useful side effect: it can disconnect the output from the input, which a simple boost converter cannot do.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generalized Version: 4-switch buck-boost">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Generalized Version: 4-switch buck-boost</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/4_switch.svg" alt="Generalized Version: 4-switch buck-boost" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> Buck Mode: Q1, Q2 are controlled, Q3 is OFF, Q4 is ON </li>
+        <li class="t2" data-step="2"> Boost Mode: Q3,Q4 are controlled, Q1 is ON, Q2 is OFF </li>
+        <li class="t2" data-step="3"> Buck-Boost Mode: Q1 &amp; Q3 are simultaneously ON, when Q2 &amp; Q4 are simultaneously OFF, and vice versa. </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both diodes are replaced by MOSFETs, as in the synchronous buck.</p>
+    <ul>
+    <li><strong>Buck mode:</strong> <span class="tex">Q_1</span> and <span class="tex">Q_2</span> alternate, <span class="tex">Q_4</span> stays on, <span class="tex">Q_3</span> off.</li>
+    <li><strong>Boost mode:</strong> <span class="tex">Q_3</span> and <span class="tex">Q_4</span> alternate, <span class="tex">Q_1</span> stays on, <span class="tex">Q_2</span> off.</li>
+    <li><strong>Buck-boost mode:</strong> <span class="tex">Q_1</span> and <span class="tex">Q_3</span> conduct together, then <span class="tex">Q_2</span> and <span class="tex">Q_4</span>.</li>
+    </ul>
+    <p>Without diodes the current can flow both ways, so power can go in either direction. This suits battery chargers and USB power supplies. The buck-boost mode has the highest losses, so controllers use it only when input and output voltage are nearly equal.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Can you compare the input/output noise level?">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Can you <a href="https://www.eetimes.com/document.asp?doc_id=1273276&amp;page_number=1" target="_blank" rel="noopener">compare</a> the input/output noise level?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/input_output_noise.svg" alt="Can you compare the input/output noise level?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The rule: a current that flows through an inductor is smooth, and a current that flows through a switch or a diode is chopped.</p>
+    <ul>
+    <li><strong>Buck:</strong> the switch is at the input, so the input is noisy. The inductor is at the output, which is quiet.</li>
+    <li><strong>Boost:</strong> the inductor is at the input, so the input is quiet and the output is noisy.</li>
+    <li><strong>Buck-boost:</strong> switch at the input, diode at the output. Both sides are noisy.</li>
+    </ul>
+    <p>A chopped current needs a good capacitor directly at that side. This raises a question for later: is there a converter with an inductor on both sides? The Ćuk converter is the answer.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ways to Reduce Noise">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2>Ways to Reduce Noise</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <ul><li class="t3"> <a href="https://training.ti.com/understanding-measuring-and-reducing-output-noise-dcdc-switching-regulators" target="_blank" rel="noopener">Achieving low noise and low EMI performance with DC/DC switching regulators</a> </li>
+        <li class="t3"> <a href="https://www.ti.com/lit/an/slyt740/slyt740.pdf" target="_blank" rel="noopener">Reducing noise on the output of a switching regulator</a> </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/lf_hf_noise.png" alt="Ways to Reduce Noise" style="--w:954px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The measurement shows two kinds of noise. The slow, wavy part is the ripple at the switching frequency, from the capacitor and its ESR. The narrow spikes come from the switching edges. They contain very high frequencies.</p>
+    <p>They need different remedies. For the ripple, use more inductance, more capacitance or a second LC filter. For the spikes, make the loop of switch, diode and input capacitor small, slow the gate slightly, add a snubber or a ferrite bead, and use ceramic capacitors.</p>
+    <p>Measure with a very short ground connection at the probe. A long ground lead picks up the spikes and shows noise that is not on the output.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="keysan.me/ee463">
+  <div class="sh"><div><div class="kicker"><b>Review of DC/DC Converters</b></div><h2><a href="https://keysan.me/ee463" target="_blank" rel="noopener">keysan.me/ee463</a></h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>The course page collects the slides, assignments and further material.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE463 · Review of DC/DC Converters</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee463_buck_converters.html">keysan.me/presentations/ee463_buck_converters.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE463 Static Power Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

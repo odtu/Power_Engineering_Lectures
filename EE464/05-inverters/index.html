@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverters — EE464</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE464" data-cname="Static Power Conversion-II" data-topic="Inverters" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE464</div>
+    <div class="cname">Static Power Conversion-II</div>
+    <div class="topic">Inverters</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee464">keysan.me/ee464</a></span></div>
+</section>
+
+<section class="slide" data-title="DC/AC Converters">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>DC/AC Converters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <div class="callout" data-step="1">Inverters</div>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://www.deegesolar.co.uk/wp-content/uploads/2021/10/String_Inverter_FI-768x512.jpg" alt="DC/AC Converters" style="--w:1459px"><a class="credit" href="https://www.deegesolar.co.uk/wp-content/uploads/2021/10/String_Inverter_FI-768x512.jpg" target="_blank" rel="noopener">deegesolar.co.uk</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An inverter converts DC into AC. The photo shows a string inverter of a solar installation: the panels give DC, the house and the grid need 50 Hz AC.</p>
+    <p>In a rectifier the grid voltage decides when the devices conduct. In an inverter there is no AC voltage to help, at least not in a motor drive. The switches must be turned on and off by a controller, and the AC waveform is built out of pieces of the DC voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Block Diagram">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Block Diagram</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">AC Motor drive with unidirectional power flow</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/inverter_unidirectional.svg" alt="Block Diagram" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the structure of most motor drives. A diode rectifier turns the 60 Hz mains into DC, a capacitor keeps the DC voltage <span class="tex">V_d</span> stiff, and a switch-mode inverter makes a new AC voltage whose frequency and amplitude are both free. The speed of the motor follows that frequency.</p>
+    <p>Power can flow only from the grid to the motor, because diodes do not conduct backwards. If the motor brakes, its energy charges the capacitor and <span class="tex">V_d</span> rises. Such drives need a braking resistor across the DC link, or they must brake slowly.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Block Diagram">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Block Diagram</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">AC Motor drive with bidirectional power flow</p>
+      <p class="t2" data-step="1">Back-to-Back Converter, Active Front-End Converter, Variable Frequency Drive (VFD)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/inverter_bidirectional.svg" alt="Block Diagram" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Replace the diode rectifier by a second switch-mode converter and power can flow both ways. The machine-side converter controls the motor, the grid-side converter controls the DC voltage and the grid current.</p>
+    <ul>
+    <li><strong>Back-to-back converter</strong> and <strong>active front end</strong> are names of this arrangement and of its grid side.</li>
+    <li>Braking energy goes back to the grid. Cranes, lifts, trains and wind turbines use this.</li>
+    <li>The grid current is close to a sine wave, with a power factor that can be chosen.</li>
+    </ul>
+    <p>The price is six more controlled switches, a filter on the grid side and higher switching losses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single Leg Inverter">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Single Leg Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/one_leg_inverter.svg" alt="Single Leg Inverter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Building block for almost all inverter types</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One leg has two switches in series across <span class="tex">V_d</span>, each with an anti-parallel diode. The output is the midpoint <span class="tex">A</span>.</p>
+    <ul>
+    <li><span class="tex">T_{A+}</span> on: <span class="tex">A</span> is connected to the positive rail, <span class="tex">v_{AN}=V_d</span> and <span class="tex">v_{Ao}=+V_d/2</span>.</li>
+    <li><span class="tex">T_{A-}</span> on: <span class="tex">v_{AN}=0</span> and <span class="tex">v_{Ao}=-V_d/2</span>.</li>
+    </ul>
+    <p>The voltage depends only on which switch is on, not on the direction of <span class="tex">i_o</span>. If <span class="tex">i_o</span> is positive while <span class="tex">T_{A+}</span> is on, the switch carries it; if <span class="tex">i_o</span> is negative, <span class="tex">D_{A+}</span> does. Both switches must never be on together, because that short-circuits the DC link. Two legs make a full bridge and three legs make a three-phase inverter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Generation">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>PWM Generation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Sinusoidal PWM (SPWM)</h3>
+      <ul><li class="t1" data-step="1"> The most common type </li>
+        <li class="t1" data-step="1"> There are many different PWM techniques (wait 2 weeks) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>PWM switches at a high frequency and changes the width of the pulses, so that the average over each switching period follows a slow sine wave. In sinusoidal PWM the widths come from comparing a sine wave with a triangle.</p>
+    <p>Other methods (six-step, hysteresis, third harmonic injection, space vector PWM) come in later lectures. They differ in harmonics, in the use of the DC voltage and in the number of switchings.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM (SPWM)">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Sinusoidal PWM (SPWM)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Compare a sinusoidal wave with a carrier triangular wave</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/svpwm1.svg" alt="Sinusoidal PWM (SPWM)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two signals are compared. The slow one, the sine wave, is the voltage we want: its frequency <span class="tex">f_1</span> and its amplitude are commands. The fast one, the triangular carrier, has a fixed amplitude and the switching frequency <span class="tex">f_s</span>.</p>
+    <p>Within one carrier period the sine wave hardly changes. A high value of the sine lies above the triangle for a large part of that period, a low value for a small part. Because the sides of the triangle are straight lines, this part is exactly proportional to the value of the sine.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Sinusoidal PWM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/svpwm2.svg" alt="Sinusoidal PWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The comparator output is high while the sine is above the triangle. Near the positive peak of the sine the pulses are wide, near the zero crossing they last half of the period, near the negative peak they are narrow.</p>
+    <p>The duty ratio follows the sine:</p>
+    <p><span class="tex d">D(t)=\frac{1}{2}\left(1+\frac{v_{control}(t)}{\hat V_{tri}}\right)</span></p>
+    <p>A low-pass filter, or the inductance of a motor, removes the pulses and leaves the average, which is the sine wave.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal PWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Sinusoidal PWM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/analog_svpwm.svg" alt="Sinusoidal PWM" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Analog generation of SPWM</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The circuit is one comparator. The sine goes to its positive input, the triangle to its negative input, and the output is the gate signal of the upper switch. A logic NOT gate with some dead time gives the signal of the lower switch.</p>
+    <p>Today a microcontroller does the same with numbers: a counter that counts up and down is the triangle, and a compare register holds the sine value. The principle has not changed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM in one leg inverter">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>PWM in one leg inverter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/svpwm_one_leg.svg" alt="PWM in one leg inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same comparison drives one inverter leg:</p>
+    <ul>
+    <li><span class="tex">v_{control}&gt;v_{tri}</span>: <span class="tex">T_{A+}</span> is on and <span class="tex">v_{Ao}=+V_d/2</span>.</li>
+    <li><span class="tex">v_{control}&lt;v_{tri}</span>: <span class="tex">T_{A-}</span> is on and <span class="tex">v_{Ao}=-V_d/2</span>.</li>
+    </ul>
+    <p>The output has only these two values. The dashed curve is its fundamental component <span class="tex">(v_{Ao})_1</span>, which has the shape of <span class="tex">v_{control}</span>. The dashed vertical lines show that every crossing of the two upper curves is one switching instant below. The wave is measured from the midpoint <span class="tex">o</span> of the DC link; seen from <span class="tex">N</span> it is the same wave shifted up by <span class="tex">V_d/2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Some Definitions">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Some Definitions</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Frequency Modulation Ratio</p>
+      <p class="t1" data-step="2"><span class="tex">m_f = \dfrac{f_s}{f_1}</span></p>
+      <p class="t1" data-step="2"><span class="tex">f_s</span>: Switching frequency</p>
+      <p class="t1" data-step="2"><span class="tex">f_1</span>: Fundamental frequency of AC output</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The frequency modulation ratio tells how many switching periods fit into one period of the output:</p>
+    <p><span class="tex d">m_f=\frac{f_s}{f_1}</span></p>
+    <p>The carrier frequency <span class="tex">f_s</span> sets the switching losses, the ripple and the size of the filter. The control wave sets <span class="tex">f_1</span>, the frequency of the load. In a motor drive <span class="tex">f_1</span> changes with the speed, so with a constant <span class="tex">f_s</span> the ratio <span class="tex">m_f</span> changes as well.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is m_f for this case?">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>What is <span class="tex">m_f</span> for this case?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/svpwm_one_leg.svg" alt="What is m_f for this case?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Count the peaks of the triangle within one period of the sine wave: there are 15, so <span class="tex">m_f=15</span>. For a 50 Hz output the switching frequency would be <span class="tex">15\cdot 50=750</span> Hz.</p>
+    <p>You can also count the pulses of <span class="tex">v_{Ao}</span>. In the linear region each carrier period gives exactly one pulse.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="m_f selection">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2><span class="tex">m_f</span> selection</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Preferred to have a high value (<span class="tex">m_f&gt;21</span>)</p>
+      <ul><li class="t2" data-step="1"> i.e 2 kHz for 50 Hz: <span class="tex">m_f=40</span> </li>
+        <li class="t2" data-step="2"> May not be possible for larger power applications </li>
+        <li class="t2" data-step="3"> Be aware of <a href="http://onlinetonegenerator.com/" target="_blank" rel="noopener">audible noise</a> (not only fs, but also its harmonics) </li>
+        <li class="t2" data-step="4"> Asynchronous PWM can be used but not preferred </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A high <span class="tex">m_f</span> moves the harmonics far away from the fundamental, so a small filter or the motor inductance removes them. The example: <span class="tex">m_f=2000/50=40</span>.</p>
+    <ul>
+    <li><strong>Click 2.</strong> Every switching costs energy. In converters of megawatts the devices are slow and lossy, so <span class="tex">f_s</span> stays at some hundred hertz and <span class="tex">m_f</span> is small.</li>
+    <li><strong>Click 3.</strong> Currents at <span class="tex">f_s</span> and its multiples make the machine and the inductors vibrate. Frequencies between about 1 and 10 kHz are the most annoying ones, so either stay below or go above the audible range (about 20 kHz). The link lets you hear these tones.</li>
+    <li><strong>Click 4.</strong> With a large <span class="tex">m_f</span> the carrier need not be synchronised to the sine, because the subharmonics are then very small.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous PWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Synchronous PWM</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><span class="tex">f_s</span> is an integer multiple of  <span class="tex">f_1</span></p>
+      <ul><li class="t2" data-step="1"> <span class="tex">m_f</span> is integer </li>
+        <li class="t2" data-step="2"> If not (asynchronous PWM), subharmonics of <span class="tex">f_1</span> is generated </li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/svpwm_one_leg.svg" alt="Synchronous PWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In synchronous PWM <span class="tex">m_f</span> is an integer. Every output period contains the same pulses, so the waveform repeats exactly with <span class="tex">f_1</span> and only multiples of <span class="tex">f_1</span> exist in the spectrum.</p>
+    <p>If <span class="tex">m_f</span> is not an integer, the pulse pattern shifts slowly from period to period. The waveform then repeats with a lower frequency than <span class="tex">f_1</span>, and components below <span class="tex">f_1</span> appear: subharmonics. They are small, but the impedance of an inductive load is low at low frequency, so they can cause large currents in motors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="m_f selection">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2><span class="tex">m_f</span> selection</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Small Frequency Modulation (<span class="tex">m_f&lt;21</span>)</p>
+      <ul><li class="t2" data-step="1"> Synchronous PWM should be used </li>
+        <li class="t2" data-step="2"> <span class="tex">m_f</span> should be an odd integer </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For <span class="tex">m_f&lt;21</span> the sidebands of the carrier lie close to the fundamental, and subharmonics of asynchronous PWM are no longer negligible. So the carrier must be locked to the sine, and <span class="tex">f_s</span> has to change together with <span class="tex">f_1</span> in a variable speed drive.</p>
+    <p><span class="tex">m_f</span> should also be odd: the waveform then has half-wave symmetry and no even harmonics. A few slides later this is shown in detail. In three-phase inverters a multiple of 3 is best, for example 9, 15 or 21.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Some Definitions">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Some Definitions</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Modulation Index</p>
+      <p class="t1" data-step="2">(Amplitude Modulation Ratio)</p>
+      <p class="t1" data-step="3"><span class="tex">m_a=\dfrac{\hat{V}_{control}}{\hat{V}_{triangle}}</span></p>
+      <p class="t1" data-step="4">Linear region: <span class="tex">m_a&lt;1</span></p>
+      <p class="t1" data-step="5">Overmodulation: <span class="tex">m_a&gt;1</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The amplitude modulation ratio compares the peaks of the two waves:</p>
+    <p><span class="tex d">m_a=\frac{\hat V_{control}}{\hat V_{tri}}</span></p>
+    <p>The triangle amplitude normally stays constant, so <span class="tex">m_a</span> is the command for the output voltage. For <span class="tex">m_a\le 1</span> every carrier period has a crossing and one pulse: this is the linear region. For <span class="tex">m_a&gt;1</span> the sine leaves the triangle near its peaks, pulses disappear there, and the output no longer follows the command proportionally.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linear Region">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Linear Region</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1">Fundamental voltage magnitude varies linearly with <span class="tex">m_a</span></p>
+      <p class="t2" data-step="2"><span class="tex">\hat{V}_{ao1}= m_a \dfrac{V_d}{2}</span></p>
+      <p class="t2" data-step="3"><span class="tex">V_{ao}= \dfrac{v_{control}}{\hat{V}_{triangle}} \dfrac{V_d}{2}</span></p>
+      <p class="t2" data-step="4">Other harmonics does NOT change linearly with <span class="tex">\hat{V}_{ao1}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Over one switching period the average of <span class="tex">v_{Ao}</span> is</p>
+    <p><span class="tex d">V_{Ao}=\frac{v_{control}}{\hat V_{tri}}\,\frac{V_d}{2}\qquad (|v_{control}|\le\hat V_{tri})</span></p>
+    <p>Insert <span class="tex">v_{control}=\hat V_{control}\sin\omega_1 t</span> and the peak of the fundamental is <span class="tex">\hat V_{Ao1}=m_a V_d/2</span>. With <span class="tex">V_d=400</span> V and <span class="tex">m_a=0.8</span> it is 160 V.</p>
+    <p><strong>Last click.</strong> The harmonics follow Bessel functions of <span class="tex">m_a</span>, not straight lines. The component at <span class="tex">m_f</span> even grows when <span class="tex">m_a</span> becomes smaller. The reason is simple: the rms value of <span class="tex">v_{Ao}</span> is always <span class="tex">V_d/2</span>, so what the fundamental loses goes into the harmonics.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Harmonics">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>PWM Harmonics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">FFT in linear region</p>
+      <p class="t1" data-step="2">Notice the sidebands</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/pwm_linear_harmonics.svg" alt="PWM Harmonics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The spectrum of <span class="tex">v_{Ao}</span> for <span class="tex">m_a=0.8</span> and <span class="tex">m_f=15</span>. The first bar is the wanted voltage with the height <span class="tex">m_a=0.8</span>. There is nothing until the neighbourhood of <span class="tex">m_f</span>. Then come groups around <span class="tex">m_f</span>, <span class="tex">2m_f</span>, <span class="tex">3m_f</span>: these are the sidebands.</p>
+    <p>The order of the harmonics is <span class="tex">h=j\,m_f\pm k</span>. For odd <span class="tex">j</span> only even <span class="tex">k</span> exist (<span class="tex">m_f</span>, <span class="tex">m_f\pm 2</span>, …), for even <span class="tex">j</span> only odd <span class="tex">k</span> (<span class="tex">2m_f\pm 1</span>, …). With <span class="tex">f_1=50</span> Hz the largest one lies at <span class="tex">15\cdot 50=750</span> Hz. It is as large as the fundamental, but the load inductance has 15 times the reactance there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Harmonics">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2><a href="https://www.google.com.tr/search?ei=fVW5Wpm9G6Lg6ATYtquYCg&amp;q=plot+0.8*sin%28x%29%2B0.22*sin%2837*x%29%2B0.818*sin%2839*x%29%2B0.22*sin%2841*x%29%2B0.314*sin%2877*x%29%2B0.314*sin%2879*x%29%2B0.139*sin%2881*x%29%2B0.139*sin%2875*x%29%2B0.013*sin%2883*x%29%2B0.013*sin%2873*x%29%2B0.171*sin%28117*x%29%2B0.176*sin%28119*x%29%2B0.176*sin%28115*x%29%2B0.104*sin%28121*x%29%2B0.104*sin%28113*x%29%2B0.105*sin%28155*x%29%2B0.105*sin%28157*x%29%2B0.115*sin%28153*x%29%2B0.115*sin%28159*x%29%2B0.016*sin%28143*x%29%2B0.016*sin%28131*x%29&amp;oq=plot+0.8*sin%28x%29%2B0.22*sin%2837*x%29%2B0.818*sin%2839*x%29%2B0.22*sin%2841*x%29%2B0.314*sin%2877*x%29%2B0.314*sin%2879*x%29%2B0.139*sin%2881*x%29%2B0.139*sin%2875*x%29%2B0.013*sin%2883*x%29%2B0.013*sin%2873*x%29%2B0.171*sin%28117*x%29%2B0.176*sin%28119*x%29%2B0.176*sin%28115*x%29%2B0.104*sin%28121*x%29%2B0.104*sin%28113*x%29%2B0.105*sin%28155*x%29%2B0.105*sin%28157*x%29%2B0.115*sin%28153*x%29%2B0.115*sin%28159*x%29%2B0.016*sin%28143*x%29%2B0.016*sin%28131*x%29&amp;gs_l=psy-ab.3...48885.70566.0.71020.15.15.0.0.0.0.0.0..0.0....0...1c.1.64.psy-ab..15.0.0....0.-PE9gd4ffFo" target="_blank" rel="noopener">PWM Harmonics</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/pwm_harmonics_table.svg" alt="PWM Harmonics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table gives the amplitudes relative to <span class="tex">V_d/2</span> for any large <span class="tex">m_f</span>. Choose the column of <span class="tex">m_a</span> and read the row of the harmonic.</p>
+    <p><strong>Example:</strong> <span class="tex">V_d=300</span> V, <span class="tex">m_a=0.8</span>, <span class="tex">m_f=39</span>, <span class="tex">f_1=50</span> Hz.</p>
+    <ul>
+    <li>Fundamental: <span class="tex">0.8\cdot 150=120</span> V peak</li>
+    <li><span class="tex">h=39</span> (1950 Hz): <span class="tex">0.818\cdot 150=122.7</span> V</li>
+    <li><span class="tex">h=37</span> and <span class="tex">41</span>: <span class="tex">0.220\cdot 150=33</span> V</li>
+    <li><span class="tex">h=77</span> and <span class="tex">79</span>: <span class="tex">0.314\cdot 150=47.1</span> V</li>
+    </ul>
+    <p>The numbers are <span class="tex">\frac{4}{j\pi}\left|J_k\!\left(j\frac{\pi}{2}m_a\right)\right|</span> with the Bessel function <span class="tex">J_k</span>. They do not depend on <span class="tex">m_f</span> as long as <span class="tex">m_f\ge 9</span> or so. The title links to a plot of the sum of these components: it looks like the PWM waveform again.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PWM Harmonics">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>PWM Harmonics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Advantages of choosing <span class="tex">m_f</span> as odd integer:</p>
+      <ul><li class="t2"> Results in odd symmetry (<span class="tex">f(-t)=-f(t)</span>) </li>
+        <li class="t2"> Results in half-wave symmetry (<span class="tex">f(t)=-f(t+T/2)</span>) </li>
+        <li class="t2"> No even harmonics are present </li>
+        <li class="t2"> Only sine components exist (no cosine harmonics component) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With an odd integer <span class="tex">m_f</span>, and the carrier passing through zero together with the sine, the PWM waveform has two symmetries.</p>
+    <ul>
+    <li><strong>Odd symmetry</strong>, <span class="tex">f(-t)=-f(t)</span>: only sine terms exist, so all harmonics are in phase or in antiphase with the fundamental.</li>
+    <li><strong>Half-wave symmetry</strong>, <span class="tex">f(t)=-f(t+T/2)</span>: the negative half is the mirror image of the positive half. All even harmonics cancel.</li>
+    </ul>
+    <p>Test it with <span class="tex">m_f=15</span>: half a period contains 7.5 carrier periods, so the carrier has the opposite sign half a period later, just like the sine. With an even <span class="tex">m_f</span> the carrier would have the same sign, and the symmetry would be lost.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sine-triangle PWM, live">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Sine-triangle PWM, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a15_sine_pwm.html?embed" title="Sine-triangle PWM, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move <span class="tex">m_a</span> from 0.1 to 1 and watch the blue bar grow in proportion while the bar at <span class="tex">m_f</span> shrinks. The information line gives the exact fundamental and the total harmonic distortion of the voltage.</p>
+    <ul>
+    <li>Change <span class="tex">m_f</span>: the groups of bars move, their heights stay the same.</li>
+    <li>Raise <span class="tex">m_a</span> above 1: pulses vanish around the peak and bars at 3, 5 and 7 appear. For <span class="tex">m_f=15</span> the output becomes a pure square wave at <span class="tex">m_a=3.24</span>.</li>
+    <li>Switch to the unipolar bridge: the group at <span class="tex">m_f</span> disappears. This is explained later in the lecture.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Over-modulation in SPWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Over-modulation in SPWM</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Control signals gets bigger than the triangle waveform</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/overmodulation.svg" alt="Over-modulation in SPWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>When <span class="tex">m_a&gt;1</span> the sine is above the triangle for several carrier periods. The upper switch then stays on all this time, and the output stays at its maximum. The controller asks for more voltage, but a duty ratio cannot exceed 1.</p>
+    <p>Near the zero crossings the sine is still inside the triangle, so the pulses remain there. The average waveform is a sine with cut peaks.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Over-modulation in SPWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Over-modulation in SPWM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Possible to create higher magnitude, but induce harmonics of <span class="tex">f_1</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/harmonics_overmodulation.svg" alt="Over-modulation in SPWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For <span class="tex">m_a=2.5</span> and <span class="tex">m_f=15</span> the fundamental is <span class="tex">1.234\cdot V_d/2</span>, more than the 1.0 of the linear region. The gain has a price: the third harmonic is 0.32, the fifth 0.13, and so on.</p>
+    <p>These low orders are a problem, because a filter cannot remove 150 Hz without affecting 50 Hz. In the linear region the lowest harmonics were near <span class="tex">m_f</span>. Overmodulation is therefore used only when voltage is more important than quality, for example in motor drives at high speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Over-modulation in SPWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Over-modulation in SPWM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1"><b>Worst Case?:</b> <span data-step="1">Square Wave</span> </p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/pwm_square.svg" alt="Over-modulation in SPWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>If the control voltage is raised further, all the pulses disappear and only one switching per half period is left. The output is a square wave of <span class="tex">\pm V_d/2</span>.</p>
+    <p>This is the worst case for harmonics, but it gives the largest possible fundamental and the smallest number of switchings: each switch turns on and off once per output period. The amplitude can no longer be controlled by the inverter, only by <span class="tex">V_d</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Over-modulation in SPWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Over-modulation in SPWM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Square Wave Harmonics</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/harmonics_square.svg" alt="Over-modulation in SPWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A square wave contains all odd harmonics, and each one falls with <span class="tex">1/h</span>. Relative to <span class="tex">V_d/2</span>: fundamental 1.273, third 0.424, fifth 0.255, seventh 0.182.</p>
+    <p>The third harmonic is exactly one third of the fundamental. There are no even harmonics, because the negative half mirrors the positive one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Over-modulation in SPWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Over-modulation in SPWM</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Square Wave Peak Voltage?</p>
+      <p class="t2" data-step="1"><span class="tex">\hat{V}_{ao1}= \dfrac{4}{\pi} \dfrac{V_d}{2} = 1.273 \dfrac{V_d}{2}</span></p>
+      <h3 data-step="2">Fundamental harmonics:</h3>
+      <p class="t2" data-step="2"><span class="tex">\hat{V}_{aoh}= \dfrac{\hat{V}_{ao1}}{h}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The Fourier series of a square wave with the amplitude <span class="tex">V_d/2</span> gives</p>
+    <p><span class="tex d">\hat V_{Ao1}=\frac{2}{\pi}\int_0^{\pi}\frac{V_d}{2}\sin\theta\,d\theta=\frac{4}{\pi}\,\frac{V_d}{2}=1.273\,\frac{V_d}{2}</span></p>
+    <p>It may look strange that the fundamental is higher than the wave itself. The harmonics subtract from it at the peak: <span class="tex">1.273-0.424+0.255-\dots=1</span>.</p>
+    <p>Every harmonic is <span class="tex">\hat V_{Aoh}=\hat V_{Ao1}/h</span> for odd <span class="tex">h</span>. The square wave gives 27 % more fundamental than SPWM at <span class="tex">m_a=1</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Over-modulation Index Variation">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Over-modulation Index Variation</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/overmodulation_variation.svg" alt="Over-modulation Index Variation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The curve shows the fundamental against the command <span class="tex">m_a</span>.</p>
+    <ul>
+    <li><strong>Linear</strong>, <span class="tex">m_a\le 1</span>: the output is proportional to the command.</li>
+    <li><strong>Overmodulation</strong>: the curve flattens, more command gives little more voltage. It has small corners because pulses disappear one after the other.</li>
+    <li><strong>Square wave</strong>: constant at <span class="tex">4/\pi=1.273</span>.</li>
+    </ul>
+    <p>The border 3.24 belongs to <span class="tex">m_f=15</span>. The first positive peak of the carrier lies at <span class="tex">\omega_1t=270°/15=18°</span>. The last pulse is lost when the sine exceeds the carrier there: <span class="tex">m_a\sin 18°=1</span>, so <span class="tex">m_a=3.24</span>. For a larger <span class="tex">m_f</span> this border is higher.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single-Phase Half-Bridge Inverter">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Single-Phase Half-Bridge Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/one_leg_inverter.svg" alt="Single-Phase Half-Bridge Inverter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">In order to have equal capacitor voltage, io cannot have a DC component</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The half bridge is one leg plus a DC link with two capacitors. The load is connected between <span class="tex">A</span> and the midpoint <span class="tex">o</span>, so it sees <span class="tex">\pm V_d/2</span>.</p>
+    <p>The load current returns to the point between the capacitors. A DC component would charge one capacitor and discharge the other until the midpoint drifted away from <span class="tex">V_d/2</span>. In steady state this corrects itself: no DC current can flow through capacitors. The AC current still moves the midpoint a little, so the capacitors must be large enough for the lowest output frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Single-Phase Full-Bridge Inverter">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Single-Phase Full-Bridge Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/full_bridge_inverter.svg" alt="Single-Phase Full-Bridge Inverter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Voltage level is twice of the half bridge inverter</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two legs share the DC link and the load is connected between <span class="tex">A</span> and <span class="tex">B</span>: <span class="tex">v_o=v_{Ao}-v_{Bo}</span>. With one leg high and the other low, the whole DC voltage is across the load.</p>
+    <p>For the same <span class="tex">V_d</span> the full bridge gives twice the voltage of the half bridge. For the same power the current is then half, which matters at high power. The midpoint <span class="tex">o</span> is not needed any more; it stays in the drawing as a reference for the calculation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Bipolar PWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Bipolar PWM</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Same with the full-bridge DC/DC converter</h3>
+      <p class="t2" data-step="1"><span class="tex">T_{A+}</span> and <span class="tex">T_{B-}</span> are turn on and off together</p>
+      <p class="t2" data-step="2"><span class="tex">T_{A-}</span> and <span class="tex">T_{B+}</span> are complimentary of <span class="tex">T_{A+}</span> and <span class="tex">T_{B-}</span></p>
+      <p class="t1" data-step="3">Can give <span class="tex">V_d</span> or <span class="tex">-V_d</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In bipolar PWM the bridge works with diagonal pairs. <span class="tex">T_{A+}</span> and <span class="tex">T_{B-}</span> switch together, <span class="tex">T_{A-}</span> and <span class="tex">T_{B+}</span> are their complement.</p>
+    <ul>
+    <li>First pair on: <span class="tex">v_o=+V_d</span></li>
+    <li>Second pair on: <span class="tex">v_o=-V_d</span></li>
+    </ul>
+    <p>There is no zero state, so the voltage jumps by <span class="tex">2V_d</span> at each switching. One comparator is enough for the whole bridge. The same scheme was used in the full-bridge DC-DC converter; now the control voltage is a sine instead of a constant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Bi-polar Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Bi-polar Voltage Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/bipolar1.svg" alt="Bi-polar Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is one carrier period with a constant <span class="tex">v_{control}</span>, as in the DC-DC converter. While <span class="tex">v_{control}&gt;v_{tri}</span>, <span class="tex">T_{A+}</span> and <span class="tex">T_{B-}</span> are on and <span class="tex">v_{AN}=V_d</span>, <span class="tex">v_{BN}=0</span>. Otherwise the legs exchange their roles.</p>
+    <p><span class="tex">t_1</span> is the time from the zero crossing of the triangle to the crossing with <span class="tex">v_{control}</span>. The straight side of the triangle rises from 0 to <span class="tex">\hat V_{tri}</span> in <span class="tex">T_s/4</span>, so</p>
+    <p><span class="tex d">t_1=\frac{v_{control}}{\hat V_{tri}}\,\frac{T_s}{4}</span></p>
+    <p>The first pair is on for <span class="tex">2t_1+T_s/2</span>, so its duty ratio is <span class="tex">D=\frac{1}{2}\left(1+\frac{v_{control}}{\hat V_{tri}}\right)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Bi-polar Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Bi-polar Voltage Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/bipolar2.svg" alt="Bi-polar Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Subtract the two leg voltages: <span class="tex">v_o=v_{AN}-v_{BN}</span> switches between <span class="tex">+V_d</span> and <span class="tex">-V_d</span>. Its average is</p>
+    <p><span class="tex d">V_o=(2D-1)V_d=\frac{v_{control}}{\hat V_{tri}}V_d</span></p>
+    <p>The average is proportional to the control voltage and can be positive or negative. For an inverter we let <span class="tex">v_{control}</span> follow a sine wave that is slow compared with <span class="tex">f_s</span>. Then this result holds in each switching period and the average becomes a sine wave.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Bi-polar PWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Bi-polar PWM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/bipolar_sine.svg" alt="Bi-polar PWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Bipolar PWM with a sine wave. It looks the same as the waveform of one leg, only the levels are <span class="tex">\pm V_d</span> instead of <span class="tex">\pm V_d/2</span>. The dashed curve <span class="tex">v_{o1}</span> is the fundamental.</p>
+    <p>Look at the positive half period: even at the peak of the sine there are short pulses of <span class="tex">-V_d</span>. For a short time in each period, energy flows from the load back to the source. This is the origin of the large ripple of the bipolar method.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Bi-polar PWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Bi-polar PWM</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Voltage level is twice of the half bridge inverter</p>
+      <h3 data-step="1">Linear Region</h3>
+      <p class="t2" data-step="1"><span class="tex">\hat{V}_{o1}= m_a V_d</span></p>
+      <h3 data-step="2">Over-modulation</h3>
+      <p class="t2" data-step="2"><span class="tex">V_d &lt; \hat{V}_{o1} &lt;   \dfrac{4}{\pi}  V_d</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All results of the single leg hold with <span class="tex">V_d</span> in place of <span class="tex">V_d/2</span>, because <span class="tex">v_o=2v_{Ao}</span>.</p>
+    <ul>
+    <li>Linear region: <span class="tex">\hat V_{o1}=m_aV_d</span> for <span class="tex">m_a\le 1</span></li>
+    <li>Overmodulation: between <span class="tex">V_d</span> and <span class="tex">\frac{4}{\pi}V_d=1.273V_d</span></li>
+    </ul>
+    <p><strong>Example:</strong> with <span class="tex">V_d=350</span> V the largest linear output is 350 V peak, or 247 V rms. That is enough for a 230 V supply, with a small reserve.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Bi-polar PWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Bi-polar PWM</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Same harmonics</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/pwm_linear_harmonics.svg" alt="Bi-polar PWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The shape of <span class="tex">v_o</span> is the same as that of <span class="tex">v_{Ao}</span>, so the relative spectrum is the same: groups around <span class="tex">m_f</span>, <span class="tex">2m_f</span>, <span class="tex">3m_f</span>. For the bridge read the vertical axis as <span class="tex">\hat V_{oh}/V_d</span>; the axis of the figure is written for a single leg.</p>
+    <p>Two legs did not improve the harmonics here, because both legs carry the same information. Leg <span class="tex">B</span> is only the inverse of leg <span class="tex">A</span>. The unipolar method uses the second leg better.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Unipolar PWM">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Unipolar PWM</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Same with the full-bridge DC/DC converter</h3>
+      <p class="t2"><span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span> are controlled seperately</p>
+      <p class="t2"><span class="tex">T_{A-}</span> and <span class="tex">T_{B-}</span> are complimetary of <span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span></p>
+      <p class="t1" data-step="1">Can give <span class="tex">V_d</span>, <span class="tex">0</span>, <span class="tex">-V_d</span></p>
+      <p class="t1" data-step="1"><span class="tex">V_o = 0</span> if <span class="tex">T_{A+}</span> and <span class="tex">T_{B+}</span> are ON</p>
+      <p class="t1" data-step="1"><span class="tex">V_o = 0</span> if <span class="tex">T_{A-}</span> and <span class="tex">T_{B-}</span> are ON</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now each leg has its own comparison. Leg <span class="tex">A</span> uses <span class="tex">v_{control}</span>, leg <span class="tex">B</span> uses <span class="tex">-v_{control}</span>, both with the same triangle. The bridge has four states:</p>
+    <ul>
+    <li><span class="tex">T_{A+},T_{B-}</span> on: <span class="tex">v_o=V_d</span></li>
+    <li><span class="tex">T_{A-},T_{B+}</span> on: <span class="tex">v_o=-V_d</span></li>
+    <li><span class="tex">T_{A+},T_{B+}</span> on, or <span class="tex">T_{A-},T_{B-}</span> on: <span class="tex">v_o=0</span></li>
+    </ul>
+    <p>In a zero state the load is short-circuited through one rail. The current circulates through one switch and one diode, and the source delivers nothing.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Uni-polar Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Uni-polar Voltage Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/unipolar1.svg" alt="Uni-polar Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With a constant <span class="tex">v_{control}</span>: leg <span class="tex">A</span> is high while <span class="tex">v_{control}&gt;v_{tri}</span>, leg <span class="tex">B</span> is high while <span class="tex">-v_{control}&gt;v_{tri}</span>. The pulses of the legs have different widths, but both are centred on the lower peak of the triangle.</p>
+    <p>Leg <span class="tex">A</span> has the duty ratio <span class="tex">D_A=\frac{1}{2}\left(1+\frac{v_{control}}{\hat V_{tri}}\right)</span> and leg <span class="tex">B</span> has <span class="tex">D_B=1-D_A</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Uni-polar Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Uni-polar Voltage Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/unipolar2.svg" alt="Uni-polar Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The difference <span class="tex">v_{AN}-v_{BN}</span> has two pulses in each carrier period, although each switch turns on only once. The output frequency is <span class="tex">2f_s</span> without extra switching loss.</p>
+    <p>The output changes between 0 and <span class="tex">V_d</span>, not between <span class="tex">+V_d</span> and <span class="tex">-V_d</span>. The average is the same as in the bipolar case, <span class="tex">V_o=(2D_A-1)V_d</span>. Half the voltage step and twice the frequency give a much smaller current ripple.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Uni-polar PWM Sine Output">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Uni-polar PWM Sine Output</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/unipolar_sine.svg" alt="Uni-polar PWM Sine Output" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The sine version needs two control waves, <span class="tex">v_{control}</span> (red) and <span class="tex">-v_{control}</span> (blue), against one triangle.</p>
+    <ul>
+    <li><span class="tex">v_{control}&gt;v_{tri}</span>: <span class="tex">T_{A+}</span> is on and <span class="tex">v_{AN}=V_d</span>.</li>
+    <li><span class="tex">-v_{control}&gt;v_{tri}</span>: <span class="tex">T_{B+}</span> is on and <span class="tex">v_{BN}=V_d</span>.</li>
+    </ul>
+    <p>In the first half period leg <span class="tex">A</span> has wide pulses and leg <span class="tex">B</span> narrow ones; in the second half they change places. Both legs contain the same carrier component with the same phase, which will cancel in the difference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Uni-polar PWM Sine Output">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Uni-polar PWM Sine Output</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/unipolar_sine2.svg" alt="Uni-polar PWM Sine Output" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the positive half period <span class="tex">v_o</span> switches between 0 and <span class="tex">+V_d</span>, in the negative half between 0 and <span class="tex">-V_d</span>. This explains the name unipolar: within a half period there is only one polarity.</p>
+    <p>The waveform is already closer to a sine wave than the bipolar one. Count the pulses: with <span class="tex">m_f=12</span> there are about 12 in each half period, twice as many as the carrier frequency would suggest.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Uni-polar PWM Harmonics">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Uni-polar PWM Harmonics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Harmonics of twice the switching frequency.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/unipolar_pwm_harmonics.svg" alt="Uni-polar PWM Harmonics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The groups around <span class="tex">m_f</span> and <span class="tex">3m_f</span> are gone. The first harmonics are <span class="tex">2m_f\pm 1</span> and <span class="tex">2m_f\pm 3</span>, with the same heights as in the table of the single leg.</p>
+    <p>Why: the carrier components of <span class="tex">v_{AN}</span> and <span class="tex">v_{BN}</span> at <span class="tex">m_f</span> are equal in amplitude and phase, so they cancel in <span class="tex">v_{AN}-v_{BN}</span>. The same happens to all sidebands of odd multiples of <span class="tex">m_f</span>. The fundamentals are in antiphase, so they add.</p>
+    <p>A filter designed for the double frequency can be much smaller.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Harmonics Comparison">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Harmonics Comparison</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Bipolar PWM</p>
+      <p class="t2">Unipolar PWM</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/bipolar_harmonics2.svg" alt="Harmonics Comparison" style="--w:100%"></figure>
+      <figure class="fig"><img src="../img/unipolar_harmonics2.svg" alt="Harmonics Comparison" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The tables give peak values relative to <span class="tex">V_{dc}</span>. Compare the column <span class="tex">m_a=0.8</span>:</p>
+    <ul>
+    <li>Bipolar: 0.82 at <span class="tex">m_f</span> and 0.22 at <span class="tex">m_f\pm 2</span></li>
+    <li>Unipolar: nothing at <span class="tex">m_f</span>, 0.31 at <span class="tex">2m_f\pm 1</span> and 0.14 at <span class="tex">2m_f\pm 3</span></li>
+    </ul>
+    <p>The fundamental is the same in both. The unipolar harmonics are smaller, and at twice the frequency the impedance of an inductive load is twice as large. At low <span class="tex">m_a</span> the difference is greater still: for <span class="tex">m_a=0.1</span> the bipolar component at <span class="tex">m_f</span> is 1.27, more than ten times the fundamental.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge PWM, live">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Full-bridge PWM, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/full_bridge_pwm_explorer.html?embed&amp;ref=sine&amp;mode=uni&amp;view=ckt" title="Full-bridge PWM, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the current through the bridge. Green marks a switch that carries the load current, purple a diode. The bars on the right show the harmonics.</p>
+    <ul>
+    <li>Switch between bipolar and unipolar with the same <span class="tex">m_a</span> and <span class="tex">m_f</span>: the bars at <span class="tex">m_f</span> appear and disappear.</li>
+    <li>In unipolar mode look for the zero states: the current circulates in the upper or in the lower rail and <span class="tex">i_d</span> is zero.</li>
+    <li>Look at the time just after the zero crossing of the voltage. The current still flows in the old direction, so diodes conduct and energy returns to the source.</li>
+    <li>Add dead time and see how the fundamental falls.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverter Connected to R-L Load">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Inverter Connected to R-L Load</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/inverter_RL.svg" alt="Inverter Connected to R-L Load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is a circuit simulation model of a full bridge with a series R-L load. S1 and S2 get the signal Cont12, S3 and S4 get Cont34: this is bipolar PWM with <span class="tex">m_f=21</span>, <span class="tex">m_a=0.8</span> and <span class="tex">f=60</span> Hz.</p>
+    <p>Each switch has a series diode, so it carries current in one direction only, like a real transistor. D1 to D4 are the anti-parallel diodes for the reverse current.</p>
+    <p>At 60 Hz the load has <span class="tex">\omega L=7.54\ \Omega</span> and <span class="tex">Z=12.52\ \Omega</span>. At the 21st harmonic <span class="tex">\omega L</span> is <span class="tex">158\ \Omega</span>. The load is its own filter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverter Connected to R-L Load">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Inverter Connected to R-L Load</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/inverter_RL_bipolar.svg" alt="Inverter Connected to R-L Load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltage jumps between <span class="tex">\pm100</span> V, but the current is almost a sine wave. In each pulse of <span class="tex">+100</span> V the current rises, in each pulse of <span class="tex">-100</span> V it falls. The drawing shows ten times the current, so the peak of the fundamental, <span class="tex">0.9\cdot 100/12.52=7.2</span> A, appears at 72.</p>
+    <p>The current lags the voltage by <span class="tex">\arctan(7.54/10)=37°</span>, about 1.7 ms. At the start of the period the voltage average is already positive while the current is still negative: diodes conduct and energy goes back to the source.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverter Connected to R-L Load">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Inverter Connected to R-L Load</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/inverter_RL_bipolar2.svg" alt="Inverter Connected to R-L Load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same circuit with <span class="tex">m_f=41</span> in place of 21. The fundamental is unchanged, the ripple is about half: the harmonic distortion of the current falls from 7.5 % to 3.8 %.</p>
+    <p>The harmonic voltages have the same size as before, but they lie at twice the frequency, where the inductance has twice the reactance. The price is twice the number of switchings and so about twice the switching loss.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverter Connected to R-L Load">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Inverter Connected to R-L Load</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/inverter_RL_unipolar.svg" alt="Inverter Connected to R-L Load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Unipolar PWM with only <span class="tex">m_f=10</span>. The distortion of the current is 4.3 %, less than bipolar with <span class="tex">m_f=21</span> (7.5 %), although each switch turns on only half as often.</p>
+    <p>Near the zero crossing of the voltage there is a long interval with <span class="tex">v_o=0</span>. The current decays there slowly with the time constant <span class="tex">L/R=2</span> ms, because no voltage forces it down. The current is again drawn ten times larger.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Load current with PWM, live">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Load current with PWM, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/full_bridge_pwm_explorer.html?embed&amp;ref=sine&amp;mode=uni&amp;view=wf" title="Load current with PWM, live" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These are the waveforms of the same bridge, with sliders. The load here is <span class="tex">1\ \Omega</span> and 1 mH.</p>
+    <ul>
+    <li>Raise <span class="tex">m_f</span> and watch the ripple of <span class="tex">i_o</span> shrink while the fundamental stays.</li>
+    <li>Change from unipolar to bipolar at the same <span class="tex">m_f</span>: the ripple grows several times.</li>
+    <li>Set <span class="tex">m_a</span> above 1 and find the interval without switching at the peak.</li>
+    </ul>
+    <p>At any instant check the slope: <span class="tex">L\,di_o/dt=v_o-R\,i_o</span>. The current rises only when <span class="tex">v_o</span> is larger than <span class="tex">R\,i_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal Generation by Voltage Shift">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Sinusoidal Generation by Voltage Shift</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">Generate Square wave with controllable off periods</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/pwm_square.svg" alt="Sinusoidal Generation by Voltage Shift" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>PWM is not the only way to control the voltage. The square wave has the lowest number of switchings, but its amplitude is fixed by <span class="tex">V_d</span>.</p>
+    <p>The idea of this section: keep one switching per half period, but add intervals with zero output between the positive and the negative blocks. The width of these intervals controls the fundamental. The method is used where switching must be slow, and in the phase-shifted full-bridge DC-DC converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal Generation by Voltage Shift">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Sinusoidal Generation by Voltage Shift</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Generate Square wave with controllable off periods</p>
+      <p class="t2" data-step="1">Van and Vbn has overlapping regions</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/square_off.svg" alt="Sinusoidal Generation by Voltage Shift" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both legs produce square waves with 50 % duty ratio. Leg <span class="tex">B</span> is shifted against leg <span class="tex">A</span>. During the angle <span class="tex">\alpha</span> both are high at the same time.</p>
+    <p>While they overlap, both ends of the load are at the positive rail and <span class="tex">v_o=0</span>. The same happens half a period later at the negative rail. With <span class="tex">\alpha=0</span> the legs are exactly in antiphase and the output is a full square wave. With <span class="tex">\alpha=180°</span> they are in phase and the output is zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal Generation by Voltage Shift">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Sinusoidal Generation by Voltage Shift</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">Generate Square wave with controllable off periods</p>
+      <p class="t2" data-step="1">Van and Vbn has overlapping regions</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/square_off2.svg" alt="Sinusoidal Generation by Voltage Shift" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The difference <span class="tex">v_{AN}-v_{BN}</span> has blocks of the width <span class="tex">180°-\alpha</span>. With <span class="tex">\beta=90°-\alpha/2</span>, half of the block width, the Fourier integral from the centre of the block gives</p>
+    <p><span class="tex d">\hat V_{oh}=\frac{2}{\pi}\int_{-\beta}^{\beta}V_d\cos h\theta\,d\theta=\frac{4}{\pi}\frac{V_d}{h}\sin h\beta</span></p>
+    <p>For the fundamental <span class="tex">\hat V_{o1}=\frac{4}{\pi}V_d\cos\frac{\alpha}{2}</span>. The voltage is now controlled by the phase shift alone, at a constant <span class="tex">V_d</span> and with one switching per half period.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal Generation by Voltage Shift">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Sinusoidal Generation by Voltage Shift</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">What about harmonics?</p>
+      <p class="t2" data-step="1">For curious students: SHE: <a href="https://pdfs.semanticscholar.org/7f9a/8313ba8b0988e9e6657cf1e4d21878e0abe2.pdf" target="_blank" rel="noopener">Selective Harmonic Elimination</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/square_off_harmonics.svg" alt="Sinusoidal Generation by Voltage Shift" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The curves are <span class="tex">|\cos(h\alpha/2)|/h</span>, relative to the fundamental of the full square wave.</p>
+    <ul>
+    <li>The third harmonic is zero at <span class="tex">\alpha=60°</span>. The block is then <span class="tex">120°</span> wide and contains no 3rd, 9th, 15th harmonic. The fundamental is still 87 %.</li>
+    <li>The fifth is zero at 36°, the seventh at 25.7°.</li>
+    <li>The distortion is 48 % at <span class="tex">\alpha=0</span> and has its minimum of 29 % at <span class="tex">\alpha\approx 46°</span>. For large <span class="tex">\alpha</span> the fundamental falls faster than the harmonics and the distortion grows.</li>
+    </ul>
+    <p>One angle can remove one harmonic. With more switching angles per period, more harmonics can be removed: this is selective harmonic elimination, SHE.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage cancellation, live">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Voltage cancellation, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a15_voltage_cancellation.html?embed" title="Voltage cancellation, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move <span class="tex">\alpha</span> and compare the coloured bars with the grey ones of the full square wave.</p>
+    <ul>
+    <li>At <span class="tex">\alpha=60°</span> the bars 3 and 9 vanish.</li>
+    <li>At <span class="tex">\alpha=36°</span> bar 5 vanishes, at <span class="tex">26°</span> bar 7 almost does.</li>
+    <li>Beyond about <span class="tex">140°</span> the fundamental is small and the third harmonic is of similar size.</li>
+    </ul>
+    <p>The line below names the two switches that are on. In the zero intervals both upper or both lower switches conduct.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example 8.8 (Hart-Power Electronics)">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Example 8.8 (Hart-Power Electronics)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1">A full-bridge inverter is used to produce a 60 Hz voltage across a series R-L load using bi-polar PWM.</p>
+      <p class="t2" data-step="2">DC input is 100 V, amplitude modulation is 0.8, frequency modulation is 21. R=10 Ω, L= 20 mH.</p>
+      <p class="t2" data-step="3">a) Find the 60 Hz component of the voltage and current</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Voltage.</strong> Bipolar PWM in the linear region: <span class="tex">\hat V_1=m_aV_{dc}=0.8\cdot 100=80</span> V, that is 56.6 V rms.</p>
+    <p><strong>Impedance at 60 Hz.</strong>
+    <span class="tex d">Z_1=\sqrt{10^2+(2\pi\,60\cdot 0.02)^2}=\sqrt{10^2+7.54^2}=12.52\ \Omega</span></p>
+    <p><strong>Current.</strong> <span class="tex">\hat I_1=80/12.52=6.39</span> A, 4.52 A rms. It lags the voltage by <span class="tex">\arctan(7.54/10)=37°</span>:</p>
+    <p><span class="tex d">i_1(t)=6.39\sin(377t-37°)\ \text{A}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example 8.8 (Hart-Power Electronics)">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Example 8.8 (Hart-Power Electronics)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">A full-bridge inverter is used to produce a 60 Hz voltage across a series R-L load using bi-polar PWM.</p>
+      <p class="t2">DC input is 100 V, amplitude modulation is 0.8, frequency modulation is 21. R=10 Ω, L= 20 mH.</p>
+      <p class="t2">b) Power absorbed by the resistor (refer to Table 8-3).</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/harmonics_example.svg" alt="Example 8.8 (Hart-Power Electronics)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each harmonic is an independent source, so the powers in the resistor add: <span class="tex">P=\sum I_{n,rms}^2R</span>. From the table for <span class="tex">m_a=0.8</span>: <span class="tex">V_{21}=0.818\cdot 100=81.8</span> V and <span class="tex">V_{19}=V_{23}=22</span> V.</p>
+    <p>The voltage at <span class="tex">n=21</span> is as large as the fundamental, but the impedance is <span class="tex">158.7\ \Omega</span>, so the current is only 0.52 A.</p>
+    <p><span class="tex d">P\approx 204.0+0.1+1.3+0.1=205.5\ \text{W}</span></p>
+    <p>The harmonics give less than 1 % of the power. The average source current is <span class="tex">205.5/100=2.06</span> A for ideal switches.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example 8.8 (Hart-Power Electronics)">
+  <div class="sh"><div><div class="kicker"><b>Inverters</b></div><h2>Example 8.8 (Hart-Power Electronics)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">A full-bridge inverter is used to produce a 60 Hz voltage across a series R-L load using bi-polar PWM.</p>
+      <p class="t2">DC input is 100 V, amplitude modulation is 0.8, frequency modulation is 21. R=10 Ω, L= 20 mH.</p>
+      <p class="t2">c) THD of the load current</p>
+      <p class="t2" data-step="1"><a href="https://www.google.com.tr/search?q=plot+6.39*sin%28x%29%2B0.15*sin%2819*x%29%2B0.52*sin%2821*x%29%2B0.13*sin%2823*x%29&amp;sxsrf=ALiCzsbdxyfjozNpyA-bOdmdiSNXuYDZBw%3A1652162874950&amp;ei=OgF6YoPMOaOGxc8Pg72NoAo&amp;ved=0ahUKEwiD0ZaqotT3AhUjQ_EDHYNeA6QQ4dUDCA0&amp;uact=5&amp;oq=plot+6.39*sin%28x%29%2B0.15*sin%2819*x%29%2B0.52*sin%2821*x%29%2B0.13*sin%2823*x%29&amp;gs_lcp=Cgdnd3Mtd2l6EANKBAhBGAFKBAhGGABQilNY5_sFYKGABmgBcAB4AIABhQGIAYUBkgEDMC4xmAEAoAEBwAEB&amp;sclient=gws-wiz" target="_blank" rel="noopener">Load Current</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Use the rms currents of the table:</p>
+    <p><span class="tex d">THD_I=\frac{\sqrt{0.11^2+0.36^2+0.09^2}}{4.52}=0.087=8.7\ \%</span></p>
+    <p>The voltage of the same inverter has a distortion of about 146 %. The inductance of 20 mH turns it into a current with less than 9 %. With a purely resistive load the current would have the distortion of the voltage. The link plots the sum of the four current components, and you can see the ripple on the sine wave.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE464 · Inverters</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_pfc_inverters.html">keysan.me/presentations/ee464_pfc_inverters.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE464 Static Power Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

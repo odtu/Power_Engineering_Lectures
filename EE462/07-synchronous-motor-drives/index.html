@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchronous Motor Drives — EE462</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE462" data-cname="Utilization of Electric Energy" data-topic="Synchronous Motor Drives" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE462</div>
+    <div class="cname">Utilization of Electric Energy</div>
+    <div class="topic">Synchronous Motor Drives</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee462">keysan.me/ee462</a></span></div>
+</section>
+
+<section class="slide" data-title="A Not Very Short Review">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>A Not Very Short Review</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><a href="https://keysan.me/ee362/" target="_blank" rel="noopener">EE362 Presentations</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The link leads to the EE362 lectures. For this chapter you need three things from them: the rotating field of a three-phase winding, the equivalent circuit and phasor diagram of the synchronous machine, and the torque as a function of the load angle. The next slides repeat them with the symbols used for drives.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Equivalent Circuit</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/synch_phasor1.svg" alt="Equivalent Circuit" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One phase of a non-salient synchronous motor. The current <span class="tex">\mathbf{I}_a</span> enters the terminal, so motor operation is positive.</p>
+    <ul>
+    <li><span class="tex">\mathbf{E}_{fa}</span> is induced by the rotor field (magnets or field winding) and is proportional to the speed.</li>
+    <li><span class="tex">L_a</span> represents the flux that the stator currents send across the air gap. Its voltage is <span class="tex">\mathbf{E}_{sa} = j\omega L_a\mathbf{I}_a</span>.</li>
+    <li><span class="tex">\mathbf{E}_{ag,a} = \mathbf{E}_{fa}+\mathbf{E}_{sa}</span> is the voltage induced by the total air-gap flux.</li>
+    <li><span class="tex">L_{ls}</span> and <span class="tex">R_s</span> are the leakage inductance and the resistance of the winding.</li>
+    </ul>
+    <p>The synchronous inductance is <span class="tex">L_s = L_{ls}+L_a</span>. In a drive the frequency <span class="tex">\omega</span> is a variable, so <span class="tex">\mathbf{E}_{fa}</span> and all reactances grow with the speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagrams">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Phasor Diagrams</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/synch_phasor2.svg" alt="Phasor Diagrams" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the diagram in two halves. The green phasors are fluxes: the rotor flux <span class="tex">\phi_{fa}</span> and the stator flux <span class="tex">\phi_{sa}</span>, which is in phase with <span class="tex">\mathbf{I}_a</span>, add up to the air-gap flux <span class="tex">\phi_{ag,a}</span>. The blue phasors are voltages. Each flux induces a voltage 90° ahead of itself, because <span class="tex">e = d\lambda/dt</span>. The voltage triangle is therefore the flux triangle turned by 90° and scaled by <span class="tex">\omega</span>.</p>
+    <p>The angle <span class="tex">\delta</span> lies between the rotor flux and the stator flux and decides the torque:</p>
+    <p><span class="tex d">T_{em} = k\,\phi_f\,I_s\sin\delta</span></p>
+    <p><span class="tex">\mathbf{I}_a</span> leads <span class="tex">\mathbf{E}_{fa}</span> by <span class="tex">\delta-90^\circ</span>. In this example <span class="tex">\delta</span> is larger than 90°, so a part of the stator flux opposes the rotor flux and weakens the field.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagrams">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Phasor Diagrams</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/synch_phasor3.svg" alt="Phasor Diagrams" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This diagram continues from the air gap to the terminals. Add the drop on <span class="tex">R_s</span> and <span class="tex">L_{ls}</span> to <span class="tex">\mathbf{E}_{ag,a}</span> and you get the terminal voltage <span class="tex">\mathbf{V}_a</span>, which the inverter must deliver.</p>
+    <p>Two angles are marked. <span class="tex">\theta_p</span> lies between <span class="tex">\mathbf{I}_a</span> and the air-gap voltage, <span class="tex">\theta_a</span> between <span class="tex">\mathbf{I}_a</span> and the terminal voltage, so <span class="tex">\cos\theta_a</span> is the power factor at the terminals. The unnamed small angle is the position of <span class="tex">\mathbf{E}_{ag,a}</span> from the reference <span class="tex">\mathbf{E}_{fa}</span>.</p>
+    <p>The electromagnetic power is <span class="tex">3E_{fa}I_a\cos(\delta-90^\circ)</span>. The leakage drop does not contribute to it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Maximum Torque">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Maximum Torque</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Load Angle is 90 degrees</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/synch_phasor4.svg" alt="Maximum Torque" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With <span class="tex">T_{em} = k\,\phi_f I_s\sin\delta</span> the torque for a given current is largest at <span class="tex">\delta = 90^\circ</span>. Then <span class="tex">\mathbf{I}_a</span> is in phase with <span class="tex">\mathbf{E}_{fa}</span>, and the power per phase is simply <span class="tex">E_{fa}I_a</span>. All of the current produces torque, so the copper loss for a given torque is a minimum.</p>
+    <p>The word load angle has a different use for generators. There the voltage is fixed, and <span class="tex">\delta</span> between <span class="tex">\mathbf{V}</span> and <span class="tex">\mathbf{E}_f</span> must stay well below 90° because of stability. Here the current is controlled and the angle is held by the inverter. Nothing can fall out of step, so 90° is a normal operating point.</p>
+    <p>The air-gap flux is larger than the rotor flux. The terminal power factor is lagging.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Can you notice the similarity to DC Motor?">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Can you notice the similarity to DC Motor?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/synch_phasor4.svg" alt="Can you notice the similarity to DC Motor?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Rotor flux and stator flux stand at right angles. In a dc motor the commutator holds the armature MMF at right angles to the field, whatever the speed. There <span class="tex">E = k\phi\omega</span> and <span class="tex">T = k\phi I</span>.</p>
+    <p>Here the same two equations hold: <span class="tex">E_{fa} \propto \phi_f\,\omega</span> and <span class="tex">T \propto \phi_f I_s</span>. The torque is proportional to the current, and the field is not influenced by it as long as <span class="tex">\delta = 90^\circ</span>. An ac machine controlled this way behaves like a separately excited dc motor without brushes. The rest of the lecture explains how the angle is held.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal Synchronous Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Sinusoidal Synchronous Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/sinusoidal_PMAC_drive.svg" alt="Sinusoidal Synchronous Motor Drives" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <h3>Notice the position sensor</h3>
+      <p class="t2">Required to adjust the angle between current and flux</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>PMAC stands for permanent magnet ac motor with sinusoidal back-emf. The power processing unit is a rectifier and an inverter. The controller receives the wanted torque or speed and the measured rotor position <span class="tex">\theta_m(t)</span>.</p>
+    <p>The position is essential. The currents must be sinusoidal functions of the rotor angle, not of time, so that the stator field turns with the rotor and stays 90° ahead. If the load brakes the rotor, the frequency of the currents falls with it. Such a machine cannot lose synchronism, and the word self-controlled is used for it. An induction motor with V/f control does not need this information, because the slip adjusts itself.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoidal Synchronous Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Sinusoidal Synchronous Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">A detailed look</p>
+      <p class="t1">Current is kept within tolerances</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/sinusoidal_PMAC_drive2.svg" alt="Sinusoidal Synchronous Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>From left to right: the speed error passes the speed regulator, which gives the torque reference <span class="tex">T_{em}^*</span>. The next block computes the current references from the torque and the rotor angle <span class="tex">\theta</span>. The equation numbers belong to the textbook from which the figure was taken. In essence, with <span class="tex">\delta = 90^\circ</span>:</p>
+    <p><span class="tex d">\hat I_s^* = \frac{T_{em}^*}{k_T},\qquad i_a^* = \hat I_s^*\cos(\theta + 90^\circ)</span></p>
+    <p>and phases b and c follow 120° later and earlier.</p>
+    <p>Only two references are computed. The third is <span class="tex">i_c^* = -(i_a^*+i_b^*)</span>, since the three currents of a motor without neutral wire add up to zero. The current-regulated inverter then forces the real currents to follow, within a tolerance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Current Regulated VSI">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Current Regulated VSI</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/current_regulated_vsi.svg" alt="Current Regulated VSI" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Phase A of the inverter is one leg. When <span class="tex">T_{A+}</span> is on, terminal A is connected to <span class="tex">+V_d</span> and the current rises. When <span class="tex">T_{A-}</span> is on it falls. The rule is simple: allow the current to move inside a band around the reference and switch whenever it touches the border.</p>
+    <ul>
+    <li>Upper border reached: turn on <span class="tex">T_{A-}</span>, so <span class="tex">v_{AN} = 0</span>.</li>
+    <li>Lower border reached: turn on <span class="tex">T_{A+}</span>, so <span class="tex">v_{AN} = V_d</span>.</li>
+    </ul>
+    <p>The current is a zigzag inside the band and the pulses follow automatically, no carrier is needed. The pulses are wide near the positive peak, where the back-emf is high and the current rises slowly but falls quickly.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Current Regulated VSI">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Current Regulated VSI</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/current_regulated_vsi2.svg" alt="Current Regulated VSI" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The block diagram of the same idea for one phase. The measured current is subtracted from the reference, and the error <span class="tex">i_\varepsilon</span> enters a comparator with hysteresis. The output of the comparator is the gate signal. The dashed lines are the identical signals of phases B and C.</p>
+    <p>Hysteresis is necessary. A comparator without it would switch infinitely fast, because the error crosses zero after every switching action. The width of the band is a compromise: a narrow band gives a clean current and a high switching frequency.</p>
+    <p>The measuring point is a current sensor in the output line. Two sensors are enough for three phases.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Current Regulated VSI">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Current Regulated VSI</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/current_regulated_vsi3.svg" alt="Current Regulated VSI" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Current magnitude is controlled while keeping the load angle at 90 degrees.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The whole chain in one figure. The torque reference is divided by the torque constant <span class="tex">k_T</span> and gives the current amplitude <span class="tex">\hat I_s^*</span>. The second block multiplies it by the sine of the rotor position and creates the three references. Each phase has its own hysteresis comparator, whose output <span class="tex">q_A(t)</span> moves the switch of the leg.</p>
+    <p>The two tasks are separated. The amplitude decides the torque, the position sensor decides the phase. The angle between stator and rotor field stays at 90° for every torque and speed, up to the speed at which the back-emf approaches the available voltage. Above it the inverter cannot force the current any more.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hysteresis current control, live">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Hysteresis current control, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a15_hysteresis.html?embed" title="Hysteresis current control" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper chart shows reference, band and actual current, the middle one the leg voltage, the lower one the switching frequency of each cycle.</p>
+    <ul>
+    <li>Halve the band: the ripple halves and the frequency about doubles.</li>
+    <li>Look at the frequency within one period. It is not constant. It is highest where the back-emf is near zero, because then the voltage across the inductance is <span class="tex">V_d/2</span> in both directions, and lowest near the peak of the back-emf.</li>
+    <li>Raise the back-emf. The rise of the current near the peak becomes slow, since little voltage is left for the inductance.</li>
+    </ul>
+    <p>The variable switching frequency is the main weakness of the method: losses and noise are hard to predict. Many drives therefore use PI current controllers with a fixed carrier.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Similarities between a DC motor and Synchronous Machines">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Similarities between a DC motor and Synchronous Machines</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">DC Motor</h3>
+      <p class="t2" data-step="1">Stationary flux is produced by field windings (or by PM)</p>
+      <p class="t2" data-step="1">Armature flux is kept 90 degrees apart with the commutator (brushes).</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/brushed_dc.svg" alt="Similarities between a DC motor and Synchronous Machines" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The field poles stand still, so <span class="tex">\phi_f</span> points from the N pole to the S pole and does not move. The armature turns, but the commutator changes the connections of the coils so that the current pattern in space also stands still. The conductors on the left always carry current into the page and those on the right out of the page. Their flux <span class="tex">\phi_a</span> points downwards, 90° from <span class="tex">\phi_f</span>.</p>
+    <p>Check the torque: under the N pole the field points to the right and the current into the page. The force <span class="tex">\mathbf{i}\times\mathbf{B}</span> points down on the left side and up on the right side, so the rotor turns anticlockwise. The commutator is a mechanical position sensor and a mechanical inverter in one part.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Similarities between a DC motor and Synchronous Machines">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Similarities between a DC motor and Synchronous Machines</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3>Brushless DC Motor (Synchronous Motor)</h3>
+      <p class="t2">Rotating flux is produced by the field windings in the rotor.</p>
+      <p class="t2">Another rotating flux is generated by the stator windings, and kept at the same speed and at 90 degrees by the power processing unit.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/brushless_dc.svg" alt="Similarities between a DC motor and Synchronous Machines" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now the arrangement is turned inside out. The magnet is on the rotor and its field <span class="tex">\vec B_r</span> turns with the speed <span class="tex">\omega_m</span>. The winding is on the stator, and the inverter feeds it so that <span class="tex">\vec i_s</span> turns with the same speed, 90° ahead of the magnet.</p>
+    <p>An observer who sits on the rotor sees both vectors standing still, exactly like in the dc motor. The rotor field tries to align with <span class="tex">\vec i_s</span>, which runs away at the same speed, and so the torque is constant.</p>
+    <p>Advantages over the dc motor: no brushes to wear, no sparks, the copper losses arise in the stator where cooling is easy, and higher speed is possible. The price is an inverter and a position sensor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="The stator field leads the magnet, live">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>The stator field leads the magnet, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a15_foc_torque.html?embed" title="Stator field and rotor field" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>Leave <em>turns with the rotor</em> and move <span class="tex">\delta</span>. At 90° the torque is maximum. At 0° or 180° the current only strengthens or weakens the flux, and the torque is zero.</li>
+    <li>The phase currents alternate all the time, while <span class="tex">i_d</span> and <span class="tex">i_q</span>, their components seen from the rotor, stay constant. The torque depends on <span class="tex">i_q</span> only.</li>
+    <li>Choose <em>turns 22 % faster</em>. The angle runs through all values, the torque alternates and its average is zero. This is what happens when a synchronous motor is connected directly to a 50 Hz mains at standstill, and why it cannot start by itself.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Speed Sensors">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Speed Sensors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 class="t2">Three options:</h3>
+      <ul><li class="t1" data-step="1"> Resolver </li>
+        <li class="t1" data-step="1"> Encoder </li>
+        <li class="t1" data-step="1"> Hall Effect Sensor </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All three sensors measure position; the speed is its derivative. A sinusoidal machine needs the angle continuously, with an error of about a degree or less, so it uses a resolver or an encoder. A BLDC motor with trapezoidal back-emf only needs to know in which of six sectors the rotor is, and three Hall switches are enough.</p>
+    <p>There are also sensorless drives. They calculate the rotor position from the measured currents and voltages, mostly through the back-emf. This works well at medium and high speed. At standstill the back-emf is zero and other methods are needed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resolver">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Resolver</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_resolver.svg" alt="Resolver: two stator windings at right angles, a rotor winding and a rotary transformer" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A resolver is a small transformer whose coupling depends on the rotor angle. Two stator windings stand at right angles. In the connection of the figure they are fed with <span class="tex">\cos\phi</span> and <span class="tex">\sin\phi</span>, where <span class="tex">\phi = \omega t</span> is the phase of the excitation. The rotor winding sees the combination and delivers <span class="tex">\sin(\phi-\theta)</span>: the rotor angle <span class="tex">\theta</span> appears as a phase shift. A second, rotary transformer brings the signal out, so there are no brushes.</p>
+    <p>The opposite connection is also common. The rotor is excited with a carrier of a few kHz, and the stator windings give <span class="tex">\sin\theta</span> and <span class="tex">\cos\theta</span> as amplitudes. A converter circuit calculates <span class="tex">\theta = \arctan(\sin\theta/\cos\theta)</span>.</p>
+    <p>The ratio of two signals is insensitive to temperature and supply voltage. The angle is absolute, known immediately after power-up.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resolver">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Resolver</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://img.directindustry.com/images_di/photo-g/16190-2744411.jpg" alt="Resolver" style="--w:960px"><a class="credit" href="http://img.directindustry.com/images_di/photo-g/16190-2744411.jpg" target="_blank" rel="noopener">img.directindustry.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The resolver consists only of laminated steel and copper windings, like the motor itself. It tolerates heat, vibration, oil and dust, and it is often mounted directly on the motor shaft inside the housing. This is why traction motors and aircraft actuators use it. The electronics for excitation and conversion are in the drive, connected by a shielded cable. This is also its cost: the signals are analogue and need a special converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Encoder">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Encoder</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_encoder.svg" alt="Optical encoder: light source, slotted wheel and light sensor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A disc with slots turns between a light source and a light sensor. The sensor counts light pulses. A disc with 1024 slots gives 1024 pulses per revolution.</p>
+    <p>One track cannot show the direction. An incremental encoder therefore has two tracks, A and B, shifted by a quarter of a period. If A leads, the shaft turns one way, if B leads, the other way. Counting all four edges multiplies the resolution by four: 4096 steps, or 0.088° per step. A third track Z gives one index pulse per revolution, so the zero position is known only after the first index.</p>
+    <p>An absolute encoder has many tracks and delivers a digital code for each position, without a reference run.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Encoder">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Encoder</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20170711211613id_/https://upload.wikimedia.org/wikipedia/commons/a/a1/Encoder_incremental_Dynapar_B58N.jpg" alt="Encoder" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/a/a1/Encoder_incremental_Dynapar_B58N.jpg" target="_blank" rel="noopener">upload.wikimedia.org (Internet Archive)</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The photo is no longer available. It showed an industrial incremental encoder: a closed metal housing with a shaft and a cable connection. The shaft of the encoder is coupled to the motor with a flexible coupling, because a small misalignment would load its bearings and produce a position error once per revolution. The disc is delicate, so the seal against dust and oil matters. The cable carries the digital signals A, B, Z, usually in differential form against interference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hall Effect Sensor">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Hall Effect Sensor</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20261207041405id_/https://cdn.sparkfun.com/assets/8/1/c/7/8/5260259e757b7f9d538b456d.png" alt="Hall Effect Sensor" style="--w:1258px"><a class="credit" href="https://cdn.sparkfun.com/assets/8/1/c/7/8/5260259e757b7f9d538b456d.png" target="_blank" rel="noopener">cdn.sparkfun.com (Internet Archive)</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The picture is no longer available. It showed an opened cooling fan, a small BLDC motor, with a Hall sensor beside the coils.</p>
+    <p>A Hall element is a thin semiconductor plate with a current through it. A magnetic field perpendicular to the plate pushes the carriers to one side and produces a voltage proportional to <span class="tex">I\cdot B</span>. With a comparator in the same chip the output becomes digital: high in front of a north pole, low in front of a south pole.</p>
+    <p>The sensor detects the rotor magnets directly, so no additional disc is needed. A three-phase BLDC motor uses three of them, shifted by 120 electrical degrees.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Position Sensor Comparison">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Position Sensor Comparison</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_sensor_table.svg" alt="Comparison of resolver, optical encoder and Hall effect sensors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Choose from the needs of the drive, not from the best resolution.</p>
+    <ul>
+    <li><strong>Resolver:</strong> for heat, vibration and dirt. It gives the absolute angle. It needs excitation and a converter circuit.</li>
+    <li><strong>Optical encoder:</strong> for the highest resolution and precise motion. It is mechanically delicate. The incremental type does not know the position after power-up.</li>
+    <li><strong>Hall sensors:</strong> cheap and small, but they know only the 60° sector. This is exactly what six-step commutation requires. For smooth sinusoidal currents it is too coarse, especially at low speed, where the angle between two edges must be estimated.</li>
+    </ul>
+    <p>The original table is no longer available. This one contains general properties, and individual products may differ.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Brushless DC Motors (BLDC)">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Brushless DC Motors (BLDC)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://images-na.ssl-images-amazon.com/images/I/51m3FKS3-3L.jpg" alt="Brushless DC Motors (BLDC)" style="--w:950px"><a class="credit" href="https://images-na.ssl-images-amazon.com/images/I/51m3FKS3-3L.jpg" target="_blank" rel="noopener">images-na.ssl-images-amazon.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The picture shows an outrunner. The stator with the wound teeth is inside, and the bell with the permanent magnets turns around it. The large radius of the air gap gives high torque for the size, and the magnets are pressed against the ring by the centrifugal force. Such motors drive fans, model aircraft and washing machines.</p>
+    <p>Each tooth carries its own short coil. This concentrated winding is cheap and has small end windings, and it gives a back-emf that is flat on top rather than sinusoidal.</p>
+    <p>The name can mislead: the machine is a permanent magnet synchronous motor. Only together with its electronic commutator does it behave like a dc motor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Difference between BLDC and PMSM?">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Difference between BLDC and PMSM?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Trapezoidal Back EMF (BLDC)</p>
+      <p class="t1" data-step="1">Sinusoidal Back EMF (PMSM)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The construction is almost the same: magnets on the rotor, a three-phase winding on the stator. The difference is the shape of the voltage that the turning magnets induce.</p>
+    <p>Concentrated windings and magnets of constant thickness give a trapezoid with a flat top of about 120°. Distributed windings and shaped magnets give a sine. The shape decides how the motor must be fed, since constant torque needs <span class="tex">e_ai_a+e_bi_b+e_ci_c</span> to be constant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Difference between BLDC and PMSM?">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Difference between BLDC and PMSM?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_bldc_pmsm.svg" alt="Back-emf and phase current of a BLDC motor and of a PMSM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>BLDC:</strong> the current is a constant block while the back-emf is flat. At every moment two phases conduct, each with <span class="tex">e = E</span> and <span class="tex">i = I</span>, so the power is <span class="tex">2EI</span> and the torque <span class="tex">2EI/\omega</span>.</p>
+    <p><strong>PMSM:</strong> the current is a sine in phase with the back-emf. Each phase alone gives a pulsating power <span class="tex">\hat E\hat I\sin^2</span>, but the sum of three phases shifted by 120° is constant: <span class="tex">\frac32\hat E\hat I</span>.</p>
+    <p>Mixing the two is possible but not ideal. A sinusoidal machine fed with blocks has a torque ripple of about 13 percent, because the top of the sine is not flat over 60°.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="PMSM">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>PMSM</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> Fed with sinusoidal currents </li>
+        <li class="t2" data-step="2"> Continuous Stator Flux Position Variation </li>
+        <li class="t2" data-step="3"> Less harmonics (current, torque) </li>
+        <li class="t2" data-step="4"> Lower core loss </li>
+        <li class="t2" data-step="5"> Higher switching losses </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Click 1 and 2:</strong> three phases conduct at all times and the stator field turns smoothly with the rotor.</li>
+    <li><strong>Click 3:</strong> a sinusoidal current with a sinusoidal back-emf gives a torque without ripple. This is the choice for servo drives, elevators and electric cars.</li>
+    <li><strong>Click 4:</strong> without low order harmonics the additional iron losses are smaller.</li>
+    <li><strong>Click 5:</strong> to shape three sines the inverter must modulate all three legs all the time. In six-step operation one leg always rests. In addition the sinusoidal drive needs a precise position sensor and more computing.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="BLDC">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>BLDC</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> Fed with direct currents </li>
+        <li class="t2" data-step="2"> Stator Flux Position Commutation at each 60 degrees </li>
+        <li class="t2" data-step="3"> Torque Ripple at commutation </li>
+        <li class="t2" data-step="4"> Higher core losses due to harmonic content </li>
+        <li class="t2" data-step="5"> Less switching losses </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Click 1:</strong> the dc link current flows through two phases in series, so one current sensor in the dc link is enough.</li>
+    <li><strong>Click 2:</strong> the stator field does not turn, it jumps by 60° six times per electrical period. The angle to the rotor field varies between 120° and 60°, with an average of 90°.</li>
+    <li><strong>Click 3:</strong> at each jump the current must move from one phase to the next. The inductance makes this take time, and the torque has a short dip.</li>
+    <li><strong>Click 4:</strong> the edges of the current contain many harmonics, which heat the iron.</li>
+    <li><strong>Click 5:</strong> only one or two switches are modulated at a time, so switching losses are low.</li>
+    </ul>
+    <p>The method is simple and robust, and it suits fans, pumps and tools.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="BLDC Motors">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>BLDC Motors</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>The next slides show the operation of the BLDC motor in detail: first the currents and the back-emf, then the signals of the Hall sensors, and finally the inverter that connects the phases. While you read them, remember the goal: in each sixth of a period feed those two phases whose back-emf is flat, one with positive and one with negative current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="BLDC Commutation sequence">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>BLDC Commutation sequence</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/BLDC_current.svg" alt="BLDC Commutation sequence" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p><a href="http://www.ti.com/lit/an/sprabq6/sprabq6.pdf" target="_blank" rel="noopener">Reference TI Application Notes</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The dashed lines are the back-emfs, the solid lines the currents. Each current flows during the flat part of its back-emf: from 30° to 150° positive, from 210° to 330° negative. In every interval of 60° one phase is positive, one negative, and one is off.</p>
+    <p>The current rises gradually after it is switched on, because the inductance limits <span class="tex">di/dt</span>. In the middle of each block there is a small notch. At this moment the other two phases commutate, and the dc link current is disturbed.</p>
+    <p>The torque is the sum of the products <span class="tex">e\cdot i</span> divided by the speed. It is constant except for a dip at each commutation, six per electrical period.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="BLDC Commutation sequence">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>BLDC Commutation sequence</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_bldc_hall.svg" alt="Back-emf, phase currents and Hall signals of a BLDC motor in six steps" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here the angle is counted from the beginning of the flat top of phase A, so the axis is shifted by 30° against the previous slide. Each Hall signal is high for 180°, and the three signals are shifted by 120°. Together they give six different codes, one for each 60°:</p>
+    <table>
+    <thead>
+    <tr>
+    <th>Hall A B C</th>
+    <th>Phase with <span class="tex">+I</span></th>
+    <th>Phase with <span class="tex">-I</span></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>101</td>
+    <td>A</td>
+    <td>B</td>
+    </tr>
+    <tr>
+    <td>100</td>
+    <td>A</td>
+    <td>C</td>
+    </tr>
+    <tr>
+    <td>110</td>
+    <td>B</td>
+    <td>C</td>
+    </tr>
+    <tr>
+    <td>010</td>
+    <td>B</td>
+    <td>A</td>
+    </tr>
+    <tr>
+    <td>011</td>
+    <td>C</td>
+    <td>A</td>
+    </tr>
+    <tr>
+    <td>001</td>
+    <td>C</td>
+    <td>B</td>
+    </tr>
+    </tbody>
+    </table>
+    <p>The controller needs only this table. The codes 000 and 111 cannot occur, so they indicate a broken sensor or wire. Only one signal changes at each step. For the opposite direction of rotation exchange the plus and minus columns.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="BLDC Inverter">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>BLDC Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/BLDC_inverter.svg" alt="BLDC Inverter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p><a href="http://www.ti.com/lit/an/sprabq6/sprabq6.pdf" target="_blank" rel="noopener">Reference TI Application Notes</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Six MOSFETs form the usual three-phase bridge. The red arrows show one step: M1 connects phase A to the positive rail, the current flows through phases A and B in series and returns through M4 to the negative rail. The third leg is off.</p>
+    <ul>
+    <li><strong>Full compare unit:</strong> the PWM hardware of the microcontroller. It produces the gate signals and controls the average voltage through the duty cycle.</li>
+    <li><strong>Shunt resistor and ADC:</strong> the return current passes through one small resistor, whose voltage is measured. One measurement is enough, since the same current flows in both phases.</li>
+    <li><strong>CAPT or GPIO:</strong> the inputs for the Hall sensors. The capture unit also stores the time of each edge, which gives the speed.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Six-step commutation, live">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Six-step commutation, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a09_bldc.html?embed" title="Six-step commutation of a BLDC motor" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The red arrow is the stator field, the black one the rotor field. Follow the current from the battery through the upper switch, two phases and the lower switch.</p>
+    <ul>
+    <li>Slow the motor down and watch the jump of the stator field at each change of the Hall code. The green angle falls from 120° to 60° and jumps back to 120°.</li>
+    <li>One phase has no current at any time. Its back-emf passes through zero in the middle of this interval, and sensorless drives use this zero crossing in place of the Hall sensors.</li>
+    <li>Shift the commutation. With 25° delay the average torque falls to about 91 percent, and the lowest value to 59 percent, although the current is unchanged. The position of the Hall sensors must therefore be adjusted carefully.</li>
+    </ul>
+    <p>The page assumes that the current changes instantly, so it does not show the commutation dips.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Large Synchronous Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Large Synchronous Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">Load Commutated Inverter</h3>
+      <p class="t2" data-step="1">For very large motors (&gt;10 MW)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/lci_drive.svg" alt="Large Synchronous Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A load commutated inverter (LCI) consists of two thyristor bridges and an inductor. The line converter is a controlled rectifier that sets the current <span class="tex">I_d</span>. The inductor keeps it smooth. The load inverter distributes it to the motor phases in blocks of 120°.</p>
+    <p>Thyristors are the devices for the highest power, and they are robust and cheap per kVA. They cannot be turned off by the gate, so they need help. In this circuit the back-emf of the synchronous motor provides it, without additional commutation circuits. An induction motor cannot do this, since it has no field of its own and always takes a lagging current.</p>
+    <p>Typical applications are large compressors, blowers and pumped storage plants, where the LCI starts the machine.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Large Synchronous Motor Drives">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Large Synchronous Motor Drives</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Load Commutated Inverter</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/lci_drive_waveform.svg" alt="Large Synchronous Motor Drives" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each phase current is a block: <span class="tex">+I_d</span> for 120°, zero for 60°, <span class="tex">-I_d</span> for 120°, zero for 60°. At every instant one phase carries <span class="tex">+I_d</span> and another one <span class="tex">-I_d</span>.</p>
+    <p>Compare <span class="tex">i_a</span> with the phase voltage <span class="tex">v_{an}</span>. The centre of the current block is at 30° and the peak of the voltage at 90°, so the current leads the voltage by 60° in this example. A leading current is required for the commutation, as the next slide explains.</p>
+    <p>The torque pulsates at six times the motor frequency, because blocks of current meet a sinusoidal voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Load Commutated Inverter">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Load Commutated Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Needs to work with leading pf (for commutation)</p>
+      <p class="t2">Has low order harmonics (need to have harmonic filter)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_lci_commutation.svg" alt="Commutation of the load commutated inverter with a leading current, and the harmonics of its current" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Leading power factor:</strong> at the first dashed line the thyristor of phase b is fired while phase a conducts. At that moment <span class="tex">v_{bn} &lt; v_{an}</span>. The current prefers the phase with the lower potential and moves from a to b during the overlap. Afterwards thyristor a is under reverse voltage until the two curves cross, and in this time it recovers its blocking ability. The advance angle <span class="tex">\beta</span> must be larger than the overlap plus the recovery time. Firing before the crossing means that the current leads the voltage. The motor must be overexcited to supply it.</p>
+    <p>At standstill there is no back-emf. Below roughly 5 to 10 percent of the speed the line converter therefore interrupts <span class="tex">I_d</span> at every commutation.</p>
+    <p><strong>Harmonics:</strong> a block of 120° contains the orders 5, 7, 11, 13 with amplitudes <span class="tex">1/n</span>, so the 5th has 20 percent of the fundamental.</p>
+    <p>The original picture is no longer available; this figure was made for the two statements of the slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Cycloconverters">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Cycloconverters</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Cycloconverter.png" alt="Cycloconverters" style="--w:1414px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/1/13/Cycloconverter.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A cycloconverter makes a low frequency directly from the mains, without a dc link. Each motor phase has its own converter with two antiparallel three-phase thyristor bridges: one for the positive and one for the negative current. The circuit in the figure therefore has <span class="tex">3\times2\times6 = 36</span> thyristors. The transformers separate the three converters, so that their outputs can be connected at one side.</p>
+    <p>The output voltage is assembled from pieces of the mains voltage. This works only if the output frequency is well below the mains frequency, usually up to about 40 percent. The natural use is slow and large: ore mills, ship propulsion, cement kilns.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Cycloconverters">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Cycloconverters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Let's start with single phase</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_cyclo_circuit.svg" alt="Single-phase cycloconverter: positive and negative thyristor bridge with a common load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The single-phase version contains the principle. Two full thyristor bridges share one load. The positive converter can deliver only positive load current, since its thyristors conduct towards the upper rail. The negative converter can take only the opposite direction.</p>
+    <p>For positive output current fire the pairs <span class="tex">P_1P_2</span> and <span class="tex">P_3P_4</span> in turn, so both half waves of <span class="tex">v_s</span> appear as positive pulses. For negative current fire <span class="tex">N_1N_2</span> and <span class="tex">N_3N_4</span>.</p>
+    <p>Never let both converters conduct at the same time. They would short-circuit the source. The drive waits until the load current is zero before it changes from one converter to the other, or it uses an inductor between them.</p>
+    <p>The original picture is no longer available; this circuit follows the usual textbook form.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Cycloconverters">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Cycloconverters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Let's start with single phase</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_cyclo_wave.svg" alt="Input voltage and output voltage of a single-phase cycloconverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With firing angle zero the bridges act like diode rectifiers. The positive converter works for two input periods and gives four positive pulses, then the negative one gives four negative pulses. One period of the output lasts four periods of the input:</p>
+    <p><span class="tex d">f_o = \frac{f_s}{4} = 12.5\ \text{Hz at 50 Hz}</span></p>
+    <p>The dashed line has the frequency of the output fundamental. The output frequency is always reached by counting half waves in this simple scheme, so only certain values are possible. The waveform is rough and full of low harmonics. The next slide improves it with the firing angle.</p>
+    <p>The original picture is no longer available.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Cycloconverters">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Cycloconverters</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Single phase with variable firing angle</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_cyclo_firing.svg" alt="Output voltage of a cycloconverter for different firing angles" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The dashed steps show the average voltage of each pulse.</p>
+    <ul>
+    <li><strong>Zero firing angle:</strong> each pulse has the average <span class="tex">\frac{2}{\pi}V_m = 0.64V_m</span>. The output is a square wave in the average.</li>
+    <li><strong>60°:</strong> with a resistive load the average falls to <span class="tex">\frac{1+\cos60^\circ}{\pi}V_m = 0.48V_m</span>. The amplitude can be controlled, and so constant V/f is possible.</li>
+    <li><strong>Varying angle:</strong> small angle in the middle of the half period, large angle at the ends. The averages follow a sine more closely, and the low order harmonics become smaller.</li>
+    </ul>
+    <p>Amplitude, frequency and shape are all set by the firing angles alone.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase Cycloconverters">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Three Phase Cycloconverters</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.electronicshub.org/wp-content/uploads/2015/12/Three-phase-to-single-phase-Cyclo-converters-waveforms.jpg" alt="Three Phase Cycloconverters" style="--w:1200px"><a class="credit" href="http://www.electronicshub.org/wp-content/uploads/2015/12/Three-phase-to-single-phase-Cyclo-converters-waveforms.jpg" target="_blank" rel="noopener">electronicshub.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With a three-phase input there are more pieces to choose from. The converter is a three-pulse rectifier whose firing angle changes slowly. At <span class="tex">\alpha = 0^\circ</span> it gives its maximum average voltage, at <span class="tex">\alpha = 90^\circ</span> zero.</p>
+    <p>Follow the thick line from M to Y. It jumps from one phase to the next at each firing instant. At the beginning and the end the angle is near 90° and the average is near zero; in the middle, around S and T, the angle is small and the average is high. The dashed line is the mean output voltage, half a period of the wanted sine.</p>
+    <p>The mean voltage follows <span class="tex">V = V_{max}\cos\alpha</span>, so a sinusoidal output needs <span class="tex">\alpha(t) = \arccos(m\sin\omega_ot)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three Phase Cycloconverters">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Three Phase Cycloconverters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A09_cyclo_3ph.svg" alt="Output voltage and current of a three-phase cycloconverter with rectifying and inverting intervals" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Pros, Cons?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The load current lags the voltage, and its sign decides which converter works: converter 1 for positive current, converter 2 for negative.</p>
+    <p>The product of voltage and current decides the mode. When both have the same sign the converter rectifies, power flows to the motor. When they have opposite signs it inverts, and energy of the load returns to the mains. All four combinations occur in each period, so braking is possible without extra parts.</p>
+    <p><strong>Pros:</strong> one conversion stage, natural commutation with robust thyristors, regeneration in all four quadrants, good torque at very low speed.</p>
+    <p><strong>Cons:</strong> low maximum frequency, many thyristors (36 for a three-phase output with six-pulse bridges), poor lagging power factor even at full load, and input harmonics that change with the output frequency and are hard to filter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Limits of Synchronous Machines">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2><a href="../../EE362/07-synchronous-machine-v-curves-stability-regions/" target="_blank" rel="noopener">Operating Limits of Synchronous Machines</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://keysan.me/presentations/images/cummins_stability.png" alt="Operating Limits of Synchronous Machines" style="--w:100%"><a class="credit" href="http://keysan.me/presentations/images/cummins_stability.png" target="_blank" rel="noopener">keysan.me</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The capability chart of a generator: active power upwards, reactive power to the sides, both relative to the rated kVA. The operating point must stay inside the allowed area.</p>
+    <ul>
+    <li><strong>Outer circle:</strong> constant apparent power, the limit of the stator current and its heating.</li>
+    <li><strong>Right side, lagging power factor:</strong> the machine delivers reactive power and needs a high field current. The limit is the heating of the rotor winding.</li>
+    <li><strong>Left side, leading power factor:</strong> the field is weak, so the maximum torque is small and the machine comes near the stability limit. The end parts of the core also become hot.</li>
+    </ul>
+    <p>The dashed line at 0.8 per unit is the power limit of the engine. According to the caption green is the normal range, yellow is abnormal but not damaging, and red causes damage or misoperation. A diesel generator set with capacitive load moves to the left side, a common practical problem.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Reluctance Motors">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Motor Drives</b></div><h2>Synchronous Reluctance Motors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A09_synrm.svg" alt="Synchronous reluctance machine with flux barriers, and its torque against the current angle" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Synchronous Torque, Reluctance Torque?</p>
+      <p class="t2" data-step="2"><a href="../../EE362/08-salient-pole-synchronous-machines/" target="_blank" rel="noopener">Salient Pole Synchronous Machines</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the rotor contains no magnets and no winding, only steel with air barriers. Flux passes easily along the steel paths, the d axis, and with difficulty across the barriers, the q axis. The rotor turns so that the easy axis follows the stator field. The torque is purely reluctance torque:</p>
+    <p><span class="tex d">T = \frac32\,p\,(L_d-L_q)\,i_di_q</span></p>
+    <p>For a given current it is largest at <span class="tex">\gamma = 45^\circ</span>, if saturation is neglected. A synchronous torque in the narrow sense, produced by a rotor field, does not exist here.</p>
+    <p>Compared with an induction motor there are no rotor copper losses. Compared with a magnet motor it is cheaper, but it needs more current, because the current must also produce the flux. The power factor is therefore low. <strong>Click 2</strong> leads to the theory of the salient pole machine. Small magnets in the barriers give the magnet-assisted type.</p>
+    <p>The original picture is no longer available.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE462 · Synchronous Motor Drives</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee462_synchronous_motor_drives.html">keysan.me/presentations/ee462_synchronous_motor_drives.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE462 Utilization of Electric Energy</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

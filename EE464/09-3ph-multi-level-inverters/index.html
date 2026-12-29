@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3Ph &amp; Multi Level Inverters — EE464</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE464" data-cname="Static Power Conversion-II" data-topic="3Ph &amp; Multi Level Inverters" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE464</div>
+    <div class="cname">Static Power Conversion-II</div>
+    <div class="topic">3Ph &amp; Multi Level Inverters</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee464">keysan.me/ee464</a></span></div>
+</section>
+
+<section class="slide" data-title="Effect of Blanking (Dead) Time">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Effect of Blanking (Dead) Time</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/one_leg.svg" alt="Effect of Blanking (Dead) Time" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">There has to be off time between swithcing instants to present short circuit of Vd (can be up to <span class="tex">2-3 \mu s</span>)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two switches of a leg must never conduct at the same time, because they would short the source <span class="tex">V_d</span>. A real transistor needs time to turn off, longer than to turn on. The controller therefore turns one off, waits for the blanking time <span class="tex">t_\Delta</span>, and only then turns the other one on.</p>
+    <p>During this time both transistors are off, but the load current <span class="tex">i_A</span> is inductive and must continue. It takes one of the diodes. For <span class="tex">i_A &gt; 0</span> this is <span class="tex">D_{A-}</span>, for <span class="tex">i_A &lt; 0</span> it is <span class="tex">D_{A+}</span>. The transistor signals no longer decide the output voltage, the direction of the current does.</p>
+    <p>Large IGBTs need 2 to 3 µs, small MOSFETs well below 1 µs.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Blanking (Dead) Time">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Effect of Blanking (Dead) Time</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/dead_time.svg" alt="Effect of Blanking (Dead) Time" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper part shows ideal PWM: <span class="tex">T_{A+}</span> is on while <span class="tex">v_{control}</span> is above the triangle, and <span class="tex">T_{A-}</span> is on for the rest.</p>
+    <p>The lower part shows the real signals. Every <strong>turn-on</strong> edge is delayed by <span class="tex">t_\Delta</span>, every turn-off edge stays where it was. Both pulses are therefore shorter than in the ideal case, and twice per period there is an interval with both signals at zero.</p>
+    <p>The gate driver or the PWM timer of the microcontroller inserts this delay in hardware. Do not leave it to the software.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Blanking (Dead) Time">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Effect of Blanking (Dead) Time</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dead_time2.svg" alt="Effect of Blanking (Dead) Time" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <h3>Results in non-linearity in the voltage output</h3>
+      <p class="t2"><a href="https://ieeexplore.ieee.org/abstract/document/9102428" target="_blank" rel="noopener">Reading assignment for curious students</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltage <span class="tex">v_{AN}</span> follows the diode that conducts during the dead time.</p>
+    <ul>
+    <li><span class="tex">i_A &gt; 0</span>: the current flows through <span class="tex">D_{A-}</span> and holds <span class="tex">v_{AN}</span> at 0. The pulse starts later than it should. The shaded area is <strong>lost</strong>.</li>
+    <li><span class="tex">i_A &lt; 0</span>: the current flows through <span class="tex">D_{A+}</span> and holds <span class="tex">v_{AN}</span> at <span class="tex">V_d</span>. The pulse ends later than it should. The shaded area is <strong>gained</strong>.</li>
+    </ul>
+    <p>The error per period is <span class="tex">\pm t_\Delta V_d</span>. Averaged over <span class="tex">T_s</span> the leg voltage changes by <span class="tex">\pm\frac{t_\Delta}{T_s}V_d</span>. It has a constant size and depends only on the sign of the current: that is the nonlinearity.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Blanking (Dead) Time">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Effect of Blanking (Dead) Time</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">| \Delta V_o | =  \dfrac{2 t_{\Delta}}{T_s} V_d</span></p>
+      <p class="t2" data-step="1">Always reduce the output voltage magnitude wrt. current direction</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/dead_time3.svg" alt="Effect of Blanking (Dead) Time" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the full bridge has two legs with opposite currents. If leg A loses voltage, leg B gains, and the difference <span class="tex">v_o = v_{AN} - v_{BN}</span> changes by twice the error of one leg.</p>
+    <p>Example: <span class="tex">V_d = 600</span> V, <span class="tex">t_\Delta = 2</span> µs, <span class="tex">f_s = 10</span> kHz. The error is <span class="tex">2 \cdot 0.02 \cdot 600 = 24</span> V.</p>
+    <p>In the diagram the straight line splits into two: the lower one for <span class="tex">i_o &gt; 0</span>, the upper one for <span class="tex">i_o &lt; 0</span>. The error always acts <strong>against the current</strong>. It reduces the voltage when voltage and current have the same sign, and increases its magnitude when they have opposite signs. Note also that the error does not shrink with the output voltage, so it matters most at low speed of a motor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Blanking (Dead) Time">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Effect of Blanking (Dead) Time</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/dead_time4.svg" alt="Effect of Blanking (Dead) Time" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The solid curve is the ideal average output voltage, the dashed one the real one. The current lags. As long as it is negative, the actual voltage is higher than the ideal one. When the current is positive, it is lower. The jump occurs at the zero crossing of the <strong>current</strong>, not of the voltage.</p>
+    <p>The error is a square wave in phase with the current. It contains the 5th, 7th and higher odd harmonics, which distort the motor current and cause torque ripple. The usual correction measures the sign of the current and adds <span class="tex">t_\Delta/T_s</span> to the duty cycle, or subtracts it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Dead time, live">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Dead time, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a14_dead_time.html?embed" title="Dead time, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Watch one switching period and see which device carries the current.</p>
+    <ul>
+    <li>With the current <strong>out</strong> of the leg, <span class="tex">D_{A-}</span> conducts in both dead times. The second one does no harm, because <span class="tex">v_{AN}</span> should be zero then anyway. The first one costs voltage.</li>
+    <li>With the current <strong>into</strong> the leg, <span class="tex">D_{A+}</span> conducts, and the second dead time adds voltage.</li>
+    <li>Move the slider: with 6 % dead time the average is 0.54 instead of 0.60 of <span class="tex">V_d</span>, or 0.66 for the other direction.</li>
+    </ul>
+    <p>The percentage explains the limit for fast switching: 2 µs is 2 % of the period at 10 kHz, but 20 % at 100 kHz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Multi-Level Inverters">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Multi-Level Inverters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> Used commonly in high power (MW, kV) converters </li>
+        <li class="t2" data-step="2"> Increases output voltage capacity </li>
+        <li class="t2" data-step="3"> Minimizes THD even with low switching frequencies </li>
+        <li class="t2" data-step="4"> Reduce EMI due to lower voltage steps </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> typical uses are medium-voltage motor drives, wind turbines, and converters of the transmission grid.</p>
+    <p><strong>Click 2:</strong> the switches are connected in series, and each blocks only a part of the dc voltage. You can build a 6 kV converter from devices for 1.7 or 3.3 kV.</p>
+    <p><strong>Click 3:</strong> more steps come closer to the sine wave, so less has to be filtered. High-power devices switch at only a few hundred Hz, and every step is valuable.</p>
+    <p><strong>Click 4:</strong> the smaller step reduces <span class="tex">dv/dt</span>. This means less common-mode current, less stress on the motor insulation and less interference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Two-Level Inverter Waveform">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Two-Level Inverter Waveform</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/two_level_inverter.svg" alt="Two-Level Inverter Waveform" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A two-level leg knows only <span class="tex">+V_{dc}/2</span> and <span class="tex">-V_{dc}/2</span>, measured from the middle of the source. The sine wave exists only in the average of the pulses. In this example the fundamental has the amplitude <span class="tex">0.46\,V_{dc}</span>, close to the maximum of <span class="tex">0.5\,V_{dc}</span> for sinusoidal PWM.</p>
+    <p>At each instant the difference between the pulse and the sine wave is large, near zero crossing as much as <span class="tex">V_{dc}/2</span>. This difference is the ripple voltage that the inductance has to absorb. Each switching step has the full height <span class="tex">V_{dc}</span>, with the corresponding <span class="tex">dv/dt</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Multi-Level Inverter Waveforms">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Multi-Level Inverter Waveforms</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/multi_level_inverter.svg" alt="Multi-Level Inverter Waveforms" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Three level,</p>
+      <p class="t2">Five Level,</p>
+      <p class="t2">and Seven Level voltage Output Waveforms</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here each device switches only once per half cycle, and the waveform still follows the sine. The steps have a height of <span class="tex">V_{dc}/2</span>, <span class="tex">V_{dc}/4</span> and <span class="tex">V_{dc}/6</span>.</p>
+    <p>The total harmonic distortion shows the gain. With the switching angles of the drawing it is 31 % for three levels, 17.6 % for five and 12.2 % for seven levels.</p>
+    <p>Count the levels including zero and the negative ones. A waveform with <span class="tex">m</span> positive steps has <span class="tex">2m + 1</span> levels.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="H-Bridge Inverters">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>H-Bridge Inverters</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/h_bridge.svg" alt="H-Bridge Inverters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The H-bridge is the simplest circuit with three levels. <span class="tex">u_3</span> is the switching function, with the values <span class="tex">+1</span>, <span class="tex">0</span> and <span class="tex">-1</span>.</p>
+    <ul>
+    <li><span class="tex">+V_{DC}</span>: <span class="tex">S_1</span> and <span class="tex">S_2</span> on.</li>
+    <li><span class="tex">-V_{DC}</span>: <span class="tex">S_3</span> and <span class="tex">S_4</span> on.</li>
+    <li><span class="tex">0</span>: both upper switches (<span class="tex">S_1</span>, <span class="tex">S_3</span>) or both lower switches (<span class="tex">S_4</span>, <span class="tex">S_2</span>) on.</li>
+    </ul>
+    <p>The zero state exists twice. Use both in turn, so the losses are shared equally between the switches. <span class="tex">S_1</span> and <span class="tex">S_4</span> form one leg and must never be on together, the same is true for <span class="tex">S_3</span> and <span class="tex">S_2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="H-Bridge Inverters">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>H-Bridge Inverters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Three Level (unipolar) PWM Output</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/h_bridge_3level2.svg" alt="H-Bridge Inverters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With unipolar PWM the output switches between 0 and <span class="tex">+V_{DC}</span> in the positive half cycle and between 0 and <span class="tex">-V_{DC}</span> in the negative one. The dashed line is the reference, and the pulses are widest where it is highest.</p>
+    <p>Compared with bipolar PWM the voltage step is half as large. The effective switching frequency at the output is twice the frequency of each transistor, since both legs switch at different times. The first harmonics appear around twice the switching frequency and are easier to filter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="H-Bridges can be connected in series for higher voltages">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>H-Bridges can be connected in series for higher voltages</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/cascaded_h_bridge.svg" alt="H-Bridges can be connected in series for higher voltages" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The outputs of two H-bridges are in series, so <span class="tex">v_o = v_1 + v_2</span>. Each bridge needs its <strong>own isolated</strong> dc source. If you connected both to the same source, some switch states would short it through the other bridge.</p>
+    <p>Trace the connection: the right output of the upper bridge goes to the left output of the lower bridge. Each switch blocks only <span class="tex">V_{dc}</span>, although the output reaches <span class="tex">2V_{dc}</span>.</p>
+    <p>All bridges are identical modules, which simplifies production and spare parts. Batteries and photovoltaic panels provide separate sources naturally. In a motor drive you need a transformer with several secondaries.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What are the voltage levels?">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>What are the voltage levels?</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p data-step="1">: 2Vdc, Vdc, 0, -Vdc, -2Vdc</p>
+      <p class="t2" data-step="1">Specific harmonics can be elimination by proper <span class="tex">\alpha_1, \alpha_2</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/cascaded_h_bridge2.svg" alt="What are the voltage levels?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> each bridge gives <span class="tex">+V_{dc}</span>, 0 or <span class="tex">-V_{dc}</span>, so the sum has five levels. Bridge 1 turns on at <span class="tex">\alpha_1</span>, bridge 2 at <span class="tex">\alpha_2</span>. The harmonic of order <span class="tex">h</span> is</p>
+    <p><span class="tex d">V_h = \frac{4V_{dc}}{\pi h}\left(\cos h\alpha_1 + \cos h\alpha_2\right)</span></p>
+    <p>With two angles you can satisfy two conditions. The 5th harmonic disappears when <span class="tex">\alpha_2 = \alpha_1 + 36°</span>, because <span class="tex">\cos(x + 180°) = -\cos x</span>. The drawing uses 22.5° and 58.5°, which leaves a fundamental of <span class="tex">1.84\,V_{dc}</span>.</p>
+    <p>If you also want to remove the 7th harmonic, only a few fixed pairs remain, for example 5.1° and 30.9° or 20.6° and 56.6°. The fundamental is then fixed as well and must be adjusted with <span class="tex">V_{dc}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Five-Series Cascaded H-Bridge Inverters">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Five-Series Cascaded H-Bridge Inverters</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">How many voltage levels?</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/five_source_multilevel.svg" alt="Five-Series Cascaded H-Bridge Inverters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each bridge contributes one positive and one negative step, and zero is common to all: <span class="tex">2 \cdot 5 + 1 = 11</span> levels, from <span class="tex">-5V_{dc}</span> to <span class="tex">+5V_{dc}</span>.</p>
+    <p>In general, <span class="tex">s</span> bridges per phase give <span class="tex">2s + 1</span> levels. A three-phase inverter with 11 levels needs 15 bridges, 60 switches and 15 isolated sources. The count of components grows only linearly with the number of levels. For the clamping diodes of the other topology it grows with the square.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="11-Level Cascaded H-Bridge Inverters">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>11-Level Cascaded H-Bridge Inverters</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/11_level_h_bridge.svg" alt="11-Level Cascaded H-Bridge Inverters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each bridge adds one block, and the sum is the staircase. <span class="tex">v_1</span> is on for almost the complete half cycle, <span class="tex">v_5</span> only around the peak.</p>
+    <p>All devices switch once per cycle, so the switching loss is minimal. But the bridges do not deliver the same power, since bridge 1 conducts much longer than bridge 5. With batteries, the first one would be empty long before the last. The remedy is to rotate the pulse patterns: after each cycle, or each half cycle, another bridge takes the longest pulse.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="11-Level Cascaded with Five Separate Sources">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>11-Level Cascaded with Five Separate Sources</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/11_level_cascaded.svg" alt="11-Level Cascaded with Five Separate Sources" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same construction with all details. The dashed curve is the reference <span class="tex">v^*_{a-n}</span>. The pulses P1 to P5 belong to the five bridges, and their edges are at <span class="tex">\theta_k</span> and <span class="tex">\pi - \theta_k</span>.</p>
+    <p>A simple way to find the angles is to change to the next level when the reference is in the middle between two levels:</p>
+    <p><span class="tex d">\theta_k = \arcsin\frac{k - 0.5}{5}: \quad 5.7°,\ 17.5°,\ 30.0°,\ 44.4°,\ 64.2°</span></p>
+    <p>This gives a phase voltage THD of 7.6 % without any PWM. With five angles you could also remove the 5th, 7th, 11th and 13th harmonics and still control the fundamental.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Cascaded H-bridges, live">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Cascaded H-bridges, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a14_cascade.html?embed" title="Cascaded H-bridges, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Change the number of bridges and follow the harmonics.</p>
+    <ul>
+    <li>1 bridge: 3 levels, THD 31 %. 3 bridges: 7 levels, 12.2 %. 5 bridges: 11 levels, 7.6 %.</li>
+    <li>The spectrum moves to higher orders with more levels, where a small inductance is sufficient.</li>
+    <li>Reduce the modulation: at some point the top bridge is no longer needed, the number of levels falls and the THD rises.</li>
+    </ul>
+    <p>At low modulation the staircase is a poor method. Then the bridges need PWM in addition, for example with the shifted carriers shown later. The grey harmonics are multiples of three. They are equal in all three phases and disappear from the line voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="11-Level Cascaded with Five Separate Sources">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>11-Level Cascaded with Five Separate Sources</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/multi_level_types.svg" alt="11-Level Cascaded with Five Separate Sources" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> Diode-clamped (a.k.a. neutral-clamped) </li>
+        <li class="t2"> Capacitor-clamped (a.k.a. flying-capacitors) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The family tree of the common multilevel inverters. The title of the slide is still the one of the previous slide.</p>
+    <ul>
+    <li><strong>Common dc source:</strong> one dc bus for all phases, divided by capacitors. The clamping element that fixes the intermediate voltages is a diode or a capacitor.</li>
+    <li><strong>Separate dc sources:</strong> cascaded H-bridges.</li>
+    </ul>
+    <p>With a common bus the converter can feed power back through an identical converter on the other side, as in a wind turbine or an elevator. The problem is to keep the capacitor voltages equal. With separate sources there is no such problem, but you must provide the isolated sources.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Multi-level Inverter Topologies">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Multi-level Inverter Topologies</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/multi_level_topo.svg" alt="Multi-level Inverter Topologies" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three circuits with three levels per leg, and the cascaded bridge with five.</p>
+    <ul>
+    <li><strong>(a) DNPC:</strong> two diodes connect the inner nodes to the midpoint O. This is the industrial standard for medium voltage.</li>
+    <li><strong>(b) ANPC:</strong> active switches replace the diodes. The zero state then has several paths, and the losses can be spread over the devices.</li>
+    <li><strong>(c) FC:</strong> a flying capacitor charged to <span class="tex">V_{dc}/2</span> is added to or subtracted from the bus voltage. There are two ways to make zero, one charges the capacitor, the other discharges it, so its voltage can be controlled.</li>
+    <li><strong>(d) Cascaded:</strong> two H-bridges with separate sources.</li>
+    </ul>
+    <p>The green parts are the only difference between the first three.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Diode Clamped Multi-level Inverters">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Diode Clamped Multi-level Inverters</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Five-level diode clamped inverter (Neutral Point Clamped (NPC))</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/diode_clamped_multilevel.svg" alt="Diode Clamped Multi-level Inverters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> two capacitors divide <span class="tex">V_{dc}</span> into halves. Each leg has four switches in series, and two clamping diodes connect it to the midpoint. A leg can therefore produce <span class="tex">V_{dc}</span>, <span class="tex">V_{dc}/2</span> and 0.</p>
+    <p>The leg has <strong>three</strong> levels. The name &quot;five-level&quot; counts the output voltage <span class="tex">v_o</span> between the two legs: <span class="tex">+V_{dc}</span>, <span class="tex">+V_{dc}/2</span>, 0, <span class="tex">-V_{dc}/2</span>, <span class="tex">-V_{dc}</span>.</p>
+    <p>Each switch blocks only <span class="tex">V_{dc}/2</span>, because the clamping diodes prevent any node from moving further away from the midpoint. Two adjacent switches are always on: <span class="tex">S_1S_2</span>, <span class="tex">S_2S_3</span> or <span class="tex">S_3S_4</span>. The pairs <span class="tex">S_1</span>, <span class="tex">S_3</span> and <span class="tex">S_2</span>, <span class="tex">S_4</span> are complementary.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Five-level diode clamped inverter">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Five-level diode clamped inverter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Voltage Levels: Vdc</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/diode_clamped_multilevel_1.svg" alt="Five-level diode clamped inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">S_1</span> and <span class="tex">S_2</span> are on, and the output is connected to the positive bus: <span class="tex">v_1 = V_{dc}</span>, measured from the negative rail.</p>
+    <p><span class="tex">S_3</span> and <span class="tex">S_4</span> are off and share <span class="tex">V_{dc}</span>, half each. The lower clamping diode holds the node between them at the midpoint, so they share the voltage equally. Both clamping diodes carry no load current, which is why they are drawn as open circuits.</p>
+    <p>This state works for both current directions. If the current flows into the leg, it returns through the diodes parallel to <span class="tex">S_1</span> and <span class="tex">S_2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Five voltage-level diode clamped inverter">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Five voltage-level diode clamped inverter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Voltage Levels: 0</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/diode_clamped_multilevel_2.svg" alt="Five voltage-level diode clamped inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now <span class="tex">S_3</span> and <span class="tex">S_4</span> are on and connect the output to the negative rail: <span class="tex">v_1 = 0</span>. The upper switches <span class="tex">S_1</span> and <span class="tex">S_2</span> are off and block <span class="tex">V_{dc}/2</span> each.</p>
+    <p>This is the mirror image of the previous state. Between the two there must always be the middle state. A direct change from <span class="tex">V_{dc}</span> to 0 would switch four devices at the same time and give a step of the full <span class="tex">V_{dc}</span>, and the advantage of three levels would be lost.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Five voltage-level diode clamped inverter">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Five voltage-level diode clamped inverter</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Voltage Levels: Vdc/2</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/diode_clamped_multilevel_3.svg" alt="Five voltage-level diode clamped inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">S_2</span> and <span class="tex">S_3</span> are on, and the output is connected to the midpoint: <span class="tex">v_1 = V_{dc}/2</span>. The path depends on the direction of the current.</p>
+    <ul>
+    <li>Current <strong>out</strong> of the leg: midpoint, upper clamping diode, <span class="tex">S_2</span>, output.</li>
+    <li>Current <strong>into</strong> the leg: output, <span class="tex">S_3</span>, lower clamping diode, midpoint.</li>
+    </ul>
+    <p>One path is made of a diode and a transistor in both cases. In this state the load current flows through the midpoint and charges one capacitor and discharges the other. The controller must balance their voltages over time. This is the special problem of the NPC inverter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Three-level leg, live">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Three-level leg, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a14_npc_leg.html?embed" title="Three-level leg, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the current through the leg. The voltages are measured from the midpoint O here, so the levels are <span class="tex">+V_{dc}/2</span>, 0 and <span class="tex">-V_{dc}/2</span>.</p>
+    <ul>
+    <li>In PWM mode the leg switches only between two adjacent levels: 0 and <span class="tex">+V_{dc}/2</span> in the positive half cycle.</li>
+    <li>Select state 0 and change the direction of the current. The gate signals stay the same, but another clamping diode conducts.</li>
+    <li>Select <span class="tex">+V_{dc}/2</span> with the current into the leg: both diodes conduct and return energy to the source.</li>
+    </ul>
+    <p>The inner switches <span class="tex">S_2</span> and <span class="tex">S_3</span> conduct for a longer time than the outer ones. This unequal loss limits the power of the diode-clamped leg.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Even Higher Voltage Levels">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Even Higher Voltage Levels</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">3 voltage sources cascaded</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/seven_level_diode_clamped.svg" alt="Even Higher Voltage Levels" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> three capacitors divide the bus into thirds, and each leg has six switches. A leg produces four levels: 0, <span class="tex">V_{dc}/3</span>, <span class="tex">2V_{dc}/3</span> and <span class="tex">V_{dc}</span>. The voltage between both legs has <span class="tex">2 \cdot 4 - 1 = 7</span> levels.</p>
+    <p>Three adjacent switches of a leg are always on. Each capacitor node needs one clamping path up and one down, so there are four clamping diodes per leg.</p>
+    <p>The capacitors are not independent sources, they are charged from the single <span class="tex">V_{dc}</span>. The two inner nodes carry load current, and keeping their voltages at one and two thirds is difficult with more than three levels.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Even Higher Voltage Levels">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Even Higher Voltage Levels</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">5-Photovoltaic panels connected in series</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/6level_diode_clamped.svg" alt="Even Higher Voltage Levels" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A three-phase inverter with six levels. The bus has five sections, and here a photovoltaic string feeds each one. That solves the balancing problem, and each string can also have its own operating point.</p>
+    <p>Per leg you count 10 switches and 8 clamping paths. All switches block <span class="tex">V_{dc}</span>, but the diodes do not. In the upper half <span class="tex">D_1</span> blocks <span class="tex">V_{dc}</span>, <span class="tex">D_2</span> blocks <span class="tex">2V_{dc}</span>, up to <span class="tex">4V_{dc}</span> for <span class="tex">D_4</span>. If you use diodes of equal rating you need <span class="tex">2(1+2+3+4) = 20</span> per leg. This number is <span class="tex">(m-1)(m-2)</span> and grows with the square of the levels <span class="tex">m</span>. For this reason diode-clamped inverters with more than three levels are rare.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Even Higher Voltage Levels">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Even Higher Voltage Levels</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Switching States: Can you find the pattern?</p>
+      <p class="t2" data-step="1">A set of five switches is on at any time</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/6level_diode_clamped2.svg" alt="Even Higher Voltage Levels" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The pattern: a block of five ones moves one place to the right with each step down.</p>
+    <p><strong>Click 1:</strong> five adjacent switches are always on, and they connect the output to one point of the capacitor chain. For <span class="tex">V_5</span> these are the five upper ones, for <span class="tex">V_0</span> the five lower ones.</p>
+    <p>Two more observations. From one level to the next only one switch turns off and one turns on. And the switches form complementary pairs: <span class="tex">S_{a5}</span> with <span class="tex">S_{a'5}</span>, <span class="tex">S_{a4}</span> with <span class="tex">S_{a'4}</span> and so on. One of the pair is always on, so five gate signals per phase are enough, plus the dead time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Even Higher Voltage Levels">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Even Higher Voltage Levels</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Line-to-line voltage</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/6level_diode_clamped3.svg" alt="Even Higher Voltage Levels" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each leg has the six levels <span class="tex">V_0</span> to <span class="tex">V_5</span>. The line voltage is the difference <span class="tex">V_{ab} = V_{a0} - V_{b0}</span>. It can take every value from <span class="tex">-5V_{dc}</span> to <span class="tex">+5V_{dc}</span> in steps of <span class="tex">V_{dc}</span>, which are <span class="tex">2 \cdot 6 - 1 = 11</span> levels.</p>
+    <p>The general rule: <span class="tex">m</span> levels per phase give <span class="tex">2m - 1</span> levels in the line voltage. Harmonics that are multiples of three cancel at the same time. The line voltage is always better than the phase voltage, and it is what the motor sees.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Alternate PWM Techniques">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Alternate PWM Techniques</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/h_bridge_nlevel2.svg" alt="Alternate PWM Techniques" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Sinusoidal PWM for several levels: use one reference and several triangles stacked on top of each other. <span class="tex">N</span> levels need <span class="tex">N-1</span> carriers, so the four carriers here give five levels.</p>
+    <p>The output level is the number of carriers below the reference. At each instant the reference is inside only one band, and only the switches of this band operate with the carrier frequency. The others hold their state.</p>
+    <p>All triangles are in phase here (phase disposition). Alternatively you can shift the carriers in time, by a quarter of a period for four carriers. This suits cascaded bridges and flying capacitors, because all cells then share the work equally.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="N-Level Cascaded H-Bridge Inverters">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>N-Level Cascaded H-Bridge Inverters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Five-level Output Voltage Waveform (fc=3kHz)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/5level_pwm.svg" alt="N-Level Cascaded H-Bridge Inverters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Five sine periods of 20 ms with a carrier of 3 kHz, so there are 60 carrier periods in one cycle.</p>
+    <p>Count the steps: 0, 25, 50, 75 and 100 V, and the same negative. These are <strong>nine</strong> levels. This fits the line voltage of an inverter with <strong>five</strong> levels per phase, since <span class="tex">2\cdot5 - 1 = 9</span>. The phase voltage itself has the levels 0, ±25 and ±50 V.</p>
+    <p>The pulses have a height of only 25 V, one quarter of the amplitude. The harmonics are around 3 kHz and small, so a small filter is enough.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Multi-Level SVPWM">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Multi-Level SVPWM</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/multilevel_svpwm.svg" alt="Multi-Level SVPWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the space vector diagram each switching state of the three phases is one point. A leg with <span class="tex">n</span> levels gives <span class="tex">n^3</span> states.</p>
+    <ul>
+    <li>2 levels: 8 states, 7 different vectors, 6 triangles.</li>
+    <li>3 levels: 27 states, 19 vectors, 24 triangles.</li>
+    <li>5 levels: 125 states, 61 vectors, 96 triangles.</li>
+    </ul>
+    <p>The number of vectors is <span class="tex">3n(n-1) + 1</span>, the number of triangles <span class="tex">6(n-1)^2</span>. SVPWM works as before: find the triangle that contains the reference <span class="tex">V_s</span> and use its three corners. The smaller the triangle, the closer the corners are to the reference and the smaller the current ripple.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Multi-level SVPWM">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Multi-level SVPWM</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">3-Level</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3level_svpwm.svg" alt="Multi-level SVPWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The outer hexagon with 12 points on its border, the inner one with 6, and the origin make 19 vectors. The unit of the axes is the length of one side of a triangle.</p>
+    <ul>
+    <li>6 large vectors at the corners, amplitude 2.</li>
+    <li>6 medium vectors in the middle of the outer sides, amplitude <span class="tex">\sqrt3</span>.</li>
+    <li>6 small vectors, amplitude 1, each with two switching states.</li>
+    <li>Zero, with three states.</li>
+    </ul>
+    <p>The two states of a small vector give the same line voltages, but their midpoint currents have opposite signs. The modulator uses this choice to balance the two capacitors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Multi-level SVPWM">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Multi-level SVPWM</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">5-Level</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/5level_svpwm.svg" alt="Multi-level SVPWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With five levels each side of the hexagon has four sections and the diagram contains 96 small triangles. The length of the hexagon is now 4 units, for the same dc bus voltage each unit is half as long as with three levels.</p>
+    <p>A search through all triangles would take too long. In practice you transform the reference to axes at 60°. The integer parts of its coordinates give the triangle at once, and the fractions give the duty cycles.</p>
+    <p>The redundant states grow as well: the origin has 5 states and the innermost ring 4 for each vector. They are used to balance the capacitors and to save switching operations.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Multi-level SVPWM">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Multi-level SVPWM</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Voltage Vectors of a 6-Level Inverter</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/6level_svpwm.svg" alt="Multi-level SVPWM" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each point carries its switching state <span class="tex">(a, b, c)</span>, the level of the three phases from 0 to 5. The colours mark the rings of the hexagon. There are 91 points for <span class="tex">6^3 = 216</span> states.</p>
+    <p>Only the state with at least one zero is printed. You can add the same number to all three phases without changing the line voltages: <span class="tex">(1,0,0)</span>, <span class="tex">(2,1,1)</span>, up to <span class="tex">(5,4,4)</span> are the same vector. A point in ring <span class="tex">r</span> has <span class="tex">6 - r</span> states, so the corners have one and the origin has six.</p>
+    <p>Try it: the position of <span class="tex">(3,1,0)</span> is 3 steps along <span class="tex">a</span> and 1 step along <span class="tex">b</span>. Neighbouring points differ by one step in one phase, so one leg switches at a time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Further Reading">
+  <div class="sh"><div><div class="kicker"><b>3Ph &amp; Multi Level Inverters</b></div><h2>Further Reading</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <a href="https://www.elprocus.com/multilevel-inverter-types-advantages/" target="_blank" rel="noopener">Multilevel Inverter – Types &amp; Advantages</a> </li>
+        <li class="t2"> <a href="https://docplayer.net/34231342-Introduction-to-multilevel-inverters-rijil-ramchand-associate-professor-nit-calicut.html" target="_blank" rel="noopener">Introduction to MultiLevel Inverters</a> </li>
+        <li class="t2"> <a href="http://shodhganga.inflibnet.ac.in/bitstream/10603/16448/7/07_chapter%202.pdf" target="_blank" rel="noopener">Multilevel Inverters</a> </li>
+        <li class="t2"> <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=1021296" target="_blank" rel="noopener">Multilevel Inverters: A Survey of Topologies, Controls, and Applications</a> </li>
+        <li class="t2"> <a href="https://pdfs.semanticscholar.org/049a/a38514290aa78070abe1cd03a8b4a66edd73.pdf" target="_blank" rel="noopener">Multilevel Power Converters </a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with the survey of topologies, controls and applications: it covers the three families of this lecture in one paper and compares them. The others are introductions with more basic explanations.</p>
+    <p>While you read, collect four numbers for each topology at the same number of levels: switches, diodes, capacitors and isolated sources. This table answers most questions about which one to choose.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE464 · 3Ph &amp; Multi Level Inverters</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_multi_level.html">keysan.me/presentations/ee464_multi_level.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE464 Static Power Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

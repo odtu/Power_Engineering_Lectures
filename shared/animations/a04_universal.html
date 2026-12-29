@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a series motor also runs on AC</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// i = armature current. Series: the field current is the same current, flux ~ i. Magnet: flux constant. Torque ~ flux * i, positive = anticlockwise.
+const TAU = 2 * Math.PI, cur = (p, w) => p.sup === 'ac' ? Math.sin(w) : .707, flux = (p, w) => p.mac === 'ser' ? cur(p, w) : .707, tq = (p, w) => 2 * flux(p, w) * cur(p, w), mean = (p) => p.sup === 'ac' ? (p.mac === 'ser' ? 1 : 0) : 1;
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { mac: { label: 'Field', options: { ser: 'Series winding', pm: 'Permanent magnet' }, value: 'ser' }, sup: { label: 'Supply', options: { ac: 'AC', dc: 'DC' }, value: 'ac' } },
+  draw(g, t, p) {
+    const { C } = g, w = 1.5 * t, i = cur(p, w), f = flux(p, w), T = tq(p, w), cx = 255, cy = 205, R = 112, turn = mean(p) ? .7 * t : -.22 * Math.sin(w);
+    const arc = (r, a, b, n = 20) => Array.from({ length: n + 1 }, (x, k) => { const q = a + (b - a) * k / n; return [r * Math.cos(q), r * Math.sin(q)]; }), mix = (s) => { const a = Math.min(1, Math.abs(f)) * .55; return s > 0 ? `rgba(207,10,44,${a})` : `rgba(31,78,156,${a})`; };
+    for (const s of [-1, 1]) { const q = [...arc(R + 11, -.95, .95), ...arc(R + 48, .95, .42, 8), [235, 64], [235, -64], ...arc(R + 48, -.42, -.95, 8)].map(([x, y]) => [cx + s * x, cy - y]); g.poly(q, C.steel); g.poly(q, mix(-s * Math.sign(f)), C.ink); }
+    for (const s of [-1, 1]) if (Math.abs(f) > .06) g.text(-s * f > 0 ? 'N' : 'S', cx + s * 180, cy, { bold: true, size: 32, align: 'center', color: -s * f > 0 ? C.red : C.blue });
+    if (p.mac === 'ser') for (const s of [-1, 1]) for (const y of [-1, 1]) g.wire(cx + s * 207, cy + y * 80, 12, Math.abs(i) < .05 ? 0 : -y * Math.sign(i), C.orange);                        // current out at the top, in at the bottom: flux to the right
+    g.circle(cx, cy, R, '#eef0f3', C.ink); g.circle(cx, cy, 15, '#b4bac4', C.ink); g.line([[cx, cy], [cx + 15 * Math.cos(turn), cy - 15 * Math.sin(turn)]], C.ink, 2);
+    for (const y of [-46, 46]) if (Math.abs(f) > .05) { const L = 60 * f; g.arrow(cx - L, cy + y, cx + L, cy + y, C.green, 2.6); }
+    for (let k = 0; k < 10; k++) { const a = turn + k * TAU / 10, c = Math.cos(a), x = cx + 92 * c, y = cy - 92 * Math.sin(a), d = Math.abs(c) < .1 || Math.abs(i) < .05 ? 0 : Math.sign(c) * Math.sign(i); if (Math.abs(c) > .45) { const F = -42 * T / 1.6 * Math.sign(c); if (Math.abs(F) > 3) g.arrow(x + 16 * Math.sign(c), y, x + 16 * Math.sign(c), y + F, C.red, 3.4); } g.wire(x, y, 11, d); }
+    if (p.mac === 'ser') g.text('field winding in series with the armature', cx, 385, { size: 18, align: 'center', color: C.grey }); else g.text('magnet: the poles never change', cx, 385, { size: 18, align: 'center', color: C.grey });
+    const W = 3 * TAU, u = w % W; [['i_a', (x) => cur(p, x), C.orange, 1], ['Φ', (x) => flux(p, x), C.green, 1], ['T', (x) => tq(p, x), C.red, 2.1]].forEach(([n, fn, c, m], k) => { const a = g.axes(590, 30 + 138 * k, 350, 96, [0, W], [-m, m], 't', n); a.plot(fn, c, 3); a.cursor(u); a.dot(u, fn(u), c); if (k === 2) { g.line([a.at(0, mean(p)), a.at(W, mean(p))], C.ink, 1.8, [7, 5]); g.text('mean', a.X(W) + 8, a.Y(mean(p)) - 12, { size: 16 }); } });
+  },
+  info: (p) => p.sup === 'dc' ? 'With DC the current and the flux are constant: a steady torque, for both machines.' : p.mac === 'ser' ? 'Current and flux reverse <b>together</b>, so the force on every conductor keeps its direction. The torque pulsates at twice the supply frequency, but it never reverses.' : 'Only the current reverses: the torque changes its sign every half period and its mean is <b>zero</b>. The rotor just shakes.',
+});
+</script>
+</body>
+</html>

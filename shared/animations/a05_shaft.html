@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two inertias on an elastic shaft: torsional resonance</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a05_parts.js"></script>
+<script>
+// T_em = To + T1 cos(wt) on Jm, shaft (K, small internal damping), load inertia JL. Phasors for the alternating part.
+const T1 = 10, C0 = .05, cx = { mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div: (a, b) => { const d = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, add: (a, b) => [a[0] + b[0], a[1] + b[1]] };
+function sol(f, p) { // angles of motor and load: (K + jwc − w²Jm) a − (K + jwc) b = T1 ; −(K + jwc) a + (K + jwc + jwB − w²JL) b = 0
+  const w = 2 * Math.PI * f, k = [p.K, w * C0], a11 = [p.K - w * w * p.Jm, w * C0], a22 = [p.K - w * w * p.JL, w * (C0 + .02)], k2 = cx.mul(k, k), det = cx.add(cx.mul(a11, a22), [-k2[0], -k2[1]]), a = cx.div([T1 * a22[0], T1 * a22[1]], det), b = cx.div([T1 * k[0], T1 * k[1]], det), d = [a[0] - b[0], a[1] - b[1]]; return { a, b, Ts: cx.mul(k, d) }; }
+const f0 = (p) => Math.sqrt(p.K * (1 / p.Jm + 1 / p.JL)) / 2 / Math.PI, mag = (z) => Math.hypot(...z);
+Anim({
+  w: 1000, h: 420,
+  controls: { f: ['Torque ripple frequency', 1, 60, .5, 10, ' Hz'], K: ['Shaft stiffness K', 200, 3000, 50, 1000, ' N·m/rad'], Jm: ['J<sub>m</sub>', .02, .3, .01, .1, ' kg·m²'], JL: ['J<sub>L</sub>', .02, .6, .01, .2, ' kg·m²'] },
+  draw(g, t, p) {
+    const { C } = g, k = Parts(g), s = sol(p.f, p), W = 2 * Math.PI * .5 * t, at = (z) => z[0] * Math.cos(W) - z[1] * Math.sin(W), Z = 1.3 / .05, sat = (x) => 1.1 * Math.tanh(x * Z / 1.1), a = sat(at(s.a)), b = sat(at(s.b)); // motion slowed to 0.5 Hz, angles magnified
+    const y = 190, xm = 130, xl = 400, disc = (x, r, th, col, name) => { g.ctx.beginPath(); g.ctx.ellipse(x + 34, y, r * .32, r, 0, 0, 7); g.ctx.fillStyle = C.steel; g.ctx.fill(); g.ctx.strokeStyle = C.ink; g.ctx.lineWidth = 2; g.ctx.stroke(); g.poly([[x, y - r], [x + 34, y - r], [x + 34, y + r], [x, y + r]], C.steel); g.line([[x, y - r], [x + 34, y - r]], C.ink, 2); g.line([[x, y + r], [x + 34, y + r]], C.ink, 2); g.ctx.beginPath(); g.ctx.ellipse(x, y, r * .32, r, 0, 0, 7); g.ctx.fillStyle = '#eef0f3'; g.ctx.fill(); g.ctx.stroke(); for (let i = 0; i < 4; i++) { const q = th + Math.PI / 2 + i * Math.PI / 2; g.line([[x, y], [x + r * .32 * Math.cos(q), y - r * Math.sin(q)]], i ? C.light : col, i ? 2 : 5); } g.text(name, x + 17, y + r + 26, { math: true, size: 24, align: 'center' }); };
+    const rm = 50 + 45 * Math.cbrt(p.Jm / .3), rl = 50 + 45 * Math.cbrt(p.JL / .6), big = Math.min(1, mag(s.Ts) / 60), col = (v) => `rgb(${Math.round(120 + 87 * v)},${Math.round(125 - 115 * v)},${Math.round(135 - 90 * v)})`;
+    disc(xl, rl, b, C.blue, 'J_L');
+    // shaft with the lines that show its twist
+    const x0 = xm + 34, x1 = xl, r = 17; g.poly([[x0, y - r], [x1, y - r], [x1, y + r], [x0, y + r]], '#eef0f3', C.ink); for (let i = 0; i < 8; i++) { const q = []; for (let j = 0; j <= 30; j++) { const u = j / 30, th = a + (b - a) * u + i * Math.PI / 4, c = Math.cos(th); if (c > 0) q.push([x0 + (x1 - x0) * u, y - r * Math.sin(th)]); else if (q.length) break; } if (q.length > 1) g.line(q, col(big), 2.4); }
+    disc(xm, rm, a, C.red, 'J_m'); g.text('K', (x0 + x1) / 2, y - 36, { math: true, size: 24, align: 'center' });
+    g.text('Motor', xm + 17, 40, { size: 20, align: 'center' }); g.text('Load', xl + 17, 40, { size: 20, align: 'center' });
+    const T = Math.cos(W); if (Math.abs(T) > .08) k.turn(xm - 58, y, 40, T > 0 ? Math.PI * .62 : Math.PI * 1.38, T > 0 ? Math.PI * (.62 + .76 * Math.abs(T)) : Math.PI * (1.38 - .76 * Math.abs(T)), C.red, 4); g.text('T_{em}', xm - 82, y - 66, { math: true, size: 22, color: C.red, align: 'center' });
+    // frequency response of the shaft torque
+    const A = g.axes(590, 40, 360, 200, [0, 60], [0, 12], 'f', ''), G = (f) => mag(sol(Math.max(f, .3), p).Ts) / T1, F = f0(p); A.plot((f) => Math.min(12, G(f)), C.red, 2.8, 0, 60, 900); A.line; g.text('shaft torque / torque ripple', 600, 26, { size: 17, color: C.red }); g.line([A.at(0, 1), A.at(60, 1)], C.grey, 1.2, [5, 5]); g.text('1', 580, A.Y(1), { size: 16, align: 'right' }); g.text('10', 580, A.Y(10), { size: 16, align: 'right' });
+    for (const q of [10, 20, 30, 40, 50, 60]) A.tick(q, q); if (F < 60) { A.cursor(F, C.blue); g.text('f_0', A.X(F) + 6, 60, { math: true, size: 20, color: C.blue }); } A.dot(p.f, Math.min(12, G(p.f)), C.ink);
+    const B = g.axes(590, 300, 360, 85, [0, 4 * Math.PI], [-1.1, 1.1], 'ωt', ''), n = Math.max(mag(s.a), mag(s.b)); for (const [z, c] of [[s.a, C.red], [s.b, C.blue]]) B.plot((x) => (z[0] * Math.cos(x) - z[1] * Math.sin(x)) / n, c, 2.6); B.cursor(W % (4 * Math.PI)); g.text('θ_m', 575, 312, { math: true, size: 20, color: C.red, align: 'right' }); g.text('θ_L', 575, 340, { math: true, size: 20, color: C.blue, align: 'right' });
+  },
+  info: (p) => { const F = f0(p), r = mag(sol(p.f, p).Ts) / T1; return `Natural frequency f<sub>0</sub> = (1/2π) √(K (1/J<sub>m</sub> + 1/J<sub>L</sub>)) = <b>${F.toFixed(1)} Hz</b>. At ${p.f} Hz shaft torque = <b>${r.toFixed(r < 1 ? 2 : 1)} ×</b> ripple. ${Math.abs(p.f / F - 1) < .08 ? '<b>Resonance</b>.' : p.f < F ? 'Below resonance.' : 'Above resonance: J<sub>m</sub> absorbs the ripple.'}`; },
+});
+</script>
+</body>
+</html>

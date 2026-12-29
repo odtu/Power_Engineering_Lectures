@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recitation-MT — EE362</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE362" data-cname="Electromechanical Energy Conversion-II" data-topic="Recitation-MT" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE362</div>
+    <div class="cname">Electromechanical Energy Conversion-II</div>
+    <div class="topic">Recitation-MT</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee362">keysan.me/ee362</a></span></div>
+</section>
+
+<section class="slide" data-title="Synchronous Machines">
+  <div class="sh"><div><div class="kicker"><b>Recitation-MT</b></div><h2>Synchronous Machines</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1">6.9 kV(l-l) 50 Hz synchronous motor has a synchronous reactance of 95 <span class="tex">\Omega</span>/phase. For this problem all losses and saturation effect may be neglected.</p>
+      <p class="t1" data-step="2">a) Compute the armature current and pf of the motor when supplying 700kW rated power and the load angle is 54.4 degrees.</p>
+      <p class="t1" data-step="3">b) Compute the maximum power this motor can deliver if its field excitation is kept constant at the value in part a. Compute the power factor and armature current.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Phase voltage: <span class="tex">V = 6900/\sqrt3 = 3984</span> V. Without losses <span class="tex">P = 3\frac{VE}{X_s}\sin\delta</span>.</p>
+    <p><strong>a)</strong> <span class="tex">E = \frac{700\,000\cdot95}{3\cdot3984\cdot\sin54.4^\circ} = 6843</span> V per phase. For the motor <span class="tex">\vec E = \vec V - jX_s\vec I</span>, and <span class="tex">E</span> lags <span class="tex">V</span>:</p>
+    <p><span class="tex d">\vec I = \frac{3984 - 6843\angle{-54.4^\circ}}{j95} = 58.6\angle0^\circ\ \text{A}</span></p>
+    <p>The power factor is 1. Check: <span class="tex">3\cdot3984\cdot58.6 = 700</span> kW.</p>
+    <p><strong>b)</strong> The maximum is at <span class="tex">\delta = 90^\circ</span>: <span class="tex">P_{max} = 3\cdot3984\cdot6843/95 = 861</span> kW. Then <span class="tex">\vec I = \frac{3984+j6843}{j95} = 83.4\angle{-30.2^\circ}</span> A, power factor 0.864 lagging. Check: <span class="tex">3\cdot3984\cdot83.4\cdot0.864 = 861</span> kW.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Machines">
+  <div class="sh"><div><div class="kicker"><b>Recitation-MT</b></div><h2>Synchronous Machines</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">6.9 kV(l-l) 50 Hz synchronous motor has a synchronous reactance of 95 <span class="tex">\Omega</span>/phase. For this problem all losses and saturation effect may be neglected.</p>
+      <p class="t1">c) What should be the minimum percentage increase in the field current for the motor to supply 1 MW power.</p>
+      <p class="t1" data-step="1">d) What should be the excitation voltage for the motor to supply rated power while drawing minimum armature current?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>c)</strong> The smallest possible excitation for 1 MW puts the motor exactly at the limit <span class="tex">\delta = 90^\circ</span>:</p>
+    <p><span class="tex d">E_{min} = \frac{10^6\cdot95}{3\cdot3984} = 7949\ \text{V}, \qquad \frac{7949}{6843} = 1.16</span></p>
+    <p>Without saturation <span class="tex">E</span> is proportional to <span class="tex">I_f</span>, so the field current must rise by at least 16 %. In practice one needs more, because there is no stability margin at <span class="tex">90^\circ</span>.</p>
+    <p><strong>d)</strong> For given power the current is smallest at unity power factor: <span class="tex">I = 700\,000/(3\cdot3984) = 58.6</span> A. Then <span class="tex">E = \sqrt{3984^2 + (95\cdot58.6)^2} = 6843</span> V per phase, or 11.85 kV line to line. This is the excitation of part a), so the motor already worked at its minimum current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Recitation-MT</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">500 MVA, 3-phase, 4-pole, Y-connected synchronous generator connected to 22 kV infinite bus.</p>
+      <p class="t1" data-step="2">Prime mover power (i.e. mechanical power) is set to 300 MW.</p>
+      <p class="t2" data-step="3">a) Find E and load angle for a power factor of 0.8 lagging.</p>
+      <p class="t2" data-step="4">b) Double check the load angle from the power expression.</p>
+      <p class="t2" data-step="5">c) The field current is changed, and the power factor is adjusted to unity at 300 MW. Calculate the new load angle and the E.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">V = 22/\sqrt3 = 12.70</span> kV. The synchronous reactance is not given on the slide, so numbers for <span class="tex">E</span> and <span class="tex">\delta</span> need an assumption.</p>
+    <p><strong>a)</strong> <span class="tex">I = \frac{300\cdot10^6}{3\cdot12\,702\cdot0.8} = 9841</span> A at <span class="tex">-36.9^\circ</span>, and <span class="tex">\vec E = \vec V + jX_s\vec I</span>. If <span class="tex">X_s</span> were 1 per unit, that is <span class="tex">22^2/500 = 0.968\ \Omega</span>: <span class="tex">\vec E = 19.93\angle22.5^\circ</span> kV per phase.</p>
+    <p><strong>b)</strong> <span class="tex">\sin\delta = \frac{PX_s}{3VE} = \frac{300\cdot10^6\cdot0.968}{3\cdot12\,702\cdot19\,932} = 0.382</span>, so <span class="tex">\delta = 22.5^\circ</span>, the same.</p>
+    <p><strong>c)</strong> At unity <span class="tex">I = 7873</span> A and <span class="tex">\vec E = 12.70+j7.62 = 14.81\angle31.0^\circ</span> kV. Less excitation at the same power gives a smaller <span class="tex">E</span> and a larger load angle, because <span class="tex">E\sin\delta</span> stays constant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="2019 Final">
+  <div class="sh"><div><div class="kicker"><b>Recitation-MT</b></div><h2>2019 Final</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Assume a Y-connected salient-pole synchronous machine used in a hydroelectric power plant is connected to a 690 V(line-to-line) infinite bus and rotates at 50 rpm to generate 50 Hz induced voltage.</p>
+      <p class="t1" data-step="1">a) Calculate the number of poles of the generator.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>a)</strong> From <span class="tex">n_s = 120f/p</span>: <span class="tex">p = 120\cdot50/50 = 120</span> poles, or 60 pole pairs.</p>
+    <p>One mechanical turn therefore contains 60 electrical periods. Such a slow machine with many poles is typical for a hydroelectric plant, and salient poles are the natural construction.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Assume the generator supplies 1.2 MVA at unity power factor.">
+  <div class="sh"><div><div class="kicker"><b>Recitation-MT</b></div><h2>Assume the generator supplies 1.2 MVA at unity power factor.</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Xq = 0.07 Ω </li>
+        <li class="t1"> Xd = 0.1 Ω </li></ul>
+      <p class="t1" data-step="1">d) Draw the phasor diagram and label each component. What is the reason of having different Xd, and Xq reactances? Explain and support your reasoning with drawings if necessary.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>d)</strong> With a salient rotor, split the current into two parts: <span class="tex">I_q</span> in phase with <span class="tex">E_f</span> and <span class="tex">I_d</span> perpendicular to it.</p>
+    <p><span class="tex d">\vec E_f = \vec V + jX_d\vec I_d + jX_q\vec I_q</span></p>
+    <p>To find the direction of <span class="tex">E_f</span>, draw <span class="tex">\vec V + jX_q\vec I_a</span>. This auxiliary phasor lies on the q axis. Then split <span class="tex">\vec I_a</span> and complete the diagram.</p>
+    <p>The reactances differ because the air gap differs. The d axis goes through the pole centre with a short gap and low reluctance, so <span class="tex">X_d</span> is large. The q axis lies between the poles with a long gap, so <span class="tex">X_q</span> is smaller. In a cylindrical machine both are nearly equal.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Assume the generator supplies 1.2 MVA at unity power factor.">
+  <div class="sh"><div><div class="kicker"><b>Recitation-MT</b></div><h2>Assume the generator supplies 1.2 MVA at unity power factor.</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">e) Calculate the required induced voltage Ef magnitude and the load angle (δ) for this operation mode.</p>
+      <p class="t1" data-step="1">f) Calculate the torque for this operation mode.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>e)</strong> <span class="tex">V = 690/\sqrt3 = 398.4</span> V and <span class="tex">I_a = \frac{1.2\cdot10^6}{\sqrt3\cdot690} = 1004</span> A in phase with <span class="tex">V</span>.</p>
+    <ul>
+    <li><span class="tex">\tan\delta = \frac{X_qI_a}{V} = \frac{70.3}{398.4}</span>, so <span class="tex">\delta = 10.0^\circ</span>.</li>
+    <li><span class="tex">I_d = I_a\sin\delta = 174.5</span> A.</li>
+    <li><span class="tex">E_f = V\cos\delta + X_dI_d = 392.3+17.4 = 409.8</span> V per phase, or 710 V line to line.</li>
+    </ul>
+    <p><strong>f)</strong> <span class="tex">\omega_m = 2\pi\cdot50/60 = 5.236</span> rad/s. Without losses <span class="tex">T = 1.2\cdot10^6/5.236 = 229</span> kNm.</p>
+    <p>Check: <span class="tex">3\left[\frac{VE_f}{X_d}\sin\delta + \frac{V^2}{2}\left(\frac1{X_q}-\frac1{X_d}\right)\sin2\delta\right] = 1.20</span> MW. Usual mistake: using <span class="tex">2\pi\cdot50</span> rad/s, the electrical frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Solutions-1">
+  <div class="sh"><div><div class="kicker"><b>Recitation-MT</b></div><h2><a href="https://keysan.me/presentations/files/ee362_recitation2.pdf" target="_blank" rel="noopener">Solutions-1</a></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Also uploaded to ODTUClass</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The official solutions are on ODTUClass. The numerical results for comparison are in the notes of the previous slides. Solve the problems on paper first, always with a phasor diagram: it shows at once whether an angle has the wrong sign.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE362 · Recitation-MT</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee362_recitation_mt.html">keysan.me/presentations/ee362_recitation_mt.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE362 Electromechanical Energy Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

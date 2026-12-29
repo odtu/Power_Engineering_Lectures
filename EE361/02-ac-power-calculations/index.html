@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC Power Calculations — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="AC Power Calculations" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">AC Power Calculations</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="Why do we need AC?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Why do we need AC?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.thetechoutlook.com/wp-content/uploads/2021/03/Elon-Musk-tweets-about-it-would-be-better-if-Nikola-tesla-and-Thomas-Edison-were-together.jpg" alt="Why do we need AC?" style="--w:100%"><a class="credit" href="https://www.thetechoutlook.com/wp-content/uploads/2021/03/Elon-Musk-tweets-about-it-would-be-better-if-Nikola-tesla-and-Thomas-Edison-were-together.jpg" target="_blank" rel="noopener">thetechoutlook.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><a href="http://en.wikipedia.org/wiki/War_of_Currents" target="_blank" rel="noopener">War of Currents</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The War of Currents ended with AC for one main reason: a transformer can change an AC voltage easily and with little loss. DC had nothing similar at that time. This lecture gives you the tools for calculating with AC: sinusoids, phasors, impedance, and active and reactive power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Alternating-Current Grid">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Alternating-Current Grid</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1">Transformers can be used to step-up voltage</li>
+        <li class="t1">Thinner/Cheaper transmission cables</li>
+        <li class="t1">Energy can be transferred to long distances</li>
+        <li class="t1">More Efficient (Including the extra power loss of the transformer)</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the short form of the argument from the first lecture. Power is voltage times current. A higher voltage carries the same power with less current, and the line loss <span class="tex">I^2 R</span> falls with the square of the current. Thinner wires, longer distances and higher efficiency all follow from this one fact.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Why do we need AC?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Why do we need AC?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A01_tesla_quote.svg" alt="Quote attributed to Nikola Tesla: think in terms of energy, frequency and vibration" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The sentence is usually attributed to Nikola Tesla, but nobody has found it in his writings. For this course it is still good advice. Energy is what we transport, and frequency decides how: at 50 Hz every voltage and current is a sinusoid, and inductors, capacitors, transformers and AC motors all depend on it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Not only in Power Engineering">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Not only in Power Engineering</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Sinusoids exists in:</h3>
+      <ul><li class="t2">Nature: Waves, Motion...</li>
+        <li class="t2">Mechanical Engineering: Vibration, <a href="http://www.youtube.com/watch?v=j-zczJXSxnw" target="_blank" rel="noopener">Natural frequency</a></li>
+        <li class="t2">Computer Science: File Compression, Image Processing, <a href="http://jackschaedler.github.io/circles-sines-signals/dft_introduction.html" target="_blank" rel="noopener">Fourier Transform</a> (<a href="http://nautil.us/blog/the-math-trick-behind-mp3s-jpegs-and-homer-simpsons-face" target="_blank" rel="noopener">mp3</a>, <a href="http://david.li/filtering/" target="_blank" rel="noopener">jpeg</a>)</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A sinusoid appears whenever a system with a spring-like restoring force swings: a pendulum, a string, an LC circuit. It is also the only periodic waveform that keeps its shape when you differentiate or integrate it.</p>
+    <p>Fourier showed that any periodic signal is a sum of sinusoids. MP3 and JPEG use this: they store the strong components and drop those that nobody hears or sees. We use it too. Once a circuit is solved for one sinusoid, it is solved for all of them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Sinusoid">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Sinusoid</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Sinusoid: Signal that has the form of the sine or cosine function.</p>
+      <p class="t1"><span class="tex">V(t) = V_{max} sin (\omega t)</span></p>
+      <p class="t3">or</p>
+      <p class="t1"><span class="tex">V(t) = V_{max} cos (\omega t)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Sine and cosine have the same shape; cosine is only a quarter period earlier. You may choose either, but keep to one of them within a calculation. In this course phasors refer to the cosine, unless a slide says otherwise.</p>
+    <p>A rotating generator gives a sinusoid naturally: the flux through a turning coil changes with the cosine of its angle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="V(t) = V_max sin (omega t)">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2><span class="tex">V(t) = V_{max} sin (\omega t)</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">V_{max}</span> : Amplitude</p>
+      <p class="t1"><span class="tex">\omega</span> : Angular velocity (radians/second)</p>
+      <p class="t1"><span class="tex">t</span> : Time (seconds)</p>
+      <p class="t1" data-step="1"><span class="tex">f</span>: Frequency in Hertz (Hz)</p>
+      <p class="t1" data-step="1"><span class="tex">\omega = 2 \pi f</span>: Frequency radians/s</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The argument <span class="tex">\omega t</span> is an angle. It grows by <span class="tex">2\pi</span> in one period <span class="tex">T</span>, so</p>
+    <p><span class="tex d">\omega = 2\pi f = \frac{2\pi}{T}</span></p>
+    <p>For the 50 Hz grid <span class="tex">T = 20</span> ms and <span class="tex">\omega = 314</span> rad/s. For 60 Hz, <span class="tex">\omega = 377</span> rad/s.</p>
+    <p><span class="tex">V_{max}</span> is measured from zero to the peak, not from peak to peak. Set your calculator to radians when you put in <span class="tex">\omega t</span>, and convert <span class="tex">\phi</span> if it is given in degrees.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phase Difference: V(t) = V_max sin (omega t + phi)">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phase Difference: <span class="tex">V(t) = V_{max} sin (\omega t + \phi)</span></h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">\phi</span>: Phase (radians)</p>
+      <p class="t1" data-step="1"><span class="tex">\phi &gt; 0</span>: the signal leads (reaches its peak earlier)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://raw.githubusercontent.com/ozank/ee281/master/images/phase_difference.png" alt="Phase Difference: V(t) = V_max sin (omega t + phi)" style="--w:1360px"><a class="credit" href="https://raw.githubusercontent.com/ozank/ee281/master/images/phase_difference.png" target="_blank" rel="noopener">raw.githubusercontent.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The solid curve is <span class="tex">v_1 = V_m \sin\omega t</span>, the dashed one <span class="tex">v_2 = V_m \sin(\omega t + \phi)</span>. Find a zero crossing with rising slope. The dashed curve has it at <span class="tex">\omega t = -\phi</span>, so everything happens earlier by <span class="tex">\phi</span>: <span class="tex">v_2</span> <strong>leads</strong> <span class="tex">v_1</span>.</p>
+    <p>The usual mistake is to read &quot;further to the left&quot; as &quot;later&quot;. The horizontal axis is time, so left means earlier.</p>
+    <p>You can compare the phase of two signals only when they have the same frequency. In time, the shift is <span class="tex">\Delta t = \phi/\omega</span>; at 50 Hz, 90° are 5 ms.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Can you answer the following?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Can you answer the following?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">cos (\omega t - \pi)</span> = <span data-step="2"><span class="tex">- cos (\omega t)</span></span></p>
+      <p class="t1" data-step="3"><span class="tex">cos (\omega t - \pi /2)</span> = <span data-step="4"><span class="tex">sin (\omega t)</span></span></p>
+      <p class="t1" data-step="5"><span class="tex">sin (\omega t + \pi /2)</span> = <span data-step="6"><span class="tex">cos (\omega t)</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><span class="tex">\cos(\omega t - \pi) = -\cos(\omega t)</span>: a shift by half a period turns the curve upside down.</li>
+    <li><span class="tex">\cos(\omega t - \pi/2) = \sin(\omega t)</span>: delay the cosine by a quarter period and it peaks at <span class="tex">\pi/2</span>, which is the sine.</li>
+    <li><span class="tex">\sin(\omega t + \pi/2) = \cos(\omega t)</span>: advance the sine by a quarter period and you get the cosine.</li>
+    </ul>
+    <p>So the sine lags the cosine by 90°. Test an identity by putting in <span class="tex">\omega t = 0</span> and looking at the slope there; that is quicker than remembering a table.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phase Difference">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phase Difference</h2></div></div>
+  <div class="body l-fig">
+    <div class="med c2">
+      <figure class="fig"><img src="https://raw.githubusercontent.com/ozank/ee281/master/images/phase_rotate_a.png" alt="Phase Difference" style="--w:739px"><a class="credit" href="https://raw.githubusercontent.com/ozank/ee281/master/images/phase_rotate_a.png" target="_blank" rel="noopener">raw.githubusercontent.com</a></figure>
+      <figure class="fig"><img src="https://raw.githubusercontent.com/ozank/ee281/master/images/phase_rotate_b.png" alt="Phase Difference" style="--w:732px"><a class="credit" href="https://raw.githubusercontent.com/ozank/ee281/master/images/phase_rotate_b.png" target="_blank" rel="noopener">raw.githubusercontent.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The axes are a graphical memory aid. <span class="tex">+\cos\omega t</span> points to the right and <span class="tex">+\sin\omega t</span> points <strong>down</strong>, because the sine lags the cosine by 90°, and lagging means turning clockwise.</p>
+    <p>Left: turning <span class="tex">+\sin</span> by 180° leads to the dashed line, which is <span class="tex">-\sin</span>. So <span class="tex">\sin(\omega t \pm 180°) = -\sin\omega t</span>. Right: turning <span class="tex">+\cos</span> by <span class="tex">-90°</span> gives <span class="tex">+\sin</span>, so <span class="tex">\cos(\omega t - 90°) = \sin\omega t</span>.</p>
+    <p>A positive angle turns anticlockwise, a negative one clockwise.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What about sinusoid operations?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>What about sinusoid operations?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">3 cos (\omega t) + 4 sin (\omega t) = ?</span></p>
+      <p class="t1" data-step="1"><span class="tex">A cos (\omega t) + B sin (\omega t + \phi) = ?</span></p>
+      <p class="t2" data-step="1"><a href="https://www.desmos.com/calculator/yjdj9jyqpc" target="_blank" rel="noopener">Graphical representation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two sinusoids of the same frequency always add up to one sinusoid of that frequency. In the picture of the last slide, 3 points right and 4 points down. The sum has the length <span class="tex">\sqrt{3^2 + 4^2} = 5</span> and lies 53.1° below the cosine axis:</p>
+    <p><span class="tex d">3\cos\omega t + 4\sin\omega t = 5\cos(\omega t - 53.1°)</span></p>
+    <p><strong>Click 1.</strong> With another angle <span class="tex">\phi</span> the arrows are not perpendicular, but the method is the same: draw both arrows and add them as vectors. This is what phasors do. The amplitudes do not simply add: 3 and 4 give 5, not 7.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Where does a phasor come from?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Where does a phasor come from?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Euler: <span class="tex">e^{j\theta} = cos\theta + j\,sin\theta</span></p>
+      <p class="t1" data-step="1"><span class="tex">V_m cos(\omega t + \phi) = Re\{ V_m e^{j\phi} \, e^{j\omega t}\}</span></p>
+      <p class="t1" data-step="2"><span class="tex">e^{j\omega t}</span>: the same rotation for every signal in the circuit, so drop it</p>
+      <p class="t1" data-step="2"><span class="tex">\mathbf{V} = V_m \angle \phi</span>: only the amplitude and phase remain</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Euler's formula puts a point on the unit circle at the angle <span class="tex">\theta</span>. With <span class="tex">\theta = \omega t + \phi</span> the point rotates, and its real part is a cosine.</p>
+    <p><strong>Click 1.</strong> The exponential splits into two factors. <span class="tex">V_m e^{j\phi}</span> holds what is special about this signal: its amplitude and phase. <span class="tex">e^{j\omega t}</span> is the rotation.</p>
+    <p><strong>Click 2.</strong> In a linear circuit with one frequency every voltage and current has the same factor <span class="tex">e^{j\omega t}</span>. It cancels in all equations, so we leave it out. What remains is the phasor. To return to time, multiply by <span class="tex">e^{j\omega t}</span> and take the real part.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasors, live">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasors, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a01_phasor.html?embed" title="Phasors, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The real axis points up here, so that you can follow the real part of the rotating arrow straight across to the waveform. The arrows turn anticlockwise and pass their peak when they point up.</p>
+    <p>The starting values are the example from two slides ago: <span class="tex">V_1 = 3\angle 0°</span> is <span class="tex">3\cos\omega t</span>, and <span class="tex">V_2 = 4\angle{-90°}</span> is <span class="tex">4\sin\omega t</span>. The red arrow is their sum, <span class="tex">5\angle{-53.1°}</span>, and the red curve is the sum of the two curves at every instant.</p>
+    <p>Try this:</p>
+    <ul>
+    <li>Press &quot;dropped&quot;. The arrows stop, but the curves stay the same. The phasor keeps all the information.</li>
+    <li>Set <span class="tex">V_2 = 0</span> and move <span class="tex">\phi_1</span> from 0 to 90°. The curve moves to the left: it leads.</li>
+    <li>Set equal lengths and the angles 0° and 180°. The sum vanishes.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasors">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Phasor: a complex number that represents the amplitude and phase of a sinusoid</p>
+      <p class="t1" data-step="1"><span class="tex">z = x + j y</span></p>
+      <p class="t2" data-step="1">where <span class="tex">j = \sqrt{-1}</span></p>
+      <p class="t2" data-step="2">Amplitude: peak value in circuit theory, RMS value in power engineering (this course)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A phasor is a complex number, so it can be written with a real part <span class="tex">x</span> and an imaginary part <span class="tex">y</span>, and drawn as an arrow in a plane. It does not depend on time.</p>
+    <p><strong>Click 2.</strong> The angle always means the same, but the length has two conventions. Circuit theory books use the peak value. Power engineers use the RMS value, because then <span class="tex">P = VI\cos\theta</span> holds without a factor of one half. In this course the length is RMS. A phasor is only valid for one frequency; never add phasors of 50 Hz and 150 Hz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Complex Numbers">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Complex Numbers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><span class="tex">j = \sqrt{-1}</span> or better expressed as:  <span class="tex">j \times j = -1</span></p>
+      <p><a href="http://betterexplained.com/articles/a-visual-intuitive-guide-to-imaginary-numbers/" target="_blank" rel="noopener">Better explained: complex numbers</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A01_number_table.svg" alt="Negative numbers compared with complex numbers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table shows that complex numbers are no stranger than negative ones. Multiplying by <span class="tex">-1</span> turns the number line around, a rotation by 180°. Doing it twice brings you back.</p>
+    <p>Now ask for an operation that gives <span class="tex">-1</span> when done <strong>twice</strong>: that is a rotation by 90°, and it is called <span class="tex">j</span>. So <span class="tex">j \times j = -1</span> needs no mystery. The cycle <span class="tex">1, j, -1, -j</span> is four quarter turns.</p>
+    <p>Mathematicians write <span class="tex">i</span>. Electrical engineers write <span class="tex">j</span>, because <span class="tex">i</span> is the current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasors">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>In polar form</h3>
+      <p class="t2"><span class="tex">z = x + j y = r \angle \phi</span></p>
+      <p class="t2" data-step="1">where</p>
+      <p class="t1" data-step="1"><span class="tex">r = \sqrt{x^2 + y^2}</span></p>
+      <p class="t1" data-step="1"><span class="tex">\phi = tan^{-1}(\dfrac{y}{x})</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The rectangular form <span class="tex">x + jy</span> and the polar form <span class="tex">r\angle\phi</span> describe the same arrow. Use rectangular for adding and subtracting, polar for multiplying and dividing:</p>
+    <p><span class="tex d">r_1\angle\phi_1 \cdot r_2\angle\phi_2 = r_1 r_2\,\angle(\phi_1 + \phi_2)</span></p>
+    <p>Take care with <span class="tex">\tan^{-1}(y/x)</span>: it cannot tell <span class="tex">3 + j4</span> from <span class="tex">-3 - j4</span>. If <span class="tex">x</span> is negative, add 180°. Example: <span class="tex">-3 + j4 = 5\angle 126.9°</span>, not <span class="tex">5\angle{-53.1°}</span>. The function atan2 on a computer does this for you.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasors">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">In polar form</p>
+      <p class="t1"><span class="tex">z = x + j y = r \angle \phi</span></p>
+      <p class="t2">or</p>
+      <p class="t1"><span class="tex">z = r ( cos (\phi) + j sin (\phi))</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the way back from polar to rectangular: <span class="tex">x = r\cos\phi</span> and <span class="tex">y = r\sin\phi</span>, the two sides of the right triangle under the arrow. Together with Euler's formula, <span class="tex">z = r e^{j\phi}</span>.</p>
+    <p>Example: <span class="tex">10\angle 36.9° = 10\,(0.8 + j0.6) = 8 + j6</span>. You will meet this impedance again at the end of the lecture. Learn to change between the forms on your calculator; you will do it in every problem.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasors">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Remember phasors are there to make your life EASIER!</p>
+      <p class="t1" data-step="1">Differentiation in phasor domain?</p>
+      <p class="t1" data-step="2"><span class="tex">i(t)= sin (\omega t + \phi)</span></p>
+      <p class="t1" data-step="3"><span class="tex">\dfrac{d i(t)}{dt}=?</span></p>
+      <p class="t1" data-step="4">In Phasor domain: <span class="tex">j \omega</span> ( i.e rotation by 90 degrees!)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 2 to 4.</strong> Differentiate the sine:</p>
+    <p><span class="tex d">\frac{d}{dt}\sin(\omega t + \phi) = \omega\cos(\omega t + \phi) = \omega\sin(\omega t + \phi + 90°)</span></p>
+    <p>The amplitude is multiplied by <span class="tex">\omega</span> and the angle grows by 90°. In the phasor domain both together are one multiplication, by <span class="tex">j\omega</span>.</p>
+    <p>This is the reason for using phasors: differential equations become ordinary algebra. Integration is division by <span class="tex">j\omega</span>, a turn by <span class="tex">-90°</span>. The price is that you see only the steady state, not what happens after switching on.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Circuit Analysis: Inductor">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasor Circuit Analysis: Inductor</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout">Time Domain: <span class="tex">v = L \dfrac{di}{dt}</span></div>
+      <div class="callout" data-step="1">Phasor Domain: <span class="tex">\mathrm{V} = j \omega L \mathrm{I}</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An inductor opposes changes of its current: <span class="tex">v = L\,di/dt</span>. Replace <span class="tex">d/dt</span> by <span class="tex">j\omega</span> and you get <span class="tex">\mathrm{V} = j\omega L\,\mathrm{I}</span>.</p>
+    <p>The magnitude gives <span class="tex">V = \omega L\,I</span>, an &quot;Ohm's law&quot; with the reactance <span class="tex">X_L = \omega L</span> in ohms. The <span class="tex">j</span> tells you that voltage and current are 90° apart. The reactance grows with frequency: for DC an inductor is a wire, at high frequency it is almost open.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Circuit Analysis: Inductor">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasor Circuit Analysis: Inductor</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://raw.githubusercontent.com/ozank/ee281/master/images/phasor_inductor.png" alt="Phasor Circuit Analysis: Inductor" style="--w:960px"><a class="credit" href="https://raw.githubusercontent.com/ozank/ee281/master/images/phasor_inductor.png" target="_blank" rel="noopener">raw.githubusercontent.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>On the left is the circuit in the time domain, on the right the same circuit with phasors. Only the symbols change: small <span class="tex">v</span> and <span class="tex">i</span> become <span class="tex">\mathbf{V}</span> and <span class="tex">\mathbf{I}</span>, and <span class="tex">L\,d/dt</span> becomes <span class="tex">j\omega L</span>.</p>
+    <p>The current enters at the <span class="tex">+</span> terminal. This is the passive sign convention, and the signs in <span class="tex">v = L\,di/dt</span> and in <span class="tex">P = VI\cos\theta</span> are only right with it. Mark the polarity before you write any equation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Circuit Analysis: Inductor">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasor Circuit Analysis: Inductor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://raw.githubusercontent.com/ozank/ee281/master/images/phasor_inductor_VI.png" alt="Phasor Circuit Analysis: Inductor" style="--w:1165px"><a class="credit" href="https://raw.githubusercontent.com/ozank/ee281/master/images/phasor_inductor_VI.png" target="_blank" rel="noopener">raw.githubusercontent.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Inductor current lags inductor voltage 90 degrees</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current phasor lies at the angle <span class="tex">\phi</span>. Multiplying by <span class="tex">j\omega L</span> turns it 90° forward, so the voltage stands perpendicular to it. Everything rotates anticlockwise with <span class="tex">\omega</span>, and the voltage passes first: the current <strong>lags</strong> by 90°.</p>
+    <p>The physical reason: at the current peak <span class="tex">di/dt = 0</span>, so the voltage is zero just then. Its own peak came a quarter period earlier, when the current was rising fastest.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Circuit Analysis: Capacitor">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasor Circuit Analysis: Capacitor</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Time Domain: <span class="tex">i = C \dfrac{dv}{dt}</span></p>
+      <p class="t2" data-step="1">Phasor Domain:  <span class="tex">\mathrm{V} = \dfrac{1}{j\omega C} \mathrm{I}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://raw.githubusercontent.com/ozank/ee281/master/images/phasor_capacitor.png" alt="Phasor Circuit Analysis: Capacitor" style="--w:840px"><a class="credit" href="https://raw.githubusercontent.com/ozank/ee281/master/images/phasor_capacitor.png" target="_blank" rel="noopener">raw.githubusercontent.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For the capacitor the roles are exchanged: <span class="tex">i = C\,dv/dt</span>, so <span class="tex">\mathrm{I} = j\omega C\,\mathrm{V}</span> and</p>
+    <p><span class="tex d">\mathrm{V} = \frac{1}{j\omega C}\,\mathrm{I} = -j\,\frac{1}{\omega C}\,\mathrm{I}</span></p>
+    <p>because <span class="tex">1/j = -j</span>. The reactance <span class="tex">1/(\omega C)</span> falls with frequency: a capacitor blocks DC and passes high frequencies.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Circuit Analysis: Capacitor">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Phasor Circuit Analysis: Capacitor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://raw.githubusercontent.com/ozank/ee281/master/images/phasor_capacitor_VI.png" alt="Phasor Circuit Analysis: Capacitor" style="--w:1015px"><a class="credit" href="https://raw.githubusercontent.com/ozank/ee281/master/images/phasor_capacitor_VI.png" target="_blank" rel="noopener">raw.githubusercontent.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Capacitor current leads capacitor voltage 90 degrees</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now the voltage lies at <span class="tex">\phi</span> and the current is 90° ahead: the current <strong>leads</strong>. A capacitor must first receive charge before its voltage can rise, so the current comes first.</p>
+    <p>To remember both cases, use &quot;ELI the ICE man&quot;. In an inductor L, the voltage E comes before the current I. In a capacitor C, the current I comes before the voltage E.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Impedance">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Impedance</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Impedance is the equivalent of resistance in phasor domain</p>
+      <p class="t2" data-step="1"><span class="tex">Z = \dfrac{V}{I} \quad\quad V = ZI</span></p>
+      <p class="t1" data-step="2">Resistor: <span class="tex">R</span></p>
+      <p class="t1" data-step="3">Inductor: <span class="tex">j \omega L</span></p>
+      <p class="t1" data-step="4">Capacitor: <span class="tex">\dfrac{1}{j \omega C}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Impedance is the ratio of the voltage phasor to the current phasor, in ohms. It is complex because it must describe two things: how many times larger the voltage is, and by what angle it leads.</p>
+    <ul>
+    <li>Resistor: <span class="tex">R</span>, real, angle 0°.</li>
+    <li>Inductor: <span class="tex">j\omega L</span>, angle <span class="tex">+90°</span>.</li>
+    <li>Capacitor: <span class="tex">1/(j\omega C) = -j/(\omega C)</span>, angle <span class="tex">-90°</span>.</li>
+    </ul>
+    <p>All rules for resistors apply: series, parallel, voltage divider, Kirchhoff, Thévenin. An impedance is not a phasor. It does not stand for a sinusoid, it only connects two of them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Impedance">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Impedance</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">How do you combine a resistor and inductor?</p>
+      <p class="t1" data-step="1"><span class="tex">Z_{eq}=Z_1 + Z_2</span></p>
+      <p class="t1" data-step="2"><span class="tex">Z_{eq}= R + j \omega L</span></p>
+      <p class="t1" data-step="3"><span class="tex">Z_{eq}= R + j X = |Z| \angle \theta</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In series, impedances add like resistors, but as complex numbers. The real part <span class="tex">R</span> and the imaginary part <span class="tex">X</span> are the sides of a right triangle:</p>
+    <p><span class="tex d">|Z| = \sqrt{R^2 + X^2}, \qquad \theta = \tan^{-1}\frac{X}{R}</span></p>
+    <p>With <span class="tex">R = 3\ \Omega</span> and <span class="tex">X = 4\ \Omega</span> the result is 5 Ω, not 7 Ω. The angle <span class="tex">\theta</span> of the impedance is also the angle by which the voltage leads the current, and it will reappear as the power factor angle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is the magnitude of grid voltage?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>What is the magnitude of grid voltage?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.canoncitydailyrecord.com/wp-content/uploads/2022/08/DRC-L-25DRBH9.jpg" alt="What is the magnitude of grid voltage?" style="--w:100%"><a class="credit" href="https://www.canoncitydailyrecord.com/wp-content/uploads/2022/08/DRC-L-25DRBH9.jpg" target="_blank" rel="noopener">canoncitydailyrecord.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The sign means it. What harms the body is the current through it, and 230 V can drive a deadly one. The skin's resistance falls when it is wet. About 30 mA for a short time can already be dangerous, which is why residual current devices trip at 30 mA.</p>
+    <p>So what is the voltage in the socket: 220 V, 230 V, 311 V or 325 V? The next slides explain which number means what.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Low-Voltage Grid = 230 Vrms (325 V peak)">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Low-Voltage Grid = 230 Vrms (325 V peak)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1"><span class="tex">V(t) = V_{rms} \,\sqrt{2} \,cos ( 2 \pi \,f \,t)</span></p>
+      <p class="t1" data-step="1"><span class="tex">V(t) = 230 \,\sqrt{2} \,cos ( 2 \pi \,50 \,t)</span></p>
+    </div>
+    <div class="med">
+      <div class="embed" data-step="1"><iframe data-src="https://www.desmos.com/calculator/isy7vz2cu7?embed" title="Low-Voltage Grid = 230 Vrms (325 V peak)" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The grid voltage is a sinusoid with 230 V RMS. Its peak is</p>
+    <p><span class="tex d">\hat V = \sqrt{2} \cdot 230 = 325\ \text{V}</span></p>
+    <p>It swings between <span class="tex">+325</span> V and <span class="tex">-325</span> V fifty times a second, so it passes zero a hundred times a second. Use the RMS value for power and heating. Use the peak value for insulation, for diodes, and for the capacitor behind a rectifier, which charges to about 325 V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is RMS?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>What is RMS?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A01_rms.svg" alt="Sinusoidal voltage, its square, and the rms value" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper curve is the voltage. Its average is zero, so the average says nothing about its effect. A resistor becomes warm for both directions of the current, because its power is <span class="tex">v^2/R</span>.</p>
+    <p>The lower curve is <span class="tex">v^2</span>. It never goes below zero and swings between 0 and <span class="tex">V_m^2</span>, twice per period of <span class="tex">v</span>. Its mean value lies exactly in the middle, at <span class="tex">V_m^2/2</span>: the areas above the line fill the gaps below it. The square root of this mean is the RMS value, <span class="tex">0.707\,V_m</span>. A DC voltage of this size, the red line, heats the resistor just as much.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is RMS?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>What is RMS?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>RMS = <span class="tex">\sqrt{\dfrac{1}{T}\int_0^T (f(t))^2 dt}</span></h3>
+      <p class="t1" data-step="1">In Plain English:</p>
+      <p class="t1" data-step="1">The RMS value of an AC signal is equal to the value of direct current (DC) which would have the same power dissipation as the AC.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the name backwards, and you have the recipe: <strong>square</strong> the signal, take the <strong>mean</strong> over one period, take the square <strong>root</strong>.</p>
+    <p>Why the square? The average power in a resistor is</p>
+    <p><span class="tex d">P = \frac{1}{T}\int_0^T \frac{v^2}{R}\,dt = \frac{V_{rms}^2}{R}</span></p>
+    <p>So the RMS value is defined such that the DC formula <span class="tex">P = V^2/R</span> stays true. The definition holds for every periodic waveform, not only for sinusoids.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RMS of a Sinusoid">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>RMS of a Sinusoid</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">V_{rms} = \sqrt{\dfrac{1}{T}\int_0^T V_m^2 cos^2(\omega t)\, dt}</span></p>
+      <p class="t1" data-step="1"><span class="tex">= \sqrt{\dfrac{V_m^2}{2}} = \dfrac{V_m}{\sqrt{2}}</span></p>
+      <p class="t1" data-step="2">230 V<span class="tex">_{rms}</span> → 325 V peak</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Use <span class="tex">\cos^2 x = \tfrac{1}{2}(1 + \cos 2x)</span>. Over a full period the <span class="tex">\cos 2x</span> part averages to zero, and one half remains. So the mean of <span class="tex">V_m^2\cos^2\omega t</span> is <span class="tex">V_m^2/2</span>.</p>
+    <p><strong>Click 2.</strong> <span class="tex">230 \cdot \sqrt 2 = 325</span> V.</p>
+    <p>The factor <span class="tex">\sqrt 2</span> belongs to the sinusoid. Other shapes have other factors: for a square wave RMS equals peak, for a triangle RMS is peak<span class="tex">/\sqrt 3 = 0.577</span> of the peak.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is RMS?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>What is RMS?</h2></div></div>
+  <div class="body l-stack">
+    <div class="txt">
+      <p class="t1">What is the average power (in Watts) dissipated in a resistor of 1 <span class="tex">\Omega</span> while carrying a 1 A(rms) current?</p>
+      <p data-step="1"><a href="https://www.desmos.com/calculator/in0czoq74w" target="_blank" rel="noopener">Edit Graph</a></p>
+    </div>
+    <div class="med">
+      <div class="embed" data-step="1"><iframe data-src="https://www.desmos.com/calculator/in0czoq74w?embed" title="What is RMS?" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The answer is <span class="tex">P = I_{rms}^2 R = 1^2 \cdot 1 = 1</span> W. No factor <span class="tex">\sqrt 2</span> and no <span class="tex">\tfrac{1}{2}</span>, because the current is given as RMS.</p>
+    <p>The graph shows the details. The current has a peak of 1.41 A, so the instantaneous power <span class="tex">i^2 R</span> swings between 0 and 2 W with twice the frequency. Its average is 1 W, the same as for 1 A of direct current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="In Power Engineering RMS values are almost always used instead of peak values !">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>In Power Engineering RMS values are almost always used instead of peak values !</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>We also use RMS values in phasor diagrams !</h3>
+      <p class="t1"><span class="tex">P = V I cos\theta</span> with RMS values: no ½ factor</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A value without a further remark is an RMS value: 230 V in the socket, 16 A on the fuse, the numbers on a nameplate and on a multimeter. Phasors in this course have RMS lengths too.</p>
+    <p>With them the average power is <span class="tex">P = VI\cos\theta</span>. The factor <span class="tex">\tfrac12</span> that you know from circuit theory has gone into the two factors <span class="tex">1/\sqrt 2</span>, one in <span class="tex">V</span> and one in <span class="tex">I</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Peak or RMS phasors?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Peak or RMS phasors?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <table class="tb"> <tbody><tr><th></th><th>Circuit theory</th><th>Power engineering (EE361)</th></tr> <tr><td><b>Phasor magnitude</b></td><td>Peak: V<span class="tex">_{m}</span> </td> <td>RMS:  V<span class="tex">_{rms}</span> = V<span class="tex">_{m} / \sqrt{2}</span></td></tr> <tr><td><b>Average power</b></td><td><span class="tex">P = \dfrac{1}{2} V_{m} I_{m} cos\theta</span></td><td><span class="tex">P = V I cos\theta</span></td></tr> </tbody></table>
+      <p class="t2" data-step="1">Same circuit, same angles: only the scale changes by <span class="tex">\sqrt{2}</span></p>
+      <p class="t2" data-step="1">In this course every V, I and phasor is RMS unless stated otherwise!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both conventions give the same power. Put <span class="tex">V_m = \sqrt2\,V</span> and <span class="tex">I_m = \sqrt2\,I</span> into the left formula:</p>
+    <p><span class="tex d">\tfrac{1}{2}\,V_m I_m\cos\theta = \tfrac12\cdot\sqrt2\,V\cdot\sqrt2\,I\,\cos\theta = VI\cos\theta</span></p>
+    <p>Impedances do not change either, because the factor <span class="tex">\sqrt 2</span> cancels in <span class="tex">V/I</span>. Trouble starts only when you mix the conventions. Write &quot;rms&quot; beside your first phasor and stay with it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Peak vs RMS">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Peak vs RMS</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/rms_peak_explorer.html?embed" title="Peak vs RMS" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move the slider for the RMS voltage and compare the two boxes on the right. The length of the arrow differs by <span class="tex">\sqrt 2</span>, the power is the same. The lower waveform is <span class="tex">v^2</span>; its average gives the RMS value.</p>
+    <p>Look also at the heating box: for a 10 Ω resistor at 230 V, <span class="tex">V_{rms}^2/R = 5.29</span> kW is right. Using the peak value gives 10.58 kW, twice too much. That is the first mistake on the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Common Peak/RMS mistakes">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Common Peak/RMS mistakes</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">P = V_{peak}^2 / R</span> → 2× too high</p>
+      <p class="t2" data-step="2">Mixing a peak voltage with an RMS current → <span class="tex">\sqrt{2}</span> error</p>
+      <p class="t2" data-step="3">Using <span class="tex">\sqrt{2}</span> for non-sinusoidal waveforms (square, triangle, PWM)</p>
+      <p class="t2" data-step="4">Forgetting that multimeters, nameplates and the "230 V" grid are all RMS</p>
+      <p class="t3" data-step="4">Practice at home (with a short quiz): <a href="../../shared/interactive/rms_peak_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/rms_peak_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Click 1.</strong> The peak squared is <span class="tex">2V_{rms}^2</span>, so the power comes out twice too high.</li>
+    <li><strong>Click 2.</strong> With only one of the two values as a peak, the error is <span class="tex">\sqrt 2</span>, 41 %. It is harder to notice, because the result still looks reasonable.</li>
+    <li><strong>Click 3.</strong> <span class="tex">\sqrt2</span> is only for sinusoids. For a square wave the factor is 1, for a triangle <span class="tex">\sqrt3</span>, for a PWM pulse train it depends on the duty ratio: <span class="tex">V_{rms} = V_p\sqrt D</span>.</li>
+    <li><strong>Click 4.</strong> Cheap multimeters measure the average and multiply by the factor for a sinusoid. For distorted waveforms you need a &quot;true RMS&quot; meter.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Active and Reactive Power">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Active and Reactive Power</h2></div></div>
+  <div class="body l-stack">
+    <div class="txt">
+      <p class="t2" data-step="1">What is the average power (in Watts) dissipated in an inductor with an impedance of   <span class="tex">j 1 \, \Omega</span> while carrying a 1 A(rms) current?</p>
+      <p data-step="1"><a href="https://www.desmos.com/calculator/wr3iw7kdiv" target="_blank" rel="noopener">Edit Graph</a></p>
+    </div>
+    <div class="med">
+      <div class="embed" data-step="1"><iframe data-src="https://www.desmos.com/calculator/wr3iw7kdiv?embed" title="Active and Reactive Power" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltage across the inductor is 1 V, the current is 1 A, but the average power is <strong>0 W</strong>.</p>
+    <p>In the graph, voltage and current are 90° apart. Their product is a sinusoid of twice the frequency that is as long positive as negative. While it is positive, the inductor takes energy from the source and builds up its magnetic field. While it is negative, the field collapses and gives everything back.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Active and Reactive Power">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Active and Reactive Power</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">What is the average power (in Watts) dissipated in an inductor with an impedance of   <span class="tex">j 1 \, \Omega</span> while carrying a 1 A(rms) current?</p>
+      <p class="t1">Real power only dissipates in resistive components.</p>
+      <p class="t1">Ideal L and C store energy for a quarter cycle and return it in the next: the average power is zero. Reactive power describes this back-and-forth energy exchange.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The answer is zero watts. With <span class="tex">v = \sqrt2\,V\cos\omega t</span> and a current that lags by 90°,</p>
+    <p><span class="tex d">p(t) = VI\sin 2\omega t</span></p>
+    <p>which has no average. The energy <span class="tex">\tfrac12 L i^2</span> fills and empties twice per period.</p>
+    <p>Reactive power is the amplitude of this exchange: here <span class="tex">Q = VI = 1</span> var. It does no work, but the current is real. It flows through the lines, heats them and occupies their capacity. That is why we count it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Active and Reactive Power">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Active and Reactive Power</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">What is <span class="tex">V_{rms} \times I_{rms}</span>?</p>
+      <p class="t1" data-step="1"><span class="tex">V_{rms} \times I_{rms} \neq P</span></p>
+      <p class="t1" data-step="2"><span class="tex">S = V_{rms} \times I_{rms}</span> (in VA), Apparent Power</p>
+      <p class="t1" data-step="3">Active Power (P) in Watts equal to</p>
+      <p class="t1" data-step="3"><span class="tex">P= V_{rms}  I_{rms} cos(\theta)</span> (in W)</p>
+      <p class="t1" data-step="4"><span class="tex">cos(\theta)</span>: Power factor</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1 and 2.</strong> The product of the two RMS values is the <strong>apparent power</strong> <span class="tex">S</span>, in VA. It says how large the equipment must be: the voltage fixes the insulation, the current fixes the conductor.</p>
+    <p><strong>Click 3.</strong> Only the part of the current in phase with the voltage carries average power, and this part is <span class="tex">I\cos\theta</span>. So <span class="tex">P = VI\cos\theta</span>, in watts.</p>
+    <p><strong>Click 4.</strong> The power factor <span class="tex">P/S</span> lies between 0 and 1. For sinusoids it is <span class="tex">\cos\theta</span>. The three units W, var and VA have the same dimension; the different names keep you from adding the wrong things.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Unity Power Factor">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Unity Power Factor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">In resistive circuits (or in compensated circuits)</p>
+      <p class="t1">Usually the desired case for electric grid.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A01_pf_unity.svg" alt="Current in phase with voltage" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Voltage and current cross zero together and peak together, so <span class="tex">\phi = 0</span> and <span class="tex">\cos\phi = 1</span>. The product <span class="tex">v \cdot i</span> is never negative: energy flows only towards the load. The current is the smallest one that can deliver this power at this voltage.</p>
+    <p>Pure resistors behave like this. &quot;Compensated&quot; means that a capacitor beside an inductive load supplies its reactive power, so that the grid sees a resistor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Lagging Power Factor">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Lagging Power Factor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">In inductive (RL) circuits</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A01_pf_lagging.svg" alt="Current lags voltage" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current crosses zero after the voltage, by the angle <span class="tex">\phi</span>; in the phasor diagram it points below the voltage. The load contains inductance: motors, transformers, magnetic ballasts. This is the usual case in industry.</p>
+    <p>The word lagging always describes the <strong>current</strong>, with the voltage as reference. Between the zero crossings of <span class="tex">v</span> and <span class="tex">i</span> the product is negative, and for that time the load returns energy to the source.</p>
+    <p>A power factor of 0.8 alone is not complete information. Say 0.8 lagging or 0.8 leading.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Leading Power Factor">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Leading Power Factor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">In Capacitive (RC) circuits</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A01_pf_leading.svg" alt="Current leads voltage" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now the current crosses zero first and its phasor points above the voltage. The load contains capacitance: capacitor banks, long unloaded cables, some electronic power supplies.</p>
+    <p>Inductive and capacitive reactive currents have opposite signs, so they cancel when both loads are in parallel. This is the idea behind power factor correction. Too much capacitance is also bad: the power factor becomes low again, now leading, and the voltage at the load rises.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Explore: Phasors, Waveforms &amp; Power">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Explore: Phasors, Waveforms &amp; Power</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/ac_power_explorer.html?embed" title="Explore: Phasors, Waveforms &amp; Power" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3">Try it yourself: <a href="../../shared/interactive/ac_power_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/ac_power_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Choose the RL preset: <span class="tex">R = 8\ \Omega</span> and <span class="tex">X = 6\ \Omega</span> give a current of 23 A that lags by 36.9°, and the power triangle on the lower left.</p>
+    <p>Then try the others and watch the power curve. With R alone it stays above zero. With L or C alone the green and the red areas are equal, and <span class="tex">P = 0</span>. With RL a small part is red: this energy goes back to the source in each half period. Move <span class="tex">X</span> from the inductive to the capacitive side and see <span class="tex">Q</span> change its sign, while the current changes from lagging to leading.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="S = sqrtP^2 + Q^2">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2><span class="tex">S = \sqrt{P^2 + Q^2}</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A01_power_triangle.svg" alt="Power triangle with P, Q, S and the phase angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three powers form a right triangle, because <span class="tex">P</span> belongs to the part of the current in phase with the voltage and <span class="tex">Q</span> to the part 90° away. Therefore</p>
+    <p><span class="tex d">S = \sqrt{P^2 + Q^2}, \qquad \cos\theta = \frac{P}{S}, \qquad \tan\theta = \frac{Q}{P}</span></p>
+    <p>It is the impedance triangle multiplied by <span class="tex">I^2</span>: <span class="tex">P = I^2R</span>, <span class="tex">Q = I^2X</span>, <span class="tex">S = I^2|Z|</span>. The angle is the same.</p>
+    <p>Active powers of several loads may be added, and so may reactive powers. Apparent powers may not: 3 kVA and 4 kVA give 7 kVA only if their angles are equal.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="S = sqrtP^2 + Q^2">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2><span class="tex">S = \sqrt{P^2 + Q^2}</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.electricaltechnology.org/wp-content/uploads/2013/07/Active-Reactive-Apparent-and-Complex-Power.png" alt="S = sqrtP^2 + Q^2" style="--w:1315px"><a class="credit" href="https://www.electricaltechnology.org/wp-content/uploads/2013/07/Active-Reactive-Apparent-and-Complex-Power.png" target="_blank" rel="noopener">electricaltechnology.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>You pay for the whole bag, the kVA, and the bag must be large enough for its whole content. What you can eat is the kW part. The air on top is the kvar part: it takes room, but it does not feed anyone.</p>
+    <p>The picture has one weakness. It adds kW and kvar like lengths on one line. In reality they stand at right angles: 4 kW and 3 kvar make 5 kVA, not 7. As with the air in the bag, some reactive power has a use: it magnetises motors and transformers.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Complex Power">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Complex Power</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">S = V_{rms} I_{rms}^* = P + jQ</span></p>
+      <p class="t1" data-step="1"><span class="tex">P = V I cos\theta</span> (W)</p>
+      <p class="t1" data-step="1"><span class="tex">Q = V I sin\theta</span> (var), positive for inductive loads</p>
+      <p class="t1" data-step="1"><span class="tex">|S| = V I = \sqrt{P^2 + Q^2}</span> (VA)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Multiply the voltage phasor by the <strong>conjugate</strong> of the current phasor. With <span class="tex">V\angle\theta_v</span> and <span class="tex">I\angle\theta_i</span>,</p>
+    <p><span class="tex d">S = VI\,\angle(\theta_v - \theta_i) = VI\cos\theta + j\,VI\sin\theta = P + jQ</span></p>
+    <p>The conjugate changes the sign of <span class="tex">\theta_i</span>, so the difference of the angles appears. Without it you would get the sum, which depends on where you started to count time and has no meaning.</p>
+    <p>With this definition <span class="tex">Q</span> is positive for an inductive load: it consumes reactive power, and a capacitor supplies it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">A 230 V (rms), 50 Hz supply feeds a series load: R = 8 Ω, L = 19.1 mH. Find: <span class="tex">Z, I, \theta</span>, PF, P, Q, S</p>
+      <p class="t2" data-step="1"><span class="tex">X_L = 2\pi 50 \times 0.0191 = 6\,\Omega</span></p>
+      <p class="t2" data-step="1"><span class="tex">Z = 8 + j6 = 10 \angle 36.9° \,\Omega</span></p>
+      <p class="t2" data-step="2"><span class="tex">I = 230/10 = 23</span> A (rms), lagging by 36.9°</p>
+      <p class="t2" data-step="3">PF = cos(36.9°) = 0.8 lagging</p>
+      <p class="t2" data-step="4">P = <span class="tex">I^2R</span> = 4.23 kW, Q = <span class="tex">I^2X</span> = 3.17 kvar, S = 5.29 kVA</p>
+      <p class="t3" data-step="4">Check it on the explorer slide: the RL preset is this load</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> <span class="tex">X_L = 314.16 \cdot 0.0191 = 6.0\ \Omega</span>, so <span class="tex">|Z| = \sqrt{8^2+6^2} = 10\ \Omega</span> and <span class="tex">\theta = \tan^{-1}(6/8) = 36.9°</span>.</p>
+    <p><strong>Click 2.</strong> With the voltage as reference, <span class="tex">I = 230\angle 0° / 10\angle 36.9° = 23\angle{-36.9°}</span> A.</p>
+    <p><strong>Click 3.</strong> PF <span class="tex">= \cos 36.9° = 8/10 = 0.8</span>, lagging because the load is inductive.</p>
+    <p><strong>Click 4.</strong> <span class="tex">P = 23^2 \cdot 8 = 4232</span> W, <span class="tex">Q = 23^2 \cdot 6 = 3174</span> var, <span class="tex">S = 230 \cdot 23 = 5290</span> VA. Check: <span class="tex">\sqrt{4232^2 + 3174^2} = 5290</span>. Do not calculate <span class="tex">P</span> as <span class="tex">230^2/8</span>: only a part of the 230 V is across the resistor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Why do we care about power factor?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Why do we care about power factor?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">A 10 kW load on a 230 V supply:</p>
+      <h3>PF = 1.0 → I = 43.5 A, PF = 0.8 → I = 54.3 A</h3>
+      <p class="t2" data-step="1">25% more current → <span class="tex">1.25^2</span> = 56% more cable loss (<span class="tex">I^2R</span>), plus larger cables and transformers</p>
+      <p class="t2" data-step="2">That's why industrial consumers pay penalties for reactive energy</p>
+      <p class="t2" data-step="3">Solution: a parallel capacitor supplies Q locally. For the previous example, about 191 µF brings PF to 1.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For 10 kW the current is <span class="tex">I = P/(V\cos\theta)</span>: 43.5 A at unity and 54.3 A at 0.8. The customer gets the same useful power, but the line carries 25 % more current.</p>
+    <p><strong>Click 1.</strong> Loss goes with <span class="tex">I^2</span>: <span class="tex">1.25^2 = 1.56</span>.</p>
+    <p><strong>Click 3.</strong> The capacitor must supply <span class="tex">Q = 3174</span> var from the last example at 230 V:</p>
+    <p><span class="tex d">C = \frac{Q}{\omega V^2} = \frac{3174}{314.16 \cdot 230^2} = 191\ \mu\text{F}</span></p>
+    <p>The grid current falls from 23 A to 18.4 A, while the load current remains 23 A. The 191 µF belong to that 4.2 kW load. A 10 kW load at 0.8 needs 7.5 kvar and 451 µF.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Important AC Power Equations">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Important AC Power Equations</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/active-reactive-power.svg" alt="Important AC Power Equations" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t3"><a href="https://electrical-engineering-portal.com/complex-power-analysis" target="_blank" rel="noopener">EE Portal</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All single-phase power calculations come from the first line. <span class="tex">\mathbf V</span> and <span class="tex">\mathbf I</span> in bold are phasors with RMS lengths, plain letters are magnitudes, and the star means the conjugate.</p>
+    <ul>
+    <li>The magnitude of <span class="tex">\mathbf S</span> is the apparent power, its real part <span class="tex">P</span>, its imaginary part <span class="tex">Q</span>.</li>
+    <li>The angle <span class="tex">\theta_v - \theta_i</span> equals the angle of the load impedance.</li>
+    <li><span class="tex">\cos(\theta_v - \theta_i)</span> has the same value for positive and negative angles, so always add &quot;lagging&quot; or &quot;leading&quot;.</li>
+    </ul>
+    <p>If you know two of <span class="tex">P</span>, <span class="tex">Q</span>, <span class="tex">S</span> and the power factor, you can find the others from the triangle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Any questions?">
+  <div class="sh"><div><div class="kicker"><b>AC Power Calculations</b></div><h2>Any questions?</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>To test yourself: an AC motor takes 5 A at 230 V with a power factor of 0.8 lagging. Then <span class="tex">S = 1150</span> VA, <span class="tex">P = 920</span> W and <span class="tex">Q = 690</span> var. If you can explain each of these numbers and their signs, you are ready for three-phase systems.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · AC Power Calculations</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_ac_circuits.html">keysan.me/presentations/ee361_ac_circuits.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

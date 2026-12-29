@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thyristor bridge: output voltage and firing angle</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a13_parts.js"></script>
+<script>
+P13.on = '#2e7d32';
+const R = Math.PI / 180, V = 400 * Math.SQRT2 / Math.sqrt(3), ph = (k, d) => V * Math.sin((d - 120 * k) * R), mod = (a, n) => ((a % n) + n) % n;
+const top_ = (d, a) => mod(Math.floor((d - 30 - a) / 120), 3), bot = (d, a) => [2, 0, 1][mod(Math.floor((d - 90 - a) / 120), 3)], vd = (d, a) => ph(top_(d, a), d) - ph(bot(d, a), d);
+const T = ['T_1', 'T_3', 'T_5'], B = ['T_4', 'T_6', 'T_2'];
+Anim({
+  w: 1080, h: 470, speed: 24,
+  controls: { a: ['Firing angle α', 0, 180, 5, 30, '°'] },
+  info: (p) => { const v = 3 * Math.SQRT2 / Math.PI * 400 * Math.cos(p.a * R); return `V<sub>LL</sub> = 400 V. Average V<sub>d</sub> = 1.35 V<sub>LL</sub> cos α = <b>${v.toFixed(0).replace('-', '−')} V</b>. ` + (p.a < 90 ? 'Rectifier: power flows from the grid to the dc side.' : p.a === 90 ? 'The positive and the negative areas are equal, so the average is zero.' : 'Inverter: V<sub>d</sub> &lt; 0, I<sub>d</sub> keeps its direction, power returns to the grid.'); },
+  draw(g, t, p) {
+    const C = [g.C.a, g.C.b, g.C.c], now = mod(t, 360), a = p.a, k1 = top_(now, a), k2 = bot(now, a);
+    const u = g.axes(60, 26, 560, 150, [0, 360], [-360, 360], 'ωt', ''), d = g.axes(60, 236, 560, 200, [0, 360], [-600, 600], 'ωt', 'v_d');
+    // area between the two rails
+    for (let i = 0; i < 360; i += 2) { const q = i + 1, y1 = ph(top_(q, a), q), y2 = ph(bot(q, a), q); g.poly([u.at(i, y1), u.at(i + 2.2, y1), u.at(i + 2.2, y2), u.at(i, y2)], y1 >= y2 ? 'rgba(31,78,156,.13)' : 'rgba(207,10,44,.13)'); }
+    for (let k = 0; k < 3; k++) u.plot((q) => ph(k, q), C[k], 1.4);
+    u.plot((q) => ph(top_(q, a), q), g.C.ink, 3.2, 0, 360, 720); u.plot((q) => ph(bot(q, a), q), g.C.grey, 3.2, 0, 360, 720);
+    g.text('v_{Pn}', 640, u.Y(300), { math: true }); g.text('v_{Nn}', 640, u.Y(-300), { math: true, color: g.C.grey });
+    for (let i = 0; i < 360; i += 2) { const v = vd(i + 1, a); g.poly([d.at(i, v), d.at(i + 2.2, v), d.at(i + 2.2, 0), d.at(i, 0)], v >= 0 ? 'rgba(31,78,156,.16)' : 'rgba(207,10,44,.18)'); }
+    d.plot((q) => vd(q, a), g.C.blue, 3, 0, 360, 900); const av = 540.19 * Math.cos(a * R); g.line([d.at(0, av), d.at(360, av)], g.C.red, 2.4, [9, 6]); g.text('V_d', 640, d.Y(av), { math: true, color: g.C.red, bold: true });
+    // the firing angle of T1 is counted from the natural commutation point at 30 degrees
+    const y = u.Y(-352) + 14; g.line([[u.X(30), u.Y(ph(0, 30))], [u.X(30), y + 8]], g.C.grey, 1.3, [4, 4]); if (a) { g.line([[u.X(30 + a), u.Y(ph(0, 30 + a))], [u.X(30 + a), y + 8]], g.C.grey, 1.3, [4, 4]); g.arrow(u.X(30), y, u.X(30 + a), y, g.C.purple, 2.4); } g.text('α', u.X(30 + a / 2), y + 14, { math: true, size: 21, color: g.C.purple, align: 'center' });
+    u.cursor(now); d.cursor(now); u.dot(now, ph(k1, now), C[k1]); u.dot(now, ph(k2, now), C[k2]); d.dot(now, vd(now, a), g.C.blue);
+    // bridge
+    const X = [800, 860, 920], yt = 30, yb = 214, Y = [82, 122, 162], xs = 730, xd = 1010;
+    g.line([[X[0], yt], [xd, yt], [xd, yb], [X[0], yb]], P13.off, 2.2); g.line([[xs - 26, Y[0]], [xs - 26, Y[2]]], P13.off, 2.2);
+    for (let k = 0; k < 3; k++) { g.line([[xs - 26, Y[k]], [X[k], Y[k]]], P13.off, 2.2); g.line([[X[k], yt], [X[k], yb]], P13.off, 2.2); }
+    const path = [[xd, yb], [X[k2], yb], [X[k2], Y[k2]], [xs - 26, Y[k2]], [xs - 26, Y[k1]], [X[k1], Y[k1]], [X[k1], yt], [xd, yt], [xd, yb]];
+    if (k1 !== k2) g.line(path, P13.on, 4); else g.line([[xd, yb], [X[k2], yb], [X[k1], yt], [xd, yt], [xd, yb]], P13.on, 4);
+    for (let k = 0; k < 3; k++) { P13.scr(g, X[k], 56, k === k1, T[k]); P13.scr(g, X[k], 190, k === k2, B[k]); P13.ac(g, xs, Y[k], 14, C[k]); g.text('abc'[k], xs - 44, Y[k], { math: true, color: C[k], align: 'center' }); P13.dot(g, X[k], Y[k]); }
+    if (k1 !== k2) g.flow(path, 2.2 * t, '#fff', 26, 2.6); g.circle(xd, 122, 17, '#fff', P13.on, 2.6); g.arrow(xd, 111, xd, 134, P13.on, 2.4); g.text('I_d', xd + 26, 122, { math: true, color: P13.on });
+    // cosine characteristic
+    const c = g.axes(740, 262, 290, 170, [0, 180], [-1.15, 1.15], 'α', ''); g.text('V_d / V_{d0}', c.X(0) + 14, 250, { math: true, size: 19 }); g.poly([c.at(90, 0), c.at(180, 0), c.at(180, -1.15), c.at(90, -1.15)], 'rgba(207,10,44,.07)'); c.plot((q) => Math.cos(q * R), g.C.red); c.tick(90, '90°'); c.tick(180, '180°'); c.dot(a, Math.cos(a * R), g.C.red); g.text('rectifier', c.X(62), c.Y(.95), { size: 16, color: g.C.grey }); g.text('inverter', c.X(100), c.Y(-1), { size: 16, color: g.C.red });
+  },
+});
+</script>
+</body>
+</html>

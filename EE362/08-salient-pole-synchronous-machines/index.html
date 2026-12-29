@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salient Pole Synchronous Machines — EE362</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE362" data-cname="Electromechanical Energy Conversion-II" data-topic="Salient Pole Synchronous Machines" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE362</div>
+    <div class="cname">Electromechanical Energy Conversion-II</div>
+    <div class="topic">Salient Pole Synchronous Machines</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee362">keysan.me/ee362</a></span></div>
+</section>
+
+<section class="slide" data-title="Cylindrical Machine vs. Salient Pole">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Cylindrical Machine vs. Salient Pole</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/salient-pole-rotor.jpg" alt="Cylindrical Machine vs. Salient Pole" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Salient Pole: Position dependent air-gap reluctance(and hence inductance; <span class="tex">L=N^2/R</span>)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A salient pole sticks out from the rotor body, with its field coil wound around it. The air gap is short in front of a pole and long between two poles. The reluctance seen by a stator winding depends on where the poles stand, and so does its inductance:</p>
+    <p><span class="tex d">L = \frac{N^2}{\mathcal{R}}</span></p>
+    <p>Low reluctance means high inductance. In a cylindrical rotor the field winding lies in slots and the gap is uniform, so the inductance does not depend on the position. Salient poles are cheaper to build with many poles and suit slow machines such as hydro generators. Fast turbo generators need the cylindrical rotor because of the centrifugal force.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque in Cylindrical Rotor, Cylindrical Stator">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Torque in Cylindrical Rotor, Cylindrical Stator</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><span class="tex">T=i_1 i_2 \dfrac{\partial M}{\partial \theta}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/round_rotor_stator_clean.png" alt="Torque in Cylindrical Rotor, Cylindrical Stator" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Coil 1 is on the stator and coil 2 on the rotor. Turning the rotor does not change the air gap, so the self inductances <span class="tex">L_{11}</span> and <span class="tex">L_{22}</span> are constant. Only the mutual inductance changes with the angle, for example <span class="tex">M = M_0\cos\theta</span>:</p>
+    <p><span class="tex d">T = i_1i_2\frac{\partial M}{\partial\theta} = -i_1i_2M_0\sin\theta</span></p>
+    <p>The torque needs both currents. It tries to align the two magnetic axes, and it is zero when <span class="tex">\theta = 0</span>. This is the synchronous (or mutual) torque.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque in Salient Rotor, Cylindrical Stator">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Torque in Salient Rotor, Cylindrical Stator</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><span class="tex">T= i_1 i_2 \dfrac{\partial M}{\partial \theta} + \dfrac{1}{2}i_1^2 \dfrac{\partial L_{11}}{\partial \theta}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/salient_rotor_clean.png" alt="Torque in Salient Rotor, Cylindrical Stator" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now the self inductance of the stator coil depends on the rotor position. It is largest when the rotor points along the coil axis and repeats every half turn: <span class="tex">L_{11} = L_0 + L_2\cos 2\theta</span>. The second term of the torque is</p>
+    <p><span class="tex d">\frac{1}{2}i_1^2\frac{\partial L_{11}}{\partial\theta} = -i_1^2L_2\sin 2\theta</span></p>
+    <p>This reluctance torque needs only the stator current. It pulls the iron into the position of smallest reluctance, whatever the direction of the current. <span class="tex">L_{22}</span> stays constant, because the rotor coil always sees the same round stator. That is why no term with <span class="tex">i_2^2</span> appears.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque in Multiply Excited Machines, live">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Torque in Multiply Excited Machines, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/multiply_excited_explorer.html?embed" title="Torque in Multiply Excited Machines" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Choose the machine type first: round, salient stator or salient rotor. Then turn the rotor and change the two currents.</p>
+    <ul>
+    <li><strong>Round / round:</strong> both self inductances are flat lines and the torque is a pure sine of <span class="tex">\theta</span>.</li>
+    <li><strong>Salient rotor:</strong> <span class="tex">L_{11}</span> varies with <span class="tex">2\theta</span> and a second torque component appears.</li>
+    <li>Set the rotor current <span class="tex">i_2</span> to zero. In the round machine the torque vanishes. In the salient machine the reluctance torque remains.</li>
+    <li>Reverse <span class="tex">i_1</span>: the mutual torque changes its sign, the reluctance torque does not, because it depends on <span class="tex">i_1^2</span>.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Cylindrical Rotor Synchronous Machine">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Cylindrical Rotor Synchronous Machine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">No saliency in the rotor: no reluctance torque</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/cylindrical.jpg" alt="Cylindrical Rotor Synchronous Machine" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The field winding lies in slots of a smooth steel cylinder, and wedges and retaining rings hold it against the centrifugal force. The gap is almost uniform, so the inductance is the same in every direction and one synchronous reactance <span class="tex">X_s</span> is enough.</p>
+    <p>The torque is <span class="tex">T = T_{max}\sin\delta</span> without a second term. Two-pole machines of this type turn at 3000 rpm at 50 Hz and are long and slim. The slots cause a very small saliency in reality, which we neglect.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="SMPM: Surface Mount Permanent Magnet Motor">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>SMPM: Surface Mount Permanent Magnet Motor</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">No saliency in the rotor: no reluctance torque</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/spm.svg" alt="SMPM: Surface Mount Permanent Magnet Motor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The magnets sit on the surface of a round rotor core. The magnet material has a permeability close to that of air (<span class="tex">\mu_r \approx 1.05</span>). For the stator field the magnets are therefore part of the air gap, and the gap looks equally long along the d axis and the q axis.</p>
+    <p>The result is <span class="tex">L_d \approx L_q</span> and no reluctance torque, although the rotor does not look uniform. The d axis goes through the middle of a magnet. The q axis lies between two magnets, 45 mechanical degrees away in this four-pole machine, which is 90 electrical degrees.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Salient Pole Rotor Synchronous Machines">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Salient Pole Rotor Synchronous Machines</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Airgap is not uniform.</p>
+      <p class="t2">There are both reluctance and synchronous torque components</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.lhm.co.za/uploads/_CGSmartImage/img-11093a001fc330c04a8de216c0ffd3ef.jpg" alt="Salient Pole Rotor Synchronous Machines" style="--w:1216px"><a class="credit" href="https://www.lhm.co.za/uploads/_CGSmartImage/img-11093a001fc330c04a8de216c0ffd3ef.jpg" target="_blank" rel="noopener">lhm.co.za</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The photo shows a wound salient-pole rotor in the workshop. Each pole consists of an iron body, a wider pole shoe facing the gap and a coil around the body.</p>
+    <p>Two effects produce torque at the same time. The field current creates the synchronous torque, as in a cylindrical machine. The shape of the iron adds the reluctance torque. The rotor would develop some torque even with the field current switched off.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Motors With Saliency (has reluctance torque)">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Motors With Saliency (has reluctance torque)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">IPM: Interior Permanent Magnet Motor</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/ipm.svg" alt="Motors With Saliency (has reluctance torque)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>On the left the magnets are on the surface. On the right they are buried inside the rotor steel.</p>
+    <p>In the interior magnet rotor, flux along the d axis has to cross the magnets, which behave like air. Flux along the q axis finds a path through steel. So <span class="tex">L_q &gt; L_d</span>, the opposite of a wound salient-pole rotor, and a reluctance torque appears. The steel also holds the magnets at high speed, and less magnet material is needed for the same torque.</p>
+    <p>The grey material is laminated silicon steel.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Motors With Saliency (has reluctance torque)">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Motors With Saliency (has reluctance torque)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">SRM: <a href="https://www.youtube.com/watch?v=vvw6k4ppUZU" target="_blank" rel="noopener">Synchronous Reluctance Motor</a></p>
+      <p class="t3">(with or without PMs)</p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=b3uprygbBWQ" target="_blank" rel="noopener">ABB Synchronous Reluctance Motors</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/flux-barrier.svg" alt="Motors With Saliency (has reluctance torque)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A synchronous reluctance rotor has no winding and no magnets in its basic form. Slots filled with air, the flux barriers, guide the flux.</p>
+    <ul>
+    <li><strong>d axis:</strong> flux runs in the steel segments between the barriers, so the reluctance is low.</li>
+    <li><strong>q axis:</strong> flux has to cross all barriers, so the reluctance is high.</li>
+    </ul>
+    <p>The larger the ratio <span class="tex">L_d/L_q</span>, the larger the torque. There are no currents in the rotor, so the rotor copper loss of an induction motor disappears. The weak point is the power factor. Small magnets in the barriers, shown on the right half, improve power factor and torque.</p>
+    <p>The slide uses the letters SRM, which many books reserve for the switched reluctance motor. The usual short name for this machine is SynRM.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Motors With Saliency (has reluctance torque)">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Motors With Saliency (has reluctance torque)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Most electric car motors have reluctance torque</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/electric_car_motors.jpg" alt="Motors With Saliency (has reluctance torque)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The rotors of these hybrid and electric cars all have magnets inside the steel, often in V shapes or in several layers. The designers use both torque components. With a current angle between the d and q axis, the magnet torque and the reluctance torque add up.</p>
+    <p>There is a second reason. At high speed the magnet voltage would exceed the battery voltage. A negative d-axis current weakens the field, and in a salient machine this current also contributes to the reluctance torque. The car keeps its power over a wide speed range.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Motors With Saliency (has reluctance torque)">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Motors With Saliency (has reluctance torque)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/electric_car_motors2.jpg" alt="Motors With Saliency (has reluctance torque)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.youtube.com/watch?v=wFZZ5PICQeo" target="_blank" rel="noopener">Tesla Model 3 Motor</a>, <a href="https://www.youtube.com/watch?v=6H5vtu5_SF4" target="_blank" rel="noopener">Types of EV Motors</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Compare the magnet arrangements of the BMW, Nissan, Bolt and Model 3 rotors. All are interior magnet machines with openings in the lamination that act as flux barriers. The differences are in the number of layers, the angle of the V and the amount of magnet material.</p>
+    <p>The coloured pictures come from field calculations. They show the flux density, and with them the designers choose the barrier shape so that the steel saturates in the thin bridges but not in the main path.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Salient Pole Synchronous Motor">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Salient Pole Synchronous Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Renault Zoe, 80kW motor</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/salient_zoe.jpg" alt="Salient Pole Synchronous Motor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This car motor has a wound rotor. You can see the copper coils of the salient poles at the front of the rotor. A field current through slip rings or a similar system replaces the permanent magnets.</p>
+    <p>The advantages are the absence of rare earth magnets and a field that can be adjusted: strong for starting, weak for high speed and motorway cruising. The price is the copper loss in the rotor and the system that feeds the current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="D-Q Axis">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>D-Q Axis</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_dq_axis.svg" alt="d and q axes of a two-pole salient rotor and the phase axes a, b, c" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The rotor carries its own coordinate system. The d axis points along the pole, in the direction of the field flux. The q axis lies <span class="tex">90°</span> (electrical) behind it for the rotation shown. The dashed lines are the negative directions of the axes.</p>
+    <p>The axes <span class="tex">a</span>, <span class="tex">b</span> and <span class="tex">c</span> belong to the stator phases and stand still. <span class="tex">\theta</span> is the angle from the <span class="tex">a</span> axis to the d axis, and it grows as the rotor turns. In this two-pole machine mechanical and electrical angles are equal.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="D-Q Axis">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>D-Q Axis</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Direct Axis: d-axis</p>
+      <p class="t1">Quadrature Axis: q-axis</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_dq_axis.svg" alt="d and q axes of a two-pole salient rotor and the phase axes a, b, c" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Direct axis (d):</strong> the axis of the rotor pole. The gap is short, the reluctance is small and the inductance <span class="tex">L_d</span> is large in a wound salient-pole machine.</p>
+    <p><strong>Quadrature axis (q):</strong> between the poles, 90 electrical degrees away. The gap is long, and <span class="tex">L_q</span> is small.</p>
+    <p>Any stator field can be split into a d and a q component. Each component always meets the same gap, because the axes turn with the rotor. This turns a problem with position dependent inductances into two simple problems with constant ones.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="D-Q Axis">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>D-Q Axis</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_dq_flux.svg" alt="Flux paths along the direct and the quadrature axis" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Remember <a href="https://www.youtube.com/watch?v=hDJnLt7cBTY" target="_blank" rel="noopener">reluctance torque</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the two flux paths. The red flux enters the rotor at the pole, runs through iron and crosses only two short gaps. The green flux crosses the rotor sideways and has to pass the wide air spaces next to the poles.</p>
+    <p>The same magnetomotive force gives much more flux along the d axis. The rotor always tries to turn so that the flux gets the easy path. If the stator field is at an angle to the d axis, this is the source of the reluctance torque.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Reluctance Torque, live">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Reluctance Torque, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/reluctance_motor_explorer.html?embed" title="Reluctance Torque" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A bar of iron turns in the gap of a magnet with a single coil. Turn the rotor and watch the inductance and the torque.</p>
+    <ul>
+    <li><span class="tex">L</span> is largest when the rotor is aligned with the poles.</li>
+    <li>The torque is <span class="tex">\frac{1}{2}i^2\,dL/d\theta</span>. It is zero at the maximum and at the minimum of <span class="tex">L</span>. The aligned position is stable, the crosswise position is not.</li>
+    <li>Choose the round rotor: <span class="tex">L</span> becomes constant and the torque disappears.</li>
+    <li>With a constant current the average torque over a full turn is zero. To keep the rotor turning, the current has to be switched or alternating in step with the rotor.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="D-Q Axis">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>D-Q Axis</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_dq_rotors.svg" alt="d and q axes of a flux-barrier rotor and of a salient-pole rotor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both rotors have four poles, so the angle between d and q axis is 45 mechanical degrees, equal to 90 electrical degrees.</p>
+    <p><strong>(a)</strong> Flux barrier rotor: the steel strips lead the flux along the d axis, and the barriers block the q axis. The rotor surface is round and smooth.</p>
+    <p><strong>(b)</strong> Simple salient rotor: the material between the poles is removed. The ratio <span class="tex">L_d/L_q</span> is lower than in (a), because the q-axis flux spreads through the large openings and into the sides of the poles.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="D-Q Axis">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>D-Q Axis</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Salient Pole Machine: <span class="tex">L_d &gt; L_q \rightarrow X_d &gt; X_q</span></p>
+      <p class="t2">(Usually <span class="tex">X_q = 0.6 - 0.7 \; X_d</span>)</p>
+      <p class="t1">Cylindrical Machine: <span class="tex">X_d = X_q = X_s</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The reactances follow the inductances. The d axis has the short gap, so its reactance is larger.</p>
+    <p><span class="tex">X_d</span> and <span class="tex">X_q</span> both contain the same leakage reactance. They differ in the armature reaction part. A typical value of <span class="tex">X_q</span> is 0.6 to 0.7 of <span class="tex">X_d</span> for a wound salient-pole machine. For the cylindrical rotor both are equal, and the theory falls back to the single <span class="tex">X_s</span>.</p>
+    <p>Be careful with permanent magnet machines: with buried magnets the d axis goes through the magnet and <span class="tex">X_d &lt; X_q</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagram in a Salient Pole Machine">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Phasor Diagram in a Salient Pole Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Separate <span class="tex">I_a</span> in to two components:</p>
+      <p class="t1"><span class="tex">\vec{I_a} = \vec{I_d} + \vec{I_q}</span></p>
+      <ul><li class="t1"> Direct-axis current <span class="tex">I_d</span>: In phase with <span class="tex">\phi_f</span> </li>
+        <li class="t1"> Quadrature-axis current <span class="tex">I_q</span>: Perpendicular to <span class="tex">\phi_f</span>, and therefore in-phase with <span class="tex">E_f</span> (due to derivative relation (jw) between flux and voltage) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One reactance is not enough, because the armature field meets a different gap in each axis. The solution is to split the current.</p>
+    <ul>
+    <li><span class="tex">\vec{I}_d</span> lies along the field flux. It strengthens or weakens the main field. Its drop uses <span class="tex">X_d</span>.</li>
+    <li><span class="tex">\vec{I}_q</span> is perpendicular to the flux and in phase with <span class="tex">\vec{E}_f</span>. It carries the active power of <span class="tex">E_f</span>. Its drop uses <span class="tex">X_q</span>.</li>
+    </ul>
+    <p><span class="tex">\vec{E}_f</span> is <span class="tex">90°</span> away from the flux, because the induced voltage is the derivative of the flux linkage, and a derivative means a factor <span class="tex">j\omega</span>. So the direction of <span class="tex">\vec{E}_f</span> is the q axis in the phasor diagram. For a generator without resistance:</p>
+    <p><span class="tex d">\vec{E}_f = \vec{V}_t + jX_d\vec{I}_d + jX_q\vec{I}_q</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagram in a Salient Pole Machine (Generating)">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Phasor Diagram in a Salient Pole Machine (Generating)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/salient_generator_phasor.svg" alt="Phasor Diagram in a Salient Pole Machine (Generating)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In this figure <span class="tex">E_t</span> is the terminal voltage and <span class="tex">E_o</span> is the voltage induced by the field.</p>
+    <ol>
+    <li>Start with <span class="tex">E_t</span> from <span class="tex">O</span> to <span class="tex">A</span> and the current <span class="tex">I</span>, lagging by <span class="tex">\varphi</span>.</li>
+    <li><span class="tex">I_q</span> lies along <span class="tex">E_o</span> and <span class="tex">I_d</span> perpendicular to it. Together they give <span class="tex">I</span>.</li>
+    <li>The drop <span class="tex">jI_dX_d</span> is <span class="tex">90°</span> ahead of <span class="tex">I_d</span>, so it runs parallel to <span class="tex">E_o</span>, from <span class="tex">A</span> to <span class="tex">H</span>.</li>
+    <li>The drop <span class="tex">jI_qX_q</span> is <span class="tex">90°</span> ahead of <span class="tex">I_q</span>, perpendicular to <span class="tex">E_o</span>, from <span class="tex">H</span> to <span class="tex">G</span>.</li>
+    </ol>
+    <p>A difficulty: to split <span class="tex">I</span> you need the direction of <span class="tex">E_o</span>, which you do not know yet. The way out is the helper phasor <span class="tex">\vec{E}_t + jX_q\vec{I}</span>. It has the same direction as <span class="tex">\vec{E}_o</span>, only a different length. Its angle is <span class="tex">\delta</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagram in a Salient Pole Machine (Motoring)">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Phasor Diagram in a Salient Pole Machine (Motoring)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/salient_motor_phasor.svg" alt="Phasor Diagram in a Salient Pole Machine (Motoring)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For the motor the current goes in and the drops are added to <span class="tex">E_f</span> to reach the terminal voltage:</p>
+    <p><span class="tex d">\vec{V}_s = \vec{E}_f + jX_d\vec{I}_d + jX_q\vec{I}_q</span></p>
+    <p><span class="tex">E_f</span> is drawn horizontally. <span class="tex">V_s</span> leads it by <span class="tex">\delta</span>, because the motor receives power. <span class="tex">I_q</span> is in phase with <span class="tex">E_f</span>, and <span class="tex">I_d</span> points down.</p>
+    <p>Three angles appear: <span class="tex">\delta</span> between <span class="tex">E_f</span> and <span class="tex">V_s</span>, <span class="tex">\theta</span> between <span class="tex">V_s</span> and the current <span class="tex">I_s</span> (the power factor angle), and <span class="tex">\varphi</span> between <span class="tex">E_f</span> and <span class="tex">I_s</span>. Here <span class="tex">\theta = \delta + \varphi</span>. The current lags <span class="tex">V_s</span>, so this motor is under-excited, and <span class="tex">I_d</span> strengthens the weak field.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagram in a Salient Pole Machine">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Phasor Diagram in a Salient Pole Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Some key points:</p>
+      <p class="t1"><span class="tex">|E_f| = V_t cos(\delta) + X_d I_d</span></p>
+      <p class="t1"><span class="tex">I_d</span> has more effect on <span class="tex">E_f</span> (creates field flux)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Project everything on the direction of <span class="tex">E_f</span> (generator, <span class="tex">R_a</span> neglected). <span class="tex">V_t</span> contributes <span class="tex">V_t\cos\delta</span>, the drop <span class="tex">X_dI_d</span> lies along this direction, and the drop <span class="tex">X_qI_q</span> is perpendicular and contributes nothing.</p>
+    <p><span class="tex d">|E_f| = V_t\cos\delta + X_dI_d</span></p>
+    <p><span class="tex">I_d</span> acts along the axis of the field winding, so it has to be compensated by the field current. It is the current that belongs to reactive power and excitation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagram in a Salient Pole Machine">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Phasor Diagram in a Salient Pole Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Some key points:</p>
+      <p class="t1"><span class="tex">V_t sin(\delta) = X_q I_q</span></p>
+      <p class="t1"><span class="tex">I_q</span> has more effect on load angle <span class="tex">\delta</span> (creates torque)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now project on the direction perpendicular to <span class="tex">E_f</span>. <span class="tex">E_f</span> has no component there, so the component of <span class="tex">V_t</span> must equal the drop of <span class="tex">I_q</span>:</p>
+    <p><span class="tex d">V_t\sin\delta = X_qI_q</span></p>
+    <p>More active power needs more <span class="tex">I_q</span> and therefore a larger <span class="tex">\delta</span>. With the current angle known, the load angle follows directly:</p>
+    <p><span class="tex d">\tan\delta = \frac{X_qI_a\cos\theta}{V_t + X_qI_a\sin\theta}</span></p>
+    <p>Here <span class="tex">\theta</span> is positive for a lagging generator current. The example at the end uses this formula.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagram in a Salient Pole Machine">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Phasor Diagram in a Salient Pole Machine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">including <span class="tex">R_a</span> (in generator mode)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/salient_phasor.svg" alt="Phasor Diagram in a Salient Pole Machine" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The figure includes the armature resistance. <span class="tex">\hat{E}_{af}</span> is on the quadrature axis and drawn horizontally. <span class="tex">\hat{V}_a</span> lags it by <span class="tex">\delta</span>, and the current <span class="tex">\hat{I}_a</span> lags <span class="tex">\hat{V}_a</span> by <span class="tex">\phi</span>.</p>
+    <p>From the tip of <span class="tex">\hat{V}_a</span> add three drops: <span class="tex">\hat{I}_aR_a</span> parallel to the current, <span class="tex">j\hat{I}_dX_d</span> parallel to the quadrature axis, and <span class="tex">j\hat{I}_qX_q</span> parallel to the direct axis. You arrive at the tip of <span class="tex">\hat{E}_{af}</span>.</p>
+    <p>The resistance drop is drawn large for clarity. In a real machine of some size it is hardly visible.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Phasor Diagram in a Salient Pole Machine">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Phasor Diagram in a Salient Pole Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">including <span class="tex">R_a</span></p>
+      <p class="t1"><span class="tex">|E_f| = V_t cos(\delta) + X_d I_d + R_a I_q</span></p>
+      <p class="t1"><span class="tex">V_t sin(\delta) + R_a I_d = X_q I_q</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Project the diagram with resistance on both axes. The drop <span class="tex">R_a\vec{I}_a</span> has the component <span class="tex">R_aI_q</span> along <span class="tex">E_f</span> and the component <span class="tex">R_aI_d</span> perpendicular to it.</p>
+    <ul>
+    <li>Along <span class="tex">E_f</span>: <span class="tex">|E_f| = V_t\cos\delta + X_dI_d + R_aI_q</span></li>
+    <li>Perpendicular: <span class="tex">V_t\sin\delta + R_aI_d = X_qI_q</span></li>
+    </ul>
+    <p>Set <span class="tex">R_a = 0</span> and you get the two equations of the previous slides. The helper phasor becomes <span class="tex">\vec{V}_t + (R_a + jX_q)\vec{I}_a</span>. For a motor the signs of all drops change.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power in Salient Pole Machines">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Power in Salient Pole Machines</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Again the similar geometry tricks:</p>
+      <p class="t1">Start with: <span class="tex">P = 3 V_t  I_a cos (\theta)</span></p>
+      <p class="t1" data-step="1"><span class="tex">I_a cos (\theta) =</span><span class="tex">I_d sin (\delta) + I_q cos (\delta)</span></p>
+      <p class="t1" data-step="2"><span class="tex">P = 3 V_t (I_d sin (\delta) + I_q cos (\delta) )</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>We want the power as a function of <span class="tex">V_t</span>, <span class="tex">E_f</span> and <span class="tex">\delta</span> only. So the current and the angle <span class="tex">\theta</span> have to go.</p>
+    <p><strong>Click 1:</strong> <span class="tex">I_a\cos\theta</span> is the projection of the current on <span class="tex">V_t</span>. The projection of a sum is the sum of the projections. <span class="tex">I_q</span> makes the angle <span class="tex">\delta</span> with <span class="tex">V_t</span> and contributes <span class="tex">I_q\cos\delta</span>. <span class="tex">I_d</span> makes the angle <span class="tex">90° - \delta</span> and contributes <span class="tex">I_d\sin\delta</span>.</p>
+    <p><strong>Click 2:</strong> multiply by <span class="tex">3V_t</span>. The next slide replaces the two currents.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power in Salient Pole Machines">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Power in Salient Pole Machines</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">V_t sin(\delta) = X_q I_q</span> <span data-step="1"><span class="tex">\rightarrow I_q =\dfrac{V_t sin(\delta)}{Xq}</span></span></p>
+      <p class="t1" data-step="2"><span class="tex">V_t cos(\delta) = E_f - X_d I_d</span> <span data-step="3"><span class="tex">\rightarrow I_d =\dfrac{E_f - V_t cos (\delta)}{X_d}</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Take the two projection equations and solve each for its current.</p>
+    <ul>
+    <li>From the perpendicular direction: <span class="tex">I_q = V_t\sin\delta/X_q</span></li>
+    <li>From the direction of <span class="tex">E_f</span>: <span class="tex">I_d = (E_f - V_t\cos\delta)/X_d</span></li>
+    </ul>
+    <p>Each current needs only one reactance. This is the benefit of the d-q components. If <span class="tex">E_f</span> is smaller than <span class="tex">V_t\cos\delta</span>, <span class="tex">I_d</span> is negative, which means that the armature current helps to magnetize the machine.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power in Salient Pole Machines">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Power in Salient Pole Machines</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Total Power:</p>
+      <p class="t2"><span class="tex">P = 3 \left[ \dfrac{V_t E_f}{X_d}sin(\delta)+ \dfrac{V_t^2(X_d - X_q)}{2 X_d X_q}sin(2\delta) \right]</span></p>
+      <ul><li class="t1" data-step="1"> First Term: Same with Cylindrical Machines </li>
+        <li class="t1" data-step="2"> Second Term: Reluctance Power (Independent of  <span class="tex">E_f</span>, even exists if <span class="tex">I_f=0</span>) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Insert the currents:</p>
+    <p><span class="tex d">P = 3V_t\left[\frac{E_f - V_t\cos\delta}{X_d}\sin\delta + \frac{V_t\sin\delta}{X_q}\cos\delta\right]</span></p>
+    <p>Collect the terms with <span class="tex">\sin\delta\cos\delta = \frac{1}{2}\sin 2\delta</span> and you get the formula on the slide.</p>
+    <ul>
+    <li><strong>First term:</strong> needs the field, proportional to <span class="tex">E_f</span>. Same as in the cylindrical machine with <span class="tex">X_d</span> for <span class="tex">X_s</span>.</li>
+    <li><strong>Second term:</strong> the reluctance power. It depends on <span class="tex">V_t^2</span> and on the difference <span class="tex">X_d - X_q</span>. It is independent of the field current and vanishes for a round rotor.</li>
+    </ul>
+    <p>A salient machine that loses its excitation can therefore stay in step at light load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power in Salient Pole Machines">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Power in Salient Pole Machines</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/power_salient.svg" alt="Power in Salient Pole Machines" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The blue curve is the field term and has its peak at <span class="tex">90°</span>. The orange curve is the reluctance term. It has twice the frequency, its peak is at <span class="tex">45°</span>, and it is zero at <span class="tex">90°</span>. The red curve is the sum.</p>
+    <p>Two effects of saliency are visible. The maximum is higher and comes earlier, below <span class="tex">90°</span>. And the curve is steeper around zero, so the machine is stiffer: the same load change needs a smaller change of angle.</p>
+    <p>The names in the figure are <span class="tex">E_{af}</span> for the field voltage, <span class="tex">V_{EQ}</span> for the voltage of the external system, and the index T for total reactances that include the external system.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power in Salient Pole Machines, live">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Power in Salient Pole Machines, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a07_salient.html?embed" title="Power in Salient Pole Machines" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The load angle swings and the three points show the two parts and their sum. On the left is the phasor diagram for the same instant, with the rotating d and q axes.</p>
+    <ul>
+    <li>Set <span class="tex">X_q/X_d = 1</span>: the orange curve disappears and the maximum moves to <span class="tex">90°</span>.</li>
+    <li>Set <span class="tex">E_f = 0</span>: only the reluctance power remains, with a maximum at <span class="tex">45°</span>.</li>
+    <li>Lower <span class="tex">X_q/X_d</span>: the maximum grows and moves to a smaller angle.</li>
+    </ul>
+    <p>Check the rule with the start values <span class="tex">E_f = 1.3</span>, <span class="tex">X_d = 1</span>, <span class="tex">X_q = 0.6</span>: at <span class="tex">\delta = 45°</span> the parts are <span class="tex">1.3\sin 45° = 0.92</span> and <span class="tex">0.33\sin 90° = 0.33</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Salient Pole Synchronous Machines</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">A 3-phase star connected salient pole generator has a direct-axis impedance of <span class="tex">10 \Omega</span>, and quadrature axis impedance of <span class="tex">6.5 \Omega</span>.</p>
+      <p class="t2" data-step="1">If the generator is supplying 10 A, with a phase angle of 20 degrees lagging. Calculate:</p>
+      <p class="t2" data-step="2">a) Load Angle</p>
+      <p class="t2" data-step="3">b) D-Q components of the armature current</p>
+      <p class="t2" data-step="4">c) Magnitude of Ef</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The terminal voltage is missing on the slide, and the answer depends on it. For numbers we assume 400 V line to line, so <span class="tex">V_t \approx 230</span> V per phase. <span class="tex">X_d = 10\ \Omega</span>, <span class="tex">X_q = 6.5\ \Omega</span>, <span class="tex">I_a = 10</span> A at <span class="tex">20°</span> lagging.</p>
+    <p><strong>a) Load angle:</strong> <span class="tex">\tan\delta = \dfrac{6.5\cdot 10\cos 20°}{230 + 6.5\cdot 10\sin 20°} = \dfrac{61.1}{252.2}</span>, so <span class="tex">\delta = 13.6°</span>.</p>
+    <p><strong>b) Current components:</strong> the angle between <span class="tex">E_f</span> and the current is <span class="tex">\delta + \theta = 33.6°</span>. <span class="tex">I_d = 10\sin 33.6° = 5.54</span> A and <span class="tex">I_q = 10\cos 33.6° = 8.33</span> A.</p>
+    <p><strong>c)</strong> <span class="tex">E_f = 230\cos 13.6° + 10\cdot 5.54 = 278.9</span> V per phase.</p>
+    <p>Check with the power: <span class="tex">3\cdot 230\cdot 10\cos 20° = 6484</span> W, and the formula with both terms gives the same value. Never use <span class="tex">X_d</span> in step a).</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE362 · Salient Pole Synchronous Machines</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee362_power_salient.html">keysan.me/presentations/ee362_power_salient.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE362 Electromechanical Energy Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

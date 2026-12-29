@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum power point tracking</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a05_parts.js"></script>
+<script>
+// 60-cell module: I = Isc G − I0 (exp(V / Vn) − 1), Isc = 9 A, Voc = 38 V at 1000 W/m²
+const Isc = 9, Vn = 2.0, I0 = Isc / (Math.exp(38 / Vn) - 1);
+const cur = (v, G) => Math.max(0, Isc * G - I0 * (Math.exp(v / Vn) - 1)), voc = (G) => Vn * Math.log(1 + Isc * G / I0);
+const mpp = (G) => { let b = [0, 0]; for (let v = 0; v < 40; v += .05) { const w = v * cur(v, G); if (w > b[1]) b = [v, w]; } return b; };
+let V = 14, dir = 1, last = -1, lastP = 0, hist = [], was = '';
+Anim({
+  w: 1000, h: 440,
+  controls: { G: ['Sunlight', 200, 1000, 10, 1000, ' W/m²'], mode: { label: 'Voltage', options: { track: 'Tracker (MPPT)', hand: 'By hand' }, value: 'track' }, v: ['Panel voltage', 2, 38, .5, 20, ' V'] },
+  draw(g, t, p) {
+    const { C } = g, G = p.G / 1000, [vm, pm] = mpp(G);
+    if (p.mode === 'hand') V = Math.min(p.v, voc(G));
+    else if (was === 'hand' || t < last) { last = t; lastP = 0; }
+    if (p.mode === 'track' && t - last > .25) { last = t; const P = V * cur(V, G); if (P < lastP) dir = -dir; lastP = P; V = Math.max(2, Math.min(voc(G) - .2, V + .7 * dir)); }
+    was = p.mode; const I = cur(V, G), P = V * I;
+    if (!hist.length || t - hist.at(-1)[0] > .05) hist.push([t, P, pm]); hist = hist.filter((q) => q[0] > t - 10 && q[0] <= t);
+    const a = g.axes(70, 40, 400, 150, [0, 40], [0, 10], 'V', 'I'), b = g.axes(70, 255, 400, 150, [0, 40], [0, 300], 'V', 'P');
+    a.plot((v) => cur(v, 1), C.light, 2, 0, 38); b.plot((v) => v * cur(v, 1), C.light, 2, 0, 38);
+    const [x0, y0] = a.at(0, I), [x1, y1] = a.at(V, 0); g.poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], 'rgba(31,78,156,.13)');
+    a.plot((v) => cur(v, G), C.red, 3, 0, voc(G)); b.plot((v) => v * cur(v, G), C.blue, 3, 0, voc(G));
+    a.cursor(vm); b.cursor(vm); g.circle(...b.at(vm, pm), 7, '#fff', C.green, 3); g.circle(...a.at(vm, pm / vm), 7, '#fff', C.green, 3); a.dot(V, I, C.ink); b.dot(V, P, C.ink);
+    g.text('maximum power point', b.X(vm) - 14, b.Y(pm) - 16, { size: 17, color: C.green, align: 'right' }); g.text('area = P', x0 + 12, a.Y(I / 2), { size: 17, color: C.blue });
+    for (const v of [10, 20, 30]) { a.tick(v, v); b.tick(v, v); }
+    const c = g.axes(560, 255, 390, 150, [t - 10, t], [0, 300], 't', 'P'); g.line(hist.map((q) => c.at(q[0], q[2])), C.green, 2, [6, 5]); g.line(hist.map((q) => c.at(q[0], q[1])), C.blue, 3);
+    g.text('available', 952, c.Y(pm) - 12, { size: 16, color: C.green, align: 'right' });
+    const Y = 110, k = Parts(g); g.poly([[545, 60], [625, 60], [625, 160], [545, 160]], '#e9edf5', C.ink, 2); for (const q of [1, 2, 3]) g.line([[545 + 20 * q, 60], [545 + 20 * q, 160]], C.blue, 1); for (const q of [1, 2, 3, 4]) g.line([[545, 60 + 20 * q], [625, 60 + 20 * q]], C.blue, 1);
+    const w1 = [[625, 80], [710, 80]], w2 = [[810, 80], [890, 80]]; for (const y of [80, 140]) for (const w of [w1, w2]) g.line(w.map(([x]) => [x, y]), C.ink, 2.5);
+    g.poly([[710, 60], [810, 60], [810, 160], [710, 160]], '#fff', C.ink, 2.5); g.line([[710, 160], [810, 60]], C.ink, 1.5); g.text('DC', 735, 82, { align: 'center' }); g.text('DC', 785, 140, { align: 'center' }); g.poly([[890, 60], [960, 60], [960, 160], [890, 160]], '#fff', C.ink, 2.5); g.text('Load,', 925, 98, { align: 'center', size: 18 }); g.text('grid', 925, 122, { align: 'center', size: 18 });
+    g.flow(w1, 14 * t * I / 2, C.red); g.text('PV module', 585, 40, { align: 'center', size: 18 }); g.text('MPPT converter', 760, 40, { align: 'center', size: 18 }); g.text('V', 667, 110, { math: true, color: C.blue, align: 'center', size: 22 });
+  },
+  info: (p) => { const [vm, pm] = mpp(p.G / 1000), P = V * cur(V, p.G / 1000); return `Operating point <b>${V.toFixed(1)} V, ${P.toFixed(0)} W</b> of ${pm.toFixed(0)} W available (at ${vm.toFixed(1)} V). ${p.mode === 'track' ? 'The tracker moves the voltage a little; if the power falls, it turns back.' : 'Move the panel voltage and look for the top of the P curve.'}`; },
+});
+</script>
+</body>
+</html>

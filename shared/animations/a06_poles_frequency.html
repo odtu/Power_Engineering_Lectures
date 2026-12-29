@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poles, speed and frequency of a synchronous generator</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// rotor turns anticlockwise. The conductor of phase k sits at β; e = E cos(p/2 (β − θm)), positive = out of the page under an N pole.
+const PI = Math.PI, TAU = 2 * PI, SLOW = 100, T = .06;
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { P: { label: 'Poles p', options: { 2: '2', 4: '4', 6: '6' }, value: '2' }, n: ['Speed n', 500, 3000, 100, 3000, ' rpm'], If: ['Field current I<sub>f</sub>', 0, 1, .05, 1, ' pu'] },
+  draw(g, t, p) {
+    const { C, ctx } = g, pp = p.P / 2, tr = t / SLOW, w = p.n * TAU / 60, col = [C.a, C.b, C.c], f = pp * p.n / 60, E = p.If * f / 50, cx = 215, cy = 220, R = 205, r = 150, th = PI / 2 + w * tr, ro = 138;
+    const e = (k, time) => E * Math.cos(pp * w * time - k * TAU / 3);
+    g.circle(cx, cy, R, C.steel, C.ink); g.circle(cx, cy, r, '#fff', C.ink);
+    // rotor: hub and p poles
+    const half = [.62, .42, .3][pp - 1], neck = [.42, .3, .22][pp - 1] * ro;
+    for (let j = 0; j < p.P; j++) {
+      const a = th + j * PI / pp, N = j % 2 === 0, u = [Math.cos(a), -Math.sin(a)], v = [Math.sin(a), Math.cos(a)], at = (x, y) => [cx + x * u[0] + y * v[0], cy + x * u[1] + y * v[1]], arc = [];
+      for (let i = 0; i <= 16; i++) { const q = -half + 2 * half * i / 16; arc.push(at(ro * Math.cos(q), ro * Math.sin(q))); }
+      const y1 = ro * Math.sin(half), x1 = ro * Math.cos(half) - 10;
+      g.poly([at(0, -neck), at(x1 - 8, -neck), at(x1, -y1), ...arc, at(x1, y1), at(x1 - 8, neck), at(0, neck)], N ? '#f2b8c1' : '#bccde8', C.ink, 1.6);
+      const xc = pp === 1 ? 48 : 78 + (pp - 2) * 6, s = N ? 1 : -1; // field winding: N pole looks outwards, so the current is out on its anticlockwise side
+      for (const y of [-1, 1]) g.wire(...at(xc, y * (neck + 10)), 9, p.If ? -y * s : 0, C.ink);
+      g.text(N ? 'N' : 'S', ...at(ro - 26, 0), { align: 'center', bold: true, size: 22, color: N ? C.red : C.blue });
+    }
+    g.circle(cx, cy, pp === 1 ? 8 : neck + 8, C.steel, C.ink, 1.4);
+    for (let k = 0; k < 3; k++) for (let j = 0; j < p.P; j++) { const b = PI / 2 + (k * TAU / 3 + j * PI) / pp, s = (j % 2 ? -1 : 1) * e(k, tr); g.wire(cx + 178 * Math.cos(b), cy - 178 * Math.sin(b), 15, Math.abs(s) < .05 * Math.max(E, .01) || E === 0 ? 0 : Math.sign(s), col[k]); }
+    const a = g.axes(520, 50, 430, 320, [0, T * 1000], [-3.2, 3.2], 't (ms)', 'e'), now = (tr % T) * 1000, t0 = tr - tr % T;
+    for (const y of [1, -1]) { g.line([a.at(0, y), a.at(60, y)], C.light, 1.2, [4, 5]); g.text(y > 0 ? '1' : '−1', 508, a.Y(y), { align: 'right', size: 16 }); }
+    for (let k = 0; k < 3; k++) { a.plot((x) => e(k, t0 + x / 1000), col[k], 2.6); a.dot(now, e(k, tr), col[k]); }
+    a.cursor(now); for (const q of [20, 40]) a.tick(q, q);
+    for (let k = 0; k < 3; k++) g.text('e_' + 'abc'[k], 560 + 60 * k, 412, { math: true, color: col[k], size: 23 });
+  },
+  info: (p) => { const f = p.P * p.n / 120; return `f = p n / 120 = ${p.P} · ${p.n} / 120 = <b>${f.toFixed(1)} Hz</b>. The voltage grows with I<sub>f</sub> and with f: E<sub>f</sub> = <b>${(p.If * f / 50).toFixed(2)}</b> (1 = at 50 Hz, I<sub>f</sub> = 1). Shown 100 times slower.`; },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totem-pole bridgeless PFC over one line cycle</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a13_parts.js"></script>
+<script>
+// 230 V grid, dc link Vo; the switching frequency is drawn far too low so that single pulses can be seen
+const VM = 325, TP = 2 * Math.PI;
+function state(th, n, Vo) {
+  th = ((th % TP) + TP) % TP; const x = th / TP * n, u = x - Math.floor(x), v = VM * Math.sin(th), a = Math.abs(v), D = 1 - a / Vo, pos = th < Math.PI;
+  const d = .9 * a * D / 100 * 24 / n, r = u < D ? -d / 2 + d * u / D : d / 2 - d * (u - D) / (1 - D); // triangle ripple: rises with |v|/L, falls with (Vo - |v|)/L
+  const i = Math.max(0, 6 * Math.abs(Math.sin(th)) + r) * (pos ? 1 : -1); return { v, pos, act: u < D, D, i };
+}
+Anim({
+  w: 1080, h: 480, speed: .22,
+  controls: { n: ['Switching periods per line cycle', 12, 60, 2, 24, ''], V: ['DC-link voltage V<sub>o</sub>', 340, 500, 10, 400, ' V'] },
+  info: (p, t) => { const s = state(t || 0, p.n, p.V), h = s.pos ? 'S<sub>2</sub>' : 'S<sub>1</sub>', o = s.pos ? 'S<sub>1</sub>' : 'S<sub>2</sub>', d = s.pos ? 'S<sub>D2</sub>' : 'S<sub>D1</sub>'; return `<b>${s.pos ? 'Positive' : 'Negative'} half cycle:</b> ${d} stays on. ` + (s.act ? `${h} is on: the inductor charges from the grid.` : `${h} is off and ${o} conducts: the inductor feeds the dc link.`) + ` Duty ratio D = 1 − |v<sub>s</sub>|/V<sub>o</sub> = <b>${s.D.toFixed(2)}</b>`; },
+  draw(g, t, p) {
+    const s = state(t, p.n, p.V), yt = 28, yb = 268, u = 122, v = 176, xs = 60, a = 240, b = 370, c = 460, r = 530, L = (...z) => g.line(z, P13.off, 2.2);
+    L([xs, u], [a, u]); L([xs, v], [b, v]); L([xs, u], [xs, v]); L([a, yt], [r, yt], [r, yb], [a, yb]); for (const x of [a, b, c]) L([x, yt], [x, yb]);
+    // conducting devices
+    const S1 = s.pos ? !s.act : s.act, S2 = !S1, D2 = s.pos, D1 = !D2; let P;
+    if (s.pos) P = s.act ? [[xs, v], [xs, u], [a, u], [a, yb], [b, yb], [b, v], [xs, v]] : [[xs, v], [xs, u], [a, u], [a, yt], [c, yt], [c, yb], [b, yb], [b, v], [xs, v]];
+    else P = s.act ? [[xs, u], [xs, v], [b, v], [b, yt], [a, yt], [a, u], [xs, u]] : [[xs, u], [xs, v], [b, v], [b, yt], [c, yt], [c, yb], [a, yb], [a, u], [xs, u]];
+    const col = s.act ? g.C.orange : g.C.green; g.line(P, col, 4); g.poly([[110, u - 12], [182, u - 12], [182, u + 9], [110, u + 9]], '#fff'); P13.coil(g, 104, 188, u, col, 4); g.text('L', 146, u - 24, { math: true, align: 'center' });
+    g.poly([[c - 16, 142], [c + 16, 142], [c + 16, 154], [c - 16, 154]], '#fff'); g.line([[c - 15, 143], [c + 15, 143]], g.C.ink, 3); g.line([[c - 15, 153], [c + 15, 153]], g.C.ink, 3); g.poly([[r - 11, 112], [r + 11, 112], [r + 11, 184], [r - 11, 184]], '#fff', g.C.ink, 2.4); g.text('Load', r + 20, 148, { size: 18 }); g.text('V_o', c - 24, 128, { math: true, align: 'right', color: g.C.blue });
+    P13.ac(g, xs, 149, 19, g.C.ink); g.text(s.pos ? '+' : '−', xs - 28, 126, { align: 'center', color: g.C.blue, bold: true }); g.text(s.pos ? '−' : '+', xs - 28, 172, { align: 'center', color: g.C.blue, bold: true }); g.text('v_s', xs - 30, 149, { math: true, align: 'center', color: g.C.blue });
+    P13.mos(g, a, 68, S1, 'S_1', 76); P13.mos(g, a, 226, S2, 'S_2', 76); P13.mos(g, b, 68, D1, 'S_{D1}', 76); P13.mos(g, b, 226, D2, 'S_{D2}', 76); g.flow(P, 420 * t, '#fff', 26, 2.8); P13.dot(g, a, u); P13.dot(g, b, v);
+    const w = 6 + 30 * Math.abs(s.i) / 8, q = s.i >= 0 ? 1 : -1; g.arrow(146 - q * w, u + 24, 146 + q * w, u + 24, g.C.red, 3); g.text('i_L', 146, u + 40, { math: true, align: 'center', color: g.C.red });
+    g.text('fast leg', a, yb + 20, { size: 17, align: 'center', color: g.C.grey }); g.text('line-frequency leg', b, yb + 20, { size: 17, align: 'center', color: g.C.grey });
+    // line cycle
+    const now = ((t % TP) + TP) % TP, A = g.axes(660, 40, 360, 216, [0, TP], [-9, 9], 'ωt', ''); A.plot((x) => 7.4 * Math.sin(x), g.C.blue, 1.8); A.plot((x) => state(x, p.n, p.V).i, g.C.red, 2.4, 0, TP, 1600); g.text('v_s', A.X(2.75), A.Y(5.4), { math: true, color: g.C.blue }); g.text('i_L', A.X(.35), A.Y(6.2), { math: true, color: g.C.red }); A.cursor(now); A.dot(now, s.i, g.C.red);
+    // gate signals
+    const rows = [['S_1', (z) => (z.pos ? !z.act : z.act)], ['S_2', (z) => (z.pos ? z.act : !z.act)], ['S_{D1}', (z) => !z.pos], ['S_{D2}', (z) => z.pos]];
+    rows.forEach(([n, f], k) => { const y = 326 + 42 * k, x0 = 120, W = 900, pts = [], M = 2400; for (let i = 0; i <= M; i++) pts.push([x0 + W * i / M, y - (f(state(i / M * TP * .99999, p.n, p.V)) ? 26 : 0)]); g.poly([[x0, y], ...pts, [x0 + W, y]], 'rgba(217,119,6,.18)'); g.line(pts, k < 2 ? g.C.orange : g.C.purple, 2); g.text(n, x0 - 14, y - 12, { math: true, align: 'right' }); });
+    const x = 120 + 900 * now / TP; g.line([[x, 296], [x, 456]], g.C.grey, 1.4, [5, 5]); g.text('0', 120, 470, { size: 16, align: 'center' }); g.text('π', 570, 470, { size: 16, align: 'center' }); g.text('2π', 1020, 470, { size: 16, align: 'center' });
+  },
+});
+</script>
+</body>
+</html>

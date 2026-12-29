@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-Phase Systems — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="3-Phase Systems" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">3-Phase Systems</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="Electric Plugs &amp; Sockets">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Electric Plugs &amp; Sockets</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.netio-products.com/files/styles/glossary_552x414/public/Glossary_type-F-German-electrical-plug-type-schuko.png?itok=v1PLk2qK" alt="Electric Plugs &amp; Sockets" style="--w:100%"><a class="credit" href="https://www.netio-products.com/files/styles/glossary_552x414/public/Glossary_type-F-German-electrical-plug-type-schuko.png?itok=v1PLk2qK" target="_blank" rel="noopener">netio-products.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.quora.com/Why-does-India-use-230-V-50HZ-while-the-USA-uses-120V-60HZ" target="_blank" rel="noopener">Why some countries use different voltage, frequency?</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A household socket has two power contacts and a protective earth, so it gives a <strong>single phase</strong>: line and neutral. The picture is type F, used in Turkey and in much of Europe, for 16 A and 230 V, about 3.7 kW.</p>
+    <p>The earth clips touch before the pins do. The plug is not polarised: you can turn it around, so an appliance may not assume which pin is the line. The link explains why some countries chose other voltages and 60 Hz: history, not physics.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric Plugs &amp; Sockets">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Electric Plugs &amp; Sockets</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.szapphone.com/wp-content/uploads/2024/10/World-of-Power-Plug-Standards.webp" alt="Electric Plugs &amp; Sockets" style="--w:100%"><a class="credit" href="https://www.szapphone.com/wp-content/uploads/2024/10/World-of-Power-Plug-Standards.webp" target="_blank" rel="noopener">szapphone.com</a></figure>
+    </div>
+    <div class="txt">
+      <p><a href="https://www.iec.ch/world-plugs" target="_blank" rel="noopener">Different plugs around the world</a>,  <a href="https://www.quora.com/Why-does-India-use-230-V-50HZ-while-the-USA-uses-120V-60HZ" target="_blank" rel="noopener">but WHY?</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Every country built its first networks before there was an international standard, and a plug is hard to change once millions of houses use it. The shapes differ, but the job is the same: line, neutral and, in most types, earth.</p>
+    <p>An adapter changes only the shape. It does not change the voltage or the frequency, so read the label of the appliance before you use it abroad.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric Plugs &amp; Sockets">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Electric Plugs &amp; Sockets</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://imgs.xkcd.com/comics/standards.png" alt="Electric Plugs &amp; Sockets" style="--w:1280px"><a class="credit" href="https://imgs.xkcd.com/comics/standards.png" target="_blank" rel="noopener">imgs.xkcd.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The cartoon is about how standards multiply: an attempt to replace fourteen competing standards creates the fifteenth. The plug types of the previous slide are the best example. The charging connectors for electric vehicles, a few slides later, repeat the story.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Introduction to Three Phase">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Introduction to Three Phase</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Industrial Electric Plugs</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://rukminim1.flixcart.com/image/832/832/k3t21zk0/wire-joint-connector/b/x/r/2-industrial-plug-and-socket-32-a-x-5-pin-415v-weatherproof-ip44-original-imafmuxqgpym6hzx.jpeg" alt="Introduction to Three Phase" style="--w:100%"><a class="credit" href="https://rukminim1.flixcart.com/image/832/832/k3t21zk0/wire-joint-connector/b/x/r/2-industrial-plug-and-socket-32-a-x-5-pin-415v-weatherproof-ip44-original-imafmuxqgpym6hzx.jpeg" target="_blank" rel="noopener">rukminim1.flixcart.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This plug has five pins: three lines, neutral and earth. It is a three-phase plug. The red colour stands for the 400 V level; blue plugs of the same family are for 230 V single phase.</p>
+    <p>Three-phase power appears wherever single phase is too weak. With 32 A at 400 V the connection can deliver <span class="tex">\sqrt3 \cdot 400 \cdot 32 = 22</span> kW, against 3.7 kW from a household socket.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Introduction to Three Phase">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Introduction to Three Phase</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Industrial Electric Plugs</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://1.bp.blogspot.com/-0D8kS1zy0WQ/XeENlYkdrwI/AAAAAAAACWA/0q_9JmkCDms-7D5VEbzIzuY5uyJi1pFnQCLcBGAsYHQ/s640/Industrial%2BPlug%2BTerminal%2BIdentification.jpg" alt="Introduction to Three Phase" style="--w:821px"><a class="credit" href="https://1.bp.blogspot.com/-0D8kS1zy0WQ/XeENlYkdrwI/AAAAAAAACWA/0q_9JmkCDms-7D5VEbzIzuY5uyJi1pFnQCLcBGAsYHQ/s640/Industrial%2BPlug%2BTerminal%2BIdentification.jpg" target="_blank" rel="noopener">1.bp.blogspot.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The pins are L1, L2, L3, neutral and earth. The earth pin is thicker and longer, so it connects first and separates last. The plug fits in only one position.</p>
+    <p>Order matters: if L1 and L2 are exchanged, a three-phase motor turns the other way. The arrows use the old wire colours, red, yellow and blue for the lines and black for the neutral; the next slides compare them with the new ones. The neutral is needed when single-phase loads are also connected. A motor alone does not need it, so four-pin versions exist.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Industrial Electric Plugs">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Industrial Electric Plugs</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.plugsocketmuseum.nl/IEC/IEC60309-plugSizes.jpg" alt="Industrial Electric Plugs" style="--w:1235px"><a class="credit" href="https://www.plugsocketmuseum.nl/IEC/IEC60309-plugSizes.jpg" target="_blank" rel="noopener">plugsocketmuseum.nl</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.plugsocketmuseum.nl/IEC60309_2.html" target="_blank" rel="noopener">IEC 60309 industrial standard</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>IEC 60309 makes a wrong connection mechanically impossible. The colour gives the voltage, the diameter grows with the current, and the position of the earth pin relative to the key is different for each voltage. &quot;6h&quot; means that the earth pin is at six o'clock.</p>
+    <p>From left to right: three pins for one phase with 16 A, four pins for three phases without neutral, five pins with neutral for 16 A, and five pins for 32 A.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Expired 3-Phase Color Code (Before 2011)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Expired 3-Phase Color Code (Before 2011)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/old_color_code.svg" alt="Expired 3-Phase Color Code (Before 2011)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the old code: red, yellow and blue for the three lines, black for the neutral, green-and-yellow for earth. You still find it in older buildings.</p>
+    <p>The danger is the overlap with the new code. <strong>Black</strong> was the neutral and is now a line. <strong>Blue</strong> was a line and is now the neutral. Never trust the colour in an old installation; measure first.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="New 3-Phase Color Code (Since 2011)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>New 3-Phase Color Code (Since 2011)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/new_color_code.svg" alt="New 3-Phase Color Code (Since 2011)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The code in use now: brown, black and grey for the lines L1, L2 and L3, blue for the neutral, green-and-yellow for the protective earth. A single-phase cable has brown, blue and green-and-yellow.</p>
+    <p>Green-and-yellow is never used for anything but the protective conductor. In an installation where old and new cables meet, both ends must be marked.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric Vehicle Chargers">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Electric Vehicle Chargers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A01_ev_connectors.svg" alt="AC and DC charging connectors by region" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="http://tesla.o.auroraobjects.eu/Design_Guide_Combined_Charging_System_V3_1_1.pdf" target="_blank" rel="noopener">What are all these pins for?</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper row is for AC charging, the lower for DC. Read the pins.</p>
+    <ul>
+    <li><strong>Type 1</strong> has two power contacts and earth: single phase only. <strong>Type 2</strong>, used in Europe, has L1, L2, L3, neutral and earth: three phases. Both have two small signal pins, one that detects the plug and one that tells the car the allowed current.</li>
+    <li>With AC the charger, a rectifier, is <strong>inside the car</strong>, so its size limits the power.</li>
+    <li>With DC the rectifier is in the station and feeds the battery directly. CCS adds two large DC pins below the AC connector.</li>
+    </ul>
+    <p>The Tesla connector uses the same two large pins for AC and DC.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="CCS: Combined Charging System">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>CCS: Combined Charging System</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://b2232832.smushcdn.com/2232832/wp-content/uploads/2018/11/chademo-css.jpg?lossy=1&amp;strip=0&amp;webp=1" alt="CCS: Combined Charging System" style="--w:100%"><a class="credit" href="https://b2232832.smushcdn.com/2232832/wp-content/uploads/2018/11/chademo-css.jpg?lossy=1&amp;strip=0&amp;webp=1" target="_blank" rel="noopener">b2232832.smushcdn.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>CCS joins AC and DC charging in one socket on the car. The upper part is the normal AC connector: Type 2 in Europe, Type 1 in North America. The two large contacts below carry the direct current for fast charging.</p>
+    <p>During DC charging the AC line pins are not used, but earth and the two signal pins are. The car and the station talk through these pins, and the station gives the voltage and current that the battery asks for.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Introduction to Three Phase">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Introduction to Three Phase</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Offshore Power Plugs</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://i.kinja-img.com/gawker-media/image/upload/s--lCQmivgV--/c_fit,fl_progressive,q_80,w_636/yvnjg8sxmbvgya1luf6n.jpg" alt="Introduction to Three Phase" style="--w:1280px"><a class="credit" href="http://i.kinja-img.com/gawker-media/image/upload/s--lCQmivgV--/c_fit,fl_progressive,q_80,w_636/yvnjg8sxmbvgya1luf6n.jpg" target="_blank" rel="noopener">i.kinja-img.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Ports, ships and offshore plants need plugs for megawatts. The connector is a machine by itself: it needs a crane or a guiding frame, seals against sea water, and contacts for the three phases. The number to look for is always three, or a multiple of it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Introduction to Three Phase">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Introduction to Three Phase</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Offshore Power Plugs</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://i.kinja-img.com/gawker-media/image/upload/s--Mb48YYZM--/c_fit,fl_progressive,q_80,w_636/vs2m6ydklatpy6u0ngje.jpg" alt="Introduction to Three Phase" style="--w:1208px"><a class="credit" href="http://i.kinja-img.com/gawker-media/image/upload/s--Mb48YYZM--/c_fit,fl_progressive,q_80,w_636/vs2m6ydklatpy6u0ngje.jpg" target="_blank" rel="noopener">i.kinja-img.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here the two halves are joined. A connection like this links a cable from the shore with a generator or a platform at sea. Water must stay out for many years, so the contacts are sealed and often filled with an insulating fluid.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Introduction to Three Phase">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Introduction to Three Phase</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Transmission Lines</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://cdn-images-1.medium.com/max/2000/1*6lCTsj6fN1y2nP_Y44Icqw.jpeg" alt="Introduction to Three Phase" style="--w:100%"><a class="credit" href="https://cdn-images-1.medium.com/max/2000/1*6lCTsj6fN1y2nP_Y44Icqw.jpeg" target="_blank" rel="noopener">cdn-images-1.medium.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Count the conductors on a tower: three, or six when it carries two circuits, one on each side. The thin wires at the top are not phases. They are earth wires that catch lightning.</p>
+    <p>There is no neutral conductor. In a balanced system its current would be zero, as we will see in a moment.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Introduction to Three Phase">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Introduction to Three Phase</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Transmission Lines</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.inmr.com/wp-content/uploads/2022/03/Overhead-Line-Insulators.jpg" alt="Introduction to Three Phase" style="--w:1330px"><a class="credit" href="https://www.inmr.com/wp-content/uploads/2022/03/Overhead-Line-Insulators.jpg" target="_blank" rel="noopener">inmr.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three conductors hang on long insulator strings, one for each phase. The length of a string tells you the voltage: more discs mean more kilovolts. The distances between the phases also grow with the voltage, because the air is the insulation there.</p>
+    <p>The lines are made of aluminium around a steel core: aluminium conducts, steel carries the weight.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="WHY 3 PHASE? (but not 2 or 5?)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>WHY 3 PHASE? (but not 2 or 5?)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed video" data-step="1"><iframe data-src="https://www.youtube.com/embed/mQIYJ3Y-Tpo" title="WHY 3 PHASE? (but not 2 or 5?)" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three is the smallest number of phases with all the good properties together: constant total power, currents that add up to zero, and a rotating field.</p>
+    <ul>
+    <li><strong>One phase:</strong> the power pulsates, and there is no rotating field.</li>
+    <li><strong>Two phases, 90° apart:</strong> power is constant and the field rotates, but the currents do not add up to zero. The return wire carries <span class="tex">\sqrt2</span> times the phase current.</li>
+    <li><strong>Five or more:</strong> everything works, but each phase needs its own wire, breaker and winding, and the gain is small.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="WHY 3 PHASE? (but not 2 or 5?)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>WHY 3 PHASE? (but not 2 or 5?)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/3_phase_AC_waveform.svg/1280px-3_phase_AC_waveform.svg.png" alt="WHY 3 PHASE? (but not 2 or 5?)" style="--w:100%"><a class="credit" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/3_phase_AC_waveform.svg/1280px-3_phase_AC_waveform.svg.png" target="_blank" rel="noopener">thumb.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three equal sinusoids, each 120° after the one before. Phase 1 peaks at 90°, phase 2 at 210°, phase 3 at 330°.</p>
+    <p>Take any vertical line and add the three values: the sum is zero. At 90°, for example, <span class="tex">1 - 0.5 - 0.5 = 0</span>. At 120° the values are 0.87, 0 and <span class="tex">-0.87</span>. So at every instant the current of one phase returns through the other two.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="WHY 3-PHASE?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>WHY 3-PHASE?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Less conductor material for the same power. </li>
+        <li class="t1" data-step="2"> Constant Power </li></ul>
+      <p data-step="2"><a href="https://docs.google.com/spreadsheets/d/1RP-MsrHwybAG6J3CFTbdLOCTvGdIdkaWUkhRuAHPWd0/edit?usp=sharing" target="_blank" rel="noopener">Power Graphs</a>, <a href="../../shared/interactive/three_phase_explorer.html" target="_blank" rel="noopener">3-Phase Animations</a></p>
+      <ul><li class="t1" data-step="3"> Rotating MMF </li></ul>
+      <p class="t2" data-step="3"><a href="http://people.ece.umn.edu/users/riaz/animations/sinwaves0.gif" target="_blank" rel="noopener">3-phase</a>, <a href="http://people.ece.umn.edu/users/riaz/animations/vecmovieslow.gif" target="_blank" rel="noopener">phasor</a>(wait until EE362 for details)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> Three separate single-phase circuits need six wires. Joined in a balanced system they need three, for the same power. Compared with one single-phase line of the same voltage between the wires and the same loss, three phases need 75 % of the conductor material.</p>
+    <p><strong>Click 2.</strong> The power of one phase pulsates between zero and a maximum at 100 Hz. The three pulsations are 120° apart and cancel, so the total is constant: <span class="tex">p(t) = 3VI\cos\theta</span>. A three-phase motor therefore has a smooth torque.</p>
+    <p><strong>Click 3.</strong> Three coils placed 120° apart make a magnetic field that rotates. This is the basis of all large AC machines.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Rotating MMF, live">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Rotating MMF, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/rotating_mmf.html?embed" title="Rotating MMF, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The ring is the stator of a machine with three coils, <span class="tex">a</span>-<span class="tex">a'</span>, <span class="tex">b</span>-<span class="tex">b'</span> and <span class="tex">c</span>-<span class="tex">c'</span>. A dot means current out of the page, a cross current into it. Each coil makes an MMF along its own axis only, and it changes sign with the current.</p>
+    <p>The black arrow is the sum of the three. Its length stays at <span class="tex">\tfrac32</span> of the maximum of one phase, and it turns once per period. Nothing moves mechanically, yet the field rotates.</p>
+    <p>Change the phase order from a b c to a c b. The field turns the other way, which is how you reverse a motor. EE362 explains the mathematics.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltages &amp; Currents">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Voltages &amp; Currents</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">Va = V_{max} \mathrm{sin} (\omega t)</span></p>
+      <p class="t1"><span class="tex">Vb = V_{max} \mathrm{sin} (\omega t - 2 \pi /3)</span></p>
+      <p class="t1"><span class="tex">Vc = V_{max} \mathrm{sin} (\omega t - 4 \pi /3)</span></p>
+      <p class="t2">Note that <span class="tex">V_{max}</span> is the peak value, but we still use RMS values in phasors!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltages have the same amplitude and frequency. <span class="tex">V_b</span> reaches its peak a third of a period after <span class="tex">V_a</span>, and <span class="tex">V_c</span> another third later. At 50 Hz a third of a period is 6.67 ms.</p>
+    <p><span class="tex">-4\pi/3</span> is the same angle as <span class="tex">+2\pi/3</span>, so you may also say that <span class="tex">V_c</span> leads <span class="tex">V_a</span> by 120°.</p>
+    <p><span class="tex">V_{max}</span> belongs to the time function. The phasor of <span class="tex">V_a</span> has the length <span class="tex">V_{max}/\sqrt2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltages &amp; Currents">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Voltages &amp; Currents</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_phasors.svg" alt="Voltages &amp; Currents" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three phasors have equal lengths and are 120° apart. They rotate anticlockwise together. Stand at one point and watch them pass: <span class="tex">a</span>, then <span class="tex">b</span>, then <span class="tex">c</span>. That is the positive sequence.</p>
+    <p>A common mistake is to draw <span class="tex">V_b</span> at <span class="tex">+120°</span>. It lags <span class="tex">V_a</span>, so it lies at <span class="tex">-120°</span>. With <span class="tex">V_{an} = 230\angle0°</span> V, <span class="tex">V_{bn} = 230\angle{-120°}</span> V and <span class="tex">V_{cn} = 230\angle{+120°}</span> V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3 Phase Phasors">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>3 Phase Phasors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/three_phase_phasor.gif" alt="3 Phase Phasors" style="--w:1330px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three arrows turn together, and the height of each tip draws its curve on the right. The arrow U1 starts at the top, so its curve starts at its maximum. The black and red dots mark the present values.</p>
+    <p>Stop it in your mind at any moment and add the three heights: the sum is always zero. The arrows never change their angle to each other, so a single still picture of them, the phasor diagram, holds all the information.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Explore: 3-Phase Waveforms, Phasors &amp; Power">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Explore: 3-Phase Waveforms, Phasors &amp; Power</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_explorer.html?embed" title="Explore: 3-Phase Waveforms, Phasors &amp; Power" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3">Try it yourself: <a href="../../shared/interactive/three_phase_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/three_phase_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with the balanced load. The three phase powers in the lower graph pulsate, and the green total is a straight line. Then try:</p>
+    <ul>
+    <li>Reduce the load of phase a. The total power starts to pulsate, and a neutral current appears.</li>
+    <li>Turn on the line voltages. They are longer by <span class="tex">\sqrt 3</span> and turned by 30°.</li>
+    <li>Change between star and delta. With the same impedances, delta takes three times the power.</li>
+    <li>Change the sequence to acb and see which phasor follows which.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Balanced 3-Phase System">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Balanced 3-Phase System</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">\vec{V_{a}} + \vec{V_{b}} + \vec{V_{c}} = 0</span></p>
+      <p class="t1"><span class="tex">\vec{I_{a}} + \vec{I_{b}} + \vec{I_{c}} = 0</span></p>
+      <p class="t1" data-step="1">So the neutral current is zero → the neutral wire can be thin or omitted</p>
+      <p class="t2" data-step="2">Phase sequence: abc (positive) or acb (negative)</p>
+      <p class="t2" data-step="2">Swap any two wires → sequence reverses → a 3-phase motor turns the other way</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Balanced means equal amplitudes and exactly 120° between the phases, in voltages and in load impedances. Three such phasors placed tip to tail form a closed triangle, so their sum is zero:</p>
+    <p><span class="tex d">1 + 1\angle{-120°} + 1\angle{120°} = 1 - \tfrac12 - \tfrac12 = 0</span></p>
+    <p><strong>Click 1.</strong> No current flows in the neutral, so it can be thin or absent. In buildings, with many single-phase loads, the balance is never perfect and the neutral stays.</p>
+    <p><strong>Click 2.</strong> Exchanging two wires turns abc into acb. This is the standard way to reverse a motor. Exchanging all three in a circle changes nothing.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Why the neutral can be left out, live">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Why the neutral can be left out, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a01_neutral.html?embed" title="Why the neutral can be left out, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with three separate circuits. The dots are the current: they swing forth and back, and each return wire carries the full current. The black curve on the right is the sum of the three. It is zero at every instant.</p>
+    <p>Now join the returns into one wire. The dots in it stand still. Remove it, and nothing changes: three wires do the work of six, with half the loss.</p>
+    <p>Then set the load of phase a to 40 %. With the common return, the neutral carries 60 % of the rated current, and all loads keep their voltage. Without the neutral the currents must still add up to zero, so the star point moves: phase a gets 125 % of its voltage and the others 90 %. This is why a broken neutral in a building destroys appliances.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to measure voltage &amp; currents?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>How to measure voltage &amp; currents?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/4/48/3-phase_flow.gif" alt="How to measure voltage &amp; currents?" style="--w:1280px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/4/48/3-phase_flow.gif" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The generator on the left and the load on the right are both connected in star. The dots show the current in the three lines. They do not all move the same way: at each moment the current that goes out in one or two lines comes back in the others. No return wire is needed.</p>
+    <p>The drawing shows where you can measure: the voltage between two lines, the voltage from a line to the star point, and the current in a line.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to measure voltage &amp; currents?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>How to measure voltage &amp; currents?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_voltages.svg" alt="How to measure voltage &amp; currents?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the arrows carefully: the head is the point with the <strong>first</strong> index, the <span class="tex">+</span> side. <span class="tex">v_{an}</span>, <span class="tex">v_{bn}</span> and <span class="tex">v_{cn}</span> go from the neutral to a line: these are the <strong>phase</strong> voltages. <span class="tex">v_{ab}</span>, <span class="tex">v_{bc}</span> and <span class="tex">v_{ac}</span> connect two lines: these are the <strong>line</strong> voltages.</p>
+    <p>In a star connection the line current <span class="tex">i_a</span> is the same as the current in the source <span class="tex">v_a</span> and in the load <span class="tex">Z</span>. The dashed line joins the two star points. In a balanced system both have the same potential, so it makes no difference whether a wire is there.</p>
+    <p>The usual triple is <span class="tex">v_{ab}, v_{bc}, v_{ca}</span>. The drawing has <span class="tex">v_{ac}</span>, which is <span class="tex">-v_{ca}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to measure voltage &amp; currents?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>How to measure voltage &amp; currents?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">\vec{V_{ab}}=\vec{V_{an}} + \vec{V_{nb}} = \vec{V_{an}} - \vec{V_{bn}}</span></p>
+      <p class="t1">If <span class="tex">\vec{V_{an}} = V \angle 0^∘</span></p>
+      <p class="t1" data-step="1"><span class="tex">\vec{V_{ab}}= \sqrt 3 V \angle 30^∘</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Go from <span class="tex">b</span> to <span class="tex">a</span> through the neutral and add the voltages: <span class="tex">V_{ab} = V_{an} - V_{bn}</span>. The indices help, because the <span class="tex">n</span> in the middle drops out.</p>
+    <p><strong>Click 1.</strong> Put in the numbers:</p>
+    <p><span class="tex d">V\angle0° - V\angle{-120°} = V\left(1 + \tfrac12 + j\tfrac{\sqrt3}{2}\right) = \sqrt3\,V\angle30°</span></p>
+    <p>The line voltage is <span class="tex">\sqrt3</span> times larger and leads by 30°. The other two follow with <span class="tex">-120°</span> and <span class="tex">+120°</span>. For the sequence acb the angle would be <span class="tex">-30°</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Where do √3 and 30° come from?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Where do √3 and 30° come from?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/line_phase_explorer.html?embed" title="Where do √3 and 30° come from?" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3">Try it yourself: <a href="../../shared/interactive/line_phase_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/line_phase_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Go through the steps with the buttons. First come the three phase voltages. Then <span class="tex">V_{bn}</span> is reversed to get <span class="tex">-V_{bn}</span>, and added to <span class="tex">V_{an}</span>. The two arrows have equal length with 60° between them. Half of the sum is the height of an equilateral triangle, <span class="tex">\tfrac{\sqrt3}{2}V</span>, so the sum is <span class="tex">\sqrt3\,V</span>, and it lies in the middle, at 30°.</p>
+    <p>The waveforms show the same thing in time: <span class="tex">v_{ab}</span> peaks 30°, or 1.67 ms, earlier than <span class="tex">v_{an}</span>. The <span class="tex">\Delta</span> mode does the same for the currents.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is the Grid Voltage Level?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>What is the Grid Voltage Level?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Used to be 220 V <span data-step="1">(line-to-neutral RMS)</span></p>
+      <p class="t1" data-step="2">Peak (line-to-neutral) <span class="tex">= 220 \sqrt{2} = 311</span> V</p>
+      <p class="t1" data-step="3">RMS (line-to-line) <span class="tex">= 220 \sqrt{3} \approx 380</span> V</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>220 V alone does not say what is meant. By custom it is an RMS value, and for homes it is line to neutral.</p>
+    <p><strong>Click 2.</strong> The peak is <span class="tex">220\sqrt2 = 311</span> V. <strong>Click 3.</strong> Between two lines there are <span class="tex">220\sqrt3 = 381</span> V, which everybody called 380 V.</p>
+    <p>The two factors have nothing to do with each other: <span class="tex">\sqrt2</span> goes from RMS to peak of a sinusoid, <span class="tex">\sqrt3</span> goes from phase to line voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is the Grid Voltage Level?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>What is the Grid Voltage Level?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>NOW  <a href="http://www.schneider-electric.co.uk/en/faqs/FA144717/" target="_blank" rel="noopener">the standard is 230 V</a></h3>
+      <h3>± 10% (line-to-neutral RMS)</h3>
+      <p class="t2" data-step="1">IEC 60038 harmonised Europe's 220 V and the UK's 240 V into a single 230 V standard</p>
+      <p class="t2" data-step="1">Turkey's grid has run synchronously with the <a href="https://www.entsoe.eu/data/map/" target="_blank" rel="noopener">European system (ENTSO-E)</a> since 2010</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>230 V is the nominal value. With <span class="tex">\pm10</span> % the allowed range is 207 to 253 V, and it includes the old 220 V as well as the old 240 V. So the change needed almost no work on the networks.</p>
+    <p>A grid is synchronous when all its generators run with the same frequency and are locked in phase. Turkey's connection with the European system means that a disturbance in one place is shared by all, and that power can be traded across the border.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is the Grid Voltage Level?">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>What is the Grid Voltage Level?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>NOW  <a href="http://www.schneider-electric.co.uk/en/faqs/FA144717/" target="_blank" rel="noopener">the standard is 230 V</a></h3>
+      <p class="t1">± 10% (line-to-neutral RMS)</p>
+      <p class="t1">Peak (line-to-neutral) <span class="tex">= 230 \sqrt{2} = 325</span> V</p>
+      <p class="t1" data-step="1">RMS (line-to-line) <span class="tex">= 230 \sqrt{3} \approx 400</span> V</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Four numbers describe the same socket and its three-phase network:</p>
+    <ul>
+    <li>230 V RMS, line to neutral</li>
+    <li><span class="tex">230\sqrt2 = 325</span> V peak, line to neutral</li>
+    <li><span class="tex">230\sqrt3 = 398 \approx 400</span> V RMS, line to line</li>
+    <li><span class="tex">400\sqrt2 = 566</span> V peak, line to line</li>
+    </ul>
+    <p>For three-phase equipment the nameplate gives the <strong>line to line</strong> value. &quot;400 V&quot; on a motor therefore means 400 V between the lines.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Star/Wye (Y) &amp; Delta (Delta) Connections">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Star/Wye (Y) &amp; Delta (<span class="tex">\Delta</span>) Connections</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.electricalvolt.com/wp-content/uploads/2023/11/image-67.png?ezimgfmt=ng:webp/ngcb1" alt="Star/Wye (Y) &amp; Delta (Delta) Connections" style="--w:100%"><a class="credit" href="https://www.electricalvolt.com/wp-content/uploads/2023/11/image-67.png?ezimgfmt=ng:webp/ngcb1" target="_blank" rel="noopener">electricalvolt.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same three windings can be joined in two ways. <strong>Star:</strong> one end of each goes to a common point, the neutral, and the other ends are the lines R, Y, B. <strong>Delta:</strong> the end of each winding goes to the start of the next, and the lines leave from the three corners.</p>
+    <p>Delta has no neutral point. R, Y, B are the names from the old colours red, yellow and blue; elsewhere you find a, b, c or L1, L2, L3 or U, V, W.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Wye(or Star) Connection (Y)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Wye(or Star) Connection (Y)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/3_Phase_Power_Connected_to_Wye_Load.svg" alt="Wye(or Star) Connection (Y)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">|V_{line-to-line}| = \sqrt{3} \; |V_{phase}|</span></p>
+      <p class="t2"><span class="tex">|I_{line}| = |I_{phase}|</span></p>
+      <p class="t3"><span class="tex">\vec{V_{ab}} = \sqrt{3}\,\vec{V_{an}} \angle 30^∘</span> (line voltage leads phase voltage by 30°)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the current from source <span class="tex">V_1</span> to the load: it passes the line and one impedance <span class="tex">Z_Y</span>, so the line current is the phase current. The voltage between two lines spans two phases, which gives <span class="tex">\sqrt3</span> and 30°.</p>
+    <p>Both star points are earthed here, so both have the same potential.</p>
+    <p>Example: a 400 V system with <span class="tex">Z_Y = 10\ \Omega</span> per phase has 231 V on each impedance, and a line current of 23.1 A. A common mistake is to divide 400 V by 10 Ω.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Delta Connection (Delta)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Delta Connection (<span class="tex">\Delta</span>)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A01_delta_star.svg" alt="Delta and star connection of three windings with phase and line quantities" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">|V_{line-to-line}| = |V_{phase}|</span></p>
+      <p class="t2"><span class="tex">|I_{line}| = \sqrt{3} \; |I_{phase}|</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In delta each winding lies directly between two lines, so it gets the full line voltage. At each corner two phase currents meet, and the line current is their difference. The same geometry as before gives the factor <span class="tex">\sqrt3</span>; for the sequence abc the line current <strong>lags</strong> the phase current by 30°.</p>
+    <p>The right drawing repeats the star for comparison: there the voltage has the factor <span class="tex">\sqrt3</span> and the current is the same.</p>
+    <p>Example: 400 V and <span class="tex">Z_\Delta = 30\ \Omega</span> give 13.3 A in each branch and 23.1 A in the lines. The line currents are the same as for <span class="tex">Z_Y = 10\ \Omega</span> in star.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Relations">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Power Relations</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Regardless of the connection type</p>
+      <p class="t1" data-step="1"><span class="tex">|S| = 3V_{phase}I_{phase}</span></p>
+      <p class="t1" data-step="2">or</p>
+      <p class="t1" data-step="2"><span class="tex">|S| = \sqrt{3}V_{line-to-line}I_{line}</span></p>
+      <p class="t3" data-step="2"><a href="http://www.egr.unlv.edu/~eebag/EE%20340%20-%20Review%203-Phase%20Ckts.pdf" target="_blank" rel="noopener">Review of three phase AC circuits</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three phases give three times the power of one. To use line values, replace the phase values.</p>
+    <ul>
+    <li>Star: <span class="tex">V_{phase} = V_{LL}/\sqrt3</span> and <span class="tex">I_{phase} = I_{line}</span>.</li>
+    <li>Delta: <span class="tex">V_{phase} = V_{LL}</span> and <span class="tex">I_{phase} = I_{line}/\sqrt3</span>.</li>
+    </ul>
+    <p>Both give <span class="tex">3/\sqrt3 = \sqrt3</span>, so the second formula is right for both. It is the practical one, because line values can be measured without opening the machine. Example: 400 V and 10 A give <span class="tex">\sqrt3 \cdot 400 \cdot 10 = 6.93</span> kVA.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Relations">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Power Relations</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Regardless of the connection type</p>
+      <p class="t1"><span class="tex">P = 3V_{phase}I_{phase} cos (\theta)</span></p>
+      <p class="t1">or</p>
+      <p class="t1"><span class="tex">P = \sqrt{3}V_{line-to-line}I_{line}cos (\theta)</span></p>
+      <p class="t1">Careful: <span class="tex">\theta</span> is always the angle between <span class="tex">V_{phase}</span> and <span class="tex">I_{phase}</span></p>
+      <p class="t3"><a href="http://www.egr.unlv.edu/~eebag/EE%20340%20-%20Review%203-Phase%20Ckts.pdf" target="_blank" rel="noopener">Review of three phase AC circuits</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\theta</span> is the angle of the load impedance, the angle between the voltage <strong>across</strong> one phase and the current <strong>through</strong> it. In a star the line voltage is turned by another 30°. If you measure the angle between <span class="tex">V_{ab}</span> and <span class="tex">I_a</span> and put it into the formula, the result is wrong.</p>
+    <p>The reactive power is <span class="tex">Q = \sqrt3\,V_{LL} I_{line}\sin\theta</span>. Example: a motor at 400 V takes 10 A with a power factor of 0.8 lagging. Then <span class="tex">P = 6.93 \cdot 0.8 = 5.54</span> kW and <span class="tex">Q = 4.16</span> kvar.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Impedance Transformation">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Impedance Transformation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Wye-delta-2.svg/960px-Wye-delta-2.svg.png" alt="Impedance Transformation" style="--w:100%"><a class="credit" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Wye-delta-2.svg/960px-Wye-delta-2.svg.png" target="_blank" rel="noopener">thumb.wikimedia.org</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">Z_{\Delta} = 3 Z_Y</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two circuits are equivalent when they behave the same between any two terminals. For three equal impedances, compare the resistance between N₁ and N₂ with N₃ open:</p>
+    <ul>
+    <li>Star: <span class="tex">2Z_Y</span>.</li>
+    <li>Delta: <span class="tex">Z_\Delta</span> parallel to <span class="tex">2Z_\Delta</span>, which is <span class="tex">\tfrac23 Z_\Delta</span>.</li>
+    </ul>
+    <p>Set them equal: <span class="tex">Z_\Delta = 3Z_Y</span>. For unequal values the general rule for the star is the product of the two neighbours divided by the sum, for example <span class="tex">R_1 = R_b R_c/(R_a + R_b + R_c)</span>.</p>
+    <p>A result of this: the same three impedances take three times the power in delta. Star-delta starting of motors uses it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Per-Phase Analysis (balanced systems)">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Per-Phase Analysis (balanced systems)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">1. Convert any <span class="tex">\Delta</span> to an equivalent Y (<span class="tex">Z_Y = Z_\Delta/3</span>)</p>
+      <p class="t1">2. Solve <strong>phase a</strong> only: a single-phase circuit, line-to-neutral</p>
+      <p class="t1">3. Phases b and c: same magnitude, shifted by <span class="tex">-120^∘</span> and <span class="tex">+120^∘</span></p>
+      <p class="t1">4. Total power = 3 × phase power</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a balanced system the three phases do the same thing, only shifted in time. It is enough to solve one.</p>
+    <p>Example: 400 V, a delta load with <span class="tex">Z_\Delta = 24 + j18\ \Omega</span>.</p>
+    <ol>
+    <li><span class="tex">Z_Y = 8 + j6 = 10\angle36.9°\ \Omega</span>.</li>
+    <li><span class="tex">V_{an} = 400/\sqrt3 = 231\angle0°</span> V, so <span class="tex">I_a = 23.1\angle{-36.9°}</span> A.</li>
+    <li><span class="tex">I_b = 23.1\angle{-156.9°}</span> A and <span class="tex">I_c = 23.1\angle83.1°</span> A.</li>
+    <li><span class="tex">P = 3 \cdot 23.1^2 \cdot 8 = 12.8</span> kW.</li>
+    </ol>
+    <p>Check with line values: <span class="tex">\sqrt3 \cdot 400 \cdot 23.1 \cdot 0.8 = 12.8</span> kW. The two star points may be joined in the drawing even if there is no wire. The method does not work for unbalanced loads.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Examples">
+  <div class="sh"><div><div class="kicker"><b>3-Phase Systems</b></div><h2>Examples</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <a href="https://keysan.me/presentations/files/ee361-ac-solved1.pdf" target="_blank" rel="noopener">AC Power Solved Problem</a> </li>
+        <li class="t2"> <a href="https://keysan.me/presentations/files/ee361-ac-solved2.pdf" target="_blank" rel="noopener">AC Power Solved Problem 2</a> </li>
+        <li class="t2"> <a href="https://keysan.me/presentations/files/ee361-3phase-solved.pdf" target="_blank" rel="noopener">3 Phase Power Solved Problem</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Solve the three problems yourself before you look at the solutions. Use the same order each time: draw one phase, change delta to star, mark all values as line or phase, use RMS values, calculate the current, then the powers. At the end check that <span class="tex">P^2 + Q^2 = S^2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · 3-Phase Systems</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_3phase_ac.html">keysan.me/presentations/ee361_3phase_ac.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

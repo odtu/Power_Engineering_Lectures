@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchronous Machine Operating Modes — EE362</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE362" data-cname="Electromechanical Energy Conversion-II" data-topic="Synchronous Machine Operating Modes" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE362</div>
+    <div class="cname">Electromechanical Energy Conversion-II</div>
+    <div class="topic">Synchronous Machine Operating Modes</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee362">keysan.me/ee362</a></span></div>
+</section>
+
+<section class="slide" data-title="Full Equivalent Circuit with Field Circuit">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Full Equivalent Circuit with Field Circuit</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/synch_full_circuit.svg" alt="Full Equivalent Circuit with Field Circuit" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left circuit is the DC field winding on the rotor, the right one is a stator phase. <span class="tex">I_F</span> controls the size of <span class="tex">E_f</span>, and the shaft power controls the angle of <span class="tex">E_f</span> with respect to <span class="tex">V</span>.</p>
+    <p><span class="tex d">\vec{E}_f = \vec{V} + (R_A + jX_s)\vec{I}_A</span></p>
+    <p>This lecture first repeats the stand-alone generator, then connects the machine to other generators and finally to a very large grid. The circuit stays the same in all cases. What changes is which quantities are fixed from outside.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Lagging Power Factor (no field control)">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Lagging Power Factor (no field control)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">As load increases, <span class="tex">V_t</span> considereably decreases: <a href="https://andymikeknight.github.io/machines/synchronous/sg_standalone.html" target="_blank" rel="noopener">Animation</a></p>
+      <p class="t3">Assumptions: Speed constant, <span class="tex">I_f</span> constant</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/sync_lagging_pf.svg" alt="Lagging Power Factor (no field control)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Pale phasors show the light load, dark ones with a prime the heavier load. The tip of <span class="tex">E_A</span> moves on a circle because <span class="tex">I_f</span> and the speed are constant.</p>
+    <p>The lagging current makes <span class="tex">jX_SI_A</span> lean forward, so a large part of it is subtracted directly from <span class="tex">E_A</span>. The terminal voltage falls strongly. The physical reason is that a lagging armature current weakens the rotor field. Most loads on a real network are lagging, so this is the normal case for a generator.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Unity Power Factor (no field control)">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Unity Power Factor (no field control)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/sync_unity_pf.svg" alt="Unity Power Factor (no field control)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">As load increases, <span class="tex">V_t</span> slightly decreases: <a href="https://andymikeknight.github.io/machines/synchronous/sg_standalone.html" target="_blank" rel="noopener">Animation</a></p>
+      <p class="t3">Assumptions: Speed constant, <span class="tex">I_f</span> constant</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current is in phase with the voltage, and <span class="tex">jX_SI_A</span> is perpendicular to both. The triangle has a right angle:</p>
+    <p><span class="tex d">V_\phi = \sqrt{E_A^2 - (X_SI_A)^2}</span></p>
+    <p>For small loads the voltage hardly changes, because the drop is squared and subtracted. The load angle <span class="tex">\delta</span>, however, grows almost in proportion to the current. The largest effect of active power is on the angle and not on the voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Leading Power Factor (no field control)">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Leading Power Factor (no field control)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/sync_leading_pf.svg" alt="Leading Power Factor (no field control)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">As load increases, <span class="tex">V_t</span> slightly increases: <a href="https://andymikeknight.github.io/machines/synchronous/sg_standalone.html" target="_blank" rel="noopener">Animation</a></p>
+      <p class="t3">Assumptions: Speed constant, <span class="tex">I_f</span> constant</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The leading current makes <span class="tex">jX_SI_A</span> lean backwards. To end on the same circle, <span class="tex">V_\phi</span> has to grow. A capacitive current strengthens the air-gap field.</p>
+    <p>Compare the three cases: lagging lowers the voltage, unity lowers it slightly, leading raises it. The generator therefore needs a field current that depends on both size and power factor of the load. This is the job of the voltage regulator.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Standalone Operation of a Synchronous Generator">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Standalone Operation of a Synchronous Generator</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Two Independent Control Loops</p>
+      <p class="t1" data-step="1">As electrical load increases, we should increase the mechanical input power: To keep the speed constant</p>
+      <p class="t1" data-step="1">As current increases, we should control the field current (for constant terminal voltage)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two loops work with different quantities.</p>
+    <ul>
+    <li><strong>Speed loop:</strong> active power out must equal mechanical power in. The governor opens the valve when the speed falls. This keeps the frequency.</li>
+    <li><strong>Voltage loop:</strong> the AVR changes the field current when the voltage moves. This keeps <span class="tex">V_t</span>.</li>
+    </ul>
+    <p>They are independent to a good approximation, because active power mainly affects <span class="tex">\delta</span> and reactive power mainly affects the voltage. The coupling is not zero. A higher voltage makes a resistive load draw more active power, so the speed loop notices the action of the AVR.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Parallel Operation Synchronous Generators">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Parallel Operation Synchronous Generators</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A07_parallel_gens.svg" alt="Three generators in parallel feeding one load" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Several generators feed the same three lines. The same phases are connected together: a to a, b to b, c to c. Reasons to do this:</p>
+    <ul>
+    <li>The total load can be larger than one machine.</li>
+    <li>One machine can stop for a failure or maintenance while the others carry on.</li>
+    <li>Machines can be switched off at low load, so the running ones work near their best efficiency.</li>
+    </ul>
+    <p>Once they are connected, all generators have the same terminal voltage and exactly the same electrical frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Parallel Operation Synchronous Generators">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Parallel Operation Synchronous Generators</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.energyencyclopedia.com/inc/imgresize.php?img=%2Fvar%2Fwww%2Fenergyencyclopedia%2Fdata%2Fwww%2Fenergyencyclopedia.com%2Fdata%2Fweb%2Fimg-water-energy%2Fhydroelectric-power-plant-operating-principles%2F309126418.jpg&amp;method=fitbox&amp;nw=1280&amp;nh=1280&amp;rotate=0&amp;jpgquality=80&amp;noresize_small=1&amp;max_enlargement=2&amp;outputformat=webp" alt="Parallel Operation Synchronous Generators" style="--w:100%"><a class="credit" href="https://www.energyencyclopedia.com/inc/imgresize.php?img=%2Fvar%2Fwww%2Fenergyencyclopedia%2Fdata%2Fwww%2Fenergyencyclopedia.com%2Fdata%2Fweb%2Fimg-water-energy%2Fhydroelectric-power-plant-operating-principles%2F309126418.jpg&amp;method=fitbox&amp;nw=1280&amp;nh=1280&amp;rotate=0&amp;jpgquality=80&amp;noresize_small=1&amp;max_enlargement=2&amp;outputformat=webp" target="_blank" rel="noopener">energyencyclopedia.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A hydroelectric power plant has several identical units in a row, each with its own turbine below and its generator on top. All feed the same busbars. The operator decides how many units run according to the water available and the demand.</p>
+    <p>Hydro generators turn slowly, so they need many poles to reach 50 or 60 Hz. That is why they have a large diameter and salient poles. A machine with 40 poles turns at <span class="tex">120\cdot 50/40 = 150</span> rpm.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Conditions for Closing the Switch?">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Conditions for Closing the Switch?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/synch_parallel.svg" alt="Conditions for Closing the Switch?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Generator 1 already supplies the load. Generator 2 is running but not connected. Before the switch <span class="tex">S_1</span> closes, there must be no voltage across any of its three contacts:</p>
+    <p><span class="tex d">v_{a'}(t) - v_a(t) = 0 \text{ at every instant, and the same for } b \text{ and } c</span></p>
+    <p>If a voltage remains, closing connects two sources through nothing more than their small internal impedances. The result is a large current surge and a torque shock on the shaft that can break couplings. The next slide turns this condition into four simple checks.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Conditions for Closing the Switch?">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Conditions for Closing the Switch?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Equal Terminal Voltage </li>
+        <li class="t1" data-step="2"> Equal Frequency </li>
+        <li class="t1" data-step="3"> Co-Phasal (Zero phase angle difference) </li>
+        <li class="t1" data-step="4"> Same Phase Sequence </li></ul>
+      <div class="callout" data-step="5">Can you propose a very simple method to check all these?</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two sine waves are equal at all times only if amplitude, frequency and phase are equal. In a three-phase system the order of the phases must also match.</p>
+    <ul>
+    <li><strong>Voltage:</strong> adjust with the field current.</li>
+    <li><strong>Frequency:</strong> adjust with the prime mover. The incoming machine is usually set slightly fast, so that it delivers power right after closing.</li>
+    <li><strong>Phase angle:</strong> wait until the slow drift brings the voltages together.</li>
+    <li><strong>Phase sequence:</strong> checked once at installation. A wrong sequence cannot be cured by waiting. Swap two wires.</li>
+    </ul>
+    <p><strong>Click 5:</strong> put a lamp across each contact. It lights whenever there is a voltage difference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronizing Lamps">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Synchronizing Lamps</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_sync_lamps.svg" alt="Lamps across the three poles of the synchronizing switch" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Industrial Method: <a href="https://youtu.be/FI_07YVS3tY?t=34s" target="_blank" rel="noopener">Synchronoscope</a>, <a href="https://www.youtube.com/watch?v=sgBzQaH5pWY" target="_blank" rel="noopener">Sync to Grid</a></p>
+      <p class="t2" data-step="1"><a href="https://www.youtube.com/watch?v=xGQxSJmadm0" target="_blank" rel="noopener">Manual Synchronization</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each lamp sees the difference between the two voltages of its phase. If the frequencies differ slightly, the difference voltage swells and fades with <span class="tex">\Delta f</span>, and all three lamps become bright and dark together. Close the switch in the middle of the dark period.</p>
+    <p>If the lamps brighten one after the other, the phase sequence is wrong.</p>
+    <p>The lamp stays dark over a certain range of small voltages, so the moment is only approximate. Industry uses a synchroscope: its pointer shows the phase angle, and its direction of rotation shows whether the incoming machine is fast or slow. Modern plants use an automatic synchronizing relay, with a check relay that blocks a wrong closing.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronizing Lamps, live">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Synchronizing Lamps, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a07_sync_lamps.html?embed" title="Synchronizing Lamps" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Generator 1 (dark phasors) is the reference. Generator 2 (pale) drifts relative to it by the frequency difference. The dashed lines are the lamp voltages.</p>
+    <p>Try this:</p>
+    <ul>
+    <li>Set the difference to 0.05 Hz. The lamps blink slowly and there is plenty of time to close.</li>
+    <li>Set it to 0 Hz. The pointer stops, but the phase angle may be wrong for ever. A small difference is useful.</li>
+    <li>Change the voltage ratio. The lamps no longer go fully dark.</li>
+    <li>Choose the reversed sequence. The lamps light in turn, and at no moment are all three voltages zero.</li>
+    </ul>
+    <p>The panel turns green when all four conditions are met. The limits used here are 5 % voltage, 0.2 Hz and about 10°.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Grid Synchronization">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Grid Synchronization</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed video"><iframe data-src="https://www.youtube.com/embed/xGQxSJmadm0" title="Grid Synchronization" allowfullscreen></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3"><a href="https://share.icloud.com/photos/024yE309gsdv3Bloyfc3_PnUg" target="_blank" rel="noopener">Synchronization at Sarıyar Hydro Electric Power Station</a></p>
+      <p class="t3"><a href="https://share.icloud.com/photos/0b7QRY9wk1cXlY3yFnLVA4M7w" target="_blank" rel="noopener">Photos</a>, <a href="https://share.icloud.com/photos/0401h5ElFfgNO-dONfHVZzghg" target="_blank" rel="noopener">Photos</a>,</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same procedure takes place in a real hydro power station when a unit is brought to the grid. The operators open the water gates until the turbine is near rated speed, excite the field, match voltage and frequency, and watch the synchroscope. The breaker closes when the pointer reaches the twelve o'clock position.</p>
+    <p>After closing, the needle stands still. The grid now holds the machine in step, and opening the gate further no longer raises the speed. It raises the power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Grid Synchronization">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Grid Synchronization</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed video"><iframe data-src="https://www.youtube.com/embed/sgBzQaH5pWY" title="Grid Synchronization" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Watch for two things in a synchronization: the pointer or the lamps before closing, and the behaviour just after it. If the angle was good, almost nothing happens. If it was poor, you hear a thump: the rotor is pulled into position by a large torque and swings around the new angle before it settles.</p>
+    <p>Closing at <span class="tex">180°</span> is the worst case for the current. The full double voltage then acts on the internal impedances of the machine and the grid.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Generator Connected to Infinite Bus">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Synchronous Generator Connected to Infinite Bus</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <div class="callout" data-step="1">Infinite Bus ??</div>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://media-cldnry.s-nbcnews.com/image/upload/t_fit-560w,f_avif,q_auto:eco,dpr_2/streams/2012/August/120831/512213-120831-futuretech-autotram.jpg" alt="Synchronous Generator Connected to Infinite Bus" style="--w:100%"><a class="credit" href="https://media-cldnry.s-nbcnews.com/image/upload/t_fit-560w,f_avif,q_auto:eco,dpr_2/streams/2012/August/120831/512213-120831-futuretech-autotram.jpg" target="_blank" rel="noopener">media-cldnry.s-nbcnews.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A long bus is a joke about the word. In power engineering a bus is a common conductor to which many sources and loads are connected. An infinite bus is a grid so strong that one machine cannot change its voltage or its frequency. The next slide gives the definition.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Infinite Bus">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Infinite Bus</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_infinite_bus.svg" alt="Synchronous machine connected to an infinite bus through a transformer and lines" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">An electric source so large that voltage and frequency assumed to be constant independent of power flow</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The interconnected grid of a continent contains thousands of generators. A single machine is a drop in the sea. Whatever power it delivers, voltage and frequency at the bus stay the same.</p>
+    <p>In circuit terms the infinite bus is an ideal voltage source <span class="tex">V_\infty\angle 0°</span> with zero impedance and infinite inertia. The transformer and the lines between the machine and the bus can be added to <span class="tex">X_s</span> as series reactances.</p>
+    <p>With <span class="tex">V</span> and <span class="tex">f</span> fixed, the roles of the controls change. The valve no longer sets the speed but the active power. The field current no longer sets the voltage but the reactive power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Generator Connected to Infinite Bus">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Synchronous Generator Connected to Infinite Bus</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_bus_connection.svg" alt="Synchronous machine, synchronizing switch and three-phase mains" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Constant Terminal Voltage and Speed</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left part is the rotor with its adjustable field circuit, driven at the speed <span class="tex">n_s</span>. The middle part is the star-connected stator. The switch <span class="tex">S</span> is the synchronizing switch, and on its right are the mains.</p>
+    <p>Before closing, <span class="tex">V_{machine}</span> has to equal <span class="tex">V_{bus}</span> in size, frequency, phase and sequence. After closing, the two voltages are the same thing: the terminal voltage of the machine is held by the grid. The rotor is locked to the synchronous speed <span class="tex">n_s = 120f/p</span>, and only its angle can still change.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Generator Connected to Infinite Bus">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Synchronous Generator Connected to Infinite Bus</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A07_inf_bus_vf.svg" alt="Infinite bus: frequency does not depend on P, voltage does not depend on Q" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Constant Terminal Voltage and Speed</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two characteristics are horizontal lines. On the left the frequency stays constant for every active power, supplied or consumed. On the right the voltage stays constant for every reactive power.</p>
+    <p>Compare this with a single generator with a governor. Its frequency line falls with load (droop), and its voltage line falls if there is no regulator. An infinite bus is the limit of many such machines in parallel: their slopes combine to an almost flat line.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Generator Connected to Infinite Bus">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Synchronous Generator Connected to Infinite Bus</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout"><span class="tex">\vec{E_f} = \vec{V_t} \pm (R_a + j X_s)\vec{I_a}</span></div>
+      <p class="t1"><span class="tex">+</span>: Generating</p>
+      <p class="t1"><span class="tex">-</span>: Motoring</p>
+      <p class="t1"><span class="tex">V_t</span>: Constant (Infinite Bus)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltage equation is the same as before, but now <span class="tex">\vec{V}_t</span> is given by the grid.</p>
+    <ul>
+    <li><strong>Plus sign:</strong> generator, current counted out of the machine.</li>
+    <li><strong>Minus sign:</strong> motor, current counted into the machine.</li>
+    </ul>
+    <p>The unknowns have changed. In stand-alone operation the load impedance was given and we looked for <span class="tex">V_t</span>. Here <span class="tex">V_t</span> is known, the operator chooses the shaft power and the field current, and the current <span class="tex">\vec{I}_a</span> adjusts itself in size and angle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Generator Connected to Infinite Bus">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Synchronous Generator Connected to Infinite Bus</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Neglect <span class="tex">R_a</span> for simplicity</p>
+      <p class="t1">Constant Terminal Voltage</p>
+      <p class="t1">Let's Have a Look at the Phasor Diagram</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With <span class="tex">R_a = 0</span> the machine is a pure reactance between two voltages, and <span class="tex">\vec{V}_t</span> is a fixed arrow on the horizontal axis. Draw <span class="tex">\vec{E}_f</span>, connect the tips, and you have <span class="tex">jX_s\vec{I}_a</span>. Turn this line <span class="tex">90°</span> clockwise and divide it by <span class="tex">X_s</span> to get the current.</p>
+    <p>Two experiments follow: keep the field current constant and vary the shaft power, or keep the power constant and vary the field current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant Excitation, Variable Load (Circle Diagram)">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Constant Excitation, Variable Load (Circle Diagram)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">I_f</span> constant, <span class="tex">E_f</span> magnitude constant</p>
+      <p class="t1" data-step="1"><span class="tex">\vec{E_f} = \vec{V_t} + j X_s\vec{I_a}</span></p>
+      <p class="t1" data-step="2"><span class="tex">\vec{I_a} = \dfrac{\vec{E_f}-\vec{V_t}}{jX_s}</span></p>
+      <p class="t1" data-step="3"><a href="https://andymikeknight.github.io/machines/synchronous/sg_p_infinite_bus.html" target="_blank" rel="noopener">Animation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">I_f</span> is constant, so <span class="tex">|E_f|</span> is constant and the tip of <span class="tex">\vec{E}_f</span> moves on a circle around the origin. Opening the steam valve moves it to a larger <span class="tex">\delta</span>.</p>
+    <p>The current also moves on a circle. Split the last equation:</p>
+    <p><span class="tex d">\vec{I}_a = \frac{\vec{E}_f}{jX_s} - \frac{\vec{V}_t}{jX_s}</span></p>
+    <p>The second term is constant and gives the centre. The first has the constant length <span class="tex">E_f/X_s</span> and gives the radius.</p>
+    <p>The power factor changes along the way. With <span class="tex">E_f &gt; V_t</span> the generator supplies reactive power at light load. As <span class="tex">\delta</span> grows, <span class="tex">E_f\cos\delta</span> becomes smaller than <span class="tex">V_t</span> at some point, and the machine starts to absorb reactive power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant Power, Changing Excitation">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Constant Power, Changing Excitation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout" data-step="1">Power = <span data-step="2"><span class="tex">P = 3 V_t I_a cos (\theta)</span></span></div>
+      <p class="t1" data-step="3"><span class="tex">P</span>  constant, <span class="tex">V_t</span> constant</p>
+      <p class="t1" data-step="4"><span class="tex">I_a cos (\theta)</span> constant!</p>
+      <p class="t1" data-step="5">From geometry: <span class="tex">E_f sin (\delta) = X_s I_a cos (\theta)</span>  = Constant</p>
+      <p class="t1" data-step="6"><a href="https://andymikeknight.github.io/machines/synchronous/sg_p_infinite_bus.html" target="_blank" rel="noopener">Animation</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The steam valve is not touched, so <span class="tex">P</span> is constant. <span class="tex">V_t</span> is constant too. The equation <span class="tex">P = 3V_tI_a\cos\theta</span> then fixes the active part of the current, <span class="tex">I_a\cos\theta</span>.</p>
+    <p><strong>Click 5:</strong> the vertical height of the tip of <span class="tex">E_f</span> is <span class="tex">E_f\sin\delta</span>. The same height is the vertical part of <span class="tex">jX_sI_a</span>, which is <span class="tex">X_sI_a\cos\theta</span>. So the tip of <span class="tex">\vec{E}_f</span> moves on a horizontal line and the tip of <span class="tex">\vec{I}_a</span> on a vertical line.</p>
+    <p>More field current gives a longer <span class="tex">E_f</span>, a smaller <span class="tex">\delta</span> and a more lagging current for a generator. The field current moves reactive power only. A common mistake is to expect more active power from more excitation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Infinite Bus Operation, live">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Infinite Bus Operation, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a07_infinite_bus.html?embed" title="Infinite Bus Operation" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">V_t</span> and <span class="tex">X_s</span> are 1 per unit. The current arrow points out of the machine, so for a motor it turns to the left.</p>
+    <ul>
+    <li><strong>Vary the shaft power:</strong> the tip of <span class="tex">E_f</span> runs on its circle. The point on the right moves along <span class="tex">P = (E_fV_t/X_s)\sin\delta</span>. Negative power is motor operation.</li>
+    <li><strong>Vary the field current:</strong> <span class="tex">E_f</span> slides on the horizontal line of constant power, and the current on the vertical line. The whole sine curve on the right becomes higher or lower, while the operating point stays at the same height.</li>
+    </ul>
+    <p>Set <span class="tex">P = 1</span> and lower the excitation. At <span class="tex">E_f = 1</span> the angle reaches <span class="tex">90°</span>, and below this value the machine loses synchronism.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power of a Synchronous Machine">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Power of a Synchronous Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">We already showed: <span class="tex">E_f sin (\delta) = X_s I_a cos (\theta)</span></p>
+      <p class="t2" data-step="1">Note: We neglected <span class="tex">R_a</span></p>
+      <p class="t1" data-step="2">Write Power equation in terms of <span class="tex">E_f</span></p>
+      <div class="callout" data-step="3"><span class="tex">P = 3 V_t  I_a cos (\theta)</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>We look for the power in terms of the two voltages and the angle between them. The geometry gives</p>
+    <p><span class="tex d">I_a\cos\theta = \frac{E_f\sin\delta}{X_s}</span></p>
+    <p>Insert this into <span class="tex">P = 3V_tI_a\cos\theta</span>. The current and the power factor angle disappear together. The factor 3 counts the phases, so <span class="tex">V_t</span> and <span class="tex">E_f</span> are phase values.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power of a Synchronous Machine">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Power of a Synchronous Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">We already showed: <span class="tex">E_f sin (\delta) = X_s I_a cos (\theta)</span></p>
+      <p class="t2">Note: We neglected <span class="tex">R_a</span></p>
+      <p class="t1">Write Power equation in terms of <span class="tex">E_f</span></p>
+      <div class="callout"><span class="tex">P = \dfrac{3 V_t E_f sin(\delta)}{X_s}</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The result of the substitution:</p>
+    <p><span class="tex d">P = \frac{3V_tE_f\sin\delta}{X_s}</span></p>
+    <ul>
+    <li>Because <span class="tex">R_a</span> is neglected, the same power leaves the terminals and crosses the air gap.</li>
+    <li>If you use line-to-line values for both voltages, the factor 3 disappears: <span class="tex">P = V_{LL}E_{LL}\sin\delta/X_s</span>.</li>
+    <li>For small angles <span class="tex">\sin\delta \approx \delta</span> and the power is proportional to the angle, like a torsion spring between the rotor and the grid.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power of a Synchronous Machine">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Power of a Synchronous Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout"><span class="tex">P = \dfrac{3 V_t E_f sin(\delta)}{X_s}</span></div>
+      <p class="t1" data-step="1">What about Torque?</p>
+      <p class="t2" data-step="2">Neglect losses (core, copper etc)</p>
+      <div class="callout" data-step="2"><span class="tex">P = T \omega_s</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The torque follows from the power and the speed. All losses are neglected here, so the electrical power equals the mechanical power <span class="tex">T\omega_s</span>.</p>
+    <p><span class="tex">\omega_s</span> is the mechanical synchronous speed in rad/s, <span class="tex">\omega_s = 2\pi f/(p/2)</span>. For a 50 Hz machine with four poles it is 157 rad/s, not 314. Using the electrical angular frequency by mistake makes the torque too small by the factor <span class="tex">p/2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque of a Synchronous Machine">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Torque of a Synchronous Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout"><span class="tex">T = \dfrac{P}{\omega_s }</span></div>
+      <div class="callout"><span class="tex">T = \dfrac{3 V_t E_f sin(\delta)}{X_s \omega_s }</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Divide the power by the constant synchronous speed:</p>
+    <p><span class="tex d">T = \frac{3V_tE_f\sin\delta}{X_s\,\omega_s}</span></p>
+    <p>The speed is fixed by the grid, so power and torque have the same shape. The torque depends on the angle and not on the speed. This is a basic difference to the induction motor, where the torque needs a speed difference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque of a Synchronous Machine">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Torque of a Synchronous Machine</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Remember the previous weeks:</p>
+      <p class="t1" data-step="1"><span class="tex">T = T_{max} sin (\delta)</span></p>
+      <p class="t1" data-step="2"><span class="tex">T_{max} = \dfrac{3 V_t E_f}{X_s \omega_s }</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the first weeks we wrote <span class="tex">T = K\Phi_f\Phi_R\sin\delta</span> from the picture of two magnets. Now the same law appears from the circuit. Compare the terms: <span class="tex">E_f</span> is proportional to the field flux <span class="tex">\Phi_f</span>, <span class="tex">V_t</span> is proportional to the resultant flux <span class="tex">\Phi_R</span>, and</p>
+    <p><span class="tex d">T_{max} = \frac{3V_tE_f}{X_s\omega_s}</span></p>
+    <p>This is the pull-out torque. You can raise it with more field current or with a smaller synchronous reactance. A dip of the grid voltage lowers it in proportion.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque of a Synchronous Machine">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Torque of a Synchronous Machine</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1"><span class="tex">T_{max} = \dfrac{3 V_t E_f}{X_s \omega_s }</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/synchronous_load_angle.svg" alt="Torque of a Synchronous Machine" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Point <span class="tex">g</span> is a generator with positive <span class="tex">\delta</span>, point <span class="tex">m</span> a motor with negative <span class="tex">\delta</span>. <span class="tex">T_{max}</span> is the height of the sine curve and is reached at <span class="tex">\pm 90°</span>.</p>
+    <p>Machines run far below this limit, typically at an angle of 20 to 30 degrees at rated load. The remaining distance is the reserve for sudden load changes and voltage dips. At <span class="tex">\delta = 30°</span> the machine uses half of its pull-out torque, because <span class="tex">\sin 30° = 0.5</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generalized Power Transfer in AC Systems">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Generalized Power Transfer in AC Systems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1"><span class="tex">P = \dfrac{3 V_t E_f sin(\delta)}{X_s}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/ac_transmission.svg" alt="Generalized Power Transfer in AC Systems" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The formula does not need a machine. It holds for any two AC voltages of the same frequency joined by a reactance <span class="tex">X</span>:</p>
+    <p><span class="tex d">P = \frac{3V_1V_2}{X}\sin\delta</span></p>
+    <p>Here the reactance is the sum of the transformers and the line. System 1 sends power to system 2 when its voltage leads. Two consequences for transmission: a higher voltage raises the possible power with the square, and a long line with a large <span class="tex">X</span> has a low limit. That limit comes from stability and not from the heating of the conductors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generalized Power Transfer in AC Systems">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Generalized Power Transfer in AC Systems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">In Transmission Systems</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.hbjinyong.com/wp-content/uploads/2021/08/transmission-line-post.jpg" alt="Generalized Power Transfer in AC Systems" style="--w:1330px"><a class="credit" href="https://www.hbjinyong.com/wp-content/uploads/2021/08/transmission-line-post.jpg" target="_blank" rel="noopener">hbjinyong.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A high-voltage line is mostly inductive. For a line with 400 kV at both ends and a total reactance of 100 Ω, the largest power is <span class="tex">400^2/100 = 1600</span> MW. With a safe angle of <span class="tex">30°</span> it is 800 MW.</p>
+    <p>Engineers increase the capacity by adding parallel lines, by raising the voltage, or by placing series capacitors that cancel a part of <span class="tex">X</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generalized Power Transfer in AC Systems">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Generalized Power Transfer in AC Systems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">In Wireless Communication</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://cdn4.explainthatstuff.com/how-antennas-work.png" alt="Generalized Power Transfer in AC Systems" style="--w:1280px"><a class="credit" href="http://cdn4.explainthatstuff.com/how-antennas-work.png" target="_blank" rel="noopener">cdn4.explainthatstuff.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A transmitter makes an alternating current in one antenna. The wave travels to the second antenna and induces a voltage there. Power goes from the source that leads to the receiver that lags.</p>
+    <p>Read this as an analogy. The formula with <span class="tex">\sin\delta/X</span> holds for two sources linked by a reactance, for example two resonant coils that transfer power at a short distance. Far from an antenna the energy is radiated, and the received power follows other laws.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generalized Power Transfer in AC Systems">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Generalized Power Transfer in AC Systems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>In Wave Energy Converters</h3>
+      <p class="t3"><a href="https://www.youtube.com/watch?v=JYzocwUfpNg" target="_blank" rel="noopener">Pelamis WEC Operation</a>, <a href="https://www.youtube.com/watch?v=ziLtIbwFXB8" target="_blank" rel="noopener">Full Story</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.emec.org.uk/wp-content/uploads/2012/04/8T1Y3729-2.jpg" alt="Generalized Power Transfer in AC Systems" style="--w:100%"><a class="credit" href="https://www.emec.org.uk/wp-content/uploads/2012/04/8T1Y3729-2.jpg" target="_blank" rel="noopener">emec.org.uk</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The Pelamis wave energy converter is a chain of floating cylinders. The waves bend the joints, and hydraulic cylinders in the joints take energy from this motion.</p>
+    <p>The same phase idea applies to mechanical oscillations. Power is force times velocity, and its average depends on the phase angle between them. The controller sets the force of the hydraulics with the right phase to the wave, to extract as much power as possible. With a <span class="tex">90°</span> shift the average is zero, like reactive power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Flow">
+  <div class="sh"><div><div class="kicker"><b>Synchronous Machine Operating Modes</b></div><h2>Power Flow</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>DC Systems:</h3>
+      <p class="t1">Power flows from high potential to low potential</p>
+      <h3 data-step="1">AC Systems:</h3>
+      <p class="t1" data-step="1">Power flows from leading voltage source to lagging voltage source (sign of load angle, <span class="tex">\delta</span> determines the direction of power flow)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a DC system the voltage level decides: current flows from the higher to the lower potential.</p>
+    <p>In an AC system with reactances the angle decides. Active power flows from the leading to the lagging voltage, even when the leading voltage has the smaller magnitude. The magnitudes decide mainly over the reactive power, which flows from the higher to the lower voltage.</p>
+    <p>Example with <span class="tex">V_t = 1</span>, <span class="tex">E_f = 0.8</span>, <span class="tex">X_s = 1</span> and <span class="tex">\delta = 30°</span>: <span class="tex">P = 0.4</span> per unit flows out of the machine although <span class="tex">E_f</span> is smaller, and <span class="tex">Q = 0.8\cos 30° - 1 = -0.31</span> flows into it.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE362 · Synchronous Machine Operating Modes</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee362_synchronous_parallel_power.html">keysan.me/presentations/ee362_synchronous_parallel_power.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE362 Electromechanical Energy Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

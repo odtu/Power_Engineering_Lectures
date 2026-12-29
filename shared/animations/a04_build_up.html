@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shunt generator: the voltage builds itself up</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// per unit. E(i) is the magnetization curve at rated speed; Lf di/dt = V - Rf i, V = E at no load (Ra << Rf)
+const Er = .11, S = (i) => 1.02 * (1 - Math.exp(-Math.pow(i / .52, 1.75))) + .02 * i, E = (i, p) => p.n / 100 * (p.con === 'ok' ? Er + S(i) : Math.max(0, Er - S(i))), T = 12, TAU = .8;
+let RC = 0; for (let i = .15; i < .9; i += .001) RC = Math.max(RC, (Er + S(i)) / i);
+const run = (p, u) => { let i = 0; const R = p.r / 100; for (let s = 0; s < u; s += .01) i += .01 / TAU * (E(i, p) - R * i); return i; };
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { r: ['Field resistance R<sub>f</sub>', 70, 220, 1, 100, ' %'], n: ['Speed', 40, 120, 1, 100, ' %'], con: { label: 'Field connection', options: { ok: 'Correct', rev: 'Reversed' }, value: 'ok' } },
+  draw(g, t, p) {
+    const { C } = g, u = t % (T + 1.5), v = Math.min(u, T), i = run(p, v), e = E(i, p), R = p.r / 100, wt = -5 * t * p.n / 100;
+    // circuit
+    const xa = 90, xf = 300, y0 = 30, y1 = 215; g.line([[xa, y0], [440, y0]]); g.line([[xa, y1], [440, y1]]); g.line([[xa, y0], [xa, y1]]); g.line([[xf, y0], [xf, 48]]); g.line([[xf, 118], [xf, 132]]); g.line([[xf, 200], [xf, y1]]);
+    const z = []; for (let k = 0; k <= 12; k++) z.push([xf + (k === 0 || k === 12 ? 0 : k % 2 ? 9 : -9), 48 + 70 * k / 12]); g.line(z); for (let k = 0; k < 4; k++) g.arc(xf, 132 + 8.5 + 17 * k, 8.5, -Math.PI / 2, Math.PI / 2, C.ink, 2.5);
+    g.text('R_f', xf + 20, 84, { math: true, size: 22 }); g.text('field', xf + 20, 166, { size: 18 }); g.circle(440, y0, 5, '#fff', C.ink, 2); g.circle(440, y1, 5, '#fff', C.ink, 2); g.text('V', 458, 122, { math: true, size: 24, color: C.blue }); g.text('+', 458, 48, { size: 20, color: C.blue }); g.text('−', 458, 198, { size: 20, color: C.blue });
+    g.poly([[xa - 9, 72], [xa + 9, 72], [xa + 9, 174], [xa - 9, 174]], C.ink); g.circle(xa, 123, 40, '#fff', C.ink, 2.5); for (let k = 0; k < 3; k++) { const a = wt + k * Math.PI / 3; g.line([[xa - 26 * Math.cos(a), 123 - 26 * Math.sin(a)], [xa + 26 * Math.cos(a), 123 + 26 * Math.sin(a)]], C.light, 3); } g.text('E_a', xa + 50, 123, { math: true, size: 22, color: C.blue }); g.text('driven', 8, 200, { size: 17, color: C.grey });
+    const path = [[xa, 83], [xa, y0], [xf, y0], [xf, y1], [xa, y1], [xa, 163]]; this.q = (this.q || 0) + (t - (this.t0 || 0)) * 90 * i; this.t0 = t; if (i > .02) g.flow(path, this.q, C.red); g.text('I_f', 195, 52, { math: true, size: 22, color: C.red });
+    // voltage in time
+    const b = g.axes(60, 275, 380, 120, [0, T], [0, 1.3], 't', 'V'); let j = 0, pts = []; for (let s = 0; s <= v; s += .02) { pts.push(b.at(s, E(j, p))); for (let k = 0; k < 2; k++) j += .01 / TAU * (E(j, p) - R * j); } g.line(pts, C.blue, 3); b.dot(v, e, C.blue);
+    // magnetization curve and field line
+    const a = g.axes(560, 40, 390, 345, [0, 1.5], [0, 1.5], 'I_f', 'E_a'), top = Math.min(1.5, 1.45 / R); a.plot((q) => E(q, p), C.blue, 3); g.line([a.at(0, 0), a.at(top, R * top)], C.red, 2.6); const rc = RC * p.n / 100, tc = Math.min(1.5, 1.45 / rc); g.line([a.at(0, 0), a.at(tc, rc * tc)], C.grey, 1.6, [6, 5]);
+    if (e > R * i + .004) g.arrow(...a.at(i, R * i), ...a.at(i, e), C.green, 3.5); g.line([a.at(i, 0), a.at(i, R * i)], C.light, 1.4, [4, 4]); a.dot(i, e, C.blue); a.dot(i, R * i, C.red);
+    const lx = 760; g.line([[lx, 300], [lx + 22, 300]], C.blue, 3); g.text('magnetization curve', lx + 30, 300, { size: 17 }); g.line([[lx, 322], [lx + 22, 322]], C.red, 3); g.text('field line R_f I_f', lx + 30, 322, { size: 17 }); g.line([[lx, 344], [lx + 22, 344]], C.grey, 2, [6, 5]); g.text('critical resistance', lx + 30, 344, { size: 17 }); g.arrow(lx + 11, 375, lx + 11, 356, C.green, 3); g.text('surplus L_f di_f/dt', lx + 30, 366, { size: 17 });
+  },
+  info: (p) => { const i = run(p, 60), v = E(i, p), rc = RC * p.n; return `Critical resistance at this speed: <b>${rc.toFixed(0)} %</b>. ` + (p.con === 'rev' ? 'The field current cancels the residual flux: <b>no build-up</b>.' : v > .5 * p.n / 100 ? `R<sub>f</sub> is lower, so the voltage climbs to <b>${v.toFixed(2)} p.u.</b>, where curve and line cross.` : `R<sub>f</sub> is too high: the voltage stops near the residual value, <b>${v.toFixed(2)} p.u.</b>`); },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideal transformer under load</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, V1 = 230, N1 = 200, F = 50;
+const calc = (p) => { const N2 = p.N2, V2 = V1 * N2 / N1, I2 = p.load === 'open' ? 0 : V2 / p.R, I1 = I2 * N2 / N1; return { N2, V2, I2, I1, a: N1 / N2, phi: Math.SQRT2 * V1 / (TAU * F * N1) }; };
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { N2: ['Secondary turns N<sub>2</sub>', 40, 400, 20, 100, ''], load: { label: 'Load', options: { open: 'open', r: 'connected' }, value: 'r' }, R: ['Load R', 5, 100, 5, 10, ' Ω'] },
+  draw(g, t, p) {
+    const { C } = g, S = calc(p), wt = 1.5 * t, v = Math.sin(wt), ph = -Math.cos(wt), x = 170, y = 60, W = 230, H = 250, q = 48, y1 = 110, y2 = 270, i = S.I2 ? v : 0;
+    g.core3d(x, y, W, H, q);
+    const m = q / 2, P = [[x + m, y + H - m], [x + m, y + m], [x + W - m, y + m], [x + W - m, y + H - m], [x + m, y + H - m]]; g.line(P, C.blue, 1.4, [6, 5]); const f = ph * 6; g.arrow(x + W / 2 - f * 6, y + m, x + W / 2 + f * 6, y + m, C.blue, 1 + Math.abs(f)); g.text('Φ', x + W / 2 + 12, y - 34, { math: true, color: C.blue, align: 'center', size: 24 });
+    // windings: a current entering the upper terminal crosses the front to the right (left limb) or to the left (right limb)
+    const ys = (n) => Array.from({ length: n }, (_, k) => y1 + (y2 - y1) * k / n);
+    const n1 = 8, n2 = Math.max(2, Math.round(8 * S.N2 / N1)); 
+    const L = [[x - 5, y2], [60, y2], [60, y1], [x - 5, y1]], R = [[x + W, y1], [x + W + 115, y1], [x + W + 115, y2], [x + W + 28, y2]]; g.turns(x, x + q, ys(n1)); g.turns(x + W - q, x + W, ys(n2), { from: 'right' }); L[0][0] = x - 1; L[3][0] = x; g.line(L, C.orange, 3); g.line(p.load === 'open' ? R.slice(0, 2) : R, C.orange, 3); if (p.load === 'open') { g.line([[x + W + 115, y2], [x + W + 28, y2]], C.orange, 3); for (const z of [y1, y2]) g.circle(x + W + 115, z, 6, '#fff', C.orange, 2.4); }
+    if (i) { const s1 = Math.min(1, .25 + S.I1 / 40), s2 = Math.min(1, .25 + S.I2 / 40); g.flow(L, 1e4 - 45 * s1 * Math.cos(wt), C.red, 26, 4); g.flow(R, 1e4 - 45 * s2 * Math.cos(wt), C.red, 26, 4); }
+    g.circle(60, 190, 26, '#fff', C.ink, 2); g.ctx.beginPath(); for (let k = 0; k <= 30; k++) g.ctx[k ? 'lineTo' : 'moveTo'](46 + 28 * k / 30, 190 - 9 * Math.sin(TAU * k / 30)); g.ctx.strokeStyle = C.ink; g.ctx.lineWidth = 2; g.ctx.stroke(); g.text('v_1', 98, 190, { math: true, color: C.blue, size: 24 });
+    if (p.load !== 'open') { g.poly([[x + W + 104, 155], [x + W + 126, 155], [x + W + 126, 225], [x + W + 104, 225]], '#fff', C.ink, 2); g.text('R', x + W + 90, 190, { math: true, align: 'right', size: 22 }); } g.text('v_2', x + W + 136, 190, { math: true, color: C.blue, size: 24 });
+    g.circle(x - 22, y1 - 18, 5, C.ink); g.circle(x + W + 46, y1 - 18, 5, C.ink); g.text('N_1', x - 14, 294, { math: true, align: 'right', size: 22 }); g.text('N_2', x + W + 40, 294, { math: true, size: 22 }); if (S.I2) { g.text('i_1', 112, y1 - 18, { math: true, color: C.red, size: 22 }); g.text('i_2', x + W + 82, y1 - 18, { math: true, color: C.red, size: 22 }); }
+    // the two MMFs along the flux path
+    const k = 95 / 3000, F1 = N1 * S.I1 * Math.SQRT2 * i * k, h = Math.max(-68, Math.min(68, F1)), yc = 188; g.arrow(x + q + 50, yc + h / 2, x + q + 50, yc - h / 2, C.red, 5); g.arrow(x + W - q - 22, yc + h / 2, x + W - q - 22, yc - h / 2, C.red, 5); if (S.I2) g.text('N_1i_1', x + q + 52, yc + 56, { math: true, size: 17, align: 'center', color: C.red }); if (S.I2) g.text('N_2i_2', x + W - q - 25, yc + 56, { math: true, size: 17, align: 'center', color: C.red });
+    g.text(S.I2 ? 'The two MMFs push against each other around the core' : 'No load: no current in either winding', x + W / 2, y + H + 32, { size: 16, align: 'center' });
+    const u = wt % (2 * TAU), nV = 1.1 * Math.SQRT2 * Math.max(V1, S.V2), nI = 1.1 * Math.SQRT2 * Math.max(S.I1, S.I2, 1), A = g.axes(630, 40, 320, 100, [0, 2 * TAU], [-1, 1], 'ωt'), B = g.axes(630, 175, 320, 100, [0, 2 * TAU], [-1, 1], 'ωt'), D = g.axes(630, 310, 320, 85, [0, 2 * TAU], [-1.2, 1.2], 'ωt');
+    const pl = (X, a, c, fn = Math.sin, d) => { X.plot((z) => a * fn(z), c, 2.6); X.dot(u, a * fn(u), c); }; pl(A, V1 * Math.SQRT2 / nV, C.blue); pl(A, S.V2 * Math.SQRT2 / nV, '#6f9be0'); pl(B, S.I1 * Math.SQRT2 / nI, C.red); pl(B, S.I2 * Math.SQRT2 / nI, C.orange); pl(D, 1, C.blue, (z) => -Math.cos(z)); for (const X of [A, B, D]) X.cursor(u);
+    g.text('v_1', 598, 70, { math: true, color: C.blue, align: 'center' }); g.text('v_2', 598, 110, { math: true, color: '#6f9be0', align: 'center' }); g.text('i_1', 598, 205, { math: true, color: C.red, align: 'center' }); g.text('i_2', 598, 245, { math: true, color: C.orange, align: 'center' }); g.text('Φ', 598, 352, { math: true, color: C.blue, align: 'center' });
+  },
+  info(p) { const S = calc(p); return `a = ${S.a.toFixed(2)} &nbsp; V<sub>2</sub> = <b>${S.V2.toFixed(0)} V</b> &nbsp; I<sub>2</sub> = <b>${S.I2.toFixed(1)} A</b> &nbsp; I<sub>1</sub> = <b>${S.I1.toFixed(2)} A</b> &nbsp; Φ<sub>max</sub> = <b>${(S.phi * 1000).toFixed(2)} mWb</b>, the same with and without load &nbsp; ${S.I2 ? `source sees a²R = <b>${(S.a ** 2 * p.R).toFixed(0)} Ω</b>` : 'source sees an open circuit'}`; },
+});
+</script>
+</body>
+</html>

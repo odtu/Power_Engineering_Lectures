@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active filter: the grid sees a sine wave</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, A1 = 2 * Math.sqrt(3) / Math.PI;                 // fundamental of a 120° current block of height 1
+const wrap = (x) => ((x % TAU) + TAU) % TAU;
+function cur(p) {
+  const al = p.al * Math.PI / 180, iR = (x) => { const u = wrap(x - al); return u > Math.PI / 6 && u < 5 * Math.PI / 6 ? 1 : u > 7 * Math.PI / 6 && u < 11 * Math.PI / 6 ? -1 : 0; };
+  const iS = p.mode === 'off' ? iR : p.mode === 'h' ? (x) => A1 * Math.sin(x - al) : (x) => A1 * Math.cos(al) * Math.sin(x);
+  return { iR, iS, iF: (x) => iS(x) - iR(x) };
+}
+const stats = (p) => { const { iS, iF } = cur(p), N = 3600; let s = 0, f = 0, w = 0, a = 0, b = 0; for (let k = 0; k < N; k++) { const x = (k + 0.5) / N * TAU, i = iS(x); s += i * i / N; f += iF(x) ** 2 / N; w += i * Math.sin(x) / N; a += 2 * i * Math.sin(x) / N; b += 2 * i * Math.cos(x) / N; } const i1 = (a * a + b * b) / 2; return { thd: Math.sqrt(Math.max(0, s / i1 - 1)), pf: w * Math.SQRT2 / Math.sqrt(s), f: Math.sqrt(f) / Math.sqrt(2 / 3) }; };
+Anim({
+  w: 1000, h: 440, speed: 0.9,
+  controls: { mode: { label: 'Active filter', options: { off: 'Off', h: 'Harmonics only', all: 'Harmonics and reactive power' }, value: 'all' }, al: ['Firing angle α', 0, 75, 1, 30, '°'] },
+  draw(g, t, p) {
+    const { C } = g, c = cur(p), x = wrap(t), y = 110, ph = 50 * t;
+    // one-line diagram, arrows show the momentary current of phase a
+    g.poly([[20, 70], [100, 70], [100, 150], [20, 150]], '#fff', C.ink, 2.2); g.text('Grid', 60, y, { align: 'center' }); g.poly([[320, 70], [430, 70], [430, 150], [320, 150]], '#fff', C.ink, 2.2); g.text('Controlled', 375, y - 12, { align: 'center' }); g.text('rectifier', 375, y + 12, { align: 'center' });
+    g.poly([[145, 290], [275, 290], [275, 360], [145, 360]], p.mode === 'off' ? C.soft : '#e3f1e4', C.ink, 2.2); g.text('Active filter', 210, 325, { align: 'center', color: p.mode === 'off' ? C.grey : C.ink });
+    g.line([[100, y], [320, y]], C.ink, 2); g.line([[210, y], [210, 290]], C.ink, 2); g.circle(210, y, 5, C.ink);
+    const bar = (cx, cy, v, col, name, vert) => { const L = 62 * v; vert ? g.arrow(cx, cy - L / 2, cx, cy + L / 2, col, 6) : g.arrow(cx - L / 2, cy, cx + L / 2, cy, col, 6); };
+    bar(155, y - 26, c.iS(x), C.red); g.text('i_S', 155, y + 26, { math: true, color: C.red, align: 'center', size: 24 }); bar(265, y - 26, c.iR(x), C.ink); g.text('i_R', 265, y + 26, { math: true, align: 'center', size: 24 }); if (p.mode !== 'off') bar(240, 205, c.iF(x), C.green, '', true); g.text('i_F', 188, 205, { math: true, color: C.green, align: 'right', size: 24 });
+    g.text('At the node: i_S = i_R + i_F', 225, 400, { math: true, align: 'center', size: 23 });
+    // waveforms
+    const rows = [[c.iR, C.ink, 'i_R', 40], [c.iF, C.green, 'i_F', 178], [c.iS, C.red, 'i_S', 316]];
+    rows.forEach(([f, col, n, top], k) => { const a = g.axes(530, top, 420, 96, [0, 2 * TAU], [-1.2, 1.2], k === 2 ? 'ωt' : '', n), at = (z) => f(z); a.plot((z) => 1.1 * Math.sin(z), C.light, 1.6); a.plot(at, col, 3, 0, 2 * TAU, 1600); a.cursor(x); a.dot(x, f(x), col); if (k < 2) g.text(k ? '=' : '+', 500, top + 118, { size: 26, align: 'center' }); });
+    g.text('grey: phase voltage', 950, 22, { size: 15, color: C.grey, align: 'right' });
+  },
+  info: (p) => { const s = stats(p); return `Grid current THD = <b>${(100 * s.thd).toFixed(0)} %</b>, power factor = <b>${s.pf.toFixed(2)}</b>, filter current = <b>${(100 * s.f).toFixed(0)} %</b> of the rectifier current (rms)`; },
+});
+</script>
+</body>
+</html>

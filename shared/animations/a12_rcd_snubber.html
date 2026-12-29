@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCD snubber: where the load current goes</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const V = 400, TF = 0.2, T1 = 0.6, T2 = 2.6, TE = 5;            // volts, fall time, turn-off, turn-on, end (µs)
+let key = '', s = null;
+function solve(I, C, Rs) {                                       // C in nF, t in µs: dv/dt = 1000 i / C  (V/µs)
+  const N = 5000, h = TE / N, v = [], iq = [], ic = [], id = []; let vc = 0, vq = 0, eq = 0, er = 0;
+  for (let k = 0; k <= N; k++) {
+    const t = k * h; let q, c, d = 0;
+    if (t < T1) { q = I; c = 0; vq = 0; }
+    else if (t < T2) { q = Math.max(0, I * (1 - (t - T1) / TF)); c = I - q; if (vc >= V) { vc = V; d = c; c = 0; } else vc = Math.min(V, vc + 1000 * c / C * h); vq = vc; }
+    else { c = -vc / Rs; q = I - c; er += vc * vc / Rs * h; vc += 1000 * c / C * h; vq = 0; }
+    eq += vq * q * h; v.push(vq); iq.push(q); ic.push(c); id.push(d);
+  }
+  return { N, v, iq, ic, id, eq, er, hard: V * I * TF / 2, cap: C * V * V / 2000 };
+}
+const get = (p) => { const k = [p.I, p.C, p.R].join(); if (k !== key) { key = k; s = solve(p.I, p.C, p.R); } return s; };
+Anim({
+  w: 1000, h: 440,
+  controls: { C: ['C', 1, 20, 0.5, 10, ' nF'], R: ['R', 10, 100, 5, 40, ' Ω'], I: ['Load current I', 5, 30, 1, 20, ' A'] },
+  draw(g, t, p) {
+    const { C } = g, q = get(p), u = (t * 0.45) % (TE + 0.4), tt = Math.min(u, TE), k = Math.round(tt / TE * q.N), iq = q.iq[k], ic = q.ic[k], id = q.id[k], on = tt < T1 || tt >= T2, ph = 70 * t;
+    const xv = 50, xq = 200, xd = 290, xr = 370, yt = 30, yl = 150, ys = 190, ym = 280, yb = 410, W = C.ink;
+    const L = (pts, c = W, w = 2.4) => g.line(pts, c, w), res = (x, a, b, c) => { const m = (a + b) / 2, z = [[x, a], [x, m - 24]]; for (let i = 0; i < 6; i++) z.push([x + (i % 2 ? 8 : -8), m - 20 + 8 * i]); z.push([x, m + 24], [x, b]); L(z, c); };
+    const dio = (x, a, b, up, c) => { const m = (a + b) / 2, d = up ? -1 : 1; L([[x, a], [x, b]], c); g.poly([[x - 11, m - 9 * d], [x + 11, m - 9 * d], [x, m + 9 * d]], '#fff', c, 2.4); L([[x - 11, m + 9 * d], [x + 11, m + 9 * d]], c); };
+    // circuit
+    L([[xv, 190], [xv, yt], [xd, yt]]); L([[xv, 250], [xv, yb], [xd, yb]]); g.circle(xv, 220, 26, '#fff', W, 2.4); g.text('+', xv, 209, { align: 'center' }); g.text('−', xv, 230, { align: 'center' }); g.text('V', xv - 34, 200, { math: true, align: 'right', size: 22 });
+    L([[xq, yt], [xq, 58]]); g.ctx.beginPath(); for (let i = 0; i < 4; i++) g.ctx.arc(xq, 66 + 16 * i, 8, -Math.PI / 2, Math.PI / 2); g.ctx.strokeStyle = W; g.ctx.lineWidth = 2.4; g.ctx.stroke(); L([[xq, 122], [xq, ys], [xq, 285]]); L([[xq, 325], [xq, yb]]);
+    dio(xd, yt, yl, true, id > 0.2 ? C.orange : W); L([[xd, yl], [xq, yl]]); g.text('D_f', xd + 20, 90, { math: true });
+    L([[xq, ys], [xr, ys]], C.blue); dio(xd, ys, ym, false, C.blue); res(xr, ys, ym, C.blue); L([[xr, ym], [xd, ym], [xd, 340]], C.blue); L([[xd - 18, 340], [xd + 18, 340]], C.blue, 3.4); L([[xd - 18, 350], [xd + 18, 350]], C.blue, 3.4); L([[xd, 350], [xd, yb]], C.blue); L([[xd, yb], [xq, yb]], C.blue);
+    g.text('D', xd - 18, 235, { math: true, align: 'right', color: C.blue }); g.text('R', xr + 16, 235, { math: true, color: C.blue }); g.text('C', xd + 26, 345, { math: true, color: C.blue }); g.text(q.v[k] > 0 || on ? '' : '', 0, 0);
+    // switch, closed or open
+    g.circle(xq, 285, 4, W); g.circle(xq, 325, 4, W); L([[xq, 325], [on ? xq : xq - 24, 288]], on ? C.green : C.red, 4); g.text('Q ' + (on ? 'on' : 'off'), xq - 34, 306, { align: 'right', color: on ? C.green : C.red, bold: true });
+    g.text('I', xq - 22, 90, { math: true, align: 'right', color: C.red, size: 22 }); g.arrow(xq - 14, 72, xq - 14, 112, C.red, 2.6);
+    // current paths
+    const src = [[xq, yb], [xv, yb], [xv, 250]], back = [[xv, 190], [xv, yt], [xq, yt], [xq, 122]];
+    if (id > 0.2) g.flow([[xq, yt], [xq, yl], [xd, yl], [xd, yt], [xq, yt]], ph, C.red);
+    if (iq > 0.3 || ic > 0.3) { g.flow(back, ph, C.red); g.flow(src, ph, C.red); g.flow([[xq, 122], [xq, ys]], ph, C.red); }
+    if (iq > 0.3) g.flow([[xq, ys], [xq, 285], [xq, 325], [xq, yb]], ph, C.red, 26, 2 + 2.6 * Math.min(1.3, iq / p.I));
+    if (ic > 0.3) g.flow([[xq, ys], [xd, ys], [xd, ym], [xd, 340]], ph, C.blue, 26, 2 + 2.6 * ic / p.I), g.flow([[xd, 350], [xd, yb], [xq, yb]], ph, C.blue, 26, 2 + 2.6 * ic / p.I);
+    if (ic < -0.1) g.flow([[xd, 340], [xd, ym], [xr, ym], [xr, ys], [xq, ys]], ph, C.blue, 26, 3.4), g.flow([[xq, yb], [xd, yb], [xd, 350]], ph, C.blue, 26, 3.4);
+    const msg = tt < T1 ? 'Q carries the load current. C is empty.' : tt < T2 ? (id > 0.2 ? 'C is full: I freewheels in D_f.' : 'I moves from Q through D into C: the voltage rises slowly.') : q.ic[k] < -0.1 ? 'Q is on: C empties through R and Q.' : 'C is empty and ready for the next turn-off.';
+    g.text(msg, 480, 18, { size: 20, bold: true });
+    // waveforms
+    const a = g.axes(520, 62, 430, 125, [0, TE], [0, 440], 't', 'v_Q'), P = p.I + V / p.R, b = g.axes(520, 248, 430, 150, [0, TE], [-Math.max(V / p.R, 0.2 * p.I), P * 1.05], 't', 'i'), at = (r) => (x) => r[Math.round(x / TE * q.N)];
+    a.plot((x) => (x < T1 || x >= T2 ? 0 : V), C.light, 2, 0, TE, 1500); a.plot(at(q.v), C.blue, 3, 0, TE, 1500); g.text('400 V', a.X(TE), a.Y(V), { size: 15, align: 'right' }); g.line([a.at(0, V), a.at(TE - 0.7, V)], C.light, 1.2, [4, 4]); g.text('grey: without snubber', a.X(TE), a.Y(V) + 22, { size: 15, align: 'right', color: C.grey });
+    b.plot(at(q.ic), C.blue, 2.4, 0, TE, 1500); b.plot(at(q.iq), C.red, 3, 0, TE, 1500); g.text('i_Q', b.X(0.15), b.Y(p.I) - 16, { math: true, color: C.red }); g.text('i_C', b.X(T1 + 0.36), b.Y(p.I) - 16, { math: true, color: C.blue });
+    [a, b].forEach((z) => { z.cursor(tt); }); b.tick(T1, ''); b.tick(T2, ''); a.tick(T1, 'turn-off'); a.tick(T2, 'turn-on'); a.dot(tt, q.v[k], C.blue); b.dot(tt, iq, C.red); b.dot(tt, ic, C.blue); g.text('µs', 975, a.Y(0) + 34, { size: 14, color: C.grey, align: 'center' });
+  },
+  info: (p) => { const q = get(p); return `Turn-off loss in Q: <b>${q.eq.toFixed(0)} µJ</b> (without snubber ${q.hard.toFixed(0)} µJ). Loss in R: ½CV² = <b>${q.cap.toFixed(0)} µJ</b> per cycle, whatever R is. Peak extra current in Q: V/R = <b>${(V / p.R).toFixed(0)} A</b>. Minimum on-time ≈ 3RC = <b>${(3 * p.R * p.C / 1000).toFixed(1)} µs</b>`; },
+});
+</script>
+</body>
+</html>

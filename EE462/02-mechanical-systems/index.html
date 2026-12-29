@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Systems — EE462</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE462" data-cname="Utilization of Electric Energy" data-topic="Mechanical Systems" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE462</div>
+    <div class="cname">Utilization of Electric Energy</div>
+    <div class="topic">Mechanical Systems</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee462">keysan.me/ee462</a></span></div>
+</section>
+
+<section class="slide" data-title="Linear Motion">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Linear Motion</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">\vec{f} = m \dfrac{d\vec{v}}{dt}</span></p>
+      <p class="t2" data-step="2">It is more common to use "u" in mechanical systems</p>
+      <p class="t2" data-step="2"><span class="tex">u = \dfrac{dx}{dt}</span>, <span class="tex">a = \dfrac{du}{dt}</span></p>
+      <p class="t2" data-step="2"><span class="tex">f_{elec} - f_{mech} = m \dfrac{du}{dt}</span></p>
+      <p class="t2" data-step="3">Stored energy: <span class="tex">W = \dfrac{1}{2}m u^2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Newton's law describes every linear motion: the force that is left over accelerates the mass.</p>
+    <p><strong>Click 2.</strong> We write <span class="tex">u</span> for the speed, because <span class="tex">v</span> is already the voltage. The motor force <span class="tex">f_{elec}</span> acts forwards, the load force <span class="tex">f_{mech}</span> against it. If both are equal, the speed is constant, not zero. This is a usual mistake: a constant speed needs a force only to overcome the load.</p>
+    <p><strong>Click 3.</strong> The kinetic energy grows with the square of the speed. A car of 1500 kg at 100 km/h (27.8 m/s) stores <span class="tex">\frac12\cdot1500\cdot27.8^2=579</span> kJ. A regenerative brake can recover a large part of it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Rotational Motion">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Rotational Motion</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">\vec{T} = J \dfrac{d\vec{\omega}}{dt}</span></p>
+      <p class="t2" data-step="2"><span class="tex">\omega= \dfrac{d \theta}{dt}</span></p>
+      <p class="t2" data-step="2"><span class="tex">T_{elec} - T_{mech} = J \dfrac{d \omega }{dt}</span></p>
+      <p class="t2" data-step="3">Stored energy: <span class="tex">W = \dfrac{1}{2}J \omega^2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Rotation follows the same law with other names: force becomes torque, mass becomes moment of inertia, speed becomes angular speed.</p>
+    <p><strong>Click 2.</strong> This equation of motion is the most important one of the course:
+    <span class="tex d">T_{elec}-T_{mech}=J\frac{d\omega}{dt}</span></p>
+    <p>It answers most questions about a drive. How long does the start take? With a constant torque difference, <span class="tex">t=J\omega/(T_{elec}-T_{mech})</span>. Example: <span class="tex">J=0.1</span> kg·m², 157 rad/s and 20 N·m of extra torque give 0.79 s.</p>
+    <p><strong>Click 3.</strong> Always insert <span class="tex">\omega</span> in rad/s, both here and in <span class="tex">P=T\omega</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Moment of Inertia">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Moment of Inertia</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">What is its unit? <span data-step="2">: <span class="tex">kg m^2</span></span></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img src="https://ichef.bbci.co.uk/news/640/cpsprodpb/5E90/production/_85580242_85580241.jpg" alt="Moment of Inertia" style="--w:1216px"><a class="credit" href="http://ichef.bbci.co.uk/news/640/cpsprodpb/5E90/production/_85580242_85580241.jpg" target="_blank" rel="noopener">ichef.bbci.co.uk</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The moment of inertia tells how difficult it is to change a rotation: <span class="tex">J=\int r^2\,dm</span>. Its unit follows from the integral: kg·m².</p>
+    <p>The distance counts twice. A mass at twice the radius contributes four times as much.</p>
+    <p>The rope walker uses this. The long pole has most of its mass far from his body, so his total inertia is large. When he starts to tilt, a small torque from gravity turns him only slowly, and he has time to correct it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Importance of Inertia in Drive Systems">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Importance of Inertia in Drive Systems</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1"><a href="https://www.youtube.com/watch?v=nFQ64a_cGXg" target="_blank" rel="noopener">Old Diesel Engine</a></p>
+      <p class="t1" data-step="1"><a href="https://www.youtube.com/watch?v=iPyvKOWl7PY" target="_blank" rel="noopener">Engine Start</a></p>
+      <p class="t1" data-step="2">Flywheel store kinetic energy, reduce speed ripples</p>
+      <p class="t1" data-step="3">Reduces the dynamic performance of the drive</p>
+      <p class="t1" data-step="4">Large energy to dissipate in dynamic braking</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Inertia can help or disturb.</p>
+    <ul>
+    <li>An old one-cylinder diesel engine gives one power stroke in two turns. The <strong>flywheel</strong> takes energy during the stroke and gives it back during the rest, so the speed stays nearly constant: <span class="tex">\Delta W=J\,\omega\,\Delta\omega</span>. A larger <span class="tex">J</span> gives a smaller speed ripple.</li>
+    <li>For a servo drive a large <span class="tex">J</span> is a <strong>disadvantage</strong>. The acceleration <span class="tex">T/J</span> becomes small and the drive reacts slowly.</li>
+    <li>When the drive stops, the stored energy <span class="tex">\frac12J\omega^2</span> must go somewhere: into a resistor (dynamic braking), or back to the grid or battery (regeneration).</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is the most common shape in electric motors?">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>What is the most common shape in electric motors?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Cylinder</h3>
+      <p class="t2" data-step="2">What is the inertia of a solid cylinder?</p>
+      <p class="t1" data-step="3"><span class="tex">J = \rho \dfrac{\pi}{2} R^4 L</span></p>
+      <p class="t1" data-step="4"><span class="tex">J = \dfrac{1}{2}M R^2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Almost all rotors are cylinders, because the air gap must be the same all around.</p>
+    <p><strong>Click 3.</strong> Divide the cylinder into thin tubes with the radius <span class="tex">r</span> and the thickness <span class="tex">dr</span>. Each has the mass <span class="tex">\rho\,2\pi rL\,dr</span>:
+    <span class="tex d">J=\int_0^R r^2\,\rho\,2\pi rL\,dr=\rho\frac{\pi}{2}R^4L</span></p>
+    <p><strong>Click 4.</strong> With <span class="tex">M=\rho\pi R^2L</span> this becomes <span class="tex">\frac12MR^2</span>.</p>
+    <p>A steel rotor with <span class="tex">R=5</span> cm and <span class="tex">L=15</span> cm has <span class="tex">M=9.2</span> kg and <span class="tex">J=0.0116</span> kg·m². Double the radius and <span class="tex">J</span> grows by a factor of 16, while the torque grows only by 4. Fast servo motors are therefore long and thin.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Rotational Inertia of Different Shapes">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Rotational Inertia of Different Shapes</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_inertia_shapes.svg" alt="Moments of inertia of rods, cylinders, spheres and plates" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All formulas have the form <span class="tex">J=k\,M\,R^2</span> (or <span class="tex">L^2</span>). The factor <span class="tex">k</span> tells where the mass is.</p>
+    <ul>
+    <li><strong>Thin ring</strong>: all the mass is at the radius <span class="tex">R</span>, so <span class="tex">k=1</span>, the largest possible value.</li>
+    <li><strong>Solid cylinder</strong>: <span class="tex">k=\frac12</span>, because much of the mass is near the axis.</li>
+    <li><strong>Solid sphere</strong>: <span class="tex">k=\frac25</span>. <strong>Hollow shell</strong>: <span class="tex">k=\frac23</span>.</li>
+    <li><strong>Rod</strong>: <span class="tex">\frac{1}{12}ML^2</span> about the centre, but <span class="tex">\frac13ML^2</span> about the end, four times as much.</li>
+    </ul>
+    <p>The two rods show that <span class="tex">J</span> belongs to a body <em>and</em> an axis. The parallel-axis theorem connects them: <span class="tex">J=J_{centre}+Md^2=\frac{1}{12}ML^2+M\left(\frac L2\right)^2=\frac13ML^2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Comparison of Different Shapes">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Comparison of Different Shapes</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://i.imgur.com/gsI96Gh.gif" alt="Comparison of Different Shapes" style="--w:1140px"><a class="credit" href="http://i.imgur.com/gsI96Gh.gif" target="_blank" rel="noopener">i.imgur.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All bodies start together, but they do not arrive together. The potential energy <span class="tex">Mgh</span> is divided between the forward motion and the rotation:
+    <span class="tex d">Mgh=\tfrac12Mv^2+\tfrac12J\omega^2 \quad\Rightarrow\quad a=\frac{g\sin\theta}{1+k}</span></p>
+    <p>Mass and radius cancel; only the factor <span class="tex">k</span> of the previous slide counts. The order at the bottom is:</p>
+    <ol>
+    <li>the sliding cube without friction (<span class="tex">k=0</span>),</li>
+    <li>the solid sphere (<span class="tex">k=0.4</span>),</li>
+    <li>the solid cylinder (<span class="tex">k=0.5</span>),</li>
+    <li>the hollow sphere (<span class="tex">k=0.67</span>),</li>
+    <li>the ring (<span class="tex">k=1</span>).</li>
+    </ol>
+    <p>The ring is the slowest because half of its energy goes into the rotation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Analogy between mechanical &amp; electrical systems">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Analogy between mechanical &amp; electrical systems</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://transmissionlinespeakers.com/wp-content/uploads/2020/04/analogies-table.jpg" alt="Analogy between mechanical &amp; electrical systems" style="--w:100%"><a class="credit" href="https://transmissionlinespeakers.com/wp-content/uploads/2020/04/analogies-table.jpg" target="_blank" rel="noopener">transmissionlinespeakers.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Mechanical and electrical systems follow the same differential equations, so each mechanical element has an electrical partner. There are two ways to choose the partners.</p>
+    <ul>
+    <li><strong>Mobility analogy</strong>: force ↔ current, speed ↔ voltage. The damper is a resistor, the spring an inductor, the mass a capacitor.</li>
+    <li><strong>Impedance analogy</strong>: force ↔ voltage, speed ↔ current. The damper is a resistor, the spring a capacitor, the mass an inductor.</li>
+    </ul>
+    <p>The arrows in the drawings show which quantity goes <em>through</em> the element and which lies <em>across</em> it. The mobility analogy keeps the shape of the system: parts that move with the same speed become elements at the same node. The equivalent circuit of the motor shaft uses it. Never mix the two.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Analogy between mechanical &amp; electrical systems">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Analogy between mechanical &amp; electrical systems</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_analogy.svg" alt="Mass, spring and damper beside the series RLC circuit, with both equations" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.youtube.com/watch?v=AIrJlHu-XL8" target="_blank" rel="noopener">Mechanical-Electrical Analogy Explained</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left system has a mass with a spring and a damper, the right one is a series RLC circuit. The equations have the same form.</p>
+    <p><span class="tex d">F=M\frac{d^2x}{dt^2}+B\frac{dx}{dt}+Kx\qquad V=L\frac{di}{dt}+Ri+\frac1C\int i\,dt</span></p>
+    <p>Replace <span class="tex">dx/dt</span> by the speed and compare term by term: <span class="tex">F\leftrightarrow V</span>, <span class="tex">M\leftrightarrow L</span>, <span class="tex">B\leftrightarrow R</span>, <span class="tex">K\leftrightarrow 1/C</span>. This is the impedance analogy of the previous table.</p>
+    <p>All results for the RLC circuit can be used at once. The resonance <span class="tex">\omega_0=\dfrac{1}{\sqrt{LC}}</span> becomes <span class="tex">\omega_0=\sqrt{\dfrac{K}{M}}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Motor with Load Inertia">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Motor with Load Inertia</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/load_inertia.svg" alt="Motor with Load Inertia" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Motor and load are two rotating masses, connected by a shaft. The motor develops <span class="tex">T_{em}</span> in the direction of rotation, the load torque <span class="tex">T_L</span> acts against it, and the shaft transmits <span class="tex">T_{shaft}</span>.</p>
+    <p>If the shaft is <strong>rigid</strong>, both sides have the same speed and
+    <span class="tex d">T_{em}-T_L=(J_m+J_L)\frac{d\omega}{dt}</span></p>
+    <p>A real shaft is <strong>elastic</strong>. It twists by an angle proportional to its torque: <span class="tex">T_{shaft}=K(\theta_m-\theta_L)</span>. Then <span class="tex">\omega_m</span> and <span class="tex">\omega_L</span> can differ for short times, and the system can oscillate. The next slide gives the circuit for this case.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Motor with Shaft: Equivalent Circuit">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Motor with Shaft: Equivalent Circuit</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/load_inertia_equivalent.svg" alt="Motor with Shaft: Equivalent Circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://en.wikipedia.org/wiki/Electronic_filter" target="_blank" rel="noopener">Low-pass Pi Filter</a></p>
+      <p class="t2"><a href="http://www.kb6nu.com/tag/pi-network/" target="_blank" rel="noopener">Pi-Section Filters</a></p>
+      <p class="t2"><a href="https://www.mathworks.com/help/physmod/sps/powersys/ref/mechanicalshaft.html" target="_blank" rel="noopener">Modelling Shaft Stiffness in Simulink</a></p>
+      <p class="t2"><a href="http://lpsa.swarthmore.edu/Systems/MechRotating/RotMechSysElem.html" target="_blank" rel="noopener">Stiffness Animation</a>, <a href="https://www.youtube.com/watch?v=mfJejgODr3E" target="_blank" rel="noopener">Drag Race</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here torque is the current and speed is the voltage (mobility analogy). Follow the path of the motor torque: a part accelerates the motor and flows into <span class="tex">J_m</span>, the rest, <span class="tex">T_{sh}</span>, goes through the shaft.</p>
+    <p>The nodes give the equations of motion:
+    <span class="tex d">T_{em}=J_m\frac{d\omega_m}{dt}+T_{sh}\qquad T_{sh}=J_\ell\frac{d\omega_\ell}{dt}+B\omega_\ell+T_\ell</span></p>
+    <p>and the inductor <span class="tex">1/K</span> gives the shaft: <span class="tex">\omega_m-\omega_\ell=\dfrac1K\dfrac{dT_{sh}}{dt}</span>.</p>
+    <p>The circuit is a π-section low-pass filter. Fast torque pulsations of the motor do not reach the load; slow changes pass. Near the resonance of <span class="tex">J_m</span>, <span class="tex">1/K</span> and <span class="tex">J_\ell</span> the filter amplifies instead. A stiff shaft (large <span class="tex">K</span>) is a small inductance and moves the resonance to a higher frequency.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Reading Materials">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Reading Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><a href="https://en.wikipedia.org/wiki/Mechanical-electrical_analogies" target="_blank" rel="noopener">Mechanical-electrical analogies</a></p>
+      <p class="t2"><a href="http://web.mit.edu/2.14/www/Handouts/OnePorts.pdf" target="_blank" rel="noopener">One-Port Elements</a></p>
+      <p class="t2"><a href="https://www.tutorialspoint.com/control_systems/control_systems_electrical_analogies_mechanical.htm" target="_blank" rel="noopener">Electrical Analogies of Mechanical Systems</a></p>
+      <p class="t2"><a href="http://www.vias.org/matsch_capmag/matsch_caps_magnetics_chap1_20.html" target="_blank" rel="noopener">Mechanical and Electrical Analogies</a></p>
+      <p class="t2"><a href="https://www.slideshare.net/JARossiter/system-modelling-1st-order-models" target="_blank" rel="noopener">First order mechanical systems</a></p>
+      <p class="t2"><a href="http://www2.ece.ohio-state.edu/~passino/lab2_rotary_dynamics.pdf" target="_blank" rel="noopener">Dynamics of a motor</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These pages repeat the analogies and the models of simple mechanical systems. The first and the fourth explain the analogies, the second and the fifth build first-order models step by step, and the last measures the dynamics of a real motor. Use them if the equivalent circuit of the previous slide is not clear.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Dynamics of Mechanical Systems: Resonance">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Dynamics of Mechanical Systems: Resonance</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><a href="https://www.slideshare.net/vishalgohel12195/transfer-function-and-mathematical-modeling" target="_blank" rel="noopener">Transfer function and mathematical modelling</a></p>
+      <p class="t2" data-step="1"><a href="https://www.youtube.com/watch?v=lXyG68_caV4" target="_blank" rel="noopener">Tacoma Bridge</a></p>
+      <p class="t2" data-step="1"><a href="https://www.youtube.com/watch?v=OaXSmPgl1os" target="_blank" rel="noopener">Forced vibration-1</a>, <a href="https://www.youtube.com/watch?v=LV_UuzEznHs" target="_blank" rel="noopener">Resonant Freq.</a></p>
+      <p class="t2" data-step="1"><a href="https://www.youtube.com/watch?v=JLY-yQOpL20" target="_blank" rel="noopener">Torsional Resonance</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Resonant_frequency_amplitude.svg" alt="Dynamics of Mechanical Systems: Resonance" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Resonant_frequency_amplitude.svg/524px-Resonant_frequency_amplitude.svg.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A system with a mass and a spring has a natural frequency. If the exciting force has the same frequency, it adds energy in every cycle, and the amplitude grows until the friction takes away as much as the force brings in.</p>
+    <ul>
+    <li>Far <strong>below</strong> resonance the spring decides: the amplitude is nearly constant.</li>
+    <li><strong>At</strong> resonance only the damping limits the amplitude.</li>
+    <li>Far <strong>above</strong> resonance the mass decides: it cannot follow, and the amplitude falls.</li>
+    </ul>
+    <p>In drives, the excitation comes from the torque ripple of the motor, from an unbalanced rotor or from the load. A variable-speed drive passes through many frequencies, so it may have to skip certain speeds.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torsional resonance of a shaft, live">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Torsional resonance of a shaft, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a05_shaft.html?embed" title="Two inertias on an elastic shaft" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two inertias on an elastic shaft, the model of slide 12. The motor torque has a ripple with an adjustable frequency. The angles are magnified and the motion is slowed down.</p>
+    <p>The natural frequency is
+    <span class="tex d">f_0=\frac{1}{2\pi}\sqrt{K\left(\frac{1}{J_m}+\frac{1}{J_L}\right)}</span>
+    With the first settings: <span class="tex">\frac{1}{2\pi}\sqrt{1000\,(10+5)}=19.5</span> Hz.</p>
+    <p><strong>Try it</strong></p>
+    <ul>
+    <li>Start at a low frequency: both discs swing together, and the shaft hardly twists.</li>
+    <li>Move to 19.5 Hz: the discs swing <strong>against</strong> each other. The shaft torque becomes many times larger than the ripple. Shafts and couplings break in this way.</li>
+    <li>Go to 50 Hz: the load stands almost still. The motor inertia absorbs the ripple.</li>
+    <li>Make the shaft stiffer: the resonance moves to the right. A factor of 4 in <span class="tex">K</span> doubles <span class="tex">f_0</span>.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Modes">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Resonant Modes</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><a href="https://www.youtube.com/watch?v=lKT3wBIUFhA" target="_blank" rel="noopener">Cantilever Vibration</a></p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=uWoiMMLIvco" target="_blank" rel="noopener">Resonant Modes</a></p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=kvG7OrjBirI" target="_blank" rel="noopener">Modal Shapes</a></p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=d3U_m-4XOtg" target="_blank" rel="noopener">Modal Shapes</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A body with distributed mass and stiffness, such as a beam or a shaft, has not one natural frequency but many. Each has its own <strong>mode shape</strong>: the first mode bends in one arc, the second has a point in the middle that stands still, and so on.</p>
+    <p>Watch for these still points (nodes) in the videos. A force at a node cannot excite that mode, and a sensor at a node cannot see it. In a motor the stator can also vibrate in such modes; that is the hum you hear.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Frictional Forces: Damping">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Frictional Forces:  Damping</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><span class="tex">F = B v = B \dfrac{dx}{dt}</span> : Dissipates energy (~Resistance)</p>
+      <p class="t2">Overdamped, <a href="http://www.youtube.com/watch?v=j-zczJXSxnw" target="_blank" rel="noopener">underdamped</a> (similar to RLC circuits)</p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=j0vhTg82Pz0" target="_blank" rel="noopener">Bad vs. good shock absorbers</a>, <a href="https://www.youtube.com/watch?v=9KMoJY20WFc" target="_blank" rel="noopener">Seismic dampers</a>, <a href="https://www.youtube.com/watch?v=RSGwzSp_hAc" target="_blank" rel="noopener">Tuned mass dampers</a>, <a href="https://www.youtube.com/watch?v=vLaFAKnaRJU" target="_blank" rel="noopener">Understanding vibration and resonance</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.maplesoft.com/view.aspx?SI=3926/forced_oscillations125.gif" alt="Frictional Forces: Damping" style="--w:737px"><a class="credit" href="http://www.maplesoft.com/view.aspx?SI=3926/forced_oscillations125.gif" target="_blank" rel="noopener">maplesoft.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A damper produces a force against the motion and proportional to the speed, <span class="tex">F=Bv</span>. It takes the power <span class="tex">Fv=Bv^2</span>, just as a resistor takes <span class="tex">Ri^2</span>.</p>
+    <p>The picture shows a mass that is released and swings back to rest. Three cases exist:</p>
+    <ul>
+    <li><strong>Underdamped</strong>: it overshoots and oscillates, as here.</li>
+    <li><strong>Critically damped</strong>: the fastest return without overshoot, <span class="tex">B=2\sqrt{KM}</span>.</li>
+    <li><strong>Overdamped</strong>: a slow return.</li>
+    </ul>
+    <p>A shock absorber should be close to the critical case. With a worn one the car keeps bouncing. Tall buildings use the same idea against wind and earthquakes.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Dynamic Equations: Ideal Spring">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Dynamic Equations: Ideal Spring</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1"><span class="tex">F = k (x - x_0)</span>: No energy dissipation (~Ideal Inductor)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Simple_harmonic_oscillator.gif" alt="Dynamic Equations: Ideal Spring" style="--w:220px"><a class="credit" href="http://upload.wikimedia.org/wikipedia/commons/9/9d/Simple_harmonic_oscillator.gif" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The spring force grows with the displacement from the rest position <span class="tex">x_0</span> and pulls back towards it. A spring stores energy, <span class="tex">W=\frac12k(x-x_0)^2</span>, and returns all of it.</p>
+    <p>The mass and the spring exchange their energy: at the end points all of it is in the spring, in the middle all of it is in the motion. Without friction this continues for ever, with <span class="tex">\omega_0=\sqrt{k/M}</span>.</p>
+    <p>The comparison with the inductor belongs to the mobility analogy: <span class="tex">v=\dfrac1k\dfrac{df}{dt}</span> has the same form as <span class="tex">v=L\dfrac{di}{dt}</span>. A shaft is a spring for rotation: <span class="tex">T=K(\theta_1-\theta_2)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Frictional Forces: Coulomb friction">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Frictional Forces: Coulomb friction</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_coulomb.svg" alt="Coulomb friction: constant force against the direction of motion" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Constant force (does not change with speed)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Coulomb friction appears where dry surfaces slide on each other. Its size depends on the pressing force, <span class="tex">F=\mu N</span>, but not on the speed. Only its sign follows the direction of motion: it always acts against it.</p>
+    <p><span class="tex d">F=F_C\,\text{sign}(v)</span></p>
+    <p>The jump at zero speed makes it nonlinear. No resistor behaves like this; the electrical partner would be a voltage drop that is constant and changes sign, like two antiparallel diodes. The power loss is <span class="tex">F_Cv</span>, proportional to the speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Frictional Forces: Viscous friction (Damping)">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Frictional Forces: Viscous friction (Damping)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_viscous.svg" alt="Viscous friction: force proportional to speed" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Proportional to speed (<span class="tex">T= B \omega</span>)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Viscous friction comes from a fluid between the surfaces, for example the oil film in a bearing. The layers of the fluid slide over each other, and the force is proportional to the speed: <span class="tex">T=B\omega</span>, with <span class="tex">B</span> in N·m·s/rad.</p>
+    <p>This is the linear friction of the equations, and the partner of an ohmic resistor. The slope of the line is <span class="tex">B</span>. The loss grows with the square of the speed: <span class="tex">P=B\omega^2</span>. At zero speed there is no viscous friction at all.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Frictional Forces: Static friction">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Frictional Forces: Static friction</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Extra friction (or stiction) at zero speed</p>
+      <p class="t2">Usually small and ignored in linear models</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/friction.svg" alt="Frictional Forces: Static friction" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The friction of a real bearing has three parts, <span class="tex">T_F=T_S+T_C+T_B</span>:</p>
+    <ul>
+    <li><strong>Stiction</strong> <span class="tex">T_S</span>: the surfaces stick together at rest. A higher torque is needed to start the motion than to keep it.</li>
+    <li><strong>Coulomb friction</strong> <span class="tex">T_C</span>: the constant distance between the solid and the dashed line at higher speed.</li>
+    <li><strong>Viscous friction</strong> <span class="tex">T_B=B\omega</span>: the dashed line.</li>
+    </ul>
+    <p>Between zero and low speed the curve <em>falls</em>, because the oil film builds up and separates the surfaces. A falling curve is dangerous for slow positioning. The body sticks, the force builds up, it jumps, and it sticks again. This stick-slip makes a door squeak and a slow axis jerk.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Frictional Forces: Coulomb + Viscous">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Frictional Forces: Coulomb + Viscous</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Extra friction (or stiction) at zero speed</p>
+      <p class="t2"><a href="https://www.mathworks.com/help/simulink/slref/coulombandviscousfriction.html" target="_blank" rel="noopener">How to model in Simulink?</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_coulomb_viscous.svg" alt="Coulomb and viscous friction together" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Most calculations use this simple model: a constant part that changes its sign, plus a part proportional to the speed.
+    <span class="tex d">T_F=T_C\,\text{sign}(\omega)+B\omega</span></p>
+    <p>The figure has no peak at zero speed, so the stiction is neglected here. The model has only two parameters. You can measure them: run the motor without load at several constant speeds and note the torque. The points form a straight line; its slope is <span class="tex">B</span> and its value at zero is <span class="tex">T_C</span>.</p>
+    <p>In a simulation the jump at zero speed causes trouble, because the sign changes in every step. The Simulink block solves this.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Dynamic Equations: Mechanical Side">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Dynamic Equations: Mechanical Side</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">f_{mech} = M \dfrac{d^2 x}{d^2  t} + B \dfrac{dx}{dt}</span></p>
+      <p class="t1"><span class="tex">+ k (x-x_0) + f_{external}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All parts together: the motor force must accelerate the mass, overcome the friction, stretch the spring and move the external load.
+    <span class="tex d">f_{mech}=M\frac{d^2x}{dt^2}+B\frac{dx}{dt}+k(x-x_0)+f_{external}</span></p>
+    <p>(The second derivative is <span class="tex">d^2x/dt^2</span>; the slide has the 2 in the wrong place.)</p>
+    <p>Read it as a list of forces, each with its own character: <span class="tex">M</span> reacts to acceleration, <span class="tex">B</span> to speed, <span class="tex">k</span> to position. For a rotating system replace <span class="tex">M</span>, <span class="tex">x</span> and <span class="tex">f</span> by <span class="tex">J</span>, <span class="tex">\theta</span> and <span class="tex">T</span>. Which terms are important depends on the machine: a fan has no spring, a valve actuator has a strong one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Windage Torque">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Windage Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Proportional to  <span class="tex">\omega^2</span></p>
+      <p class="t1" data-step="1"><span class="tex">T \propto \omega^2</span></p>
+      <p class="t1" data-step="2"><span class="tex">P \propto \omega^3</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A rotor also moves air. At high speed the flow is turbulent and the force grows with the square of the speed.</p>
+    <p><strong>Click 1.</strong> <span class="tex">T\propto\omega^2</span>. <strong>Click 2.</strong> The power is <span class="tex">P=T\omega\propto\omega^3</span>.</p>
+    <p>Twice the speed needs eight times the power for the windage. It is small in a normal motor, but in a turbogenerator at 3000 rpm it is an important loss. This is one reason to fill large generators with hydrogen: it has less than one tenth of the density of air, and the windage falls with the density.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example: Drag Force in a Car">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Example: Drag Force in a Car</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://engineeringcheatsheet.com/wp-content/uploads/2024/03/image-95.png" alt="Example: Drag Force in a Car" style="--w:100%"><a class="credit" href="https://engineeringcheatsheet.com/wp-content/uploads/2024/03/image-95.png" target="_blank" rel="noopener">engineeringcheatsheet.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">F = \dfrac{1}{2} \rho A C_D v^2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The drag force of a car depends on the air density <span class="tex">\rho</span>, the front area <span class="tex">A</span>, the shape <span class="tex">C_D</span> and the square of the speed. Calculate both cars at 100 km/h (27.8 m/s) with <span class="tex">\rho=1.2</span> kg/m³:</p>
+    <ul>
+    <li>Vehicle A, <span class="tex">A=3</span> m², <span class="tex">C_D=0.6</span>: <span class="tex">F=833</span> N, <span class="tex">P=Fv=23.1</span> kW.</li>
+    <li>Vehicle B, <span class="tex">A=3</span> m², <span class="tex">C_D=0.35</span>: <span class="tex">F=486</span> N, <span class="tex">P=13.5</span> kW.</li>
+    </ul>
+    <p>The better shape saves 42 % of this power. The chart on the left shows how the average <span class="tex">C_D</span> of cars fell from about 0.8 in 1920 to 0.3 and less.</p>
+    <p>Because <span class="tex">P\propto v^3</span>, driving at 130 instead of 100 km/h needs 2.2 times the power against the air. This is the main reason why the range of an electric car falls on the motorway.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Drag Coefficient">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Drag Coefficient</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/drag_force.jpg" alt="Drag Coefficient" style="--w:1120px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Look at the numbers before you trust your eyes. The sports car with the sharp edges has <span class="tex">C_D=0.42</span>, more than both station wagons, at 0.39 and 0.32. Its wing presses the car to the road, and this costs drag.</p>
+    <p>What counts is the rear end. If the air can close smoothly behind the car, little turbulence remains.</p>
+    <p>For the force you need the product <span class="tex">C_DA</span>. A low car with a poor <span class="tex">C_D</span> can still have a small force, because its front area is small.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Drag Coefficient Comparison">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Drag Coefficient Comparison</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A05_drag_shapes.svg" alt="Drag coefficients of nine shapes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All shapes have the same front area; only the form differs.</p>
+    <ul>
+    <li><strong>Sharp front, flat back</strong> (cube 1.05, short cylinder 1.15): the air separates at the edges and leaves a large turbulent wake with low pressure, which pulls the body back.</li>
+    <li><strong>Sphere</strong> 0.47 and <strong>half-sphere</strong> 0.42: the round front helps, but the wake remains.</li>
+    <li><strong>Streamlined body</strong> 0.04: the long tail lets the air close again. Its drag is 25 times smaller than that of the cube.</li>
+    </ul>
+    <p>So the tail matters more than the nose. The half-body on the ground has 0.09, and this is close to the ideal for a car.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Coupling Mechanisms: Direct Coupling">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Coupling Mechanisms: Direct Coupling</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Sleeve Coupling</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://3.bp.blogspot.com/-TJY53HY54o4/VKLxCEmiFPI/AAAAAAAAAwc/McACFqormIA/s1600/flanged-gear-coupling-lovejoy.png" alt="Coupling Mechanisms: Direct Coupling" style="--w:998px"><a class="credit" href="http://3.bp.blogspot.com/-TJY53HY54o4/VKLxCEmiFPI/AAAAAAAAAwc/McACFqormIA/s1600/flanged-gear-coupling-lovejoy.png" target="_blank" rel="noopener">3.bp.blogspot.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A coupling connects the shaft of the motor with the shaft of the load. This one is rigid in the direction of rotation and transmits a high torque: two hubs sit on the shaft ends, and bolts hold the two halves together.</p>
+    <p>A stiff coupling moves the torsional resonance to a high frequency, which is good for control. It needs good alignment. If the shafts are not in one line, the coupling bends them in every turn and the bearings suffer. Types with gear teeth inside the sleeve accept a small misalignment.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Coupling Mechanisms: Direct Coupling">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Coupling Mechanisms: Direct Coupling</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Jaw Type Coupling</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://image.dhgate.com/albu_254058321_00/1.0x0.jpg" alt="Coupling Mechanisms: Direct Coupling" style="--w:1140px"><a class="credit" href="http://image.dhgate.com/albu_254058321_00/1.0x0.jpg" target="_blank" rel="noopener">image.dhgate.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two metal hubs have jaws that reach into each other, and a plastic or rubber star (blue) sits between them. The star transmits the torque by pressure.</p>
+    <p>The elastic star accepts small errors of alignment, damps vibrations and absorbs shocks. It also makes the connection softer, so the resonance frequency falls. If the star breaks, the metal jaws still touch and transmit the torque. This is useful for a hoist, where the load must not fall.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Coupling Mechanisms: Direct Coupling">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Coupling Mechanisms: Direct Coupling</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Spiral Type Coupling</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://i0.wp.com/luminaire-eg.com/wp-content/uploads/2019/02/LR-SERIES-SPIRAL-BEAM-COUPLING-CLAMP-THREAD-TYPE-1.jpg" alt="Coupling Mechanisms: Direct Coupling" style="--w:1368px"><a class="credit" href="https://i0.wp.com/luminaire-eg.com/wp-content/uploads/2019/02/LR-SERIES-SPIRAL-BEAM-COUPLING-CLAMP-THREAD-TYPE-1.jpg" target="_blank" rel="noopener">i0.wp.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A spiral cut turns a solid piece of metal into a spring that is flexible in bending but still fairly stiff in torsion. It accepts misalignment and has no play, because it is one piece.</p>
+    <p>This makes it a good choice for encoders and small servo motors, where the measured angle must be exact. The torque is limited, since the thin spiral would break under a high load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Coupling Mechanisms">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Coupling Mechanisms</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>Gearbox</h3>
+      <p class="t2">Gear Ratio = <span class="tex">\omega_{in}:\omega_{out}</span></p>
+      <p class="t3"><a href="https://www.mathworks.com/help/physmod/simscape/ref/gearbox.html" target="_blank" rel="noopener">Simulink Gearbox</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.atareduktor.com.tr/wp-content/uploads/reduktorlu-motor-nedir-.png" alt="Coupling Mechanisms" style="--w:100%"><a class="credit" href="https://www.atareduktor.com.tr/wp-content/uploads/reduktorlu-motor-nedir-.png" target="_blank" rel="noopener">atareduktor.com.tr</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A motor is small when it runs fast, but most loads turn slowly. The gearbox connects both. With the ratio <span class="tex">N=\omega_{in}/\omega_{out}</span> and no losses:
+    <span class="tex d">T_{out}=N\,T_{in}\qquad P_{out}=P_{in}</span></p>
+    <p>The inertia of the load appears at the motor divided by <span class="tex">N^2</span>. The kinetic energy shows why: <span class="tex">\frac12J_L\omega_{out}^2=\frac12\dfrac{J_L}{N^2}\omega_{in}^2</span>. It works like the impedance on the other side of a transformer.</p>
+    <p>A real gearbox loses a few percent per stage and has some play between the teeth (backlash).</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Gear ratio and load inertia, live">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Gear ratio and load inertia, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a05_gear_inertia.html?embed" title="Gear ratio and load acceleration" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Which gear ratio accelerates a load fastest? The motor torque reaches the load as <span class="tex">NT</span>, but the motor must also accelerate itself, and its inertia appears at the load as <span class="tex">N^2J_m</span>:
+    <span class="tex d">\alpha_L=\frac{N\,T}{N^2J_m+J_L}</span></p>
+    <ul>
+    <li><strong>Small <span class="tex">N</span></strong>: the torque at the load is too small.</li>
+    <li><strong>Large <span class="tex">N</span></strong>: the motor turns very fast and uses most of its torque for its own rotor.</li>
+    <li><strong>Best</strong>: <span class="tex">N=\sqrt{J_L/J_m}</span>. Then the reflected load inertia <span class="tex">J_L/N^2</span> equals <span class="tex">J_m</span>. This is <em>inertia matching</em>.</li>
+    </ul>
+    <p>With the first settings the best ratio is 7.1 and the acceleration rises from 9.3 to 17.7 rad/s². The maximum is flat, so a ratio between 5 and 10 is nearly as good. This holds for pure acceleration; with a load torque the best ratio is larger.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Coupling Mechanisms">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Coupling Mechanisms</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>Rack and Pinion</h3>
+      <p class="t2">From rotational to linear motion</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.stober.com/wp-content/uploads/ZRPHEZ_G3.png" alt="Coupling Mechanisms" style="--w:100%"><a class="credit" href="https://www.stober.com/wp-content/uploads/ZRPHEZ_G3.png" target="_blank" rel="noopener">stober.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The pinion is the small gear on the shaft, the rack is the straight toothed bar. The pinion with the radius <span class="tex">r</span> turns rotation into linear motion:
+    <span class="tex d">v=\omega r\qquad F=\frac{T}{r}</span></p>
+    <p>A mass <span class="tex">M</span> on the rack appears at the shaft as the inertia <span class="tex">J=Mr^2</span>, because <span class="tex">\frac12Mv^2=\frac12Mr^2\omega^2</span>. A small pinion gives a high force and a small reflected inertia, but a low speed.</p>
+    <p>Examples are machine tools with a long stroke and the steering of a car. For short, exact movements a ball screw is common.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Coupling Mechanisms">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Coupling Mechanisms</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Belt Coupling</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://3.imimg.com/data3/OQ/AV/MY-733410/c-i-v-belt-pulley-500x500.jpg" alt="Coupling Mechanisms" style="--w:800px"><a class="credit" href="http://3.imimg.com/data3/OQ/AV/MY-733410/c-i-v-belt-pulley-500x500.jpg" target="_blank" rel="noopener">3.imimg.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A belt connects two pulleys with the radii <span class="tex">r_1</span> and <span class="tex">r_2</span>. The belt speed is the same on both, so <span class="tex">\omega_1r_1=\omega_2r_2</span>, and the ratio is <span class="tex">N=r_2/r_1</span>.</p>
+    <p>The V-shape presses the belt into the groove and increases the friction, and several belts side by side transmit more power. Belts are cheap, quiet, need no oil and bridge a distance between the shafts. If the load blocks, the belt slips and protects the motor.</p>
+    <p>The disadvantages: a small slip in normal operation, wear, and a permanent radial force on the bearings because of the belt tension. A toothed belt has no slip.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Coupling Issues">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Coupling Issues</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><a href="https://www.youtube.com/watch?v=MXAsKFnCqUE" target="_blank" rel="noopener">Shaft Misalignment</a></p>
+      <p class="t1"><a href="https://www.youtube.com/watch?v=R2hO--TIjjA" target="_blank" rel="noopener">Unbalanced rotor</a></p>
+      <p class="t1"><a href="https://www.youtube.com/watch?v=dO51IjGKrTM" target="_blank" rel="noopener">Rotor Critical Speed</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three mechanical problems damage drives:</p>
+    <ul>
+    <li><strong>Misalignment</strong>: the shafts are not in one line. The coupling bends them in every turn, which produces vibration at one and two times the speed, and wears the bearings.</li>
+    <li><strong>Unbalance</strong>: the centre of mass is not on the axis. The force <span class="tex">m\,e\,\omega^2</span> rotates with the shaft and grows with the square of the speed. Rotors are balanced by adding or removing small weights.</li>
+    <li><strong>Critical speed</strong>: the rotation frequency meets the bending resonance of the rotor. Large machines pass through it quickly during the start and never stay there.</li>
+    </ul>
+    <p>Vibration sensors detect all three early, often by the frequency at which they appear.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Load Types: Centrifugal Loads (Pump, Fan...)">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Load Types: Centrifugal Loads (Pump, Fan...)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1"><span class="tex">T_{load} = k \omega^2</span></p>
+      <p class="t1"><span class="tex">P_{load} = k \omega^3</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://5.imimg.com/data5/SELLER/Default/2023/5/312072100/NV/UL/QQ/5148171/electric-motor-water-pump-1000x1000.png" alt="Load Types: Centrifugal Loads (Pump, Fan...)" style="--w:100%"><a class="credit" href="https://5.imimg.com/data5/SELLER/Default/2023/5/312072100/NV/UL/QQ/5148171/electric-motor-water-pump-1000x1000.png" target="_blank" rel="noopener">5.imimg.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Pumps and fans move a fluid, and the torque grows with the square of the speed, the power with the cube. This load is the best argument for a variable-speed drive.</p>
+    <p>Suppose a pump must deliver only 80 % of its flow. The old way runs the motor at full speed and closes a valve. With a drive, the speed falls to 80 % and the power to <span class="tex">0.8^3=51\,\%</span>.</p>
+    <p>The starting torque is low, so the start is easy. Take care above the rated speed: at 110 % speed the pump needs <span class="tex">1.1^3=1.33</span> times the power, and the motor is overloaded. (The constants <span class="tex">k</span> in the two formulas are the same number if <span class="tex">T=k\omega^2</span>.)</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant Power Loads">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Constant Power Loads</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Paper rolling machine</p>
+      <p class="t2">Constant tension should be applied at constant linear speed</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.ayyildizmakine.com/en/assets/images/product/kagit-bobin-dilimleme-makineleri/1.webp" alt="Constant Power Loads" style="--w:100%"><a class="credit" href="https://www.ayyildizmakine.com/en/assets/images/product/kagit-bobin-dilimleme-makineleri/1.webp" target="_blank" rel="noopener">ayyildizmakine.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A winder must pull the paper with constant tension <span class="tex">F</span> at a constant speed <span class="tex">v</span>. So <span class="tex">P=Fv</span> is constant.</p>
+    <p>While the roll grows, its radius <span class="tex">r</span> increases. The motor must turn more slowly, <span class="tex">\omega=v/r</span>, and needs more torque, <span class="tex">T=Fr</span>. Hence
+    <span class="tex d">T=\frac{P}{\omega}</span></p>
+    <p>If the full roll has five times the radius of the empty core, the motor needs a speed range of 1:5 and five times the torque at the lowest speed. It must be sized for the highest torque <em>and</em> the highest speed, although both never appear together. Machine tool spindles behave in the same way.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant Torque Loads">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Constant Torque Loads</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Compressors</p>
+      <p class="t1"><span class="tex">P_{load} = k \omega</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.machineco.com/Compressor_Air_15HP_V-4cyl_RKMachinery_1.JPG" alt="Constant Torque Loads" style="--w:1216px"><a class="credit" href="http://www.machineco.com/Compressor_Air_15HP_V-4cyl_RKMachinery_1.JPG" target="_blank" rel="noopener">machineco.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A piston compressor works against a nearly constant pressure, so the average torque does not depend on the speed, and the power is proportional to the speed.</p>
+    <p>Within one turn the torque changes strongly: high during compression, low during suction. The large pulley is also a flywheel and smooths the speed.</p>
+    <p>Compare this load with a pump. At half speed the pump needs one eighth of the power, the compressor one half. A constant-torque load also demands full torque at zero speed, so the motor needs full current while its fan hardly turns. At low speed it needs separate cooling.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant Torque Loads: Conveyors">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Constant Torque Loads: Conveyors</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.linearmotiontips.com/wp-content/uploads/2016/04/ETM-Motors-for-direct-drive-of-conveyor.jpg" alt="Constant Torque Loads: Conveyors" style="--w:100%"><a class="credit" href="http://www.linearmotiontips.com/wp-content/uploads/2016/04/ETM-Motors-for-direct-drive-of-conveyor.jpg" target="_blank" rel="noopener">linearmotiontips.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Usually there is a high starting torque (to overcome static friction)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A conveyor belt carries a mass at constant speed. The torque comes from friction in the rollers and, on a slope, from the weight. It does not depend on the speed.</p>
+    <p>At the start two effects add: the static friction is higher than the sliding friction, and the belt with all its load must accelerate. The start can need about twice the running torque. An induction motor connected directly to the grid gives a sudden jerk; a drive raises the speed slowly and keeps the belt from slipping.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant Torque Loads: Crane Hoists">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Constant Torque Loads: Crane Hoists</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20250819001025id_/https://electrical-engineering-portal.com/wp-content/uploads/selection-of-crane-duty-motors-2.jpg" alt="Constant Torque Loads: Crane Hoists" style="--w:1186px"><a class="credit" href="https://electrical-engineering-portal.com/wp-content/uploads/selection-of-crane-duty-motors-2.jpg" target="_blank" rel="noopener">electrical-engineering-portal.com (Internet Archive)</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">There exist a viscous friction force combined with load mass</p>
+      <p class="t2"><span class="tex">T_{load} = B \omega + T_{mech}</span></p>
+      <h3 class="t2">Requires a four-quadrant drive</h3>
+      <p><a href="https://www.youtube.com/watch?v=yHfnL43H48g" target="_blank" rel="noopener">Oil-rig Drawworks</a>, <a href="https://www.youtube.com/watch?v=wgUV5ov2jC0" target="_blank" rel="noopener">Drawworks-2</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The rope carries the weight at all times, even at standstill, so the main part of the load torque is constant:
+    <span class="tex d">T_{load}=B\,\omega+T_{mech}\qquad T_{mech}=m\,g\,r</span></p>
+    <p>Example: 800 kg on a drum with <span class="tex">r=0.5</span> m needs <span class="tex">800\times9.81\times0.5=3.9</span> kN·m just to hold the load.</p>
+    <p>The weight pulls in the same direction whether the load goes up or down. When it goes down, the weight drives the motor, and the motor must brake it. The drive therefore needs both signs of speed and both signs of torque: four quadrants. A mechanical brake holds the load when the power fails.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant Torque Loads: Crane Hoists">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Constant Torque Loads: Crane Hoists</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Four quadrant operation</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/crane.svg" alt="Constant Torque Loads: Crane Hoists" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The product <span class="tex">P=T\omega</span> tells whether the machine is a motor or a generator.</p>
+    <ul>
+    <li><strong>Quadrant 1</strong>, hoisting: speed and torque upwards. <span class="tex">P&gt;0</span>, motor.</li>
+    <li><strong>Quadrant 2</strong>: the load still moves up, but the torque acts downwards to stop it. <span class="tex">P&lt;0</span>, braking.</li>
+    <li><strong>Quadrant 3</strong>, power lowering: the motor pushes downwards, needed when the hook is empty or a counterweight is heavier. <span class="tex">P&gt;0</span>, motor.</li>
+    <li><strong>Quadrant 4</strong>, overhauling: the load moves down, the torque still acts upwards to hold it. <span class="tex">P&lt;0</span>, braking.</li>
+    </ul>
+    <p>In quadrants 2 and 4 the energy flows from the load to the drive. The converter must send it back to the grid or burn it in a resistor. A simple diode rectifier at the input cannot return it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Four-quadrant hoist, live">
+  <div class="sh"><div><div class="kicker"><b>Mechanical Systems</b></div><h2>Four-quadrant hoist, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a05_hoist.html?embed" title="Hoist: one working cycle through the four quadrants" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The hoist repeats one cycle: up, stop, down, stop. The black point is the operating point; the green or orange area marks the quadrant, and the curves on the right show speed, torque and power.</p>
+    <ul>
+    <li>With 800 kg the torque stays positive: the point changes only between quadrant 1 (up) and 4 (down). Lowering returns energy.</li>
+    <li>Reduce the load to 100 kg. Now the acceleration needs more torque than the weight, the torque changes its sign, and the point visits all four quadrants.</li>
+    <li>Add a counterweight of 500 kg to a load of 500 kg, as in an elevator. Only acceleration and friction remain, and the power is much smaller.</li>
+    <li>A shorter acceleration time increases the torque peaks: <span class="tex">T=mgr+J\,\dfrac{d\omega}{dt}+B\omega</span>.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE462 · Mechanical Systems</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee462_mechanical.html">keysan.me/presentations/ee462_mechanical.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE462 Utilization of Electric Energy</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

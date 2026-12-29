@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junction temperature with pulsed loss</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// Cauer network from the junction to the case: chip, copper under the chip, lead frame. Sum of R = 0.32 K/W. The case stays at TC.
+const R = [0.08, 0.14, 0.10], CTH = [0.015, 0.15, 1.4], TC = 80, TMAX = 175, PER = { a: 0.001, b: 0.01, c: 0.1, d: 1 };
+let key = '', sol = null;
+function solve(P, D, T) {          // one period in steady state: arrays of the three temperatures and time (backward Euler, tridiagonal)
+  const N = T < 0.05 ? 500 : 4000, h = T / N, G = R.map((r) => 1 / r), x = [0, 1, 2].map((k) => P * D * R.slice(k).reduce((a, b) => a + b, 0)), n = Math.max(3, Math.ceil(1.6 / T));
+  const b = [CTH[0] / h + G[0], CTH[1] / h + G[0] + G[1], CTH[2] / h + G[1] + G[2]], m1 = G[0] / b[0], b1 = b[1] - m1 * G[0], m2 = G[1] / b1, b2 = b[2] - m2 * G[1], out = [[], [], []];
+  for (let c = 0; c < n; c++) for (let i = 0; i <= N; i++) {
+    if (c === n - 1) for (let k = 0; k < 3; k++) out[k].push(TC + x[k]);
+    if (i === N) break;
+    const p = i < D * N ? P : 0, d0 = CTH[0] / h * x[0] + p, d1 = CTH[1] / h * x[1] + m1 * d0, d2 = CTH[2] / h * x[2] + m2 * d1; x[2] = d2 / b2; x[1] = (d1 + G[1] * x[2]) / b1; x[0] = (d0 + G[0] * x[1]) / b[0];
+  }
+  return { N, T: out, peak: Math.max(...out[0]), min: Math.min(...out[0]), avg: TC + P * D * 0.32 };
+}
+const get = (p) => { const k = [p.P, p.D, p.T].join(); if (k !== key) { key = k; sol = solve(p.P, p.D / 100, PER[p.T]); } return sol; };
+const heat = (T) => { const u = Math.max(0, Math.min(1, (T - 60) / 160)), a = u < 0.5 ? [[205, 222, 245], [247, 208, 140], u * 2] : [[247, 208, 140], [207, 10, 44], u * 2 - 1]; return `rgb(${a[0].map((c, i) => Math.round(c + (a[1][i] - c) * a[2])).join()})`; };
+Anim({
+  w: 1000, h: 440,
+  controls: { P: ['Pulse power P', 50, 600, 10, 400, ' W'], D: ['Duty cycle D', 5, 95, 1, 25, ' %'], T: { label: 'Period', options: { a: '1 ms', b: '10 ms', c: '0.1 s', d: '1 s' }, value: 'c' } },
+  draw(g, t, p) {
+    const { C } = g, s = get(p), u = (t / 4) % 2, f = u % 1, i = Math.round(f * s.N), on = f < p.D / 100, T = s.T.map((a) => a[i]), x = 200;
+    // cross-section
+    if (on) { for (const q of [-28, 0, 28]) g.arrow(x + q, 28, x + q, 74, C.red, 4); }
+    g.text(on ? 'P = ' + p.P + ' W' : 'P = 0', x + 62, 48, { color: on ? C.red : C.grey, size: 20 });
+    [[84, 80, 26, 'Chip', T[0]], [110, 170, 40, 'Copper under the chip', T[1]], [150, 280, 60, 'Lead frame', T[2]], [210, 280, 24, 'Case', TC]].forEach(([y, w, h, n, v], k) => { g.poly([[x - w / 2, y], [x + w / 2, y], [x + w / 2, y + h], [x - w / 2, y + h]], heat(v), C.ink); if (k) g.text(n, x, y + h / 2, { align: 'center', size: k === 3 ? 16 : 17, color: T[k] > 185 && k < 3 ? '#fff' : C.ink }); });
+    g.text('Chip', x - 52, 97, { align: 'right', size: 17 }); g.text(T[0].toFixed(0) + ' °C', x + 52, 97, { color: C.red, bold: true, size: 21 }); g.text(T[1].toFixed(0) + ' °C', x + 96, 130, { color: C.orange, bold: true }); g.text(T[2].toFixed(0) + ' °C', x + 150, 180, { color: C.blue, bold: true }); g.text('80 °C', x + 150, 222, { color: C.grey });
+    g.poly([[x - 180, 234], [x + 180, 234], [x + 180, 252], [x - 180, 252]], C.steel, C.ink); for (let k = 0; k < 9; k++) g.poly([[x - 180 + 43.5 * k, 252], [x - 168 + 43.5 * k, 252], [x - 168 + 43.5 * k, 290], [x - 180 + 43.5 * k, 290]], C.steel, C.ink);
+    // thermal network
+    const y0 = 350, X = [60, 160, 260, 360]; g.line([[X[0], y0], [X[3], y0]], C.ink, 2);
+    for (let k = 0; k < 3; k++) { g.poly([[X[k] + 30, y0 - 9], [X[k] + 70, y0 - 9], [X[k] + 70, y0 + 9], [X[k] + 30, y0 + 9]], '#fff', C.ink, 2); g.text(R[k].toFixed(2), X[k] + 50, y0 - 24, { size: 15, align: 'center' }); g.line([[X[k], y0], [X[k], y0 + 30]], C.ink, 2); g.line([[X[k] - 14, y0 + 30], [X[k] + 14, y0 + 30]], C.ink, 3); g.line([[X[k] - 14, y0 + 38], [X[k] + 14, y0 + 38]], C.ink, 3); g.line([[X[k], y0 + 38], [X[k], y0 + 58]], C.ink, 2); g.circle(X[k], y0, 7, [C.red, C.orange, C.blue][k]); g.text(CTH[k] + ' J/K', X[k] + 20, y0 + 36, { size: 15 }); }
+    g.circle(X[3], y0, 7, C.grey); g.line([[X[0], y0 + 58], [X[3], y0 + 58], [X[3], y0]], C.ink, 2); g.text('R in K/W', 300, y0 - 48, { size: 15, color: C.grey, align: 'center' });
+    // waveforms over two periods
+    const top = Math.max(200, Math.ceil(s.peak / 50) * 50), a = g.axes(535, 40, 425, 255, [0, 2], [60, top], 't', 'T'), at = (k) => (v) => s.T[k][Math.round((v % 1) * s.N)];
+    g.line([a.at(0, TMAX), a.at(2, TMAX)], C.ink, 1.6, [8, 5]); g.text('T_{j,max} = 175 °C', a.X(2), a.Y(TMAX) - 13, { size: 16, align: 'right' }); g.line([a.at(0, s.avg), a.at(2, s.avg)], C.grey, 1.6, [4, 5]); g.text('average', a.X(2), a.Y(s.avg) + 12, { size: 15, color: C.grey, align: 'right' });
+    for (let v = 100; v < top; v += 50) g.text(String(v), 527, a.Y(v), { size: 15, align: 'right' });
+    a.plot(at(2), C.blue, 2.2, 0, 2, 800); a.plot(at(1), C.orange, 2.2, 0, 2, 800); a.plot(at(0), C.red, 3, 0, 2, 800); a.cursor(u); [C.red, C.orange, C.blue].forEach((c, k) => a.dot(u, T[k], c)); a.tick(1, ''); a.tick(2, '');
+    const b = g.axes(535, 345, 425, 55, [0, 2], [0, 1.1], '', 'P'); b.plot((v) => ((v % 1) < p.D / 100 ? 1 : 0), C.red, 2.4, 0, 2, 1000); b.cursor(u); b.tick(1, 'one period'); b.tick(2, 'two periods');
+  },
+  info: (p) => { const s = get(p); return `Average <b>${s.avg.toFixed(0)} °C</b>, peak <b style="color:${s.peak > TMAX ? '#cf0a2c' : '#2e7d32'}">${s.peak.toFixed(0)} °C</b>, swing <b>${(s.peak - s.min).toFixed(0)} K</b>. Peak impedance Z<sub>th</sub> = (T<sub>j,peak</sub> − T<sub>c</sub>)/P = <b>${((s.peak - TC) / p.P).toFixed(3)} K/W</b> (steady state: 0.32)`; },
+});
+</script>
+</body>
+</html>

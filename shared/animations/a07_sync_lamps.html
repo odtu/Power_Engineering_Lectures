@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchronizing with three lamps and a synchroscope</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a07_sweep.js"></script>
+<script>
+// lamp k sees |V1k - V2k|. The angle between the generators grows with the frequency difference. Generator 1 is the reference and stands still.
+const TAU = 2 * Math.PI, S = { ph: 2.2, t: 0, log: [] };
+const lamp = (k, ph, p) => { const a1 = -k * TAU / 3, a2 = (p.seq === 'same' ? -k : k) * TAU / 3 + ph; return Math.hypot(Math.cos(a1) - p.V2 * Math.cos(a2), Math.sin(a1) - p.V2 * Math.sin(a2)); };
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const ready = (p) => p.seq === 'same' && Math.abs(p.V2 - 1) <= .05 && Math.abs(p.df) <= .2 && Math.abs(wrap(S.ph)) < .18;
+Anim({
+  w: 1000, h: 440,
+  controls: { df: ['Generator 2: f − 50 Hz', -1, 1, .05, .2, ' Hz'], V2: ['Voltage V<sub>2</sub> / V<sub>1</sub>', .6, 1.4, .02, 1, ''], seq: { label: 'Phase sequence', options: { same: 'same', opp: 'reversed' }, value: 'same' } },
+  draw(g, t, p) {
+    const { C } = g, dt = Math.max(0, Math.min(.2, t - S.t)); if (S.seq !== p.seq) { S.seq = p.seq; S.log = []; } S.t = t; S.ph += TAU * p.df * dt; const col = [C.a, C.b, C.c], cx = 160, cy = 205, R = 100;
+    if (dt > 0) { S.log.push([t, [0, 1, 2].map((k) => lamp(k, S.ph, p))]); while (S.log[0][0] < t - 8) S.log.shift(); }
+    g.circle(cx, cy, R, null, C.light, 1.2); for (let k = 0; k < 3; k++) { const a1 = TAU / 4 - k * TAU / 3, a2 = TAU / 4 + (p.seq === 'same' ? -k : k) * TAU / 3 + S.ph, e1 = [cx + R * Math.cos(a1), cy - R * Math.sin(a1)], e2 = [cx + R * p.V2 * Math.cos(a2), cy - R * p.V2 * Math.sin(a2)]; g.line([e1, e2], col[k], 2, [4, 5]); g.arrow(cx, cy, ...e1, col[k], 4); g.ctx.globalAlpha = .45; g.arrow(cx, cy, ...e2, col[k], 4); g.ctx.globalAlpha = 1; g.text('abc'[k], cx + 122 * Math.cos(a1), cy - 122 * Math.sin(a1), { math: true, size: 20, align: 'center', color: col[k] }); }
+    g.text('Voltages seen from generator 1', cx, 24, { size: 17, align: 'center' }); g.text('dark: generator 1, pale: generator 2', cx, 364, { size: 16, align: 'center', color: C.grey }); g.text('dashed: voltage across the lamp', cx, 386, { size: 16, align: 'center', color: C.grey });
+    g.text('Lamps', 420, 24, { size: 17, align: 'center' });
+    for (let k = 0; k < 3; k++) { const v = lamp(k, S.ph, p) / 2, b = Math.min(1, v * v * 1.05), y = 85 + 105 * k; if (b > .03) { const q = g.ctx.createRadialGradient(420, y, 8, 420, y, 26 + 34 * b); q.addColorStop(0, `rgba(255,190,40,${.95 * b})`); q.addColorStop(1, 'rgba(255,190,40,0)'); g.ctx.fillStyle = q; g.ctx.fillRect(355, y - 62, 130, 124); } const m = Math.round(70 + 185 * b); g.circle(420, y, 24, `rgb(${m},${Math.round(70 + 150 * b)},${Math.round(75 + 45 * b)})`, C.ink, 2.4); g.line([[340, y], [396, y]], col[k], 2.6); g.line([[444, y], [500, y]], col[k], 2.6); g.text('abc'[k], 328, y, { math: true, size: 20, align: 'center', color: col[k] }); }
+    const sx = 625, sy = 130, r = 78, a = TAU / 4 - S.ph * 1; g.circle(sx, sy, r, '#fff', C.ink, 2.6); for (let i = 0; i < 12; i++) { const z = i * TAU / 12; g.line([[sx + (r - 9) * Math.cos(z), sy + (r - 9) * Math.sin(z)], [sx + r * Math.cos(z), sy + r * Math.sin(z)]], C.grey, 1.6); }
+    g.arc(sx, sy, r - 5, TAU / 4 - .18, TAU / 4 + .18, C.green, 9); g.arrow(sx - 26 * Math.cos(a), sy + 26 * Math.sin(a), sx + 62 * Math.cos(a), sy - 62 * Math.sin(a), C.red, 4.5); g.circle(sx, sy, 6, C.ink); g.text('slow', sx - 34, sy + 38, { size: 15, align: 'center', color: C.grey }); g.text('fast', sx + 34, sy + 38, { size: 15, align: 'center', color: C.grey }); g.text('Synchroscope', sx, 24, { size: 17, align: 'center' });
+    const ok = ready(p); g.poly([[755, 60], [975, 60], [975, 200], [755, 200]], ok ? '#e4f2e5' : '#f6f6f6', ok ? C.green : C.light, 2); g.text(ok ? 'Close the switch' : 'Do not close', 865, 84, { size: 21, bold: true, align: 'center', color: ok ? C.green : C.red });
+    [['voltage', Math.abs(p.V2 - 1) <= .05], ['frequency', Math.abs(p.df) <= .2], ['phase angle', Math.abs(wrap(S.ph)) < .18 && p.seq === 'same'], ['phase sequence', p.seq === 'same']].forEach(([n, v], i) => { g.circle(785, 113 + 23 * i, 6.5, v ? C.green : '#fff', v ? C.green : C.red, 2); g.text(n, 803, 113 + 23 * i, { size: 17 }); });
+    const T0 = Math.max(0, t - 6), b = g.axes(560, 265, 385, 125, [T0, T0 + 6], [0, 2.4], 't', 'ΔV'); g.line([b.at(T0, 2), b.at(T0 + 6, 2)], C.light, 1.2, [5, 5]); g.text('2V', 552, b.Y(2), { size: 15, align: 'right', color: C.grey }); const Lg = S.log.filter((q) => q[0] >= T0); for (let k = 2; k >= 0; k--) if (Lg.length > 1) g.line(Lg.map((q) => b.at(q[0], q[1][k])), col[k], k ? 2.4 : 2.8);
+  },
+  info: (p) => p.seq === 'same' ? `The lamps go bright and dark together, <b>${Math.abs(p.df).toFixed(2)} times per second</b> = frequency difference. Close in the middle of the dark period.` : 'With a reversed phase sequence the lamps light up <b>one after the other</b>. Swap two phases of generator 2; never close in this state.',
+});
+</script>
+</body>
+</html>

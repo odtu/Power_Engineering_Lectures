@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-Phase Transformers — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="Three-Phase Transformers" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">Three-Phase Transformers</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="WHY 3-PHASE?">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>WHY 3-PHASE?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> More power per unit wire length. </li>
+        <li class="t1" data-step="1"> Constant Power </li></ul>
+      <p data-step="1"><a href="https://docs.google.com/spreadsheets/d/1RP-MsrHwybAG6J3CFTbdLOCTvGdIdkaWUkhRuAHPWd0/edit?usp=sharing" target="_blank" rel="noopener">Power Graphs</a></p>
+      <ul><li class="t1" data-step="1"> Rotating MMF </li></ul>
+      <p class="t2" data-step="1"><a href="http://people.ece.umn.edu/users/riaz/animations/sinwaves0.gif" target="_blank" rel="noopener">3-phase</a>, <a href="http://people.ece.umn.edu/users/riaz/animations/vecmovieslow.gif" target="_blank" rel="noopener">phasor</a>(wait until EE362 for details)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>More power per wire:</strong> for the same line voltage, power and line loss, three wires need only 75 % of the copper that two single-phase wires need.</li>
+    <li><strong>Constant power:</strong> single-phase power pulsates at twice the line frequency. In a balanced three-phase system the three pulsations are 120° apart and cancel, so the sum is constant. Motors and generators see a smooth torque.</li>
+    <li><strong>Rotating MMF:</strong> three windings shifted in space with three currents shifted in time make a field that turns by itself. This is the basis of ac machines and a main topic of EE362.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Delta (Delta) - Wye (Y) Connection">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Delta (<span class="tex">\Delta</span>) - Wye (Y) Connection</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/delta_wye.svg" alt="Delta (Delta) - Wye (Y) Connection" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three identical elements can be connected in two ways. In delta each element lies between two lines and there is no common point. In wye each element lies between one line and a common point, the neutral.</p>
+    <p>The source, each side of a transformer, and the load can each use either connection, and they do not have to match.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Wye(or Star) Connection (Y)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Wye(or Star) Connection (Y)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><span class="tex">|V_{line-to-line}| = \sqrt{3} \; |V_{phase}|</span></p>
+      <p class="t2"><span class="tex">|I_{line}| = |I_{phase}|</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/4/48/3_Phase_Power_Connected_to_Wye_Load.svg" alt="Wye(or Star) Connection (Y)" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/4/48/3_Phase_Power_Connected_to_Wye_Load.svg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In wye, the line current has nowhere to go but through the phase element, so <span class="tex">I_{line} = I_{phase}</span>.</p>
+    <p>The line voltage is the difference of two phase voltages, <span class="tex">V_{12} = V_1 - V_2</span>. Two phasors of equal length, 120° apart, differ by <span class="tex">2V\cos 30^\circ = \sqrt3\,V</span>, and for phase order 1-2-3 the line voltage leads <span class="tex">V_1</span> by 30°. The Turkish network gives an example: 230 V to neutral, 400 V between lines.</p>
+    <p>The neutral carries the sum of the three currents, which is zero in a balanced system.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Delta Connection (Delta)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Delta Connection (<span class="tex">\Delta</span>)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/delta.svg" alt="Delta Connection (Delta)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">|V_{line-to-line}| = |V_{phase}|</span></p>
+      <p class="t2"><span class="tex">|I_{line}| = \sqrt{3} \; |I_{phase}|</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In delta each winding is connected directly between two lines, so <span class="tex">V_{LL} = V_{phase}</span>. At each corner two phase currents meet. For corner A, KCL gives <span class="tex">I_A = I_a - I_c</span>. The two currents are 120° apart, so the line current is <span class="tex">\sqrt3</span> times the phase current and lags <span class="tex">I_a</span> by 30° (phase order A-B-C).</p>
+    <p>Read the figure in this order: polarity marks on the three windings, arrows of the phase currents, then the line currents leaving the corners. The braces on the right name the voltages between the lines. A delta has no neutral.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Relations">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Power Relations</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Regardless of the connection type</p>
+      <p class="t1" data-step="1"><span class="tex">S= 3V_{phase}I_{phase}</span></p>
+      <p class="t1" data-step="2">or</p>
+      <p class="t1" data-step="2"><span class="tex">S= \sqrt{3}V_{line-to-line}I_{line}</span></p>
+      <p class="t2" data-step="2">Refresher: <a href="../../shared/interactive/line_phase_explorer.html" target="_blank" rel="noopener">Line vs Phase explorer</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each phase gives <span class="tex">V_{ph} I_{ph}</span>, so three phases give <span class="tex">S = 3V_{ph}I_{ph}</span>. Replace the phase values by line values:</p>
+    <ul>
+    <li>wye: <span class="tex">3\,(V_{LL}/\sqrt3)\,I_L = \sqrt3\,V_{LL} I_L</span></li>
+    <li>delta: <span class="tex">3\,V_{LL}\,(I_L/\sqrt3) = \sqrt3\,V_{LL} I_L</span></li>
+    </ul>
+    <p>The result is the same. This is useful because in practice you measure line quantities and often do not know the connection inside. Do not mix the two forms: <span class="tex">3V_{LL}I_L</span> is wrong by a factor of <span class="tex">\sqrt3</span>. When data do not say otherwise, a three-phase voltage is a line-to-line value.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Try it: Line vs Phase">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Try it: Line vs Phase</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/line_phase_explorer.html?embed" title="Try it: Line vs Phase" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The explorer shows where <span class="tex">\sqrt3</span> and 30° come from. In wye, watch how the line voltage appears as the difference between two phase voltages. In delta, watch the same construction for the currents.</p>
+    <p>Try to predict the phase shift before you look. If you can draw both diagrams by hand, you do not need to memorize which quantity gets the factor <span class="tex">\sqrt3</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Impedance Transformation">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Impedance Transformation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Wye-delta-2.svg" alt="Impedance Transformation" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/c/cb/Wye-delta-2.svg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+    <div class="txt">
+      <div class="callout"><span class="tex">Z_{\Delta} = 3 Z_Y</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two networks are equivalent if every pair of terminals shows the same impedance. For equal elements, look between <span class="tex">N_1</span> and <span class="tex">N_2</span> with <span class="tex">N_3</span> open:</p>
+    <ul>
+    <li>wye: <span class="tex">2Z_Y</span></li>
+    <li>delta: <span class="tex">Z_\Delta \parallel 2Z_\Delta = \tfrac{2}{3} Z_\Delta</span></li>
+    </ul>
+    <p>Setting them equal gives <span class="tex">Z_\Delta = 3Z_Y</span>. For unequal elements the general rule is <span class="tex">R_1 = R_b R_c/(R_a + R_b + R_c)</span>: multiply the two delta resistors that touch the node and divide by the sum.</p>
+    <p>The conversion lets us draw every three-phase circuit as one phase to neutral.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Transformers">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>3-Phase Transformers</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">It is possible to have electrical Delta (<span class="tex">\Delta</span>) or Wye (Y) connection at the primary or secondary terminals.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A03_star_delta_windings.svg" alt="Star and delta connection of three windings" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The left side shows the three windings as they sit on the core, with ends 1 and 2. The right side shows the same connection as a circuit.</p>
+    <ul>
+    <li><strong>Star:</strong> all ends 2 are joined and form the neutral <span class="tex">N</span>. The ends 1 go to the lines A, B, C.</li>
+    <li><strong>Delta:</strong> the start of each winding is joined to the end of another one, so the three form a closed ring. Each corner feeds one line.</li>
+    </ul>
+    <p>The windings are identical in both cases; only the wires between the terminals differ. This can be done independently for the primary and the secondary.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Transformer">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>3-Phase Transformer</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_transformer_separate.svg" alt="3-Phase Transformer" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Combined transformer core is lighter, cheaper and more efficient</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>You can use three single-phase transformers or put all six windings on one core. The three fluxes in a balanced system add up to zero, so the common return limbs are not needed. One three-limb core replaces three complete cores.</p>
+    <p>This saves steel, weight, core loss and money. The bank of three units also has advantages: each unit is easier to transport, and one spare unit covers all phases. Very large transformers are sometimes built this way.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Transformers">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>3-Phase Transformers</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_trans_matrix_2wind_1.svg" alt="3-Phase Transformers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each limb carries the primary and the secondary of one phase, and one grey band marks all windings of one three-phase side. Windings on the same limb share the same flux, so <span class="tex">V_1/V_4 = N_1/N_4</span>, just like in a single-phase transformer.</p>
+    <p>The core does not decide between wye and delta. All six windings have their own two terminals, and the connection is made outside. In a real transformer the two windings of a limb lie inside each other, not above each other, to keep the leakage flux low.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="A Real 3-Phase Transformers">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>A Real 3-Phase Transformers</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://img.directindustry.com/images_di/photo-g/three-phase-transformers-25208-2513135.jpg" alt="A Real 3-Phase Transformers" style="--w:1231px"><a class="credit" href="http://img.directindustry.com/images_di/photo-g/three-phase-transformers-25208-2513135.jpg" target="_blank" rel="noopener">img.directindustry.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three limbs, three blue winding packages, and the terminal block on top. Compare it with the previous drawing: each package contains the primary and the secondary of one phase, wound one over the other. The orange wires bring the winding ends and tappings to the terminals, where the connection is made.</p>
+    <p>This is a dry-type transformer. It is cooled by air and needs no tank.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flux Path in a 3-Phase Transformer">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Flux Path in a 3-Phase Transformer</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_transformer_flux.gif" alt="Flux Path in a 3-Phase Transformer" style="--w:1216px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The animation shows the result of a field calculation. The purple arrows are the flux in the core, the red arrows belong to the windings around the limbs.</p>
+    <p>Follow one limb through a cycle: its flux rises, falls and reverses, and the neighbouring limbs follow 120° later. The flux seems to move from limb to limb, although nothing in the core turns.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flux Path in a 3-Phase Transformer">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Flux Path in a 3-Phase Transformer</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_transformer_flux2.gif" alt="Flux Path in a 3-Phase Transformer" style="--w:1216px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same core seen from the front. At the moment when the flux in one limb is at its maximum and points upwards, each of the other two carries half of it downwards: <span class="tex">\cos 0 = 1</span>, <span class="tex">\cos(\pm 120^\circ) = -\tfrac12</span>.</p>
+    <p>The path for the middle limb is shorter than for the outer ones. The magnetizing currents of a three-limb core are therefore slightly different in the three phases, even with perfectly balanced voltages.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flux in a Three-Limb Core, live">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Flux in a Three-Limb Core, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a03_three_limb.html?embed" title="Flux in a Three-Limb Core, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The arrows are the instantaneous fluxes, and the lower curve is their sum.</p>
+    <ul>
+    <li><strong>Balanced sinusoids:</strong> the sum is zero at every instant. The yokes only pass flux from one limb to the others.</li>
+    <li><strong>3rd harmonic:</strong> <span class="tex">3 \cdot 120^\circ = 360^\circ</span>, so the third harmonics of the three phases are in phase. They add instead of cancelling, and the sum must return through oil and tank, where it causes extra loss.</li>
+    <li><strong>Phase c missing:</strong> the other two fluxes do not cancel. The sketch draws the rest outside the core; in a real core much of it can use the free limb.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="3-Phase Transformers">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>3-Phase Transformers</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Transformer_winding_formats.jpg" alt="3-Phase Transformers" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/f/fe/Transformer_winding_formats.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>There are two ways to combine steel and copper.</p>
+    <ul>
+    <li><strong>Core type:</strong> the windings surround the limbs. It is easy to insulate and to repair and is the common choice for power and distribution transformers.</li>
+    <li><strong>Shell type:</strong> the steel surrounds the windings. The middle limb carries the full flux and the outer limbs half each. Leakage is low and the windings are well supported against short-circuit forces.</li>
+    </ul>
+    <p>The E-I transformer in the previous lecture was a single-phase shell type.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Connection Options">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Connection Options</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Wye-Wye: (<span class="tex">Y-Y</span>) </li>
+        <li class="t1" data-step="2"> Delta-Delta: (<span class="tex">\Delta- \Delta</span>) </li>
+        <li class="t1" data-step="3"> Wye-Delta: (<span class="tex">Y-\Delta</span>) </li>
+        <li class="t1" data-step="4"> Delta-Wye: (<span class="tex">\Delta-Y</span>) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The first letter is the primary, the second the secondary. Four combinations are possible, and three questions decide between them.</p>
+    <ul>
+    <li>Do we need a neutral? Only a wye has one.</li>
+    <li>Which winding sees which voltage? In wye the winding sees <span class="tex">V_{LL}/\sqrt3</span>, which saves insulation at high voltage. In delta it carries <span class="tex">I_L/\sqrt3</span>, which suits high currents.</li>
+    <li>What happens to third harmonics and to the phase angle? A delta gives the third harmonic a closed path. Mixed connections shift the voltages by 30°.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transformer Nameplates">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Transformer Nameplates</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A03_nameplate.svg" alt="Nameplate of a 100 kVA three-phase transformer" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p><a href="http://www.youtube.com/watch?v=9Y958Vc5ohI&amp;feature=BFa" target="_blank" rel="noopener">3-phase transformer assembly</a>, <a href="http://en.wikipedia.org/wiki/Vector_group" target="_blank" rel="noopener">Info about vector group</a>, <a href="https://electricalacademia.com/transformer/transformer-nameplate-details-explained/" target="_blank" rel="noopener">Nameplate info</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>How to read this 100 kVA distribution transformer:</p>
+    <ul>
+    <li><strong>Currents:</strong> <span class="tex">100\,000/(\sqrt3 \cdot 11\,000) = 5.25</span> A and <span class="tex">100\,000/(\sqrt3 \cdot 415) = 139</span> A, as printed.</li>
+    <li><strong>Dyn11:</strong> HV delta, LV wye with neutral brought out, LV leads HV by 30° (11 o'clock).</li>
+    <li><strong>Short-circuit impedance 3.88 %:</strong> this fraction of rated voltage drives rated current in the short circuit test.</li>
+    <li><strong>Losses:</strong> 145 W no-load, 1750 W at full load. Efficiency at full load and unity pf is 98.1 %; the best load is <span class="tex">\sqrt{145/1750} = 29</span> %.</li>
+    <li><strong>Taps:</strong> ±5 % in steps of 2.5 %, set without load.</li>
+    <li><strong>ONAN:</strong> oil natural, air natural cooling.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Wye-Wye: (Y-Y)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Wye-Wye: (<span class="tex">Y-Y</span>)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/wye_wye.svg" alt="Wye-Wye: (Y-Y)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> Not very common </li>
+        <li class="t2"> 3rd Harmonics problem </li>
+        <li class="t2"> Phase Shift: 0 </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both sides are in wye, so <span class="tex">V_{1a}</span> and <span class="tex">V_{2a}</span> are the voltages of the same limb and in phase. Line voltages are <span class="tex">\sqrt3</span> times larger on both sides, so the line ratio equals the turns ratio and the phase shift is zero.</p>
+    <p>The weak point is the third harmonic. The core needs a magnetizing current with a third harmonic to make a sinusoidal flux. Without a neutral wire the three equal harmonics cannot flow, because their sum must be zero. The flux and the phase voltages are then distorted. With a neutral the current flows but disturbs the network and telephone lines. A third winding in delta is the usual cure.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Delta-Delta: (Delta- Delta)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Delta-Delta: (<span class="tex">\Delta- \Delta</span>)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/delta_delta.svg" alt="Delta-Delta: (Delta- Delta)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> Common in medium voltage transformers </li>
+        <li class="t2"> No 3rd Current Harmonics in line currents </li>
+        <li class="t2"> Phase Shift: 0 </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each winding is connected directly between two lines on both sides, so <span class="tex">V_{AB} = V_{1a}</span> and <span class="tex">V_{ab} = V_{2a}</span>. The line ratio is the turns ratio and there is no phase shift.</p>
+    <p>The third-harmonic magnetizing current circulates inside the delta and does not enter the lines, so the flux stays sinusoidal. Another advantage: with a bank of three units, the system can continue with two units in open delta at about 58 % of the original rating. The disadvantages are that there is no neutral, and each winding must be insulated for the full line voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Wye-Delta: (Y-Delta)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Wye-Delta: (<span class="tex">Y-\Delta</span>)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/wye_delta_t.svg" alt="Wye-Delta: (Y-Delta)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> Usually as step-down transformer </li>
+        <li class="t2"> Phase shift of 30 deg. between primary and secondary line-to-line voltages </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here the primary winding sees <span class="tex">V_{AN} = V_{AB}/\sqrt3</span>, while the secondary winding is connected directly between lines <span class="tex">a</span> and <span class="tex">b</span>. So <span class="tex">V_{ab}</span> is in phase with <span class="tex">V_{AN}</span>, and <span class="tex">V_{AN}</span> lags <span class="tex">V_{AB}</span> by 30°. The secondary line voltage lags the primary one by 30° with this wiring.</p>
+    <p>The line ratio is <span class="tex">\sqrt3\,N_1/N_2</span>: the connection steps down by an extra factor of <span class="tex">\sqrt3</span>. The wye on the high voltage side needs less insulation and gives a neutral for grounding, so it fits step-down units at the receiving end of a line.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Delta-Wye: (Delta-Y)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Delta-Wye: (<span class="tex">\Delta-Y</span>)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/delta_wye_t.svg" alt="Delta-Wye: (Delta-Y)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> Usually as step-up transformer </li>
+        <li class="t2"> Also used in distribution transformers (because of neutral on the LV side) </li>
+        <li class="t2"> Phase shift of 30 deg. between primary and secondary line-to-line voltages </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The primary winding lies between two lines, so <span class="tex">V_{an}</span> is in phase with <span class="tex">V_{AB}</span>. The secondary line voltage <span class="tex">V_{ab}</span> leads <span class="tex">V_{an}</span> by 30°, so it leads <span class="tex">V_{AB}</span> by 30°. The line ratio is <span class="tex">N_1/(\sqrt3\,N_2)</span>.</p>
+    <p>As a step-up unit the generator side is delta and the high voltage side is wye, with less insulation and a grounded neutral. In distribution it is used to step down as Dyn: the low voltage neutral gives 230 V for homes, and unbalanced single-phase loads and third harmonics are taken care of by the delta.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Explore: Connection Types">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Explore: Connection Types</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_transformer_explorer.html?embed" title="Explore: Connection Types" allowfullscreen></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3">Try it yourself: <a href="../../shared/interactive/three_phase_transformer_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/three_phase_transformer_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Choose the connection of both sides and step through the construction. Load the preset of the lecture example (Δ-Y, 10 kV/230 V) and of Sen's example (Y-Δ, 1330/230 V) and compare the line ratio with the turns ratio.</p>
+    <p>Then reverse the wiring of the delta. The 30° shift changes its sign, the magnitudes do not. This is why two transformers may only be connected in parallel if their vector groups match.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Turns-Ratio vs Line Voltage Ratio">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Turns-Ratio vs Line Voltage Ratio</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Turns Ratio: <span class="tex">n=\frac{N_1}{N_2}=\frac{V1_{ph}}{V2_{ph}}</span> </li>
+        <li class="t1" data-step="1"> Line-to-line Voltage Ratio: <span class="tex">=\frac{V1_{line-to-line}}{V2_{line-to-line}}</span> </li></ul>
+      <p class="t2" data-step="2">For (<span class="tex">Y-\Delta</span>) and (<span class="tex">\Delta-Y</span>)</p>
+      <p class="t2" data-step="2">!! Line-to-line voltage  ratio <span class="tex">\ne</span> Turns ratio</p>
+      <p class="t2" data-step="3">Line-to-line voltage ratio is more useful in 3-phase transformers</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The turns ratio belongs to the windings on one limb: <span class="tex">n = N_1/N_2 = V_{1,ph}/V_{2,ph}</span>. The line ratio belongs to the terminals.</p>
+    <ul>
+    <li>Y-Y and Δ-Δ: line ratio <span class="tex">= n</span></li>
+    <li>Y-Δ: line ratio <span class="tex">= \sqrt3\, n</span></li>
+    <li>Δ-Y: line ratio <span class="tex">= n/\sqrt3</span></li>
+    </ul>
+    <p>The nameplate and the network use line-to-line voltages, so the line ratio is what you need for calculations. Use it also to refer impedances once everything is converted to per-phase wye. Using the turns ratio there is the most common mistake in this topic.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Per-Phase Analysis of 3-Phase Transformers">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Per-Phase Analysis of 3-Phase Transformers</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">1. Replace every <span class="tex">\Delta</span> (sources, loads, windings) with its Y equivalent: <span class="tex">Z_Y = Z_\Delta/3</span></p>
+      <p class="t2" data-step="1">2. Draw one phase (line-to-neutral)</p>
+      <p class="t2" data-step="2">3. Refer impedances with the <strong>line-to-line voltage ratio</strong>: <span class="tex">Z' = Z\left(\frac{V_{2,LL}}{V_{1,LL}}\right)^2</span></p>
+      <p class="t2" data-step="3">4. Ignore the ±30° shift for magnitudes (it matters only when paralleling or comparing angles across the transformer)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A balanced three-phase circuit repeats itself three times, so one phase is enough.</p>
+    <ol>
+    <li>Convert every delta to wye, impedances divided by 3.</li>
+    <li>Draw one line and the neutral. The neutral has no current, so it may be drawn as an ideal return.</li>
+    <li>Refer with the square of the line ratio. With everything in wye, the phase ratio is <span class="tex">(V_{1,LL}/\sqrt3)/(V_{2,LL}/\sqrt3)</span>, so <span class="tex">\sqrt3</span> cancels. The formula on the slide moves an impedance from side 1 to side 2.</li>
+    <li>The 30° shift moves all voltages and currents of one side together, so magnitudes, losses and regulation do not change.</li>
+    </ol>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example on 3-ph Transformers">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example on 3-ph Transformers</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Three single-phase, 2 MVA, 10 kV/230 V 50 Hz transformers are connected in <span class="tex">\Delta-Y</span> configuration to form a three-phase transformer bank.</p>
+      <p class="t1" data-step="1">a) Determine the line-to-line voltage and line current ratings of the 3-phase transformer bank, both on the primary and the secondary side.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each unit has 10 kV on its HV winding and 230 V on its LV winding.</p>
+    <ul>
+    <li>HV in delta: <span class="tex">V_{LL} = 10</span> kV. Winding current <span class="tex">2\,\mathrm{MVA}/10\,\mathrm{kV} = 200</span> A, line current <span class="tex">\sqrt3 \cdot 200 = 346</span> A.</li>
+    <li>LV in wye: <span class="tex">V_{LL} = \sqrt3 \cdot 230 = 398</span> V. Winding current <span class="tex">2\,\mathrm{MVA}/230\,\mathrm{V} = 8696</span> A, and the line current is the same.</li>
+    </ul>
+    <p>Check: <span class="tex">\sqrt3 \cdot 398 \cdot 8696 = 6</span> MVA.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example on 3-ph Transformers">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example on 3-ph Transformers</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Three single-phase, 2 MVA, 10 kV/230 V 50 Hz transformers are connected in <span class="tex">\Delta-Y</span> configuration to form a three-phase transformer bank.</p>
+      <p class="t1" data-step="1">b) Determine the total power rating of the system</p>
+      <p class="t1" data-step="2">c) Determine the turns ratio and line-to-line voltage ratio of the transformer</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>b) Three units of 2 MVA give <span class="tex">S = 6</span> MVA. The connection does not change this, because each winding still works at its own rated voltage and current.</p>
+    <p>c) The turns ratio is <span class="tex">10\,000/230 = 43.5</span>. The line ratio is <span class="tex">10\,000/398 = 25.1</span>. Their quotient is <span class="tex">\sqrt3</span>, as expected for Δ-Y.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Assume the transformer has an equivalent reactance transferred to LV side : jx_1' + jx_2 = j8mOmega">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Assume the transformer has an equivalent reactance transferred to LV side : <span class="tex">jx_1' + jx_2 = j8m\Omega</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">The HV side is connected to a source which has a series reactance <span class="tex">jX_s=j0.3125 \Omega</span> and the LV side is connected to load through a feeder having <span class="tex">jX_f=j1.5m\Omega</span>.</p>
+      <p class="t1" data-step="2">d) Draw the three phase equivalent circuit and the referred to LV side on per-phase  wye equivalent circuit.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Work per phase in wye on the LV side. The source reactance is on the HV side and is moved with the square of the line ratio:</p>
+    <p><span class="tex d">X'_s = \frac{0.3125}{25.1^2} = 0.496\ \mathrm{m}\Omega \approx 0.5\ \mathrm{m}\Omega</span></p>
+    <p>The equivalent circuit is a source <span class="tex">V'_s</span> in series with <span class="tex">j0.5</span> (source), <span class="tex">j8</span> (transformer) and <span class="tex">j1.5</span> mΩ (feeder), and then the load: <span class="tex">j10</span> mΩ in total. The <span class="tex">8</span> mΩ need no conversion, because they are already given on the LV side, where the windings are in wye.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Assume the transformer has an equivalent reactance transferred to LV side : jx_1' + jx_2 = j8mOmega">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Assume the transformer has an equivalent reactance transferred to LV side : <span class="tex">jx_1' + jx_2 = j8m\Omega</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">e) Now assume the load is drawing rated current at unity pf. when phase voltage(i.e. line-to-neutral) at the load is 230 V. Calculate the referred voltage <span class="tex">V_s'</span> and the actual line-to-line voltage of the source.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Rated current is 8696 A, and at unity power factor it is in phase with the load voltage:</p>
+    <p><span class="tex d">V'_s = 230 + j\,8696 \cdot 0.010 = 230 + j87.0 = 245.9\,\angle 20.7^\circ\ \mathrm{V}</span></p>
+    <p>This is a line-to-neutral voltage on the LV side. As a line-to-line voltage on the HV side it is <span class="tex">245.9 \cdot \sqrt3 \cdot 25.1 = 10.69</span> kV. The source must be about 7 % above 10 kV, although the drop is 87 V out of 230 V: at unity power factor the reactive drop is perpendicular to the voltage and mainly turns it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example: Solution">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example: Solution</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">a) HV (Δ): <span class="tex">V_{LL}</span> = 10 kV, <span class="tex">I_L = \frac{6\,MVA}{\sqrt3 \cdot 10\,kV}</span> = 346 A</p>
+      <p class="t2">LV (Y): <span class="tex">V_{LL} = \sqrt3 \cdot 230</span> = 398 V, <span class="tex">I_L</span> = 8.70 kA</p>
+      <p class="t2">b) <span class="tex">S = 3 \times 2</span> = 6 MVA</p>
+      <p class="t2">c) Turns ratio 10000/230 = 43.5, V-line ratio 10000/398 = 25.1</p>
+      <p class="t3">d) <span class="tex">X_s' = 0.3125/25.1^2</span> = 0.5 mΩ → total <span class="tex">j(0.5 + 8 + 1.5)</span> = j10 mΩ per phase</p>
+      <p class="t3">e) <span class="tex">V_s' = 230 + j\,8696 \times 0.010</span> = 245.9∠20.7° V → <span class="tex">E_{s,LL} = 245.9 \cdot \sqrt3 \cdot 25.1</span> = 10.69 kV</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Compare your results with the list. Two checks are worth doing every time.</p>
+    <ul>
+    <li>Power on both sides: <span class="tex">\sqrt3 \cdot 10\,\mathrm{kV} \cdot 346\,\mathrm{A} = \sqrt3 \cdot 398\,\mathrm{V} \cdot 8696\,\mathrm{A} = 6</span> MVA.</li>
+    <li>Direction of referring: from HV to LV impedances become smaller (0.3125 Ω to 0.5 mΩ), voltages smaller, currents larger.</li>
+    </ul>
+    <p>If you had used the turns ratio 43.5 instead of 25.1, <span class="tex">X'_s</span> would be three times too small. The result in e) would change little here, but only because the source reactance is a small part of the total.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (P.Sen Ex. 2.8)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example (P.Sen Ex. 2.8)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1">A 3-phase, 230 V(l-l), 27 kVA, Y-connected 0.9pf (lagging) load is supplied by <span data-step="2">three 10 kVA, 1330:230 V  transformers connected in Y-Δ configuration</span> <span data-step="3">by a feeder whose impedance is 0.003+j0.015 Ω per phase.</span></p>
+      <p class="t2" data-step="4">The transformers are supplied from a source with a feeder whose impedance is 0.8+j5.0 Ω per phase.</p>
+      <p class="t2" data-step="5">The equivalent impedance of the transformer referred to the low-voltage side is 0.12+j0.25 Ω.</p>
+      <p class="t2" data-step="6">Determine the required line to line voltage at the source side if the load voltage is 230 V.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The chain is: source, HV feeder, Y-Δ transformer bank, LV feeder, load. The clicks add the data one after the other.</p>
+    <p>Notice two details. The impedance <span class="tex">0.12 + j0.25\ \Omega</span> is given for one transformer on its 230 V winding, and these windings are connected in delta. So it must be divided by 3 before it enters a per-phase wye circuit. And the load voltage of 230 V is line-to-line, so the phase value is <span class="tex">230/\sqrt3 = 132.8</span> V.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (P.Sen Ex. 2.8)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example (P.Sen Ex. 2.8)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Original Configuration</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/sen_ex1.svg" alt="Example (P.Sen Ex. 2.8)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The drawing shows all three phases. The wye with the HV windings is on the left; each winding sees <span class="tex">V_{LL}/\sqrt3 = 1330</span> V at rated voltage, so the HV line voltage is 2304 V. On the right the LV windings form a delta with 230 V between the lines.</p>
+    <p>Each line has its own feeder impedance on both sides. Because everything is balanced, the three phases carry the same current with 120° shift, and one phase is enough for the calculation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (P.Sen Ex. 2.8)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example (P.Sen Ex. 2.8)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Single Line Diagram</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/sen_ex2.svg" alt="Example (P.Sen Ex. 2.8)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the per-phase wye circuit with an ideal transformer in the middle.</p>
+    <ul>
+    <li>Line ratio: <span class="tex">\sqrt3 \cdot 1330/230 = 10.02</span>, written as 10:1.</li>
+    <li>Transformer impedance in wye on the LV side: <span class="tex">(0.12 + j0.25)/3 = 0.04 + j0.083\ \Omega</span>. On the HV side: multiplied by <span class="tex">10.02^2</span>, this gives <span class="tex">4.01 + j8.36\ \Omega</span>.</li>
+    </ul>
+    <p>The HV feeder <span class="tex">0.8 + j5</span> and the LV feeder <span class="tex">0.003 + j0.015</span> keep their values, each on its own side.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (P.Sen Ex. 2.8)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example (P.Sen Ex. 2.8)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Single Line Diagram  (Referred to LV Side)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/sen_ex3.svg" alt="Example (P.Sen Ex. 2.8)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now everything is moved to the LV side and added.</p>
+    <ul>
+    <li>HV feeder: <span class="tex">(0.8 + j5)/100.3 = 0.008 + j0.050\ \Omega</span></li>
+    <li>Transformer: <span class="tex">0.040 + j0.083\ \Omega</span></li>
+    <li>LV feeder: <span class="tex">0.003 + j0.015\ \Omega</span></li>
+    </ul>
+    <p>The sum is <span class="tex">0.051 + j0.148\ \Omega</span>. The figure uses Sen's rounding, <span class="tex">V_L = 133</span> V and <span class="tex">j0.149</span>, which gives 67.67 A. The next slide uses 132.8 V and gets 67.8 A. The difference is rounding only.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (P.Sen Ex. 2.8): Solution (per-phase Y, LV side)">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example (P.Sen Ex. 2.8): Solution (per-phase Y, LV side)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t3"><span class="tex">I = \frac{27\,kVA}{\sqrt3 \cdot 230}</span> = 67.8∠−25.8° A, <span class="tex">V_L</span> = 132.8 V</p>
+      <p class="t3" data-step="1">Transformer (Δ side → Y): <span class="tex">(0.12+j0.25)/3</span> = 0.04 + j0.083 Ω</p>
+      <p class="t3" data-step="1">HV feeder: <span class="tex">(0.8+j5.0)/10.0^2</span> = 0.008 + j0.050 Ω (line ratio <span class="tex">\sqrt3\cdot1330/230 = 10.0</span>)</p>
+      <p class="t3" data-step="2"><span class="tex">Z_{tot}</span> = 0.051 + j0.148 Ω → <span class="tex">V_s'</span> = 140.5 V</p>
+      <p class="t3" data-step="3"><span class="tex">V_{s,LL} = 140.5 \times 10.0 \times \sqrt3</span> = <strong>2437 V</strong></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current is <span class="tex">27\,000/(\sqrt3 \cdot 230) = 67.8</span> A, at <span class="tex">-\arccos 0.9 = -25.8^\circ</span>. Then</p>
+    <p><span class="tex d">V'_s = 132.8 + 67.8\,\angle{-25.8^\circ}\,(0.051 + j0.148) = 140.5\,\angle 3.1^\circ\ \mathrm{V}</span></p>
+    <p>The line voltage at the source is <span class="tex">140.5 \cdot 10.02 \cdot \sqrt3 = 2437</span> V. With the rounded ratio 10.0 you would get 2433 V. The source must be 6 % above the 2304 V that an ideal system would need, because of the drops in the feeders and the transformer.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example on 3-ph Transformers">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Example on 3-ph Transformers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Single-line diagram of a power system is given below:</p>
+      <p class="t2">Obtain the single-phase equivalent circuit of the above system on the HV side (use per-phase-Wye basis, assume line-to-line voltage of source is Es, Y connected).</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_ex.svg" alt="Example on 3-ph Transformers" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Refer everything to the 10 kV side. The transformer reactance is already given there as a per-phase wye value, so it needs no factor 3. Line ratio: <span class="tex">10/0.4 = 25</span>.</p>
+    <ul>
+    <li>Source: <span class="tex">E_s/\sqrt3</span> in series with <span class="tex">jX_s</span></li>
+    <li>Cable: <span class="tex">j1\ \Omega</span></li>
+    <li>Transformer: <span class="tex">j10/3 = j3.33\ \Omega</span></li>
+    <li>Feeder: <span class="tex">1\ \mathrm{m}\Omega \cdot 25^2 = j0.625\ \Omega</span></li>
+    <li>Load: its per-phase wye impedance multiplied by 625</li>
+    </ul>
+    <p>The total series reactance is <span class="tex">j(X_s + 4.96)\ \Omega</span>. Notice that 1 mΩ on the 400 V side counts like 0.6 Ω on the 10 kV side: short thick cables matter at low voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Extra Reading Material">
+  <div class="sh"><div><div class="kicker"><b>Three-Phase Transformers</b></div><h2>Extra Reading Material</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><a href="https://nit-edu.org/wp-content/uploads/2021/09/Ch-33-Transformer-3-phase.pdf" target="_blank" rel="noopener">Three Phase Transformers</a></p>
+      <p class="t1"><a href="https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Three_Phase_Transformer.pdf" target="_blank" rel="noopener">3-phase transformer module</a></p>
+      <p class="t1"><a href="https://ocw.metu.edu.tr/pluginfile.php/3942/mod_resource/content/0/Transformers.pdf" target="_blank" rel="noopener">Transformers by Osman Sevaioglu</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These texts cover the same topic in more detail: the construction and connections of three-phase transformers, and the lecture notes of Osman Sevaioğlu on METU OpenCourseWare. Use them for more solved examples, especially on vector groups and per-phase circuits.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · Three-Phase Transformers</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_3phase_transformers.html">keysan.me/presentations/ee361_3phase_transformers.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

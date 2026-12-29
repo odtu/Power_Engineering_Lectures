@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase margin and step response of a buck converter</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// Averaged power stage of the lecture (Mohan 10-1) with a type 3 amplifier: C(s) = K/s ((1 + s/z)/(1 + s/p))^2, zeros and poles placed for the chosen phase margin
+const Vd = 8, L = 5e-6, Co = 2e-3, rC = .01, rL = .02, R = .2, TAU = 2 * Math.PI, Tend = 5e-4, IS = 5, D2 = 180 / Math.PI;
+const plant = (w) => { const a = 1 - w * w * L * Co, b = w * (L / R + (rC + rL) * Co); return { m: Vd * Math.hypot(1, w * rC * Co) / Math.hypot(a, b), p: Math.atan(w * rC * Co) - Math.atan2(b, a) }; };
+function design(fc, pm) {
+  const w = TAU * fc, G = plant(w), boost = pm / D2 - Math.PI / 2 - G.p, k = Math.tan(boost / 4 + Math.PI / 4), z = w / k, p = w * k, K = w / (G.m * k * k);
+  const T = (u) => { const g = plant(u); return { m: g.m * K / u * (1 + (u / z) ** 2) / (1 + (u / p) ** 2), p: (g.p - Math.PI / 2 + 2 * Math.atan(u / z) - 2 * Math.atan(u / p)) * D2 }; };
+  const run = (ref, load) => { // midpoint rule on the five state equations
+    const N = 8000, h = Tend / N, y = [], q = p / z; let x = [0, 0, 0, 0, 0], v = 0;
+    const f = (x) => { v = (x[1] + rC * (x[0] - load)) / (1 + rC / R); const e = ref - v, u1 = q * x[2] + (1 - q) * x[3], d = q * u1 + (1 - q) * x[4]; return [(Vd * d - v - rL * x[0]) / L, (x[0] - load - v / R) / Co, K * e, p * (x[2] - x[3]), p * (u1 - x[4])]; };
+    for (let i = 0; i <= N; i++) { const a = f(x); y.push(v); const b = f(x.map((c, j) => c + h / 2 * a[j])); x = x.map((c, j) => c + h * b[j]); }
+    return y;
+  };
+  return { T, ref: run(1, 0), load: run(0, IS), z, p };
+}
+let key = '', S;
+Anim({
+  w: 1000, h: 430, speed: 1,
+  controls: { pm: ['Phase margin', 10, 75, 1, 45, '°'], fc: ['Crossover', 5, 30, 1, 12, ' kHz'], what: { label: 'Step of', options: { ref: 'reference', load: 'load current' }, value: 'ref' } },
+  draw(g, t, p) {
+    const { C } = g; if (key !== p.pm + '_' + p.fc) { key = p.pm + '_' + p.fc; S = design(p.fc * 1000, p.pm); }
+    const lx = 74, lw = 400, X = (f) => lx + Math.log10(f / 100) / 4 * lw, box = (y, h, v0, v1, st, name) => { const Y = (v) => y + h - (v - v0) / (v1 - v0) * h; for (let v = v0; v <= v1; v += st) { g.line([[lx, Y(v)], [lx + lw, Y(v)]], C.soft, 1.2); g.text(String(v).replace('-', '−'), lx - 8, Y(v), { size: 15, align: 'right' }); } for (let d = 2; d <= 6; d++) g.line([[X(10 ** d), y], [X(10 ** d), y + h]], C.soft, 1.2); g.line([[lx, y], [lx, y + h], [lx + lw, y + h]], C.ink, 1.4); g.text(name, lx, y - 14, { size: 17 }); return Y; };
+    const Ya = box(28, 160, -40, 60, 20, 'Loop gain in dB'), Yb = box(232, 160, -270, -45, 45, 'Loop phase in degrees'), a = [], b = [];
+    for (let i = 0; i <= 300; i++) { const f = 100 * 10 ** (4 * i / 300), q = S.T(TAU * f), m = 20 * Math.log10(q.m); if (m >= -40 && m <= 60) a.push([X(f), Ya(m)]); if (q.p >= -270 && q.p <= -45) b.push([X(f), Yb(q.p)]); }
+    ['100', '1k', '10k', '100k', '1M'].forEach((s, i) => g.text(s, X(100 * 10 ** i), 407, { size: 15, align: 'center' })); g.text('Hz', lx + lw + 22, 407, { size: 15 });
+    g.line([[lx, Ya(0)], [lx + lw, Ya(0)]], C.grey, 1.6); g.line([[lx, Yb(-180)], [lx + lw, Yb(-180)]], C.grey, 1.6, [6, 5]); g.line(a, C.blue, 3); g.line(b, C.red, 3);
+    const xc = X(p.fc * 1000); g.line([[xc, Ya(0)], [xc, Yb(-270)]], C.grey, 1.3, [4, 4]); g.circle(xc, Ya(0), 6, C.blue, '#fff', 2); g.text('crossover', xc + 10, Ya(0) - 14, { size: 16, color: C.blue }); const y1 = Yb(p.pm - 180);
+    g.line([[xc, y1], [xc, Yb(-180)]], C.green, 6); g.circle(xc, y1, 6, C.red, '#fff', 2); g.text(`margin ${p.pm}°`, xc - 12, Yb(-180) + 17, { size: 17, color: C.green, align: 'right', bold: true });
+    const y = S[p.what], ref = p.what === 'ref', k = ref ? 1 : 1000, A = ref ? g.axes(590, 40, 370, 340, [0, 500], [0, 2], '', '') : g.axes(590, 40, 370, 340, [0, 500], [-80, 40], '', ''), at = (u) => k * y[Math.min(y.length - 1, Math.round(u / 500 * (y.length - 1)))];
+    g.text(ref ? 'Output voltage (final value = 1)' : `Change of the output voltage in mV, load +${IS} A`, 590, 12, { size: 17 });
+    if (ref) { g.line([A.at(0, 1), A.at(500, 1)], C.grey, 1.4, [6, 5]); [1, 2].forEach((v) => g.text(v, 580, A.Y(v), { size: 16, align: 'right' })); } else [-80, -40, 0, 40].forEach((v) => g.text(String(v).replace('-', '−'), 580, A.Y(v), { size: 16, align: 'right' }));
+    [100, 200, 300, 400, 500].forEach((u) => { g.text(u + (u === 500 ? ' µs' : ''), A.X(u), 398, { size: 16, align: 'center' }); g.line([[A.X(u), A.Y(0) - 4], [A.X(u), A.Y(0) + 4]], C.ink, 1.4); });
+    const u = Math.min(500, (t * 110) % 700); g.ctx.globalAlpha = .25; A.plot(at, C.blue, 2.4, 0, 500, 700); g.ctx.globalAlpha = 1; A.plot(at, C.blue, 3.2, 0, Math.max(u, 1), 700); A.dot(u, at(u), C.red);
+  },
+  info: (p) => { const y = S[p.what], ref = p.what === 'ref'; let hi = -9, lo = 9, set = 0; y.forEach((v, i) => { hi = Math.max(hi, v); lo = Math.min(lo, v); if (Math.abs(v - (ref ? 1 : 0)) > (ref ? .05 : .002)) set = i; }); const ts = set / (y.length - 1) * 500, s = ts > 495 ? 'more than 500' : ts.toFixed(0);
+    return ref ? `Overshoot <b>${Math.max(0, (hi - 1) * 100).toFixed(0)} %</b>, inside ±5 % after <b>${s} µs</b>. A small margin rings; a higher crossover is faster.` : `Largest dip <b>${(-lo * 1000).toFixed(0)} mV</b>, back inside ±2 mV after <b>${s} µs</b>. The first jump is 5 A × r<sub>C</sub>; the loop only repairs what follows.`; },
+});
+</script>
+</body>
+</html>

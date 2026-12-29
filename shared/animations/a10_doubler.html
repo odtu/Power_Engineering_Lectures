@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectifier with a 115 V / 230 V switch</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const TAU = 2 * Math.PI, M = 720, SLOPE = 16 / TAU;           // discharge of each capacitor by the load: 16 V per period
+// charge each capacitor from an ideal source through ideal diodes; two rounds reach steady state
+const sim = (Vm, mode) => { let a = Vm * .6, b = Vm * .6; const o = []; for (let r = 0; r < 4; r++) for (let k = 0; k < M; k++) { const v = Vm * Math.sin(k / M * TAU), d = SLOPE * TAU / M; a -= d; b -= d; let on = 0; if (mode === '115') { if (v > a) { a = v; on = 1; } if (-v > b) { b = -v; on = -1; } } else if (Math.abs(v) > a + b) { const e = (Math.abs(v) - a - b) / 2; a += e; b += e; on = Math.sign(v); } if (r === 3) o.push([v, a, b, on]); } return o; };
+const S = { 115: sim(115 * Math.SQRT2, '115'), 230: sim(230 * Math.SQRT2, '230') };
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { sw: { label: 'Switch and supply', options: { 115: '115 V', 230: '230 V' }, value: '115' } },
+  draw(g, t, p) {
+    const { C } = g, d = S[p.sw], ang = (.75 * t) % TAU, now = d[Math.floor(ang / TAU * M) % M], on = now[3], at = (x) => d[((Math.round(x / TAU * M) % M) + M) % M];
+    const Lf = [130, 190], Tp = [205, 115], Rt = [280, 190], Bt = [205, 265], yt = 60, yb = 330, yr = 385, xm = 330, xs = 380, xc = 470, x0 = 40;
+    const w = (...q) => g.line(q, C.ink, 2.4);
+    w([x0, 190], Lf); w(Lf, Tp); w(Rt, Tp); w(Bt, Lf); w(Bt, Rt); w(Tp, [205, yt], [520, yt]); w(Bt, [205, yb], [520, yb]); w(Rt, [xs, 190]); w([430, 190], [xc, 190]); w([xm, 190], [xm, yb - 10]); g.arc(xm, yb, 10, -Math.PI / 2, Math.PI / 2, C.ink, 2.4); w([xm, yb + 10], [xm, yr], [x0, yr]); w([xc, yt], [xc, yb]);
+    const n = p.sw === '115', a = [x0, 190], z = [[xm, 190], [xm, yr], [x0, yr]], path = !on ? null : n ? (on > 0 ? [a, Lf, Tp, [205, yt], [xc, yt], [xc, 190], [xm, 190], ...z.slice(1)] : [[x0, yr], [xm, yr], [xm, 190], [xc, 190], [xc, yb], [205, yb], Bt, Lf, a]) : (on > 0 ? [a, Lf, Tp, [205, yt], [xc, yt], [xc, yb], [205, yb], Bt, Rt, ...z] : [[x0, yr], [xm, yr], [xm, 190], Rt, Tp, [205, yt], [xc, yt], [xc, yb], [205, yb], Bt, Lf, a]);
+    if (path) g.line(path, C.red, 5);
+    const dio = (A, B, act) => { const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], q = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / q, uy = (B[1] - A[1]) / q, c = act ? C.red : C.ink, P = (s, r) => [m[0] + s * ux - r * uy, m[1] + s * uy + r * ux]; g.poly([P(-12, -12), P(-12, 12), P(11, 0)], act ? C.red : '#fff', c, 2.2); g.line([P(11, -12), P(11, 12)], c, 3); };
+    dio(Lf, Tp, on > 0); dio(Bt, Lf, on < 0); dio(Rt, Tp, on < 0 && !n); dio(Bt, Rt, on > 0 && !n);
+    g.line([[xs, 190], n ? [430, 190] : [424, 158]], n && on ? C.red : C.ink, 5); for (const q of [[xs, 190], [430, 190], [xm, 190], [xc, 190], [xc, yt], [xc, yb], Tp, Bt, Lf, Rt]) g.circle(q[0], q[1], 4.5, C.ink);
+    for (const [y, i] of [[125, 1], [260, 2]]) { g.poly([[xc - 22, y - 7], [xc + 22, y - 7], [xc + 22, y + 7], [xc - 22, y + 7]], '#fff'); g.line([[xc - 20, y - 7], [xc + 20, y - 7]], C.ink, 4); g.line([[xc - 20, y + 7], [xc + 20, y + 7]], C.ink, 4); g.text('C_' + i, xc - 28, y, { math: true, align: 'right', size: 21 }); g.text(now[i].toFixed(0) + ' V', xc + 30, y, { color: i === 1 ? C.orange : C.purple, size: 21 }); }
+    if (path) g.flow(path, 70 * t, C.red, 28, 5); g.text('D_1', 140, 140, { math: true, size: 20, align: 'right' }); g.text('D_2', 140, 245, { math: true, size: 20, align: 'right' });
+    g.text('v_s', 34, 288, { math: true, color: C.blue, size: 24 }); g.text(now[0] >= 0 ? '+' : '−', 40, 214, { size: 24, color: C.blue }); g.text(now[0] >= 0 ? '−' : '+', 40, 362, { size: 24, color: C.blue });
+    const Vx = 370, ax = g.axes(610, 40, 340, 340, [0, 2 * TAU], [-Vx, Vx], 'ωt', ''); ax.plot((x) => at(x)[0], C.blue, 2); ax.plot((x) => at(x)[1], C.orange, 2.4); ax.plot((x) => -at(x)[2], C.purple, 2.4); ax.plot((x) => at(x)[1] + at(x)[2], C.red, 3.4); ax.cursor(ang); ax.dot(ang, now[0], C.blue); ax.dot(ang, now[1] + now[2], C.red);
+    const e = 958; g.text('v_d', e, ax.Y(now[1] + now[2]), { math: true, color: C.red, size: 23 }); g.text('v_{C1}', e, ax.Y(150), { math: true, color: C.orange, size: 21 }); g.text('−v_{C2}', e, ax.Y(-160), { math: true, color: C.purple, size: 21 }); for (const v of [-300, 300]) g.text(String(v).replace('-', '−') + ' V', 602, ax.Y(v), { size: 16, align: 'right' });
+  },
+  info: (p) => p.sw === '115' ? 'Switch closed: D<sub>1</sub> charges C<sub>1</sub> in the positive half, D<sub>2</sub> charges C<sub>2</sub> in the negative half. v<sub>d</sub> is the sum, about <b>2 × √2 × 115 V = 325 V</b>.' : 'Switch open: an ordinary bridge charges C<sub>1</sub> and C<sub>2</sub> in series, twice per period. v<sub>d</sub> is about <b>√2 × 230 V = 325 V</b>, the same as before.',
+});
+</script>
+</body>
+</html>

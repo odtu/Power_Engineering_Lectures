@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Phase Controlled Rectifiers — EE463</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE463" data-cname="Static Power Conversion-I" data-topic="Three Phase Controlled Rectifiers" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE463</div>
+    <div class="cname">Static Power Conversion-I</div>
+    <div class="topic">Three Phase Controlled Rectifiers</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee463">keysan.me/ee463</a></span></div>
+</section>
+
+<section class="slide" data-title="Review">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Review</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">N-Phase Half Wave Rectifier</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/n_phase_half_bridge.svg" alt="Review" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each phase has one diode, all cathodes are joined, and the load returns to the neutral. Only the diode on the highest phase voltage conducts. It lifts the common cathode to that voltage and reverse biases all the others. With <span class="tex">m</span> phases each diode conducts for <span class="tex">2\pi/m</span>.</p>
+    <p>This rule stays the same in the controlled rectifier, with one change: a thyristor also waits for its gate pulse.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Review">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Review</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">3-Phase Half Wave Diode Rectifier</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_half_bridge_voltage.svg" alt="Review" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With three phases the output follows the upper envelope of the phase voltages. The current moves to the next diode where two phase voltages cross, 30° after the zero crossing of the incoming phase. Each diode conducts for 120°, and the output has three pulses per period.</p>
+    <p>Remember these crossing points. They are the natural commutation points, and the firing angle of a thyristor is measured from them.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Review">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Review</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">3-Phase Half Wave Diode Rectifier Average Voltage?</p>
+      <p class="t1" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{6}}{2 \pi} V_{ph,rms}</span></p>
+      <p class="t2" data-step="1">or</p>
+      <p class="t1" data-step="1"><span class="tex">V_{dc}= \dfrac{3\sqrt{2}}{2 \pi} V_{ll,rms}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Average one pulse of 120°, from 30° to 150° of the phase voltage:
+    <span class="tex d">V_{dc}=\frac{3}{2\pi}\int_{\pi/6}^{5\pi/6}\sqrt{2}V_{ph}\sin\theta\,d\theta=\frac{3\sqrt{6}}{2\pi}V_{ph}=1.17V_{ph}</span>
+    With <span class="tex">V_{ll}=\sqrt{3}V_{ph}</span> this is <span class="tex">0.675V_{ll}</span>. A 400 V system gives 270 V. Watch which rms voltage a problem gives: mixing phase and line voltage is the most common error in this chapter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Half-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Half-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20190609081042id_/http://www.nainasemi.com/img/power-modules4.jpg" alt="Half-bridge Thyristor Rectifier" style="--w:1140px"><a class="credit" href="http://www.nainasemi.com/img/power-modules4.jpg" target="_blank" rel="noopener">nainasemi.com (Internet Archive)</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Power thyristors for this kind of circuit come in modules. The silicon sits on an insulated metal base, so several modules can be screwed onto one common heat sink. Large screw terminals carry the main current, and small tabs connect gate and cathode for the control. A typical module holds two thyristors in series, which is one leg of a bridge.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Half-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Half-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A16_three_phase_half_wave_thyristor.svg" alt="Three-phase half-wave thyristor rectifier with load to neutral" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The circuit is the three-phase half-wave rectifier with thyristors <span class="tex">S_1</span>, <span class="tex">S_2</span> and <span class="tex">S_3</span>. Each one connects its phase to the load, and the current returns through the neutral.</p>
+    <p>A thyristor is forward biased from the point where its phase voltage exceeds that of the phase that conducts. Fire it at the angle <span class="tex">\alpha</span> after this point. The previous thyristor continues to conduct until then, and is turned off by the higher voltage of the new phase.</p>
+    <p>The line currents flow in one direction only, so they contain a dc component, which can saturate a supply transformer. This is why the full bridge is preferred.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Half-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Half-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Average Voltage?</p>
+      <p class="t1" data-step="1"><span class="tex">V_{dc(\alpha)}= \dfrac{3\sqrt{6}}{2 \pi} V_{ph,rms} cos (\alpha)</span></p>
+      <p class="t2" data-step="1">or</p>
+      <p class="t1" data-step="1"><span class="tex">V_{dc(\alpha)}= \dfrac{3\sqrt{2}}{2 \pi} V_{ll,rms} cos (\alpha)</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Delay the integration limits by <span class="tex">\alpha</span>:
+    <span class="tex d">V_{dc}=\frac{3}{2\pi}\int_{\pi/6+\alpha}^{5\pi/6+\alpha}\sqrt{2}V_{ph}\sin\theta\,d\theta=\frac{3\sqrt{6}}{2\pi}V_{ph}\cos\alpha</span>
+    The formula assumes continuous load current. With a resistor the current becomes discontinuous for <span class="tex">\alpha&gt;30°</span>, because the phase voltage reaches zero before the next thyristor is fired. The integral then ends at <span class="tex">\pi</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor.svg" alt="Full-bridge Thyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The bridge combines two half-wave groups. <span class="tex">T_1</span>, <span class="tex">T_3</span> and <span class="tex">T_5</span> connect the positive terminal P to a phase, <span class="tex">T_4</span>, <span class="tex">T_6</span> and <span class="tex">T_2</span> connect the negative terminal N. One thyristor of each group conducts at any time, and the two are never in the same leg, except during faults.</p>
+    <p>The numbers give the firing order: <span class="tex">T_1</span>, <span class="tex">T_2</span>, <span class="tex">T_3</span>, <span class="tex">T_4</span>, <span class="tex">T_5</span>, <span class="tex">T_6</span>, one every 60°. The conducting pairs are 1-2, 2-3, 3-4, 4-5, 5-6 and 6-1. The neutral carries no current and does not need to be connected.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_rectifier_simplified.svg" alt="Full-bridge Thyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the same circuit, drawn as two half-wave rectifiers. The upper group makes <span class="tex">v_{Pn}</span> from the phase voltages, the lower group makes <span class="tex">v_{Nn}</span>. The output is their difference:
+    <span class="tex d">v_d=v_{Pn}-v_{Nn}</span>
+    Each group is a three-pulse rectifier. The two sets of pulses are shifted by 60°, so <span class="tex">v_d</span> has six pulses per period.</p>
+    <p>At start-up no thyristor conducts, so two of them must be fired together. Real controllers give each thyristor a second pulse 60° after the first, or one long pulse.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Diode Rectifier (or alpha=0)">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Diode Rectifier (or <span class="tex">\alpha=0</span>)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/3_phase_rectification_2.svg" alt="Diode Rectifier (or alpha=0)" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/2/2e/3_phase_rectification_2.svg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Compare the three plots. The top one shows the three phase voltages. The half-wave rectifier in the middle follows their upper envelope, with three pulses per period. The full bridge at the bottom gives the difference between the upper and the lower envelope, with six pulses. The ripple is smaller and its frequency is twice as high: 300 Hz in a 50 Hz grid. A filter for the bridge can therefore be much smaller.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Diode rectifier, live">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Diode rectifier, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/three_phase_rectifier_explorer.html?embed" title="Three-phase diode rectifier" allowfullscreen style="--z:1.2"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Step <span class="tex">\omega t</span> and find the pair that conducts: the upper diode of the highest phase and the lower diode of the lowest phase. The output is always the largest line-to-line voltage of the moment. Each diode conducts for 120°, and a new pair forms every 60°.</p>
+    <p>Then raise <span class="tex">L_s</span> and see how the phase currents lose their vertical edges. The same effect returns later in this lecture for thyristors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Remember output voltage follows line to line voltages!</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A16_three_phase_bridge_voltage.svg" alt="Phase voltages and the six-pulse output voltage of the bridge" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The output of the bridge is always one of six line-to-line voltages: <span class="tex">v_{ab}</span>, <span class="tex">v_{ac}</span>, <span class="tex">v_{bc}</span>, <span class="tex">v_{ba}</span>, <span class="tex">v_{ca}</span>, <span class="tex">v_{cb}</span>. At <span class="tex">\alpha=0</span> it is the largest of them, and each serves for 60° around its peak.</p>
+    <p>The first letter names the phase at the upper terminal, the second the phase at the lower terminal. From <span class="tex">v_{ab}</span> to <span class="tex">v_{ac}</span> only the lower thyristor changes, from <span class="tex">v_{ac}</span> to <span class="tex">v_{bc}</span> only the upper one. The average is <span class="tex">\frac{3\sqrt{2}}{\pi}V_{LL}=1.35V_{LL}</span>, 540 V for a 400 V grid.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Remember output voltage follows line to line voltages!</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Bridge_rectifier_at_alpha%3D0_u%3D0.png" alt="Full-bridge Thyristor Rectifier" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/9/91/Bridge_rectifier_at_alpha%3D0_u%3D0.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two bars at the top show the conducting valves of the upper and the lower group. Each valve conducts for 120°, and the groups change over alternately, every 60°.</p>
+    <p>Below them are the potentials of the two dc terminals against the neutral. They follow the upper and the lower envelope of the phase voltages. The distance between the two curves is the dc voltage in the bottom plot. It has six pulses and a ripple of only 13 % of the peak.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Non-zero firing angle</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3phase_full.svg" alt="Full-bridge Thyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All six line-to-line voltages, 60° apart, with an amplitude of <span class="tex">\sqrt{2}V_{LL}</span>. The output always lies on one of these curves.</p>
+    <p>At <span class="tex">\alpha=0</span> the output runs along the top. A delay <span class="tex">\alpha</span> means: stay on the present curve for the angle <span class="tex">\alpha</span> after the crossing with the next one, then jump up to it. Try to draw the output for 30° before you look at the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Non-zero firing angle</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_thyristor_nonzero2.svg" alt="Full-bridge Thyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The origin <span class="tex">\omega t=0</span> is the crossing of <span class="tex">v_{an}</span> and <span class="tex">v_{cn}</span>, the natural commutation point of <span class="tex">T_1</span>. Without delay <span class="tex">v_d</span> would change here from <span class="tex">v_{cb}</span> to <span class="tex">v_{ab}</span>. With the delay, <span class="tex">T_5</span> and <span class="tex">T_6</span> continue, and <span class="tex">v_d</span> stays on the falling <span class="tex">v_{cb}</span> until <span class="tex">T_1</span> is fired at <span class="tex">\alpha</span>. Then it jumps to <span class="tex">v_{ab}</span>.</p>
+    <p>The area <span class="tex">A_\alpha</span> between the two curves is the volt-second loss for each pulse of 60°. The dashed line is the average <span class="tex">V_{d\alpha}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3phase_thyristor_0.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=0</span> the output follows the envelope of the line-to-line voltages. The shaded area <span class="tex">A</span> covers one interval of 60°, and its mean height is <span class="tex">V_d</span>:
+    <span class="tex d">V_d=\frac{A}{\pi/3}=1.35V_{LL}</span>
+    This is the diode rectifier and the highest possible voltage: 540 V with 400 V line-to-line. The next slides show the same picture for larger angles. Watch how the shaded strip moves to the right along the curve.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_30.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=30°</span> the interval of 60° starts at the peak of the line-to-line voltage and lies completely on its falling side. The output jumps up at every firing and then slides down. The average is <span class="tex">\cos 30°=0.87</span> of the maximum, 468 V in the 400 V example. The instantaneous voltage is still positive everywhere.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_60.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=60°</span> each piece of the output ends exactly at zero. The average is half of the maximum, 270 V.</p>
+    <p>This is a border for resistive loads. Up to 60° the output is always positive and the current is continuous, also with a pure resistor. Beyond it, a resistor gives a discontinuous current. An inductive load keeps the current flowing, and <span class="tex">v_d</span> becomes negative for a part of the time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_90.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=90°</span> the positive and the negative parts of each piece are equal, so the average is zero. The converter still conducts the full current. It takes energy from the grid and returns it within every 60°, so it draws only reactive power.</p>
+    <p>This is the border between rectifier and inverter. An inductive load without a source cannot go beyond it in steady state.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_120.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=120°</span> the output is negative at every instant and just touches zero. The average is <span class="tex">\cos 120°=-0.5</span> of the maximum, −270 V. The current still flows in the positive direction, so the power goes from the dc side to the grid. This works only if a source on the dc side drives the current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_150.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=150°</span> the average is −468 V, the mirror image of the case <span class="tex">\alpha=30°</span>. Compare the waveforms: rectifier operation at <span class="tex">\alpha</span> and inverter operation at <span class="tex">180°-\alpha</span> have the same shape, turned upside down. Practical inverters work near this angle, because a larger one leaves too little time for the commutation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Output Voltage vs. Firing Angle">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Output Voltage vs. Firing Angle</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3phase_thyristor_180.svg" alt="Output Voltage vs. Firing Angle" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\alpha=180°</span> the output would follow the lower envelope and give the full negative voltage, −540 V. This is a theoretical limit. The incoming thyristor has no forward voltage left at this point, so the current cannot commutate, and the outgoing one has no time to recover. A real converter needs <span class="tex">\alpha+u+\gamma=180°</span> with a safe extinction angle <span class="tex">\gamma</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Firing angle, live">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Firing angle, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a16_thyristor_bridge_3ph.html?embed" title="Three-phase thyristor bridge" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The red path shows the two conducting thyristors and the phases that carry the current. Set <span class="tex">\alpha=0</span> first and see that the curves <span class="tex">v_P</span> and <span class="tex">v_N</span> follow the envelopes. Increase <span class="tex">\alpha</span> slowly:</p>
+    <ul>
+    <li>The steps in <span class="tex">v_d</span> grow, and the average falls with <span class="tex">\cos\alpha</span>.</li>
+    <li>The block of <span class="tex">i_a</span> moves to the right by the same angle, so the current lags more.</li>
+    <li>After 90° the average is negative and the bridge is an inverter.</li>
+    </ul>
+    <p>Now add line inductance. Three thyristors conduct during the overlap, and notches appear in <span class="tex">v_P</span> and <span class="tex">v_N</span>. Then set <span class="tex">\alpha=170°</span>: the commutation can no longer finish, and the page reports a failure.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Average output voltage?</p>
+      <p class="t2" data-step="1"><span class="tex">V_{d(\alpha)}= \dfrac{3\sqrt{2}}{\pi} V_{ll,rms} cos (\alpha)</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_nonzero2.svg" alt="Full-bridge Thyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>There are two ways to the result. Subtract the lost area from the diode case:
+    <span class="tex d">V_{d\alpha}=1.35V_{LL}-\frac{A_\alpha}{\pi/3},\qquad A_\alpha=\int_0^\alpha\sqrt{2}V_{LL}\sin\theta\,d\theta=\sqrt{2}V_{LL}(1-\cos\alpha)</span>
+    The integrand is the difference <span class="tex">v_{ab}-v_{cb}=v_{ac}</span>, which is zero at <span class="tex">\omega t=0</span>. Or integrate <span class="tex">v_{ab}</span> directly over its interval of 60°. Both give
+    <span class="tex d">V_{d\alpha}=\frac{3\sqrt{2}}{\pi}V_{LL}\cos\alpha=1.35V_{LL}\cos\alpha</span>
+    The formula holds for continuous current and <span class="tex">L_s=0</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">What about the current?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_thyristor_current.svg" alt="Full-bridge Thyristor Rectifier" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper plot shows the potentials of P and N. The current of phase a follows from the conducting thyristors:</p>
+    <ul>
+    <li><span class="tex">T_1</span> on for 120°: <span class="tex">i_a=+I_d</span>.</li>
+    <li>Neither <span class="tex">T_1</span> nor <span class="tex">T_4</span> on for 60°: <span class="tex">i_a=0</span>.</li>
+    <li><span class="tex">T_4</span> on for 120°: <span class="tex">i_a=-I_d</span>.</li>
+    <li>Again 60° without current.</li>
+    </ul>
+    <p><span class="tex">T_1</span> is fired at <span class="tex">\alpha</span>, so the whole current block starts at <span class="tex">\alpha</span> and moves with it. Its shape does not change as long as <span class="tex">I_d</span> is constant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Current Waveform: No triple harmonics">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Current Waveform: No triple harmonics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t3">Comparison: <a href="https://www.google.com.tr/?gfe_rd=cr&amp;ei=XqrmWLLjEc-z8weYuJvgDA&amp;gws_rd=ssl#q=sin(x)%2Bsin(3x)/3%2Bsin(5x)/5%2Bsin(7x)/7%2Bsin(9x)/9%2Bsin(11x)/11%2Bsin(13x)/13%2Bsin(15x)/15%2Bsin(17x)/17" target="_blank" rel="noopener">Single Phase</a>, <a href="https://www.google.com.tr/?gfe_rd=cr&amp;ei=warmWK-gCM-z8weYuJvgDA&amp;gws_rd=ssl#q=sin(x)-sin(5x)/5-sin(7x)/7%2Bsin(11x)/11%2Bsin(13x)/13-sin(17x)/17-sin(19x)/19" target="_blank" rel="noopener">Three Phase</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_tyhristor_current.svg" alt="Current Waveform: No triple harmonics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The dashed curve is the fundamental <span class="tex">i_{a1}</span>. Without delay it is in phase with <span class="tex">v_{an}</span>, so with delay it lags by exactly <span class="tex">\phi_1=\alpha</span>.</p>
+    <p>The spectrum contains only the orders <span class="tex">h=6k\pm1</span>: 5, 7, 11, 13, 17, 19 and so on, with <span class="tex">I_{sh}/I_{s1}=1/h</span>. Even orders vanish because of the half-wave symmetry. Multiples of three vanish because they would be equal in all three phases, and without a neutral wire their sum must be zero.</p>
+    <p>The two links plot the first terms of both series. The single-phase square wave contains the third harmonic, the largest of all. The three-phase current does not, so its distortion is lower.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Current Waveform">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Current Waveform</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/thyristor_power_factor.svg" alt="Current Waveform" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each small plot shows phase voltage, phase current and their phasors for one firing angle. The angle <span class="tex">\alpha</span> starts at 30° of the phase voltage, the natural commutation point.</p>
+    <p>The length of the phasor <span class="tex">\mathbf{I}_{a1}</span> never changes. It only turns clockwise by <span class="tex">\phi=\alpha</span>:</p>
+    <ul>
+    <li>Up to 90° it has a component along <span class="tex">\mathbf{V}_{an}</span>: active power flows to the dc side.</li>
+    <li>At 90° the current is purely reactive.</li>
+    <li>Beyond 90° the component is negative: active power flows to the grid.</li>
+    </ul>
+    <p>In all cases the current lags, so the converter always draws reactive power, <span class="tex">Q_1=\sqrt{3}V_{LL}I_{s1}\sin\alpha</span>. The displacement factor is <span class="tex">\cos\alpha</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Full-bridge Thyristor Rectifier">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Full-bridge Thyristor Rectifier</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Current Waveform:</p>
+      <p class="t1" data-step="1">Fundamental RMS:  <span class="tex">I_{s1}=\frac{\sqrt{6}}{\pi}= 0.78 I_d</span></p>
+      <p class="t1" data-step="2">Total RMS:  <span class="tex">I_{s}=\sqrt{\frac{2}{3}} I_d = 0.816 I_d</span></p>
+      <p class="t1" data-step="3">THD= 31.08 %</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The values follow from the block shape with 120° conduction.</p>
+    <ul>
+    <li>Total rms: the current is <span class="tex">\pm I_d</span> during two thirds of the period, so <span class="tex">I_s=\sqrt{2/3}\,I_d=0.816I_d</span>.</li>
+    <li>Fundamental rms, from the Fourier series: <span class="tex">I_{s1}=\frac{\sqrt{6}}{\pi}I_d=0.78I_d</span>.</li>
+    <li><span class="tex">THD=\frac{\sqrt{I_s^2-I_{s1}^2}}{I_{s1}}=31.08\,\%</span>, against 48.4 % for the single-phase bridge.</li>
+    <li><span class="tex">PF=\frac{I_{s1}}{I_s}\cos\alpha=0.955\cos\alpha</span>.</li>
+    </ul>
+    <p>None of the ratios except the last depends on <span class="tex">\alpha</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Ls (Commutation)">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Effect of Ls (Commutation)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_thyristor_line_inductance.svg" alt="Effect of Ls (Commutation)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each phase now has an inductance <span class="tex">L_s</span>, from the grid, the transformer or a line reactor. The current of a phase can no longer jump between 0 and <span class="tex">I_d</span>. When <span class="tex">T_1</span> is fired, <span class="tex">T_5</span> still carries current. For a short time both conduct and connect phases a and c through the two inductances. The dc current moves from c to a in this time.</p>
+    <p>Only one group commutates at a time. The other group, here <span class="tex">T_6</span>, conducts without change. So three thyristors are on during the overlap, and the dc voltage does not fall to zero as in the single-phase bridge.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Ls (Commutation)">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Effect of Ls (Commutation)</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>Derive the voltage during the overlap on the board. <span class="tex">T_1</span> and <span class="tex">T_5</span> both conduct, and the sum <span class="tex">i_a+i_c=I_d</span> is constant, so <span class="tex">\frac{di_a}{dt}=-\frac{di_c}{dt}</span>. Then
+    <span class="tex d">v_{Pn}=v_{an}-L_s\frac{di_a}{dt}=v_{cn}-L_s\frac{di_c}{dt}</span>
+    Add the two expressions, and the inductor terms cancel:
+    <span class="tex d">v_{Pn}=\frac{v_{an}+v_{cn}}{2}</span>
+    The terminal lies half-way between the two phase voltages. Subtract them, and the driving voltage appears: <span class="tex">v_{an}-v_{cn}=2L_s\frac{di_a}{dt}</span>. The line-to-line voltage pushes the current from one phase to the other.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation: alpha =0, L_s =0">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Commutation: <span class="tex">\alpha =0</span>, <span class="tex">L_s =0</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Bridge_rectifier_at_alpha%3D0_u%3D0.png" alt="Commutation: alpha =0, L_s =0" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/9/91/Bridge_rectifier_at_alpha%3D0_u%3D0.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the ideal case, for comparison with the next three slides. The blocks of the valve currents have vertical edges, and exactly two valves conduct at any time. The terminal voltages follow the envelopes of the phase voltages without a gap. The dc voltage in the bottom plot has six smooth pulses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation: alpha =0, L_s &gt; 0">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Commutation: <span class="tex">\alpha =0</span>, <span class="tex">L_s &gt; 0</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Bridge_rectifier_at_alpha%3D0_u%3D20.png" alt="Commutation: alpha =0, L_s &gt; 0" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/1/18/Bridge_rectifier_at_alpha%3D0_u%3D20.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now the valve currents have sloping edges, and neighbouring blocks overlap by <span class="tex">u=20°</span>. In this interval the terminal voltage lies half-way between the two phase voltages. A notch appears at every commutation, although <span class="tex">\alpha=0</span>.</p>
+    <p>The loss is small here, because the two phase voltages are almost equal near their crossing. The average falls to <span class="tex">\frac{1+\cos20°}{2}=0.97</span> of the ideal value.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation: alpha =20, L_s &gt; 0">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Commutation: <span class="tex">\alpha =20</span>, <span class="tex">L_s &gt; 0</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Bridge_rectifier_at_alpha%3D20_u%3D20.png" alt="Commutation: alpha =20, L_s &gt; 0" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/7/7c/Bridge_rectifier_at_alpha%3D20_u%3D20.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both effects add. First the delay: the old valve stays on for 20° after the crossing. Then the overlap: for another 20° the voltage is the average of two phases. Only after 40° does the terminal reach the new phase voltage.</p>
+    <p>The voltage therefore jumps twice at each commutation, and the notch is deeper. The average is <span class="tex">\frac{\cos\alpha+\cos(\alpha+u)}{2}=0.85</span> of the ideal diode value.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Commutation: alpha =40, L_s &gt; 0">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Commutation: <span class="tex">\alpha =40</span>, <span class="tex">L_s &gt; 0</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Bridge_rectifier_at_alpha%3D40_u%3D20.png" alt="Commutation: alpha =40, L_s &gt; 0" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/6/6d/Bridge_rectifier_at_alpha%3D40_u%3D20.png" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The driving line-to-line voltage is now much larger at the firing instant, so the current commutates faster. To keep the same <span class="tex">u=20°</span> as before, the product <span class="tex">L_sI_d</span> must be larger: about 1.5 times the value at <span class="tex">\alpha=20°</span> and 4.4 times that at <span class="tex">\alpha=0</span>.</p>
+    <p>With fixed <span class="tex">L_s</span> and <span class="tex">I_d</span> the overlap is longest at <span class="tex">\alpha=0</span> and shortest near 90°. After 90° it grows again. The average is <span class="tex">\frac{\cos40°+\cos60°}{2}=0.63</span> of the ideal diode value.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Ls (Commutation)">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Effect of Ls (Commutation)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/3ph_thyristor_commutation.svg" alt="Effect of Ls (Commutation)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper curve is <span class="tex">v_{Pn}</span>, the lower one <span class="tex">v_{Nn}</span>, and the numbers name the conducting thyristors. Take the commutation from 5 to 1. Up to <span class="tex">\alpha</span> the terminal P follows <span class="tex">v_{cn}</span>. During <span class="tex">u</span> it follows the average of <span class="tex">v_{an}</span> and <span class="tex">v_{cn}</span>. After <span class="tex">\alpha+u</span> it follows <span class="tex">v_{an}</span>.</p>
+    <p>The shaded area <span class="tex">A_u</span> lies between <span class="tex">v_{an}</span> and the actual curve. It is the voltage across <span class="tex">L_s</span> of phase a.</p>
+    <p>The bottom plot shows the currents. <span class="tex">i_5</span> falls from <span class="tex">I_d</span> to zero, <span class="tex">i_1</span> rises from zero to <span class="tex">I_d</span>, and their sum is <span class="tex">I_d</span> at every instant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Ls (Commutation)">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Effect of Ls (Commutation)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">A_u = \omega Ls Id</span>  (repeats itself every <span class="tex">\pi/3</span>)</p>
+      <p class="t2" data-step="2"><span class="tex">V_{d(\alpha)}= \dfrac{3\sqrt{2}}{\pi} V_{ll,rms} cos (\alpha) - \dfrac{ 3 \omega Ls Id}{\pi}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The area is the voltage-time integral of <span class="tex">L_s</span> in phase a while its current rises from 0 to <span class="tex">I_d</span>:
+    <span class="tex d">A_u=\int_\alpha^{\alpha+u}\omega L_s\frac{di_a}{d(\omega t)}\,d(\omega t)=\omega L_sI_d</span>
+    In the single-phase bridge the current changes by <span class="tex">2I_d</span>, which explains the factor 2 there. Six commutations take place in each period, so divide by <span class="tex">\pi/3</span> to get the drop <span class="tex">\frac{3\omega L_s}{\pi}I_d</span>.</p>
+    <p>The overlap follows from the same integral with the driving voltage <span class="tex">\sqrt{2}V_{LL}\sin\omega t</span>:
+    <span class="tex d">\cos(\alpha+u)=\cos\alpha-\frac{2\omega L_sI_d}{\sqrt{2}V_{LL}}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Effect of Ls (Commutation)">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Effect of Ls (Commutation)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 class="t2" data-step="1">Introduces a voltage drop on the rectified side</h3>
+      <ul><li class="t2" data-step="1"> Single Phase: <span class="tex">\dfrac{2\omega L_s}{\pi}I_a</span> </li>
+        <li class="t2" data-step="2"> Three Phase: <span class="tex">\dfrac{3\omega L_s}{\pi}I_a</span> </li>
+        <li class="t2" data-step="3"> Resultant voltage in a 3-ph rectifier: </li></ul>
+      <p class="t2" data-step="3"><span class="tex">V_{d\alpha}= \dfrac{3\sqrt{2}}{\pi}V_{l-l} cos (\alpha) - \dfrac{3\omega L_s}{\pi}I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The converter looks like a dc source with an internal resistance: <span class="tex">\frac{2\omega L_s}{\pi}</span> for one phase and <span class="tex">\frac{3\omega L_s}{\pi}</span> for three phases. The resistance has no loss. The current <span class="tex">I_a</span> is the armature current of the motor, the same quantity as <span class="tex">I_d</span> before.</p>
+    <p>A numerical example: <span class="tex">V_{LL}=400</span> V, 50 Hz, <span class="tex">L_s=1</span> mH, <span class="tex">I_a=50</span> A, <span class="tex">\alpha=30°</span>.</p>
+    <ul>
+    <li>Without <span class="tex">L_s</span>: <span class="tex">1.35\cdot400\cdot\cos30°=467.8</span> V.</li>
+    <li>Drop: <span class="tex">3\cdot314\cdot0.001\cdot50/\pi=15.0</span> V, so <span class="tex">V_d=452.8</span> V.</li>
+    <li><span class="tex">\cos(\alpha+u)=0.866-0.056=0.810</span>, so <span class="tex">u=5.9°</span>.</li>
+    </ul>
+    <p>The overlap also makes notches in the line voltage at the converter terminals, which can disturb other loads on the same supply.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inverter Mode of Operation">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>Inverter Mode of Operation</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3>Two Quadrant Operation</h3>
+      <p class="t2" data-step="1">Two quadrant operation with source side voltage (i.e. DC motor)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_thyristor_two_quadrant.svg" alt="Inverter Mode of Operation" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Each line belongs to one firing angle: <span class="tex">V_d=1.35V_{LL}\cos\alpha-\frac{3\omega L_s}{\pi}I_d</span>. The lines are parallel and fall gently, because the drop depends on the current only. The dashed parts near <span class="tex">I_d=0</span> mark the region where the current is discontinuous and the formula no longer applies.</p>
+    <p>Above the axis the converter is a rectifier, below it an inverter. <span class="tex">\alpha_3=90°</span> starts at the origin. A dc machine can work in both quadrants: with its emf positive it is a motor, with the emf reversed relative to the converter it is a generator, and its energy returns to the grid. The current, and with it the torque, keeps its sign.</p>
+    <p>In the inverter keep <span class="tex">\gamma=180°-(\alpha+u)</span> above the recovery time of the thyristors.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How can you obtain four-quadrant operation?">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>How can you obtain four-quadrant operation?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 data-step="1">Use two separate converters</h3>
+      <p class="t2" data-step="1">Ref: Mohan Chapter 13 DC Motor Drives</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A16_dual_converter.svg" alt="Two converters in antiparallel feeding a dc machine" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One converter gives <span class="tex">I_d</span> in one direction only. To reverse the torque without reversing the field or changing the connections, add a second converter in antiparallel.</p>
+    <ul>
+    <li>conv<span class="tex">_1</span> supplies positive armature current: forward motoring with <span class="tex">\alpha_1&lt;90°</span>, and with <span class="tex">\alpha_1&gt;90°</span> braking in the reverse direction.</li>
+    <li>conv<span class="tex">_2</span> supplies negative current: reverse motoring and forward braking.</li>
+    </ul>
+    <p>Example: the motor runs forward and must stop quickly. Block conv<span class="tex">_1</span>, wait until its current is zero, and then start conv<span class="tex">_2</span> as an inverter. The current reverses, the machine brakes, and its kinetic energy flows into the grid.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How can you obtain four-quadrant operation?">
+  <div class="sh"><div><div class="kicker"><b>Three Phase Controlled Rectifiers</b></div><h2>How can you obtain four-quadrant operation?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Use two separate converters</h3>
+      <p class="t2">Ref: Mohan Chapter 13 DC Motor Drives</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_motor_thyristor.svg" alt="How can you obtain four-quadrant operation?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In detail this needs twelve thyristors. The positive converter drives the current downwards through the armature, the negative converter upwards. The inductor smooths the current.</p>
+    <p>The two converters must never short the supply through each other. There are two methods:</p>
+    <ul>
+    <li><strong>Without circulating current:</strong> only one converter receives gate pulses. After its current has reached zero, a short pause follows before the other one starts. This is simple and the most common method.</li>
+    <li><strong>With circulating current:</strong> both work at the same time with <span class="tex">\alpha_1+\alpha_2=180°</span>, so their average voltages are equal. The instantaneous voltages differ, so reactors must limit the current between them. The reversal is faster, but the cost and the losses are higher.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE463 · Three Phase Controlled Rectifiers</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee463_three_phase_controlled_rectifiers.html">keysan.me/presentations/ee463_three_phase_controlled_rectifiers.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE463 Static Power Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetic Circuits — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="Magnetic Circuits" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">Magnetic Circuits</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="Electric Circuits vs. Magnetic Circuits">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Electric Circuits vs. Magnetic Circuits</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Electric Materials</p>
+      <p class="t1" data-step="1"><b>Conductors:</b> <span data-step="2">Copper, Aluminium, Iron...</span> </p>
+      <p class="t1" data-step="3">Insulators: Plastic, Air...</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An electric circuit works because we have very good conductors and very good insulators. The electrons in a metal are free to move. In plastic or air they are bound, so almost no current flows.</p>
+    <p>Keep this picture in mind. In a magnetic circuit iron takes the place of copper, and we will ask what takes the place of the plastic.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric Circuits vs. Magnetic Circuits">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Electric Circuits vs. Magnetic Circuits</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">What is the best conductor?</p>
+      <ul><li class="t1" data-step="1"> <strong>Copper:</strong> <span class="tex">1.68 \; 10^{-8} \; \Omega.m</span> </li>
+        <li class="t1" data-step="2"> <strong>Aluminium:</strong> <span class="tex">2.82\; 10^{-8} \; \Omega.m</span> </li>
+        <li class="t1" data-step="3"> <strong>Silver:</strong> <span class="tex">1.59 \; 10^{-8} \; \Omega.m</span> </li>
+        <li class="t1" data-step="4"> <strong>Gold:</strong> <span class="tex">2.44 \; 10^{-8} \; \Omega.m</span> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A smaller resistivity means a better conductor, so the order is silver, copper, gold, aluminium. Silver is only 5 % better than copper and far more expensive, so wires are copper.</p>
+    <p>Aluminium has 1.7 times the resistivity of copper, but less than a third of its density. For the same resistance an aluminium wire is thicker and weighs about half. This is why overhead lines are aluminium and compact machines are wound with copper.</p>
+    <p><span class="tex d">R = \rho\,\frac{l}{A}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Why some connectors are gold plated?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Why some connectors are gold plated?</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Gold Plated High Speed HDMI cable <a href="https://www.hepsiburada.com/audioquest-cherry-cola-active-optical-hdmi-kablo-5m-p-HBV00000SX5L2" target="_blank" rel="noopener">&gt;30.000 TL</a>: SCAM!</p>
+      <p data-step="1">AudioQuest's sophisticated Noise-Dissipation System combines RF noise-absorbing carbon and directionality-controlled silver-plated conductors to minimize the distortion caused by RF interference, ensuring a fully immersive entertainment experience ??</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://productimages.hepsiburada.net/s/194/550/110000162422826.jpg" alt="Why some connectors are gold plated?" style="--w:1045px"><a class="credit" href="https://productimages.hepsiburada.net/s/194/550/110000162422826.jpg" target="_blank" rel="noopener">productimages.hepsiburada.net</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Gold is not a better conductor than copper. Its advantage is that it does <strong>not corrode</strong>. A copper or silver surface forms a thin layer that can disturb the contact between two parts. Gold stays clean, so a thin layer on the contacts of a plug is good engineering.</p>
+    <p>It does not improve the picture. HDMI sends digital data: the bits arrive correctly or they do not, and a certified cheap cable delivers the same bits. Terms such as &quot;directionality&quot; of a wire have no meaning for an alternating signal.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric vs. Magnetic Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Electric vs. Magnetic Materials</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Conductors → <span data-step="2">Ferromagnets</span> <span data-step="3">(e.g. Iron, Cobalt)</span></p>
+      <p class="t1" data-step="3">Large permeability ( <span class="tex">\mu_r &gt;&gt; 1</span>)</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="3"><img src="https://c1.staticflickr.com/3/2716/4468925382_6c3ceecbfe.jpg" alt="Electric vs. Magnetic Materials" style="--w:948px"><a class="credit" href="https://c1.staticflickr.com/3/2716/4468925382_6c3ceecbfe.jpg" target="_blank" rel="noopener">c1.staticflickr.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In magnetic circuits the good &quot;conductors&quot; are the ferromagnetic materials: iron, cobalt, nickel and their alloys. Conducting now means guiding <strong>flux</strong>.</p>
+    <p>Their atoms are small magnets, ordered in regions called domains. A weak outer field turns the domains into its own direction, and their fields add to it. The flux becomes hundreds or thousands of times larger than in air; the factor is the relative permeability <span class="tex">\mu_r</span>. The scrap crane in the picture uses this: when its current is switched off, the iron falls.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric vs. Magnetic Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Electric vs. Magnetic Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Insulator → Non-magnetic</h3>
+      <p class="t2" data-step="1">(e.g. Plastic, Copper, Aluminium )</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Copper and aluminium are excellent electric conductors, but for flux they are the same as air: <span class="tex">\mu_r \approx 1</span>. Do not mix up the two properties. A magnet does not pick up a copper coin.</p>
+    <p>This is useful in a machine. The copper windings in the slots do not guide flux away from the iron path.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How do you mine Iron ore?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>How do you mine Iron ore?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Use a magnetic separator</p>
+      <p class="t1" data-step="2"><a href="https://youtu.be/bh8j_N0OUSE?t=607" target="_blank" rel="noopener">How do you recycle a car?</a></p>
+    </div>
+    <div class="med">
+      <div class="embed video" data-step="1"><iframe data-src="https://www.youtube-nocookie.com/embed/PMxjordJ73o?rel=0" title="How do you mine Iron ore?" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The crushed rock runs over a drum or belt with a magnet inside. Iron ore sticks to it and is carried along, while the rest falls off earlier. Two materials that look the same are sorted by their permeability.</p>
+    <p>A scrap yard does the same with a shredded car: a magnet takes the steel. For aluminium and copper it uses a fast changing field, which induces eddy currents in them and throws them out of the stream.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Non-magnetic Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Non-magnetic Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Paramagnetic</h3>
+      <p class="t2" data-step="1">( <span class="tex">\mu_r \gtrsim 1</span>) (very slightly attracted)</p>
+      <p class="t2" data-step="1">E.g.:Aluminium</p>
+      <h3 data-step="2">Diamagnetic</h3>
+      <p class="t2" data-step="2">( <span class="tex">\mu_r \lesssim 1</span>) (very slightly repulsed)</p>
+      <p class="t2" data-step="2">E.g.: Copper, Water, <a href="https://www.youtube.com/watch?v=KlJsVqc0ywM" target="_blank" rel="noopener">Frogs</a>, <a href="https://www.youtube.com/watch?v=gJeqriqRYYE" target="_blank" rel="noopener">Diamagnetism of Water</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>No material ignores a magnetic field completely.</p>
+    <ul>
+    <li><strong>Paramagnetic:</strong> the atoms align weakly with the field. For aluminium <span class="tex">\mu_r = 1.00002</span>, so it is attracted, but too weakly to feel.</li>
+    <li><strong>Diamagnetic:</strong> the field changes the motion of the electrons so that they oppose it. For water and copper <span class="tex">\mu_r = 0.99999</span>, so they are pushed away.</li>
+    </ul>
+    <p>A frog is mostly water. In a very strong magnet of about 16 T the weak push is enough to carry its weight, and it floats. For engineering, all of these have <span class="tex">\mu_r = 1</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Electric Circuits">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Electric Circuits</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Analogy to Hydraulic System</h3>
+      <ul><li class="t2">Voltage → Pressure</li>
+        <li class="t2">Electric Current → Water Current</li>
+        <li class="t2">Hydraulic Resistance → Resistance</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A pump creates a pressure difference, the water flows, and a narrow pipe limits the flow. In the same way a battery creates a voltage, the current flows, and a resistor limits it. For a given pipe, more pressure gives more flow; that is Ohm's law.</p>
+    <p>The analogy also shows two rules. Water does not disappear at a junction: Kirchhoff's current law. Around a closed loop the pressure rises and drops cancel: Kirchhoff's voltage law. Both have a magnetic version.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Circuits">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Magnetic Circuits</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Magnetic circuits are analogous to electric circuits:</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/magnetic_electric_circuit.svg" alt="Magnetic Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the table by rows. The excitation drives something, the outcome is what flows, and the limiter decides how much. The column to learn is the last one:</p>
+    <p><span class="tex d">\mathcal{F} = NI \ \leftrightarrow\ V, \qquad \Phi \ \leftrightarrow\ I, \qquad \mathcal{R} \ \leftrightarrow\ R</span></p>
+    <p>The second line of each block gives the local quantity: field strength per metre, density per square metre.</p>
+    <p>The analogy has limits. A current in a resistor produces heat all the time. A constant flux in a reluctance needs no power at all: it stores energy. And the permeability of iron changes with the flux, while a resistor stays nearly constant.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Conducting Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Conducting Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Electric Circuits:</h3>
+      <ul><li class="t1" data-step="2">Copper</li>
+        <li class="t1" data-step="2">Aluminium</li></ul>
+      <h3 data-step="3">Magnetic Circuits:</h3>
+      <ul><li class="t1" data-step="4">Iron</li>
+        <li class="t1" data-step="4">Electrical Steel</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Electric:</strong> copper where space is short, aluminium where weight and price matter.</p>
+    <p><strong>Magnetic:</strong> iron is the base. Electrical steel is iron with a few percent of silicon. The silicon raises the electrical resistance, so an alternating flux drives smaller eddy currents. It is used in thin insulated sheets for the same reason. Magnetic losses are the subject of a later lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Insulating Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Insulating Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Electric Circuits:</h3>
+      <ul><li class="t1" data-step="2">Air, Plastics</li></ul>
+      <h3 data-step="3">Magnetic Circuits:</h3>
+      <ul><li class="t1" data-step="4">Air, Copper, Aluminium</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Look at the two lists: copper and aluminium are the best conductors for current and &quot;insulators&quot; for flux.</p>
+    <p>There is a bigger difference. Air is an excellent electric insulator, but only a poor magnetic one, since its permeability is not zero. For flux there is no real insulator at normal temperatures; only superconductors keep a field out. Some flux always takes the way through the air. We call it leakage flux.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic vs Electric Circuit">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Magnetic vs Electric Circuit</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Conductivity of Copper vs Air?</p>
+      <p class="t2" data-step="2">Copper is <span class="tex">10^{22}</span> times more conductive than air.</p>
+      <p class="t2" data-step="3">Copper is <span class="tex">10^{7}</span> times more conductive than sea water.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The numbers are orders of magnitude. The conductivity of copper is <span class="tex">6 \cdot 10^7</span> S/m, of sea water about 5 S/m, and of dry air around <span class="tex">10^{-15}</span> S/m.</p>
+    <p>With 22 powers of ten between the wire and the air, no measurable current leaves the wire. This is why you can draw an electric circuit with lines and forget the space around it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic vs Electric Circuit">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Magnetic vs Electric Circuit</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">How about Magnetic Circuits?</p>
+      <p class="t1" data-step="2">Iron is JUST 3000 times more "permeable" than air</p>
+      <p class="t1" data-step="2">Therefore, air is a circuit element in magnetic circuits!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For flux the ratio is only a few thousand, and it falls when the iron saturates. Imagine an electric circuit in salt water whose wires are only 3000 times better than the water: part of the current would take the short way outside.</p>
+    <p>Two consequences follow. First, air belongs in the circuit: an air gap is a component with its own reluctance. A gap of 1 mm is as hard for the flux as 3 m of iron with <span class="tex">\mu_r = 3000</span>. Second, a magnetic circuit is always an approximation, because some flux leaks.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Circuits">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Magnetic Circuits</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Flux (Wb)</p>
+      <p class="t1" data-step="1">Flux Density (Wb/m<span class="tex">^2</span> or T)</p>
+      <p class="t1" data-step="2">Magneto-motive Force (MMF), (A.turns)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Flux</strong> <span class="tex">\Phi</span>, in weber, is the total amount of field through a surface. It is the &quot;current&quot; of the magnetic circuit.</li>
+    <li><strong>Flux density</strong> <span class="tex">B = \Phi/A</span>, in tesla, is the flux per area. It decides whether the iron saturates, for electrical steel around 1.5 to 2 T. The magnetic field of the Earth is about 50 µT.</li>
+    <li><strong>MMF</strong> <span class="tex">\mathcal{F} = NI</span>, in ampere-turns, is the drive. One turn with 100 A and 100 turns with 1 A do the same job.</li>
+    </ul>
+    <p>The unit of the MMF is the ampere, since turns have no dimension. We write A·turns to remember where it comes from.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic Circuits and Maxwell Equations">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Magnetic Circuits and Maxwell Equations</h2></div></div>
+  <div class="body l-text" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3"><span class="tex d">\textrm{Gauss' Law}\quad \nabla \cdot \vec{E}  =  \frac{\rho}{\varepsilon_0}</span></p>
+      <p class="t3"><span class="tex d">\textrm{Gauss' Law ($\vec{B}$ Fields)} \quad \nabla \cdot \vec{B}  =  0</span></p>
+      <p class="t3"><span class="tex d">\textrm{Faraday's Law} \quad \nabla \times\quad \vec{E}  = - \frac{\partial \vec{B}}{\partial t}</span></p>
+      <p class="t3"><span class="tex d">\textrm{Ampere's Law} \quad \nabla \times \vec{B}  =  \mu_0 \vec{J} + \mu_0\varepsilon_0\frac{\partial \vec{E}}{\partial t}</span></p>
+      <h3 class="t3">For curious students:</h3>
+      <ul><li class="t3"><a href="http://www.maxwells-equations.com/" target="_blank" rel="noopener">Maxwell Equations</a></li>
+        <li class="t3"><a href="https://www.majr.com/wp-content/uploads/2018/04/Elya-Joffe-Whos-Afraid-of-Maxwells-Equations-Pittsburgh-EMC-Chapter.compressed.pdf" target="_blank" rel="noopener">Who's afraid of Maxwell equations?</a></li>
+        <li class="t3"><a href="https://photonlines.substack.com/p/an-intuitive-guide-to-maxwells-equations" target="_blank" rel="noopener">An Intuitive Guide to Maxwell’s Equations</a></li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The four equations describe all classical electricity and magnetism. For magnetic circuits you need three of them.</p>
+    <ul>
+    <li><strong>Gauss for <span class="tex">\vec B</span>:</strong> flux lines are closed, so flux is conserved. This becomes the current law of the magnetic circuit.</li>
+    <li><strong>Ampère:</strong> currents create a circulating magnetic field. This becomes <span class="tex">NI = \sum Hl</span>.</li>
+    <li><strong>Faraday:</strong> a changing flux creates a voltage. This gives transformers and generators.</li>
+    </ul>
+    <p>The last term of Ampère's law, the displacement current, matters for radio waves. At 50 Hz it is negligible, and we leave it out. The form with <span class="tex">\mu_0</span> is for free space; inside iron use <span class="tex">\nabla\times\vec H = \vec J</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ampere's Law">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Ampere's Law</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><span class="tex">\oint_C {\vec{H}.d\vec{\ell}}</span>=</p>
+      <p class="t2" data-step="1"><span class="tex">\iint_{closed S} \vec{J}dA = \sum I_n</span></p>
+      <p class="t3" data-step="1">Magnetic field intensity(H) is independent of the material properties!</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A01_ampere.svg" alt="Straight wire with circular magnetic field lines around it" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Go around a closed path and add up the part of <span class="tex">\vec H</span> along the path times each step. The result is the total current through the surface that the path encloses. A coil that passes the path <span class="tex">N</span> times counts <span class="tex">N</span> times: <span class="tex">\oint \vec H\cdot d\vec\ell = NI</span>.</p>
+    <p>For a long straight wire take a circle around it. <span class="tex">H</span> has the same size everywhere on it, so <span class="tex">H \cdot 2\pi r = I</span>.</p>
+    <p><strong>Direction:</strong> the right hand holds the wire with the thumb along <span class="tex">I</span>, and the fingers show <span class="tex">\vec H</span>. In the figure the current flows up, and the field in front runs to the right.</p>
+    <p>The circulation of <span class="tex">H</span> depends only on the currents. The material enters later, when you ask for <span class="tex">B = \mu H</span>. The surface in the integral is an open one, with the path <span class="tex">C</span> as its edge.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ampere's Law, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Ampere's Law, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a01_ampere.html?embed" title="Ampere's Law, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>You look along the wire. A dot in the circle means that the current comes towards you. The black point walks once around the path, and the red curve adds up <span class="tex">\vec H\cdot d\vec\ell</span> on the way.</p>
+    <ul>
+    <li>With the path centred on the wire, <span class="tex">H</span> is constant and the sum rises evenly to 60 A. Change the radius: <span class="tex">H = I/(2\pi r)</span> changes, the final value does not.</li>
+    <li>Move the centre to 30 mm. <span class="tex">H</span> is now larger near the wire, but the end value is still 60 A.</li>
+    <li>Move the centre to 80 mm, so that the wire is outside. <span class="tex">H</span> is not zero, but the sum comes back to zero.</li>
+    <li>Make the current negative. The field and the sum change their sign.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Maxwell Equations">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Maxwell Equations</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><span class="tex d">\textrm{Gauss' Law ($\vec{E}$ Fields) }\quad \nabla \cdot \vec{E}  =  \frac{\rho}{\varepsilon_0}</span></p>
+      <p class="t2" data-step="1"><span class="tex d">\textrm{Gauss' Law ($\vec{B}$ Fields)} \quad \nabla \cdot \vec{B}  =  0</span></p>
+      <p class="t1" data-step="2">Need a reminder for vector calculus?</p>
+      <p class="t1" data-step="2"><a href="http://betterexplained.com/articles/vector-calculus-understanding-circulation-and-curl/" target="_blank" rel="noopener">Curl</a>, <a href="http://betterexplained.com/articles/divergence/" target="_blank" rel="noopener">Divergence</a>, <a href="http://betterexplained.com/articles/vector-calculus-understanding-the-dot-product/" target="_blank" rel="noopener">Cross Product</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Divergence measures whether field lines start or end at a point. For <span class="tex">\vec E</span> they do: they begin on positive charges and end on negative ones, hence <span class="tex">\rho/\varepsilon_0</span>.</p>
+    <p><strong>Click 1.</strong> For <span class="tex">\vec B</span> the right side is zero. There are no magnetic charges, so the lines have no beginning and no end.</p>
+    <p><strong>Click 2.</strong> In short: divergence asks how much flows out of a small box, curl asks how much a field circulates around a point. The links show both with pictures.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Gauss Law (for Magnetism)">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Gauss Law (for Magnetism)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex d">\nabla \cdot {B} =0</span></p>
+      <p class="t1"><span class="tex d">\oint_S {B dA} = 0</span></p>
+      <h3>Practical Meaning:</h3>
+      <ul><li class="t2">There are no magnetic flux sources.</li>
+        <li class="t2">No magnets with single pole!</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Take any closed surface. The flux that enters equals the flux that leaves, so the sum is zero. If you cut a bar magnet in half, you get two magnets, each with a north and a south pole.</p>
+    <p>For a magnetic circuit this is very practical. Where a core splits into two limbs,</p>
+    <p><span class="tex d">\Phi_1 = \Phi_2 + \Phi_3</span></p>
+    <p>exactly as with currents in a node. And along an unbranched core the flux is the same everywhere, also in the air gap, if leakage is neglected.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ohm's Law (for Magnetic Circuit)">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Ohm's Law (for Magnetic Circuit)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Electric Circuits: <span class="tex">V=IR</span></p>
+      <p class="t1" data-step="1">Magnetic Circuits: <span class="tex">\mathcal{F} = \Phi \mathcal{R}</span></p>
+      <p class="t1" data-step="2">Electrical Resistance: <span class="tex">R = \frac{\rho l}{A} = \frac{l}{\sigma A}</span></p>
+      <p class="t1" data-step="3">Magnetic Reluctance: <span class="tex">\mathcal{R} = \frac{l}{\mu A}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The formula for the reluctance follows from what we have. In a core with constant cross-section, <span class="tex">NI = Hl</span>, <span class="tex">B = \mu H</span> and <span class="tex">\Phi = BA</span>. Put them together:</p>
+    <p><span class="tex d">NI = \frac{B}{\mu}\,l = \Phi\,\frac{l}{\mu A} = \Phi\,\mathcal{R}</span></p>
+    <p>It has the same form as <span class="tex">R = l/(\sigma A)</span>: long and thin means difficult, thick and permeable means easy. The unit of <span class="tex">\mathcal R</span> is A/Wb, or 1/H.</p>
+    <p>Reluctances add in series and in parallel like resistors. Remember that <span class="tex">\mu</span> of iron is not constant, so the formula is exact only while the iron is not saturated.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Current Density vs. Magnetic Flux Density">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Current Density vs. Magnetic Flux Density</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Current Density = Conductivity x Electric Field</p>
+      <p class="t1"><span class="tex d">\vec{J}=\sigma \vec{E}</span></p>
+      <p class="t1" data-step="1">Flux Density = Permeability x Magnetic Field</p>
+      <p class="t1" data-step="1"><span class="tex d">\vec{B} = \mu \vec{H}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both lines say the same: density = material constant × field. <span class="tex">\vec J</span> and <span class="tex">\vec E</span> belong to the current, <span class="tex">\vec B</span> and <span class="tex">\vec H</span> to the flux.</p>
+    <p>This is Ohm's law without the geometry. Multiply the density by the area and the field by the length, and you are back at <span class="tex">I = V/R</span> and <span class="tex">\Phi = \mathcal F/\mathcal R</span>.</p>
+    <p>Students often mix up <span class="tex">B</span> and <span class="tex">H</span>. <span class="tex">H</span> is the cause; it comes from the ampere-turns. <span class="tex">B</span> is the effect; it depends on the material. <span class="tex">\sigma</span> is nearly constant for copper, but <span class="tex">\mu</span> of iron depends on <span class="tex">B</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Permeability">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Permeability</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Permeability of free space:</p>
+      <p class="t1"><span class="tex d">\mu_0 = 4 \pi 10^{-7} \quad H/m</span></p>
+      <p class="t1" data-step="1">Common to define permeability relative to vacuum:</p>
+      <p class="t1" data-step="1"><span class="tex d">\mu = \mu_o . \mu_r</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">\mu_0 = 1.257 \cdot 10^{-6}</span> H/m is a very small number, so air needs a large <span class="tex">H</span>: for 1 T in air, <span class="tex">H = 1/\mu_0 \approx 796\,000</span> A/m. In iron with <span class="tex">\mu_r = 4000</span> it takes only 199 A/m.</p>
+    <p><strong>Click 1.</strong> The relative permeability has no unit. It is about 1 for air, copper and aluminium, and several thousand for electrical steel. The most common mistake in exams is to forget <span class="tex">\mu_0</span> and to use <span class="tex">\mu_r</span> alone.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Exercise">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Exercise</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Calculate the reluctance of the iron core in terms of <span class="tex">\mu_0</span>, assuming <span class="tex">\mu_r=4000</span>, <span class="tex">l=500 mm</span>, <span class="tex">A_c=2500mm^2</span>.</p>
+      <p class="t2">Don't forget to convert to SI units (e.g. mm to m).</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/c_core1.svg" alt="Exercise" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The flux follows the dashed line, the mean path, of length <span class="tex">l_c</span>. The red surface is the cross-section <span class="tex">A_c</span> that it passes through. By the right-hand rule the current drives the flux up in the left limb and clockwise around the core.</p>
+    <p>Convert first: <span class="tex">l = 0.5</span> m and <span class="tex">A_c = 2500\ \text{mm}^2 = 2500\cdot10^{-6}\ \text{m}^2 = 0.0025\ \text{m}^2</span>. The factor for areas is <span class="tex">10^{-6}</span>, not <span class="tex">10^{-3}</span>. Then</p>
+    <p><span class="tex d">\mathcal{R}_c = \frac{l}{\mu_0\mu_r A_c} = \frac{0.5}{\mu_0 \cdot 4000 \cdot 0.0025} = \frac{0.05}{\mu_0} \approx 39\,800\ \text{A/Wb}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Exercise">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Exercise</h2></div></div>
+  <div class="body l-stack" style="--fs:0.92">
+    <div class="txt">
+      <p class="t2">Now, calculate the reluctance again with the air-gap added as below. Relative permeability of air is 1, and assume the air-gap is 3 mm.</p>
+      <p class="t2">Try yourself, <a href="../../shared/interactive/magnetic_circuit_explorer.html" target="_blank" rel="noopener">Magnetic Circuits Animation</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/c_core2.svg" alt="Exercise" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The core stays the same, so <span class="tex">\mathcal R_c = 0.05/\mu_0</span>. The 3 mm missing from the 500 mm of iron change it by less than 1 %. The gap has <span class="tex">\mu_r = 1</span>:</p>
+    <p><span class="tex d">\mathcal{R}_g = \frac{g}{\mu_0 A_g} = \frac{0.003}{\mu_0 \cdot 0.0025} = \frac{1.2}{\mu_0} \approx 955\,000\ \text{A/Wb}</span></p>
+    <p>The flux passes both one after the other, so they are in series: <span class="tex">\mathcal R = 1.25/\mu_0 \approx 995\,000</span> A/Wb.</p>
+    <p>Three millimetres of air have 24 times the reluctance of half a metre of iron. The total is 25 times larger than before, so the same current gives only 1/25 of the flux. In many problems you may neglect the iron and calculate with the gap alone; here the error is 4 %.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Draw Equivalent Circuits">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Draw Equivalent Circuits</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/c_core3.svg" alt="Draw Equivalent Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>On the left is an electric circuit, a source with two resistors in series. On the right is the core with the gap from the last exercise. The winding becomes the source <span class="tex">\mathcal F = NI</span>, the iron becomes <span class="tex">\mathcal R_c</span>, the gap <span class="tex">\mathcal R_g</span>, and the flux takes the place of the current.</p>
+    <p>The recipe for any core:</p>
+    <ol>
+    <li>Mark the mean path and split it wherever material or cross-section changes.</li>
+    <li>Calculate <span class="tex">\mathcal R = l/(\mu A)</span> for each piece.</li>
+    <li>Replace each winding by a source <span class="tex">NI</span>; the right-hand rule gives its polarity.</li>
+    <li>Solve the circuit with Kirchhoff's laws.</li>
+    </ol>
+    <p>The reluctances are in series here because all the flux passes through both.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetic circuit, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2>Magnetic circuit, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/magnetic_circuit_explorer.html?embed" title="Magnetic circuit, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page starts with the core from the first exercise: 5 turns with 10 A give 50 A·turns, <span class="tex">\mathcal R_c = 39.8</span> kA/Wb and</p>
+    <p><span class="tex d">\Phi = \frac{50}{39\,800} = 1.26\ \text{mWb}, \qquad B = \frac{\Phi}{A} = 0.50\ \text{T}</span></p>
+    <p>Press the preset for the 3 mm gap. The flux falls to 0.05 mWb and <span class="tex">B</span> to 0.02 T. The bar in the middle shows where the MMF is used: 96 % in the gap and 4 % in the iron.</p>
+    <p>Then remove the gap again, choose the saturating iron and raise the current. At first <span class="tex">B</span> grows with <span class="tex">I</span>, then it bends. The equivalent circuit with a constant reluctance is only valid before the bend.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Solutions">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Circuits</b></div><h2><a href="https://keysan.me/presentations/files/ee361-reluctance-solved.pdf" target="_blank" rel="noopener">Solutions</a></h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>The title is a link to the solved exercises. Work through them on paper first, then compare.</p>
+    <p>The results to expect: without the gap <span class="tex">0.05/\mu_0 \approx 39\,800</span> A/Wb, with the gap <span class="tex">1.25/\mu_0 \approx 995\,000</span> A/Wb. If you are wrong by a factor of 1000, look at the conversion of mm² to m².</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · Magnetic Circuits</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_magnetic_circuits.html">keysan.me/presentations/ee361_magnetic_circuits.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

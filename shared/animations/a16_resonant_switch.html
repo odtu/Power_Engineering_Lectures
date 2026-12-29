@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonant switch converters: zero-current and zero-voltage switching</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a16_lib.js"></script>
+<script>
+// angles w0 t; voltages in V_s, currents in I_o; x = I_o Z_0 / V_s. Start with ?kind=zvs for the second circuit.
+const PI = Math.PI, zvs0 = /kind=zvs/.test(location.search);
+function cell(kind, x) {
+  if (kind === 'zcs') {
+    const a = x, ok = x <= 1; if (!ok) return { ok, a, i: (t) => (t < a ? t / x : 1 + Math.sin(t - a) / x), v: (t) => (t < a ? 0 : 1 - Math.cos(t - a)), c: a + 2 * PI };
+    const b = a + PI + Math.asin(x), vb = 1 - Math.cos(b - a), c = b + vb / x; return { ok, a, b, c, i: (t) => (t < a ? t / x : t < b ? 1 + Math.sin(t - a) / x : 0), v: (t) => (t < a ? 0 : t < b ? 1 - Math.cos(t - a) : Math.max(0, vb - x * (t - b))) };
+  }
+  const a = 1 / x, ok = x >= 1; if (!ok) return { ok, a, v: (t) => (t < a ? x * t : 1 + x * Math.sin(t - a)), i: (t) => (t < a ? 1 : Math.cos(t - a)), c: a + 2 * PI };
+  const b = a + PI + Math.asin(1 / x), ib = Math.cos(b - a), c = b + x * (1 - ib); return { ok, a, b, c, v: (t) => (t < a ? x * t : t < b ? 1 + x * Math.sin(t - a) : 0), i: (t) => (t < a ? 1 : t < b ? Math.cos(t - a) : Math.min(1, ib + (t - b) / x)) };
+}
+let S, P, lim;
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { kind: { label: 'Circuit', options: { zcs: 'Zero-current', zvs: 'Zero-voltage' }, value: zvs0 ? 'zvs' : 'zcs' }, x: ['I<sub>o</sub>Z<sub>0</sub>/V<sub>s</sub>', .3, 3, .05, zvs0 ? 1.4 : .7, ''], f: ['f<sub>s</sub>/f<sub>0</sub>', .2, 1, .01, .6, ''] },
+  draw(g, t, p) {
+    const { C } = g, z = p.kind === 'zcs', x = p.x; S = cell(p.kind, x); P = 2 * PI / p.f; lim = P < S.c * 1.02; if (lim) P = S.c * 1.02;
+    const w = (1.5 * t) % P, i = S.i(w), v = S.v(w), m = w < S.a ? 1 : S.ok ? (w < S.b ? 2 : w < S.c ? 3 : 4) : 2, ps = 55 * t, L = (q, s, on) => g.line(q, on ? C.red : C.ink, on ? 2 + 2 * Math.min(1.6, Math.abs(s)) : 2);
+    // ---------- circuit: source 50, switch 95-165, L_r, node X at 285, diode 340 (ZCS) or 300 (ZVS), load 425
+    const yt = 78, yb = 215, xs = 40, xl = 440;
+    const closed = z ? (S.ok ? w < S.b + .25 * (S.c - S.b) : true) : (S.ok ? w > S.b + .15 * (S.c - S.b) : false), sw0 = 85, sw1 = 150;
+    g.line([[xs, yt], [sw0, yt]], C.ink, 2); g.line([[sw1, yt], [xl, yt], [xl, yb], [xs, yb], [xs, yt]], C.ink, 2);
+    const seg = (q, cur) => { if (Math.abs(cur) < .02) return; g.line(q, C.red, 1.5 + 2 * Math.min(1.8, Math.abs(cur))); g.flow(q, cur > 0 ? ps : -ps, C.orange, 26, 3.8); };
+    if (z) {
+      g.line([[285, yt], [285, yb]], C.ink, 2); g.line([[355, yt], [355, yb]], C.ink, 2); const id = m === 1 ? 1 - i : m === 4 ? 1 : 0, ic = i + id - 1;
+      seg([[285, yb], [xs, yb], [xs, yt], [sw0, yt]], i); seg([[sw1, yt], [285, yt]], i); if (closed && i > .02) seg([[sw0, yt], [sw1, yt]], i); seg([[285, yt], [285, yb]], ic); seg([[355, yb], [355, yt]], id); seg([[285, yt], [355, yt]], 1 - id); seg([[355, yt], [xl, yt], [xl, yb], [355, yb]], 1); seg([[355, yb], [285, yb]], 1 - id);
+      A16.capv(g, 285, 147, Math.abs(ic) > .02); g.text('C_r', 262, 147, { math: true, align: 'right' }); g.text('v_C', 306, 147, { math: true, color: C.blue }); A16.valve(g, 355, 147, id > .02, { thy: false, label: 'D', side: 1 });
+    } else {
+      g.line([[330, yt], [330, yb]], C.ink, 2); g.line([[75, yt], [75, 158], [160, 158], [160, yt]], C.ink, 2); g.line([[75, 118], [160, 118]], C.ink, 2); const id = m === 1 || m === 4 ? 0 : 1 - i, off = !closed, cap = m <= 2, dio = m === 3 && !closed;
+      seg([[330, yb], [xs, yb], [xs, yt], [75, yt]], i); seg([[160, yt], [330, yt]], i); if (cap) seg([[75, yt], [75, 158], [160, 158], [160, yt]], i); else if (dio) seg([[75, yt], [75, 118], [160, 118], [160, yt]], i); else seg([[75, yt], [160, yt]], i);
+      seg([[330, yb], [330, yt]], id); seg([[330, yt], [xl, yt], [xl, yb], [330, yb]], 1);
+      g.ctx.clearRect(105, 104, 28, 28); g.poly([[128, 107], [128, 129], [108, 118]], dio ? C.red : '#fff', dio ? C.red : C.ink, 2); g.line([[107, 106], [107, 130]], dio ? C.red : C.ink, 2.6); g.line([[75, 118], [107, 118]], dio ? C.red : C.ink, 2); g.line([[128, 118], [160, 118]], dio ? C.red : C.ink, 2); A16.caph(g, 118, 158, cap); g.text('D_s', 142, 104, { math: true, size: 17, align: 'center' }); g.text('C_r, v_C', 118, 187, { math: true, color: C.blue, align: 'center' }); A16.valve(g, 330, 147, id > .02, { thy: false, label: 'D_1' });
+      g.text('v_x', 352, 147, { math: true, color: C.blue });
+    }
+    g.ctx.clearRect(sw0 + 4, yt - 32, sw1 - sw0 - 8, 36); g.circle(sw0 + 4, yt, 4, C.ink); g.circle(sw1 - 4, yt, 4, '#fff', C.ink, 2); g.line([[sw0 + 4, yt], closed ? [sw1 - 4, yt] : [sw1 - 14, yt - 28]], closed && Math.abs(i) > .02 ? C.red : C.ink, closed ? 4 : 2.6); g.text('S ' + (closed ? 'closed' : 'open'), (sw0 + sw1) / 2, 30, { align: 'center', size: 18, bold: true });
+    A16.coil(g, 190, 250, yt, Math.abs(i) > .02); g.text('L_r', 220, yt - 24, { math: true, align: 'center' }); g.arrow(192, yt + 17, 238, yt + 17, C.red, 1.8); g.text('i_L', 248, yt + 20, { math: true, color: C.red, size: 18 });
+    g.circle(xs, 147, 19, '#fff', C.ink, 2.2); g.text('+', xs, 138, { align: 'center', size: 17 }); g.text('−', xs, 155, { align: 'center', size: 17 }); g.text('V_s', 18, 112, { math: true, color: C.blue, align: 'center', size: 18 }); A16.isrc(g, xl, 147); g.text('I_o', xl + 24, 147, { math: true, color: C.red });
+    // ---------- trajectory of the switch
+    const vmax = z ? 1.35 : Math.max(1.35, 1 + x), imax = z ? Math.max(1.4, 1 + 1 / x) : 1.35, vs = (q) => (z ? (S.ok ? (q < S.b ? 0 : 1 - S.v(q)) : 0) : S.ok ? (q < S.b ? S.v(q) : 0) : S.v(q)), is = (q) => (z ? S.i(q) : S.ok ? (q < S.b ? 0 : S.i(q)) : 0), imin = z ? (S.ok ? 1 - 1 / x : 0) : -1.05;
+    const T = g.axes(95, 274, 310, 138, [z && S.ok ? -1.05 : 0, vmax], [z ? -.05 : -1.05, imax], 'v_{sw}', 'i_{sw}'); g.line([T.at(0, 1), T.at(1, 1), T.at(1, 0)], C.light, 2.4, [6, 5]); g.text('hard switching', T.X(1) + 8, T.Y(.8), { color: C.grey, size: 16 }); g.text('V_s', T.X(1), T.Y(0) + 15, { math: true, size: 17, align: 'center' }); if (T.X(0) > 100) g.text('0', T.X(0), T.Y(0) + 15, { size: 16, align: 'center' });
+    const tr = []; for (let k = 0; k <= 500; k++) { const q = P * k / 500; tr.push(T.at(vs(q), is(q))); } if (S.ok) { if (!z) tr.push(T.at(0, 1)); else tr.push(T.at(1, 0), T.at(0, 0)); } g.line(tr, C.green, 3.2); g.circle(T.X(vs(w)), T.Y(is(w)), 6, C.red, '#fff', 2); g.text('switch trajectory', T.X(vmax) - 2, T.Y(imax) - 4, { color: C.green, size: 16, align: 'right' });
+    // ---------- waveforms
+    const vm = Math.max(2.1, 1 + (z ? 1 : x)), i0 = z ? Math.min(0, S.ok ? 0 : 1 - 1 / x) : -1.15, A = g.axes(560, 32, 385, 160, [0, P], [i0, z ? 1.08 * (1 + 1 / x) : 1.25], 't', ''), B = g.axes(560, 252, 385, 125, [0, P], [0, vm], 't', '');
+    g.text('i_L', 550, 20, { math: true, color: C.red, align: 'right' }); g.text('v_C', 550, 242, { math: true, color: C.blue, align: 'right' }); g.line([A.at(0, 1), A.at(P, 1)], C.light, 1.4, [6, 5]); g.text('I_o', 552, A.Y(1), { math: true, align: 'right', color: C.red, size: 18 }); g.line([B.at(0, 1), B.at(P, 1)], C.light, 1.4, [6, 5]); g.text('V_s', 552, B.Y(1), { math: true, align: 'right', color: C.blue, size: 18 });
+    const vx = (q) => (S.ok ? (q < S.a ? 1 - S.v(q) : q < S.c ? 0 : 1) : Math.max(0, 1 - S.v(q))), vo = z ? S.v : vx; A16.shade(g, B, vo, 0, P, C.green, 400); if (!z) B.plot(vx, C.green, 2.2, 0, P, 900); A.plot(S.i, C.red, 3, 0, P, 900); B.plot(S.v, C.blue, 3, 0, P, 900);
+    for (const [q, n] of [[S.a, 't_1'], [S.b, 't_2'], [S.c, 't_3']]) if (S.ok || n === 't_1') { for (const ax of [A, B]) { g.line([[ax.X(q), ax.Y(0) - 5], [ax.X(q), ax.Y(0) + 5]], C.ink, 1.6); } g.text(n, B.X(q), B.Y(0) + 16, { math: true, align: 'center', size: 17 }); } A.cursor(w); B.cursor(w); A.dot(w, i, C.red); B.dot(w, v, C.blue);
+    g.text('S', 550, 416, { math: true, align: 'right' }); const c0 = z ? 0 : S.b + .15 * (S.c - S.b), c1 = z ? S.b + .25 * (S.c - S.b) : P; if (S.ok) g.poly([[B.X(c0), 408], [B.X(c1), 408], [B.X(c1), 424], [B.X(c0), 424]], '#d9dde3', C.ink, 1.4); g.text('closed', S.ok ? (B.X(c0) + B.X(c1)) / 2 : -99, 416, { align: 'center', size: 15 }); g.line([[B.X(w), 402], [B.X(w), 430]], C.grey, 1.2, [5, 5]);
+    S.m = m; S.V = z ? (S.a / 2 + S.b - S.a + S.c - S.b) / P : 1 - (S.c - S.a / 2) / P;
+  },
+  info(p) {
+    const z = p.kind === 'zcs'; if (!S.ok) return `<b style="color:#cf0a2c">Soft switching is lost.</b> ${z ? 'I<sub>o</sub>Z<sub>0</sub> > V<sub>s</sub>: the ringing current V<sub>s</sub>/Z<sub>0</sub> is smaller than I<sub>o</sub>, so i<sub>L</sub> never returns to zero.' : 'I<sub>o</sub>Z<sub>0</sub> < V<sub>s</sub>: the ringing voltage is smaller than V<sub>s</sub>, so v<sub>C</sub> never returns to zero.'}`;
+    const txt = z ? ['', 'L<sub>r</sub> charges linearly, the diode still conducts', 'L<sub>r</sub> and C<sub>r</sub> resonate', 'S opened at zero current, C<sub>r</sub> feeds the load', 'the diode freewheels'] : ['', 'I<sub>o</sub> charges C<sub>r</sub> linearly', 'L<sub>r</sub> and C<sub>r</sub> resonate, D<sub>1</sub> on', 'D<sub>s</sub> and then S carry i<sub>L</sub>, S closed at zero voltage', 'S carries I<sub>o</sub>'];
+    return `<b>${txt[S.m]}</b> &nbsp;·&nbsp; V<sub>o</sub>/V<sub>s</sub> = <b>${S.V.toFixed(2)}</b> (${z ? 'average of v<sub>C</sub>' : 'average of v<sub>x</sub>'}, shaded)${lim ? ' &nbsp;·&nbsp; f<sub>s</sub> limited: the period must be longer than t<sub>3</sub>' : ''}`;
+  },
+});
+</script>
+</body>
+</html>

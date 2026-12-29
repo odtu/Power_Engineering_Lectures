@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetic Design for Power Electronics — EE464</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE464" data-cname="Static Power Conversion-II" data-topic="Magnetic Design for Power Electronics" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE464</div>
+    <div class="cname">Static Power Conversion-II</div>
+    <div class="topic">Magnetic Design for Power Electronics</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee464">keysan.me/ee464</a></span></div>
+</section>
+
+<section class="slide" data-title="Review of Magnetic Circuits">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Review of Magnetic Circuits</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> <a href="https://keysan.me/presentations/ee568_intro.html#190" target="_blank" rel="noopener">Magnetic Materials</a> </li>
+        <li class="t2" data-step="1"> <a href="https://keysan.me/presentations/ee568_inductor_transformer_design.html" target="_blank" rel="noopener">EE564-Transformer Design</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two pages to read before this lecture: the properties of magnetic materials, and a complete transformer design from the course EE564. You need three relations from them: Ampere's law <span class="tex">\oint H\,dl = NI</span>, the flux <span class="tex">\Phi = BA</span>, and Faraday's law <span class="tex">v = N\,d\Phi/dt</span>. Every formula of magnetic design is one of these three.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Transformer Design">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Transformer Design</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>References:</h3>
+      <ul><li class="t2"> <a href="https://www.dropbox.com/s/ata52e9jhk1jv8v/Ch30.pdf?dl=1" target="_blank" rel="noopener">Mohan, Design of Magnetic Components</a> </li>
+        <li class="t2"> <a href="https://altor1.narod.ru/Books_Docs/Fundamentals_of_Power_Electronics.pdf" target="_blank" rel="noopener">Erickson, Inductor Design</a>, (Ch12 Slides) </li>
+        <li class="t2"> <a href="https://www.dropbox.com/s/vzxore2801nr8yo/Ch15slides.pdf?dl=1" target="_blank" rel="noopener">Erickson, Transformer Design</a> </li>
+        <li class="t2"> <a href="https://www.dropbox.com/s/s4odvveholh7efp/wurth-cookbook-transformer-design.pdf?dl=1" target="_blank" rel="noopener">Wurth Transformer Design</a> </li>
+        <li class="t2"> <a href="https://www.dropbox.com/s/0oug98lp0116fwn/05_Hurley_Magnetics%20Design.pdf?dl=1" target="_blank" rel="noopener">Hurley, Magnetic Design</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Five references, each with its own strength. Mohan gives a short textbook chapter. Erickson derives the design with one constant per core size, so you can choose a core from a table. The Würth cookbook is written for practice. Hurley optimises the balance between copper loss and core loss.</p>
+    <p>Read one of them completely before you start a project, and do not mix formulas from two: some use the peak value of <span class="tex">B</span>, others the peak-to-peak value <span class="tex">\Delta B</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inductor Design">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Inductor Design</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Magnetic Design: Calculating B, H, magnetic energy </li>
+        <li class="t1" data-step="2"> Electrical Design: Choosing number of turns, copper size, wire type, current density </li>
+        <li class="t1" data-step="3"> Parameter Estimation: Inductance, Leakage, Resistance </li>
+        <li class="t1" data-step="4"> Thermal: Losses, Efficiency </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The four steps depend on each other, so a design is a loop, not a straight line.</p>
+    <ul>
+    <li><strong>Click 1, magnetic:</strong> choose a core and check that <span class="tex">B</span> stays below saturation. The stored energy <span class="tex">\tfrac12 L I^2</span> sits almost completely in the air gap.</li>
+    <li><strong>Click 2, electrical:</strong> the turns follow from <span class="tex">N \ge L\hat I/(B_{max}A_c)</span>, the copper area from the window.</li>
+    <li><strong>Click 3, parameters:</strong> calculate inductance, leakage and resistance of what you have designed.</li>
+    <li><strong>Click 4, thermal:</strong> add copper loss and core loss and check the temperature. If it is too hot, take a larger core and start again.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Typical Core">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Typical Core</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/typical_core.svg" alt="Typical Core" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The most common construction uses two E-shaped halves. The winding is wound on a plastic bobbin first, on a machine. Then the two halves are pushed into the bobbin from both ends and held with glue, tape or a clip.</p>
+    <p>All flux passes the centre leg and returns in halves through the two outer legs. Each outer leg therefore needs only half the cross-section of the centre leg. For an inductor you grind the centre leg shorter: the gap then sits inside the winding, and its stray field disturbs the surroundings less.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Core Types">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Types</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> U, I Core </li>
+        <li class="t1"> E Core </li>
+        <li class="t1"> Toroid Core </li>
+        <li class="t1"> Pot Core </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The shape decides cost, leakage and stray field.</p>
+    <ul>
+    <li><strong>U and I:</strong> simple and cheap, large window, used for high power.</li>
+    <li><strong>E:</strong> easy to wind on a bobbin, easy to gap, cools well.</li>
+    <li><strong>Toroid:</strong> no gap in the path, the winding covers the whole core, so little stray field. It is harder to wind.</li>
+    <li><strong>Pot:</strong> the core surrounds the winding and shields it. Heat and thick leads get out with difficulty.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Core Materials">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Materials</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Ferrites </li>
+        <li class="t1"> Laminated Electrical Sheets </li>
+        <li class="t1"> Kool Mu Powder </li>
+        <li class="t1"> Metglass </li>
+        <li class="t1"> Powdered Iron </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The choice follows from frequency and flux density.</p>
+    <ul>
+    <li><strong>Ferrite:</strong> a ceramic, so its resistivity is high and eddy currents are small. It saturates early, at roughly 0.3 to 0.4 T. Standard above some 20 kHz.</li>
+    <li><strong>Laminated steel:</strong> saturates near 1.5 to 2 T, but the eddy current loss limits it to low frequency.</li>
+    <li><strong>Kool Mu and powdered iron:</strong> metal grains in an insulating binder. The gap is distributed between the grains, which suits dc inductors, and they saturate softly.</li>
+    <li><strong>Metglas:</strong> a thin amorphous metal ribbon, about 1.5 T with low loss at medium frequency.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Core Bobbin">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Bobbin</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><a href="http://www.kaptanplastik.com/urunler" target="_blank" rel="noopener">Karkas Çeşitleri</a></p>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=2ttzm1itctA" target="_blank" rel="noopener">Coil Winding</a>, <a href="https://www.youtube.com/watch?v=82PpCzM2CUg" target="_blank" rel="noopener">toroidal winding</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/core_bobbin.jpg" alt="Core Bobbin" style="--w:950px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The bobbin (karkas) holds the wire, insulates it from the core and carries the pins for the circuit board. The videos show how a machine winds a bobbin, and how a toroid is wound with a shuttle that passes through the hole.</p>
+    <p>Remember the bobbin when you calculate: its walls take space from the window, and the safety distance between primary and secondary takes more. The usable area is clearly smaller than the window area in the core data sheet.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="E-Core">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>E-Core</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><a href="https://www.direnc.net/feritler" target="_blank" rel="noopener">Nüve Çeşitleri</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/e_core.jpg" alt="E-Core" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These halves have a <strong>round</strong> centre leg between two flat outer legs. For the same area a circle has the shortest circumference, so each turn needs less copper than on a square leg. Thick wire also bends better around it. The bobbin with its pins fits on the centre leg.</p>
+    <p>The link lists cores that you can buy in small numbers. In practice you start from such a list: first see what is available, then design.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Pot Core">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Pot Core</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/pot_core.jpg" alt="Pot Core" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a pot core the ferrite surrounds the winding almost completely, and only slots remain for the leads. The stray field is small, which is useful near sensitive circuits. The hole in the centre takes a screw, or a tuning slug that adjusts the inductance.</p>
+    <p>The price is poor cooling, since the copper is enclosed, and little room for thick leads. Pot cores suit filters and small signal transformers more than high power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inductor Fundamentals">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Inductor Fundamentals</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Review of Magnetic Circuits</h3>
+      <ul><li class="t2"> <a href="../../EE361/24-magnetic-energy/" target="_blank" rel="noopener">EE361-Inductors</a> </li>
+        <li class="t2"> <a href="../../EE361/09-practical-transformers/" target="_blank" rel="noopener">EE361-Practical Transformers</a> </li>
+        <li class="t2"> <a href="https://keysan.me/presentations/ee568_intro.html#190" target="_blank" rel="noopener">Magnetic Materials</a> </li>
+        <li class="t2"> <a href="https://keysan.me/presentations/ee568_inductor_transformer_design.html" target="_blank" rel="noopener">EE564-Transformer Design</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The links repeat what this lecture assumes. For an inductor with an air gap <span class="tex">g</span> and a core of high permeability:</p>
+    <p><span class="tex d">L = \frac{N^2}{\mathcal R} \approx \frac{\mu_0 N^2 A_c}{g}</span></p>
+    <p>The gap sets the inductance and keeps it constant, even though the permeability of the core changes with current and temperature. A transformer is the opposite case: it should store little energy, so it has no intentional gap, except in the flyback.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Winding Design">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Winding Design</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Winding area, copper area </li>
+        <li class="t1" data-step="2"> Fill Factor (<span class="tex">k_{cu}</span>) </li>
+        <li class="t2" data-step="3"> <span class="tex">k_{cu} = 0.3</span> for Litz wire </li>
+        <li class="t2" data-step="3"> <span class="tex">k_{cu} = 0.6</span> for round wire </li>
+        <li class="t2" data-step="3"> <span class="tex">k_{cu} = 0.7-0.8</span>  for rectangular wire </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the window area of the core is fixed, but only a part of it is copper. The rest is insulation, air between round wires, the bobbin and the tape.</p>
+    <p><strong>Clicks 2 and 3:</strong> the fill factor is <span class="tex">k_{cu} = N A_{wire}/A_{window}</span>. Litz wire has the lowest value, because each thin strand has its own insulation. Rectangular wire or foil fills best.</p>
+    <p>Example: a window of 150 mm² with round wire holds <span class="tex">0.6 \cdot 150 = 90</span> mm² of copper. For 30 turns each conductor gets 3 mm², which carries 12 A at 4 A/mm². With Litz wire it is only 1.5 mm² and 6 A. Do not forget that a transformer shares the window between both windings.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Core Loss">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Loss</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Typical core loss for a power ferrite</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/core_loss.svg" alt="Core Loss" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both axes are logarithmic, so the straight lines mean power laws. Choose the flux swing on the horizontal axis, go up to your frequency, and read the loss per volume.</p>
+    <p>At <span class="tex">\Delta B = 0.1</span> T the loss is about 0.056 W/cm³ at 100 kHz, 0.16 W/cm³ at 200 kHz and 1 W/cm³ at 500 kHz. A core with 10 cm³ would have 0.6 W, 1.6 W and 10 W. Doubling the flux at 100 kHz multiplies the loss by about 8.</p>
+    <p>This is the reason why the flux density must fall when the frequency rises. Above roughly 100 kHz the core loss limits the design, not saturation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Core Loss">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Core Loss</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Steinmetz's Equation</p>
+      <div class="callout" data-step="1"><span class="tex">P_{fe} = K_{fe} f^{\alpha} (\Delta B)^{\beta} A_c l_c</span></div>
+      <p class="t2" data-step="1">Usually the constants are given in the datasheet</p>
+      <p class="t2" data-step="1">Alternatively core loss graphs can be available</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Steinmetz's equation is a fit to the curves of the previous slide, not a law of physics. <span class="tex">A_c l_c</span> is the core volume. Typical ferrites have <span class="tex">\alpha</span> between 1 and 2 and <span class="tex">\beta</span> between 2 and 3. From the lines of the previous slide, <span class="tex">\beta \approx 3</span> at 100 kHz and <span class="tex">2.4</span> at 500 kHz.</p>
+    <p>Three warnings: the constants hold only for a limited frequency range, only for sinusoidal flux, and only at one temperature. Check also if the data sheet uses the peak value <span class="tex">\hat B</span> or the peak-to-peak value <span class="tex">\Delta B</span>: with <span class="tex">\beta = 3</span> the mistake is a factor of 8.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Inductor design, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Inductor design, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/inductor_design_explorer.html?embed" title="Inductor design, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Change the specification of the inductor and watch the design. With 100 µH, 5 A dc and 1.5 A ripple on an E32 core, the minimum number of turns is</p>
+    <p><span class="tex d">N = \frac{L\hat I}{B_{max}A_e} = \frac{100\,\mu\text{H}\cdot 5.75\,\text{A}}{0.3\,\text{T}\cdot 83\,\text{mm}^2} = 23.1 \rightarrow 24</span></p>
+    <ul>
+    <li>More turns reduce the flux swing and the core loss, but the copper loss grows. The total loss has a minimum.</li>
+    <li>With small ripple, saturation sets <span class="tex">N</span> and nearly all loss is in the copper. Choose the preset with high ripple: now the core loss counts and the best <span class="tex">N</span> lies higher.</li>
+    <li>Follow the gap length: it must grow with <span class="tex">N^2</span> to keep the inductance.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Skin Effect">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Skin Effect</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">For 100 C copper resistivity:</p>
+      <p class="t1" data-step="1"><span class="tex">\delta = \dfrac{7.5}{\sqrt{f}}</span> cm</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An alternating current produces an alternating field inside its own wire. This field induces eddy currents that oppose the current in the middle and support it at the surface. The current density falls as <span class="tex">e^{-x/\delta}</span> below the surface, with</p>
+    <p><span class="tex d">\delta = \sqrt{\frac{\rho}{\pi\mu_0 f}} = \frac{7.5}{\sqrt f}\ \text{cm at 100 °C}, \quad f \text{ in Hz}</span></p>
+    <p>At 50 Hz this gives 10.6 mm, at 100 kHz only 0.24 mm. A wire much thicker than <span class="tex">2\delta</span> carries almost no current in its middle, so extra copper is wasted.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Skin Depth">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Skin Depth</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/skin_depth.svg" alt="Skin Depth" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The skin depth falls with the square root of the frequency: two decades in frequency give one decade in depth. Hot copper has a higher resistivity, so its skin depth is a little <strong>larger</strong>.</p>
+    <p>The right scale compares the depth with wire diameters. At 100 kHz, <span class="tex">\delta = 0.24</span> mm is about the diameter of AWG 30 (0.255 mm). As a rule choose a strand diameter below <span class="tex">2\delta</span>, here AWG 24 or 25. If you need more copper area, use several insulated strands in parallel, twisted so that every strand takes every position: Litz wire.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Proximity Effect">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Proximity Effect</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Current loss induced by adjacent coils</p>
+      <p class="t2" data-step="1">Coil-1 carries a high frequency current, Coil-2 open circuited.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/proximity1.svg" alt="Proximity Effect" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Skin effect comes from the wire's own field, proximity effect from the field of its <strong>neighbours</strong>.</p>
+    <p><strong>Click 1:</strong> conductor 1 carries a high-frequency current <span class="tex">i</span>, which flows on the side facing conductor 2. The flux <span class="tex">\Phi</span> between them cannot enter conductor 2, so a current <span class="tex">-i</span> flows on its near surface and cancels the field inside. Conductor 2 is open and its total current must be zero. A current <span class="tex">+i</span> therefore flows on its far side.</p>
+    <p>Conductor 2 has losses although it delivers nothing. The two shaded areas in it have the same size and opposite signs.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Increased copper loss">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Increased copper loss</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/proximity2.svg" alt="Increased copper loss" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now several layers are in series, and the field adds up from layer to layer. Next to layer 1 the flux is <span class="tex">\Phi</span>, then <span class="tex">2\Phi</span>, then <span class="tex">3\Phi</span>. Layer 3 must carry <span class="tex">-2i</span> on its left surface to cancel the field of its neighbours, and <span class="tex">+3i</span> on its right surface so that the net current is still <span class="tex">i</span>.</p>
+    <p>The loss follows the squares of the surface currents:</p>
+    <ul>
+    <li>layer 1: <span class="tex">1^2 = 1</span></li>
+    <li>layer 2: <span class="tex">1^2 + 2^2 = 5</span></li>
+    <li>layer 3: <span class="tex">2^2 + 3^2 = 13</span></li>
+    </ul>
+    <p>The three layers have a loss of 19 units instead of 3, a factor of 6.3. A thicker conductor does not help, because the current stays at the surfaces. Fewer layers help.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Leakage Flux">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Leakage Flux</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/leakage_flux.svg" alt="Leakage Flux" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the thick line is the mutual flux. It runs in the core, links both windings and transfers the power. The thin lines are the leakage flux. They cross the window between the turns and link only some of them.</p>
+    <p>Use Ampere's law along one of the thin loops: the core part needs almost no MMF, since <span class="tex">\mu \gg \mu_0</span>. The whole enclosed current therefore drives flux through the air of the window. The loop between primary and secondary encloses the complete primary current, so the leakage field is strongest there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Leakage Flux">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Leakage Flux</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">MMF Distribution</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/mmf_distribution.svg" alt="Leakage Flux" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Go through the window from left to right and count the enclosed ampere-turns. Each layer has four turns with current <span class="tex">i</span>, so the MMF rises by <span class="tex">4i</span> inside a layer and stays constant between layers. The two primary layers give <span class="tex">8i</span>. The secondary current flows the other way and brings it back to zero.</p>
+    <p>The field in the window is <span class="tex">H = \mathcal F/l_w</span>, with <span class="tex">l_w</span> the height of the window. The leakage inductance follows from the energy in it:</p>
+    <p><span class="tex d">\tfrac12 L_{leak} I^2 = \int \tfrac12 \mu_0 H^2 \, dV</span></p>
+    <p>The energy depends on the <strong>square</strong> of the MMF, so a lower peak is worth much.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaving Windings">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Interleaving Windings</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Can help to reduce proximity effect and leakage</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/interleaved_winding.svg" alt="Interleaving Windings" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> put a secondary layer next to each primary layer. The ampere-turns cancel after every pair, so the MMF never exceeds <span class="tex">i</span>, instead of <span class="tex">3i</span> for three separate layers. Each surface current is only <span class="tex">i</span>, and no layer has to carry circulating currents.</p>
+    <p>For the three layers of the earlier slide the loss falls from 19 units to 3. The leakage energy falls as well. The price is more insulation between primary and secondary, more work in production, and a larger capacitance between the windings.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaving Windings">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Interleaving Windings</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Worst Case</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/interleaved.svg" alt="Interleaving Windings" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The complete primary lies on one side and the complete secondary on the other. The MMF rises over three primary layers to <span class="tex">N_{pri}I_{pri}</span> and falls again over the secondary. This is the simplest transformer to wind and to insulate, and the worst one for proximity loss and leakage.</p>
+    <p>The label <span class="tex">N_{pri}I_{pri} = N_{sec}I_{sec}</span> neglects the magnetising current. In a flyback converter this equality does not hold at any instant, since only one winding conducts at a time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaving Windings">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Interleaving Windings</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Better Case</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/interleaved2.svg" alt="Interleaving Windings" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Split the primary into two halves and put the secondary between them. The MMF rises to <span class="tex">N_{pri}I_{pri}/2</span>, passes zero in the middle of the secondary and goes to <span class="tex">-N_{pri}I_{pri}/2</span>.</p>
+    <p>With half the peak in the same window the leakage energy is one quarter, so the leakage inductance also falls to about one quarter. The secondary now behaves as two halves with their layers counted from the middle. This sandwich costs little and is the usual choice in flyback and forward transformers.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaving Windings">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Interleaving Windings</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Best Case</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/interleaved3.svg" alt="Interleaving Windings" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With the sections P/4, S/2, P/2, S/2, P/4 the peak falls to one quarter of <span class="tex">N_{pri}I_{pri}</span>. The leakage energy is then <span class="tex">1/16</span> of the worst case, in theory. In practice the insulation layers take space, and flux also passes through them, so the gain is smaller.</p>
+    <p>&quot;Best&quot; refers only to leakage and proximity loss. Four boundaries between primary and secondary need insulation, and their capacitance carries common-mode noise. Many designs stop at the sandwich.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Winding loss and interleaving, live">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Winding loss and interleaving, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/winding_loss_explorer.html?embed" title="Winding loss and interleaving, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Compare the three arrangements with one click. At 100 kHz with four layers of 0.5 mm foil the relative thickness is <span class="tex">\varphi = h/\delta = 2.1</span>, and the ac resistance is about 20 times the dc resistance without interleaving.</p>
+    <ul>
+    <li>Choose the sandwich and then full interleaving, and follow the MMF and the loss of each layer.</li>
+    <li>Make the foil thinner. The ac resistance <strong>falls</strong>, although the dc resistance rises. Thick copper is not always better.</li>
+    <li>Lower the frequency until <span class="tex">\varphi</span> is well below 1: all arrangements become equal, and proximity effect disappears.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to use an RLC Meter?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>How to use an RLC Meter?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <a href="https://www.hioki.com/file/cmw/hdCatalog/4549/pdf/?action=browser&amp;log=1&amp;lang=en" target="_blank" rel="noopener">Hioki, IM3533</a> </li>
+        <li class="t2"> <a href="https://www.youtube.com/@Hioki/search?query=lcr" target="_blank" rel="noopener">Hioki how to use LCR meters?</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>You will measure every magnetic component that you wind, because the calculated values are estimates. An LCR meter applies a small sinusoidal voltage, measures current and phase, and converts the impedance to <span class="tex">L</span> and <span class="tex">R</span> in a model that <strong>you</strong> choose.</p>
+    <p>Set the frequency close to the switching frequency. An LCR meter does not show saturation, since its test current is tiny. For that you need a voltage pulse and an oscilloscope.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to use an RLC Meter?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>How to use an RLC Meter?</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1"><a href="https://www.hioki.com/euro-en/learning/usage/lcr-meters_7.html" target="_blank" rel="noopener">Equivalent Circuit Models</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/rlc_series_parallel.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The meter measures one complex number <span class="tex">Z = R + jX</span> and cannot see the circuit inside the part. It reports two values for one of two models.</p>
+    <ul>
+    <li><strong>Series model:</strong> a reactance in series with <span class="tex">R_s</span>, as for the copper resistance of a coil.</li>
+    <li><strong>Parallel model:</strong> a reactance in parallel with <span class="tex">R_p</span>, as for the core loss of a coil or the leakage of a capacitor.</li>
+    </ul>
+    <p>Both describe the same impedance at one frequency. With the quality factor <span class="tex">Q = X_s/R_s</span> the values are linked by <span class="tex">L_p = L_s(1 + 1/Q^2)</span>. For a high <span class="tex">Q</span> they are equal, for a poor coil they differ clearly.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit Models">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2><a href="https://www.hioki.com/en/products/listUse/?category=10" target="_blank" rel="noopener">Equivalent Circuit Models</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/rlc_series_parallel2.svg" alt="Equivalent Circuit Models" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A real coil has both resistances: <span class="tex">R_s</span> for the copper and <span class="tex">R_p</span> for the core loss. The table shows which one matters, by the reactance <span class="tex">X_L = 2\pi f L</span>.</p>
+    <ul>
+    <li><span class="tex">X_L</span> small (blue, up to about 100 Ω): the small <span class="tex">R_s</span> in series is noticeable and <span class="tex">R_p</span> is not. Choose <span class="tex">L_s</span>.</li>
+    <li><span class="tex">X_L</span> large (pink, above about 10 kΩ): the current through <span class="tex">R_p</span> is noticeable and <span class="tex">R_s</span> is not. Choose <span class="tex">L_p</span>.</li>
+    <li>Between them, try both. If the results agree, the choice does not matter.</li>
+    </ul>
+    <p>Example: 1 mH at 100 kHz has 630 Ω, so it depends on the case. The coils of our converters usually need <span class="tex">L_s</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to use an RLC Meter?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>How to use an RLC Meter?</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <h3>Primary and Secondary Inductance Measurement</h3>
+      <p class="t2"><a href="https://www.youtube.com/watch?v=WiboSO5cJW4" target="_blank" rel="noopener">Measure Primary Inductance with Osciloscope</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/primary_secondary_L.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Leave the other winding <strong>open</strong> and measure from the primary: you get the primary self-inductance, that is magnetising plus primary leakage inductance. Repeat it from the secondary. The ratio of the two values is about the square of the turns ratio.</p>
+    <p>The four terminals belong to a Kelvin connection. Hc and Lc carry the current, Hp and Lp sense the voltage directly at the part, so the resistance of the leads does not count.</p>
+    <p><span class="tex">C</span> is the winding capacitance. Near the resonance of <span class="tex">L</span> and <span class="tex">C</span> the reading is meaningless, and above it the coil looks like a capacitor. Measure well below.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to use an RLC Meter?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>How to use an RLC Meter?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Leakage Inductance Measurement</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/leakage_inductance.svg" alt="How to use an RLC Meter?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Short</strong> the secondary and measure from the primary. The short circuit forces the mutual flux almost to zero, since any flux through the secondary would induce a large current against it. What remains is the leakage flux of both windings:</p>
+    <p><span class="tex d">L_{sc} = L_{\sigma 1} + a^2 L_{\sigma 2} \parallel L_m \approx L_{\sigma 1} + a^2 L_{\sigma 2}, \qquad a = N_1/N_2</span></p>
+    <p>In the right figure both currents enter at the top. Their main fluxes oppose each other in the core, and the leakage fluxes <span class="tex">\Phi_{\sigma1}</span> and <span class="tex">\Phi_{\sigma2}</span> close through the window. Make the short circuit with thick, short wire: with many turns on the primary its resistance and inductance are multiplied by <span class="tex">a^2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Mutual Inductance Measurement: L_m = (L_a - L_o)/4">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2><a href="https://www.youtube.com/watch?v=P0-iGnAW7FM" target="_blank" rel="noopener">Mutual Inductance Measurement</a>: <span class="tex">L_m = (L_a - L_o)/4</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/A14_mutual_series.svg" alt="Two series connections of coupled coils at an LCR meter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Connect both windings in series and measure twice, the second time with one winding reversed.</p>
+    <p><span class="tex d">L_a = L_1 + L_2 + 2M, \qquad L_o = L_1 + L_2 - 2M</span></p>
+    <p>Subtract the two: <span class="tex">L_a - L_o = 4M</span>, so <span class="tex">M = (L_a - L_o)/4</span>. In measurement 2 the current enters both dots and the fields add. In measurement 1 it leaves one dot, and they oppose.</p>
+    <p>You need no knowledge of the winding direction: the larger reading is always <span class="tex">L_a</span>. The dots therefore follow from the measurement. With <span class="tex">M</span> you also know the coupling factor <span class="tex">k = M/\sqrt{L_1L_2}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Mutual Inductance Measurement: L_m = (L_a - L_o)/4">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2><a href="https://www.youtube.com/watch?v=P0-iGnAW7FM" target="_blank" rel="noopener">Mutual Inductance Measurement</a>: <span class="tex">L_m = (L_a - L_o)/4</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/mutual_inductance.svg" alt="Mutual Inductance Measurement: L_m = (L_a - L_o)/4" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same method with the terminals of the meter. On the left the current passes both coils from the dot to the other end, the fluxes add, and the reading is <span class="tex">L_a</span>. On the right the second coil is reversed and the reading is <span class="tex">L_o</span>.</p>
+    <p>Example: 520 µH and 40 µH give <span class="tex">M = 480/4 = 120</span> µH. With two equal coils, <span class="tex">L_1 + L_2 = (520 + 40)/2 = 280</span> µH, each has 140 µH and <span class="tex">k = 120/140 = 0.86</span>.</p>
+    <p>When the coupling is close to 1, <span class="tex">L_o</span> is small and the lead inductance disturbs it. For the leakage of a good transformer the short-circuit test is the better method.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How to use an RLC Meter?">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>How to use an RLC Meter?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><a href="https://www.youtube.com/watch?v=3giTLF-e_HA" target="_blank" rel="noopener">Turns Ratio Measurement</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Apply a sinusoidal voltage to one winding, leave the other open and measure both voltages. Their ratio is the turns ratio, as long as the coupling is close to 1:</p>
+    <p><span class="tex d">\frac{v_2}{v_1} = k\sqrt{\frac{L_2}{L_1}} \approx \frac{N_2}{N_1}</span></p>
+    <p>Feed the winding with <strong>more</strong> turns: the output voltage is then small and safe, and the magnetising current is low. Choose the frequency so that the magnetising reactance is large compared with the resistance of the winding.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Application Notes">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Application Notes</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> <a href="https://www.coilcraft.com/appnotes.cfm" target="_blank" rel="noopener">Coil Craft Application Notes</a> </li>
+        <li class="t1"> <a href="https://www.coilcraft.com/pdfs/Doc469_selecting_inductors.pdf" target="_blank" rel="noopener">Selecting the Best Inductor</a> </li>
+        <li class="t1"> <a href="https://www.coilcraft.com/pdfs/doc627_Power_transformer_design.pdf" target="_blank" rel="noopener">Structured Design off Switching Power Transformers</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Coilcraft sells inductors, so the notes are written for people who select a part and not for those who wind one. Look for the difference between the two current ratings in a data sheet: <span class="tex">I_{sat}</span> is the current where the inductance has dropped by a given percentage, <span class="tex">I_{rms}</span> the current that causes a given temperature rise. The peak current must stay below the first and the rms current below the second.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Application Notes">
+  <div class="sh"><div><div class="kicker"><b>Magnetic Design for Power Electronics</b></div><h2>Application Notes</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <a href="https://www.onsemi.com/pub/Collateral/AN-4140.pdf" target="_blank" rel="noopener">OnSemi-Transformer Design Consideration for Flyback</a> </li>
+        <li class="t2"> <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9781118544648" target="_blank" rel="noopener">Transformers and Inductors for Power Electronics: Theory, Design and Applications</a> </li>
+        <li class="t2"> <a href="https://www.ti.com/lit/ml/slup126/slup126.pdf" target="_blank" rel="noopener">Power Transformer Design</a> </li>
+        <li class="t2"> <a href="https://www.ti.com/lit/ml/slup127/slup127.pdf" target="_blank" rel="noopener">Flyback Transformer Design</a> </li>
+        <li class="t2"> <a href="https://www.fujielectric.com/products/semiconductor/model/power_supply/technical/box/pdf/Fly-Back_transformer_Design_Rev_1_0_E.pdf" target="_blank" rel="noopener">Fuji, Flyback Transformer Design</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Use these notes when you design the transformer of your project. The OnSemi, TI and Fuji notes on the flyback go step by step from the input voltage range to the number of turns and the gap.</p>
+    <p>A flyback transformer is a coupled inductor: it stores the energy of each cycle in its gap. Design it with the inductor equations from this lecture, and check the peak flux density at the lowest input voltage and full load.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE464 · Magnetic Design for Power Electronics</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_magnetic_design.html">keysan.me/presentations/ee464_magnetic_design.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE464 Static Power Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

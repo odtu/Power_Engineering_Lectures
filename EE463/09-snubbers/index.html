@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snubbers — EE463</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE463" data-cname="Static Power Conversion-I" data-topic="Snubbers" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE463</div>
+    <div class="cname">Static Power Conversion-I</div>
+    <div class="topic">Snubbers</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee463">keysan.me/ee463</a></span></div>
+</section>
+
+<section class="slide" data-title="What is a Snubber?">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>What is a Snubber?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://images-na.ssl-images-amazon.com/images/I/61kukXLm4PL._SL1100_.jpg" alt="What is a Snubber?" style="--w:100%"><a class="credit" href="https://images-na.ssl-images-amazon.com/images/I/61kukXLm4PL._SL1100_.jpg" target="_blank" rel="noopener">images-na.ssl-images-amazon.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Outside electrical engineering, a snubber is a device that absorbs shocks. This one is a rubber buffer with a threaded bolt: it stands under a machine, and the rubber turns vibration into a little heat instead of passing it on.</p>
+    <p>An electrical snubber does the same with a sudden change of voltage or current: it takes up the energy and turns it into heat in a resistor.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is a Snubber?">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>What is a Snubber?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://images-na.ssl-images-amazon.com/images/I/71de4v85pVL._SL1500_.jpg" alt="What is a Snubber?" style="--w:100%"><a class="credit" href="https://images-na.ssl-images-amazon.com/images/I/71de4v85pVL._SL1500_.jpg" target="_blank" rel="noopener">images-na.ssl-images-amazon.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A mooring snubber for boats. A wave pulls the boat suddenly; without the rubber part the rope would tighten with a jerk and could break the cleat. The rubber stretches, so the same energy is absorbed over a longer time with a smaller force.</p>
+    <p>Compare: mass corresponds to inductance, speed to current, force to voltage. Stopping a current suddenly gives a high voltage, stopping it softly gives a low one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Why do we need snubbers in power electronics?">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Why do we need snubbers in power electronics?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Limit voltage transients </li>
+        <li class="t1" data-step="2"> Limit dv/dt to protect devices and prevent accidental turn-on </li>
+        <li class="t1" data-step="3"> Move switching loss out of the device </li>
+        <li class="t1" data-step="4"> Reduce EMI </li>
+        <li class="t1" data-step="5"> Prevent arcing in mechanical relays etc. </li></ul>
+      <p class="t3" data-step="5"><a href="https://www.digikey.com/en/articles/resistor-capacitor-rc-snubber-design-for-power-switches" target="_blank" rel="noopener">More info</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Voltage transients:</strong> stray inductance creates a spike at turn-off that can exceed the rating of the device.</li>
+    <li><strong>dv/dt:</strong> a fast voltage edge pushes current through the gate-drain capacitance and can turn a MOSFET or thyristor on by accident.</li>
+    <li><strong>Switching loss:</strong> the snubber takes over the current while the voltage rises. The loss moves from the transistor to a resistor, which is easier to cool. The total loss does not always get smaller.</li>
+    <li><strong>EMI:</strong> slower edges and less ringing mean less high frequency noise.</li>
+    <li><strong>Arcing:</strong> when a relay contact opens an inductive load, the snubber gives the current another path, so no arc burns the contact.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Let's tart From Your Project: the Synchronous Buck">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Let's tart From Your Project: the Synchronous Buck</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med c2">
+      <figure class="fig"><img src="../img/snubber_buck_circuit.svg" alt="Let's tart From Your Project: the Synchronous Buck" style="--w:100%"></figure>
+      <figure class="fig"><img src="../img/snubber_buck_waveforms.svg" alt="Let's tart From Your Project: the Synchronous Buck" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t3" data-step="1"> Q1 and Q2 take turns: <span class="tex">v_{sw}</span> is a square wave between 0 and 48 V </li>
+        <li class="t3" data-step="2"> During one switching edge the inductor current hardly changes: 6 A when Q1 turns off </li>
+        <li class="t3" data-step="3"> With ideal parts every edge is clean. Is it on a real board? </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The example for this lecture is the hardware project: a synchronous buck from 48 V to 12 V at 100 kHz.</p>
+    <p>Click 1: Q1 connects the switch node to 48 V for 25 % of the period, Q2 connects it to ground for the rest.</p>
+    <p>Click 2: the inductor current has a mean of 5 A and a ripple of about 2 A peak to peak, so it is about 6 A when Q1 turns off. A switching edge lasts some 10 ns, only 0.1 % of the period. In this time the current hardly changes, so we can treat the inductor as a constant 6 A current source.</p>
+    <p>Click 3 asks if the edges are clean on a real board. The next slide answers: no.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Zoom In on a Switching Edge">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Zoom In on a Switching Edge</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med c2">
+      <figure class="fig"><img src="../img/snubber_q1_period.svg" alt="Zoom In on a Switching Edge" style="--w:100%"></figure>
+      <figure class="fig"><img src="../img/snubber_edge_zoom.svg" alt="Zoom In on a Switching Edge" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t3" data-step="1"> Across Q1 we expect 48 V while it is off. The scope shows a spike to 84 V </li>
+        <li class="t3" data-step="2"> Zoomed in: an overshoot, then ringing at ≈ 50 MHz for ≈ 100 ns </li>
+        <li class="t3" data-step="3"> Little margin on a 100 V MOSFET, plus EMI. Snubbers fix this. First: why does it happen? </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Click 1: when Q1 is off it should see the input voltage, 48 V. The measurement shows a spike to 84 V.</p>
+    <p>Click 2: the zoom shows an overshoot of 36 V and a damped oscillation at about 50 MHz.</p>
+    <p>Click 3: there are two problems. A 100 V MOSFET has only 16 V left, and at a higher load current or input voltage the margin disappears. And the 50 MHz ringing radiates and couples into the rest of the board.</p>
+    <p>Note the time scales: the switching period is 10 µs, one ringing period 20 ns. On a normal scope setting you see only a thin vertical line, so zoom in.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="The Ideal Turn-off">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>The Ideal Turn-off</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med c2">
+      <figure class="fig"><img src="../img/snubber_ideal_circuit.svg" alt="The Ideal Turn-off" style="--w:100%"></figure>
+      <figure class="fig"><img src="../img/snubber_ideal_waveform.svg" alt="The Ideal Turn-off" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t3" data-step="1"> Cut out the switching cell: the inductor current <span class="tex">I</span> can't stop, so when Q1 turns off it moves to the Q2 diode </li>
+        <li class="t3" data-step="2"> With ideal wires the voltage across Q1 steps to 48 V and stays there: no snubber needed </li>
+        <li class="t3" data-step="3"> Real circuits have parasitics. Where are they? </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switching cell is the part of the circuit where the current changes its path. The inductor is replaced by a current source of 6 A.</p>
+    <p>Click 1: when Q1 stops conducting, the 6 A must continue. The voltage at the switch node falls until the diode of Q2 conducts.</p>
+    <p>Click 2: with the diode on, the switch node is at ground and Q1 has exactly <span class="tex">V_{in} = 48</span> V across it. No overshoot is possible, because nothing in the ideal circuit stores energy except the source and the constant current.</p>
+    <p>Click 3: so the spike must come from parts that are missing in this schematic.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Reasons for Transients">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Reasons for Transients</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Mostly due to stray/parasitic inductances</h3>
+      <ul><li class="t1" data-step="2"> Device inductance </li>
+        <li class="t1" data-step="3"> PCB or line inductance </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Every conductor has inductance, and <span class="tex">v = L\,\dfrac{di}{dt}</span>. With slow signals you never notice it. In a converter <span class="tex">di/dt</span> reaches 1 A per ns, so 10 nH already gives 10 V.</p>
+    <ul>
+    <li><strong>Device inductance:</strong> bond wires and legs of the package. A TO-220 or TO-247 has around 10 nH, a flat SMD package 1 to 2 nH.</li>
+    <li><strong>PCB or line inductance:</strong> tracks, vias, cables, and the capacitors themselves.</li>
+    </ul>
+    <p>You choose the package and draw the layout, so a large part of it is in your hands.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Where are the Parasitic Components?">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Where are the Parasitic Components?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2" data-step="1">Example: <a href="http://www.electronicdesign.com/analog/how-control-emi-synchronous-buck-converters" target="_blank" rel="noopener">Synchronous Buck</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/sync_buck.svg" alt="Where are the Parasitic Components?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the schematic everybody draws: input capacitor, two switches, inductor, output capacitor and load. It contains only the parts you buy.</p>
+    <p>Before you go on, try to mark the places where a real board has extra inductance, capacitance or resistance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Synchronous Buck with Parasitic Components">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Synchronous Buck with Parasitic Components</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/sync_buck2.svg" alt="Synchronous Buck with Parasitic Components" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The blue parts are the parasitic ones.</p>
+    <ul>
+    <li><span class="tex">L_{P1}</span>, <span class="tex">L_{P2}</span>: legs and tracks of the two switches. <span class="tex">L_{P3}</span>: ground connection. <span class="tex">L_{P4}</span>: inductance of the input capacitor.</li>
+    <li><span class="tex">C_{P1}</span>, <span class="tex">C_{P2}</span>: output capacitances of the switches, with their body diodes beside them.</li>
+    <li><span class="tex">R_{P1}</span>: track resistance. ESR and ESL: series resistance and inductance of the output capacitor.</li>
+    </ul>
+    <p>Follow the loop <span class="tex">C_{IN}</span>, upper switch, lower switch, ground and back. The current in this loop is switched on and off in nanoseconds, so its inductances <strong>add up</strong> to <span class="tex">L_s = L_{P1}+L_{P2}+L_{P3}+L_{P4}</span>. The inductor <span class="tex">L</span> is not in this loop, and a few nH in series with it do no harm.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Reduce Parasitic Components">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Reduce Parasitic Components</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Be careful with transformer windings </li>
+        <li class="t1"> In PCB bring + and - lines together, use power, ground planes </li>
+        <li class="t1"> In large DC links use laminated bus bar systems etc. </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Inductance is set by the area between the outgoing and the returning conductor. Bring them close together and the magnetic fields cancel.</p>
+    <ul>
+    <li><strong>Transformer:</strong> the leakage inductance depends on the winding. Interleave primary and secondary.</li>
+    <li><strong>PCB:</strong> put the return path directly under the forward path, on a plane in the next layer. Place the input capacitor right at the switches.</li>
+    <li><strong>Large DC links:</strong> wide flat plates for plus and minus with a thin insulating sheet between them. Such a laminated bus bar reaches some tens of nH where cables would have some hundreds.</li>
+    </ul>
+    <p>This costs nothing during the design, and it is hard to change afterwards.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="L_s, C_p and t_f">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2><span class="tex">L_s</span>, <span class="tex">C_p</span> and <span class="tex">t_f</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med c2">
+      <figure class="fig"><img src="../img/snubber_parasitics_loop.svg" alt="L_s, C_p and t_f" style="--w:100%"></figure>
+      <figure class="fig"><img src="../img/snubber_turnoff_waveform.svg" alt="L_s, C_p and t_f" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t3" data-step="1"> <span class="tex">L_s</span>: inductance of the commutation loop: bus capacitor ESL + PCB tracks + package legs (the <span class="tex">L_P</span>'s on the previous slide) </li>
+        <li class="t3" data-step="2"> <span class="tex">C_p</span>: capacitance across Q1: its <span class="tex">C_{oss}</span> (datasheet) + Q2 + PCB </li>
+        <li class="t3" data-step="3"> <span class="tex">t_f</span>: how fast Q1's current falls at turn-off: datasheet <span class="tex">t_f</span>, set by the gate drive </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All the parasitics of the previous slides reduce to two numbers.</p>
+    <p>Click 1: <span class="tex">L_s</span> is the inductance of the whole <strong>commutation loop</strong>, marked in the circuit. The load inductor is not in it.</p>
+    <p>Click 2: <span class="tex">C_p</span> is the capacitance from the switch node that has to be charged when Q1 turns off, mainly <span class="tex">C_{oss}</span> of Q1, plus Q2 and the board.</p>
+    <p>Click 3: <span class="tex">t_f</span> is the time in which the current in Q1 falls. A stronger gate drive makes it shorter: less switching loss, but more <span class="tex">di/dt</span>.</p>
+    <p>Before the turn-off, the 6 A flows through <span class="tex">L_s</span>. Afterwards it must be zero there. The energy <span class="tex">\tfrac12 L_s I^2</span> has to go somewhere, and only <span class="tex">C_p</span> is available.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Where Does the Spike Come From?">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Where Does the Spike Come From?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">At turn-off, the current in the loop inductance <span class="tex">L_s</span> must change by <span class="tex">I</span> in about <span class="tex">t_f</span></p>
+      <p class="t2"><span class="tex d">\Delta V \approx L_s \frac{di}{dt} \approx L_s \frac{I}{t_f}</span></p>
+      <p class="t2" data-step="1">Your hardware project at 48 V: <span class="tex">L_s</span> = 20 nH, <span class="tex">I</span> = 6 A, <span class="tex">t_f</span> = 10 ns → 12 V</p>
+      <p class="t2" data-step="2">Rule of thumb: 1 cm of wire ≈ 10 nH</p>
+      <p class="t2" data-step="2">But the scope shows much more, and it rings. Why?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The first estimate uses <span class="tex">v = L\,di/dt</span>. The current in the loop has to change by 6 A in 10 ns:</p>
+    <p><span class="tex d">\Delta V = 20 \text{ nH} \cdot \frac{6 \text{ A}}{10 \text{ ns}} = 12 \text{ V}</span></p>
+    <p>Click 2 gives a rule worth remembering: 1 cm of wire or track is about 10 nH. So 20 nH is only 2 cm of connection.</p>
+    <p>But the scope showed 36 V, three times more. The formula assumes that the current in <span class="tex">L_s</span> follows the switch. In fact <span class="tex">C_p</span> keeps the current flowing after the switch is off, and the pair oscillates. The estimate is good only if <span class="tex">t_f</span> is longer than the ringing period of 20 ns.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="The Energy View: L_s Rings with C_p">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>The Energy View: <span class="tex">L_s</span> Rings with <span class="tex">C_p</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Energy moves from <span class="tex">L_s</span> into <span class="tex">C_p</span>:</p>
+      <p><span class="tex d">\tfrac{1}{2} L_s I^2 = \tfrac{1}{2} C_p \Delta V^2 \quad\Rightarrow\quad \Delta V = I \sqrt{\frac{L_s}{C_p}} = I \cdot Z_0</span></p>
+      <p><span class="tex d">f_0 = \frac{1}{2\pi\sqrt{L_s C_p}}</span></p>
+      <p class="t2" data-step="1">20 nH, 500 pF: <span class="tex">Z_0</span> = 6.3 Ω, <span class="tex">\Delta V</span> = 38 V → 86 V peak (95 V at 7.5 A) on a 100 V MOSFET</p>
+      <p class="t2" data-step="1">≈ 50 MHz ringing: EMI, and spikes on the ripple</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>When the switch is off, <span class="tex">L_s</span> and <span class="tex">C_p</span> form a resonant circuit. The current <span class="tex">I</span> in <span class="tex">L_s</span> falls to zero while <span class="tex">C_p</span> charges above 48 V. All the energy is then in the capacitor:</p>
+    <p><span class="tex d">\Delta V = I\sqrt{L_s/C_p} = I\,Z_0</span></p>
+    <p>Click 1 with 20 nH and 500 pF: <span class="tex">Z_0 = 6.3</span> Ω, <span class="tex">\Delta V = 6 \cdot 6.3 = 38</span> V, peak 86 V. At 7.5 A it is <span class="tex">48 + 47 = 95</span> V.</p>
+    <p>The simple formula ignores the fall time and all losses, so it gives an upper limit. The scope shows 84 V. The ringing frequency is <span class="tex">f_0 = 1/(2\pi\sqrt{10^{-17}}) = 50</span> MHz.</p>
+    <p>Note: the overshoot depends on the <strong>current</strong>, not on the input voltage. Test at full load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Waveforms (For IGBT)">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Voltage Waveforms (For <a href="https://assets.danfoss.com/documents/latest/444044/AB501644922487en-000201.pdf" target="_blank" rel="noopener">IGBT</a>)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/snubber_voltage.png" alt="Voltage Waveforms (For IGBT)" style="--w:1385px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A real measurement on an IGBT module at turn-off: 200 V and 400 ns per division.</p>
+    <p><strong>Black, without snubber:</strong> the voltage shoots far above <span class="tex">V_{CC}</span>. The spike <span class="tex">V_1</span> is about 2.8 divisions, more than 500 V.</p>
+    <p><strong>Brown, with a snubber capacitor:</strong> the first spike <span class="tex">V_2</span> is only about 150 V. It is followed by a slow oscillation <span class="tex">V_3</span> of about the same height.</p>
+    <p>So the snubber did not remove the energy. It moved it into a larger capacitor, where the same energy gives a smaller voltage and a lower frequency. The half period of about 0.8 µs means about 650 kHz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit for IGBT">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Equivalent Circuit for IGBT</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/igbt_parasitic.svg" alt="Equivalent Circuit for IGBT" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The equivalent circuit explains the two waveforms. Black bars are inductances.</p>
+    <ul>
+    <li><strong>DC link capacitor</strong> with its parasitics <span class="tex">L_{ESR}</span> and <span class="tex">R_{ESR}</span>, far away.</li>
+    <li><strong>Bus bars</strong> <span class="tex">L_{DC+}</span> and <span class="tex">L_{DC-}</span>.</li>
+    <li><strong>Snubber capacitor</strong> with its own small inductance <span class="tex">L_{Snubber}</span>, mounted directly on the module terminals DC+ and DC−.</li>
+    <li><strong>Module</strong> with internal inductances <span class="tex">L_C</span> and <span class="tex">L_E</span>, which no external part can reach.</li>
+    </ul>
+    <p>Without snubber the current loop includes everything. With snubber the fast current takes the short way through <span class="tex">C_{Snubber}</span>, and the bus bar inductance is no longer in the fast loop.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RC Snubber">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>RC Snubber</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://upload.wikimedia.org/wikipedia/commons/8/88/RC_Snubber_%28Model%29.PNG" alt="RC Snubber" style="--w:874px"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/8/88/RC_Snubber_%28Model%29.PNG" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The simplest dissipative snubber: a resistor and a capacitor in series, connected directly across the switch.</p>
+    <p>When the switch opens, the current can flow through R into C, so the voltage rises more slowly. The resistor damps the oscillation between the stray inductance and the capacitances. The capacitor is needed to block the DC: without it the resistor would burn power all the time.</p>
+    <p>When the switch closes, C discharges through R and the switch. Without R this current would be a dangerous spike.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RC Snubber">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>RC Snubber</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Snubber.jpg" alt="RC Snubber" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/e/ec/Snubber.jpg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>RC snubbers can be bought as ready parts with resistor and capacitor in one housing. The photo shows some of them with a scale in millimetres; the values, such as 0.1 µF and 120 Ω, are printed on them.</p>
+    <p>They are typical for mains voltage: across relay contacts, triacs and motor switches. For a converter with 50 MHz ringing they are far too large and too inductive. There you use two small SMD parts right at the switch.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Snubber Equations">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Snubber Equations</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/igbt_snubber_equations.png" alt="Snubber Equations" style="--w:1416px"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The formulas belong to the module circuit with a snubber capacitor. <span class="tex">i_c</span> is the current at turn-off.</p>
+    <ul>
+    <li><span class="tex">\Delta V_1</span>: without snubber the total inductance <span class="tex">\Sigma L</span> counts.</li>
+    <li><span class="tex">\Delta V_2</span>: with snubber only the module and the snubber itself count, <span class="tex">L_C + L_E + L_{Snubber}</span>. Choose a snubber capacitor with low inductance.</li>
+    <li><span class="tex">\Delta V_3</span>: the energy of the bus bars goes into the snubber, <span class="tex">\tfrac12 L_{DC-Link}\, i_c^2 = \tfrac12 C_{Snubber}\, \Delta V_3^2</span>. A larger capacitor makes it smaller.</li>
+    <li><span class="tex">f</span> is the resonance of the bus inductance with the snubber capacitor.</li>
+    </ul>
+    <p>Example: 100 nH, 1 µF and 400 A give <span class="tex">\Delta V_3 \le 400\sqrt{0.1} = 126</span> V and <span class="tex">f = 500</span> kHz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interactive: RC Snubber Explorer">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Interactive: RC Snubber Explorer</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/snubber_explorer.html?embed&amp;preset=48" title="Interactive: RC Snubber Explorer" allowfullscreen></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3">On your phone: <a href="../../shared/interactive/snubber_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/snubber_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The page starts with the project values: 20 nH, 500 pF, 6 A and nothing across the switch. You see the 84 V peak and 50 MHz ringing.</p>
+    <p>Work through the method of the next slides:</p>
+    <ul>
+    <li>Choose <strong>Test capacitor</strong> and read the new frequency.</li>
+    <li>Choose <strong>RC snubber</strong> with <span class="tex">R_s \approx 6.3</span> Ω and <span class="tex">C_s = 2</span> nF. The peak falls to about 58 V and the ringing is gone after two cycles.</li>
+    <li>Make <span class="tex">R_s</span> very small: the ringing returns at a lower frequency, because <span class="tex">C_s</span> now simply adds to <span class="tex">C_p</span>.</li>
+    <li>Make <span class="tex">R_s</span> very large: the snubber is almost disconnected, and the original ringing returns.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step 1: Measure the Parasitics">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Step 1: Measure the Parasitics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">You can't read <span class="tex">L_s</span> and <span class="tex">C_p</span> off the schematic. Use a scope and one capacitor:</p>
+      <ol><li class="t2" data-step="1"> Measure the ring frequency <span class="tex">f_1</span> </li>
+        <li class="t2" data-step="1"> Solder a C0G test capacitor <span class="tex">C_{test}</span> across the switch, measure <span class="tex">f_2</span> </li></ol>
+      <p data-step="2"><span class="tex d">\left(\frac{f_1}{f_2}\right)^2 = \frac{C_p + C_{test}}{C_p} \quad\Rightarrow\quad C_p = \frac{C_{test}}{(f_1/f_2)^2 - 1}, \qquad L_s = \frac{1}{(2\pi f_1)^2 C_p}</span></p>
+      <p class="t2" data-step="3">Example: 50 MHz → 25 MHz with 1.5 nF: <span class="tex">C_p</span> = 500 pF, <span class="tex">L_s</span> = 20 nH</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>You know neither <span class="tex">L_s</span> nor <span class="tex">C_p</span>, but the ringing contains both. One measurement gives one equation, so a second one with a known capacitor is needed.</p>
+    <p><span class="tex">f \propto 1/\sqrt{C}</span> with the same <span class="tex">L_s</span>. Dividing the two frequencies removes <span class="tex">L_s</span>:</p>
+    <p><span class="tex d">\left(\frac{f_1}{f_2}\right)^2 = 1 + \frac{C_{test}}{C_p}</span></p>
+    <p>Click 3: <span class="tex">(50/25)^2 = 4</span>, so <span class="tex">C_p = 1.5/3 = 0.5</span> nF and <span class="tex">L_s = \dfrac{1}{(2\pi \cdot 50 \cdot 10^6)^2 \cdot 0.5 \cdot 10^{-9}} = 20</span> nH.</p>
+    <p>A useful shortcut: if the frequency <strong>halves</strong>, then <span class="tex">C_p = C_{test}/3</span>. Choose <span class="tex">C_{test}</span> so that the frequency changes clearly.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step 1: Measure the Parasitics">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Step 1: Measure the Parasitics</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Probe with the ground spring: a long ground lead adds its own ringing</p>
+      <p class="t3"><a href="https://electronicmethods.blogspot.com/2023/12/oscilloscope-ringing-on-waveform.html" target="_blank" rel="noopener"> Oscilloscope - Ringing on Waveform Measurements </a>, <a href="https://genetroncorp.com/reduce-probe-loading-passive-probes/" target="_blank" rel="noopener">How to reduce probe loading when using passive probes?</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://genetroncorp.com/wp-content/uploads/2026/10/Fig1-passive-probe-hook-tip-vs-bayonet-ground-pin.jpg" alt="Step 1: Measure the Parasitics" style="--w:100%"><a class="credit" href="https://genetroncorp.com/wp-content/uploads/2026/10/Fig1-passive-probe-hook-tip-vs-bayonet-ground-pin.jpg" target="_blank" rel="noopener">genetroncorp.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The long ground lead of a probe forms a loop with the tip. It has around 100 nH or more, and together with the input capacitance of the probe it rings by itself, often between 50 and 200 MHz. You would then measure your probe and not your board.</p>
+    <p>Use the short <strong>ground spring</strong> on the bare tip, and touch the two pins of the switch directly. A passive probe adds about 10 pF, small compared with 500 pF. Check also the bandwidth: for 50 MHz ringing use a scope and probe of 200 MHz or more, and no bandwidth limit.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Step 2: Choose R_s and C_s">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Step 2: Choose <span class="tex">R_s</span> and <span class="tex">C_s</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <span class="tex">R_s \approx Z_0 = \sqrt{L_s/C_p}</span>: best damping </li>
+        <li class="t2" data-step="1"> <span class="tex">C_s \approx</span> 3–4 <span class="tex">\times C_p</span>: damps better, costs loss </li>
+        <li class="t2" data-step="2"> Loss <span class="tex">P = C_s V_{dc}^2 f_{sw}</span>, whatever <span class="tex">R_s</span> is: ½<span class="tex">C_sV^2</span> charging, ½<span class="tex">C_sV^2</span> discharging </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Resistor.</strong> <span class="tex">L_s</span> and <span class="tex">C_p</span> ring because nothing takes their energy. A resistor near the characteristic impedance <span class="tex">Z_0</span> takes it fastest. Much smaller and <span class="tex">C_s</span> just adds to <span class="tex">C_p</span>; much larger and the snubber does nothing. Here <span class="tex">R_s \approx 6.3</span> Ω; take 6.2 or 6.8 Ω.</p>
+    <p><strong>Capacitor.</strong> To give the resistor full effect, <span class="tex">C_s</span> must be clearly larger than <span class="tex">C_p</span>: 3 to 4 times, here 1.5 to 2 nF.</p>
+    <p><strong>Loss.</strong> Every cycle C is charged through R, which loses <span class="tex">\tfrac12 C_sV^2</span>, and discharged through R, which loses the other half. For 2 nF, 48 V, 100 kHz:</p>
+    <p><span class="tex d">P = 2 \cdot 10^{-9} \cdot 48^2 \cdot 10^5 = 0.46 \text{ W}</span></p>
+    <p>R decides how fast this happens, not how much. A 0402 resistor would burn: choose the power rating. At 400 V the same capacitor would lose 32 W.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Choosing Snubber Parts">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Choosing Snubber Parts</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://passive-components.eu/wp-content/uploads/2020/01/Kemet-polypropylene-film-capacitors-for-electrical-vehicles-1024x576.jpg" alt="Choosing Snubber Parts" style="--w:100%"><a class="credit" href="https://passive-components.eu/wp-content/uploads/2020/01/Kemet-polypropylene-film-capacitors-for-electrical-vehicles-1024x576.jpg" target="_blank" rel="noopener">passive-components.eu</a></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t2"> Capacitor: C0G/NP0 ceramic or polypropylene film </li>
+        <li class="t3"> X7R loses capacitance with voltage; check the pulse (dv/dt) rating </li>
+        <li class="t2" data-step="1"> Resistor: low inductance (SMD chip, carbon composition), not wire-wound </li>
+        <li class="t2" data-step="2"> Placement: on the switch pins. The snubber's own loop adds inductance </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Capacitor.</strong> C0G and polypropylene keep their value at any voltage and have low loss. An X7R part may have only half its capacitance at the working voltage. The current is <span class="tex">C\,dv/dt</span>: 2 nF with 48 V in 10 ns is about 10 A, so check the pulse rating.</p>
+    <p><strong>Resistor.</strong> A wire-wound resistor is a coil. Some 100 nH in series would make the snubber useless at 50 MHz. Use a chip or carbon composition resistor, and split the loss over several in parallel.</p>
+    <p><strong>Placement.</strong> The snubber can only act on the inductance outside its own loop. If its connections are 2 cm long they add 20 nH, as much as the problem itself. Put it across drain and source.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RC Snubber Applications Notes">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>RC Snubber Applications Notes</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> <a href="https://assets.nexperia.com/documents/application-note/AN11160.pdf" target="_blank" rel="noopener">Designing RC Snubber Networks</a> </li>
+        <li class="t1" data-step="1"> <a href="https://www.ti.com/lit/ta/ssztbc7/ssztbc7.pdf?ts=1734965321038&amp;ref_url=https%253A%252F%252Fwww.bing.com%252F" target="_blank" rel="noopener">Calculate R-C Snubber in 7 Steps</a> </li>
+        <li class="t1" data-step="1"> <a href="http://rohmfs.rohm.com/en/products/databook/applinote/ic/power/switching_regulator/buck_snubber_app-e.pdf" target="_blank" rel="noopener">Snubber Circuit for Buck Converter</a> </li>
+        <li class="t1" data-step="1"> <a href="https://www.semikron.com/dl/service-support/downloads/download/semikron-application-note-igbt-peak-voltage-measurement-and-snubber-capacitor-specification-en-2008-03-17-rev-00/" target="_blank" rel="noopener">IGBT Snubber Capacitors</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All four notes use the same method: measure the ringing, calculate the parasitics, choose R and C, check the loss. The second is a short recipe in seven steps and a good start for the project. The third has layouts for buck converters. The last one is for snubber capacitors on IGBT modules, and the previous module figures come from this kind of document.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Diode Snubbers">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Diode Snubbers</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Freewheeling diode is a very basic snubber</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://gordon831.files.wordpress.com/2013/08/freewheeldiode1.png" alt="Diode Snubbers" style="--w:1200px"><a class="credit" href="https://gordon831.files.wordpress.com/2013/08/freewheeldiode1.png" target="_blank" rel="noopener">gordon831.files.wordpress.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Without the diode, opening the switch forces the inductor current to stop at once, and <span class="tex">L\,di/dt</span> becomes a very high voltage that arcs over the switch.</p>
+    <p>With the diode, the current continues in the loop of L and diode. The voltage across L is limited to about 0.7 V, so the switch sees only the source voltage plus 0.7 V.</p>
+    <p>The price is time: the current decays slowly with <span class="tex">L/R_L</span>. A relay with a simple diode opens late. A resistor or zener diode in series with the diode gives a higher voltage and a faster decay. Watch the direction: in normal operation the diode must block.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Diode Snubbers: RCD Snubber">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Diode Snubbers: RCD Snubber</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/rcd_snubber.svg" alt="Diode Snubbers: RCD Snubber" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The snubber is the blue part: diode D in parallel with resistor R, in series with capacitor C, across the switch Q. The load inductor carries the constant current <span class="tex">I</span>, and <span class="tex">D_f</span> is its freewheeling diode.</p>
+    <p><strong>Turn-off:</strong> the load current moves from Q through D into C. The voltage rises with <span class="tex">dv/dt = I/C</span> instead of jumping, while the current in Q falls to zero. So Q never sees a high voltage and a high current together. At <span class="tex">v = V</span> the diode <span class="tex">D_f</span> takes the current.</p>
+    <p><strong>Turn-on:</strong> C discharges through R and Q. D blocks, so R limits this current to <span class="tex">V/R</span>.</p>
+    <p>Design: <span class="tex">C \approx \dfrac{I\,t_f}{2V}</span> lets the voltage reach <span class="tex">V</span> just at the end of the current fall. Choose R so that <span class="tex">3RC</span> is shorter than the smallest on-time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="RCD Snubber, live">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>RCD Snubber, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a12_rcd_snubber.html?embed" title="RCD Snubber, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the dots to see where the load current flows. The circuit has 400 V, and the current in Q falls in 0.2 µs.</p>
+    <ul>
+    <li><strong>Q on:</strong> the current flows through Q, and C is empty.</li>
+    <li><strong>Turn-off:</strong> the dots move into D and C, and <span class="tex">v_Q</span> rises as a ramp. The grey line is the voltage without a snubber.</li>
+    <li><strong>C full:</strong> the current circulates in <span class="tex">D_f</span>.</li>
+    <li><strong>Turn-on:</strong> C empties through R. This current adds to the load current in Q.</li>
+    </ul>
+    <p>Try <span class="tex">C</span> from 1 to 20 nF at 20 A. The loss in Q falls from its value without snubber, <span class="tex">\tfrac12 V I t_f = 800</span> µJ, to almost nothing, but the loss in R grows as <span class="tex">\tfrac12 CV^2</span>. With 10 nF the sum is already larger than without a snubber. A small C, about 2 to 3 nF here, gives the lowest total, about 450 µJ. Then change R: the loss stays the same, only the current peak and the discharge time change.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Diode Snubbers: RCD Snubber">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Diode Snubbers: RCD Snubber</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 class="t2" data-step="1">Flyback Converter with RCD Snubber</h3>
+      <p class="t3" data-step="2">Absorbs the current in the leakage inductor</p>
+      <p class="t3" data-step="2"><a href="https://www.ti.com/lit/pdf/SSZTCV6" target="_blank" rel="noopener">RCD Application Note</a>, <a href="http://basicelectronic.blogspot.com.tr/2009/03/mosfet-rcd-snubber-circuit-design.html" target="_blank" rel="noopener">RCD Design</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Flyback_w_snubber.svg" alt="Diode Snubbers: RCD Snubber" style="--w:100%"><a class="credit" href="https://upload.wikimedia.org/wikipedia/commons/3/34/Flyback_w_snubber.svg" target="_blank" rel="noopener">upload.wikimedia.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a flyback converter the primary current should move to the secondary when the switch opens. The part of the flux that does not reach the secondary, the <strong>leakage inductance</strong>, cannot transfer its energy. Its current would charge the drain capacitance to a very high voltage.</p>
+    <p>The RCD network gives it a path: the current flows through the diode into <span class="tex">C_s</span>, and <span class="tex">R_s</span> turns the energy into heat until the next cycle.</p>
+    <p>Note the difference to the previous circuit. Here C is large and keeps a nearly constant voltage, so it works as a <strong>clamp</strong>: it limits the peak voltage but does not slow the edge. The clamp voltage must be higher than the reflected output voltage <span class="tex">V_{ro}</span>; otherwise it also takes energy that belongs to the load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interactive: RCD Clamp Explorer">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Interactive: RCD Clamp Explorer</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/rcd_clamp_explorer.html?embed&amp;preset=48" title="Interactive: RCD Clamp Explorer" allowfullscreen></iframe></div>
+    </div>
+    <div class="txt">
+      <p class="t3">On your phone: <a href="../../shared/interactive/rcd_clamp_explorer.html" target="_blank" rel="noopener">keysan.me/presentations/interactive/rcd_clamp_explorer.html</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The drain voltage has three levels: <span class="tex">V_{in}</span>, plus the reflected output voltage <span class="tex">V_{ro}</span>, plus the leakage spike up to <span class="tex">V_{in}+V_{sn}</span>. The clamp loss is</p>
+    <p><span class="tex d">P = \tfrac12 L_{lk} I_{pk}^2 f_{sw} \cdot \frac{V_{sn}}{V_{sn}-V_{ro}}</span></p>
+    <ul>
+    <li>Raise <span class="tex">R_{sn}</span>: the clamp voltage goes up and the loss goes down, but the MOSFET needs a higher rating.</li>
+    <li>Bring <span class="tex">V_{sn}</span> close to <span class="tex">V_{ro}</span>: the loss rises steeply.</li>
+    <li>A clamp voltage of 2 to 2.5 times <span class="tex">V_{ro}</span> is a usual compromise. The loss is then 1.7 to 2 times the leakage energy.</li>
+    <li>Halve <span class="tex">L_{lk}</span>: the loss halves. A better transformer is better than a better clamp.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Summary">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Summary</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ol><li class="t2"> Fix the layout first: a smaller loop means less <span class="tex">L_s</span>, less energy to absorb </li>
+        <li class="t2" data-step="1"> Measure <span class="tex">f_1</span>, add <span class="tex">C_{test}</span>, measure <span class="tex">f_2</span> → <span class="tex">C_p</span>, <span class="tex">L_s</span>, <span class="tex">Z_0</span> </li>
+        <li class="t2" data-step="2"> Design a proper snubber (if required) </li>
+        <li class="t2" data-step="3"> Use the right components for snubber </li>
+        <li class="t2" data-step="4"> Check the result on the scope, with a proper probe </li></ol>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow this order.</p>
+    <ol>
+    <li><strong>Layout.</strong> The energy is <span class="tex">\tfrac12 L_s I^2</span>, so half the inductance means half the problem, for free.</li>
+    <li><strong>Measure</strong> <span class="tex">f_1</span>, add <span class="tex">C_{test}</span>, measure <span class="tex">f_2</span>, and calculate <span class="tex">C_p</span>, <span class="tex">L_s</span>, <span class="tex">Z_0</span>.</li>
+    <li><strong>Design</strong> only if the peak or the ringing is really too high. A snubber costs power.</li>
+    <li><strong>Choose parts</strong> with low inductance and enough power rating.</li>
+    <li><strong>Check</strong> the result with a short ground spring. If nothing changes, the snubber is too far away or its values are wrong.</li>
+    </ol>
+  </aside>
+</section>
+
+<section class="slide" data-title="Your Hardware Project: Ringing or Ripple?">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Your Hardware Project: Ringing or Ripple?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 class="t2">Demo limit: 120 mV p-p on the 12 V output</h3>
+      <ul><li class="t2" data-step="1"> 50 MHz spikes are not ripple at <span class="tex">f_{sw}</span> </li>
+        <li class="t2" data-step="2"> Probe the output capacitor with the ground spring </li>
+        <li class="t2" data-step="3"> Turn on the scope's 20 MHz bandwidth limit </li>
+        <li class="t2" data-step="4"> Tip clipped to its own ground still shows spikes? That's pickup </li></ul>
+      <p class="t2" data-step="5">PCB already made? Solder <span class="tex">R_s</span>, <span class="tex">C_s</span> on the switch pins, mm-short leads</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The output must stay within 120 mV peak to peak. Two different things appear on the scope.</p>
+    <ul>
+    <li><strong>Ripple</strong> at <span class="tex">f_{sw}</span>: from the inductor current, the output capacitor and its ESR. You fix it with L, C and ESR.</li>
+    <li><strong>Spikes</strong> at about 50 MHz: from the switching edges, coupled through stray capacitance and the probe loop. A bigger output capacitor does not remove them.</li>
+    </ul>
+    <p>Clicks 2 and 3: measure directly on the output capacitor with the ground spring and the 20 MHz limit; this is the usual way to specify ripple. Click 4 is a test for your setup: connect the tip to its own ground <strong>on the board</strong>. Whatever remains is picked up by the probe.</p>
+    <p>Click 5: a snubber can be added to a finished board if the leads are only millimetres long.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Final Exercise (40 min)">
+  <div class="sh"><div><div class="kicker"><b>Snubbers</b></div><h2>Final Exercise (40 min)</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 class="t2">Worksheet: <em>taming the ringing on a 48 V board</em></h3>
+      <p class="t3">A: the spike · B: measure <span class="tex">C_p</span>, <span class="tex">L_s</span> · C: design <span class="tex">R_s</span>, <span class="tex">C_s</span> · D: ringing or ripple</p>
+      <h3>E: your own mystery board</h3>
+      <p class="t3">On your phone: <a href="../../shared/interactive/snubber_explorer.html?board=1" target="_blank" rel="noopener">keysan.me/presentations/interactive/snubber_explorer.html?board=</a><em>group no.</em></p>
+      <p class="t3">Measure <span class="tex">f_1</span>, <span class="tex">f_2</span> → find <span class="tex">C_p</span>, <span class="tex">L_s</span> → design <span class="tex">R_s</span>, <span class="tex">C_s</span> → press <em>Check my design</em></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The worksheet repeats the whole lecture on one board. Use this order.</p>
+    <ul>
+    <li><strong>A:</strong> <span class="tex">\Delta V = I\sqrt{L_s/C_p}</span>, then compare <span class="tex">V_{in}+\Delta V</span> with the rating.</li>
+    <li><strong>B:</strong> <span class="tex">C_p = \dfrac{C_{test}}{(f_1/f_2)^2-1}</span>, then <span class="tex">L_s = \dfrac{1}{(2\pi f_1)^2 C_p}</span>.</li>
+    <li><strong>C:</strong> <span class="tex">R_s = \sqrt{L_s/C_p}</span>, <span class="tex">C_s = 3</span> to <span class="tex">4\,C_p</span>, then the loss <span class="tex">C_sV^2f_{sw}</span>.</li>
+    <li><strong>D:</strong> decide by frequency: 100 kHz is ripple, 50 MHz is ringing.</li>
+    <li><strong>E:</strong> open the link with your group number. Measure with the cursors, enter your values and check the design.</li>
+    </ul>
+    <p>Measure the time of several ringing cycles and divide; this is more accurate than one cycle.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE463 · Snubbers</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee463_snubbers.html">keysan.me/presentations/ee463_snubbers.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE463 Static Power Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

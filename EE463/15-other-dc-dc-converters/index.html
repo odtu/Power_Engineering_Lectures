@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other DC/DC converters — EE463</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE463" data-cname="Static Power Conversion-I" data-topic="Other DC/DC converters" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE463</div>
+    <div class="cname">Static Power Conversion-I</div>
+    <div class="topic">Other DC/DC converters</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee463">keysan.me/ee463</a></span></div>
+</section>
+
+<section class="slide" data-title="Slobodan Ćuk">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2><a href="https://en.wikipedia.org/wiki/Slobodan_%C4%86uk" target="_blank" rel="noopener">Slobodan Ćuk</a></h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1"><a href="https://www.linkedin.com/in/slobodancuk/" target="_blank" rel="noopener">Linked-in profile</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/slobodan_cuk.jpg" alt="Slobodan Ćuk" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Slobodan Ćuk developed the converter that carries his name during his research at the California Institute of Technology in the 1970s. He looked for a topology with an inductor at both the input and the output. The same work produced the averaged models of switching converters that are still used to design controllers.</p>
+    <p>The name is pronounced &quot;chook&quot;.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ćuk converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Ćuk converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/cuk_converter.svg" alt="Ćuk converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Supplies a negative voltage</p>
+      <p class="t2" data-step="2">Reduced EMI and bi-directional power flow</p>
+      <p class="t2" data-step="3">C1 is the primary energy storage element (should be large)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the circuit from left to right: inductor <span class="tex">L_1</span>, switch <span class="tex">T</span>, coupling capacitor <span class="tex">C_1</span>, diode <span class="tex">D</span>, inductor <span class="tex">L_2</span> and output capacitor.</p>
+    <ul>
+    <li><strong>Click 1:</strong> the output is negative with respect to the common line. Note the polarity marks at <span class="tex">V_o</span>.</li>
+    <li><strong>Click 2:</strong> both ports have an inductor, so the currents are smooth. If the diode is replaced by a transistor, power can flow in both directions.</li>
+    <li><strong>Click 3:</strong> in the converters before, an inductor transferred the energy. Here the capacitor <span class="tex">C_1</span> does it. All the power passes through <span class="tex">C_1</span>.</li>
+    </ul>
+    <p>Its average voltage follows from the outer loop. The average inductor voltages are zero, so <span class="tex">V_{C1} = V_d + V_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ćuk converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Ćuk converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/cuk_converter.svg" alt="Ćuk converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Can you plot the on &amp; off states?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Draw the two circuits yourself before going on. Start from the inductor currents, since they cannot jump. Both flow towards the middle of the circuit: <span class="tex">i_{L1}</span> from the source, <span class="tex">i_{L2}</span> from the output.</p>
+    <ul>
+    <li>Switch closed: both currents pass through <span class="tex">T</span>.</li>
+    <li>Switch open: both currents must pass through <span class="tex">D</span>.</li>
+    </ul>
+    <p>Then find the direction of the current in <span class="tex">C_1</span> in each state. It has to reverse, because the average current of a capacitor is zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="ON State">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>ON State</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/cuk_on.svg" alt="ON State" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Diode off (reverse biased by C1)</p>
+      <p class="t2" data-step="2"><span class="tex">i_{L1}</span> and <span class="tex">i_{L2}</span> passes through T1</p>
+      <p class="t2" data-step="3">C1 discharges through T1 (<span class="tex">V_{C1}&gt;V_{o}</span>)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> <span class="tex">T</span> connects the positive side of <span class="tex">C_1</span> to ground. The other side, the anode of the diode, is at <span class="tex">-V_{C1}</span>, and the diode blocks.</p>
+    <p><strong>Click 2:</strong> the switch carries <span class="tex">i_{L1}+i_{L2}</span>. The first comes from the source, the second from the output loop.</p>
+    <p><strong>Click 3:</strong> <span class="tex">i_{L2}</span> flows through <span class="tex">C_1</span> and discharges it. The energy goes to <span class="tex">L_2</span> and to the load. The inductor voltages are <span class="tex">v_{L1}=V_d</span> and <span class="tex">v_{L2}=V_{C1}-V_o</span>. Since <span class="tex">V_{C1}=V_d+V_o</span>, the second one is also <span class="tex">V_d</span>. Both currents rise.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="OFF State">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>OFF State</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/cuk_off.svg" alt="OFF State" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Diode on</p>
+      <p class="t2" data-step="2"><span class="tex">i_{L1}</span> decreases  (<span class="tex">V_{C1}&gt;V_{d}</span>)</p>
+      <p class="t2" data-step="3">C1 charges through D1 (from input and L1)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the inductor currents force the diode on. It carries <span class="tex">i_{L1}+i_{L2}</span>.</p>
+    <p><strong>Click 2:</strong> the inductor voltage is <span class="tex">v_{L1}=V_d-V_{C1}=-V_o</span>, so <span class="tex">i_{L1}</span> falls. In the output loop <span class="tex">v_{L2}=-V_o</span>, so <span class="tex">i_{L2}</span> falls as well.</p>
+    <p><strong>Click 3:</strong> <span class="tex">i_{L1}</span> flows through <span class="tex">C_1</span> and charges it. The source and <span class="tex">L_1</span> fill the capacitor again, while <span class="tex">L_2</span> feeds the load.</p>
+    <p>Switch and diode must both block <span class="tex">V_{C1}=V_d+V_o</span> and carry the sum of the currents, the same stress as in the buck-boost converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating States">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Operating States</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/cuk_inductor_voltage.svg" alt="Operating States" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The two inductor voltages are identical: <span class="tex">V_d</span> while the switch is on and <span class="tex">-V_o</span> while it is off. Check this for <span class="tex">L_2</span>: <span class="tex">V_{C1}-V_o = V_d+V_o-V_o = V_d</span>.</p>
+    <p>The areas above and below the axis must be equal:</p>
+    <p><span class="tex d">V_d\,D T_s = V_o\,(1-D)T_s</span></p>
+    <p>Equal voltages at all times also mean that you can wind both inductors on one core. With the right coupling, the ripple of one of the currents can even be made zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating States">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Operating States</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/cuk_inductor_current.svg" alt="Operating States" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both currents fall during <span class="tex">t_{off}</span> and rise during <span class="tex">t_{on}</span>. The plot begins with the off state. The ripple is</p>
+    <p><span class="tex d">\Delta i_{L1} = \frac{V_dDT_s}{L_1}, \qquad \Delta i_{L2} = \frac{V_dDT_s}{L_2}</span></p>
+    <p>The averages are different. <span class="tex">I_{L1}</span> is the input current and <span class="tex">I_{L2}</span> is the output current, with <span class="tex">I_{L2}/I_{L1} = (1-D)/D</span>. You can also get this from the charge balance of <span class="tex">C_1</span>: it gains <span class="tex">I_{L1}(1-D)T_s</span> and loses <span class="tex">I_{L2}DT_s</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ćuk Converter, live">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Ćuk Converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a11_cuk.html?embed" title="Ćuk Converter, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Red dots are <span class="tex">i_{L1}</span>, orange dots <span class="tex">i_{L2}</span>. Hold the switch on: the orange loop passes backwards through <span class="tex">C_1</span>, the energy in the capacitor falls and the load is fed. Hold it off: now the red loop passes through <span class="tex">C_1</span> and the energy rises.</p>
+    <p>Neither inductor current is ever interrupted, unlike in the buck-boost converter. Move <span class="tex">D</span> through 0.5. Below it, the output voltage is smaller than 10 V and the output current is the larger one. Above it, the order reverses. The voltage of <span class="tex">C_1</span> always lies <span class="tex">V_d</span> above the output voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ćuk converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Ćuk converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout"><span class="tex">V_o = \dfrac{D}{(1-D)} V_d</span></div>
+      <p class="t1">It is a buck-boost converter!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The volt-second balance gives</p>
+    <p><span class="tex d">\frac{V_o}{V_d} = \frac{D}{1-D}</span></p>
+    <p>This is the same relation as for the buck-boost converter, with a reversed polarity as well. For <span class="tex">D&lt;0.5</span> the magnitude goes down, above it goes up.</p>
+    <p>You can see the circuit as a boost converter (<span class="tex">L_1</span>, <span class="tex">T</span>) followed by a buck converter (<span class="tex">L_2</span>, <span class="tex">D</span>), with the gains <span class="tex">\frac{1}{1-D}</span> and <span class="tex">D</span>. The two share one switch and one diode.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Input/Output Ripple?">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2><a href="https://www.eetimes.com/document.asp?doc_id=1273276&amp;page_number=1" target="_blank" rel="noopener">Input/Output Ripple</a>?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_dc_ripples.svg" alt="Input/Output Ripple?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Look at the position of the inductor in each circuit. Where the inductor is in series with a port, the current of this port is continuous.</p>
+    <ul>
+    <li><strong>Buck:</strong> continuous at the output, chopped at the input.</li>
+    <li><strong>Boost:</strong> continuous at the input, chopped at the output.</li>
+    <li><strong>Buck-boost:</strong> chopped at both ports, because the inductor is connected to ground.</li>
+    </ul>
+    <p>The arrows show size and polarity of the voltages. In the third circuit the output arrow points the other way. Chopped currents load the capacitors with a high rms current and cause conducted interference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ćuk converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Ćuk converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/cuk_converter.svg" alt="Ćuk converter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Double ended: Inductors placed at both the input and the output</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With an inductor at each port, the source sees only the triangle ripple of <span class="tex">i_{L1}</span> and the output capacitor only that of <span class="tex">i_{L2}</span>. The chopped currents exist, but they circulate inside the converter, through <span class="tex">T</span>, <span class="tex">D</span> and <span class="tex">C_1</span>.</p>
+    <p>For the output ripple you can use the formula of the buck converter, because the output stage is the same: <span class="tex">\Delta V_o = \Delta i_{L2}T_s/(8C)</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ćuk converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Ćuk converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Advantages:</h3>
+      <ul><li class="t1"> Both input and output currents are ripple free (fed through inductors) </li>
+        <li class="t1" data-step="1"> Lower filtering requirements </li>
+        <li class="t1" data-step="2"> Constant source current </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>&quot;Ripple free&quot; should be read as &quot;with small ripple&quot;. Both currents are continuous with a triangle on top, and the inductance sets its size.</li>
+    <li><strong>Click 1:</strong> a smaller filter is enough on both sides, and EMI limits are easier to meet.</li>
+    <li><strong>Click 2:</strong> a nearly constant source current suits batteries, fuel cells and PV arrays. It also allows a current sensor without a pulsating signal.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Ćuk converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Ćuk converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Disadvantages:</h3>
+      <ul><li class="t1" data-step="1"> Capacitor(C1) is quite bulky </li>
+        <li class="t1" data-step="2"> Capacitor (C1) should have a large ripple current rating </li>
+        <li class="t1" data-step="3"> Complex circuit </li></ul>
+      <p class="t3" data-step="3">For curious students: <a href="https://www.youtube.com/watch?v=DDDy-i2fYg0" target="_blank" rel="noopener">Power Electronics Manifesto</a> by Slobodan Ćuk</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Click 1:</strong> <span class="tex">C_1</span> must carry all the transferred energy, so it is large. Its ripple is <span class="tex">\Delta v_{C1} = I_{L1}(1-D)T_s/C_1</span>.</li>
+    <li><strong>Click 2:</strong> it carries <span class="tex">I_{L1}</span> in one state and <span class="tex">-I_{L2}</span> in the other. The rms value is <span class="tex">I_o\sqrt{D/(1-D)}</span>, of the order of the load current. Film or ceramic capacitors are suitable, while an electrolytic capacitor would overheat.</li>
+    <li><strong>Click 3:</strong> there are two inductors and two capacitors. The transfer function has order four, and resonances between <span class="tex">L_1</span>, <span class="tex">L_2</span> and <span class="tex">C_1</span> make the control difficult.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Product: LM2611">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Practical Product: <a href="http://www.ti.com/product/LM2611" target="_blank" rel="noopener">LM2611</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://www.ti.com/ds_dgm/images/alt_snos965j.gif" alt="Practical Product: LM2611" style="--w:1120px"><a class="credit" href="http://www.ti.com/ds_dgm/images/alt_snos965j.gif" target="_blank" rel="noopener">ti.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Find the parts of the circuit in the application diagram: <span class="tex">L_1</span> (15 µH), the coupling capacitor <span class="tex">C_{CUK}</span> (1 µF), the diode to ground, <span class="tex">L_2</span> (47 µH) and the output capacitor (22 µF). The switch is inside the chip between SW and GND.</p>
+    <p>The converter makes <span class="tex">-5</span> V at 300 mA from <span class="tex">+5</span> V. The magnitudes are equal, so the duty cycle is about 0.5. The two feedback resistors divide the output voltage for the NFB pin, which is made for a negative voltage. The parts are this small because the chip switches at more than 1 MHz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Practical Product: LM2611">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Practical Product: <a href="http://www.ti.com/product/LM2611" target="_blank" rel="noopener">LM2611</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://media.digikey.com/Photos/Texas%20Instr%20Photos/LM2611EVAL.JPG" alt="Practical Product: LM2611" style="--w:1216px"><a class="credit" href="https://media.digikey.com/Photos/Texas%20Instr%20Photos/LM2611EVAL.JPG" target="_blank" rel="noopener">media.digikey.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The evaluation board shows the real size. The two inductors, the coupling capacitor and the chip sit close together, so the loop of switch, <span class="tex">C_1</span> and diode has a small area. This loop carries the chopped current, and its stray inductance would cause voltage spikes.</p>
+    <p>For low power the drawback of a &quot;bulky&quot; capacitor disappears: at above 1 MHz a ceramic chip capacitor of 1 µF is enough.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Example</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Mohan Exercise 7-3</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/cuk_example.svg" alt="Example" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Duty cycle:</strong> <span class="tex">D/(1-D)=5/10</span>, so <span class="tex">D=1/3</span>. The currents are <span class="tex">I_{L2}=I_o=5/5=1</span> A and <span class="tex">I_{L1}=5/10=0.5</span> A. With <span class="tex">T_s=20</span> µs, <span class="tex">V_{C1}=10+5=15</span> V.</p>
+    <p><strong>Capacitor voltage:</strong></p>
+    <p><span class="tex d">\Delta V_{C1} = \frac{I_{L1}(1-D)T_s}{C_1} = \frac{0.5\cdot\tfrac23\cdot20\,\mu\text{s}}{5\,\mu\text{F}} = 1.33\ \text{V}</span></p>
+    <p>This is 8.9 % of 15 V.</p>
+    <p><strong>Inductor currents:</strong></p>
+    <p><span class="tex d">\Delta i_{L1}=\Delta i_{L2} = \frac{V_dDT_s}{L} = \frac{10\cdot\tfrac13\cdot20\,\mu\text{s}}{1\,\text{mH}} = 0.067\ \text{A}</span></p>
+    <p>This is 13.3 % of <span class="tex">I_{L1}</span> and 6.7 % of <span class="tex">I_{L2}</span>. All values are peak to peak. The assumption of constant values is acceptable for a first design.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="SEPIC Converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>SEPIC Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3 data-step="1">Single Ended Primary Inductor Converter</h3>
+      <p class="t2" data-step="3">Essentially a boost converter cascaded with a buck-boost converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="https://www.ridleyengineering.com/images/SPM/02/article2_01.jpg" alt="SEPIC Converter" style="--w:100%"><a class="credit" href="http://www.ridleyengineering.com/images/SPM/02/article2_01.jpg" target="_blank" rel="noopener">ridleyengineering.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1:</strong> the name stands for single-ended primary-inductor converter.</p>
+    <p><strong>Click 2:</strong> compare it with the Ćuk converter. The left part is the same: <span class="tex">L_1</span>, switch and coupling capacitor. On the right, <span class="tex">L_2</span> and the diode have changed places.</p>
+    <p><strong>Click 3:</strong> the left part resembles a boost converter, the right part (<span class="tex">L_2</span>, diode, <span class="tex">C_2</span>) a buck-boost converter. The result can step up and down like the buck-boost, but the output is <strong>positive</strong>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="SEPIC Converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>SEPIC Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.ridleyengineering.com/images/SPM/02/article2_01.jpg" alt="SEPIC Converter" style="--w:100%"><a class="credit" href="http://www.ridleyengineering.com/images/SPM/02/article2_01.jpg" target="_blank" rel="noopener">ridleyengineering.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Popular in battery powered systems (voltage level can be adjusted according to charge level)</p>
+      <p class="t2" data-step="1">Possible to shutdown completely (when the switch is off)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A lithium cell has 4.2 V when full and about 3 V when empty. A 3.3 V supply lies between the two, so the converter must first step down and later step up. The SEPIC does it with one switch connected to ground, which is easy to drive.</p>
+    <p><strong>Click 1:</strong> with the switch off, <span class="tex">C_1</span> blocks the dc path from input to output, and the output voltage falls to zero. In a boost converter the input remains connected to the output through inductor and diode.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Modes">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2><a href="http://www.all-electronics.de/wp-content/uploads/migrated/document/114418/502ag0207.pdf" target="_blank" rel="noopener">Operating Modes</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/sepic_operation.svg" alt="Operating Modes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Get the average values first. In the loop <span class="tex">V_s</span>, <span class="tex">L_1</span>, <span class="tex">C_1</span>, <span class="tex">L_2</span> the average inductor voltages are zero, so <span class="tex">V_{C1}=V_s</span>. The coupling capacitor holds the input voltage, whatever the duty cycle.</p>
+    <p>The average current in <span class="tex">C_1</span> is zero. Therefore the average of <span class="tex">i_{L1}</span> is the input current and the average of <span class="tex">i_{L2}</span> equals the load current. Mind the reference directions: <span class="tex">i_{L2}</span> points upwards, and the plus sign of <span class="tex">v_{L2}</span> is at the bottom.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Modes: ON State">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2><a href="http://www.all-electronics.de/wp-content/uploads/migrated/document/114418/502ag0207.pdf" target="_blank" rel="noopener">Operating Modes</a>: ON State</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/sepic_on.svg" alt="Operating Modes: ON State" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">v_{L1}=Vs</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The closed switch puts <span class="tex">L_1</span> across the source: <span class="tex">v_{L1}=V_s</span>. On the other side it puts <span class="tex">C_1</span> across <span class="tex">L_2</span>. With <span class="tex">V_{C1}=V_s</span> this gives <span class="tex">v_{L2}=V_s</span> too, so both currents rise.</p>
+    <p>The switch carries <span class="tex">i_{L1}+i_{L2}</span>. The capacitor <span class="tex">C_1</span> delivers <span class="tex">i_{L2}</span> and discharges, so <span class="tex">i_{C1}=-i_{L2}</span> with the arrow in the figure. The diode blocks the voltage <span class="tex">V_s+V_o</span>, and <span class="tex">C_2</span> alone supplies the load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Modes: OFF State">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2><a href="http://www.all-electronics.de/wp-content/uploads/migrated/document/114418/502ag0207.pdf" target="_blank" rel="noopener">Operating Modes</a>: OFF State</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/sepic_off.svg" alt="Operating Modes: OFF State" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">-V_s + v_{L1}  + v_{C1} + V_{o}=0</span></p>
+      <p class="t1" data-step="1">If <span class="tex">v_{C1} =V_{s}</span> then <span class="tex">v_{L1} = -V_{o}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both inductor currents flow through the diode to the output. <span class="tex">i_{L1}</span> passes through <span class="tex">C_1</span> and charges it.</p>
+    <p>Kirchhoff's voltage law in the outer loop gives the equation on the slide. <strong>Click 1:</strong> with <span class="tex">v_{C1}=V_s</span> the source cancels, and <span class="tex">v_{L1}=-V_o</span>. The volt-second balance is then</p>
+    <p><span class="tex d">V_s\,D = V_o\,(1-D) \;\Rightarrow\; V_o = \frac{D}{1-D}V_s</span></p>
+    <p><span class="tex">L_2</span> lies directly across the output, so <span class="tex">v_{L2}=-V_o</span> as well. The open switch blocks <span class="tex">V_s+V_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Modes: Currents">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2><a href="http://www.all-electronics.de/wp-content/uploads/migrated/document/114418/502ag0207.pdf" target="_blank" rel="noopener">Operating Modes</a>: Currents</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/sepic_current.svg" alt="Operating Modes: Currents" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All curves share the same time axis.</p>
+    <ul>
+    <li><span class="tex">V_{Q1}</span> alternates between 0 and <span class="tex">V_{IN}+V_{OUT}</span>: the rating of the switch.</li>
+    <li><span class="tex">I_{Q1}</span> and <span class="tex">I_{D1}</span> are the two parts of the sum <span class="tex">I_{L1}+I_{L2}</span>. Their level is <span class="tex">I_{IN}+I_{OUT}</span> plus ripple.</li>
+    <li><span class="tex">I_{Cs}</span>, the current of the coupling capacitor, jumps between <span class="tex">-I_{OUT}</span> and <span class="tex">I_{IN}</span>. Both areas are equal.</li>
+    <li><span class="tex">I_{L1}</span> is the input current, smooth. <span class="tex">I_{L2}</span> has the load current as its average.</li>
+    </ul>
+    <p>The output capacitor is fed by <span class="tex">I_{D1}</span>, which is chopped. This is the difference to the Ćuk converter.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example (Handout)">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Example (Handout)</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>The exercise itself is on the handout. As preparation, here is a typical calculation with numbers of our own: <span class="tex">V_s=9</span> V at the lowest input, <span class="tex">V_o=12</span> V, <span class="tex">I_o=2</span> A, <span class="tex">f_s=100</span> kHz.</p>
+    <ul>
+    <li>Duty cycle: <span class="tex">D=V_o/(V_s+V_o)=12/21=0.571</span></li>
+    <li>Input current: <span class="tex">I_{in}=24/9=2.67</span> A</li>
+    <li>For a ripple of 1 A in each inductor: <span class="tex">L=V_sD/(f_s\Delta i)=51</span> µH</li>
+    <li>Switch voltage: <span class="tex">9+12=21</span> V. Peak current: <span class="tex">2.67+2+0.5+0.5=5.67</span> A</li>
+    <li>With <span class="tex">C_1=10</span> µF: <span class="tex">\Delta v_{C1}=I_oD/(C_1f_s)=1.14</span> V</li>
+    </ul>
+    <p>Always design at the lowest input voltage, since duty cycle and currents are largest there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="SEPIC With Mutually Coupled Inductors">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>SEPIC With Mutually Coupled Inductors</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/sepic_coupled_inductor.svg" alt="SEPIC With Mutually Coupled Inductors" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both inductors see the same voltage at every moment: <span class="tex">V_s</span> in the on state and <span class="tex">-V_o</span> in the off state. So they can be wound on one core with the turns ratio 1:1. The dots mark the ends with the same polarity: the end of <span class="tex">L_1</span> at the source and the grounded end of <span class="tex">L_2</span>.</p>
+    <p>With ideal coupling each winding shares half of the ripple, and half of the inductance is enough for the same ripple:</p>
+    <p><span class="tex d">L_{coupled} = \frac{V_sD}{2f_s\,\Delta i}</span></p>
+  </aside>
+</section>
+
+<section class="slide" data-title="SEPIC Converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>SEPIC Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Advantages:</h3>
+      <ul><li class="t2" data-step="1"> Non-inverting buck-boost converter </li>
+        <li class="t2" data-step="2"> Energy Efficient (can be completely turned-off) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><strong>Click 1:</strong> the output has the same polarity as the input, and it can be higher or lower. The buck-boost and the Ćuk converter invert the voltage, and the four-switch converter needs more switches.</li>
+    <li><strong>Click 2:</strong> when the switch stays off, no dc current flows from input to output. The standby loss is very low and an output short circuit does not load the source.</li>
+    </ul>
+    <p>The input current is continuous because of <span class="tex">L_1</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Disadvantages">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Disadvantages</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> Pulsating output current </li>
+        <li class="t2" data-step="1"> Large capacitance (and large ripple current rating) </li>
+        <li class="t2" data-step="2"> Fourth order transfer function, difficult to control </li>
+        <li class="t2" data-step="2"> Energy Efficient (can be completely turned-off) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>The diode current is chopped, so the output needs a capacitor with low series resistance.</li>
+    <li><span class="tex">C_1</span> carries the full power and needs a high ripple current rating.</li>
+    <li><strong>Click 2:</strong> two inductors and two capacitors give a transfer function of fourth order with resonances. The controller must be slow or well damped.</li>
+    <li>The switch carries <span class="tex">I_{in}+I_o</span> and blocks <span class="tex">V_s+V_o</span>, more than in a buck or a boost converter of the same power. This limits the efficiency.</li>
+    </ul>
+    <p>The last point on the slide, the ability to turn off completely, is an advantage and belongs to the previous list.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="SEPIC Converter">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>SEPIC Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Inductors can be combined is a single core (coupled inductors)</p>
+      <p class="t1" data-step="1">Lower required inductance, and size</p>
+      <p class="t1" data-step="1">Minimize oscillation in the circuit (more on that later)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A single core with two windings is cheaper and smaller than two separate inductors, and many 1:1 coupled inductors are sold for this purpose.</p>
+    <p>The coupling also affects the oscillation between <span class="tex">L_1</span>, <span class="tex">L_2</span> and <span class="tex">C_1</span>. In practice a little leakage inductance is welcome: without it, the small ripple voltage of <span class="tex">C_1</span> would drive a large circulating current between the windings. A resistor in series with a second capacitor, in parallel to <span class="tex">C_1</span>, damps the resonance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaved Converters">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Interleaved Converters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1" data-step="1">Interleaved Buck Converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/interleaved_buck.svg" alt="Interleaved Converters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two buck converters share the source, the output capacitor and the load. Each has its own switch, diode and inductor. The switches have the same duty cycle but operate half a period apart.</p>
+    <p>Each phase carries half of the load current. The conduction loss in resistive parts is <span class="tex">2\,(I/2)^2R = \tfrac12I^2R</span>, half as much as with one phase. The heat is spread over two places. Processor supplies use this idea with 4 to 16 phases.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaved Converters">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Interleaved Converters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Interleaved Buck Converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/interleaved_buck2.svg" alt="Interleaved Converters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The current of each inductor has the ordinary triangle ripple, shifted by <span class="tex">T_s/2</span>. When one current rises, the other one falls for most of the time, and the slopes partly cancel in the sum.</p>
+    <p>Two effects reduce the filter: the ripple of the sum is smaller, and its frequency is <span class="tex">2f_s</span>. For two phases and <span class="tex">D\le 0.5</span> the ripple of the sum is</p>
+    <p><span class="tex d">\Delta i_{sum} = \frac{V_dT_s}{L}\,D(1-2D)</span></p>
+    <p>It vanishes at <span class="tex">D=0.5</span>. The ripple in each inductor is unchanged, so the inductors do not benefit, only the capacitors do.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaved Converters, live">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Interleaved Converters, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a11_interleave.html?embed" title="Interleaved Converters, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The black curve is the sum of the inductor ripples, and the diagram on the right gives its size for every duty cycle.</p>
+    <ul>
+    <li>With two phases set <span class="tex">D=0.5</span>: the sum is a straight line. One current rises exactly as fast as the other falls.</li>
+    <li>With <span class="tex">N</span> phases there are zeros at <span class="tex">D=k/N</span>. At <span class="tex">D=0.36</span>, two phases leave 44 % of the single-phase ripple and three phases 11 %.</li>
+    <li>The ripple frequency of the sum is <span class="tex">N f_s</span>, so the capacitor filters it more easily.</li>
+    </ul>
+    <p>Real phases differ a little in inductance and timing, so the cancellation is never perfect. The controller must also make the phases share the current equally.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Interleaved Converters">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Interleaved Converters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Interleaved Boost Converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/interleaved_boost.svg" alt="Interleaved Converters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same idea for the boost converter. Now the inductors are at the input, so the ripple of the <strong>input</strong> current cancels. The two diodes deliver current pulses at different times, and the rms current in the output capacitor falls.</p>
+    <p>This circuit is common in power factor correction and in fuel cell and PV converters, where the source should see a smooth current. For <span class="tex">D=0.5</span> the input ripple disappears, and one of the diodes conducts at any time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Reading Assignments">
+  <div class="sh"><div><div class="kicker"><b>Other DC/DC converters</b></div><h2>Reading Assignments</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <a href="https://training.ti.com/world-power" target="_blank" rel="noopener">TI Training Videos</a> </li>
+        <li class="t2"> <a href="https://www.mathworks.com/matlabcentral/fileexchange/60167-dc-to-dc--buck-boost-buck-boost-sepic-cuk--converters?s_tid=gn_loc_drop" target="_blank" rel="noopener">MATLAB Topology Comparison</a> </li>
+        <li class="t2"> <a href="http://www.all-electronics.de/wp-content/uploads/migrated/document/114418/502ag0207.pdf" target="_blank" rel="noopener">Application Note: Designing A SEPIC Converter</a> </li>
+        <li class="t2"> <a href="http://www.idc-online.com/technical_references/pdfs/electrical_engineering/C_uK_and_Sepic_Converter.pdf" target="_blank" rel="noopener">Sepic and Ćuk Converters</a> </li>
+        <li class="t2"> <a href="https://www.youtube.com/watch?v=m5OG_3-sbCs" target="_blank" rel="noopener">Sepic Converter Basics</a> </li>
+        <li class="t2"> <a href="https://www.electronicsweekly.com/news/products/analog/power-supply-topology-sepic-vs-flyback-2005-11/" target="_blank" rel="noopener">Power supply topology: SEPIC vs Flyback</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Start with the application note on designing a SEPIC converter: it goes step by step through duty cycle, inductors, coupling capacitor and switch ratings, and you can compare it with the example in these notes. The MATLAB page compares all the topologies of this lecture with the same input and output. The last article explains when a flyback converter is the better choice than a SEPIC, for instance when you need isolation or several outputs.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE463 · Other DC/DC converters</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_cuk_sepic.html">keysan.me/presentations/ee464_cuk_sepic.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE463 Static Power Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

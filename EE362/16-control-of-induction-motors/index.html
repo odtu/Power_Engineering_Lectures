@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control of Induction Motors — EE362</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE362" data-cname="Electromechanical Energy Conversion-II" data-topic="Control of Induction Motors" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE362</div>
+    <div class="cname">Electromechanical Energy Conversion-II</div>
+    <div class="topic">Control of Induction Motors</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee362">keysan.me/ee362</a></span></div>
+</section>
+
+<section class="slide" data-title="Full Operating Range of Induction Machines">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Full Operating Range of Induction Machines</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/induction_torque.svg" alt="Full Operating Range of Induction Machines" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the starting point of the lecture: one curve for one voltage, one frequency and one rotor resistance. Speed control means that we move or change this curve.</p>
+    <p>Read the slip scale below the speed scale. Motoring lies between slip 1 and 0, generating below 0, braking above 1. Near synchronous speed the curve is almost a straight, steep line. A real motor works there, and we use this line for the calculations later in the lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operation Modes of Induction Motors">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Operation Modes of Induction Motors</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <div class="callout">1- Motoring</div>
+      <div class="callout">2- Generating</div>
+      <div class="callout">3- Braking (Plugging)</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The slip alone decides the mode: motoring for <span class="tex">0&lt;s&lt;1</span>, generating for <span class="tex">s&lt;0</span>, braking for <span class="tex">s&gt;1</span>.</p>
+    <p>For speed control this is important. When a drive lowers its frequency quickly, the synchronous speed falls below the rotor speed. The slip becomes negative and the motor turns into a generator until the rotor has slowed down.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Motoring">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Motoring</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Slip: <span class="tex">0 &lt; s &lt; 1</span></p>
+      <p class="t1">Power Flow: Electrical to Mechanical</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/induction_motor_power_flow.png" alt="Motoring" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Electrical power enters at the stator, crosses the air gap and leaves at the shaft. The rotor copper loss is a fixed part of the air-gap power:</p>
+    <p><span class="tex d">P_r = sP_{ag}, \qquad P_{mech}=(1-s)P_{ag}</span></p>
+    <p>Keep this in mind for all methods of speed control. A method that lowers the speed by a larger slip wastes power in the rotor. At half speed (<span class="tex">s=0.5</span>) half of the air-gap power is lost. A method that lowers the synchronous speed keeps the slip small and stays efficient.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Generating">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Generating</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Slip: <span class="tex">s &lt; 0</span></p>
+      <p class="t1">Power Flow: Mechanical to Electrical</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/induction_generator_power_flow.png" alt="Generating" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Above synchronous speed the torque opposes the rotation and the power flows from the shaft to the stator. The losses keep their direction.</p>
+    <p>A machine at the grid needs an external drive to reach this mode, for example a wind turbine or a descending load. A machine at an inverter only needs a lower stator frequency. The energy of the rotating masses then flows back into the dc link. This is regenerative braking.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Braking (Plugging)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Braking (Plugging)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Slip: <span class="tex">s &gt; 1</span></p>
+      <h3>Power Flow: Mechanical+Electrical to Heat</h3>
+      <p class="t2">Plugging obtained by interchanging two stator phases</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_plugging.svg" alt="Plugging: two stator leads interchanged, electrical and mechanical power become heat in the rotor" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two interchanged leads reverse the field, and the slip becomes about 2. The rotor receives power from both sides, <span class="tex">P_{ag}</span> from the stator and <span class="tex">P_m</span> from the shaft, and turns all of it into heat.</p>
+    <p>Plugging stops a motor fast, but it is hard on the motor: the current is even higher than at start. It is not a method for frequent braking. A drive brakes better by lowering the frequency step by step.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Machine Dynamics">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Machine Dynamics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Torque Balance Equation</p>
+      <p class="t1"><span class="tex">T_{elec} - T_{load} = J \dfrac{d \omega}{dt}</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/motor_drive.png" alt="Machine Dynamics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The torque balance is the bridge between the motor curve and the motion:</p>
+    <p><span class="tex d">T_{elec}-T_{load}=J\frac{d\omega}{dt}</span></p>
+    <p>Example: with <span class="tex">J=0.5</span> kg·m² and 10 N·m of extra torque the acceleration is 20 rad/s². The motor needs <span class="tex">157/20 \approx 7.9</span> s to reach 1500 rpm. To change the speed we must first create a torque difference. Every method of speed control does this by changing the motor curve.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Machine Dynamics">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Machine Dynamics</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">If there is no difference between the electrical torque and load torque, the machine operates at the steady-state</p>
+      <p class="t2">(i.e. the intersection point at between the motor torque line and the load torque line).</p>
+      <p class="t2">but beware of unstable intersection points.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/load_curve.svg" alt="Machine Dynamics" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The speed settles where the motor curve and the load curve cross. Points B and C are stable, point A is not: after a small rise in speed at A the motor torque exceeds the load torque, and the speed moves away.</p>
+    <p>If we want another speed, we have two choices. We can change the load curve, for example with a valve in front of a pump, or the motor curve. The first choice wastes energy. The rest of the lecture is about the second.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Speed Control Problems">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Speed Control Problems</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1" data-step="1"> Load constant, speed reference is changed </li>
+        <li class="t1" data-step="2"> You want the speed constant, but load torque is varying </li>
+        <li class="t1" data-step="3"> Both speed reference and load variable </li></ul>
+      <p class="t1" data-step="4">We need to modify machine characteristic</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three situations need speed control:</p>
+    <ul>
+    <li><strong>Click 1:</strong> the load is constant and the user wants another speed, for example on a conveyor belt.</li>
+    <li><strong>Click 2:</strong> the load changes but the speed must stay constant, for example on a machine tool.</li>
+    <li><strong>Click 3:</strong> both change, as in an electric vehicle.</li>
+    </ul>
+    <p><strong>Click 4.</strong> The grid gives one fixed motor curve, so each load torque belongs to exactly one speed. To choose the speed we must modify the curve. The torque equation shows what we can change: the voltage <span class="tex">V</span>, the rotor resistance <span class="tex">r_2'</span> and the frequency <span class="tex">f</span>. The number of poles is a fourth possibility, but only in large steps.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Closed Loop Control of an Electrical Machine">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Closed Loop Control of an Electrical Machine</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/motor_drive.png" alt="Closed Loop Control of an Electrical Machine" style="--w:100%"></figure>
+      <figure class="fig"><img src="../img/motor_control.svg" alt="Closed Loop Control of an Electrical Machine" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper picture is the plant: voltage gives torque, torque gives speed, speed gives position. The lower picture puts three control loops around it, one inside the other.</p>
+    <ul>
+    <li>The <strong>current loop</strong> is the innermost and fastest. It controls the torque and protects motor and converter from overcurrent.</li>
+    <li>The <strong>speed loop</strong> around it gives the current command.</li>
+    <li>The <strong>position loop</strong> outside gives the speed command. A drive without position control ends at the speed loop.</li>
+    </ul>
+    <p>Each controller compares its command with the measured value and works on the error. An outer loop must be several times slower than the loop inside it. Then it can treat the inner loop as ideal.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Speed Control Methods">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Speed Control Methods</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Variable Voltage Control: <span class="tex">T_e \propto V^2</span></p>
+      <p class="t2">Control is limited to a small range as Ns is constant</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/voltage_control.svg" alt="Speed Control Methods" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The torque is proportional to <span class="tex">V^2</span> at every slip. With <span class="tex">V/\sqrt2</span> the whole curve shrinks to 50 %, with <span class="tex">V/2</span> to 25 %. The synchronous speed and the slip of the peak do not move.</p>
+    <p>The three dots on the load curve show the result: the speed changes only a little. With less voltage the motor soon has too little torque and stalls. The slip and the rotor loss also rise.</p>
+    <p>This method is used for small fans, where the load torque falls quickly with the speed, and for soft starting. It is no solution for real speed control.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Speed Control Methods">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Speed Control Methods</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>Rotor Resistance Control:</h3>
+      <p class="t2">Not very efficient, but can create a large startup torque</p>
+      <p class="t2">Only applicable to wound rotor induction machines</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/rotor_resistance_control.svg" alt="Speed Control Methods" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>More resistance in the rotor circuit moves the peak to a lower speed. The height of the peak stays the same. The crossing with the load curve moves to the left, and the speed falls.</p>
+    <p>The price is the loss. The rotor circuit turns <span class="tex">sP_{ag}</span> into heat. At 70 % speed that is 30 % of the air-gap power. Most of the heat appears in the external rheostat, so the motor survives it, but the energy is lost.</p>
+    <p>A second problem is the weak speed hold: with a large resistance the curve is flat, so a small change of the load gives a large change of speed. The method works only with slip rings.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Speed Control Methods">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Speed Control Methods</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3>Variable Stator Voltage Frequency</h3>
+      <p class="t3" data-step="1">What happens if we change the synchronous speed by changing the stator voltage frequency?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/stator_frequency.svg" alt="Speed Control Methods" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The synchronous speed is <span class="tex">n_s = 120f/p</span>. A new frequency moves the whole curve along the speed axis. The rotor speed <span class="tex">f_m</span> cannot jump, so the operating point first moves vertically.</p>
+    <ul>
+    <li><strong>(A) Higher frequency.</strong> The slip frequency <span class="tex">f_r</span> grows to <span class="tex">f_r^*</span> and the torque jumps above <span class="tex">T_L</span>. The motor accelerates along the new curve until the torque is <span class="tex">T_L</span> again, now at a higher speed.</li>
+    <li><strong>(B) Lower frequency.</strong> The new synchronous speed is below the rotor speed. The slip becomes negative, the torque too, and the motor brakes itself down to the new speed. It works as a generator during this time.</li>
+    </ul>
+    <p>In both final states the slip frequency is as small as before, so the rotor loss stays small. This is why frequency control is the best method.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linear Approximation of Torque">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Linear Approximation of Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Accurate torque expression</h3>
+      <p class="t2">Valid for all values of slip</p>
+      <p class="t2"><span class="tex">T_e = \dfrac{3 V_{th}^2}{(R_{th}+\dfrac{r'_2}{s})^2 + (X_{th}+X'_2)^2}\dfrac{r'_2}{s \omega_s}</span></p>
+      <p class="t2">However, under steady-state conditions, slip is usually very small (&lt;5%)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is the full torque equation. It comes from the Thevenin equivalent of the stator: <span class="tex">V_{th}</span> and <span class="tex">R_{th}+jX_{th}</span> replace the supply, the stator branch and the magnetizing branch. The rotor current is</p>
+    <p><span class="tex d">I_2' = \frac{V_{th}}{\sqrt{(R_{th}+r_2'/s)^2+(X_{th}+X_2')^2}}, \qquad T_e = \frac{3 I_2'^2\, r_2'/s}{\omega_s}</span></p>
+    <p>Use the synchronous speed <span class="tex">\omega_s</span> here, not the rotor speed, because <span class="tex">3I_2'^2r_2'/s</span> is the air-gap power and not the mechanical power. This is a common mistake.</p>
+    <p>In steady state the slip is below about 5 %. Then most terms of the equation can be dropped, as the next slide shows.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linear Approximation of Torque">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Linear Approximation of Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">s &lt; 0.05</span></p>
+      <p class="t1"><span class="tex">\dfrac{r_2'}{s} &gt;&gt; R_{th}, X_{th}, X_{2}'</span></p>
+      <p class="t2">Torque equation becomes</p>
+      <p class="t2" data-step="1"><span class="tex">T_{e} \approx \dfrac{3 V_{th}^2 s}{r'_2 \omega_s}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Take typical per-unit values: <span class="tex">r_2'=0.03</span>, the resistances and reactances 0.03 to 0.1. At <span class="tex">s=0.03</span> the term <span class="tex">r_2'/s</span> is 1. It is ten times larger than the others, so the denominator is simply <span class="tex">(r_2'/s)^2</span>:</p>
+    <p><strong>Click 1.</strong></p>
+    <p><span class="tex d">T_e \approx \frac{3V_{th}^2}{(r_2'/s)^2}\cdot\frac{r_2'}{s\,\omega_s} = \frac{3V_{th}^2\,s}{r_2'\,\omega_s}</span></p>
+    <p>The rotor is almost purely resistive at small slip, so the current is in phase with the air-gap voltage and proportional to the slip.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Linear Approximation of Torque">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Linear Approximation of Torque</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">T_{e} \approx \dfrac{3 V_{th}^2 s}{r'_2 \omega_s}</span></p>
+      <p class="t1"><span class="tex">T_{e} \approx k s</span></p>
+      <p class="t1">(only valid for small values of s)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For a fixed supply everything except the slip is constant, so <span class="tex">T_e\approx ks</span>. The curve near synchronous speed is a straight line.</p>
+    <p>This gives quick answers. If a motor has 3 % slip at rated torque, it has 1.5 % at half torque. At 1.5 times the torque the slip is about 4.5 %.</p>
+    <p>Do not use the line for the starting torque or near the peak. There the leakage reactance limits the current, and the formula gives values that are far too large.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Variable Stator Voltage Frequency">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Variable Stator Voltage Frequency</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">What happens if we reduce f, with constant V?</p>
+      <p class="t1" data-step="1"><span class="tex">E = 4.44 f_s N_s \Phi</span></p>
+      <p class="t1" data-step="1">Motor core starts saturating which is not desirable!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The applied voltage is almost equal to the induced voltage <span class="tex">E = 4.44 f_s N_s\Phi</span>. With constant <span class="tex">V</span> the product <span class="tex">f_s\Phi</span> is constant.</p>
+    <p><strong>Click 1.</strong> At half the frequency the flux would have to double. The iron is already near the knee of its magnetization curve at rated flux, so it saturates. The magnetizing current becomes many times larger, and iron loss and copper loss overheat the motor.</p>
+    <p>The rule is simple: when you lower the frequency, lower the voltage too.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Variable Stator Voltage Frequency">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Variable Stator Voltage Frequency</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Alternatively, if the frequency is increased by keeping the voltage constant, motor cannot produce enough torque.</p>
+      <p class="t3">Reduction of torque under constant voltage with increasing frequency</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/torque_freq.svg" alt="Variable Stator Voltage Frequency" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here the voltage is constant and the frequency goes from 20 to 70 Hz. Above the rated frequency the flux <span class="tex">\Phi\propto V/f</span> falls, and the maximum torque falls with its square:</p>
+    <p><span class="tex d">T_{max}\propto\left(\frac{V}{f}\right)^2</span></p>
+    <p>Check it with the peaks: about 75 N·m at 60 Hz and 57 N·m at 70 Hz. The ratio 0.76 is close to <span class="tex">(60/70)^2=0.73</span>. The stator resistance causes the small difference.</p>
+    <p>The very high curves at 20 and 30 Hz exist only on paper. The real motor would saturate, as the previous slide explained.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="How can we keep Phi constant?">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>How can we keep <span class="tex">\Phi</span> constant?</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>From <span class="tex">E = 4.44f_sN_s\Phi</span> the flux is</p>
+    <p><span class="tex d">\Phi = \frac{E}{4.44\,N_s f_s} \approx \frac{V}{4.44\,N_s f_s}</span></p>
+    <p>To keep it constant, change the voltage in proportion to the frequency: <span class="tex">V/f=\text{constant}</span>. A 400 V, 50 Hz motor has a ratio of 8 V/Hz. At 25 Hz it gets 200 V, at 10 Hz 80 V.</p>
+    <p>The approximation <span class="tex">E\approx V</span> fails at low frequency, because the voltage drop on the stator resistance becomes important. Drives therefore add a small extra voltage there, called voltage boost.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant V/f Operation (or Constant Flux)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant V/f Operation (or Constant Flux)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Change the voltage with stator frequency to keep the flux constant</p>
+      <p class="t2">Stator voltage is varied with frequency to eliminate torque reduction</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/constant_flux.svg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With constant flux the torque depends only on the slip speed. The curve keeps its shape and its height and slides along the speed axis. Compare it with the constant-voltage curves two slides before.</p>
+    <p>With the load torque <span class="tex">T_L</span> the five operating points lie on a horizontal line. The distance <span class="tex">\omega_{sl}</span> to the synchronous speed is the same for each frequency. The rotor loss <span class="tex">T\omega_{sl}</span> is therefore the same too, and the drive is efficient at low speed.</p>
+    <p>Watch the difference between slip and slip speed. If the slip speed is 60 rpm, the slip is 4 % at 1500 rpm and 10 % at 600 rpm.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant V/f Operation, live">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant V/f Operation, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a08_vf_control.html?embed" title="Constant V/f Operation, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Change the frequency and watch the rotor follow. The arrow shows the difference between motor torque and load torque.</p>
+    <ul>
+    <li>Go from 50 to 60 Hz: the torque jumps up, the motor accelerates and settles with the load torque again.</li>
+    <li>Go from 50 to 25 Hz: the torque becomes negative. The motor regenerates until it reaches the new speed.</li>
+    <li>Choose &quot;V constant&quot; and a low frequency. The flux bar turns red: a real core would saturate.</li>
+    <li>Go to 80 Hz. The voltage is at its limit, so the flux and the maximum torque fall. With a load torque of 60 N·m the motor stalls.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant V/f Operation (or Constant Flux)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant V/f Operation (or Constant Flux)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Use a Variable Voltage-Frequency Drive (VFD)</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_vfd_control.svg" alt="Variable frequency drive with constant V/f control" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The upper part is the power circuit: rectifier, dc link, PWM inverter, motor. The lower part is the control. Follow the signals:</p>
+    <ol>
+    <li>The speed command <span class="tex">n^*</span> is compared with the measured speed <span class="tex">n</span>. A PI controller works on the error.</li>
+    <li>Its output is the slip frequency <span class="tex">f_r^*</span>. The limiter keeps it below the value of maximum torque, so the motor cannot pull out and the current stays limited.</li>
+    <li>The measured speed, converted to a frequency <span class="tex">f_m</span>, is added: <span class="tex">f_s^* = f_m + f_r^*</span>.</li>
+    <li>The V/f block gives the voltage <span class="tex">V_s^*</span> for this frequency.</li>
+    </ol>
+    <p>The inverter receives <span class="tex">V_s^*</span> and <span class="tex">f_s^*</span>. The small pictures show the result: at 20 Hz the pulses give a low sine, at 60 Hz a high one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant V/f Operation (or Constant Flux)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant V/f Operation (or Constant Flux)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 class="t2">Use a Variable Voltage-Frequency Drive (VFD)</h3>
+      <p class="t3">For curious students: <a href="https://www.electrical4u.com/variable-frequency-drive/" target="_blank" rel="noopener">Variable Frequency Drive</a>, <a href="https://www.vfds.com/blog/what-is-a-vfd" target="_blank" rel="noopener">What is VFD?</a>, <a href="https://www.youtube.com/watch?v=6bPhAHe-37U" target="_blank" rel="noopener">Basics of the Inverter</a>, <a href="https://www.youtube.com/watch?v=ln9VZIL8rVs" target="_blank" rel="noopener">How Inverters Work?</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_vfd_power.svg" alt="Power circuit of a variable frequency drive: diode bridge, dc bus, IGBT inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The power circuit has three parts.</p>
+    <ul>
+    <li><strong>Input converter:</strong> six diodes rectify the grid voltage. For 400 V line-to-line the dc voltage is about <span class="tex">1.35\cdot400 = 540</span> V. Power can flow only from the grid to the dc link.</li>
+    <li><strong>DC bus:</strong> <span class="tex">L</span> and <span class="tex">C</span> smooth the voltage. The capacitor also supplies the current pulses of the inverter.</li>
+    <li><strong>Output inverter:</strong> six IGBTs with parallel diodes. Each motor terminal is connected to the positive or the negative rail. PWM gives the desired voltage and frequency.</li>
+    </ul>
+    <p>In braking the current flows back through the inverter diodes and charges the capacitor. Because the diode rectifier blocks this energy, a braking resistor or an active rectifier is needed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant V/f Operation (or Constant Flux)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant V/f Operation (or Constant Flux)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <h3 class="t2">Constant torque can be achieved during acceleration</h3>
+      <p class="t3">If we set the slip to the point where max torque is produced (<span class="tex">s_{max-T}</span>), the machine can be accelerated quickly.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/constant_torque.svg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With constant flux the motor gives the same torque at each speed up to <span class="tex">\omega_{base}</span>. The drive raises the frequency together with the speed, so the operating point slides along the horizontal line.</p>
+    <p>The horizontal line in the figure is the rated torque, for continuous operation. For a short acceleration the drive can choose the slip speed of the peak and use the <strong>maximum torque</strong> all the way. The current is then several times the rated value, so time and temperature limit this mode.</p>
+    <p>Compare this with a motor at the grid, which gives its maximum torque at only one speed during the run-up. The base speed is where the inverter reaches its full voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant V/f Operation (or Constant Flux)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant V/f Operation (or Constant Flux)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3"><a href="https://youtu.be/LpaLgF1uLB8?t=38s" target="_blank" rel="noopener">Tesla Insane Mode</a>, <a href="https://youtu.be/Y8-S7FghyEA?t=27s" target="_blank" rel="noopener">Tesla Insane Mode- Slow Motion</a>, <a href="https://www.youtube.com/watch?v=EEU1nmvb3pA" target="_blank" rel="noopener">Tesla Model S P100D vs Dodge Demon 170</a>, <a href="https://www.youtube.com/watch?v=nyYukYVDeVw" target="_blank" rel="noopener">Tesla Model S Plaid vs Bugatti Chiron</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://i.redd.it/a3ar6o7rlzyz.jpg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"><a class="credit" href="https://i.redd.it/a3ar6o7rlzyz.jpg" target="_blank" rel="noopener">i.redd.it</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The table compares an electric car with a combustion car. The electric car is quicker from standstill, because an electric motor with an inverter gives its full torque at zero speed and needs no gear change.</p>
+    <p>A quick check: 60 mph is 26.8 m/s. In 1.9 s the mean acceleration is 14.1 m/s², about 1.4 g. In 2.4 s it is 11.2 m/s².</p>
+    <p>At high speed the picture changes. There the power decides and not the torque, which is why the top speeds in the table are so close to each other.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Constant V/f Operation (or Constant Flux)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Constant V/f Operation (or Constant Flux)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3"><a href="https://youtu.be/LpaLgF1uLB8?t=38s" target="_blank" rel="noopener">Tesla Insane Mode</a>, <a href="https://youtu.be/Y8-S7FghyEA?t=27s" target="_blank" rel="noopener">Tesla Insane Mode- Slow Motion</a>, <a href="https://www.youtube.com/watch?v=EEU1nmvb3pA" target="_blank" rel="noopener">Tesla Model S P100D vs Dodge Demon 170</a>, <a href="https://www.youtube.com/watch?v=nyYukYVDeVw" target="_blank" rel="noopener">Tesla Model S Plaid vs Bugatti Chiron</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://cdn.shopify.com/s/files/1/0196/5170/files/Tesla-Model-S-Plaid-vs-Porsche-Taycan-Turbo-S-vs-Lucid-Air-Grand-Touring.jpg" alt="Constant V/f Operation (or Constant Flux)" style="--w:100%"><a class="credit" href="https://cdn.shopify.com/s/files/1/0196/5170/files/Tesla-Model-S-Plaid-vs-Porsche-Taycan-Turbo-S-vs-Lucid-Air-Grand-Touring.jpg" target="_blank" rel="noopener">cdn.shopify.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Another comparison, now between electric cars. Look at the acceleration time and the power together: they do not follow each other exactly. Tyre grip, vehicle mass, gear ratio and the power of the battery also limit the acceleration.</p>
+    <p>The curve behind all of them is the one of this lecture: constant torque up to the base speed and constant power above it. The videos show the first region.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flux Weakening Range">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Flux Weakening Range</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Voltage cannot be increased beyond the rated voltage</p>
+      <p class="t2">If the torque is kept constant at high speeds, power limit will be exceeded.</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/field_weakening.svg" alt="Flux Weakening Range" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Above <span class="tex">\omega_{base}</span> the voltage is at its limit. The frequency still rises, so the flux falls: field weakening.</p>
+    <ul>
+    <li><strong>Constant torque region:</strong> full flux. The voltage rises with the speed.</li>
+    <li><strong>Constant power region:</strong> the drive raises the slip speed, so the current stays at its rated value. The torque falls as <span class="tex">1/\omega</span> and the power stays constant.</li>
+    <li><strong>Breakdown torque region:</strong> the maximum torque falls faster, as <span class="tex">1/\omega^2</span>. At <span class="tex">\omega_{BT}</span> it meets the constant-power curve. Beyond this speed the motor follows its breakdown torque and the power falls too.</li>
+    </ul>
+    <p>A motor with twice as much breakdown torque as rated torque reaches about twice the base speed with constant power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Flux Weakening Range">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Flux Weakening Range</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Operation of an induction machine is determined by: phase voltage, magnetic flux, phase current, cooling capability, mechanical constraints</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/capability_induction.svg" alt="Flux Weakening Range" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The figure shows all quantities on one speed axis.</p>
+    <table>
+    <thead>
+    <tr>
+    <th>Quantity</th>
+    <th>Below <span class="tex">\omega_{base}</span></th>
+    <th>Above <span class="tex">\omega_{base}</span></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Voltage</td>
+    <td>rises with speed</td>
+    <td>constant, at the limit</td>
+    </tr>
+    <tr>
+    <td>Flux</td>
+    <td>constant</td>
+    <td>falls as <span class="tex">1/\omega</span></td>
+    </tr>
+    <tr>
+    <td>Current</td>
+    <td>constant</td>
+    <td>constant</td>
+    </tr>
+    <tr>
+    <td>Torque</td>
+    <td>constant</td>
+    <td>falls as <span class="tex">1/\omega</span></td>
+    </tr>
+    <tr>
+    <td>Power</td>
+    <td>rises with speed</td>
+    <td>constant</td>
+    </tr>
+    <tr>
+    <td>Slip frequency</td>
+    <td>constant</td>
+    <td>rises</td>
+    </tr>
+    </tbody>
+    </table>
+    <p>The limits have physical reasons: insulation and inverter limit the voltage, saturation limits the flux, cooling limits the current, and the mechanical strength of the rotor limits the speed. The voltage does not start at zero because of the drop on the stator resistance.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Rotor Resistance Control">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Rotor Resistance Control</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>For Wound Rotor Induction Motors</h3>
+      <p class="t2">Rotor Currents are dissipated as heat</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_rotor_resistance_wind.svg" alt="Wound-rotor generator with rotor resistors: 70 % electric energy, 30 % heat" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The numbers are an example with a slip of 30 % in magnitude, and a wound-rotor machine that runs as a generator. The shaft delivers 100 %. Then 70 % leaves the stator as electric energy, and 30 % goes through the slip rings and heats the resistors.</p>
+    <p>The split follows from the slip: of the air-gap power, the part <span class="tex">|s|</span> appears in the rotor circuit. The larger the slip, the more energy is lost. This is the same reason why resistance control of a motor is inefficient.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Slip Energy Recovery">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Slip Energy Recovery</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Use a Converter to Increase Efficiency</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A08_slip_recovery.svg" alt="Slip energy recovery: a converter feeds the rotor energy back to the grid" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Replace the resistors by a converter. It takes the rotor power at slip frequency, changes it to 50 Hz and sends it back to the grid. The 30 % is no longer heat but electric energy.</p>
+    <p>The converter carries only the slip power. For a speed range of <span class="tex">\pm30\,\%</span> it needs about 30 % of the machine rating. It is therefore cheaper and has less loss than a converter for the full power. The older form of this idea for motors is the static Scherbius or Kramer drive.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Doubly-fed Induction Generators(DFIG)">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators(<a href="http://en.wikipedia.org/wiki/Doubly_fed_electric_machine" target="_blank" rel="noopener">DFIG</a>)</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://api.intechopen.com/media/chapter/17118/media/image3.png" alt="Doubly-fed Induction Generators(DFIG)" style="--w:1395px"><a class="credit" href="https://api.intechopen.com/media/chapter/17118/media/image3.png" target="_blank" rel="noopener">api.intechopen.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a doubly-fed induction generator both windings are connected to the grid: the stator directly, the rotor through slip rings and two converters with a common dc link.</p>
+    <p>The rotor-side converter feeds a current with slip frequency, <span class="tex">f_r = sf_s</span>. The sum of rotor speed and rotor field speed is always the synchronous speed, so the stator gives 50 Hz at every wind speed:</p>
+    <ul>
+    <li>Below synchronous speed the rotor takes power from the grid.</li>
+    <li>Above synchronous speed stator and rotor both deliver power.</li>
+    </ul>
+    <p>The control system also sets the reactive power. The gearbox is needed because the blades turn at 10 to 20 rpm and the generator at about 1500 rpm.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Doubly-fed Induction Generators">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Used in most wind turbines</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.thewindpower.net/images/image9167.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://www.thewindpower.net/images/image9167.jpg" target="_blank" rel="noopener">thewindpower.net</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The person on the nacelle shows the size of the machine. The rotor hub, gearbox, generator, brake and yaw drive all sit at the top of the tower.</p>
+    <p>The doubly-fed generator became popular in wind turbines because it gives variable speed with a small converter. Variable speed lets the turbine follow the best ratio of blade tip speed to wind speed and catch more energy.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Doubly-fed Induction Generators">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Used in most wind turbines</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/OPW/96445B7D-9B5F-8A1A-10E05B9E7AFD97F7.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/OPW/96445B7D-9B5F-8A1A-10E05B9E7AFD97F7.jpg" target="_blank" rel="noopener">cached.imagescaler.hbpl.co.uk</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The cut-away shows the drive train. The main shaft comes from the hub and turns slowly with a high torque. The gearbox raises the speed. The generator at the back runs fast, so it can be small.</p>
+    <p>Torque sets the size of an electrical machine. A ratio of 1:100 in the gearbox makes the torque of the generator a hundred times smaller. A turbine without a gearbox needs a very large generator with many poles.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Doubly-fed Induction Generators">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Used in most wind turbines</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/MPW/0C9FABCC-CACF-B0B0-F1CD48C63AD088C7.jpg" alt="Doubly-fed Induction Generators" style="--w:1120px"><a class="credit" href="http://cached.imagescaler.hbpl.co.uk/resize/scaleWidth/460/offlinehbpl.hbpl.co.uk/news/MPW/0C9FABCC-CACF-B0B0-F1CD48C63AD088C7.jpg" target="_blank" rel="noopener">cached.imagescaler.hbpl.co.uk</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Assembly of a nacelle in the factory. Compare the size of the workers with the parts of the drive train.</p>
+    <p>Weight at the top of the tower is expensive, because tower and foundation must carry it. This is one reason for a compact, fast generator with a gearbox. The brushes and slip rings of the doubly-fed machine need regular service, which is a disadvantage at sea.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Doubly-fed Induction Generators">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://www.eurotrib.com/files/3/090312_nacelle_C_Power.jpg" alt="Doubly-fed Induction Generators" style="--w:100%"><a class="credit" href="http://www.eurotrib.com/files/3/090312_nacelle_C_Power.jpg" target="_blank" rel="noopener">eurotrib.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">RePower 6 MW, <a href="http://en.wikipedia.org/wiki/BARD_Offshore_1" target="_blank" rel="noopener">Bard Turbines</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The nacelle of a 6 MW offshore turbine before its installation. At this size the slip power of <span class="tex">\pm30\,\%</span> means a converter of about 2 MW instead of 6 MW.</p>
+    <p>The link leads to more pictures of large offshore turbines.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Doubly-fed Induction Generators">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://notrickszone.com/wp-content/uploads/2014/09/Bard-Offshore-windpark.jpg" alt="Doubly-fed Induction Generators" style="--w:100%"><a class="credit" href="http://notrickszone.com/wp-content/uploads/2014/09/Bard-Offshore-windpark.jpg" target="_blank" rel="noopener">notrickszone.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><a href="https://www.renewable-technology.com/projects/bard-offshore-i-bo1-north-sea/" target="_blank" rel="noopener">Bard Offshore Wind Farm</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An offshore wind farm. The wind at sea is stronger and steadier than on land, so a turbine delivers more energy per year. Foundations, cables and service are more expensive.</p>
+    <p>The many turbines are connected to a collector platform, and from there the power goes to land.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Doubly-fed Induction Generators">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Doubly-fed Induction Generators</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://c2.staticflickr.com/4/3468/3400738277_70cde9f67c_b.jpg" alt="Doubly-fed Induction Generators" style="--w:100%"><a class="credit" href="https://c2.staticflickr.com/4/3468/3400738277_70cde9f67c_b.jpg" target="_blank" rel="noopener">c2.staticflickr.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><a href="https://www.renewable-technology.com/projects/bard-offshore-i-bo1-north-sea/" target="_blank" rel="noopener">Bard Offshore Wind Farm</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The yellow structure is a foundation for an offshore turbine, photographed on land. Its legs stand on piles in the seabed. The people in front give the scale.</p>
+    <p>For offshore turbines the foundation is an important part of the total cost. This is a reason to build few large turbines instead of many small ones.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Solved problems">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Solved problems</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Yıldırım Üçtug Solved Problems, Feb 2004, CH2 - Q4:</p>
+      <p class="t2" data-step="1">The following observations are made on a 3-phase, 50-Hz, Y-connected, 380 V rms line-to-line induction motor with negligible stator winding resistance and core loss.</p>
+      <p class="t2" data-step="2">i) At no-load the motor is rotating at 745 rpm.</p>
+      <p class="t2" data-step="3">ii) The stator can not be started with a heavy load, but it only starts when the load torque is reduced to 236 Nm</p>
+      <p class="t2" data-step="4">iii) When the motor is running at rated speed, the load is gradually increased and it is found that the rotor speed reduced down to 600 rpm, but after it decelerates and stops.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Turn each observation into an equation before you calculate.</p>
+    <ul>
+    <li><strong>i)</strong> No-load speed 745 rpm is just below the synchronous speed. With 50 Hz the possible values are 3000, 1500, 1000, 750. So <span class="tex">n_s=750</span> rpm and the machine has <strong>8 poles</strong>.</li>
+    <li><strong>ii)</strong> The motor starts only when the load is 236 N·m or less. So the starting torque is 236 N·m.</li>
+    <li><strong>iii)</strong> The motor stalls when the load pushes it below 600 rpm. So the maximum torque is at 600 rpm:</li>
+    </ul>
+    <p><span class="tex d">s_{maxT}=\frac{750-600}{750}=0.2</span></p>
+    <p>The stator resistance is neglected, so only <span class="tex">r_2'</span> and the total leakage reactance <span class="tex">X</span> are unknown.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="CH2 - Q4">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>CH2 - Q4</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">The following observations are made on a 3-phase, 50-Hz, Y-connected, 380 V rms line-to-line induction motor with negligible stator winding resistance and core loss.</p>
+      <p class="t2">i) At no-load the motor is rotating at 745 rpm.</p>
+      <p class="t2">ii) Starting Torque =  236 Nm</p>
+      <p class="t2">iii) Maximum torque at 600 rpm.</p>
+      <p class="t1" data-step="1">b-c) Calculate the referred rotor resistance and total leakage reactance (stator+rotor)?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> With <span class="tex">R_1=0</span> the peak lies at <span class="tex">s_{maxT}=r_2'/X = 0.2</span>, so <span class="tex">r_2'=0.2X</span>.</p>
+    <p>Phase voltage <span class="tex">V=380/\sqrt3=219.4</span> V, synchronous speed <span class="tex">\omega_s=750\cdot2\pi/60=78.54</span> rad/s. The starting torque (<span class="tex">s=1</span>) is</p>
+    <p><span class="tex d">T_{st}=\frac{3V^2}{\omega_s}\cdot\frac{r_2'}{r_2'^2+X^2}=\frac{3\cdot219.4^2}{78.54}\cdot\frac{0.2}{1.04\,X}=236\ \text{N·m}</span></p>
+    <p>This gives <span class="tex">X\approx1.50\ \Omega</span> and <span class="tex">r_2'\approx0.30\ \Omega</span>.</p>
+    <p>Check with the shape of the curve: <span class="tex">T_{max}=\dfrac{3V^2}{2\omega_sX}\approx614</span> N·m, which is 2.6 times the starting torque. The formula <span class="tex">T/T_{max}=2/(s/s_m+s_m/s)</span> gives 0.385 at <span class="tex">s=1</span>, the same ratio.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="CH2 - Q4">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>CH2 - Q4</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">The following observations are made on a 3-phase, 50-Hz, Y-connected, 380 V rms line-to-line induction motor with negligible stator winding resistance and core loss.</p>
+      <p class="t2">i) At no-load the motor is rotating at 745 rpm.</p>
+      <p class="t2">ii) Starting Torque =  236 Nm</p>
+      <p class="t2">iii) Maximum torque at 600 rpm.</p>
+      <p class="t2">d) If the rotational loss is 1518 W, find the air-gap power, rotor copper loss, internal mechanical power and the net output power when the rotor is rotating at 712.5 rpm</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The slip at 712.5 rpm is <span class="tex">s=(750-712.5)/750=0.05</span>, so <span class="tex">r_2'/s=5.99\ \Omega</span>.</p>
+    <p><span class="tex d">P_{ag}=\frac{3V^2\,(r_2'/s)}{(r_2'/s)^2+X^2}=\frac{3\cdot219.4^2\cdot5.99}{5.99^2+1.50^2}\approx22.7\ \text{kW}</span></p>
+    <ul>
+    <li>Rotor copper loss: <span class="tex">sP_{ag}=0.05\cdot22.7\approx1.13</span> kW</li>
+    <li>Internal mechanical power: <span class="tex">(1-s)P_{ag}\approx21.5</span> kW</li>
+    <li>Net output: <span class="tex">21.5-1.518\approx20.0</span> kW</li>
+    </ul>
+    <p>The rotational loss is subtracted after the conversion to mechanical power, not from the air-gap power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="CH2 - Q4">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>CH2 - Q4</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">The following observations are made on a 3-phase, 50-Hz, Y-connected, 380 V rms line-to-line induction motor with negligible stator winding resistance and core loss.</p>
+      <p class="t2">i) At no-load the motor is rotating at 745 rpm.</p>
+      <p class="t2">ii) Starting Torque =  236 Nm</p>
+      <p class="t2">iii) Maximum torque at 600 rpm.</p>
+      <p class="t2">e) Calculate the efficiency at 712.5 rpm</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Stator resistance and core loss are neglected, so the input power equals the air-gap power:</p>
+    <p><span class="tex d">\eta=\frac{P_{out}}{P_{in}}=\frac{20.03}{22.68}\approx88.3\,\%</span></p>
+    <p>Check: the losses are <span class="tex">1.13+1.52=2.65</span> kW, and <span class="tex">22.68-2.65=20.03</span> kW.</p>
+    <p>The rotor alone limits the efficiency to <span class="tex">1-s=95\,\%</span>. The remaining difference comes from the rotational loss. A real motor also has stator copper loss and core loss, so its efficiency is lower.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Solutions">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>Solutions</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><a href="https://keysan.me/files/362_recitation.pdf" target="_blank" rel="noopener">Download Solutions</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The link gives the worked solution of the problem. Try each part first and compare the intermediate results: 8 poles, <span class="tex">s_{maxT}=0.2</span>, <span class="tex">r_2'\approx0.30\ \Omega</span>, <span class="tex">X\approx1.50\ \Omega</span>, output 20 kW, efficiency 88 %.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="2016-MT2">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>2016-MT2</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1">Induction motors are commonly used in tower cranes with variable voltage and frequency drives.</p>
+      <p class="t2" data-step="2">In this problem, ignore the parallel branch of the induction motor, the friction and windage losses.</p>
+      <p class="t2" data-step="2">a) Assume that, the crane operator is lifting(moving up) a mass at constant speed.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A tower crane lifts, holds and lowers loads, so the motor must work in several quadrants.</p>
+    <p><strong>Click 1 and 2.</strong> Constant speed means zero acceleration, so <span class="tex">T_{elec}=T_{load}</span>. The torque is the weight of the load times the radius of the drum, divided by the gear ratio. It does not depend on the speed.</p>
+    <p><strong>Lifting:</strong> torque and speed have the same direction, the machine is a motor with <span class="tex">0&lt;s&lt;1</span>. The power goes from the grid to the potential energy of the load. When the load goes down at constant speed the torque keeps its direction, but the speed changes sign, and the machine brakes.</p>
+    <p>Without the parallel branch and the mechanical losses, the shaft power is <span class="tex">(1-s)P_{ag}</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="2016-MT2">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>2016-MT2</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">c) Assume you have a 400V (l-l) Y-connected, 16kW, 3-phase, 6-pole squirrel-cage induction machine  connected to a variable voltage variable frequency drive. The referred rotor resistance (r2') is 0.5 Ω.</p>
+      <p class="t1">The crane operator lifts a mass which exerts 91 Nm of torque in the induction machine. Calculate the rotor speed in rpm, if the induction machine is supplied with 50 Hz, 400 V(l-l) voltage.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Use the linear torque equation, because the slip is small and no leakage reactance is given.</p>
+    <p><span class="tex">V=400/\sqrt3=230.9</span> V and <span class="tex">n_s=120\cdot50/6=1000</span> rpm, so <span class="tex">\omega_s=104.7</span> rad/s.</p>
+    <p><span class="tex d">T=\frac{3V^2s}{r_2'\omega_s}\ \Rightarrow\ s=\frac{91\cdot0.5\cdot104.7}{3\cdot230.9^2}=0.0298</span></p>
+    <p><span class="tex d">n=(1-0.0298)\cdot1000\approx970\ \text{rpm}</span></p>
+    <p>The slip speed is about 30 rpm. A slip of 3 % is well inside the linear range, so the approximation is justified. The mechanical power is <span class="tex">91\cdot101.6\approx9.2</span> kW.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="2016-MT2">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>2016-MT2</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">d) Now, the operator would like to increase the speed of the load using the motor controller, which responds by suddenly changing the applied frequency to 60 Hz under constant V/f mode of operation, calculate the speed of the rotor once the system reaches the steady-state under 60 Hz excitation.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With constant <span class="tex">V/f</span> the voltage rises to <span class="tex">400\cdot60/50=480</span> V line-to-line, and <span class="tex">n_s=1200</span> rpm, <span class="tex">\omega_s=125.7</span> rad/s.</p>
+    <p><span class="tex d">s=\frac{91\cdot0.5\cdot125.7}{480^2}=0.0248, \qquad n=(1-0.0248)\cdot1200\approx1170\ \text{rpm}</span></p>
+    <p>There is a faster way. At constant flux the torque depends only on the slip speed. The torque is still 91 N·m, so the slip speed is still 29.8 rpm, and <span class="tex">1200-29.8=1170.2</span> rpm.</p>
+    <p>The usual mistake is to keep the slip at 0.0298. The slip speed stays constant, not the slip.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="2016-MT2">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>2016-MT2</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">e) In a graph, sketch the torque characteristics of the machine (torque vs rotor speed in rpm) in part (c) and label the operating point with label A. Then label the steady state operating point of part (d) with label B. Describe in detail how the machine moves from the state in point A to the state in point B.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Draw two curves of the same shape. The first ends at 1000 rpm, the second at 1200 rpm. The load is a horizontal line at 91 N·m. A is at 970 rpm on the first curve, B at 1170 rpm on the second.</p>
+    <p>The path from A to B:</p>
+    <ol>
+    <li>The frequency jumps to 60 Hz. The speed stays at 970 rpm because of the inertia.</li>
+    <li>The slip is now <span class="tex">(1200-970)/1200=0.19</span>. The torque jumps vertically to the new curve, far above 91 N·m.</li>
+    <li>The difference accelerates the load. The operating point moves along the 60 Hz curve towards 1200 rpm.</li>
+    <li>At 1170 rpm the torque has fallen to 91 N·m. The acceleration is zero: point B.</li>
+    </ol>
+    <p>The peak value of the torque depends on the leakage reactance, which is not given. The linear formula would give about 700 N·m, but it is not valid at this slip.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="2016-MT2">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>2016-MT2</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">f) For the transient period from point A to point B, sketch the following.</p>
+      <p class="t1">i) Rotational speed vs time</p>
+      <p class="t1">ii) Electromagnetic torque vs time</p>
+      <p class="t1">iii) Gross mechanical power vs time.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All three sketches start with a constant value (point A) and end with a constant value (point B).</p>
+    <ul>
+    <li><strong>Speed:</strong> no jump. It rises from 970 to 1170 rpm, steeply while the torque difference is large, and approaches the end value smoothly.</li>
+    <li><strong>Torque:</strong> jumps up at the switching instant, stays high, then falls back to <strong>91 N·m</strong>. The load is the same, so start and end values are equal.</li>
+    <li><strong>Mechanical power</strong> <span class="tex">P=T\omega</span>: jumps with the torque, falls again and ends higher than before: <span class="tex">91\cdot101.6=9.2</span> kW at A and <span class="tex">91\cdot122.5=11.2</span> kW at B.</li>
+    </ul>
+    <p>If the initial slip lies beyond the peak of the new curve, the torque first rises to its maximum before it falls.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="2016-MT2">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>2016-MT2</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">g) (Bonus) If the crane is lifting a 1000 kg load, and the motor is delivering rated power of 16 kW. What is the linear speed of the load in m/s?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Lifting at constant speed means that the motor power equals the rise of potential energy per second, <span class="tex">P=mgv</span>:</p>
+    <p><span class="tex d">v=\frac{P}{mg}=\frac{16000}{1000\cdot9.81}\approx1.63\ \text{m/s}</span></p>
+    <p>Losses in gears and ropes are neglected. With an efficiency of 80 % the speed would be 1.3 m/s.</p>
+    <p>The result does not depend on gear ratio or drum radius. They only decide how the motor speed is converted to this rope speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="2016-MT2">
+  <div class="sh"><div><div class="kicker"><b>Control of Induction Motors</b></div><h2>2016-MT2</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><a href="https://keysan.me/files/ee362_MT2_2016_solutions.pdf" target="_blank" rel="noopener">Download Solutions</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The link gives the solution of the exam question. Compare your results: 970 rpm at 50 Hz, 1170 rpm at 60 Hz, and 1.63 m/s for the load.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE362 · Control of Induction Motors</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee362_induction_motor_control.html">keysan.me/presentations/ee362_induction_motor_control.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE362 Electromechanical Energy Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

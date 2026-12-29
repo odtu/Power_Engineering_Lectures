@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonant Converters — EE464</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE464" data-cname="Static Power Conversion-II" data-topic="Resonant Converters" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE464</div>
+    <div class="cname">Static Power Conversion-II</div>
+    <div class="topic">Resonant Converters</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee464">keysan.me/ee464</a></span></div>
+</section>
+
+<section class="slide" data-title="Advantages of High Switching Frequency?">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Advantages of High Switching Frequency?</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2" data-step="1"> Reduces filter element sizes </li>
+        <li class="t2" data-step="2"> Reduces transformer size </li>
+        <li class="t2" data-step="3"> Reduced ripple </li></ul>
+      <p class="t1" data-step="4">Disadvantages of High Switching Frequency?</p>
+      <ul><li class="t2" data-step="5"> Increased switching losses </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A filter must remove the ripple at the switching frequency. The higher this frequency, the less energy the inductor and capacitor store in each cycle, so they can be smaller for the same ripple. With the same filter, the ripple itself falls. A transformer behaves the same way: the peak flux is proportional to <span class="tex">V/(NfA_c)</span>, so at higher <span class="tex">f</span> a smaller core area <span class="tex">A_c</span> carries the same voltage.</p>
+    <p>The price is loss. A switch dissipates a fixed energy each time it turns on and off, so the switching loss is <span class="tex">P_{sw}=(E_{on}+E_{off})f_s</span>. Core and winding losses also grow with frequency. Resonant converters attack the first term: they reduce <span class="tex">E_{on}</span> and <span class="tex">E_{off}</span> so that <span class="tex">f_s</span> can rise.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Switching Loss">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Switching Loss</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/switching_loss.svg" alt="Switching Loss" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">You have more turn-on, turn-off energy dissipation as the frequency increases</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At turn-on the collector current rises, and even overshoots, while <span class="tex">V_{CE}</span> is still high. At turn-off <span class="tex">V_{CE}</span> rises to its full value, with an overshoot, before the current has fallen. The power is the product of the two curves. The shaded areas under the power curve are the energies <span class="tex">E_{on}</span> and <span class="tex">E_{off}</span>.</p>
+    <p>During conduction the current is large but <span class="tex">V_{CE}</span> is only a volt or two, so the power is low and constant.</p>
+    <ul>
+    <li>Conduction loss depends on the current and the duty cycle, not on <span class="tex">f_s</span>.</li>
+    <li>Switching loss is <span class="tex">(E_{on}+E_{off})f_s</span>. Double the frequency and it doubles.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hard Switching vs. Soft Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Hard Switching vs. Soft Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/hard_soft_switching.svg" alt="Hard Switching vs. Soft Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Hard switching: voltage and current overlap during the transition. Both are large at the same instant, and the triangle under the two curves shows the loss.</p>
+    <p>Soft switching: the circuit keeps one of the two quantities near zero until the other has finished changing. Here the current rises only after the voltage has fallen, so the overlap and the loss almost disappear. The slower change also reduces <span class="tex">di/dt</span>, <span class="tex">dv/dt</span> and electromagnetic interference.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Hard Switching vs. Soft Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Hard Switching vs. Soft Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/hard_soft_switching2.svg" alt="Hard Switching vs. Soft Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The axes are the voltage across the switch and the current through it. The switch rests at two points: on at <span class="tex">(0, I_{on})</span> and off at <span class="tex">(V_{off}, 0)</span>. Every transition is a path between them. The power at any instant is the product of the two coordinates, so a path far from both axes means a high loss.</p>
+    <ul>
+    <li>Hard switching goes round the outside. It passes close to full voltage and full current together, and with overshoots it can leave the safe operating area (SOA), which can destroy the device.</li>
+    <li>Soft switching stays close to the axes. One of the two quantities is always small.</li>
+    </ul>
+    <p>A snubber also pushes the path towards the axes, but it usually burns the energy in a resistor. A resonant circuit returns it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Converters">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Converters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Two main types of switching:</h3>
+      <ul><li class="t1" data-step="2"> when voltage is zero (ZVS) </li>
+        <li class="t1" data-step="3"> when current is zero (ZCS) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>An LC circuit makes voltages and currents swing through zero. The converter switches at those instants.</p>
+    <ul>
+    <li><strong>Zero-voltage switching (ZVS):</strong> the voltage across the switch is zero when it changes state. This suits MOSFETs, because the energy <span class="tex">\frac{1}{2}C_{oss}V^2</span> in their output capacitance is not lost at turn-on.</li>
+    <li><strong>Zero-current switching (ZCS):</strong> the current in the switch is zero when it changes state. This suits IGBTs, which have a tail current at turn-off, and thyristors, which can only turn off at zero current.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Converters">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Converters</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2" data-step="1">There are many resonant converter topologies.</p>
+      <h3 class="t2" data-step="1">Most common types:</h3>
+      <ul><li class="t1" data-step="2"> Resonant Switch Converters </li>
+        <li class="t1" data-step="3"> Load Resonant Converter </li>
+        <li class="t1" data-step="4"> Resonant DC-link Converter </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three groups differ in where the resonant circuit sits.</p>
+    <ul>
+    <li><strong>Resonant switch converters:</strong> a normal dc-dc converter with a small <span class="tex">L_r</span> and <span class="tex">C_r</span> around the switch. They shape only the switching interval.</li>
+    <li><strong>Load resonant converters:</strong> the LC tank lies in the path of the power, between an inverter and the load. The frequency controls the power.</li>
+    <li><strong>Resonant dc-link converters:</strong> the input voltage of an inverter oscillates and returns to zero periodically. All inverter switches change state at those zeros.</li>
+    </ul>
+    <p>The lecture treats the first group in detail and then the second. The third comes at the end.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Review: RLC Resonant Circuits">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Review: RLC Resonant Circuits</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/rlc.svg" alt="Review: RLC Resonant Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a series circuit all elements carry the same current. The impedance is
+    <span class="tex d">Z=R+j\left(\omega L-\frac{1}{\omega C}\right)</span>
+    The inductor voltage leads the current by 90° and the capacitor voltage lags it by 90°, so these two voltages oppose each other. Two quantities describe the circuit: the resonant frequency <span class="tex">\omega_0=1/\sqrt{LC}</span> and the characteristic impedance <span class="tex">Z_0=\sqrt{L/C}</span>. Both return in every formula of this lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Review: RLC Resonant Circuits">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Review: RLC Resonant Circuits</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/rlc2.svg" alt="Review: RLC Resonant Circuits" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\omega_0=1/\sqrt{LC}</span> the reactances are equal and cancel. The impedance falls to its minimum, <span class="tex">Z=R</span>, so the current <span class="tex">I=V/R</span> is at its maximum and in phase with the voltage.</p>
+    <ul>
+    <li>Below <span class="tex">\omega_0</span> the capacitor dominates and the current leads the voltage.</li>
+    <li>Above <span class="tex">\omega_0</span> the inductor dominates and the current lags the voltage.</li>
+    </ul>
+    <p>This decides later whether a converter switches at zero current or at zero voltage. A common mistake is to think that the voltages on <span class="tex">L</span> and <span class="tex">C</span> are also zero at resonance. Only their sum is zero. Each one can be <span class="tex">Q=\omega_0L/R</span> times the source voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Review: RLC Resonant Circuits">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Review: RLC Resonant Circuits</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t2"> <a href="http://mathlets.org/mathlets/series-rlc-circuit/" target="_blank" rel="noopener">Series RLC Circuit Animation</a> </li>
+        <li class="t2"> <a href="https://www.edumedia-sciences.com/en/media/545-rlc-series-circuit" target="_blank" rel="noopener">Series RLC Circuit Animation</a> </li>
+        <li class="t2"> <a href="https://www.youtube.com/watch?v=ozeYaikI11g" target="_blank" rel="noopener">Signal Transmission and Reflection</a> </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The first two links are simulations of the series RLC circuit. Change the frequency and watch the current pass from leading to lagging and its amplitude peak at <span class="tex">\omega_0</span>. Then reduce <span class="tex">R</span> and see the peak become sharper. The third link is a video about signal transmission and reflection.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Current Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Current Switching</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3">W. Hart., Power Electronics, Ch.9</p>
+      <p class="t3" data-step="1">Assumption: <span class="tex">L_o</span> is large enough, <span class="tex">I_o</span> is constant</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/resonant_zcs.svg" alt="Resonant Switch Converter: Zero Current Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>This is a buck converter with two small additions: <span class="tex">L_r</span> in series with the switch and <span class="tex">C_r</span> across the freewheeling diode. The output filter <span class="tex">L_o</span>, <span class="tex">C_o</span> is the usual one.</p>
+    <p><span class="tex">L_o</span> is much larger than <span class="tex">L_r</span>, so its current hardly changes during one switching period. Replace the output filter and the load by a constant current source <span class="tex">I_o</span>. What remains is a source <span class="tex">V_s</span>, the switch, <span class="tex">L_r</span>, <span class="tex">C_r</span>, the diode and <span class="tex">I_o</span>. The next slides solve this small circuit interval by interval.</p>
+    <p><span class="tex">L_r</span> limits how fast the switch current can rise, which gives a soft turn-on. The resonance with <span class="tex">C_r</span> brings the current back to zero, which gives a soft turn-off.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t &lt; 0">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t &lt; 0</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zcs_mode1.svg" alt="Operating Mode: t &lt; 0" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Switch open, Diode ON (frewheeling), <span class="tex">v_C = 0</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch is open and carries no current. The load current <span class="tex">I_o</span> must flow somewhere, so it freewheels through the diode: <span class="tex">i_d=I_o</span>. The conducting diode holds the capacitor voltage at <span class="tex">v_C=0</span>. The full source voltage <span class="tex">V_s</span> lies across the open switch.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: 0 &lt; t &lt; t_1">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">0 &lt; t &lt; t_1</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zcs_mode2.svg" alt="Operating Mode: 0 &lt; t &lt; t_1" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Switch closed, <span class="tex">L_r</span> start charging</p>
+      <p class="t2" data-step="1"><span class="tex">i_{L} &lt; I_o</span> so the diode is still ON</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch closes at <span class="tex">t=0</span>. Its current is <span class="tex">i_L</span>, and the inductor forces it to start from zero, so the turn-on is at zero current.</p>
+    <p>KCL gives <span class="tex">i_d=I_o-i_L</span>. While <span class="tex">i_L&lt;I_o</span> the diode still conducts and keeps <span class="tex">v_C=0</span>. The whole source voltage is then across <span class="tex">L_r</span>, so <span class="tex">i_L</span> rises along a straight line. The interval ends at <span class="tex">t_1</span>, when <span class="tex">i_L=I_o</span> and the diode current reaches zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_1 &lt; t &lt; t_2">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_1 &lt; t &lt; t_2</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zcs_mode3.svg" alt="Operating Mode: t_1 &lt; t &lt; t_2" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">When <span class="tex">i_{L} = I_o</span>, the diode turns OFF</p>
+      <p class="t2" data-step="1">Excess inductor current charges the capacitor  <span class="tex">v_C &gt; 0</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">t_1</span> the inductor carries the whole load current and the diode turns off. It no longer clamps <span class="tex">v_C</span>. The surplus current <span class="tex">i_C=i_L-I_o</span> now charges <span class="tex">C_r</span>, and <span class="tex">L_r</span> and <span class="tex">C_r</span> form a resonant circuit driven by <span class="tex">V_s</span>.</p>
+    <p>The current <span class="tex">i_L</span> keeps rising while <span class="tex">v_C&lt;V_s</span>, because <span class="tex">v_L=V_s-v_C</span> is still positive. It peaks when <span class="tex">v_C=V_s</span> and then falls.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_1 &lt; t &lt; t_2">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_1 &lt; t &lt; t_2</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zcs_mode3.svg" alt="Operating Mode: t_1 &lt; t &lt; t_2" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">If no action is taken, oscillation starts in the  LC circuit!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Without resistance this circuit would oscillate for ever: <span class="tex">v_C</span> between 0 and <span class="tex">2V_s</span>, and <span class="tex">i_L</span> around <span class="tex">I_o</span> with the amplitude <span class="tex">V_s/Z_0</span>. If <span class="tex">V_s/Z_0&gt;I_o</span>, the current passes through zero on its way down. That zero crossing is the chance to open the switch without loss. If the switch stayed closed and could conduct both ways, <span class="tex">i_L</span> would become negative and return energy to the source.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_2 &lt; t &lt; t_3">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_2 &lt; t &lt; t_3</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Turn the switch off, when <span class="tex">i_{L} =0</span></p>
+      <p class="t1" data-step="2">=Zero current switching!</p>
+      <p class="t1" data-step="3">Alternatively a unidirectional switch (SCR) can be used.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">t_2</span> the current <span class="tex">i_L</span> reaches zero. Open the switch here: there is no current to interrupt, so there is no turn-off loss and no voltage spike from <span class="tex">L_r</span>. This is zero-current switching.</p>
+    <p>A thyristor does this by itself. It conducts in one direction only and turns off when its current reaches zero, so the exact instant of the command does not matter. A transistor with a series diode behaves in the same way.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_2 &lt; t &lt; t_3">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_2 &lt; t &lt; t_3</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zcs_mode4.svg" alt="Operating Mode: t_2 &lt; t &lt; t_3" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Very small switching loss (due to capacitances in the switch)</p>
+      <p class="t2" data-step="1">Output current is supplied by C (discharges linearly)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch branch is open. The load current can only come from the capacitor, so <span class="tex">i_C=-I_o</span>. A constant current means that <span class="tex">v_C</span> falls along a straight line until it reaches zero at <span class="tex">t_3</span>.</p>
+    <p>The switch loss is small but not exactly zero. The voltage across the switch jumps from 0 to <span class="tex">V_s-v_C</span> at <span class="tex">t_2</span>, and its own output capacitance must be charged and discharged in every cycle.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Initial Mode: t_3 &lt; t &lt; T">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Initial Mode:  <span class="tex">t_3 &lt; t &lt; T</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zcs_mode1.svg" alt="Initial Mode: t_3 &lt; t &lt; T" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1"><span class="tex">v_C = 0</span>, diode starts freewheeling,</p>
+      <p class="t2" data-step="1">Switch ready to to turn ON (zero current)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">t_3</span> the capacitor voltage reaches zero. The diode becomes forward biased, takes over <span class="tex">I_o</span> and stops <span class="tex">v_C</span> from going negative. The circuit is back in its first state and waits for the next turn-on at <span class="tex">T</span>. The switch current is zero, so the next turn-on is again soft.</p>
+    <p>Four intervals make one period: linear charging, resonance, linear discharge, freewheeling.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Analysis of the Operating Modes">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Analysis of the Operating Modes</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t3">W. Hart., Power Electronics, Ch.9-2</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/zcs_waveforms.svg" alt="Analysis of the Operating Modes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the curves together, interval by interval.</p>
+    <ul>
+    <li>0 to <span class="tex">t_1</span>: <span class="tex">i_L</span> rises linearly to <span class="tex">I_o</span>, and <span class="tex">v_C</span> stays at zero.</li>
+    <li><span class="tex">t_1</span> to <span class="tex">t_2</span>: resonance. The peak of <span class="tex">i_L</span> is <span class="tex">I_o+V_s/Z_0</span>. The peak of <span class="tex">v_C</span> is <span class="tex">2V_s</span>, a quarter of a resonant period later, when <span class="tex">i_L</span> has fallen back to <span class="tex">I_o</span>.</li>
+    <li><span class="tex">t_2</span> to <span class="tex">t_3</span>: <span class="tex">i_L=0</span>, and <span class="tex">v_C</span> falls linearly.</li>
+    <li><span class="tex">t_3</span> to <span class="tex">T</span>: both are zero and the diode carries <span class="tex">I_o</span>.</li>
+    </ul>
+    <p>The switch may open anywhere between <span class="tex">t_2</span> and <span class="tex">t_3</span>, as long as it blocks negative current. If it is still on after <span class="tex">t_3</span>, a new cycle starts at once.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Zero current switching, live">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Zero current switching, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a16_resonant_switch.html?embed" title="Resonant switch converter with zero-current switching" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Follow the red path to see which elements carry current in each interval. The lower left plot is the path of the switch in the plane of <span class="tex">v_{sw}</span> and <span class="tex">i_{sw}</span>. It runs only along the two axes, so the product is always zero. The dashed rectangle is the hard-switched path.</p>
+    <p>Try two things:</p>
+    <ul>
+    <li>Move <span class="tex">I_oZ_0/V_s</span> above 1. The ringing is then smaller than the load current, <span class="tex">i_L</span> never returns to zero, and soft switching is lost.</li>
+    <li>Change <span class="tex">f_s</span>. The pulse keeps its shape, and only the freewheeling time changes. The output voltage is the average of <span class="tex">v_C</span>, the shaded area divided by the period.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: 0 &lt; t &lt; t_1">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">0 &lt; t &lt; t_1</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Inductor Lr sees constant Vs voltage and the current increases linearly</p>
+      <p class="t2" data-step="1"><span class="tex">i_L(t)=\dfrac{V_s}{L_r} t</span></p>
+      <p class="t2" data-step="2">The moment that the current reaches to Io is:</p>
+      <p class="t2" data-step="3"><span class="tex">t_1 = \dfrac{I_o L_r}{V_s}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The diode holds <span class="tex">v_C=0</span>, so the inductor sees the constant voltage <span class="tex">V_s</span>. From <span class="tex">V_s=L_r\,di_L/dt</span> and <span class="tex">i_L(0)=0</span> follows <span class="tex">i_L=V_st/L_r</span>. Set <span class="tex">i_L=I_o</span> to obtain <span class="tex">t_1=I_oL_r/V_s</span>.</p>
+    <p>In normalised form, <span class="tex">\omega_0t_1=I_oZ_0/V_s</span>. This ratio, call it <span class="tex">x</span>, describes the whole operating point. A heavier load makes this interval longer.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_1 &lt; t &lt; t_2">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_1 &lt; t &lt; t_2</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Diode is off, capacitor voltage starts building up:</p>
+      <p class="t2" data-step="1"><span class="tex">v_c(t) = V_s - L_r \dfrac{di_L(t)}{dt}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Kirchhoff's voltage law round the loop <span class="tex">V_s</span>, <span class="tex">L_r</span>, <span class="tex">C_r</span> gives <span class="tex">V_s=L_r\,di_L/dt+v_C</span>, which is the equation shown. The second equation is Kirchhoff's current law: <span class="tex">C_r\,dv_C/dt=i_L-I_o</span>.</p>
+    <p>The initial conditions are <span class="tex">i_L(t_1)=I_o</span> and <span class="tex">v_C(t_1)=0</span>. Both follow from continuity: an inductor current and a capacitor voltage cannot jump.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_1 &lt; t &lt; t_2">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_1 &lt; t &lt; t_2</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Differentiating and solving second order LC circuit (as in Ch9.2)</p>
+      <p class="t2" data-step="1"><span class="tex">i_L(t)=I_o +\frac{V_s}{Z_o} sin \omega_0 (t-t_1)</span></p>
+      <p class="t2" data-step="1"><span class="tex">Z_0 = \sqrt{\frac{L_r}{C_r}}</span></p>
+      <p class="t2" data-step="1"><span class="tex">\omega_0 = \frac{1}{\sqrt{L_r C_r}}</span></p>
+      <p class="t2" data-step="2"><span class="tex">t_2 - t_1 = \frac{1}{\omega_0} [sin^{-1}(\frac{-I_0 Z_0}{V_s}) ]</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Differentiate the voltage equation and insert the current equation:
+    <span class="tex d">\frac{d^2i_L}{dt^2}+\frac{i_L}{L_rC_r}=\frac{I_o}{L_rC_r}</span>
+    The solution is a constant <span class="tex">I_o</span> plus a sine wave of angular frequency <span class="tex">\omega_0</span>. At <span class="tex">t_1</span> the full <span class="tex">V_s</span> is across <span class="tex">L_r</span>, so the initial slope is <span class="tex">V_s/L_r</span>, and that fixes the amplitude at <span class="tex">V_s/(\omega_0L_r)=V_s/Z_0</span>.</p>
+    <p>Set <span class="tex">i_L=0</span> to find <span class="tex">t_2</span>. The inverse sine must be taken on its second branch, because the current first goes through its peak:
+    <span class="tex d">\omega_0(t_2-t_1)=\pi+\sin^{-1}\frac{I_oZ_0}{V_s}</span>
+    A calculator returns a negative angle for <span class="tex">\sin^{-1}(-I_oZ_0/V_s)</span>. A solution exists only if <span class="tex">I_oZ_0\le V_s</span>. This is the condition for zero-current switching, and it limits the load current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_1 &lt; t &lt; t_2">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_1 &lt; t &lt; t_2</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Capacitor voltage can be expressed as:</p>
+      <p class="t2"><span class="tex">V_c (t) = V_s [1- cos (\omega_0 (t-t_1))]</span></p>
+      <p class="t2">which implies capacitor voltage can reach up to 2 Vs (a disadvantage of resonant converters)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Insert <span class="tex">i_L(t)</span> into <span class="tex">v_C=V_s-L_r\,di_L/dt</span>. The derivative of the sine gives <span class="tex">V_s\cos\omega_0(t-t_1)</span>, so <span class="tex">v_C=V_s[1-\cos\omega_0(t-t_1)]</span>.</p>
+    <p>The cosine reaches <span class="tex">-1</span> after half a resonant period, and then <span class="tex">v_C=2V_s</span>. The freewheeling diode must block this voltage, twice the value in an ordinary buck converter. The switch must also carry the higher peak current <span class="tex">I_o+V_s/Z_0</span>. Resonant converters save switching loss but need devices with higher ratings.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_2 &lt; t &lt; t_3">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_2 &lt; t &lt; t_3</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">As the inductor current reaches to zero at t2, the switch can be openced with no current (ZCS)</p>
+      <p class="t2" data-step="1">Capacitor discharges with constant load current.</p>
+      <p class="t2" data-step="1"><span class="tex">V_c(t) =\frac{I_0}{C_r} (t_2 -t) + V_c(t_2)</span></p>
+      <p class="t2" data-step="2">If Vc=0 at t3:</p>
+      <p class="t2" data-step="2"><span class="tex">t_3 - t_2 = \frac{C_r v_c(t_2)}{I_o} = \frac{C_r V_s [1-cos(\omega_o (t_2 - t_1))]}{I_o}</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch is open and the constant current <span class="tex">I_o</span> discharges <span class="tex">C_r</span>, so <span class="tex">dv_C/dt=-I_o/C_r</span>. The voltage falls linearly from its value at <span class="tex">t_2</span>:
+    <span class="tex d">v_C(t)=v_C(t_2)-\frac{I_o}{C_r}(t-t_2)</span>
+    Set it to zero to obtain <span class="tex">t_3-t_2=C_rv_C(t_2)/I_o</span>.</p>
+    <p>A light load discharges the capacitor slowly. This interval then becomes very long, and it limits the highest switching frequency. With no load at all, <span class="tex">v_C</span> would never return to zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_3 &lt; t &lt; T">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_3 &lt; t &lt; T</span></h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">In this interval switch is off (diode freewheeling)</p>
+      <p class="t2">The length of this invertal directly controls the output voltage.</p>
+      <p class="t2">The switching frequency should be adjusted so that t3 is less than period (T).</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The first three intervals have lengths fixed by <span class="tex">L_r</span>, <span class="tex">C_r</span>, <span class="tex">V_s</span> and <span class="tex">I_o</span>. The controller cannot change them. Only the freewheeling time <span class="tex">T-t_3</span> is free, and therefore the period <span class="tex">T</span>.</p>
+    <p>This is frequency control: a pulse of constant shape, repeated more or less often. The upper limit is <span class="tex">f_s&lt;1/t_3</span>, because the capacitor must be empty before the next pulse starts. An ordinary buck converter does the opposite: it keeps <span class="tex">T</span> constant and changes the on-time.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Derivation of the Output Voltage">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Derivation of the Output Voltage</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3 data-step="1">Use energy balance (L-C are lossless)</h3>
+      <p class="t2" data-step="2"><span class="tex">V_o = V_s f_s [\dfrac{t_1}{2}+ (t_2 - t_1)+ (t_3-t_2)]</span></p>
+      <p class="t1" data-step="3"><span class="tex">V_o &lt; V_s</span> operates as a buck converter</p>
+      <p class="t1" data-step="3">Output voltage is controlled by the switching frequency!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In steady state the lossless <span class="tex">L_r</span> and <span class="tex">C_r</span> return all the energy that they store. The source therefore delivers in one period exactly what the load receives:
+    <span class="tex d">V_s\int_0^{T}i_L\,dt=V_oI_oT</span></p>
+    <p>The integral has three parts:</p>
+    <ul>
+    <li>0 to <span class="tex">t_1</span>: a triangle of area <span class="tex">I_ot_1/2</span>.</li>
+    <li><span class="tex">t_1</span> to <span class="tex">t_2</span>: the load takes <span class="tex">I_o(t_2-t_1)</span>.</li>
+    <li>In the same interval <span class="tex">C_r</span> is charged to <span class="tex">v_C(t_2)</span>. This charge later feeds the load from <span class="tex">t_2</span> to <span class="tex">t_3</span>, so it equals <span class="tex">I_o(t_3-t_2)</span>.</li>
+    </ul>
+    <p>Divide by <span class="tex">I_oT</span> to obtain the formula. The bracket is smaller than <span class="tex">t_3</span>, and <span class="tex">t_3&lt;T</span>, so <span class="tex">V_o&lt;V_s</span>: the circuit is a buck converter. The output rises with <span class="tex">f_s</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Analysis of the Operating Modes">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Analysis of the Operating Modes</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Time internals are a function of output current</p>
+      <p class="t1" data-step="2">Load changes switching frequency must be changed</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/zcs_fsw.svg" alt="Analysis of the Operating Modes" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The curves give <span class="tex">V_o/V_s</span> against <span class="tex">f_s/f_0</span> for different loads <span class="tex">r=R_L/Z_0</span>. A large <span class="tex">r</span> is a light load.</p>
+    <p>Follow a horizontal line to keep <span class="tex">V_o</span> constant. To hold <span class="tex">V_o/V_s=0.6</span>, the light load <span class="tex">r=10</span> needs a much lower frequency than <span class="tex">r=1</span>. The reason is the discharge interval <span class="tex">C_rv_C(t_2)/I_o</span>: at light load each pulse delivers more volt-seconds. This is the weak point of the circuit. The frequency must follow the load, so the output filter has to be designed for the lowest frequency.</p>
+    <p>The curve <span class="tex">r=0.5</span> stops at <span class="tex">V_o/V_s=0.5</span>. There <span class="tex">I_oZ_0=V_s</span> and zero-current switching ends.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example ( Hart 9-1)">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Example ( Hart 9-1)</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>Solve the example of the book on the board. Here is a similar one: <span class="tex">V_s=12</span> V, <span class="tex">L_r=10</span> µH, <span class="tex">C_r=0.1</span> µF, <span class="tex">I_o=1</span> A, <span class="tex">f_s=100</span> kHz.</p>
+    <ul>
+    <li><span class="tex">\omega_0=1/\sqrt{L_rC_r}=10^6</span> rad/s, and <span class="tex">Z_0=\sqrt{L_r/C_r}=10</span> Ω.</li>
+    <li>Check: <span class="tex">I_oZ_0=10</span> V is less than 12 V, so zero-current switching works.</li>
+    <li><span class="tex">t_1=I_oL_r/V_s=0.833</span> µs.</li>
+    <li><span class="tex">t_2-t_1=(\pi+\sin^{-1}0.833)/\omega_0=4.13</span> µs.</li>
+    <li><span class="tex">v_C(t_2)=12\,(1-\cos 4.13)=18.6</span> V, so <span class="tex">t_3-t_2=1.86</span> µs and <span class="tex">t_3=6.82</span> µs. This is less than <span class="tex">T=10</span> µs.</li>
+    <li><span class="tex">V_o=12\cdot 10^5\,(0.417+4.13+1.86)\cdot 10^{-6}=7.69</span> V.</li>
+    </ul>
+    <p>The peak inductor current is <span class="tex">1+12/10=2.2</span> A and the peak capacitor voltage is 24 V. For <span class="tex">V_o=6</span> V at the same current, reduce the frequency to 78 kHz. The highest possible frequency is <span class="tex">1/t_3=147</span> kHz. The angle of the inverse sine is in radians.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t3">W. Hart., Power Electronics, Ch.9</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zvs.svg" alt="Resonant Switch Converter: Zero Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Now <span class="tex">C_r</span> sits across the switch, together with the antiparallel diode <span class="tex">D_s</span>. The voltage across the switch is <span class="tex">v_C</span>, and a capacitor voltage cannot jump. When the switch opens, its voltage therefore rises slowly while its current is already zero: a soft turn-off.</p>
+    <p>The resonance then brings <span class="tex">v_C</span> back to zero. <span class="tex">D_s</span> conducts and holds it there while the switch closes: a soft turn-on. In a real MOSFET, <span class="tex">D_s</span> is the body diode, and the output capacitance is a part of <span class="tex">C_r</span>. Parasitic elements become useful. The output filter is again replaced by <span class="tex">I_o</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t &lt; 0">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t &lt; 0</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zvs_mode4.svg" alt="Operating Mode: t &lt; 0" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">D1 off, switch ON, <span class="tex">i_{L} = I_o</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch is closed and carries the full load current, <span class="tex">i_L=I_o</span>. The current is constant, so <span class="tex">v_L=0</span>, and the switch shorts <span class="tex">C_r</span>, so <span class="tex">v_C=0</span>. The voltage at the diode is <span class="tex">v_x=V_s</span>. The diode <span class="tex">D_1</span> is reverse biased and off. Power flows directly from the source to the load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: 0 &lt; t &lt; t_1">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">0 &lt; t &lt; t_1</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zvs_mode1.svg" alt="Operating Mode: 0 &lt; t &lt; t_1" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Switch opened, <span class="tex">v_C</span> start charging linearly</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch opens at <span class="tex">t=0</span>. <span class="tex">I_o</span> cannot stop, because <span class="tex">L_r</span> and <span class="tex">L_o</span> carry it, so it moves into <span class="tex">C_r</span>. A constant current charges a capacitor linearly:
+    <span class="tex d">v_C=\frac{I_o}{C_r}t</span>
+    The switch voltage starts from zero, so the turn-off is soft. A larger <span class="tex">C_r</span> makes it softer.</p>
+    <p>At the same time <span class="tex">v_x=V_s-v_C</span> falls. At <span class="tex">t_1=V_sC_r/I_o</span> it reaches zero and <span class="tex">D_1</span> starts to conduct.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/zvs_waveform.svg" alt="Resonant Switch Converter: Zero Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Look at the first interval, from 0 to <span class="tex">t_1</span>. The voltage <span class="tex">v_C</span> rises in a straight line from 0 to <span class="tex">V_s</span>. The current <span class="tex">i_L</span> is still <span class="tex">I_o</span>. The voltage <span class="tex">v_x</span> falls in a straight line from <span class="tex">V_s</span> to 0. The bar at the bottom shows that the switch has just opened.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_1 &lt; t &lt; t_2">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_1 &lt; t &lt; t_2</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zvs_mode2.svg" alt="Operating Mode: t_1 &lt; t &lt; t_2" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">When <span class="tex">v_C = V_s</span>, the diode (D1) is forward biased</p>
+      <p class="t2" data-step="1">LC resonant circuit start oscillating,</p>
+      <p class="t2" data-step="1">When <span class="tex">v_C = 0</span>, the diode (Ds) turns on to carry iL. (which is negative)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">t_1</span> the diode <span class="tex">D_1</span> turns on and holds <span class="tex">v_x=0</span>. It separates the load from the resonant circuit: <span class="tex">D_1</span> carries <span class="tex">I_o-i_L</span>, and <span class="tex">V_s</span>, <span class="tex">C_r</span> and <span class="tex">L_r</span> form a closed loop. It starts with <span class="tex">v_C=V_s</span> and <span class="tex">i_L=I_o</span>, so
+    <span class="tex d">v_C=V_s+I_oZ_0\sin\omega_0(t-t_1),\qquad i_L=I_o\cos\omega_0(t-t_1)</span></p>
+    <p>The peak voltage on the switch is <span class="tex">V_s+I_oZ_0</span>. The capacitor then discharges and <span class="tex">i_L</span> becomes negative. At <span class="tex">t_2</span> the voltage <span class="tex">v_C</span> reaches zero. It would go negative, but <span class="tex">D_s</span> turns on and takes over the negative <span class="tex">i_L</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/zvs_waveform.svg" alt="Resonant Switch Converter: Zero Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the second interval <span class="tex">v_C</span> is a sine half-wave on top of <span class="tex">V_s</span>. Its amplitude is <span class="tex">I_oZ_0</span>. It returns to zero only if <span class="tex">I_oZ_0\ge V_s</span>. This is the condition for zero-voltage switching. A light load therefore loses it, the opposite of the zero-current circuit, which loses it at heavy load.</p>
+    <p>The current <span class="tex">i_L</span> is a cosine that swings from <span class="tex">+I_o</span> to <span class="tex">-I_o</span>. At <span class="tex">t_2</span> it is negative and flows back to the source through <span class="tex">D_s</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Operating Mode: t_2 &lt; t &lt; t_3">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Operating Mode: <span class="tex">t_2 &lt; t &lt; t_3</span></h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zvs_mode3.svg" alt="Operating Mode: t_2 &lt; t &lt; t_3" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2" data-step="1">Ds is ON, <span class="tex">V_{L} = V_s</span>, inductor current increases linearly</p>
+      <p class="t2" data-step="1">Switch should be closed just after Ds turns on (zero voltage switching)</p>
+      <p class="t2" data-step="1">When <span class="tex">i_{L} = I_o</span>, D1 is off, and back to the initial position</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">D_s</span> conducts, so <span class="tex">v_C=0</span>. <span class="tex">D_1</span> still conducts, so <span class="tex">v_x=0</span>. The full source voltage is across <span class="tex">L_r</span>, and <span class="tex">i_L</span> rises linearly with the slope <span class="tex">V_s/L_r</span>, from its negative value through zero up to <span class="tex">I_o</span>.</p>
+    <p>Close the switch while <span class="tex">D_s</span> conducts. Its voltage is then zero and the turn-on costs nothing. The time window ends when <span class="tex">i_L</span> becomes positive. If the switch is still open at that moment, <span class="tex">D_s</span> turns off, <span class="tex">C_r</span> charges again and the chance is lost.</p>
+    <p>At <span class="tex">t_3</span> the current reaches <span class="tex">I_o</span>, <span class="tex">D_1</span> turns off at zero current, and <span class="tex">v_x</span> jumps to <span class="tex">V_s</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Initial Mode: t_3 &lt; t &lt; T">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Initial Mode:  <span class="tex">t_3 &lt; t &lt; T</span></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/zvs_mode4.svg" alt="Initial Mode: t_3 &lt; t &lt; T" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switch carries <span class="tex">I_o</span> and the source feeds the load directly, exactly as before <span class="tex">t=0</span>. The converter stays here until the controller opens the switch at <span class="tex">T</span>. The length of this interval is the control variable.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/zvs_waveform.svg" alt="Resonant Switch Converter: Zero Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Compare the two circuits.</p>
+    <ul>
+    <li>Zero-current: the switch current is a pulse with a fixed on-time, and the diode sees <span class="tex">2V_s</span>.</li>
+    <li>Zero-voltage: the switch voltage is a pulse with a fixed off-time, and the switch sees <span class="tex">V_s+I_oZ_0</span>, which is at least <span class="tex">2V_s</span>.</li>
+    </ul>
+    <p>They are duals: voltage and current, on-time and off-time exchange their roles. The output voltage is the average of the third curve, <span class="tex">v_x</span>, because <span class="tex">L_o</span> has no average voltage in steady state. <span class="tex">v_x</span> equals <span class="tex">V_s</span> only from <span class="tex">t_3</span> to <span class="tex">T</span>, and a small triangle follows after <span class="tex">T</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Zero voltage switching, live">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Zero voltage switching, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a16_resonant_switch.html?embed&amp;kind=zvs" title="Resonant switch converter with zero-voltage switching" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Watch the capacitor branch, the diode <span class="tex">D_s</span> and the switch take over the current from each other. The switch closes shortly after <span class="tex">D_s</span> starts to conduct. Its trajectory in the lower left plot follows the axes.</p>
+    <ul>
+    <li>Move <span class="tex">I_oZ_0/V_s</span> below 1. The voltage <span class="tex">v_C</span> no longer returns to zero and soft switching is lost.</li>
+    <li>Move it up to 3. Soft switching is safe, but the peak voltage grows to <span class="tex">4V_s</span>.</li>
+    <li>Raise <span class="tex">f_s</span>. The shaded area under <span class="tex">v_x</span> shrinks and <span class="tex">V_o</span> falls. This is the opposite of the zero-current circuit.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Output voltage=?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>How large is the output voltage? Two ways lead to the answer: the energy balance used for the zero-current circuit, or the average of <span class="tex">v_x</span>. Here the average is quicker, because <span class="tex">v_x</span> consists of straight lines only. The average voltage across <span class="tex">L_o</span> is zero in steady state, so <span class="tex">V_o</span> is the average of <span class="tex">v_x</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Output voltage = Average of <span class="tex">v_x(t)</span></p>
+      <p class="t2" data-step="1"><span class="tex">v_x(t) = V_s (1-t/t_1 )</span> for <span class="tex">0&lt;t&lt;t_1</span></p>
+      <p class="t2" data-step="2"><span class="tex">v_x(t) = 0</span> for <span class="tex">t_1&lt; t &lt; t_3</span></p>
+      <p class="t2" data-step="3"><span class="tex">v_x(t) = V_s</span> for <span class="tex">t_3 &lt; t &lt;T</span></p>
+      <p class="t2" data-step="4">Calculate the average voltage</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Write <span class="tex">v_x</span> for each interval and integrate over one period.</p>
+    <ul>
+    <li>0 to <span class="tex">t_1</span>: a triangle that falls from <span class="tex">V_s</span> to 0, with the area <span class="tex">V_st_1/2</span>.</li>
+    <li><span class="tex">t_1</span> to <span class="tex">t_3</span>: <span class="tex">D_1</span> conducts, so the area is 0.</li>
+    <li><span class="tex">t_3</span> to <span class="tex">T</span>: a rectangle with the area <span class="tex">V_s(T-t_3)</span>.</li>
+    </ul>
+    <p>Add the areas and divide by <span class="tex">T</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <h3>Output voltage</h3>
+      <p class="t2" data-step="1"><span class="tex">V_o = \dfrac{V_s}{T} [\dfrac{t_1}{2}+(T-t_3)]</span></p>
+      <p class="t3" data-step="2">or</p>
+      <p class="t2" data-step="2"><span class="tex">V_o = V_s [ 1 - f_s (t_3 - \dfrac{t_1}{2})]</span></p>
+      <p class="t2" data-step="3">Output voltage is controlled by varying fs</p>
+      <p class="t2" data-step="3"><span class="tex">V_o &lt; V_s</span>, buck converter</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The average is <span class="tex">V_o=\frac{V_s}{T}\left[\frac{t_1}{2}+T-t_3\right]</span>. With <span class="tex">f_s=1/T</span> it becomes <span class="tex">V_o=V_s\left[1-f_s\left(t_3-\frac{t_1}{2}\right)\right]</span>. The times <span class="tex">t_1</span> and <span class="tex">t_3</span> are fixed by the circuit and the load, so <span class="tex">V_o</span> falls when <span class="tex">f_s</span> rises.</p>
+    <p>A numerical example: <span class="tex">V_s=20</span> V, <span class="tex">L_r=1</span> µH, <span class="tex">C_r=0.047</span> µF, <span class="tex">I_o=5</span> A, <span class="tex">f_s=100</span> kHz.</p>
+    <ul>
+    <li><span class="tex">Z_0=4.61</span> Ω and <span class="tex">\omega_0=4.61\cdot10^6</span> rad/s. <span class="tex">I_oZ_0=23.1</span> V is above 20 V, so the condition holds.</li>
+    <li><span class="tex">t_1=0.188</span> µs, <span class="tex">t_2-t_1=0.909</span> µs, <span class="tex">i_L(t_2)=-2.49</span> A, <span class="tex">t_3-t_2=0.374</span> µs, so <span class="tex">t_3=1.47</span> µs.</li>
+    <li><span class="tex">V_o=20\,[1-0.1\,(1.47-0.094)]=17.2</span> V.</li>
+    <li>The peak switch voltage is <span class="tex">20+23.1=43.1</span> V.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Switch Converter: Zero Voltage Switching">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Switch Converter: Zero Voltage Switching</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Output voltage is controlled by varying fs</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/zvs_output_voltage.svg" alt="Resonant Switch Converter: Zero Voltage Switching" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>All curves start at 1: at a very low frequency the switch is almost always closed. They fall with <span class="tex">f_s</span> because each cycle removes a fixed part of the voltage. The parameter is again <span class="tex">r=R_L/Z_0</span>, and now a small <span class="tex">r</span>, a heavy load, allows the wide range.</p>
+    <p>Each curve ends where <span class="tex">V_o/V_s=r</span>. At that point <span class="tex">I_oZ_0=V_s</span>, and for a smaller current zero-voltage switching is impossible. For <span class="tex">r=0.5</span> the range is only 0.5 to 1. This is why the simple circuit suits a narrow range of loads.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Inverter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Inverter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/series_resonant_inverter.svg" alt="Series Resonant Inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>We now move from a resonant switch to a resonant load. A full bridge applies a square wave <span class="tex">\pm V_{dc}</span> to a series circuit of <span class="tex">L</span>, <span class="tex">C</span> and the load resistance. The two diagonal switch pairs conduct in turn for half a period each. The antiparallel diodes carry the current whenever it does not have the sign of the voltage.</p>
+    <p><span class="tex">L</span> and <span class="tex">C</span> act as a band-pass filter. If the switching frequency is near <span class="tex">\omega_0</span>, the current is almost a pure sine wave, even though the voltage is square.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Inverter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Inverter</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/series_resonant_inverter.svg" alt="Series Resonant Inverter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The square wave has the fundamental amplitude <span class="tex">4V_{dc}/\pi</span> and odd harmonics <span class="tex">1/3, 1/5, \dots</span> Near resonance the tank passes the fundamental and blocks the rest, so the phasor analysis of the next slide is accurate.</p>
+    <p>The choice of frequency decides the type of switching:</p>
+    <ul>
+    <li><span class="tex">f_s&lt;f_0</span>: the load is capacitive and the current leads. It has already reversed when the switches open, so they turn off at zero current.</li>
+    <li><span class="tex">f_s&gt;f_0</span>: the load is inductive and the current lags. The diode conducts before its switch turns on, so the switches turn on at zero voltage.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Inverter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/series_resonant_equivalent.svg" alt="Series Resonant Inverter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Phasor equivalent circuit</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Keep only the fundamental and use phasors. The resistor forms a voltage divider with the two reactances:
+    <span class="tex d">\frac{V_o}{V_i}=\frac{R}{\sqrt{R^2+\left(\omega L-\frac{1}{\omega C}\right)^2}}</span>
+    With <span class="tex">Q=\omega_0L/R</span> this becomes
+    <span class="tex d">\frac{V_o}{V_i}=\frac{1}{\sqrt{1+Q^2\left(\frac{\omega}{\omega_0}-\frac{\omega_0}{\omega}\right)^2}}</span>
+    The divider can never give more than 1, so the series resonant inverter cannot raise the voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Inverter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Inverter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/series_resonant_frequency.svg" alt="Series Resonant Inverter" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Frequency Response</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At <span class="tex">\omega_s=\omega_0</span> the reactances cancel and the full input voltage reaches the load for every <span class="tex">Q</span>. Away from resonance the output falls, and it falls faster for a high <span class="tex">Q</span>. At twice the resonant frequency the ratio is 0.55 for <span class="tex">Q=1</span>, 0.32 for <span class="tex">Q=2</span>, 0.22 for <span class="tex">Q=3</span> and 0.07 for <span class="tex">Q=10</span>.</p>
+    <ul>
+    <li>A high <span class="tex">Q</span>, a heavy load, gives good control with a small change of frequency and a clean sine wave. The voltage on <span class="tex">C</span> is then about <span class="tex">Q</span> times the input.</li>
+    <li>A low <span class="tex">Q</span>, a light load, makes the curve flat. The output can hardly be reduced any more. No-load operation cannot be controlled by frequency.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Add a diode rectifier to the output of the series resonant inverter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/series_resonant_converter.svg" alt="Series Resonant Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Rectify the resonant current and filter it, and the inverter becomes a dc-dc converter. A half bridge is used here: two capacitors split <span class="tex">V_d</span>, so point A moves between <span class="tex">+V_d/2</span> and <span class="tex">-V_d/2</span> relative to B.</p>
+    <p>The load is in series with the tank through the diode bridge, so the bridge delivers <span class="tex">|i_L|</span>, and <span class="tex">C_f</span> smooths it. Three properties follow:</p>
+    <ul>
+    <li>The output capacitor alone is enough. No output inductor is needed.</li>
+    <li>The converter behaves like a current source and survives an output short circuit when it operates away from resonance.</li>
+    <li>A transformer between tank and rectifier can add isolation and another voltage ratio.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Variations of the Resonant Converters">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Variations of the Resonant Converters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">LLC Resonant Converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="https://e2e.ti.com/resized-image/__size/550x0/__key/communityserver-blogs-components-weblogfiles/00-00-00-03-59/2045.blog-pic1.jpg" alt="Variations of the Resonant Converters" style="--w:1120px"><a class="credit" href="https://e2e.ti.com/resized-image/__size/550x0/__key/communityserver-blogs-components-weblogfiles/00-00-00-03-59/2045.blog-pic1.jpg" target="_blank" rel="noopener">e2e.ti.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The LLC converter uses three resonant elements: <span class="tex">C_r</span>, <span class="tex">L_r</span> and the magnetising inductance <span class="tex">L_m</span> of the transformer. <span class="tex">L_r</span> can be the leakage inductance, so one transformer supplies both inductors.</p>
+    <ul>
+    <li>Near <span class="tex">f_r=1/(2\pi\sqrt{L_rC_r})</span> the gain hardly depends on the load.</li>
+    <li>Below <span class="tex">f_r</span>, <span class="tex">L_m</span> joins the resonance and the converter can step up. The series converter cannot do this.</li>
+    <li>The magnetising current gives the MOSFETs zero-voltage turn-on, even at no load.</li>
+    <li>At and below <span class="tex">f_r</span> the output diodes turn off at zero current.</li>
+    </ul>
+    <p>It is a common choice for isolated power supplies where the voltage range is narrow.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Converter (Wireless Power Transfer)">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Converter (Wireless Power Transfer)</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><a href="https://www.wirelesspowerconsortium.com/qi/" target="_blank" rel="noopener">Qi Wireless Charging</a></p>
+      <p class="t2"><a href="https://www.nxp.com/design/designs/automotive-multi-coil-wireless-charging-transmitter:RDWCT-15WTXAUTO" target="_blank" rel="noopener">Multi-Coil Wireless Charger</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://www.mouser.com.tr/images/marketingid/2012/img/115867879_WurthElectronics_QiWirelessPowerChargingCoils1.png" alt="Resonant Converter (Wireless Power Transfer)" style="--w:1140px"><a class="credit" href="https://www.mouser.com.tr/images/marketingid/2012/img/115867879_WurthElectronics_QiWirelessPowerChargingCoils1.png" target="_blank" rel="noopener">mouser.com.tr</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two coils face each other across an air gap and form a transformer with weak coupling. A large part of the flux does not link the second coil, so the leakage reactance is high and would block the power. A resonant capacitor on each side cancels this reactance.</p>
+    <p>Qi is the common standard for charging phones. The links lead to the standard and to a charger with several coils, which selects the coil under the device so that the position matters less.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Converter (Wireless Power Transfer)">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Converter (Wireless Power Transfer)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://assets.newatlas.com/dims4/default/b600a66/2147483647/strip/true/crop/1620x1080+0+0/resize/1200x800!/format/webp/quality/90/?url=http%3A%2F%2Fnewatlas-brightspot.s3.amazonaws.com%2Farchive%2Fbmw-wireless-charging-2.jpg" alt="Resonant Converter (Wireless Power Transfer)" style="--w:100%"><a class="credit" href="https://assets.newatlas.com/dims4/default/b600a66/2147483647/strip/true/crop/1620x1080+0+0/resize/1200x800!/format/webp/quality/90/?url=http%3A%2F%2Fnewatlas-brightspot.s3.amazonaws.com%2Farchive%2Fbmw-wireless-charging-2.jpg" target="_blank" rel="noopener">assets.newatlas.com</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://newatlas.com/bmw-wireless-charging/54792/" target="_blank" rel="noopener">BMW Electric Car Charger</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same principle charges an electric car. A pad on the ground holds the transmitter coil and a second coil sits under the car. No plug is needed, which also removes wear and wet contacts.</p>
+    <p>The air gap is several centimetres and the alignment changes with every parking manoeuvre. Coupling and resonance therefore change, and the converter must adapt its frequency or voltage. The designers must also limit the stray field and detect metal objects on the pad.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Resonant Converter (Wireless Power Transfer)">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Resonant Converter (Wireless Power Transfer)</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/wireless_resonant.svg" alt="Resonant Converter (Wireless Power Transfer)" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><a href="https://www.nxp.com/design/designs/automotive-multi-coil-wireless-charging-transmitter:RDWCT-15WTXAUTO" target="_blank" rel="noopener">Linearization and Control of Series-Series WPT</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Read the circuit from left to right: a dc source, a MOSFET full bridge, the series capacitor <span class="tex">C_p</span>, the coupled coils with mutual inductance <span class="tex">M</span>, the series capacitor <span class="tex">C_s</span>, a diode bridge and the output filter. One capacitor in series on each side is called series-series compensation.</p>
+    <p>Both sides are tuned to the same frequency:
+    <span class="tex d">\omega_0=\frac{1}{\sqrt{L_pC_p}}=\frac{1}{\sqrt{L_sC_s}}</span>
+    At this frequency the self-reactances cancel, and only the voltages induced through <span class="tex">M</span> remain. The secondary current is then set by the primary voltage, <span class="tex">I_s=V_p/(\omega_0M)</span>, so the output acts like a current source. No wire crosses the gap, so the output voltage and current are sent back to the controller by radio.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Various Configurations">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Various Configurations</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2"><a href="https://www.mdpi.com/1996-1073/10/7/894/htm" target="_blank" rel="noopener">For curious students: Overview of resonant circuits</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/resonant_types.png" alt="Various Configurations" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The four circuits share the same resonant tank and receiver and differ in the inverter.</p>
+    <ul>
+    <li><strong>(a)</strong> Class D half bridge: two switches, output <span class="tex">\pm V_{DC}/2</span> around the average.</li>
+    <li><strong>(b)</strong> Class D full bridge: four switches, twice the voltage and up to four times the power.</li>
+    <li><strong>(c)</strong> Class DE: a half bridge with capacitors across the switches, for zero-voltage switching.</li>
+    <li><strong>(d)</strong> Class EF<span class="tex">_n</span>: one switch only, with an extra resonant branch <span class="tex">L_2</span>, <span class="tex">C_2</span> that lowers the peak switch voltage. It is used at very high frequencies.</li>
+    </ul>
+    <p>The linked paper reviews the options for wireless power transfer.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Dunning-Kruger Effect">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2><a href="https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect" target="_blank" rel="noopener">Dunning-Kruger Effect</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="https://catalogofbias.org/wp-content/uploads/sites/2/2018/03/dk-effect.png" alt="Dunning-Kruger Effect" style="--w:1425px"><a class="credit" href="https://catalogofbias.org/wp-content/uploads/sites/2/2018/03/dk-effect.png" target="_blank" rel="noopener">catalogofbias.org</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A light ending for the course. People who know very little of a subject often overestimate their skill, because they cannot yet see what they are missing. With experience comes doubt, and confidence returns later on firmer ground.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Dunning-Kruger Effect">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2><a href="https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect" target="_blank" rel="noopener">Dunning-Kruger Effect</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://agilecoffee.com/wp-content/uploads/2016/12/14-dunning-kruger-1024x753.jpg" alt="Dunning-Kruger Effect" style="--w:100%"><a class="credit" href="http://agilecoffee.com/wp-content/uploads/2016/12/14-dunning-kruger-1024x753.jpg" target="_blank" rel="noopener">agilecoffee.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The same curve with the thoughts of the learner along it. The low point in the middle is not failure. It is the moment when you see how large the subject is.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Dunning-Kruger Effect">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2><a href="https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect" target="_blank" rel="noopener">Dunning-Kruger Effect</a></h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://i.imgur.com/XjYPMYr.jpg?1" alt="Dunning-Kruger Effect" style="--w:1102px"><a class="credit" href="https://i.imgur.com/XjYPMYr.jpg?1" target="_blank" rel="noopener">i.imgur.com</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Popular drawings of this curve use invented labels and scales. The original study measured something more modest: the weakest group overestimated its results the most. Use the picture as a reminder to check your own work, by simulation, measurement and review, before you trust it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Education in EEE">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Education in EEE</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2"><a href="https://www.youtube.com/playlist?list=PLI9c5vj6NMoJ5Afawulb9TckBB7O7r2Xn" target="_blank" rel="noopener">ODTÜ Elektrik size neler kattı?</a></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The link opens a playlist in Turkish. Its title means &quot;What did ODTÜ Electrical add to you?&quot;</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="The End">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>The End</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="https://preciesmark.nl/wp-content/uploads/2016/02/theend-720x340.jpg" alt="The End" style="--w:1368px"><a class="credit" href="https://preciesmark.nl/wp-content/uploads/2016/02/theend-720x340.jpg" target="_blank" rel="noopener">preciesmark.nl</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The main part of the lecture ends here. The slides that follow are extra material on the alternative zero-current circuit, the series resonant converter in detail, and other topologies.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Extras">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Extras</h2></div></div>
+  <div class="body l-text"></div>
+  <aside class="notes">
+    <p>The extra slides follow the book of Mohan. They answer one question: what happens in the series resonant converter below, just under and above the resonant frequency?</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Alternative ZCS Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Alternative ZCS Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Mohan Section 9.5</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/zcs_mohan.svg" alt="Alternative ZCS Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Here <span class="tex">C_r</span> is in parallel with the switch and <span class="tex">L_r</span> together, instead of across the freewheeling diode. The operation is almost the same.</p>
+    <p>While the diode freewheels, <span class="tex">C_r</span> is charged to <span class="tex">V_d</span>. After turn-on, <span class="tex">i_L</span> rises linearly to <span class="tex">I_o</span>. The diode turns off, and <span class="tex">L_r</span> and <span class="tex">C_r</span> resonate round the closed switch. The current is again <span class="tex">I_o+(V_d/Z_0)\sin\omega_0(t-t_1)</span>, and it returns to zero if <span class="tex">V_d/Z_0&gt;I_o</span>. For the ac part, the positions of <span class="tex">C_r</span> are equivalent, because the constant source <span class="tex">V_d</span> is a short circuit for changes. Here <span class="tex">C_r</span> also needs a lower voltage rating: it swings between <span class="tex">+V_d</span> and <span class="tex">-V_d</span> instead of 0 and <span class="tex">2V_d</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Add a diode rectifier to the output of the series resonant inverter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/series_resonant_converter.svg" alt="Series Resonant Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Name the four devices of the half bridge: <span class="tex">T_+</span> with <span class="tex">D_+</span>, and <span class="tex">T_-</span> with <span class="tex">D_-</span>. If either <span class="tex">T_+</span> or <span class="tex">D_+</span> conducts, <span class="tex">v_{AB}=+V_d/2</span>. If <span class="tex">T_-</span> or <span class="tex">D_-</span> conducts, <span class="tex">v_{AB}=-V_d/2</span>.</p>
+    <p>The sign of <span class="tex">i_L</span> decides which device of the pair carries the current. Positive <span class="tex">i_L</span> flows through <span class="tex">T_+</span> or <span class="tex">D_-</span>, negative <span class="tex">i_L</span> through <span class="tex">T_-</span> or <span class="tex">D_+</span>. The output bridge follows the sign of the current too: <span class="tex">v_{B'B}=+V_o</span> for <span class="tex">i_L&gt;0</span> and <span class="tex">-V_o</span> for <span class="tex">i_L&lt;0</span>. In a diode, the current always works against the voltage of the source, so energy returns to the input.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2" data-step="1">Simplified Equivalent Circuit</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/series_resonant_converter2.svg" alt="Series Resonant Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both sides are ideal voltage sources in every interval, so the circuit reduces to <span class="tex">L_r</span> and <span class="tex">C_r</span> between two constant sources. The voltage that drives the tank is <span class="tex">v_{AB}-v_{B'B}</span>, and there are four cases:</p>
+    <ul>
+    <li><span class="tex">T_+</span>: <span class="tex">\frac{V_d}{2}-V_o</span></li>
+    <li><span class="tex">D_+</span>: <span class="tex">\frac{V_d}{2}+V_o</span></li>
+    <li><span class="tex">T_-</span>: <span class="tex">-\frac{V_d}{2}+V_o</span></li>
+    <li><span class="tex">D_-</span>: <span class="tex">-\frac{V_d}{2}-V_o</span></li>
+    </ul>
+    <p>In each case <span class="tex">v_c</span> and <span class="tex">i_L</span> are parts of a sine wave of frequency <span class="tex">\omega_0</span> around this voltage. The diodes drive the current to zero faster than the transistors build it up, because their voltage is larger.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Continuous Conduction Mode  with <span class="tex">\omega_s &gt; \omega_0</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/series_resonant1.svg" alt="Series Resonant Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The switching frequency is above resonance, so the current lags <span class="tex">v_{AB}</span>. The order is <span class="tex">T_+</span>, <span class="tex">D_-</span>, <span class="tex">T_-</span>, <span class="tex">D_+</span>.</p>
+    <p><span class="tex">T_+</span> carries the rising current. At <span class="tex">\omega_0t_1</span> it is forced to turn off, long before the current is zero. The current cannot stop, so it moves to the diode <span class="tex">D_-</span> of the other switch. While <span class="tex">D_-</span> conducts, the voltage across <span class="tex">T_-</span> is zero, and <span class="tex">T_-</span> receives its gate signal. At <span class="tex">\omega_0t_2</span> the current reverses and <span class="tex">T_-</span> takes over smoothly.</p>
+    <p>The small circuits show the sources and the direction of <span class="tex">i_L</span> in each interval.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Continuous Conduction Mode  with <span class="tex">\omega_s &gt; \omega_0</span></p>
+      <ul><li class="t2"> iL is approximately sinusoidal </li>
+        <li class="t2"> Switches turn on at zero voltage (no turn-on losses) </li>
+        <li class="t2"> but they turn-off at non-zero current (turn-off losses exist) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>The current is almost sinusoidal, because the tank blocks the harmonics of the square wave.</li>
+    <li>Turn-on: the antiparallel diode conducts first, so the transistor turns on at zero voltage and zero current. The diodes turn off naturally at a zero crossing with a low <span class="tex">di/dt</span>, so slow diodes are good enough.</li>
+    <li>Turn-off: the transistor interrupts a current close to the peak. A small capacitor directly across each switch solves this. It slows the voltage rise, and because the turn-on is at zero voltage, its energy is not lost.</li>
+    </ul>
+    <p>This is the preferred mode for MOSFETs and high frequencies. A higher <span class="tex">f_s</span> reduces the power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Continuous Conduction Mode  with <span class="tex">\omega_0/2 &lt; \omega_s &lt; \omega_0</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/series_resonant2.svg" alt="Series Resonant Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Below resonance the current leads <span class="tex">v_{AB}</span>. The order is <span class="tex">T_+</span>, <span class="tex">D_+</span>, <span class="tex">T_-</span>, <span class="tex">D_-</span>.</p>
+    <p>At <span class="tex">\omega_0t_0</span> the transistor <span class="tex">T_+</span> turns on while <span class="tex">D_-</span> still carries a positive current. It takes this current over at once, so it starts at a finite current with the full voltage <span class="tex">V_d</span> across it. At <span class="tex">\omega_0t_1</span> the current passes through zero and <span class="tex">T_+</span> turns off by itself. <span class="tex">D_+</span> carries the negative half until <span class="tex">T_-</span> is turned on at <span class="tex">\omega_0t_2</span>.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Continuous Conduction Mode  with <span class="tex">\omega_0/2 &lt; \omega_s &lt; \omega_0</span></p>
+      <ul><li class="t2"> T+ conducts less than 180 degrees </li>
+        <li class="t2"> Switches turn on with finite voltage (turn-on losses exist) </li>
+        <li class="t2"> Switches turn-off with zero current (no turn-off losses) </li>
+        <li class="t2"> Turn-off occurs naturally, so thyristors can be used </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li><span class="tex">T_+</span> conducts for less than 180° of the resonant cycle, because it starts at a finite current.</li>
+    <li>Turn-on loss: the transistor takes over the current of the opposite diode at full voltage and also carries the reverse recovery current of that diode. Fast diodes are necessary.</li>
+    <li>Turn-off is free: the current reverses through the antiparallel diode, which also puts a small reverse voltage on the switch. A thyristor can recover in this time, so thyristors work here at high power and moderate frequency.</li>
+    </ul>
+    <p>In this mode a higher <span class="tex">f_s</span> increases the power.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Discontinuous Conduction Mode  with <span class="tex">\omega_s &lt; \omega_0/2</span></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/series_resonant3.svg" alt="Series Resonant Converter" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Below half the resonant frequency there is time for a complete resonant cycle. <span class="tex">T_+</span> conducts exactly 180° and <span class="tex">D_+</span> the next 180°. Then the current is zero, and nothing conducts until <span class="tex">T_-</span> starts the next half period.</p>
+    <p>Follow the capacitor voltage. It starts at <span class="tex">-2V_o</span> and rises by <span class="tex">2\left(\frac{V_d}{2}-V_o+2V_o\right)</span> to <span class="tex">V_d</span> at <span class="tex">\omega_0t_1</span>. Then it falls back to <span class="tex">+2V_o</span> at <span class="tex">\omega_0t_2</span>. It rests there, because <span class="tex">2V_o</span> is smaller than <span class="tex">\frac{V_d}{2}+V_o</span> as long as <span class="tex">V_o&lt;V_d/2</span>, so no diode can conduct. The start of the next half period is therefore the mirror image of the first one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Resonant Converter">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series Resonant Converter</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">Discontinuous Conduction Mode  with <span class="tex">\omega_s &lt; \omega_0/2</span></p>
+      <ul><li class="t2"> iL is zero for some time (discontinuous conduction) </li>
+        <li class="t2"> Switches turn on at zero current, with finite voltage </li>
+        <li class="t2"> Switches turn-off naturally with zero current (no turn-off losses) </li>
+        <li class="t2"> Thyristors can be used </li>
+        <li class="t2"> Disadvantage: Relatively large peak current in the circuit </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <ul>
+    <li>The switches turn on at zero current, because <span class="tex">L_r</span> limits the rise. The voltage across them is finite, so only their own capacitance causes loss.</li>
+    <li>They turn off at zero current and zero voltage.</li>
+    <li>Both transitions are soft, but the peak current is <span class="tex">\left(\frac{V_d}{2}+V_o\right)/Z_0</span>, large compared with the average, so the conduction loss is high.</li>
+    </ul>
+    <p>The average output current is
+    <span class="tex d">I_o=\frac{2V_d}{\pi Z_0}\,\frac{f_s}{f_0}</span>
+    <span class="tex">V_o</span> does not appear in it. The converter is a current source that <span class="tex">f_s</span> controls linearly, which gives protection against short circuits without extra effort.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series resonant converter, live">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Series resonant converter, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a16_series_resonant.html?embed" title="Series resonant converter" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Move <span class="tex">f_s/f_0</span> through the three regions and watch the row of conducting devices.</p>
+    <ul>
+    <li>1.25: each transistor is preceded by its own diode, so it turns on at zero voltage.</li>
+    <li>0.8: each transistor is followed by its own diode, so it turns off at zero current.</li>
+    <li>0.42: pauses appear between the half periods.</li>
+    </ul>
+    <p>The lower left plot shows <span class="tex">i_L</span> against <span class="tex">v_C</span>. Each interval is a part of a circle, stretched by the scales. The current is highest close to <span class="tex">f_0</span>. With <span class="tex">f_s</span> exactly at resonance and no losses, the current would have no limit, so the page skips this point.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Variations of the Resonant Converters">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Variations of the Resonant Converters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t2">Parallel Resonant Converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/parallel_resonant.svg" alt="Variations of the Resonant Converters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the parallel resonant converter the rectifier takes its input from the voltage across <span class="tex">C_r</span>, not from the current of the tank. An output inductor <span class="tex">L_o</span> is therefore necessary, because a voltage source cannot feed a capacitor directly.</p>
+    <ul>
+    <li>The output can be higher than the input, because the voltage on <span class="tex">C_r</span> can exceed the source at resonance.</li>
+    <li>It can be controlled at no load, which the series converter cannot do.</li>
+    <li>The disadvantage: the resonant current hardly falls at light load, so the efficiency is poor there.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Variations of the Resonant Converters">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Variations of the Resonant Converters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">Resonant DC Link Converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/resonant_dc_link_converter.svg" alt="Variations of the Resonant Converters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><span class="tex">L_r</span> and <span class="tex">C_r</span> stand between the dc source and the inverter, and <span class="tex">I_o</span> represents the inverter. Close the switch for a moment: <span class="tex">i_L</span> rises above <span class="tex">I_o</span>. Open it: <span class="tex">v_C</span> rises, swings up to about <span class="tex">2V_s</span> and returns to zero, where the diode stops it.</p>
+    <p>The link voltage thus consists of pulses that reach zero in every cycle. <span class="tex">R</span> is the loss resistance. The extra current stored before the switch opens must cover this loss, otherwise <span class="tex">v_C</span> would not return to zero.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Variations of the Resonant Converters">
+  <div class="sh"><div><div class="kicker"><b>Resonant Converters</b></div><h2>Variations of the Resonant Converters</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t2">3-Phase Resonant DC Link Converter</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/3ph_resonant_dc_link_converter.svg" alt="Variations of the Resonant Converters" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The three-phase inverter supplies the switch itself. To short the link, it closes both switches of a leg while <span class="tex">v_d</span> is zero. All six switches change state only at these zeros, so they have zero-voltage switching with one small resonant circuit for the whole inverter.</p>
+    <p>There are two costs. The link voltage peaks at about twice <span class="tex">V_d'</span> or more, so the devices need a higher voltage rating unless a clamp circuit is added. The switching instants are tied to the zeros of the link, so ordinary pulse-width modulation is impossible: the output consists of whole link pulses.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE464 · Resonant Converters</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee464_resonant_converters.html">keysan.me/presentations/ee464_resonant_converters.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE464 Static Power Conversion-II</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

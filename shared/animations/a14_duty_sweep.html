@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the transfer function means: a small sine on the duty cycle</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// Forward converter of Mohan 10-1: Tp = Vd (1 + s rC C) / (1 + 2 xi s/w0 + (s/w0)^2)
+const TAU = 2 * Math.PI, Vd = 8, D = .625, dd = .05, w0 = 1e4, xi = .425, D2 = 180 / Math.PI;
+const Tp = (w, wz) => { const a = 1 - (w / w0) ** 2, b = 2 * xi * w / w0, n = wz ? w / wz : 0; return { m: Vd * Math.hypot(1, n) / Math.hypot(a, b), p: Math.atan(n) - Math.atan2(b, a) }; };
+Anim({
+  w: 1000, h: 440, speed: 1,
+  controls: { x: ['Frequency of the sine, log ω', 3, 5.6, .02, 3.6, ''], esr: { label: 'Capacitor', options: { y: 'with r<sub>C</sub>', n: 'ideal' }, value: 'y' } },
+  draw(g, t, p) {
+    const { C } = g, w = 10 ** p.x, wz = p.esr === 'y' ? 5e4 : 0, H = Tp(w, wz), T = 2 * TAU, th = (u) => u, now = (1.6 * t) % T;
+    const a = g.axes(75, 34, 410, 90, [0, T], [.5, .75], '', ''), b = g.axes(75, 172, 410, 60, [0, T], [0, 1.15], '', ''), c = g.axes(75, 282, 410, 130, [0, T], [4.2, 5.8], '', '');
+    g.text('duty cycle d', 85, 14, { size: 18, color: C.red }); g.text('v_x of the switch, average = d V_d (far fewer pulses than in reality)', 85, 152, { size: 16 }); g.text('output voltage v_o', 85, 260, { size: 18, color: C.blue });
+    g.line([a.at(0, D), a.at(T, D)], C.grey, 1.2, [5, 5]); g.text('0.625', 67, a.Y(D), { size: 15, align: 'right' }); g.line([c.at(0, 5), c.at(T, 5)], C.grey, 1.2, [5, 5]); g.text('5 V', 67, c.Y(5), { size: 15, align: 'right' }); g.text('8 V', 67, b.Y(1), { size: 15, align: 'right' });
+    a.plot((u) => D + dd * Math.sin(u), C.red); c.plot((u) => 5 + dd * H.m * Math.sin(u + H.p), C.blue, 3);
+    const q = [b.at(0, 0)], n = 32; for (let i = 0; i < n; i++) { const u0 = i * T / n, u1 = u0 + (D + 3 * dd * Math.sin(u0 + T / n / 2)) * T / n; q.push(b.at(u0, 0), b.at(u0, 1), b.at(u1, 1), b.at(u1, 0)); } q.push(b.at(T, 0)); g.line(q, C.ink, 1.6);
+    for (const v of [a, b, c]) v.cursor(now); a.dot(now, D + dd * Math.sin(now), C.red); c.dot(now, 5 + dd * H.m * Math.sin(now + H.p), C.blue);
+    const lx = 610, lw = 350, X = (e) => lx + (e - 3) / 3 * lw, grid = (y, h, v0, v1, st, name) => { const Y = (v) => y + h - (v - v0) / (v1 - v0) * h; for (let v = v0; v <= v1; v += st) { g.line([[lx, Y(v)], [lx + lw, Y(v)]], C.soft, 1.2); g.text(String(v).replace('-', '−'), lx - 8, Y(v), { size: 15, align: 'right' }); } g.line([[lx, y], [lx, y + h], [lx + lw, y + h]], C.ink, 1.4); g.text(name, lx, y - 14, { size: 17 }); return Y; };
+    const Ya = grid(34, 150, -40, 30, 10, 'Gain in dB'), Yb = grid(236, 160, -180, 0, 30, 'Phase in degrees'), A = [], B = [];
+    for (let i = 0; i <= 240; i++) { const e = 3 + 3 * i / 240, z = Tp(10 ** e, wz), m = 20 * Math.log10(z.m); if (m >= -40) A.push([X(e), Ya(m)]); B.push([X(e), Yb(z.p * D2)]); }
+    g.line(A, C.blue, 3); g.line(B, C.red, 3); [3, 4, 5, 6].forEach((e) => { g.text('10', X(e) - 3, 414, { size: 15, align: 'center' }); g.text(e, X(e) + 9, 407, { size: 11, align: 'center' }); }); g.text('ω', lx + lw + 20, 414, { size: 17, math: true });
+    const m = 20 * Math.log10(H.m); g.line([[X(p.x), 34], [X(p.x), 396]], C.grey, 1.3, [5, 5]); g.circle(X(p.x), Ya(m), 7, C.blue, '#fff', 2); g.circle(X(p.x), Yb(H.p * D2), 7, C.red, '#fff', 2);
+  },
+  info: (p) => { const w = 10 ** p.x, H = Tp(w, p.esr === 'y' ? 5e4 : 0); return `ω = <b>${Math.round(w).toLocaleString('en')} rad/s</b> (${(w / TAU / 1000).toFixed(2)} kHz): duty ±0.05 gives v<sub>o</sub> ±<b>${(dd * H.m).toFixed(3)} V</b>, so |T<sub>p</sub>| = ${H.m.toFixed(2)} = <b>${(20 * Math.log10(H.m)).toFixed(1).replace('-', '−')} dB</b>; the output lags by <b>${(-H.p * D2).toFixed(0)}°</b>.`; },
+});
+</script>
+</body>
+</html>

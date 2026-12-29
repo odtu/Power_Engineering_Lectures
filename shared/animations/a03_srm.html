@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switched reluctance motor: phases follow the rotor</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const D = Math.PI / 180, col = ['#cf0a2c', '#d97706', '#1f4e9c'], al = [0, 60, 120], mod = (x, m) => ((x % m) + m) % m;
+const rel = (k, th) => mod(th - al[k] + 45, 90) - 45;                    // angle of the nearest rotor pole after alignment with phase k, -45 … 45 degrees
+const on = (k, th, off) => { const r = mod(rel(k, th) + off + 30, 90); return r < 30; };   // each phase conducts 30 degrees and ends `off` degrees before alignment
+const L = (k, th) => .55 + .45 * Math.cos(4 * rel(k, th) * D), T = (k, th) => -Math.sin(4 * rel(k, th) * D);   // T ~ ½ i² dL/dθ at constant current
+Anim({
+  w: 1000, h: 430, controls: { v: ['Speed', 0, 60, 1, 22, ' °/s'], off: ['Switch off before alignment', -25, 25, 1, 5, '°'], m: { label: 'Phases', options: { all: 'Follow the rotor', one: 'Only one fed' }, value: 'all' } },
+  draw(g, t, p) {
+    const { C } = g, cx = 225, cy = 215; this.th = (this.th || 0) + Math.max(0, Math.min(.1, t - (this.l || 0))) * p.v; this.l = t; const th = this.th, act = [0, 1, 2].filter((k) => p.m === 'all' ? on(k, th, p.off) : k === 0);
+    g.circle(cx, cy, 205, C.steel, C.ink); g.circle(cx, cy, 165, '#fff', C.ink);
+    const pole = (a, r0, r1, w0, fill) => { const c = Math.cos(a), s = Math.sin(a), q = (r, v) => [cx + r * c - v * s, cy - r * s - v * c], b = (r) => Math.sqrt(r * r - w0 * w0); g.poly([q(b(r0), -w0), q(b(r1), -w0), q(r1, 0), q(b(r1), w0), q(b(r0), w0), q(r0, 0)], fill, null); g.line([q(b(r0), -w0), q(b(r1), -w0)], C.ink, 1.8); g.line([q(b(r0), w0), q(b(r1), w0)], C.ink, 1.8); return q; };
+    for (let k = 0; k < 6; k++) { const a = k * 60 * D, f = k % 3, hot = act.includes(f), q = pole(a, 103, 167, 26, C.steel); const e = []; for (let u = -26; u <= 26; u += 4) e.push(q(Math.sqrt(103 * 103 - u * u), u)); g.line(e, C.ink, 1.8); for (const s of [-1, 1]) g.poly([q(118, s * 28), q(157, s * 28), q(157, s * 43), q(118, s * 43)], hot ? col[f] : '#e6d9c8', C.ink, 1.2); g.text('ABC'[f] + (k > 2 ? '′' : ''), ...q(186, 0), { align: 'center', size: 20, bold: true, color: hot ? col[f] : C.ink }); }
+    for (let k = 0; k < 4; k++) { const q = pole((th + 90 * k) * D, 40, 98, 25, '#b4bac4'); const e = []; for (let u = -25; u <= 25; u += 5) e.push(q(Math.sqrt(98 * 98 - u * u), u)); g.line(e, C.ink, 1.8); } g.circle(cx, cy, 52, '#b4bac4', null);
+    for (let k = 0; k < 4; k++) g.arc(cx, cy, 52, (th + 90 * k + 29) * D, (th + 90 * k + 61) * D, C.ink, 1.8); g.circle(cx, cy, 14, '#fff', C.ink);
+    for (const k of act) { const a = al[k] * D, r = (al[k] + rel(k, th)) * D, P = (R, u) => [cx + R * Math.cos(u), cy - R * Math.sin(u)]; g.line([P(180, a), P(104, a), P(92, r), P(24, r)], C.purple, 3, [9, 6]); g.arrow(...P(92, r), ...P(55, r), C.purple, 3); g.line([P(24, r + Math.PI), P(92, r + Math.PI), P(104, a + Math.PI), P(180, a + Math.PI)], C.purple, 3, [9, 6]); g.arrow(...P(104, a + Math.PI), ...P(150, a + Math.PI), C.purple, 3); g.line([P(24, r), P(24, r + Math.PI)], C.purple, 3, [9, 6]); for (const s of [1, -1]) { const e = []; for (let u = 0; u <= 180; u += 6) e.push(P(196, a + s * u * D)); g.line(e, C.purple, 2, [9, 6]); } }
+    g.arc(cx, cy, 72, (th + 30) * D, (th + 58) * D, C.green, 3); { const u = (th + 60) * D, q = [cx + 72 * Math.cos(u), cy - 72 * Math.sin(u)]; g.arrow(q[0] + 14 * Math.sin(u - .1), q[1] + 14 * Math.cos(u - .1), q[0] - 4 * Math.sin(u), q[1] - 4 * Math.cos(u), C.green, 2.4); }
+    const a = g.axes(560, 45, 380, 95, [0, 180], [0, 1.1], 'θ', 'L'), b = g.axes(560, 180, 380, 60, [0, 180], [0, 1.2], 'θ', 'i'), c = g.axes(560, 285, 380, 115, [0, 180], [-1.1, 1.1], 'θ', 'T'), u = mod(th, 180), cur = (k, x) => (p.m === 'all' ? on(k, x, p.off) : k === 0) ? 1 : 0, tot = (x) => [0, 1, 2].reduce((s, k) => s + cur(k, x) * T(k, x), 0);
+    for (let k = 0; k < 3; k++) { a.plot((x) => L(k, x), col[k]); b.plot((x) => cur(k, x) * (1 - .04 * k), col[k], 2.4); } let m = 0; for (let x = 0; x < 90; x++) m += tot(x + .5) / 90; c.plot(tot, C.green, 3); g.line([[560, c.Y(m)], [940, c.Y(m)]], C.ink, 1.6, [7, 5]); g.text('avg', 552, c.Y(m), { size: 16, align: 'right' }); [a, b, c].forEach((q) => q.cursor(u)); [90, 180].forEach((x) => c.tick(x, x + '°'));
+  },
+  info: (p) => p.m === 'one' ? 'One phase fed all the time: the torque changes sign, its average is zero. The rotor would only lock to the poles.' : p.off < -10 ? 'Switching off too late: the current still flows while L falls, and the torque turns negative.' : 'Each phase is on only while its inductance rises. The rotor turns anticlockwise, the energized poles step the other way round (A, C, B).',
+});
+</script>
+</body>
+</html>

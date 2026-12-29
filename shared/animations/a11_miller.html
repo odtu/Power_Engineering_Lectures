@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOSFET turn-on and the Miller plateau</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// Clamped inductive turn-on: constant load current Io, freewheeling diode, constant capacitances.
+const Cgs = 3e-9, Cgd = .1e-9, Vth = 4, gm = 10, Vdr = 12, TMAX = 240e-9;
+function solve(p) {
+  const tau = p.Rg * (Cgs + Cgd), Vp = Vth + p.Io / gm, t1 = tau * Math.log(Vdr / (Vdr - Vth)), t2 = tau * Math.log(Vdr / (Vdr - Vp)), t3 = t2 + p.Rg * Cgd * p.Vd / (Vdr - Vp);
+  const vgs = (t) => (t < 0 ? 0 : t < t2 ? Vdr * (1 - Math.exp(-t / tau)) : t < t3 ? Vp : Vdr - (Vdr - Vp) * Math.exp(-(t - t3) / tau));
+  const id = (t) => (t < t1 ? 0 : t < t2 ? gm * (vgs(t) - Vth) : p.Io), vds = (t) => (t < t2 ? p.Vd : t < t3 ? p.Vd * (1 - (t - t2) / (t3 - t2)) : 0);
+  let E = 0; const n = 400; for (let i = 0; i < n; i++) { const t = t1 + (t3 - t1) * (i + .5) / n; E += id(t) * vds(t) * (t3 - t1) / n; }
+  return { tau, Vp, t1, t2, t3, vgs, id, vds, E, ig: (t) => (Vdr - vgs(t)) / p.Rg };
+}
+const names = ['Off: the gate charges to V_{th}', '1: the gate charges, nothing else moves', '2: drain current rises, v_{DS} stays', '3: Miller plateau, v_{DS} falls', '4: fully on, v_{GS} rises to the driver voltage'];
+Anim({
+  w: 1000, h: 425, speed: 1,
+  controls: { Rg: ['Gate resistor R<sub>g</sub>', 2, 20, 1, 10, ' Ω'], Io: ['Load current I<sub>o</sub>', 5, 30, 1, 20, ' A'], Vd: ['Voltage V<sub>d</sub>', 100, 400, 10, 300, ' V'] },
+  draw(g, T, p) {
+    const { C } = g, P = Parts(g), s = solve(p), t = ((T / 9) % 1) * 1.08 * TMAX, u = Math.min(t, TMAX), ph = u < s.t1 ? 1 : u < s.t2 ? 2 : u < s.t3 ? 3 : 4, ig = s.ig(u);
+    // circuit
+    const x = 290, yT = 40, yD = 150, yS = 330, yB = 385, xg = 175, xs = 45; P.wire([x, yT], [x, yD - 62]); g.arrow(x, 62, x, 82, C.red, 2.4); g.circle(x, 72, 19, null, C.ink, 2.2); P.wire([x, 90], [x, yD]);
+    g.text('I_o', x - 28, 66, { math: true, color: C.red, size: 22, align: 'right' }); P.diode([x + 75, yD - 25], [x + 75, yT], ph < 3); P.wire([x + 75, yT], [x, yT]); P.wire([x + 75, yD - 25], [x, yD - 25]); P.dot([x, yD - 25]); P.dot([x, yT]); g.text('V_d', x - 14, yT - 14, { math: true, color: C.blue, size: 22, align: 'right' });
+    const G = P.mos([x, yD], [x, yS], C.ink), gy = G[1]; P.wire([x, yS], [x, yB]); P.wire([xg, gy], G); P.dot([xg, gy], [x, yD + 20], [x, yS - 5]); P.cap([xg, yD + 20], [xg, gy], ph === 3 ? C.purple : C.ink); P.wire([xg, yD + 20], [x, yD + 20]); P.cap([xg, gy], [xg, yS - 5], ph === 3 ? C.ink : C.purple); P.wire([xg, yS - 5], [x, yS - 5]);
+    g.text('C_{gd}', xg - 24, yD + 45, { math: true, size: 21, align: 'right', color: ph === 3 ? C.purple : C.ink }); g.text('C_{gs}', xg - 24, 293, { math: true, size: 21, align: 'right', color: ph === 3 ? C.ink : C.purple });
+    P.res([xs, gy], [xg, gy]); g.text('R_g', 103, gy - 24, { math: true, size: 21, align: 'center' }); P.src([xs, yB], [xs, gy]); P.wire([xs, yB], [x, yB]); P.dot([x, yB]); g.text('12 V', xs + 28, 335, { color: C.blue, size: 18 });
+    const path = ph === 3 ? [[xs, yB], [xs, gy], [xg, gy], [xg, yD + 20], [x, yD + 20], [x, yB], [xs, yB]] : [[xs, yB], [xs, gy], [xg, gy], [xg, yS - 5], [x, yS - 5], [x, yB], [xs, yB]]; if (ig > .02) g.flow(path, 60 * T * Math.min(3, .5 + ig), C.purple, 30, 4.5);
+    if (s.id(u) > .1) g.flow([[x, yT], [x, yB]], 55 * T * (.3 + s.id(u) / p.Io), C.red, 24, 4.5); if (s.id(u) < p.Io - .05) g.flow([[x, yD - 25], [x + 75, yD - 25], [x + 75, yT], [x, yT]], 55 * T * (1.3 - s.id(u) / p.Io), C.orange, 24, 4);
+    g.text('i_g = ' + ig.toFixed(2) + ' A', xs, 405, { color: C.purple, size: 19 }); g.text('v_{DS} = ' + s.vds(u).toFixed(0) + ' V', x + 24, 262, { color: C.blue, size: 19 }); g.text('i_D = ' + s.id(u).toFixed(1) + ' A', x + 24, 292, { color: C.red, size: 19 });
+    // waveforms
+    const ax = 495, aw = 440, r = [0, 240], a = g.axes(ax, 28, aw, 105, r, [0, 13], '', 'v_{GS}'), b = g.axes(ax, 165, aw, 105, r, [0, 1.15], '', ''), c = g.axes(ax, 305, aw, 80, r, [0, 1.1], 't (ns)', 'p'), ns = (q) => q * 1e-9;
+    for (const q of [s.t1, s.t2, s.t3]) if (q < TMAX) g.line([[a.X(q * 1e9), 28], [a.X(q * 1e9), 385]], C.light, 1.4, [5, 5]);
+    [0, s.t1, s.t2, s.t3].forEach((q, i) => { const e = Math.min(TMAX, [s.t1, s.t2, s.t3, TMAX][i]); if ((e - q) * 1e9 > 5) g.text(String(i + 1), a.X((q + e) / 2 * 1e9), 18, { align: 'center', bold: true, size: 19, color: ph === i + 1 ? C.red : C.grey }); });
+    a.plot((q) => s.vgs(ns(q)), C.green, 2.8); g.line([a.at(0, Vth), a.at(240, Vth)], C.light, 1.2, [3, 4]); g.text('V_{th}', ax + aw + 6, a.Y(Vth) + 5, { math: true, size: 17 }); g.text('V_{plt}', ax - 10, a.Y(s.Vp), { math: true, size: 17, align: 'right' }); g.line([a.at(0, s.Vp), a.at(240, s.Vp)], C.light, 1.2, [3, 4]); g.text('12', ax - 10, a.Y(12), { size: 16, align: 'right' });
+    b.plot((q) => s.vds(ns(q)) / p.Vd, C.blue, 2.8); b.plot((q) => s.id(ns(q)) / p.Io * .85, C.red, 2.8); g.text('v_{DS}', ax - 10, b.Y(1), { math: true, color: C.blue, size: 19, align: 'right' }); g.text('i_D', ax - 10, b.Y(.6), { math: true, color: C.red, size: 19, align: 'right' });
+    const pm = p.Vd * p.Io, q0 = s.t1 * 1e9, q1 = s.t3 * 1e9, tri = []; for (let i = 0; i <= 80; i++) { const q = q0 + (q1 - q0) * i / 80; tri.push(c.at(Math.min(240, q), s.id(ns(q)) * s.vds(ns(q)) / pm)); } g.poly([c.at(q0, 0), ...tri, c.at(Math.min(240, q1), 0)], 'rgba(123,63,160,.2)'); c.plot((q) => s.id(ns(q)) * s.vds(ns(q)) / pm, C.purple, 2.6);
+    for (const q of [50, 100, 150, 200]) c.tick(q, String(q)); const uu = u * 1e9; for (const z of [a, b, c]) z.cursor(uu); a.dot(uu, s.vgs(u), C.green); b.dot(uu, s.vds(u) / p.Vd, C.blue); b.dot(uu, s.id(u) / p.Io * .85, C.red); c.dot(uu, s.id(u) * s.vds(u) / pm, C.purple);
+  },
+  info: (p, T) => { const s = solve(p), u = Math.min(((T / 9) % 1) * 1.08 * TMAX, TMAX), k = u < s.t1 ? 1 : u < s.t2 ? 2 : u < s.t3 ? 3 : 4; return `${names[k].replace(/_\{(\w+)\}/g, '<sub>$1</sub>')}. &nbsp; Current rise <b>${((s.t2 - s.t1) * 1e9).toFixed(0)} ns</b>, voltage fall <b>${((s.t3 - s.t2) * 1e9).toFixed(0)} ns</b>, turn-on loss <b>${(s.E * 1e6).toFixed(0)} µJ</b>`; },
+});
+</script>
+</body>
+</html>

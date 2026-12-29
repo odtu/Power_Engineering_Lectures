@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycloconverter: a low frequency cut out of the mains</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// Cosine-wave crossing control. p phases; the bank (P or N) follows the sign of the load current.
+const TAU = 2 * Math.PI, mod = (a) => ((a % TAU) + TAU) % TAU;
+function out(x, p) { // x = output angle; returns [voltage, phase number, bank, firing angle]
+  const n = +p.n, k = 50 / p.fo, ref = p.r * Math.sin(x), bank = Math.sin(x - p.phi * Math.PI / 180) >= 0 ? 1 : -1, q = Math.PI / n, al = Math.acos(Math.max(-1, Math.min(1, bank * ref)));
+  for (let j = 0; j < n; j++) { const v = k * x + TAU * j / n; if (mod(v - bank * Math.PI / 2 - al + q) < 2 * q) return [Math.sin(v), j, bank, al]; } return [0, 0, bank, al];
+}
+Anim({
+  w: 1000, h: 420, speed: 1,
+  controls: { fo: ['Output frequency', 5, 25, 1, 10, ' Hz'], r: ['Amplitude', .1, 1, .05, .9, ''], phi: ['Load angle φ', 0, 90, 5, 40, '°'], n: { label: 'Pulses', options: { 3: '3', 6: '6', 12: '12' }, value: '6' } },
+  draw(g, T, p) {
+    const { C } = g, n = +p.n, X = 70, W = 890, r = [0, TAU], u = (T * .55) % TAU, ph = p.phi * Math.PI / 180, a = g.axes(X, 25, W, 110, r, [-1.05, 1.05], '', ''), b = g.axes(X, 190, W, 190, r, [-1.05, 1.05], 't', ''), k = 50 / p.fo, m = Math.sin(Math.PI / n) / (Math.PI / n), pk = Math.cos(Math.PI / n);
+    const zone = (x0, x1, c) => g.poly([[a.X(x0), 25], [a.X(x1), 25], [a.X(x1), 380], [a.X(x0), 380]], c); const PC = 'rgba(207,10,44,.07)', NC = 'rgba(31,78,156,.08)'; zone(0, ph, NC); zone(ph, ph + Math.PI, PC); zone(ph + Math.PI, TAU, NC);
+    a.plot((x) => p.r * Math.sin(x), C.blue, 2.6); a.plot((x) => .8 * p.r * Math.sin(x - ph), C.red, 2.6); g.text('v_o', X - 10, 45, { math: true, color: C.blue, align: 'right' }); g.text('i_o', X - 10, 75, { math: true, color: C.red, align: 'right' }); 
+    const name = (x0, x1, s, y, c) => { if (x1 - x0 > .42) g.text(s, a.X((x0 + x1) / 2), y, { size: 17, align: 'center', color: c }); }; name(ph, ph + Math.PI, 'positive converter P conducts', 163, C.red); if (TAU - ph - Math.PI > 1.5) name(ph + Math.PI, TAU, 'negative converter N conducts', 163, C.blue);
+    name(0, ph, 'inverting', 148, C.grey); 
+    for (let j = 0; j < n; j++) b.plot((x) => Math.sin(k * x + TAU * j / n), n > 6 ? '#dddddd' : '#c9c9c9', 1.1, 0, TAU, 900);
+    b.plot((x) => p.r * m * Math.sin(x), C.blue, 1.8); b.plot((x) => out(x, p)[0], C.ink, 3, 0, u, Math.max(2, Math.ceil(1800 * u / TAU))); const o = out(u, p); a.cursor(u); b.cursor(u); a.dot(u, p.r * Math.sin(u), C.blue); a.dot(u, .8 * p.r * Math.sin(u - ph), C.red); b.dot(u, o[0], o[2] > 0 ? C.red : C.blue); g.text('load voltage', X + 6, 400, { size: 17 });
+  },
+  info: (p, T) => { const u = (T * .55) % TAU, o = out(u, p), pw = Math.sin(u) * Math.sin(u - p.phi * Math.PI / 180); return `Input 50 Hz, output <b>${p.fo} Hz</b>. Converter <b>${o[2] > 0 ? 'P' : 'N'}</b> conducts with α = <b>${(o[3] * 180 / Math.PI).toFixed(0)}°</b>: it ${pw >= 0 ? 'rectifies, power flows to the load' : 'inverts, power returns to the mains'}`; },
+});
+</script>
+</body>
+</html>

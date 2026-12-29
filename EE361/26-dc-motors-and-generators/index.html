@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Motors and Generators — EE361</title>
+<link rel="icon" href="../../shared/img/odtu_emblem.svg">
+<link rel="stylesheet" href="../../shared/katex/katex.min.css">
+<link rel="stylesheet" href="../../shared/deck.css">
+</head>
+<body data-course="EE361" data-cname="Electromechanical Energy Conversion-I" data-topic="DC Motors and Generators" data-by="Ozan Keysan">
+<div id="deck">
+
+<section class="slide title-slide no-chrome" data-title="Title">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="course">EE361</div>
+    <div class="cname">Electromechanical Energy Conversion-I</div>
+    <div class="topic">DC Motors and Generators</div>
+    <div class="by">Ozan Keysan</div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span><a href="https://keysan.me/ee361">keysan.me/ee361</a></span></div>
+</section>
+
+<section class="slide" data-title="Review">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Review</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p data-step="1">Induced Voltage in Armature</p>
+      <p class="t1" data-step="2"><span class="tex">E_a = K_a \omega_m \Phi_{pp}</span></p>
+      <ul><li class="t2" data-step="3"> <span class="tex">E_a</span>: Induced armature voltage (DC-average) </li>
+        <li class="t2" data-step="3"> <span class="tex">K_a</span>: Armature Constant </li>
+        <li class="t2" data-step="3"> <span class="tex">\omega_m</span>: Mechanical Speed (rad/s) </li>
+        <li class="t2" data-step="3"> <span class="tex">\Phi_{pp}</span>: Flux per-pole (DC-average) </li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The starting point of this lecture. The induced voltage is the average between the brushes, after the commutator has rectified the coil voltages. &quot;Flux per pole&quot; is an average too: the total flux that one pole sends through the air gap, not the local flux density.</p>
+    <p>Until now the flux was a given constant. From here on it depends on the field current, and the machine types differ in how they supply this current.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Equivalent Circuit of a DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Equivalent Circuit of a DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent circuit of a separately excited DC machine" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">If <span class="tex">V_a &gt; E_a</span> motoring action</p>
+      <p class="t1" data-step="2">If <span class="tex">E_a &gt; V_a</span> generating action</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The armature and the field are two circuits that are coupled by the flux.</p>
+    <ul>
+    <li><span class="tex">V_a &gt; E_a</span>: the current flows into the armature. Motor.</li>
+    <li><span class="tex">E_a &gt; V_a</span>: the current flows out. Generator.</li>
+    </ul>
+    <p>For generator problems it is easier to reverse the current arrow and write <span class="tex">V_t = E_a - I_aR_a</span>, with a positive <span class="tex">I_a</span> for the delivered current. Choose one convention at the start of a problem and keep it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Torque Relation">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Torque Relation</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent circuit of a separately excited DC machine" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1"><span class="tex">P_{mech} = T \omega = E_a I_a</span></p>
+      <p class="t1" data-step="1"><span class="tex">T \omega = K_a \omega \Phi_{pp} I_a</span></p>
+      <p class="t1" data-step="2"><span class="tex">T =K_a  \Phi_{pp} I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Equate the converted power on both sides, <span class="tex">T\omega = E_aI_a</span>, insert <span class="tex">E_a = K_a\omega\Phi_{pp}</span> and cancel the speed. The result is <span class="tex">T = K_a\Phi_{pp}I_a</span>.</p>
+    <p>This is the torque that acts on the rotor conductors. The torque at the shaft of a motor is smaller by the friction and core loss torque. In a generator the prime mover must supply more than this torque.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC-Machine Equations">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>DC-Machine Equations</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <ul><li class="t1"> Induced Voltage Proportional to Speed </li></ul>
+      <p class="t1"><span class="tex">E_a = K_a \omega_m \Phi_{pp}</span></p>
+      <ul><li class="t1" data-step="1"> Torque Proportional to Armature Current </li></ul>
+      <p class="t1" data-step="1"><span class="tex">T =K_a  \Phi_{pp} I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>These two equations hold for all DC machine types. For each type you add one relation that tells where the flux comes from:</p>
+    <ul>
+    <li>separately excited: <span class="tex">I_f = V_f/R_f</span></li>
+    <li>shunt: <span class="tex">I_f = V_t/R_f</span></li>
+    <li>series: <span class="tex">I_f = I_a</span></li>
+    </ul>
+    <p>Together with the voltage equation of the armature this is enough to find every characteristic in this lecture.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Power Flow in a DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Power Flow in a DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_power_flow.svg" alt="Power flow in a shunt motor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="1">What about a generator?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The width of the band is the power. The example is a shunt motor, whose field is fed from the same terminals.</p>
+    <ul>
+    <li>Input <span class="tex">P_{in} = V_tI_t</span> with <span class="tex">I_t = I_a + I_f</span>.</li>
+    <li>Field copper loss <span class="tex">V_tI_f</span>, then armature copper loss <span class="tex">I_a^2R_a</span>.</li>
+    <li>What remains is <span class="tex">E_aI_a = T\omega_m</span>, the converted power.</li>
+    <li>Friction, windage and core loss, then the output at the shaft.</li>
+    </ul>
+    <p><strong>Click 1, the generator:</strong> read it from right to left. The shaft supplies <span class="tex">T_{sh}\omega_m</span>. Subtract the rotational loss first and get <span class="tex">E_aI_a</span>. Then subtract <span class="tex">I_a^2R_a</span> and the field loss, and the rest is the electrical output. The losses always point out of the machine; only the main flow turns around.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Efficiency">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Efficiency</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">\eta = \dfrac{P_{out}}{P_{in}}</span></p>
+      <h3 data-step="1">Efficiency of a DC Motor</h3>
+      <p class="t2" data-step="1"><span class="tex">\eta = \dfrac{P_{mech}}{P_{elec}}</span> <span data-step="2"><span class="tex">=\dfrac{T_m \omega_m}{V_t I_a}=\dfrac{T_m \omega_m}{T_m \omega_m + Losses}</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For a motor the output is mechanical and the input electrical. The losses are the field and armature copper losses, core loss, friction and windage.</p>
+    <p><span class="tex">V_tI_a</span> is the input of the armature only. If the field is supplied from the same source, use the total current: <span class="tex">V_t(I_a + I_f)</span>. For a separate field add <span class="tex">V_fI_f</span> to the input.</p>
+    <p>The efficiency is low at light load, because the constant losses dominate, and highest where the variable loss <span class="tex">I_a^2R_a</span> equals the constant losses.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Efficiency">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Efficiency</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1"><span class="tex">\eta = \dfrac{P_{out}}{P_{in}}</span></p>
+      <h3>Efficiency of a DC Generator</h3>
+      <p class="t2"><span class="tex">\eta = \dfrac{P_{elec}}{P_{mech}}</span> <span data-step="1"><span class="tex">=\dfrac{V_t I_a}{T_m \omega_m}=\dfrac{V_t I_a}{V_t I_a + Losses}</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>For a generator the output is electrical and the input is the shaft power. The second form is the practical one: the electrical output is easy to measure, the shaft torque is not. So you determine the losses and add them.</p>
+    <p>Example: a generator delivers 10 kW with 1.2 kW of losses. The shaft must supply 11.2 kW, and <span class="tex">\eta = 10/11.2 = 89.3</span> %.</p>
+    <p>Do not subtract the losses from the electrical output. For a generator they come on top of it.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machine Types">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>DC Machine Types</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1" data-step="1">Everthing is same just different ways of connecting the field winding!</p>
+      <p class="t2" data-step="2">As a result <span class="tex">\Phi_{pole}</span> is not constant but a function of field current.</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="2"><img src="../img/dc_machine_types.svg" alt="DC Machine Types" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The armature is the same in all four; only the field connection differs. As a result the flux depends on something else in each case: on the armature current in the series machine, on the terminal voltage in the shunt machine, on both in the compound machine, and on nothing but its own supply in the separately excited one.</p>
+    <p>Between field current and flux there is still the saturation of the iron. That is the subject of the magnetization characteristic.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="DC Machine Types">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>DC Machine Types</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_types.svg" alt="DC Machine Types" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <ul><li class="t1">Series Excited</li>
+        <li class="t1">Shunt Excited</li>
+        <li class="t1">Compound Machines</li>
+        <li class="t1">Separately Excited</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Learn to recognise the types by counting paths and terminals.</p>
+    <ul>
+    <li><strong>Series:</strong> one path. Field of few turns and thick wire, very small resistance.</li>
+    <li><strong>Shunt:</strong> two paths in parallel. Field of many turns of thin wire, large resistance.</li>
+    <li><strong>Compound:</strong> a series and a shunt field on the same poles.</li>
+    <li><strong>Separately excited:</strong> four terminals.</li>
+    </ul>
+    <p>The two field windings give about the same ampere-turns. The series winding does it with a large current and few turns, the shunt winding with a small current and many turns.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Separately Excited DC Machines">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Separately Excited DC Machines</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/dc_machine_equivalent_circuit.svg" alt="Equivalent circuit of a separately excited DC machine" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Field is excited with a separate source</p>
+      <p class="t2">Flexible Control (Field Current controls <span class="tex">\phi_{pp}</span>)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With its own supply, the field current does not depend on the armature current or on the terminal voltage. That makes this type the easiest to calculate and the best to control: <span class="tex">V_a</span> sets the speed below base speed and <span class="tex">I_f</span> sets it above.</p>
+    <p>The disadvantage is the second source. For a generator it means that something else must supply the field first. The shunt generator solves this problem by feeding itself.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetization Characteristics">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Magnetization Characteristics</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">What is the relation between <span class="tex">I_f</span> and <span class="tex">E_a</span>?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A04_magnetization.svg" alt="Magnetization curve of a DC generator at 1200 rpm" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> This curve is measured at constant speed (here 1200 rpm) without load. <span class="tex">E_a</span> is proportional to the flux, so its shape is that of the B-H curve of the iron.</p>
+    <ul>
+    <li><strong>A:</strong> about 14 V without field current, from the remanent flux of the iron.</li>
+    <li><strong>B to C:</strong> nearly linear, the air gap decides.</li>
+    <li><strong>C to D:</strong> saturation. More field current gives little more voltage.</li>
+    </ul>
+    <p>Machines are designed to work near the knee, to use the iron well. At another speed multiply every voltage with <span class="tex">n/1200</span>. The field current axis stays the same.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Magnetization Characteristics">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Magnetization Characteristics</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">In the Linear Region</p>
+      <p class="t1"><span class="tex">\phi = K_f I_f</span></p>
+      <p class="t2" data-step="1">Induced Voltage</p>
+      <p class="t1" data-step="1"><span class="tex">E_a = K_a \omega_m \phi = K_a \omega_m K_f  I_f</span></p>
+      <p class="t2" data-step="2">Torque</p>
+      <p class="t1" data-step="2"><span class="tex">T = K_a K_f I_a I_f</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the linear part the flux is proportional to the field current, <span class="tex">\phi = K_fI_f</span>. Then both equations contain the product of two currents or of current and speed:</p>
+    <p><span class="tex d">E_a = K_aK_f\,\omega_mI_f,\qquad T = K_aK_f\,I_aI_f</span></p>
+    <p>The torque has the form <span class="tex">i_1i_2\,dM/d\theta</span> from the lecture on multiply excited systems, with <span class="tex">K_aK_f</span> in place of <span class="tex">dM/d\theta</span>. Above the knee these formulas give too much flux. Use the measured curve there.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="We have a motor running at constant speed under constant load.">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>We have a motor running at constant speed under constant load.</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">What happens if we suddenly increase the load?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1: the load increases suddenly.</strong> Follow the chain:</p>
+    <ol>
+    <li>The load torque is larger than the motor torque, so the rotor slows down.</li>
+    <li><span class="tex">E_a = K_a\Phi\omega</span> falls.</li>
+    <li><span class="tex">I_a = (V_t - E_a)/R_a</span> rises, and so does the torque.</li>
+    <li>The speed settles where the torques are equal again.</li>
+    </ol>
+    <p>The motor finds the new operating point by itself, without a controller. Example: <span class="tex">V_t = 200</span> V, <span class="tex">R_a = 0.2\ \Omega</span>. If the torque doubles and the current goes from 25 to 50 A, <span class="tex">E_a</span> falls from 195 to 190 V, so the speed drops by only 2.6 %.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Load change, live">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Load change, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/interactive/dc_motor_explorer.html?embed" title="Load change, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Increase the load torque and watch the four quantities of the last slide: speed falls slightly, <span class="tex">E_a</span> falls, <span class="tex">I_a</span> rises, and the power taken from the supply rises.</p>
+    <p>Then increase <span class="tex">R_a</span> and repeat. The speed now falls much more for the same torque, because the slope of the line is proportional to <span class="tex">R_a</span>. At last choose the driven shaft: the current becomes negative, and the machine is a generator, which prepares the next question.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Speed Regulation">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Speed Regulation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">Speed Regulation <span class="tex">=\dfrac{\omega_0 - \omega_{rated}}{\omega_{rated}}</span></p>
+      <ul><li class="t2" data-step="1"> <span class="tex">\omega_0</span> : Rotational Speed at no-load </li>
+        <li class="t2" data-step="1"> <span class="tex">\omega_{rated}</span> : Rotational Speed at full load </li></ul>
+      <p class="t3" data-step="1">(Note the similarity with the voltage regulation in transformers)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Speed regulation says how much the speed falls from no load to full load, relative to the full-load speed. A small value means a &quot;stiff&quot; motor.</p>
+    <p>For a motor with constant flux the speeds are proportional to the induced voltages, and at no load <span class="tex">E_a \approx V_t</span>. So</p>
+    <p><span class="tex d">\frac{\omega_0-\omega_{rated}}{\omega_{rated}} \approx \frac{I_aR_a}{V_t - I_aR_a}</span></p>
+    <p>With 200 V and a drop of 12 V this is <span class="tex">12/188 = 6.4</span> %. The definition has the same form as the voltage regulation of a transformer: no load minus full load, divided by full load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Now let's operate as a generator">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Now let's operate as a generator</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Constant mechanical power, constant speed.</p>
+      <p class="t1" data-step="1">What happens if we increase the electrical load (armature current)?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Click 1.</strong> The speed is constant, so <span class="tex">E_a</span> is constant as long as the flux is. More armature current gives a larger drop:</p>
+    <p><span class="tex d">V_t = E_a - I_aR_a</span></p>
+    <p>so the terminal voltage falls. There is a second effect: armature reaction reduces the flux and with it <span class="tex">E_a</span>.</p>
+    <p>The two conditions &quot;constant mechanical power&quot; and &quot;constant speed&quot; cannot both hold when the electrical load changes. The torque <span class="tex">K_a\Phi I_a</span> grows with the current, so the prime mover must supply more power to keep the speed. Read the slide as: a speed governor holds the speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Separately Excited DC Generator">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Separately Excited DC Generator</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Vt-Ia Characteristics</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_separate_generator.svg" alt="Terminal voltage over load current of a separately excited generator" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The terminal voltage of a generator over its load current, at constant speed and field current. Without load it equals <span class="tex">E_a</span> (dashed line). With load two effects reduce it.</p>
+    <ul>
+    <li><span class="tex">I_aR_a</span>: a straight line, exactly proportional to the current.</li>
+    <li>Armature reaction: less flux. It grows faster than the current, because it comes from saturation, so the curve bends down.</li>
+    </ul>
+    <p>The curve is much flatter than that of a shunt generator, since the field current does not depend on the terminal voltage.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage Regulation">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Voltage Regulation</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">Terminal voltage difference from no-load to full-load</p>
+      <div class="callout"><span class="tex">=\dfrac{V_{t(no-load)} - V_{t(full-load)} }{V_{t(full-load)}}</span></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Voltage regulation compares the terminal voltage without load to the one at full load, at the same speed and field setting. A small value is good for the consumer, because the voltage changes little when others switch on and off.</p>
+    <p>Example: 230 V at no load and 215 V at full load give <span class="tex">(230-215)/215 = 7.0</span> %. The divisor is the full-load value. Dividing by the no-load voltage is a common mistake.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Armature Reaction">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Armature Reaction</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">What happens to the airgap magnetic field if a current applied?</p>
+      <p class="t1">Increases at the upper portion, decreases at the lower portion</p>
+      <p class="t1">Flux density distribution is distorted.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The armature winding is a coil too, and its current makes its own field. Its axis is perpendicular to the main field, along the brush axis.</p>
+    <p>Under each pole this field adds on one side and subtracts on the other. For the N pole of the next figure the flux density increases in the upper half and decreases in the lower half. At the S pole it is the other way round. So the distribution is not uniform any more: the flux crowds at one pole tip.</p>
+    <p>If the iron were linear, the gain and the loss would be equal and the total flux would not change.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Armature Reaction">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Armature Reaction</h2></div></div>
+  <div class="body l-split even" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Becomes significant with increasing <span class="tex">I_a</span></p>
+      <h3>Armature Reaction</h3>
+      <p class="t1">Becomes significant with increasing <span class="tex">I_a</span></p>
+      <h3>Armature Reaction</h3>
+      <p class="t2">Armature reaction can be neglected at small <span class="tex">I_a</span></p>
+      <p class="t2"><span class="tex">\phi_f = \dfrac{MMF}{\mathrm{R}_{eq}}= \dfrac{N_fI_f}{\mathrm{R}_{eq}}</span></p>
+      <p class="t2">With armature reaction</p>
+      <p class="t2"><span class="tex">\phi_f = \dfrac{N_fI_f - N_a I_a}{\mathrm{R}_{eq}}</span></p>
+      <p class="t2">Thus, <span class="tex">E_a</span> reduced due to increasing <span class="tex">I_a</span></p>
+      <ul><li class="t2">Vt-Ia Characteristics?</li></ul>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_brush_shift.svg" alt="Brushes shifted to the magnetic neutral axis" style="--w:100%"></figure>
+      <figure class="fig"><img src="../img/A04_armature_reaction.svg" alt="Main field, armature field and distorted total field" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Lower figure:</strong> main field to the right, armature field downward, and the sum is tilted. The magnetic neutral axis (MNA), where a conductor sees no flux, turns away from the geometrical one (GNA). In a generator it moves with the rotation, here clockwise.</p>
+    <p><strong>Upper figure:</strong> the brushes are turned to the new neutral axis, so that the coils change their current where their voltage is zero. Otherwise the brushes spark.</p>
+    <p>Why does the total flux fall? The crowded pole tip saturates and gains less than the other tip loses. Shifted brushes also give the armature a component directly against the main field. The formula with <span class="tex">N_fI_f - N_aI_a</span> describes this in a simple way; only a fraction of the armature ampere-turns acts against the field. Large machines use interpoles and compensating windings instead of moving the brushes.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Armature reaction, live">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Armature reaction, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a04_armature_reaction.html?embed" title="Armature reaction, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The field on the left is a computed one. Raise the armature current and watch the lines tilt and crowd.</p>
+    <ul>
+    <li>The conductors move, but the commutator keeps all currents on the left side in one direction and on the right side in the other. So the armature field stands still in space.</li>
+    <li>On the right, grey is the field winding, purple the armature, green the sum. The red area is the flux lost by saturation at the crowded pole tips.</li>
+    <li>Change from generator to motor at the same rotation: the current reverses, and the neutral axis moves <strong>against</strong> the rotation.</li>
+    </ul>
+    <p>At zero current the neutral axis is exactly between the poles.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Shunt Wound DC Machine">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Shunt Wound DC Machine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A04_shunt_generator.svg" alt="Shunt generator circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1" data-step="2">Field winding is connected in parallel to the Armature</p>
+      <p class="t1" data-step="3"><span class="tex">V_f=V_t</span> <span data-step="4">⇒ <span class="tex">I_f = V_t/R_f</span></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the shunt machine the field winding is parallel to the armature, so it sees the terminal voltage: <span class="tex">V_f = V_t</span> and <span class="tex">I_f = V_t/R_f</span>.</p>
+    <p>The currents add at the node. For a motor <span class="tex">I_t = I_a + I_f</span>. For a generator the armature supplies both: <span class="tex">I_a = I_L + I_f</span>. The field current is small, usually a few per cent of the rated current.</p>
+    <p>At constant supply voltage the flux is constant, and the machine behaves like a separately excited one.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Shunt Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Shunt Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_shunt_motor.svg" alt="Shunt motor circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <h3>Shunt motor has good speed regulation</h3>
+      <p class="t2">(5-15% difference from no load to full load)</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>With a constant <span class="tex">V_t</span> the field current is constant, so only the small drop <span class="tex">I_aR_a</span> changes the speed. From no load to full load it falls by 5 to 15 %. This suits machine tools, fans and pumps, where the speed should not depend much on the load.</p>
+    <p>Armature reaction weakens the flux slightly at high load, which raises the speed and makes the curve even flatter.</p>
+    <p>Never open the field circuit while the motor runs. The flux falls to the residual value, and a lightly loaded motor accelerates to a dangerous speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Shunt DC Generator">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Shunt DC Generator</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Can we start generating voltage without any external source(i.e. self-excitation)?</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A04_build_up.svg" alt="Voltage build-up of a shunt generator" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p><strong>Yes</strong>, if the iron has some remanent flux.</p>
+    <ol>
+    <li>The rotor turns, and the residual flux gives a small voltage <span class="tex">E_{ar}</span>.</li>
+    <li>It drives a field current <span class="tex">I_{f1} = E_{ar}/R_f</span>.</li>
+    <li>This current gives the higher voltage <span class="tex">E_{a1}</span> on the magnetization curve, and this gives <span class="tex">I_{f2}</span>.</li>
+    </ol>
+    <p>The staircase climbs between curve and line until they cross at <strong>P</strong>. There the voltage is just enough for its own field current. In reality it is a smooth process: the distance between curve and line is the voltage <span class="tex">L_f\,di_f/dt</span> that increases the current. Saturation is necessary. Without it, there would be no stable point.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Shunt DC Generator">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Shunt DC Generator</h2></div></div>
+  <div class="body l-split" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1">Self-Excitation only occurs if Rf is low enough</p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_critical_resistance.svg" alt="Critical field resistance" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The slope of the field line is the field resistance <span class="tex">R_f</span>.</p>
+    <ul>
+    <li><span class="tex">R_{f1}</span>, <span class="tex">R_{f2}</span>: the lines cross the curve high up, and the generator builds up to <span class="tex">V_{t1}</span> or <span class="tex">V_{t2}</span>.</li>
+    <li><span class="tex">R_{f3}</span>: the line touches the straight part of the curve. This is the <strong>critical resistance</strong>, and the voltage is not defined well.</li>
+    <li><span class="tex">R_{f4}</span>: the crossing point is near the origin, and only the small <span class="tex">V_{t4}</span> appears.</li>
+    </ul>
+    <p>If a shunt generator does not build up, there are four things to check: residual flux, polarity of the field connection, field resistance, and speed. A lower speed lowers the whole curve, so for each resistance there is also a critical speed.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Voltage build-up, live">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Voltage build-up, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a04_build_up.html?embed" title="Voltage build-up, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Let it run once with 100 %. The rise is slow at first, then fast, then slow again, exactly like the distance between the curve and the line (green arrow).</p>
+    <ul>
+    <li>Raise the field resistance above the critical value: the voltage stays near the residual value.</li>
+    <li>Go back to 100 % and lower the speed: the curve sinks, and below some speed there is no build-up either.</li>
+    <li>Reverse the field connection: the first small current makes a flux against the residual one, and the voltage goes down instead of up. In practice you exchange the two field wires.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Shunt DC Generator">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Shunt DC Generator</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <p class="t1"><span class="tex">V_t</span>-<span class="tex">I_L</span> Characteristics</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A04_shunt_generator_curve.svg" alt="Terminal characteristic of a shunt generator" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The terminal voltage of a shunt generator has a third reason to fall. Click 1 shows the curve.</p>
+    <ul>
+    <li>Armature resistance drop <span class="tex">I_aR_a</span>.</li>
+    <li>Armature reaction.</li>
+    <li><strong>Lower field current:</strong> the lower <span class="tex">V_t</span> reduces <span class="tex">I_f = V_t/R_f</span>, so the flux falls, which reduces <span class="tex">V_t</span> again.</li>
+    </ul>
+    <p>The third effect gets stronger with load, and the current reaches a maximum. If you reduce the load resistance further, both voltage <strong>and</strong> current fall. At a short circuit there is no field voltage, and only the residual flux drives a current. So a shunt generator protects itself in a slow short circuit, but a sudden one still gives a large current at first.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Wound DC Machine">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Series Wound DC Machine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_series_generator.svg" alt="Series generator circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Field winding in series with armature</p>
+      <p class="t1">Field current = Armature Current  ⇒ <span class="tex">I_f = I_a</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In the series machine the load current flows through the armature and the field winding: <span class="tex">I_f = I_a = I_L</span>. The field winding has few turns of thick wire, because its resistance adds to the loss: the total is <span class="tex">R_a + R_f</span>.</p>
+    <p>As a generator it needs a closed load circuit to build up a voltage at all. Without load there is no field current, and only the small residual voltage appears.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Wound DC Machine">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Series Wound DC Machine</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_series_motor.svg" alt="Series motor circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">What happens if AC is applied to series DC motor?</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>If the supply is AC, the current reverses every half period, in the armature and in the field at the same time. Try the right-hand rule: reverse <span class="tex">I</span> <strong>and</strong> <span class="tex">B</span>, and the force <span class="tex">I\,\vec{l}\times\vec{B}</span> is unchanged. The torque is proportional to <span class="tex">i^2</span>, so it pulsates but never reverses.</p>
+    <p>The motor runs, with some differences to DC. The windings now have a reactance that reduces the voltage and the power factor, the poles must be laminated because of eddy currents, and commutation is harder. The next slide shows it in motion.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Universal motor, live">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Universal motor, live</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a04_universal.html?embed" title="Universal motor, live" allowfullscreen></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Watch one conductor under the left pole. When its current changes from cross to dot, the pole changes from N to S at the same moment, and the red force arrow still points in the same direction.</p>
+    <p>Compare the curves: the torque has twice the frequency of the current. Its mean is half its peak.</p>
+    <p>Now choose the permanent magnet. The flux is constant, so the torque reverses with the current. The mean is zero, and the rotor only shakes. This is why a toy motor with magnets does not run on AC. With DC, both motors run.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Universal Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Universal Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1">Series DC motors work both with DC and AC</p>
+      <p class="t1"><a href="https://www.youtube.com/watch?v=0PDRJKz-mqE" target="_blank" rel="noopener">Universal Motor</a></p>
+      <p><a href="https://en.wikipedia.org/wiki/Universal_motor" target="_blank" rel="noopener">More Information</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="https://woodgears.ca/motors/dc_02.jpg" alt="Universal Motor" style="--w:950px"><a class="credit" href="http://woodgears.ca/motors/dc_02.jpg" target="_blank" rel="noopener">woodgears.ca</a></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A hand drill is the typical use. You can see the stator with its two field coils, the commutator end and the gearbox.</p>
+    <p>The universal motor runs at 10 000 rpm and more. Power is torque times speed, so a fast motor is small and light for its power, and the gearbox brings the speed down. The disadvantages are noise, brush wear and moderate efficiency. In tools that run only a few minutes this is acceptable; cordless tools often use brushless motors instead.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is the origin of AC/DC band's name?">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>What is the origin of AC/DC band's name?</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1">
+    <div class="txt">
+      <p class="t1"><a href="https://youtu.be/gEPmA3USJdI?t=89" target="_blank" rel="noopener">Highway to Hell</a></p>
+    </div>
+    <div class="med">
+      <figure class="fig"><img src="../img/ac_dc.jpeg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>A joke with a serious point. The letters on the band's logo describe exactly the motor of the last slides. Where did they find them? See the next two slides.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is the origin of AC/DC band's name?">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>What is the origin of AC/DC band's name?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/singer.jpg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>On a sewing machine. According to the band, the sister of the two guitarists saw the letters there. A sewing machine needs a motor that starts with high torque, reaches a high speed and can be controlled with a foot pedal. A series motor does all of this.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="What is the origin of AC/DC band's name?">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>What is the origin of AC/DC band's name?</h2></div></div>
+  <div class="body l-fig">
+    <div class="med">
+      <figure class="fig"><img src="../img/singer2.jpg" alt="What is the origin of AC/DC band's name?" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The name plate gives voltage, frequency range and AC-DC: a universal motor. The wide frequency range is possible because the motor has no rotating field, so its speed does not depend on the frequency. An induction motor would turn at different speeds at 50 and 60 Hz.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series Wound DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Series Wound DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_series_motor.svg" alt="Series motor circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2"><span class="tex">V_t = E_a + (R_a + R_f) I_a</span></p>
+      <p class="t2" data-step="1"><span class="tex">E_a = K_a \omega_m \phi</span> ⇒ <span class="tex">\phi = K_s I_a</span></p>
+      <p class="t2" data-step="2"><span class="tex">T_e = K_a \phi I_a = K_a K_s I_a^2</span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The equations of the series motor, with the current through both resistances:</p>
+    <p><span class="tex d">V_t = E_a + (R_a + R_f)I_a,\qquad E_a = K_a\omega_m\phi,\qquad \phi = K_sI_a</span></p>
+    <p>Insert the flux into the torque equation: <span class="tex">T_e = K_aK_sI_a^2</span>. Now solve for the speed:</p>
+    <p><span class="tex d">\omega_m = \frac{V_t}{\sqrt{K_aK_s\,T_e}} - \frac{R_a+R_f}{K_aK_s}</span></p>
+    <p>The first term decides the shape: speed falls with the square root of the torque. The linear flux relation holds only below saturation.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Series DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_series_torque_speed.svg" alt="Torque over speed of a series motor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Never run a series DC motor at no load!</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At low speed the torque is very large, at high speed it is small. Without saturation the torque falls with the square of the speed, <span class="tex">T \propto V_t^2/\omega^2</span>. Under a heavy load the motor slows down, so the power it takes rises much less than the torque.</p>
+    <p>Follow the curve to the right: if the load torque goes to zero, the speed grows without limit. No load means a small current, hence little flux, and a rotor with little flux must turn very fast to induce <span class="tex">E_a \approx V_t</span>. The rotor can burst from centrifugal force. So a series motor is always coupled firmly to its load, never with a belt that could slip off. Small universal motors survive because their own friction is a load.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Series DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.1; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_series_characteristics.svg" alt="Torque and speed characteristics of a series motor" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t1">Torque increases with the square of the armature current</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Three views of the same motor.</p>
+    <ul>
+    <li><strong>Torque over current:</strong> a parabola at first, <span class="tex">T_a \propto I_a^2</span>. When the iron saturates, the flux is constant and the curve becomes a straight line. The shaft torque <span class="tex">T_{sh}</span> is smaller by the friction and core loss torque.</li>
+    <li><strong>Speed over current:</strong> about <span class="tex">1/I_a</span>, because the flux is proportional to <span class="tex">I_a</span>.</li>
+    <li><strong>Speed over torque:</strong> the curve for choosing the motor.</li>
+    </ul>
+    <p>Compare with a shunt motor: twice the torque needs twice the current there. The series motor needs only <span class="tex">\sqrt{2} = 1.41</span> times.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series DC Motor">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Series DC Motor</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="https://web.archive.org/web/20261116121207id_/http://www.trainweb.org/tgvpages/images/maintain/bogie.jpg" alt="Series DC Motor" style="--w:1216px"><a class="credit" href="http://www.trainweb.org/tgvpages/images/maintain/bogie.jpg" target="_blank" rel="noopener">trainweb.org (Internet Archive)</a></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">High starting torque</p>
+      <p class="t2">Applications: Traction motors,cranes,</p>
+      <p class="t2">At no load speed increases dangerously</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Traction is the classical use. A train needs its highest torque to start and a small torque at full speed, and that is the natural curve of the series motor. The load is always there, because the motor is geared to the axle. Cranes and hoists need the same high starting torque.</p>
+    <p>Two series motors that drive two axles also share the load well, since their speed changes strongly with torque. Modern trains use three-phase motors with inverters, which are programmed to a similar torque curve.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Series DC Generator">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Series DC Generator</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_series_generator.svg" alt="Series generator circuit" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Not suitable to be used as a generator as the voltage regulation is very bad.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>In a series generator the flux depends on the load current. Without load there is almost no voltage. With increasing load the voltage rises, until saturation and the resistive drop make it fall again. A consumer who wants a constant voltage cannot use this.</p>
+    <p>The rising part has special uses, for example as a booster in series with a long line, where the additional voltage compensates the drop of the line. The effect is also used in compound machines, on the next slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Compound DC Machines">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Compound DC Machines</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2">
+    <div class="txt">
+      <h3>Shunt and Series windings combined together</h3>
+      <p class="t2" data-step="1">Series winding can be additive(more common) or subtractive</p>
+    </div>
+    <div class="med">
+      <figure class="fig" data-step="1"><img src="../img/A04_compound.svg" alt="Compound machine circuit" style="--w:100%"></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Both windings sit on the same poles, so their ampere-turns add: <span class="tex">N_{sh}I_{sh} \pm N_{se}I_{se}</span>.</p>
+    <ul>
+    <li><strong>Cumulative</strong> (plus): the flux grows with load. As a motor it has a high starting torque and still a finite no-load speed, thanks to the shunt field.</li>
+    <li><strong>Differential</strong> (minus): the flux falls with load. As a motor this may become unstable.</li>
+    </ul>
+    <p>The figure shows the long shunt: the shunt field lies directly across the output, parallel to the armature <strong>and</strong> the series field together. In the short shunt it is connected across the armature only.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Compound DC Generators">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Compound DC Generators</h2></div></div>
+  <div class="body l-stack" style="--fs:1.2; grid-template-rows:minmax(0,1fr) auto">
+    <div class="med">
+      <figure class="fig"><img src="../img/A04_compound_generator.svg" alt="Terminal characteristics of compound generators" style="--w:100%"></figure>
+    </div>
+    <div class="txt">
+      <p class="t2">Commonly adjusted to be flat compounded, thus to achieve zero voltage regulation.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The voltage of a shunt generator falls with load. A series winding adds flux with load and compensates the drop. The number of its turns decides the result.</p>
+    <ul>
+    <li><strong>Flat-compounded:</strong> the voltage at full load equals the no-load voltage. The regulation is zero at this point; between them the voltage is slightly higher.</li>
+    <li><strong>Over-compounded:</strong> the voltage rises with load, to cover the drop of a long line.</li>
+    <li><strong>Under-compounded:</strong> falls a little.</li>
+    <li><strong>Differentially compounded:</strong> falls quickly and limits the current, which was useful for welding.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1" data-step="1">A 10 kW DC Shunt motor connected to 200 V supply and driving a load with the following characteristics.</p>
+      <p class="t1" data-step="2"><span class="tex">P_l = k n^2 = 3.9\;10^{-3} n^2</span> (n: speed in rpm)</p>
+      <p class="t1" data-step="3">Friction losses of the motor are constant and equal to 250 W.</p>
+      <p class="t1" data-step="4">Field winding is <span class="tex">40\;  \Omega</span>,</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Write down what is given before you start: shunt motor, rated shaft power 10 kW, 200 V, field resistance 40 Ω, constant friction loss 250 W. The load power depends on the speed: <span class="tex">P_l = 3.9\cdot10^{-3}n^2</span> with <span class="tex">n</span> in rpm.</p>
+    <p>A shunt field sees the full supply voltage, so one number follows at once: <span class="tex">I_f = 200/40 = 5</span> A.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">a) Calculate the motor speed if the motor is supplying rated power from its shaft at steady state.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>At steady state the motor's shaft power equals the load power:</p>
+    <p><span class="tex d">3.9\cdot10^{-3}\,n^2 = 10\,000 \;\Rightarrow\; n = \sqrt{2.564\cdot10^6} = 1601\ \text{rpm}</span></p>
+    <p>That is all: the load curve alone gives the speed when the power is known. In rad/s it is <span class="tex">\omega = 167.7</span>, and the shaft torque is <span class="tex">10\,000/167.7 = 59.6</span> N·m.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">b) Determine the armature current and armature resistance  of the motor at rated load.</p>
+      <p class="t1">Induced voltage vs. field current characteristics obtained at 1500 rpm are as follows:</p>
+      <table class="tb"> <tbody><tr> <th>Ea(V)&nbsp;</th> <th>153.7&nbsp;</th> <th>161.8&nbsp;</th> <th>164.8&nbsp;</th> <th>170.2&nbsp;</th> <th>175&nbsp;</th> <th>178.3&nbsp;</th> </tr> <tr> <td>If(A)</td> <td>2</td> <td>3</td> <td>3.3</td> <td>4</td> <td>5</td> <td>6</td> </tr> </tbody></table>
+    </div>
+  </div>
+  <aside class="notes">
+    <ol>
+    <li><span class="tex">I_f = 5</span> A, so the table gives <span class="tex">E_a = 175</span> V <strong>at 1500 rpm</strong>.</li>
+    <li>Correct for the speed: <span class="tex">E_a = 175\cdot1601/1500 = 186.8</span> V.</li>
+    <li>The converted power covers output and friction: <span class="tex">P_{em} = 10\,000 + 250 = 10\,250</span> W.</li>
+    <li><span class="tex">I_a = P_{em}/E_a = 10\,250/186.8 = 54.9</span> A.</li>
+    <li><span class="tex">R_a = (V_t - E_a)/I_a = (200 - 186.8)/54.9 = 0.24\ \Omega</span>.</li>
+    </ol>
+    <p>The two common mistakes are to forget the speed correction and to forget the 250 W.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Example">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Example</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t1">c) Calculate the total current drawn from the terminals and motor efficiency</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>The terminals supply armature and field:</p>
+    <p><span class="tex d">I_t = I_a + I_f = 54.9 + 5 = 59.9\ \text{A}</span></p>
+    <p>Input: <span class="tex">P_{in} = 200\cdot59.9 = 11\,973</span> W. Efficiency: <span class="tex">10\,000/11\,973 = 83.5</span> %.</p>
+    <p>Check with the losses: field <span class="tex">200\cdot5 = 1000</span> W, armature <span class="tex">54.9^2\cdot0.24 = 723</span> W, friction 250 W. The sum is 1973 W, which is exactly the difference of input and output.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Summary">
+  <div class="sh"><div><div class="kicker"><b>DC Motors and Generators</b></div><h2>Summary</h2></div></div>
+  <div class="body l-text" style="--fs:1.28">
+    <div class="txt">
+      <p class="t2">All DC machines have same equations; <span data-step="1">but different field winding connections give different characteristics.</span></p>
+      <h3 data-step="2">DC Machine Types</h3>
+      <ul><li class="t2" data-step="2">Separately Excited</li>
+        <li class="t2" data-step="2">Shunt Excited</li>
+        <li class="t2" data-step="2">Series Excited</li>
+        <li class="t2" data-step="2">Compound Machines</li></ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>One pair of equations, four field connections.</p>
+    <ul>
+    <li><strong>Separately excited:</strong> full control, needs a second supply.</li>
+    <li><strong>Shunt:</strong> nearly constant speed or voltage.</li>
+    <li><strong>Series:</strong> high starting torque, dangerous without load, runs on AC.</li>
+    <li><strong>Compound:</strong> a mixture that you can design, for example for constant voltage.</li>
+    </ul>
+    <p>To solve any problem: draw the circuit, write where the field current comes from, take <span class="tex">E_a</span> from the magnetization curve and correct it for speed, then use the power balance.</p>
+  </aside>
+</section>
+
+<section class="slide title-slide no-chrome" data-title="Source">
+  <div class="tlogos"><img class="odtu" src="../../shared/img/odtu_logo.svg" alt="ODTÜ — Middle East Technical University"><img class="pl" src="../../shared/img/powerlab_logo.png" alt="METU PowerLab"></div>
+  <div class="tcenter">
+    <div class="cname">EE361 · DC Motors and Generators</div>
+    <div class="sub">Lecture content by Ozan Keysan · original slides: <a href="https://keysan.me/presentations/ee361_dc_machine_types.html">keysan.me/presentations/ee361_dc_machine_types.html</a></div>
+    <div class="sub">All lectures of this course: <a href="../">EE361 Electromechanical Energy Conversion-I</a></div>
+  </div>
+  <div class="tfoot"><span>Department of Electrical and Electronics Engineering · METU PowerLab</span><span></span></div>
+</section>
+
+</div>
+<script src="../../shared/katex/katex.min.js"></script>
+<script src="../../shared/js/deck.js"></script>
+</body>
+</html>

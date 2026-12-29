@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brushless DC motor: six-step commutation</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+// th = electrical angle of the rotor d axis (N pole). lambda_a peaks at th = 0, so e_a = d(lambda_a)/dt is flat and positive for th = 210..330 deg
+const D = Math.PI / 180, md = (x) => ((x % 360) + 360) % 360, pts = [[0, 0], [30, -1], [150, -1], [210, 1], [330, 1], [360, 0]];
+const trap = (x) => { x = md(x); for (let k = 1; k < pts.length; k++) if (x <= pts[k][0]) { const [a, b] = pts[k - 1], [c, d] = pts[k]; return b + (d - b) * (x - a) / (c - a); } return 0; };
+const cur = (x) => { x = md(x); return x >= 210 && x < 330 ? 1 : x >= 30 && x < 150 ? -1 : 0; }, e = (k, th) => trap(th - 120 * k), i = (k, th, er) => cur(th - 120 * k - er), tq = (th, er) => [0, 1, 2].reduce((s, k) => s + e(k, th) * i(k, th, er), 0) / 2;
+const hall = (k, th) => (md(th - 120 * k - 210) < 180 ? 1 : 0);
+Anim({
+  w: 1000, h: 440,
+  controls: { sp: ['Speed', .2, 2, .1, .8, ''], er: ['Commutation late by', -30, 40, 1, 0, '°'] },
+  draw(g, t, p) {
+    this.th = (this.th || 0) + (this.lt == null || t < this.lt ? 0 : Math.min(.1, t - this.lt) * 45 * p.sp); if (this.lt == null || Math.abs(t - this.lt) > .2) this.th = 285 + 45 * t; this.lt = t;
+    const { C } = g, th = this.th, col = [C.a, C.b, C.c], I = [0, 1, 2].map((k) => i(k, th, p.er)), cx = 165, cy = 190, P = (r, a) => [cx + r * Math.cos(a * D), cy - r * Math.sin(a * D)];
+    g.circle(cx, cy, 145, C.steel, C.ink); g.circle(cx, cy, 104, '#fff', C.ink); const half = (a, c) => { const q = []; for (let k = 0; k <= 30; k++) q.push(P(62, a - 90 + 6 * k)); g.poly(q, c, C.ink); }; half(th, '#f3c6cd'); half(th + 180, '#c9d5ea'); g.text('N', ...P(36, th), { align: 'center', bold: true }); g.text('S', ...P(36, th + 180), { align: 'center', bold: true });
+    let sx = 0, sy = 0; for (let k = 0; k < 3; k++) { const ax = 120 * k; for (const s of [1, -1]) { g.wire(...P(124, ax + 90 * s), 14, s * I[k], col[k]); g.text('abc'[k] + (s < 0 ? '′' : ''), ...P(162, ax + 90 * s), { math: true, size: 20, align: 'center', color: col[k] }); } sx += I[k] * Math.cos(ax * D); sy += I[k] * Math.sin(ax * D); }
+    const as = Math.atan2(sy, sx) / D; g.arrow(cx, cy, ...P(98, th), C.ink, 2.6); g.arrow(cx, cy, ...P(98, as), C.red, 6); g.text('i_s', ...P(84, as - 15), { math: true, color: C.red, size: 21, align: 'center' });
+    const T = tq(th, p.er), dl = md(as - th); g.arc(cx, cy, 74, th * D, (th + dl) * D, C.green, 2); g.text(Math.round(dl) + '°', cx, 379, { align: 'center', size: 20, color: C.green, bold: true }); g.text('from rotor field to stator field', cx, 402, { align: 'center', size: 16, color: C.green });
+    // inverter
+    const X = [430, 515, 600], Yt = 40, Yb = 345, M = [170, 192, 214], xs = 362; g.line([[xs, 186], [xs, Yt], [600, Yt]]); g.line([[xs, 198], [xs, Yb], [600, Yb]]); g.line([[xs - 20, 186], [xs + 20, 186]], C.ink, 3); g.line([[xs - 10, 198], [xs + 10, 198]], C.ink, 5); g.text('+', xs + 16, 168, { size: 18 });
+    X.forEach((x, k) => { for (const u of [1, 0]) { const y = u ? 100 : 285, on = I[k] === (u ? 1 : -1), c = on ? C.red : C.light; g.line([[x, u ? Yt : y + 24], [x, u ? y - 24 : Yb]]); g.line([[x, u ? y + 24 : M[k]], [x, u ? M[k] : y - 24]]); if (on) g.line([[x, y - 24], [x, y + 24]], c, 5); else g.line([[x, y + 24], [x - 17, y - 18]], C.grey, 2.4); g.text('M' + (2 * k + (u ? 1 : 2)), x - 27, y, { align: 'right', size: 18, color: on ? C.red : C.grey, bold: on }); } g.line([[x, M[k]], [650, M[k]]], col[k], 2.6); g.circle(x, M[k], 4.5, col[k]); g.text('abc'[k], 660, M[k], { math: true, size: 20, color: col[k] }); });
+    const up = I.indexOf(1), dn = I.indexOf(-1), ph = 70 * t * p.sp; if (up >= 0 && dn >= 0) { g.flow([[xs, 186], [xs, Yt], [X[up], Yt], [X[up], M[up]], [650, M[up]]], ph, C.red); g.flow([[650, M[dn]], [X[dn], M[dn]], [X[dn], Yb], [xs, Yb], [xs, 198]], ph, C.red); }
+    const h = [0, 1, 2].map((k) => hall(k, th)); g.text('Hall sensors A B C', 515, 392, { align: 'center', size: 17 }); h.forEach((v, k) => { g.circle(480 + 35 * k, 420, 12, v ? col[k] : '#fff', col[k], 2); g.text(String(v), 480 + 35 * k, 421, { align: 'center', size: 16, color: v ? '#fff' : col[k] }); });
+    // waveforms
+    const v0 = th - 300; for (let k = 0; k < 3; k++) { const a = g.axes(735, 22 + 100 * k, 225, 70, [0, 420], [-1.05, 1.05], '', ''); a.plot((u) => e(k, v0 + u), C.grey, 1.8, 0, 420, 500); a.plot((u) => .75 * i(k, v0 + u, p.er), col[k], 2.8, 0, 420, 900); a.cursor(300); g.text('e_' + 'abc'[k], 715, 40 + 100 * k, { math: true, size: 19, align: 'center', color: C.grey }); g.text('i_' + 'abc'[k], 715, 66 + 100 * k, { math: true, size: 19, align: 'center', color: col[k] }); }
+    const a = g.axes(735, 332, 225, 70, [0, 420], [0, 1.1], 'θ', ''); a.plot((u) => tq(v0 + u, p.er), C.purple, 2.8, 0, 420, 900); a.cursor(300); a.dot(300, T, C.purple); g.text('T', 715, 348, { math: true, size: 20, align: 'center', color: C.purple });
+  },
+  info(p) { let m = 0, lo = 9; for (let x = 0; x < 360; x++) { const T = tq(x + .5, p.er); m += T / 360; lo = Math.min(lo, T); } return `Average torque <b>${(100 * m).toFixed(1)} %</b>, lowest <b>${(100 * lo).toFixed(0)} %</b>. ` + (p.er ? 'The currents no longer match the flat tops of the back-emf.' : 'The stator field jumps by 60° and stays 120° to 60° ahead of the rotor.'); },
+});
+</script>
+</body>
+</html>

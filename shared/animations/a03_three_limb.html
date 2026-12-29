@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flux in a three-limb transformer core</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script>
+const T3 = 2 * Math.PI / 3;
+Anim({
+  w: 1000, h: 430, speed: 1, controls: { sw: { label: 'Flux', options: { f: 'Balanced sinusoids', h: 'With 3rd harmonic', u: 'Phase c missing' }, value: 'f' }, h: ['3rd harmonic', 0, 40, 1, 25, ' %'] },
+  draw(g, t, p) {
+    const { C } = g, wt = 1.1 * t, h = p.sw === 'h' ? p.h / 100 : 0, m = [1, 1, p.sw === 'u' ? 0 : 1], ph = (k, u) => m[k] * (Math.cos(u - k * T3) + h * Math.cos(3 * u)), col = [C.a, C.b, C.c];
+    const X = 50, Y = 60, W = 400, H = 310, l = 74, y = 58, w = (W - 3 * l) / 2, dx = 34, dy = -24, face = (q, f) => g.poly(q, f, C.ink, 1.6);
+    face([[X, Y], [X + W, Y], [X + W + dx, Y + dy], [X + dx, Y + dy]], '#eef0f3'); face([[X + W, Y], [X + W + dx, Y + dy], [X + W + dx, Y + H + dy], [X + W, Y + H]], '#b4bac4'); face([[X, Y], [X + W, Y], [X + W, Y + H], [X, Y + H]], C.steel);
+    for (const k of [0, 1]) { const a = X + l + k * (l + w); face([[a, Y + y], [a + w, Y + y], [a + w, Y + H - y], [a, Y + H - y]], '#fff'); face([[a, Y + y], [a + dx, Y + y], [a + dx, Y + H - y + dy], [a, Y + H - y]], '#b4bac4'); face([[a, Y + H - y], [a + dx, Y + H - y + dy], [a + w, Y + H - y + dy], [a + w, Y + H - y]], '#eef0f3'); }
+    const f = [0, 1, 2].map((k) => ph(k, wt)), r = f[0] + f[1] + f[2], c = [0, 1, 2].map((k) => X + l / 2 + k * (l + w)), yt = Y + y / 2, yb = Y + H - y / 2, bar = (x0, y0, x1, y1, v, cc, sc = 1) => { if (Math.abs(v) < .03) return; v > 0 ? g.arrow(x0, y0, x1, y1, cc, 2 + 12 * Math.abs(v) * sc) : g.arrow(x1, y1, x0, y0, cc, 2 + 12 * Math.abs(v) * sc); };
+    const yo = [f[0] - r / 2, -(f[2] - r / 2)];
+    for (const k of [0, 1]) { bar(c[k] + 26, yt, c[k + 1] - 26, yt, yo[k], C.grey); bar(c[k + 1] - 26, yb, c[k] + 26, yb, yo[k], C.grey); }
+    for (let k = 0; k < 3; k++) { bar(c[k], Y + H - y + 6, c[k], Y + y - 6, f[k], col[k]); for (let s = 0; s < 6; s++) { // each turn: from behind the left edge, across the front, along the side, and behind the far edge
+      const xl = c[k] - l / 2, xr = c[k] + l / 2, q = Y + 108 + 17 * s, turn = [[xl + 1, q - 6], [xl - 4, q - 4], [xl - 5, q - 1], [xl, q], [xr, q + 5], [xr + 4, q + 3], [xr + dx + 2, q + 5 + dy], [xr + dx + 4, q + 8 + dy], [xr + dx + 1, q + 11 + dy]];
+      g.line(turn, '#774106', 7); g.line(turn, C.orange, 4.6);
+    } g.text('φ_' + 'abc'[k], c[k], Y + H + 24, { math: true, align: 'center', color: col[k], size: 24 }); }
+    if (Math.abs(r) > .03) for (const s of [-1, 1]) { const x = s < 0 ? X - 26 : X + W + dx + 24, a = [x, Y - 6], b = [x, Y + H + 6], w1 = 1.5 + 5 * Math.abs(r); g.ctx.globalAlpha = .8; r > 0 ? g.arrow(...a, ...b, C.purple, w1) : g.arrow(...b, ...a, C.purple, w1); g.ctx.globalAlpha = 1; }
+    const a = g.axes(600, 50, 350, 200, [0, 4 * Math.PI], [-1.5, 1.5], 'ωt', 'φ'), u = wt % (4 * Math.PI); for (let k = 0; k < 3; k++) { a.plot((x) => ph(k, x), col[k]); a.dot(u, f[k], col[k]); } a.cursor(u); a.tick(2 * Math.PI, '2π');
+    const b = g.axes(600, 300, 350, 90, [0, 4 * Math.PI], [-1.3, 1.3], 'ωt', ''); b.plot((x) => ph(0, x) + ph(1, x) + ph(2, x), C.purple, 3); b.cursor(u); b.dot(u, r, C.purple); g.text('φ_a + φ_b + φ_c', 612, 284, { math: true, color: C.purple, size: 20 });
+  },
+  info: (p) => p.sw === 'f' ? 'The three fluxes add up to zero at every instant: what goes up in one limb comes down in the other two. No return limb is needed.' : p.sw === 'h' ? 'Third harmonics are in phase in all three limbs. They do not cancel, so their sum must close <b>outside the core</b>, through oil and tank.' : 'One phase is not excited: the other two fluxes do not cancel. In this sketch the rest closes outside the core.',
+});
+</script>
+</body>
+</html>

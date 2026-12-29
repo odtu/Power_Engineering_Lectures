@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More pulses: ripple and harmonics cancel</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="anim.js"></script>
+<script src="a11_parts.js"></script>
+<script>
+// m six-pulse bridges in series, their supplies shifted by 60/m degrees; smooth dc current.
+const D = Math.PI / 180, BC = ['#cf0a2c', '#1f4e9c', '#2e7d32', '#d97706'];
+const shifts = (m) => Array.from({ length: m }, (_, k) => 60 / m * (k - (m - 1) / 2) * D);
+const env = (x) => { const q = ((x + Math.PI / 6) % (Math.PI / 3) + Math.PI / 3) % (Math.PI / 3) - Math.PI / 6; return Math.cos(q); };
+const six = (x) => { const s = Math.sin(x); return Math.abs(s) > .5 ? Math.sign(s) : 0; };
+const HS = Array.from({ length: 1500 }, (_, k) => 2 * k + 1).filter((h) => h % 3), amp = (h, m) => { let c = 0, s = 0; const z = h - (h % 6 === 1 ? 1 : -1); for (const a of shifts(m)) { c += Math.cos(z * a); s += Math.sin(z * a); } return 4 / Math.PI / h * Math.cos(h * Math.PI / 6) * c / m; };
+const cache = {}, cur = (m) => (cache[m] ||= (() => { const N = 1440, A = HS.map((h) => [h, amp(h, m)]).filter((q) => Math.abs(q[1]) > 1e-9), y = new Float64Array(N + 1); for (let k = 0; k <= N; k++) { const x = 2 * Math.PI * k / N; for (const [h, a] of A) y[k] += a * Math.sin(h * x); } return (x) => y[Math.round(((x / 2 / Math.PI) % 1 + 1) % 1 * N)]; })());
+Anim({
+  w: 1000, h: 425, speed: 1,
+  controls: { m: { label: 'Rectifier', options: { 1: '6 pulse', 2: '12 pulse', 3: '18 pulse', 4: '24 pulse' }, value: '2' }, z: ['Ripple magnified', 1, 12, 1, 6, ' ×'] },
+  draw(g, T, p) {
+    const { C } = g, m = +p.m, sh = shifts(m), w = .5 * T, cx = 175, cy = 205, R = 135; g.circle(cx, cy, R, null, C.light, 1.4); g.arrow(cx, cy + R + 22, cx, cy - R - 38, C.grey, 1.4);
+    // line voltages of every bridge turn; a bridge delivers the one that points highest
+    sh.forEach((a, k) => { let best = -2, bi = 0; for (let j = 0; j < 6; j++) { const q = w + a + j * Math.PI / 3, v = Math.sin(q); if (v > best) { best = v; bi = j; } } for (let j = 0; j < 6; j++) { const q = w + a + j * Math.PI / 3, e = [cx + R * Math.cos(q), cy - R * Math.sin(q)]; g.arrow(cx, cy, ...e, j === bi ? BC[k] : '#d5d5d5', j === bi ? 4.5 : 1.6); if (j === bi) { g.line([e, [cx, e[1]]], BC[k], 1.2, [4, 4]); g.circle(cx, e[1], 5, BC[k]); } } });
+    g.text(`${6 * m} line voltage vectors, ${m} conducting`, cx, 395, { align: 'center', size: 18 });
+    const X = 430, W = 240, ax = g.axes(X, 30, W, 150, [0, 360], [0, 1.12], 'ωt', ''), u = ((w / D) % 360); const mean = m === 0 ? 1 : 3 / Math.PI, avg = (x) => sh.reduce((s, a) => s + env(x + a - Math.PI / 2), 0) / m, Z = p.z;
+    sh.forEach((a, k) => ax.plot((x) => { const v = env(x * D + a - Math.PI / 2); return 1 + (v - mean) * Z * .18; }, BC[k], 1.3)); ax.plot((x) => 1 + (avg(x * D) - mean) * Z * .18 - .0, C.ink, 3.2); let lo = 9, hi = 0; for (let k = 0; k < 720; k++) { const v = avg(k * D / 2); lo = Math.min(lo, v); hi = Math.max(hi, v); } const rip = 100 * (hi - lo) / mean;
+    ax.dot(u, 1 + (avg(u * D) - mean) * Z * .18, C.ink); g.text('output voltage / mean', X + 8, 100, { size: 18 }); g.text(`ripple ${rip.toFixed(1)} % peak to peak`, X + 8, 126, { size: 19, bold: true }); g.text('1', X - 8, ax.Y(1), { align: 'right', size: 16 });
+    const b = g.axes(X, 235, W, 150, [0, 360], [-1.35, 1.35], 'ωt', ''), I = cur(m), f1 = amp(1, m); b.plot((x) => f1 * Math.sin(x * D), C.grey, 1.4); b.plot((x) => I(x * D), C.red, 2.8, 0, 360, 720); b.dot(u, I(u * D), C.red); g.text('ac line current', X + 118, 240, { size: 18 }); for (const q of [180, 360]) { ax.tick(q, q + '°'); b.tick(q, q + '°'); } ax.cursor(u); b.cursor(u);
+    const c = g.axes(740, 60, 215, 300, [0, 50], [0, .22], 'h', ''); let thd = 0; for (const h of HS) if (h > 1) thd += (amp(h, m) / f1) ** 2; g.text('harmonics / fundamental', 857, 36, { size: 18, align: 'center' });
+    for (const h of HS) if (h > 1 && h < 50) { const a = Math.abs(amp(h, m) / f1), x = c.X(h), y = c.Y(a); g.line([[x, c.Y(0)], [x, c.Y(1 / h)]], C.soft, 7); if (a > 1e-6) { g.line([[x, c.Y(0)], [x, y]], C.red, 7); if (h < 26) g.text(String(h), x + (h % 6 === 1 ? 5 : -5), y - 13, { size: 15, align: 'center' }); } }
+    for (const v of [.1, .2]) g.text(100 * v + ' %', 733, c.Y(v), { size: 15, align: 'right' }); g.text(`THD ${(100 * Math.sqrt(thd)).toFixed(1)} %`, 890, 130, { size: 22, bold: true, align: 'center' }); g.text('grey: cancelled', 890, 158, { size: 16, align: 'center', color: C.grey });
+  },
+  info: (p) => { const m = +p.m; return m === 1 ? 'One bridge: harmonics <b>5, 7, 11, 13, …</b> = 6n ± 1' : `${m} bridges, their supplies shifted by <b>${60 / m}°</b>: harmonics below ${6 * m - 1} cancel, <b>h = ${6 * m}n ± 1</b> remain`; },
+});
+</script>
+</body>
+</html>
