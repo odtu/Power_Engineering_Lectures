@@ -75,21 +75,3 @@ def inrush():
     a.plot(t[k] * 1e3, B2[k], color=GREEN, lw=2.6); a.plot(t[k] * 1e3, B[k], color=RED, lw=3); a.set_ylabel(r'$\Phi/A$ (T)'); a.axhspan(1.6, 3.2, color=ORANGE, alpha=.14, lw=0); a.text(99, 2.55, 'saturated', color='#a85a00', ha='right', va='center'); a.set_ylim(-1.8, 2.8); a.set_yticks([-1, 0, 1, 2]); a.axhline(0, color=INK, lw=1.1); a.yaxis.set_major_formatter(lambda v, _: f'{v:g}'.replace('-', '\u2212'))
     b.plot(t[k] * 1e3, i[k], color=RED, lw=3); b.plot(t[k] * 1e3, i2[k], color=GREEN, lw=2.6); b.set_ylabel('Current (A)'); b.set_xlabel('Time after switching on (ms)'); b.set_xlim(0, 100); m = np.argmax(i); b.annotate(f'{i[m]:.0f} A', (t[m] * 1e3, i[m]), (12, -2), textcoords='offset points', color=RED, va='center', fontsize=20); b.text(97, i.max() * .72, 'switched at $v=0$, residual 0.6 T', color=RED, ha='right', va='center', fontsize=16); b.text(97, i.max() * .58, 'switched at the peak of $v$', color=GREEN, ha='right', va='center', fontsize=16); b.set_ylim(-8, i.max() * 1.12); return f
 
-def _eq(kind):
-    f, ax = canvas(5.2, 1.75, (0, 10.4), (0, 3.5)); L = lambda *p: wire(ax, *p, lw=2.6); B = lambda x, y, w, h, t, c=INK: box(ax, x, y, w, h, t, c, fontsize=21, lw=2.4)
-    L((.3, .4), (10.1, .4)); [ax.plot(x, y, 'o', mfc='white', mec=INK, ms=8, mew=2, zorder=5) for x in (.3, 10.1) for y in (.4, 2.8)]; L((.45, 2.8), (9.95, 2.8))
-    if kind == 'exact': X = [(1.3, '$Z_1$', 1.9), (7.2, "$Z_2'$", 1.9)]; b = 5.2
-    elif kind == 'moved': X = [(5, r'$R_{eq}+jX_{eq}$', 4)]; b = 2.4
-    elif kind == 'series': X = [(5, r'$R_{eq}+jX_{eq}$', 4)]; b = None
-    else: X = [(5.8, r'$jX_{eq}$', 2.4)]; b = None
-    [B(x, 2.25, w, 1.1, t) for x, t, w in X]
-    if b: L((b, .4), (b, 2.8)); B(b - 1.15, .95, 2.3, 1.05, r'$R_c\,||\,X_m$', PURPLE)
-    return f
-@fig('EE361/B02_eq_exact')
-def eq1(): return _eq('exact')
-@fig('EE361/B02_eq_moved')
-def eq2(): return _eq('moved')
-@fig('EE361/B02_eq_series')
-def eq3(): return _eq('series')
-@fig('EE361/B02_eq_x')
-def eq4(): return _eq('x')

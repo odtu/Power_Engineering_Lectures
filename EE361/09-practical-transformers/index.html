@@ -612,23 +612,18 @@
 
 <section class="slide" data-added data-title="How Good Are the Simplifications?">
   <div class="sh"><div><div class="kicker"><b>Practical Transformers</b></div><h2>How Good Are the Simplifications?</h2></div></div>
-  <div class="body l-text" style="--fs:1.0">
-    <div class="txt">
-      <p class="t3">2300/230 V, 11.5 kVA, full load, power factor 0.8 lagging</p>
-      <table class="tb"><tbody>
-      <tr><th>Circuit</th><th></th><th><span class="tex">V_s</span></th><th><span class="tex">I_p</span></th><th>Losses</th></tr>
-      <tr><td style="vertical-align:middle"><img src="../img/B02_eq_exact.svg" alt="exact" style="height:112px"></td><td style="vertical-align:middle">Exact</td><td style="vertical-align:middle">224.8 V</td><td style="vertical-align:middle">5.00 A</td><td style="vertical-align:middle">176 W</td></tr>
-      <tr data-step="1"><td style="vertical-align:middle"><img src="../img/B02_eq_moved.svg" alt="branch moved" style="height:112px"></td><td style="vertical-align:middle">Parallel branch moved</td><td style="vertical-align:middle">224.9 V</td><td style="vertical-align:middle">5.01 A</td><td style="vertical-align:middle">176 W</td></tr>
-      <tr data-step="2"><td style="vertical-align:middle"><img src="../img/B02_eq_series.svg" alt="no branch" style="height:112px"></td><td style="vertical-align:middle">No parallel branch</td><td style="vertical-align:middle">224.9 V</td><td style="vertical-align:middle">4.89 A</td><td style="vertical-align:middle"><b style="color:var(--accent)">96 W</b></td></tr>
-      <tr data-step="3"><td style="vertical-align:middle"><img src="../img/B02_eq_x.svg" alt="only reactance" style="height:112px"></td><td style="vertical-align:middle">Only <span class="tex">X_{eq}</span></td><td style="vertical-align:middle"><b style="color:var(--accent)">226.4 V</b></td><td style="vertical-align:middle">4.92 A</td><td style="vertical-align:middle"><b style="color:var(--accent)">0 W</b></td></tr>
-      </tbody></table>
+  <div class="body l-fig">
+    <div class="med">
+      <div class="embed live"><iframe data-src="../../shared/animations/a02_model_compare.html?embed" title="How good are the simplified circuits of a transformer?" allowfullscreen style="--z:1.25"></iframe></div>
     </div>
   </div>
   <aside class="notes">
-    <p>All four circuits are calculated for the same transformer: <span class="tex">R_1 = 2</span> Ω, <span class="tex">X_1 = 6</span> Ω, <span class="tex">R_2 = 0.02</span> Ω, <span class="tex">X_2 = 0.06</span> Ω, <span class="tex">a = 10</span>, <span class="tex">R_c = 66</span> kΩ (80 W of core loss) and <span class="tex">X_m = 15.3</span> kΩ (3 % magnetizing current). The primary has 2300 V, and the load is <span class="tex">4.6\ \Omega</span> with a power factor of 0.8 lagging.</p>
-    <p><strong>Click 1.</strong> Moving the parallel branch changes the voltage by 0.1 V and the losses by less than one watt. For a power transformer you may always do it.</p>
-    <p><strong>Click 2.</strong> Without the parallel branch the voltage is still right, but the 80 W of the core are missing. The calculated efficiency would be 98.9 % instead of 98.0 %.</p>
-    <p><strong>Click 3.</strong> With only the reactance the voltage drop is a third smaller, 3.6 V instead of 5.2 V, and the circuit has no losses at all. This transformer is too small for the last step: its <span class="tex">X_{eq}/R_{eq}</span> is only 3. The next slides show where the step is allowed.</p>
+    <p>The same transformer is calculated with four circuits: <span class="tex">R_1 = 2</span> Ω, <span class="tex">X_1 = 6</span> Ω, <span class="tex">R_2 = 0.02</span> Ω, <span class="tex">X_2 = 0.06</span> Ω, <span class="tex">a = 10</span>, <span class="tex">R_c = 66</span> kΩ (80 W of core loss) and <span class="tex">X_m = 15.3</span> kΩ (3 % magnetizing current). On the 2300 V side <span class="tex">R_2</span> and <span class="tex">X_2</span> become 2 Ω and 6 Ω. The start values are full load, 11.5 kVA at 230 V, with a power factor of 0.8 lagging.</p>
+    <p>Choose the circuit with the buttons. The large picture shows which part moves or disappears, and the parts that make heat glow. The bars compare all four circuits. The dashed line is the exact value, and red numbers are clearly wrong.</p>
+    <p><strong>Branch moved.</strong> The voltage changes by 0.1 V and the losses by less than one watt. For a power transformer you may always do it. Now <span class="tex">R_{eq}</span> and <span class="tex">X_{eq}</span> can be written as one pair.</p>
+    <p><strong>No branch.</strong> The voltage is still right, but the 80 W of the core are missing. The calculated efficiency is 98.9 % instead of 98.0 %. Reduce the load: the core loss stays, so the error of the efficiency grows.</p>
+    <p><strong>Only <span class="tex">X_{eq}</span>.</strong> The voltage drop is a third smaller, 3.6 V instead of 5.2 V, and there are no losses at all. This transformer is too small for the last step: its <span class="tex">X_{eq}/R_{eq}</span> is only 3. The next slides show where the step is allowed.</p>
+    <p><strong>Power factor.</strong> With a leading load the voltage drop becomes negative: the secondary voltage is higher than 230 V.</p>
     <p>The rule: choose the circuit by the question. Voltage under load needs <span class="tex">R_{eq}</span> and <span class="tex">X_{eq}</span>, efficiency needs the core loss as well.</p>
   </aside>
 </section>

@@ -235,13 +235,17 @@ $$V_p = V_s' + I_s'(R_{eq} + jX_{eq})$$
 Do not use this circuit for the efficiency or at light load. There the core loss is an important part of the total, and at no load the circuit would predict zero input power.
 
 ## 33. How Good Are the Simplifications?
-All four circuits are calculated for the same transformer: $R_1 = 2$ Ω, $X_1 = 6$ Ω, $R_2 = 0.02$ Ω, $X_2 = 0.06$ Ω, $a = 10$, $R_c = 66$ kΩ (80 W of core loss) and $X_m = 15.3$ kΩ (3 % magnetizing current). The primary has 2300 V, and the load is $4.6\ \Omega$ with a power factor of 0.8 lagging.
+The same transformer is calculated with four circuits: $R_1 = 2$ Ω, $X_1 = 6$ Ω, $R_2 = 0.02$ Ω, $X_2 = 0.06$ Ω, $a = 10$, $R_c = 66$ kΩ (80 W of core loss) and $X_m = 15.3$ kΩ (3 % magnetizing current). On the 2300 V side $R_2$ and $X_2$ become 2 Ω and 6 Ω. The start values are full load, 11.5 kVA at 230 V, with a power factor of 0.8 lagging.
 
-**Click 1.** Moving the parallel branch changes the voltage by 0.1 V and the losses by less than one watt. For a power transformer you may always do it.
+Choose the circuit with the buttons. The large picture shows which part moves or disappears, and the parts that make heat glow. The bars compare all four circuits. The dashed line is the exact value, and red numbers are clearly wrong.
 
-**Click 2.** Without the parallel branch the voltage is still right, but the 80 W of the core are missing. The calculated efficiency would be 98.9 % instead of 98.0 %.
+**Branch moved.** The voltage changes by 0.1 V and the losses by less than one watt. For a power transformer you may always do it. Now $R_{eq}$ and $X_{eq}$ can be written as one pair.
 
-**Click 3.** With only the reactance the voltage drop is a third smaller, 3.6 V instead of 5.2 V, and the circuit has no losses at all. This transformer is too small for the last step: its $X_{eq}/R_{eq}$ is only 3. The next slides show where the step is allowed.
+**No branch.** The voltage is still right, but the 80 W of the core are missing. The calculated efficiency is 98.9 % instead of 98.0 %. Reduce the load: the core loss stays, so the error of the efficiency grows.
+
+**Only $X_{eq}$.** The voltage drop is a third smaller, 3.6 V instead of 5.2 V, and there are no losses at all. This transformer is too small for the last step: its $X_{eq}/R_{eq}$ is only 3. The next slides show where the step is allowed.
+
+**Power factor.** With a leading load the voltage drop becomes negative: the secondary voltage is higher than 230 V.
 
 The rule: choose the circuit by the question. Voltage under load needs $R_{eq}$ and $X_{eq}$, efficiency needs the core loss as well.
 
