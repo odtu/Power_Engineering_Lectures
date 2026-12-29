@@ -51,6 +51,7 @@
   body.embed .slider label{min-width:0}
   #vN,#vI{display:inline-block;min-width:2.6em} #vG{display:inline-block;min-width:4.8em}
 </style>
+<script src="../js/embed.js"></script>
 </head>
 <body>
 <div class="wrap pl">
@@ -376,9 +377,7 @@
   // When embedded in a remark.js deck, let slide keys pass through to the deck.
   window.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
-    const nav = {ArrowRight: 'gotoNextSlide', PageDown: 'gotoNextSlide', ArrowLeft: 'gotoPreviousSlide', PageUp: 'gotoPreviousSlide'}[e.key];
     if (e.key === ' ') { e.preventDefault(); $('play').click(); return; }
-    try { if (nav && window.parent !== window && window.parent.slideshow) window.parent.slideshow[nav](); } catch (_) {}
   });
 
   // ---------- quiz ----------

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From the current to the voltage: through the core</title>
+<link rel="stylesheet" href="anim.css">
+</head>
+<body>
+<script src="../js/embed.js"></script>
+<script src="anim.js"></script>
+<script>
+// ideal iron, all reluctance in the gap: R = g / (mu0 A); L = N^2 / R; 50 Hz shown in slow motion
+const A = 1e-3, MU = 4e-7 * Math.PI, F = 50, I = 5, T = 1 / F, SLOW = 5; // T is shown in 5 s
+const wave = { // current, its slope, its integral (for the moving charges); u = t / T
+  sin: [(u) => Math.sin(2 * Math.PI * u), (u) => 2 * Math.PI * Math.cos(2 * Math.PI * u), (u) => (1 - Math.cos(2 * Math.PI * u)) / (2 * Math.PI)],
+  tri: [(u) => { u = ((u % 1) + 1) % 1; return u < .25 ? 4 * u : u < .75 ? 2 - 4 * u : 4 * u - 4; }, (u) => { u = ((u % 1) + 1) % 1; return u < .25 || u >= .75 ? 4 : -4; },
+    (u) => { u = ((u % 1) + 1) % 1; return u < .25 ? 2 * u * u : u < .75 ? 2 * u - 2 * u * u - .25 : 2 * (1 - u) * (1 - u); }],
+};
+const num = (v, d) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
+Anim({ w: 1000, h: 590,
+  controls: { N: ['Turns N', 50, 150, 10, 100], gap: ['Air gap g', 1, 3, .1, 1, ' mm'], form: { label: 'Current', options: { sin: 'Sine', tri: 'Triangle' }, value: 'sin' } },
+  draw(g, t, p) {
+    const { C, ctx: x } = g, [fi, fd, fq] = wave[p.form], u = (t / SLOW) % 2, R = p.gap * 1e-3 / (MU * A), L = p.N ** 2 / R;
+    const i = (w) => I * fi(w), phi = (w) => p.N * i(w) / R * 1e3, v = (w) => L * I * fd(w) / T, k = phi(u); // A, mWb, V
+    const tint = (a, b, w, h, c) => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); };
+    tint(0, 0, 196, 392, '#fbeef0'); tint(204, 0, 356, 392, '#edf5ee');
+    g.text('Electric circuit', 98, 22, { bold: true, size: 20, align: 'center' }); g.text('Magnetic circuit', 382, 22, { bold: true, size: 20, align: 'center' });
+
+    // --- core with a gap in the right limb
+    const X = 232, Y = 90, W = 262, H = 272, q = 64, dx = 46, dy = -32, a = X + q, b = X + W - q, r = X + W, top = Y + q, bot = Y + H - q, s = 6 + 9 * p.gap, g0 = Y + H / 2 - s / 2, g1 = g0 + s;
+    const face = (pts, c) => g.poly(pts, c, C.ink, 1.6), side = '#b4bac4', lid = '#eef0f3';
+    const n = Math.round(p.N / 15), sp = 108 / n, yt = top - dy - 2, yb = yt + 108, ys = Array.from({ length: n }, (_, j) => yt + j * sp); // the side strands stay below the upper yoke
+    g.tube([[66, yb], [X + 14, yb]]); // comes from behind the limb
+    face([[a, top], [a + dx, top], [a + dx, bot + dy], [a, bot]], side); face([[a, bot], [a + dx, bot + dy], [b, bot + dy], [b, bot]], lid);
+    face([[b, g1], [r, g1], [r + dx, g1 + dy], [b + dx, g1 + dy]], lid);
+    face([[r, g1], [r + dx, g1 + dy], [r + dx, Y + H + dy], [r, Y + H]], side); face([[r, Y], [r + dx, Y + dy], [r + dx, g0 + dy], [r, g0]], side); face([[X, Y], [r, Y], [r + dx, Y + dy], [X + dx, Y + dy]], lid);
+    const front = [[X, Y], [r, Y], [r, g0], [b, g0], [b, top], [a, top], [a, bot], [b, bot], [b, g1], [r, g1], [r, Y + H], [X, Y + H]];
+    g.poly(front, C.steel); g.poly(front, `rgba(46,125,50,${.42 * Math.abs(k)})`, C.ink, 1.6);
+    x.globalAlpha = Math.min(1, .12 + 1.5 * Math.abs(k)); // flux lines: stronger colour = more flux, arrows = direction
+    for (const o of [14, 32, 50]) {
+      const l = X + o, m = r - o, y0 = Y + o, y1 = Y + H - o, d = k >= 0 ? 1 : -1, w = 1.4 + 2.4 * Math.abs(k), mid = (l + m) / 2;
+      g.line([[l, y0], [m, y0], [m, y1], [l, y1], [l, y0]], C.green, w);
+      if (Math.abs(k) > .03) for (const yy of [y0, y1]) { const e = yy === y0 ? d : -d; g.poly([[mid + 9 * e, yy], [mid - 7 * e, yy - 7], [mid - 7 * e, yy + 7]], C.green); }
+    }
+    x.globalAlpha = 1;
+    g.text('Φ', r - 20, Y + 86, { color: C.green, size: 27, math: true, align: 'center', bold: true });
+    g.text('g', b - 16, (g0 + g1) / 2, { size: 22, math: true, align: 'center' }); g.tube([[66, yt], [X, yt], [a, yt + 5], [a + 4, yt + 3], [a + dx + 2, yt + 5 + dy], [a + dx + 4, yt + 8 + dy], [a + dx + 1, yt + 11 + dy]]); g.turns(X, a, ys.slice(1), { dx, dy });
+    g.text('N', a + dx + 22, (yt + yb) / 2 + dy + 14, { color: C.orange, size: 25, math: true, align: 'center' });
+
+    // --- source and leads, charges move with the current
+    g.tube([[66, yt], [66, yb]]); g.line([[70, yt], [66, yt], [66, yb], [70, yb]], C.orange, 4.6);
+    const way = [[X - 6, yb], [66, yb], [66, yt], [X - 6, yt]], yc = (yt + yb) / 2; g.flow(way, 260 * fq(u), '#fff', 24, 2.6);
+    g.circle(66, yc, 27, '#fff', C.ink, 2.4); if (Math.abs(i(u)) > .15) { const e = 17 * i(u) / I; g.arrow(66, yc + e, 66, yc - e, C.red, 3.4); }
+    const il = 46 * i(u) / I; g.line([[92, yt - 24], [184, yt - 24]], '#eab5be', 1.5); g.arrow(138, yt - 24, 138 + il, yt - 24, C.red, 4); g.text('i', 138, yt - 46, { color: C.red, size: 27, math: true, align: 'center' });
+    g.text('+', 168, yt + 20, { color: C.blue, size: 24, align: 'center' }); g.text('−', 168, yb - 18, { color: C.blue, size: 24, align: 'center' }); g.text('v_L', 156, yc, { color: C.blue, size: 27, math: true, align: 'center' });
+
+    // --- waveforms with a common time
+    const rows = [['i (A)', i, I, 5, C.red], ['Φ (mWb)', phi, 1, 1, C.green], ['v_L (V)', v, 45, 40, C.blue]];
+    rows.forEach(([name, f, lim, tick, c], j) => {
+      const y = 38 + j * 128, ax = g.axes(632, y, 318, 82, [0, 2], [-lim, lim], j === 2 ? 't' : '', '');
+      g.text(name, 648, y - 19, { color: c, size: 20, math: true });
+      for (const w of [tick, -tick]) { g.line([[628, ax.Y(w)], [636, ax.Y(w)]], C.ink, 1.4); g.text(num(w, 0), 623, ax.Y(w), { size: 16, align: 'right' }); }
+      for (const w of [.5, 1, 1.5]) g.line([[ax.X(w), y], [ax.X(w), y + 82]], '#e4e4e4', 1);
+      if (p.form === 'tri' && j === 2) { const V = f(0), z = [[0, V]]; for (const [w, e] of [[.25, -V], [.75, V], [1.25, -V], [1.75, V]]) z.push([w, -e], [w, e]); z.push([2, V]); g.line(z.map(([m, e]) => ax.at(m, e)), c, 2.8); } else ax.plot(f, c, 2.8);
+      ax.cursor(u);
+      if (j === 1) { const d = .15, sl = p.N * I * fd(u) / R * 1e3; g.line([ax.at(u - d, f(u) - sl * d), ax.at(u + d, f(u) + sl * d)], C.blue, 4); g.text('slope gives v_L', 962, y - 17, { color: C.blue, size: 18, align: 'right' }); } // the slope of the flux is the voltage
+      ax.dot(u, f(u), c);
+    });
+
+    // --- the same way in numbers
+    const N = [[90, 'i', num(i(u), 1) + ' A', i(u) / I, C.red, '#fbeef0'], [363, 'ℱ', num(p.N * i(u), 0) + ' A', p.N * i(u) / 750, C.orange, '#edf5ee'], [637, 'Φ', num(k, 2) + ' mWb', k, C.green, '#edf5ee'], [910, 'v_L', num(v(u), 1) + ' V', v(u) / 45, C.blue, '#fbeef0']];
+    const y = 456;
+    N.forEach(([m, name, val, z, c, bg]) => {
+      tint(m - 88, y - 38, 176, 76, bg); g.text(name + ' =', m - 38, y - 10, { color: c, size: 24, math: true, align: 'right' }); g.text(val, m - 32, y - 10, { size: 22, bold: true });
+      x.fillStyle = '#fff'; x.fillRect(m - 74, y + 15, 148, 10); x.fillStyle = c; x.fillRect(m, y + 15, 74 * Math.max(-1, Math.min(1, z)), 10); g.line([[m, y + 11], [m, y + 29]], C.ink, 1.4);
+    });
+    [[182, 271, '× N', 'Ampere'], [455, 545, '÷ ℛ', 'core'], [729, 818, 'N d/dt', 'Faraday']].forEach(([m, e, over, under]) => { g.arrow(m, y, e, y, C.ink, 2.6); g.text(over, (m + e) / 2 - 4, y - 19, { size: 20, align: 'center' }); g.text(under, (m + e) / 2 - 4, y + 21, { size: 17, align: 'center', color: C.grey }); });
+    g.line([[90, y + 42], [90, y + 78], [910, y + 78]], C.purple, 2.8, [9, 7]); g.arrow(910, y + 78, 910, y + 42, C.purple, 2.8);
+    const s1 = 'Shortcut:  v_L = L di/dt   with   L = N²/ℛ = ' + num(L * 1e3, 1) + ' mH'; tint(262, y + 58, 476, 40, '#ffffff'); g.text(s1, 500, y + 78, { color: C.purple, size: 23, align: 'center', bold: true });
+  } });
+</script>
+</body>
+</html>

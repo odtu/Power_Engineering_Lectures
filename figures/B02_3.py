@@ -3,14 +3,6 @@ from B02_lib import *
 from scipy.special import ellipk, ellipe
 N, LC, AC = 200, .5, 2.5e-3                                          # core of the lectures
 
-@fig('EE361/B02_electric_magnetic')
-def electric_magnetic():
-    """the way from the current through the core back to the voltage"""
-    f, ax = canvas(10, 6.4, (0, 11), (0, 7)); ax.add_patch(FancyBboxPatch((.2, .3), 3.6, 6.2, boxstyle='round,pad=0,rounding_size=.15', fc='#fbeef0', ec='none')); ax.add_patch(FancyBboxPatch((7.2, .3), 3.6, 6.2, boxstyle='round,pad=0,rounding_size=.15', fc='#e8edf6', ec='none')); ax.text(2, 6.05, 'Electric circuit', ha='center', va='center', fontweight='bold'); ax.text(9, 6.05, 'Magnetic circuit', ha='center', va='center', fontweight='bold')
-    for x, y, t, c in ((2, 4.6, '$i$', RED), (9, 4.6, r'$\mathcal{F}$', INK), (9, 1.4, r'$\Phi$', GREEN), (2, 1.4, '$V_L$', BLUE)): box(ax, x - .9, y - .55, 1.8, 1.1, t, c, fontsize=26)
-    s = dict(arrowstyle='-|>', lw=2.6, mutation_scale=22, shrinkA=0, shrinkB=0); ax.annotate('', (8.05, 4.6), (2.95, 4.6), arrowprops=dict(color=INK, **s)); ax.annotate('', (9, 2.0), (9, 4.0), arrowprops=dict(color=INK, **s)); ax.annotate('', (2.95, 1.4), (8.05, 1.4), arrowprops=dict(color=INK, **s)); ax.annotate('', (2, 2.0), (2, 4.0), arrowprops=dict(color=PURPLE, ls='--', **s))
-    ax.text(5.5, 4.95, r'$\mathcal{F}=N\,i$', ha='center', fontsize=20); ax.text(5.5, 4.2, 'Ampere', ha='center', va='center', color=GREY); ax.text(5.5, 1.75, r'$V_L=N\,\dfrac{d\Phi}{dt}$', ha='center', fontsize=20); ax.text(5.5, 1.0, 'Faraday', ha='center', va='center', color=GREY); ax.text(8.8, 3.0, r'$\Phi=\mathcal{F}/\mathcal{R}$', ha='right', va='center', fontsize=20); ax.text(9.2, 3.0, 'core', color=GREY, va='center'); ax.text(2.2, 3.0, r'$V_L=L\,\dfrac{di}{dt}$', color=PURPLE, va='center', fontsize=20); return f
-
 @fig('EE361/B02_lambda_i')
 def lambda_i():
     lam = lambda i: N * AC * bsat(N * i / LC); f, ax = plot(8, 5.8, '$i$ (A)', r'$\lambda$ (Wb)'); i = np.linspace(0, 2.5, 500); L0 = N * N * MU0 * 4000 * AC / LC; ax.plot(i, L0 * i, color=GREEN, lw=2.6); ax.plot(i, lam(i), color=BLUE, lw=3.4); p, h = 1., 1e-4; s = (lam(p + h) - lam(p - h)) / 2 / h; print('L0', L0, 'lam/i', lam(p) / p, 'dlam/di', s)

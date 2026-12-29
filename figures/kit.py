@@ -184,8 +184,13 @@ def solid(ax, pts, holes=(), depth=(1.1, .75), fc=STEEL, top=STEEL_TOP, side=STE
     for q in loops:
         for a, b in zip(q, np.roll(q, -1, axis=0)):
             n = np.array([b[1] - a[1], a[0] - b[0]]) / np.hypot(*(b - a))                       # points out of the material
-            if n @ D > 1e-6: walls.append((-(a + b) @ D, [a, b, b + D, a + D], top if n[1] > .7 else side))
-    for _, w, c in sorted(walls, key=lambda w: w[0]): ax.add_patch(Polygon(w, fc=c, ec=INK, lw=lw, joinstyle='round', zorder=z))
+            if n @ D > 1e-6: walls.append(([a, b, b + D, a + D], top if n[1] > .7 else side))
+    def hides(p, q):                                                                            # on a common line along D, the wall that starts further along D is in front
+        P, Q = ([(w[0] * D[1] - w[1] * D[0], w @ D) for w in s[0][:2]] for s in (p, q)); lo, hi = max(min(P)[0], min(Q)[0]), min(max(P)[0], max(Q)[0])
+        return hi - lo > 1e-6 and np.interp((lo + hi) / 2, *zip(*sorted(P))) > np.interp((lo + hi) / 2, *zip(*sorted(Q))) + 1e-9
+    while walls:                                                                                # paint the wall first that hides none of the others
+        w = next((w for w in walls if not any(hides(w, o) for o in walls if o is not w)), walls[0]); walls = [o for o in walls if o is not w]
+        ax.add_patch(Polygon(w[0], fc=w[1], ec=INK, lw=lw, joinstyle='round', zorder=z))
     v, c = [], []
     for q in loops: v += [*q, q[0]]; c += [Path.MOVETO] + [Path.LINETO] * (len(q) - 1) + [Path.CLOSEPOLY]
     ax.add_patch(PathPatch(Path(v, c), fc=fc, ec=INK, lw=lw, joinstyle='round', zorder=z + .1))

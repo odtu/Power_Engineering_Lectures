@@ -57,6 +57,7 @@
   #plate{cursor:grab;touch-action:none}
   .drag #plate{cursor:grabbing}
 </style>
+<script src="../js/embed.js"></script>
 </head>
 <body>
 <div class="wrap pl">
@@ -346,11 +347,6 @@
   $('hL').addEventListener('click', () => { hold = 'lam'; compute('hold'); });
   [['mInf', 'inf'], ['mLin', 'lin'], ['mSat', 'sat']].forEach(([id, m]) => $(id).addEventListener('click', () => { model = m; compute('model'); }));
 
-  window.addEventListener('keydown', e => {
-    if (e.target.tagName === 'INPUT') return;
-    const nav = {ArrowRight: 'gotoNextSlide', PageDown: 'gotoNextSlide', ArrowLeft: 'gotoPreviousSlide', PageUp: 'gotoPreviousSlide'}[e.key];
-    try { if (nav && window.parent !== window && window.parent.slideshow) window.parent.slideshow[nav](); } catch (_) {}
-  });
 
   // ---------- quiz ----------
   const QUIZ = [

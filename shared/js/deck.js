@@ -90,7 +90,7 @@
     return s._max;
   }
   function embeds(s, on) { // videos and live pages run only while their slide is shown
-    s.querySelectorAll('iframe[data-src]').forEach((f) => { if (on) { if (!f.src) f.src = f.dataset.src; } else f.removeAttribute('src'); });
+    s.querySelectorAll('iframe[data-src]').forEach((f) => { if (on) { if (!f.src) f.src = f.dataset.src; } else { if (f === document.activeElement) { f.blur(); window.focus(); } f.removeAttribute('src'); } });
   }
   const here = location.pathname.replace(/index\.html$/, '').split('/').slice(-3, -1).join('/');
   let saveT = 0;
@@ -295,6 +295,16 @@
     }
     e.preventDefault();
   });
+
+  // after a click in an animation, video or interactive page the keys go there: bring them back
+  function takeFocus() { if (document.activeElement && document.activeElement.tagName === 'IFRAME') document.activeElement.blur(); window.focus(); }
+  window.addEventListener('message', (e) => { // from shared/js/embed.js
+    const d = e.data;
+    if (!d || d.powerlab !== 'key' || typeof d.key !== 'string' || !Array.from(deck.querySelectorAll('iframe')).some((f) => f.contentWindow === e.source)) return;
+    takeFocus();
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: d.key, shiftKey: !!d.shiftKey, bubbles: true, cancelable: true }));
+  });
+  document.addEventListener('mousemove', () => { const f = document.activeElement; if (f && f.tagName === 'IFRAME' && /^https?:/.test(f.dataset.src || '')) takeFocus(); }); // other websites send no keys: enough to move the mouse out of the video
 
   // ---------- mouse and touch ----------
   nb.append(btn('☰ Lectures', 'All lectures (M)', openMenu, 'main'), btn('◀', 'Back (←)', prev), btn('Index', 'Slides of this lecture (O)', toggleToc), btn('▶', 'Next (→)', next));

@@ -10,7 +10,11 @@ Faraday's law links the two sides: the voltage of a coil is $N\,d\Phi/dt$.
 
 **Click 2.** The first factor, $N\,d\Phi/di$, contains only the core and the winding. Give it the name $L$, and the magnetic circuit disappears behind the well-known $V_L = L\,di/dt$. This assumes that the core does not move. If it does, $L$ changes in time and a further term appears, which is the basis of electromechanical energy conversion.
 
-**The figure** shows the way. Start at the current: the turns make an MMF (Ampere), the core turns it into flux, and the change of the flux gives the voltage (Faraday). The turns appear twice on this way. The dashed arrow is the shortcut $L$: whoever uses it does not see the core any more.
+**The animation** shows the way through the core, with 50 Hz in slow motion. A source sends the current $i$ through the coil. The $N$ turns make the MMF $\mathcal{F}=Ni$ (Ampere), the core turns it into the flux $\Phi=\mathcal{F}/\mathcal{R}$, and the change of the flux gives the voltage (Faraday). The blue line on the flux curve is its slope: when it is steep, $v_L$ is large, and at the peak of the flux $v_L$ is zero.
+
+The purple line is the shortcut $L=N^2/\mathcal{R}$. It gives the same voltage without the core. The turns count twice, once for the MMF and once for the voltage, so twice the $N$ gives four times the voltage. A larger gap gives less flux and a smaller $L$.
+
+Switch the current to the triangle: the slope is constant, so the voltage is a square wave. The iron is taken as ideal, only the gap has reluctance (area 10 cm², no fringing).
 
 ## 4. Inductance
 $L$ says how much flux linkage one ampere creates. The unit is the henry: 1 H = 1 Wb/A = 1 Vs/A.

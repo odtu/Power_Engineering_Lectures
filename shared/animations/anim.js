@@ -86,7 +86,7 @@
     }
     function frame(now) { if (!on) return; if (last) t += Math.min(.1, (now - last) / 1000) * (o.speed || 1); last = now; paint(); requestAnimationFrame(frame); }
     function size() {
-      const room = innerHeight - (wrap.offsetHeight - cv.offsetHeight) - 4, wd = Math.min(wrap.clientWidth, Math.max(160, room) * o.w / o.h), d = window.devicePixelRatio * 1.5;
+      const room = innerHeight - (wrap.offsetHeight - cv.offsetHeight) - 4, wd = Math.min(wrap.clientWidth - 24, Math.max(160, room) * o.w / o.h), d = window.devicePixelRatio * 1.5;
       cv.style.width = wd + 'px'; cv.style.height = wd * o.h / o.w + 'px'; k = wd / o.w * d; cv.width = Math.round(wd * d); cv.height = Math.round(wd * o.h / o.w * d); paint();
     }
     paint(); addEventListener('resize', size); size(); requestAnimationFrame(size); setPlay(on);

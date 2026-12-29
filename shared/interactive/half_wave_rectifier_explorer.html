@@ -49,6 +49,7 @@
   /* the panel of "More" opens over the text, so that the curves stay in view */
   body.embed .more.open{left:12px;right:auto}
 </style>
+<script src="../js/embed.js"></script>
 </head>
 <body>
 <div class="wrap pl">
@@ -335,8 +336,6 @@
   window.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
     if (e.key === ' ') { e.preventDefault(); $('play').click(); return; }
-    const nav = {ArrowRight: 'gotoNextSlide', PageDown: 'gotoNextSlide', ArrowLeft: 'gotoPreviousSlide', PageUp: 'gotoPreviousSlide'}[e.key];
-    try { if (nav && window.parent !== window && window.parent.slideshow) window.parent.slideshow[nav](); } catch (_) {}
   });
 
   // ---------- quiz ----------

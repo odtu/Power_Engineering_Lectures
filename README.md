@@ -176,7 +176,7 @@ Slides marked `data-added` were added to the original lectures.
 
 - **Notes:** edit `notes.md` in the lecture folder (`## 12. Slide title`, then markdown with formulas between `$` signs), then run `node tools/notes.mjs EE361/04`. After adding or removing a slide, correct the numbers in `notes.md`; the script reports any that do not match.
 - **Figures:** drawn with Python in [`figures`](figures/README.md).
-- **Animations:** `shared/interactive` holds Ozan Keysan's pages in the PowerLab layout (`powerlab.css`, `powerlab.js`), `shared/animations` the new ones; `anim.js` there explains how to write one. In a slide: `<div class="embed live"><iframe data-src="../../shared/animations/rotating_mmf.html?embed"></iframe></div>`.
+- **Animations:** `shared/interactive` holds Ozan Keysan's pages in the PowerLab layout (`powerlab.css`, `powerlab.js`), `shared/animations` the new ones; `anim.js` there explains how to write one. Every page loads `shared/js/embed.js`, so that the arrow keys still change the slide after a click in the page. In a slide: `<div class="embed live"><iframe data-src="../../shared/animations/rotating_mmf.html?embed"></iframe></div>`.
 
 ## Folders
 
